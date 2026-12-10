@@ -719,6 +719,15 @@
         #view-documents .doc-cover-hsa { background: linear-gradient(135deg, #059669, #065f46); }
         #view-documents .doc-cover-thpt { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
         #view-documents .doc-cover-note { background: linear-gradient(135deg, #475569, #1e293b); }
+        /* === PHÒNG THỰC CHIẾN: PHÒNG THẬT QUA FIREBASE === */
+        #view-realtime-exam .rt-input { background-color: #0e1d38 !important; color: #f1f5f9 !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; }
+        #view-realtime-exam .rt-input::placeholder { color: #7d8aa3 !important; }
+        #view-realtime-exam .rt-option { display: block; width: 100%; text-align: left; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; background-color: #0e1d38; color: #f1f5f9; font-weight: 500; transition: all 0.15s; cursor: pointer; }
+        #view-realtime-exam .rt-option:hover { background-color: rgba(249, 115, 22, 0.18); border-color: #fb923c; }
+        #view-realtime-exam .rt-lb-row { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); background-color: #0e1d38; }
+        #view-realtime-exam .rt-lb-row.me { background-color: rgba(249, 115, 22, 0.16); border-color: rgba(251, 146, 60, 0.45); font-weight: 700; }
+        #view-realtime-exam .rt-lb-name { color: #f8fafc; }
+        #view-realtime-exam .rt-room-card { background-color: #152a4e !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; }
     </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden relative">
@@ -1320,17 +1329,75 @@
                             <button id="btn-start-exam" onclick="startRealtimeExam()" class="px-5 py-2.5 bg-custom-red text-white font-bold rounded-lg shadow hover:bg-red-800 transition text-sm">
                                 Bắt đầu thi đấu
                             </button>
+                            <button id="btn-rt-leave-playing" onclick="leaveRtRoom(false)" class="hidden px-5 py-2.5 rounded-lg border border-white/20 text-slate-200 font-bold text-sm hover:bg-white/10 transition">
+                                Rời phòng
+                            </button>
                         </div>
                     </div>
 
                     <div class="flex flex-col lg:flex-row gap-6 flex-1 min-h-0">
                         <div class="flex-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-10 flex flex-col overflow-y-auto">
-                            <div id="rt-exam-waiting" class="flex-1 flex flex-col items-center justify-center text-center">
-                                <div class="w-24 h-24 bg-red-50 rounded-full flex items-center justify-center mb-4">
-                                    <i class="fa-solid fa-stopwatch text-4xl text-custom-red"></i>
+                            <div id="rt-exam-waiting" class="flex-1 flex flex-col overflow-y-auto">
+                                <!-- SẢNH CHỜ: TẠO / VÀO PHÒNG -->
+                                <div id="rt-lobby" class="flex-1 flex flex-col">
+                                    <div class="text-center mb-6">
+                                        <div class="w-20 h-20 rounded-full flex items-center justify-center mb-3 mx-auto" style="background: rgba(220, 38, 38, 0.15);">
+                                            <i class="fa-solid fa-stopwatch text-3xl text-red-400"></i>
+                                        </div>
+                                        <h2 class="text-2xl font-bold text-white">Đấu Trường Tốc Độ!</h2>
+                                        <p class="text-sm mt-1 max-w-lg mx-auto" style="color: #94a3b8;">Tạo phòng, đặt mật khẩu rồi rủ bạn bè vào solo 5 câu trắc nghiệm — đề giống nhau cho mọi người trong phòng.</p>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                        <div class="rt-room-card rounded-2xl p-5">
+                                            <h3 class="font-bold text-white mb-1 flex items-center gap-2"><i class="fa-solid fa-plus text-red-400"></i> Tạo phòng mới</h3>
+                                            <p class="text-xs mb-4" style="color: #94a3b8;">Bạn làm chủ phòng, bấm bắt đầu khi đủ người.</p>
+                                            <form onsubmit="createRtRoom(event)" class="space-y-3">
+                                                <input id="rt-room-name" type="text" required placeholder="Tên phòng, VD: Phòng TSA 12A1" class="rt-input w-full px-3 py-2.5 rounded-lg text-sm">
+                                                <input id="rt-room-password" type="text" placeholder="Mật khẩu phòng (không bắt buộc)" class="rt-input w-full px-3 py-2.5 rounded-lg text-sm">
+                                                <button type="submit" class="w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-sm">Tạo phòng</button>
+                                            </form>
+                                        </div>
+                                        <div class="rt-room-card rounded-2xl p-5">
+                                            <h3 class="font-bold text-white mb-1 flex items-center gap-2"><i class="fa-solid fa-right-to-bracket text-emerald-400"></i> Vào phòng</h3>
+                                            <p class="text-xs mb-4" style="color: #94a3b8;">Nhập mã phòng bạn bè gửi cho bạn.</p>
+                                            <form onsubmit="joinRtRoomByForm(event)" class="space-y-3">
+                                                <input id="rt-join-code" type="text" required placeholder="Mã phòng, VD: K7P2Q9" class="rt-input w-full px-3 py-2.5 rounded-lg text-sm uppercase">
+                                                <input id="rt-join-password" type="text" placeholder="Mật khẩu phòng (nếu có)" class="rt-input w-full px-3 py-2.5 rounded-lg text-sm">
+                                                <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-sm">Vào phòng</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <div class="mt-6">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <h3 class="font-bold text-white">Phòng đang mở</h3>
+                                            <button type="button" onclick="refreshOpenRooms()" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-white/15 text-slate-200 hover:bg-white/10">Làm mới</button>
+                                        </div>
+                                        <div id="rt-open-rooms" class="space-y-2">
+                                            <p class="text-sm" style="color: #94a3b8;">Đang tải danh sách phòng...</p>
+                                        </div>
+                                        <button type="button" onclick="startRealtimeExam()" class="mt-5 w-full py-2.5 rounded-lg border border-white/15 text-slate-200 font-bold text-sm hover:bg-white/10">Hoặc đấu nhanh với Bot (như trước đây)</button>
+                                    </div>
                                 </div>
-                                <h2 class="text-2xl font-bold text-navy mb-2">Đấu Trường Tốc Độ!</h2>
-                                <p class="text-gray-500 max-w-md">Nhấn nút <b>"Bắt đầu thi đấu"</b> ở góc phải phía trên để tranh tài trả lời nhanh 5 câu hỏi trắc nghiệm cùng các đối thủ trong phòng.</p>
+                                <!-- TRONG PHÒNG: CHỜ BẮT ĐẦU -->
+                                <div id="rt-room-waiting" class="hidden flex-1 flex flex-col items-center text-center">
+                                    <p class="text-xs font-bold uppercase tracking-widest" style="color: #94a3b8;">Mã phòng của bạn</p>
+                                    <div class="flex items-center gap-3 mt-2">
+                                        <span id="rt-room-code-big" class="text-4xl font-black tracking-[0.2em] text-white font-mono">------</span>
+                                        <button type="button" onclick="copyRtRoomCode()" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold"><i class="fa-regular fa-copy"></i> Sao chép</button>
+                                    </div>
+                                    <p id="rt-room-name-big" class="font-bold text-slate-200 mt-2"></p>
+                                    <p class="text-sm mt-1" style="color: #94a3b8;">Gửi mã phòng (và mật khẩu nếu có) cho bạn bè để họ vào phòng.</p>
+                                    <div class="w-full max-w-md mt-6 text-left">
+                                        <h3 class="font-bold text-white mb-2">Người chơi trong phòng (<span id="rt-room-count">0</span>)</h3>
+                                        <ul id="rt-room-players" class="space-y-2"></ul>
+                                    </div>
+                                    <div class="mt-6 flex flex-wrap gap-3 justify-center">
+                                        <button id="btn-rt-host-start" type="button" onclick="hostStartRtRoom()" class="hidden px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-sm">Bắt đầu thi đấu</button>
+                                        <button id="btn-rt-leave" type="button" onclick="leaveRtRoom(false)" class="px-6 py-2.5 rounded-lg border border-white/15 text-slate-200 font-bold text-sm hover:bg-white/10">Rời phòng</button>
+                                        <button id="btn-rt-disband" type="button" onclick="leaveRtRoom(true)" class="hidden px-6 py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm">Giải tán phòng</button>
+                                    </div>
+                                    <p id="rt-room-wait-note" class="text-sm mt-4 hidden" style="color: #94a3b8;">Đang chờ chủ phòng bấm bắt đầu...</p>
+                                </div>
                             </div>
 
                             <div id="rt-exam-content" class="hidden flex-1 flex flex-col">
@@ -2455,6 +2522,7 @@ function togglePracticeMenu(forceOpen = false) {
                 targetView = document.getElementById('view-realtime-exam');
                 targetView.classList.add('flex');
                 document.getElementById('nav-realtime-exam').classList.add('active');
+                showRtLobbyInit();
             } else if (viewName === 'documents') {
                 targetView = document.getElementById('view-documents');
                 targetView.classList.add('block');
@@ -2488,6 +2556,7 @@ function togglePracticeMenu(forceOpen = false) {
             // Đồng bộ trạng thái thanh dock dưới cùng + đóng các hộp chọn nhanh
             closeDockPopups();
             updateDockActive(viewName);
+            if (viewName !== 'realtime-exam') stopRtLobbyTimer();
         }
 
 async function syncStreakToCloud() {
@@ -3832,13 +3901,388 @@ function toggleExplanation(index) {
             container.innerHTML = html;
         }
 
-        // --- LOGIC PHÒNG THỰC CHIẾN (HỖ TRỢ GIẢ LẬP TRỰC TIẾP KHI CHẠY TRÊN GITHUB PAGES) ---
+        // --- PHÒNG THẬT QUA FIREBASE (TẠO PHÒNG + MẬT KHẨU + SOLO) ---
+        let rtRoom = null;          // { code, name, isHost, hostKey, myKey, seed, status, pollTimer, started, showedResults }
+        let rtMode = 'bot';         // 'bot' | 'room'
+        let rtLobbyTimer = null;
+        const RT_EXAM_CONTENT_HTML = `
+                <div class="flex justify-between items-center mb-4 pb-3 border-b border-gray-100">
+                    <span id="rt-question-progress" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 bg-orange-100 text-orange-700 rounded-full">Câu 1/5</span>
+                    <span id="rt-question-timer" class="text-sm font-black text-custom-red font-mono">15s</span>
+                </div>
+                <div id="rt-live-question-text" class="text-lg font-bold text-navy mb-6 leading-relaxed"></div>
+                <div id="rt-live-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-auto"></div>
+            `;
+
+        function rtRoomUrl(path) { return `${FIREBASE_DB_URL}/rooms${path ? '/' + path : ''}.json`; }
+        function genRoomCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+            return code;
+        }
+        function hashSeed(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+            return h >>> 0;
+        }
+        function mulberry32(seed) {
+            let a = seed >>> 0;
+            return function () {
+                a |= 0; a = (a + 0x6D2B79F5) | 0;
+                let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+        // Chọn 5 câu trắc nghiệm giống nhau cho mọi người trong phòng (theo seed của phòng)
+        function rtPickQuestions(seed) {
+            let pool = [];
+            Object.values(allExamsData).forEach(arr => {
+                arr.forEach(q => { if (q.type === 'multiple_choice') pool.push(q); });
+            });
+            const rand = mulberry32(seed);
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(rand() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            return pool.slice(0, 5);
+        }
+        function rtMyName() { return (currentUser && currentUser.name) ? currentUser.name : 'Bạn'; }
+        function rtMyKey() { return 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+        async function rtFetchRoom(code) {
+            try {
+                const res = await fetch(rtRoomUrl(code));
+                if (!res.ok) return null;
+                return await res.json();
+            } catch (e) { return null; }
+        }
+        function setRtStatus(kind) {
+            const el = document.getElementById('room-status');
+            if (!el) return;
+            if (kind === 'playing') {
+                el.innerHTML = '<i class="fa-solid fa-fire text-red-500"></i> Đang thi đấu trực tiếp';
+                el.className = 'px-4 py-2 bg-red-50 text-red-600 font-bold rounded-lg text-sm flex items-center gap-2';
+            } else if (kind === 'waiting') {
+                el.innerHTML = '<i class="fa-solid fa-users"></i> Đang chờ trong phòng';
+                el.className = 'px-4 py-2 bg-yellow-100 text-yellow-700 font-bold rounded-lg text-sm flex items-center gap-2';
+            } else if (kind === 'finished') {
+                el.innerHTML = '<i class="fa-solid fa-check"></i> Đã kết thúc';
+                el.className = 'px-4 py-2 bg-green-100 text-green-700 font-bold rounded-lg text-sm flex items-center gap-2';
+            } else {
+                el.innerHTML = '<i class="fa-solid fa-circle-play"></i> Sẵn sàng ghép trận';
+                el.className = 'px-4 py-2 bg-yellow-100 text-yellow-700 font-bold rounded-lg text-sm flex items-center gap-2';
+            }
+        }
+
+        async function createRtRoom(event) {
+            event.preventDefault();
+            const name = document.getElementById('rt-room-name').value.trim();
+            const password = document.getElementById('rt-room-password').value.trim();
+            const code = genRoomCode();
+            const seed = hashSeed(code + Date.now());
+            const myKey = rtMyKey();
+            const room = {
+                name: name, password: password, host: myKey, hostName: rtMyName(),
+                seed: seed, status: 'waiting', createdAt: Date.now(), startedAt: null,
+                players: { [myKey]: { name: rtMyName(), score: 0, answered: 0, finished: false, joinedAt: Date.now() } }
+            };
+            try {
+                const res = await fetch(rtRoomUrl(code), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(room) });
+                if (!res.ok) { showToast('Không tạo được phòng, bạn cần thêm nhánh rooms vào Rules Firebase.'); return; }
+            } catch (e) { showToast('Không kết nối được Firebase.'); return; }
+            rtRoom = { code: code, name: name, isHost: true, hostKey: myKey, myKey: myKey, seed: seed, status: 'waiting', started: false, showedResults: false };
+            rtMode = 'room';
+            enterRtRoomWaiting(room);
+            showToast('Đã tạo phòng ' + code + '!');
+        }
+
+        async function joinRtRoomByForm(event) {
+            event.preventDefault();
+            const code = document.getElementById('rt-join-code').value.trim().toUpperCase();
+            const password = document.getElementById('rt-join-password').value.trim();
+            await joinRtRoom(code, password);
+        }
+        async function joinRtRoom(code, password) {
+            if (!code) return;
+            const room = await rtFetchRoom(code);
+            if (!room) { showToast('Không tìm thấy phòng ' + code + '.'); return; }
+            if (room.status !== 'waiting') { showToast('Phòng này đã bắt đầu hoặc đã kết thúc.'); return; }
+            if ((room.password || '') !== (password || '')) { showToast('Sai mật khẩu phòng.'); return; }
+            const myKey = rtMyKey();
+            const player = { name: rtMyName(), score: 0, answered: 0, finished: false, joinedAt: Date.now() };
+            try {
+                const res = await fetch(rtRoomUrl(code + '/players/' + myKey), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(player) });
+                if (!res.ok) { showToast('Không vào được phòng, bạn cần thêm nhánh rooms vào Rules Firebase.'); return; }
+            } catch (e) { showToast('Không kết nối được Firebase.'); return; }
+            rtRoom = { code: code, name: room.name, isHost: false, hostKey: room.host, myKey: myKey, seed: room.seed, status: 'waiting', started: false, showedResults: false };
+            rtMode = 'room';
+            enterRtRoomWaiting(room);
+            showToast('Đã vào phòng ' + code + '!');
+        }
+        function askJoinOpenRoom(code, locked) {
+            document.getElementById('rt-join-code').value = code;
+            if (locked) {
+                showToast('Phòng này có mật khẩu, bạn nhập mật khẩu rồi bấm "Vào phòng" nhé.');
+                document.getElementById('rt-join-password').focus();
+            } else {
+                joinRtRoom(code, '');
+            }
+        }
+
+        function enterRtRoomWaiting(room) {
+            document.getElementById('rt-lobby').classList.add('hidden');
+            document.getElementById('rt-room-waiting').classList.remove('hidden');
+            document.getElementById('rt-room-waiting').classList.add('flex');
+            document.getElementById('rt-exam-content').classList.add('hidden');
+            document.getElementById('rt-exam-waiting').classList.remove('hidden');
+            document.getElementById('rt-room-code-big').textContent = rtRoom.code;
+            document.getElementById('rt-room-name-big').textContent = room.name || rtRoom.name;
+            document.getElementById('btn-start-exam').classList.add('hidden');
+            document.getElementById('btn-rt-leave-playing').classList.add('hidden');
+            document.getElementById('btn-rt-host-start').classList.toggle('hidden', !rtRoom.isHost);
+            document.getElementById('btn-rt-disband').classList.toggle('hidden', !rtRoom.isHost);
+            document.getElementById('btn-rt-leave').classList.toggle('hidden', rtRoom.isHost);
+            document.getElementById('rt-room-wait-note').classList.toggle('hidden', rtRoom.isHost);
+            setRtStatus('waiting');
+            renderRtRoomPlayers(room.players || {});
+            stopRtLobbyTimer();
+            startRtRoomPolling();
+        }
+
+        function renderRtRoomPlayers(playersObj) {
+            const list = document.getElementById('rt-room-players');
+            const countEl = document.getElementById('rt-room-count');
+            const players = Object.entries(playersObj || {}).map(([key, p]) => ({ key: key, ...p }));
+            if (countEl) countEl.textContent = players.length;
+            if (!list) return;
+            if (players.length === 0) { list.innerHTML = '<li class="text-sm" style="color:#94a3b8;">Chưa có ai trong phòng.</li>'; return; }
+            list.innerHTML = players.map(p => `
+                <li class="flex items-center justify-between p-3 rounded-xl border border-white/10" style="background-color:#0e1d38;">
+                    <span class="flex items-center gap-2.5 text-sm font-bold text-white truncate">
+                        <span class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center shrink-0">${(p.name || '?')[0].toUpperCase()}</span>
+                        <span class="truncate">${p.name}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''}</span>
+                        ${rtRoom && p.key === rtRoom.hostKey ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-amber-900 shrink-0">CHỦ PHÒNG</span>' : ''}
+                    </span>
+                    <span class="text-xs font-bold shrink-0" style="color:#94a3b8;">${p.finished ? 'Đã xong' : 'Đang chờ'}</span>
+                </li>`).join('');
+            const startBtn = document.getElementById('btn-rt-host-start');
+            if (startBtn && rtRoom && rtRoom.isHost) {
+                startBtn.disabled = players.length < 2;
+                startBtn.classList.toggle('opacity-50', players.length < 2);
+                startBtn.textContent = players.length < 2 ? 'Chờ thêm ít nhất 1 người chơi...' : 'Bắt đầu thi đấu';
+            }
+        }
+
+        function renderRtRoomLeaderboard(playersObj) {
+            const players = Object.entries(playersObj || {}).map(([key, p]) => ({ key: key, ...p }));
+            const sorted = players.sort((a, b) => (b.score - a.score) || ((b.answered || 0) - (a.answered || 0)));
+            const ul = document.getElementById('rt-live-leaderboard');
+            if (!ul) return;
+            if (sorted.length === 0) { ul.innerHTML = '<li class="text-center text-sm py-4" style="color:#94a3b8;">Chưa có người chơi.</li>'; return; }
+            ul.innerHTML = sorted.map((p, idx) => `
+                <li class="rt-lb-row ${rtRoom && p.key === rtRoom.myKey ? 'me' : ''}">
+                    <div class="flex items-center gap-2.5 truncate">
+                        <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-yellow-400 text-yellow-900' : 'bg-gray-200 text-gray-700'} text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <span class="text-sm rt-lb-name truncate">${p.name}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''}</span>
+                    </div>
+                    <span class="text-sm font-black text-red-400 shrink-0">${p.score} đ · ${p.answered || 0}/5</span>
+                </li>`).join('');
+        }
+
+        function startRtRoomPolling() {
+            stopRtRoomPolling();
+            rtRoom.pollTimer = setInterval(pollRtRoom, 2000);
+            pollRtRoom();
+        }
+        function stopRtRoomPolling() {
+            if (rtRoom && rtRoom.pollTimer) { clearInterval(rtRoom.pollTimer); rtRoom.pollTimer = null; }
+        }
+        function stopRtLobbyTimer() {
+            if (rtLobbyTimer) { clearInterval(rtLobbyTimer); rtLobbyTimer = null; }
+        }
+        async function pollRtRoom() {
+            if (!rtRoom) return;
+            const room = await rtFetchRoom(rtRoom.code);
+            if (!room) { showToast('Phòng đã bị giải tán.'); exitRtRoomToLobby(); return; }
+            rtRoom.status = room.status;
+            if (room.status === 'waiting') {
+                renderRtRoomPlayers(room.players || {});
+            } else if (room.status === 'playing') {
+                renderRtRoomLeaderboard(room.players || {});
+                if (!rtRoom.started) beginRtRoomDuel(room);
+                const players = Object.values(room.players || {});
+                if (players.length > 0 && players.every(p => p.finished)) {
+                    await fetch(rtRoomUrl(rtRoom.code), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'finished' }) });
+                }
+            } else if (room.status === 'finished') {
+                renderRtRoomLeaderboard(room.players || {});
+                if (!rtRoom.showedResults) { rtRoom.showedResults = true; showRtRoomResults(room.players || {}); }
+            }
+        }
+
+        function beginRtRoomDuel(room) {
+            rtRoom.started = true;
+            rtRoom.startedAt = room.startedAt;
+            rtQuestions = rtPickQuestions(room.seed);
+            rtCurrentIndex = 0;
+            rtMode = 'room';
+            rtPlayers = [{ name: rtMyName(), score: 0, isMe: true }];
+            document.getElementById('rt-exam-waiting').classList.add('hidden');
+            document.getElementById('rt-exam-content').classList.remove('hidden');
+            document.getElementById('btn-rt-leave-playing').classList.remove('hidden');
+            setRtStatus('playing');
+            renderRtRoomLeaderboard(room.players || {});
+            loadRealtimeQuestion();
+        }
+
+        async function hostStartRtRoom() {
+            if (!rtRoom || !rtRoom.isHost) return;
+            const room = await rtFetchRoom(rtRoom.code);
+            const count = room && room.players ? Object.keys(room.players).length : 0;
+            if (count < 2) { showToast('Cần ít nhất 2 người trong phòng mới bắt đầu được.'); return; }
+            await fetch(rtRoomUrl(rtRoom.code), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'playing', startedAt: Date.now() }) });
+            const fresh = await rtFetchRoom(rtRoom.code);
+            if (fresh && fresh.status === 'playing') beginRtRoomDuel(fresh);
+            else showToast('Không bắt đầu được, kiểm tra Rules Firebase (thêm nhánh rooms).');
+        }
+
+        function syncRtMyProgress(finished) {
+            if (!rtRoom) return;
+            const me = rtPlayers.find(p => p.isMe);
+            if (!me) return;
+            fetch(rtRoomUrl(rtRoom.code + '/players/' + rtRoom.myKey), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ score: me.score, answered: rtCurrentIndex, finished: !!finished }) }).catch(() => {});
+        }
+
+        function showRtRoomResults(playersObj) {
+            clearInterval(rtTimerInterval);
+            setRtStatus('finished');
+            const players = Object.entries(playersObj || {}).map(([key, p]) => ({ key: key, ...p })).sort((a, b) => b.score - a.score);
+            const me = rtRoom ? players.find(p => p.key === rtRoom.myKey) : null;
+            const rank = me ? players.indexOf(me) + 1 : '-';
+            document.getElementById('rt-exam-content').innerHTML = `
+                <div class="flex-1 flex flex-col items-center justify-center text-center py-8">
+                    <i class="fa-solid fa-trophy text-5xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-2xl font-black text-white mb-2">Kết thúc trận đấu!</h3>
+                    <p class="text-sm mb-1" style="color:#94a3b8;">Bạn đứng hạng <b class="text-white">${rank}/${players.length}</b> với <b class="text-white">${me ? me.score : 0} điểm</b>.</p>
+                    <p class="text-sm mb-6" style="color:#94a3b8;">Xem thứ hạng chung cuộc ở Bảng xếp hạng bên phải.</p>
+                    <div class="flex flex-wrap gap-3 justify-center">
+                        ${rtRoom && rtRoom.isHost ? '<button onclick="replayRtRoom()" class="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow">Chơi lại (đề mới)</button>' : ''}
+                        <button onclick="leaveRtRoom(false)" class="px-6 py-2.5 rounded-xl border border-white/15 text-slate-200 font-bold">Về sảnh chờ</button>
+                    </div>
+                </div>`;
+        }
+
+        async function replayRtRoom() {
+            if (!rtRoom || !rtRoom.isHost) return;
+            const room = await rtFetchRoom(rtRoom.code);
+            if (!room) return;
+            await fetch(rtRoomUrl(rtRoom.code), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'waiting', seed: hashSeed(rtRoom.code + Date.now()), startedAt: null }) });
+            for (const k of Object.keys(room.players || {})) {
+                await fetch(rtRoomUrl(rtRoom.code + '/players/' + k), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ score: 0, answered: 0, finished: false }) });
+            }
+            rtRoom.started = false;
+            rtRoom.showedResults = false;
+            rtCurrentIndex = 0;
+            document.getElementById('rt-exam-content').innerHTML = RT_EXAM_CONTENT_HTML;
+            const fresh = await rtFetchRoom(rtRoom.code);
+            if (fresh) enterRtRoomWaiting(fresh);
+        }
+
+        async function leaveRtRoom(disband) {
+            if (!rtRoom) return;
+            clearInterval(rtTimerInterval);
+            stopRtRoomPolling();
+            const code = rtRoom.code, myKey = rtRoom.myKey;
+            if (disband && rtRoom.isHost) {
+                try { await fetch(rtRoomUrl(code), { method: 'DELETE' }); } catch (e) {}
+            } else {
+                try { await fetch(rtRoomUrl(code + '/players/' + myKey), { method: 'DELETE' }); } catch (e) {}
+            }
+            exitRtRoomToLobby();
+            showToast(disband ? 'Đã giải tán phòng.' : 'Bạn đã rời phòng.');
+        }
+        function exitRtRoomToLobby() {
+            clearInterval(rtTimerInterval);
+            stopRtRoomPolling();
+            rtRoom = null;
+            rtMode = 'bot';
+            rtCurrentIndex = 0;
+            const content = document.getElementById('rt-exam-content');
+            if (content) { content.innerHTML = RT_EXAM_CONTENT_HTML; content.classList.add('hidden'); }
+            const waiting = document.getElementById('rt-exam-waiting');
+            if (waiting) waiting.classList.remove('hidden');
+            document.getElementById('rt-lobby').classList.remove('hidden');
+            const rw = document.getElementById('rt-room-waiting');
+            rw.classList.add('hidden');
+            rw.classList.remove('flex');
+            document.getElementById('btn-start-exam').classList.remove('hidden');
+            document.getElementById('btn-rt-leave-playing').classList.add('hidden');
+            setRtStatus('idle');
+            document.getElementById('rt-live-leaderboard').innerHTML = '<li class="text-center text-gray-400 text-sm py-4">Nhấn "Bắt đầu thi đấu" để vào bảng xếp hạng...</li>';
+            refreshOpenRooms();
+        }
+
+        function copyRtRoomCode() {
+            const code = rtRoom ? rtRoom.code : '';
+            if (!code) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(() => showToast('Đã sao chép mã phòng: ' + code)).catch(() => showToast('Mã phòng: ' + code));
+            } else { showToast('Mã phòng: ' + code); }
+        }
+
+        async function refreshOpenRooms() {
+            const box = document.getElementById('rt-open-rooms');
+            if (!box) return;
+            let rooms = null;
+            try {
+                const res = await fetch(rtRoomUrl(''));
+                if (!res.ok) { box.innerHTML = '<p class="text-sm" style="color:#94a3b8;">Chưa mở được danh sách phòng. Bạn cần thêm nhánh <b>rooms</b> vào Rules Firebase (xem hướng dẫn mình gửi kèm).</p>'; return; }
+                rooms = await res.json();
+            } catch (e) {
+                box.innerHTML = '<p class="text-sm" style="color:#94a3b8;">Không kết nối được Firebase.</p>';
+                return;
+            }
+            const now = Date.now();
+            const list = Object.entries(rooms || {})
+                .map(([code, r]) => ({ code: code, ...r }))
+                .filter(r => r.status === 'waiting' && r.createdAt && (now - r.createdAt) < 2 * 60 * 60 * 1000)
+                .sort((a, b) => b.createdAt - a.createdAt);
+            if (list.length === 0) {
+                box.innerHTML = '<p class="text-sm" style="color:#94a3b8;">Chưa có phòng nào đang mở. Bạn bấm "Tạo phòng" để mở phòng đầu tiên nhé.</p>';
+                return;
+            }
+            box.innerHTML = list.map(r => {
+                const count = r.players ? Object.keys(r.players).length : 0;
+                const locked = (r.password || '') !== '';
+                return `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-white/10" style="background-color:#152a4e;">
+                    <div class="min-w-0">
+                        <div class="font-bold text-white text-sm truncate">${r.name || 'Phòng ' + r.code} ${locked ? '<i class="fa-solid fa-lock text-xs text-amber-400"></i>' : ''}</div>
+                        <div class="text-xs mt-0.5" style="color:#94a3b8;">Mã: <b class="text-slate-200 font-mono">${r.code}</b> · Chủ phòng: ${r.hostName || ''} · ${count} người</div>
+                    </div>
+                    <button type="button" onclick="askJoinOpenRoom('${r.code}', ${locked})" class="shrink-0 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-sm">Vào phòng</button>
+                </div>`;
+            }).join('');
+        }
+        function showRtLobbyInit() {
+            if (rtRoom) return;
+            refreshOpenRooms();
+            stopRtLobbyTimer();
+            rtLobbyTimer = setInterval(() => { if (!rtRoom) refreshOpenRooms(); }, 10000);
+        }
+
         let rtQuestions = [];
         let rtCurrentIndex = 0;
         let rtTimerInterval = null;
         let rtPlayers = [];
 
         function startRealtimeExam() {
+            rtMode = 'bot';
+            stopRtLobbyTimer();
+            document.getElementById('btn-rt-leave-playing').classList.add('hidden');
+            document.getElementById('btn-start-exam').classList.remove('hidden');
             // Lấy ngẫu nhiên 5 câu multiple_choice từ ngân hàng đề
             let pool = [];
             Object.values(allExamsData).forEach(arr => {
@@ -3856,8 +4300,7 @@ function toggleExplanation(index) {
                 { name: "Phạm Bảo Ngọc (12A1)", score: 0, isMe: false }
             ];
 
-            document.getElementById('room-status').innerHTML = `<i class="fa-solid fa-fire text-red-500"></i> Đang thi đấu trực tiếp`;
-            document.getElementById('room-status').className = "px-4 py-2 bg-red-50 text-red-600 font-bold rounded-lg text-sm flex items-center gap-2";
+            setRtStatus('playing');
             document.getElementById('rt-exam-waiting').classList.add('hidden');
             document.getElementById('rt-exam-content').classList.remove('hidden');
 
@@ -3871,12 +4314,12 @@ function toggleExplanation(index) {
             ul.innerHTML = '';
             sorted.forEach((p, idx) => {
                 ul.innerHTML += `
-                    <li class="flex items-center justify-between p-3 rounded-xl border ${p.isMe ? 'bg-orange-50 border-orange-200 font-bold' : 'bg-gray-50 border-gray-100'}">
+                    <li class="rt-lb-row ${p.isMe ? 'me' : ''}">
                         <div class="flex items-center gap-2.5 truncate">
                             <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-yellow-400 text-yellow-900' : 'bg-gray-200 text-gray-700'} text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
-                            <span class="text-sm text-navy truncate">${p.name}</span>
+                            <span class="text-sm rt-lb-name truncate">${p.name}</span>
                         </div>
-                        <span class="text-sm font-black text-custom-red shrink-0">${p.score} đ</span>
+                        <span class="text-sm font-black text-red-400 shrink-0">${p.score} đ</span>
                     </li>
                 `;
             });
@@ -3885,15 +4328,28 @@ function toggleExplanation(index) {
         function loadRealtimeQuestion() {
             clearInterval(rtTimerInterval);
             if (rtCurrentIndex >= rtQuestions.length) {
+                clearInterval(rtTimerInterval);
+                if (rtMode === 'room' && rtRoom) {
+                    syncRtMyProgress(true);
+                    document.getElementById('rt-exam-content').innerHTML = `
+                        <div class="flex-1 flex flex-col items-center justify-center text-center py-8">
+                            <i class="fa-solid fa-hourglass-half text-5xl text-amber-400 mb-4"></i>
+                            <h3 class="text-2xl font-black text-white mb-2">Bạn đã làm xong!</h3>
+                            <p class="text-sm mb-6" style="color:#94a3b8;">Đang chờ các bạn khác làm xong để xem bảng xếp hạng chung cuộc...</p>
+                            <button onclick="leaveRtRoom(false)" class="px-6 py-2.5 rounded-xl border border-white/15 text-slate-200 font-bold">Rời phòng</button>
+                        </div>
+                    `;
+                    return;
+                }
                 document.getElementById('rt-exam-content').innerHTML = `
                     <div class="flex-1 flex flex-col items-center justify-center text-center py-8">
                         <i class="fa-solid fa-trophy text-5xl text-yellow-400 mb-4"></i>
-                        <h3 class="text-2xl font-black text-navy mb-2">Kết thúc trận đấu!</h3>
+                        <h3 class="text-2xl font-black text-white mb-2">Kết thúc trận đấu!</h3>
                         <p class="text-gray-500 mb-6">Xem thứ hạng chung cuộc của bạn ở Bảng xếp hạng bên phải.</p>
                         <button onclick="resetRealtimeView()" class="px-6 py-2.5 bg-custom-red text-white font-bold rounded-xl shadow">Đấu trận mới</button>
                     </div>
                 `;
-                document.getElementById('room-status').innerHTML = `<i class="fa-solid fa-check"></i> Đã kết thúc`;
+                setRtStatus('finished');
                 return;
             }
 
@@ -3906,7 +4362,7 @@ function toggleExplanation(index) {
             q.options.forEach((opt, idx) => {
                 const char = String.fromCharCode(65 + idx);
                 optContainer.innerHTML += `
-                    <button onclick="answerRealtimeQuestion('${char}')" class="text-left p-4 border border-gray-200 rounded-xl hover:bg-orange-50 hover:border-orange-300 font-medium transition-all">
+                    <button onclick="answerRealtimeQuestion('${char}')" class="rt-option">
                         ${opt}
                     </button>
                 `;
@@ -3940,7 +4396,14 @@ function toggleExplanation(index) {
                 showToast("Chính xác! +100 điểm");
             }
 
-            // Giả lập điểm các đối thủ cùng phòng
+            if (rtMode === 'room') {
+                rtCurrentIndex++;
+                syncRtMyProgress(false);
+                setTimeout(loadRealtimeQuestion, 600);
+                return;
+            }
+
+            // Giả lập điểm các đối thủ cùng phòng (chế độ đấu với Bot)
             rtPlayers.forEach(p => {
                 if (!p.isMe && Math.random() > 0.35) {
                     p.score += 100;
