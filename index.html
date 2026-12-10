@@ -2882,11 +2882,19 @@ async function syncStreakToCloud() {
                     const res = await fetch(`${FIREBASE_DB_URL}/leaderboard.json`);
                     const data = await res.json();
                     if (data) {
-                        usersArray = Object.values(data).map(u => ({
-                            email: u.email,
-                            name: u.name || 'Học viên ẩn danh',
-                            streak: u.streak || 0
-                        }));
+                        // Chuỗi chỉ còn hiệu lực nếu bạn ấy học hôm nay hoặc hôm qua.
+                        // Ai nghỉ quá 1 ngày là đứt chuỗi -> không tính nữa, dù trên
+                        // Firebase vẫn còn số chuỗi cũ.
+                        const startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0);
+                        const startOfYesterday = new Date(startOfToday); startOfYesterday.setDate(startOfYesterday.getDate() - 1);
+                        usersArray = Object.values(data).map(u => {
+                            const alive = u.updatedAt && new Date(u.updatedAt) >= startOfYesterday;
+                            return {
+                                email: u.email,
+                                name: u.name || 'Học viên ẩn danh',
+                                streak: alive ? (u.streak || 0) : 0
+                            };
+                        });
                     }
                 } catch (e) {
                     console.error("Không tải được Bảng Vàng online:", e);
@@ -2895,20 +2903,27 @@ async function syncStreakToCloud() {
 
             if (usersArray.length === 0) {
                 const usersObj = JSON.parse(localStorage.getItem('yaecute_users')) || {};
+                const todayStr = new Date().toISOString().split('T')[0];
+                const yestStr = new Date(Date.now() - 86400000).toISOString().split('T')[0];
                 for (const email in usersObj) {
+                    const lastDate = usersObj[email].lastExamDate;
+                    const alive = lastDate === todayStr || lastDate === yestStr;
                     usersArray.push({
                         email: email,
                         name: usersObj[email].name || 'Học viên ẩn danh',
-                        streak: usersObj[email].streak || 0
+                        streak: alive ? (usersObj[email].streak || 0) : 0
                     });
                 }
             }
 
-            usersArray.sort((a, b) => b.streak - a.streak);
-            const topUsers = usersArray.slice(0, 5);
+            // Chỉ hiện những bạn còn giữ chuỗi (chuỗi > 0). Ai đứt chuỗi thì mất
+            // khỏi bảng luôn, không hiện với 0 ngày nữa.
+            const activeUsers = usersArray.filter(u => u.streak > 0);
+            activeUsers.sort((a, b) => b.streak - a.streak);
+            const topUsers = activeUsers.slice(0, 5);
             listContainer.innerHTML = '';
 
-            if (topUsers.length === 0 || topUsers.every(u => u.streak === 0)) {
+            if (topUsers.length === 0) {
                 listContainer.innerHTML = '<li class="p-8 text-center text-gray-500">Chưa có ai đạt chuỗi học tập. Hãy là người đầu tiên! 🔥</li>';
                 return;
             }
@@ -3092,7 +3107,9 @@ async function syncStreakToCloud() {
         // --- LOGIC CHUỖI HỌC TẬP ---
         function checkAndUpdateStreakOnLogin() {
             if (!currentUser) return;
-            
+
+            let streakWasReset = false;
+
             if (typeof currentUser.streak === 'undefined') currentUser.streak = 0;
             if (typeof currentUser.lastExamDate === 'undefined') currentUser.lastExamDate = null;
 
@@ -3106,14 +3123,18 @@ async function syncStreakToCloud() {
                 const diffTime = Math.abs(today - lastDate);
                 const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
-                if (diffDays > 1) {
+                if (diffDays > 1 && currentUser.streak > 0) {
                     currentUser.streak = 0;
+                    streakWasReset = true;
                 }
             }
 
             let users = JSON.parse(localStorage.getItem('yaecute_users'));
             users[currentSessionEmail] = currentUser;
             localStorage.setItem('yaecute_users', JSON.stringify(users));
+
+            // Đã đứt chuỗi thì đẩy số 0 lên Bảng Vàng luôn, không để số cũ còn hiện.
+            if (streakWasReset) syncStreakToCloud();
 
             renderStreakUI();
         }
