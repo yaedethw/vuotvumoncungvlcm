@@ -729,12 +729,12 @@
         #view-realtime-exam .rt-lb-name { color: #f8fafc; }
         #view-realtime-exam .rt-room-card { background-color: #152a4e !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; }
         /* === GIAO DIỆN ĐĂNG NHẬP / ĐĂNG KÝ (ĐỎ - TRẮNG) === */
-        #view-auth .auth-watermark { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Ctext x='30' y='150' font-family='Arial' font-size='56' font-weight='900' fill='%23dc2626' fill-opacity='0.05' transform='rotate(-30 140 140)'%3EVLCM%3C/text%3E%3C/svg%3E"); background-size: 280px 280px; pointer-events: none; }
+        #view-auth .auth-watermark { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Ctext x='30' y='150' font-family='Arial' font-size='56' font-weight='900' fill='%231e3a8a' fill-opacity='0.05' transform='rotate(-30 140 140)'%3EVLCM%3C/text%3E%3C/svg%3E"); background-size: 280px 280px; pointer-events: none; }
         #view-auth .auth-input { background-color: #eef2f7; border: 1px solid transparent; color: #1f2937; }
         #view-auth .auth-input::placeholder { color: #9ca3af; }
-        #view-auth .auth-input:focus { background-color: #ffffff; border-color: #dc2626; outline: none; }
-        #view-auth .auth-btn { background-color: #dc2626; }
-        #view-auth .auth-btn:hover { background-color: #b91c1c; }
+        #view-auth .auth-input:focus { background-color: #ffffff; border-color: #1e3a8a; outline: none; }
+        #view-auth .auth-btn { background-color: #1e3a8a; }
+        #view-auth .auth-btn:hover { background-color: #172554; }
     </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden relative">
@@ -800,14 +800,14 @@
     <!-- ================= 1. GIAO DIỆN ĐĂNG NHẬP / ĐĂNG KÝ ================= -->
     <div id="view-auth" class="fixed inset-0 z-50 overflow-y-auto transition-opacity duration-500" style="background-color: #ffffff;">
         <div class="auth-watermark"></div>
-        <div class="relative z-10 min-h-full flex items-center justify-center py-8 px-4">
-            <div class="bg-white w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+        <div class="relative z-10 min-h-screen flex">
+            <div class="w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden">
                 <!-- TRÁI: CHÀO MỪNG + MINH HỌA -->
-                <div class="flex flex-col items-center justify-center text-center px-6 py-10 md:py-14">
-                    <h1 id="auth-welcome-title" class="text-3xl md:text-4xl font-black tracking-wide" style="color: #1e3a8a;">CHÀO MỪNG QUAY LẠI</h1>
+                <div class="flex flex-col items-center justify-center text-center px-6 py-12 md:px-12 md:py-16">
+                    <h1 id="auth-welcome-title" class="text-4xl md:text-5xl font-black tracking-wide" style="color: #1e3a8a;">CHÀO MỪNG QUAY LẠI</h1>
                     <p class="text-gray-600 mt-3 text-sm md:text-base">Hệ thống học tập và luyện thi trực tuyến<br>VLCM</p>
                     </svg>
-                    <svg viewBox="0 0 440 280" class="w-full max-w-md mt-4" fill="none" role="img" aria-label="Minh họa học tập VLCM: bảng công thức, dụng cụ thí nghiệm và hình học">
+                    <svg viewBox="0 0 440 280" class="w-full max-w-lg mt-6" fill="none" role="img" aria-label="Minh họa học tập VLCM: bảng công thức, dụng cụ thí nghiệm và hình học">
                         <defs>
                             <linearGradient id="authBlueGrad" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#2563eb"/>
@@ -872,11 +872,17 @@
                         <text x="30" y="220" font-family="Arial, sans-serif" font-size="20" font-weight="900" fill="#93c5fd">+</text>
                         <text x="408" y="170" font-family="Arial, sans-serif" font-size="20" font-weight="900" fill="#93c5fd">×</text>
                     </svg>
-                    <p class="text-xs text-gray-400 mt-4">Học tập &bull; Luyện thi TSA - HSA - THPT &bull; Thi đấu trực tiếp</p>
+                    <p class="text-sm text-gray-500 mt-6">Học tập &bull; Luyện thi TSA - HSA - THPT &bull; Thi đấu trực tiếp</p>
+                    <div class="mt-8 space-y-3 text-left w-full max-w-sm">
+                        <div class="flex items-center gap-3 text-sm font-semibold text-gray-700"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: #dbeafe;"><i class="fa-solid fa-check text-sm" style="color: #1e3a8a;"></i></span> Luyện thi TSA - HSA - THPT</div>
+                        <div class="flex items-center gap-3 text-sm font-semibold text-gray-700"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: #dbeafe;"><i class="fa-solid fa-bolt text-sm" style="color: #1e3a8a;"></i></span> Thi đấu trực tiếp cùng bạn bè</div>
+                        <div class="flex items-center gap-3 text-sm font-semibold text-gray-700"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: #dbeafe;"><i class="fa-solid fa-trophy text-sm" style="color: #1e3a8a;"></i></span> Bảng vàng &amp; chuỗi ngày học tập</div>
+                    </div>
                 </div>
                 <!-- PHẢI: FORM ĐĂNG NHẬP / ĐĂNG KÝ -->
-                <div class="px-6 py-10 md:px-10 md:py-14 flex flex-col justify-center">
-                    <h2 id="auth-title" class="text-2xl md:text-3xl font-black text-center tracking-wide" style="color: #dc2626;">ĐĂNG NHẬP</h2>
+                <div class="px-6 py-12 md:px-14 md:py-16 flex flex-col justify-center bg-white md:border-l md:border-gray-100">
+                    <div class="w-full max-w-lg mx-auto">
+                    <h2 id="auth-title" class="text-3xl md:text-4xl font-black text-center tracking-wide" style="color: #1e3a8a;">ĐĂNG NHẬP</h2>
                     <p class="text-center text-gray-500 text-sm mt-2">(Hệ thống học tập và luyện thi trực tuyến VLCM)</p>
 
                     <form id="form-login" onsubmit="performLogin(event)" class="block mt-8">
@@ -885,51 +891,50 @@
                         </div>
                         <div class="mb-4">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Tên tài khoản</label>
-                            <input id="login-email" type="email" required class="auth-input w-full px-4 py-3 rounded-lg text-sm" placeholder="Email của bạn">
+                            <input id="login-email" type="email" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="Email của bạn">
                         </div>
                         <div class="mb-3">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Mật khẩu</label>
                             <div class="relative">
-                                <input id="login-password" type="password" required class="auth-input w-full px-4 pr-11 py-3 rounded-lg text-sm" placeholder="Mật khẩu của bạn">
+                                <input id="login-password" type="password" required class="auth-input w-full px-4 pr-11 py-3.5 rounded-lg text-base" placeholder="Mật khẩu của bạn">
                                 <button type="button" onclick="toggleAuthPassword('login-password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center" title="Hiện / ẩn mật khẩu"><i class="fa-regular fa-eye text-gray-400"></i></button>
                             </div>
                         </div>
                         <div class="flex items-center justify-between text-sm mb-5">
-                            <label class="flex items-center gap-2 text-gray-600 cursor-pointer"><input id="auth-remember" type="checkbox" class="w-4 h-4 accent-red-600"> Ghi nhớ đăng nhập</label>
-                            <a href="javascript:void(0)" onclick="forgotAuthPassword()" class="font-bold" style="color: #dc2626;">Quên mật khẩu?</a>
+                            <label class="flex items-center gap-2 text-gray-600 cursor-pointer"><input id="auth-remember" type="checkbox" class="w-4 h-4 accent-blue-800"> Ghi nhớ đăng nhập</label>
+                            <a href="javascript:void(0)" onclick="forgotAuthPassword()" class="font-bold" style="color: #1e3a8a;">Quên mật khẩu?</a>
                         </div>
-                        <button type="submit" class="auth-btn w-full py-3 text-white font-bold rounded-lg shadow-lg transition-all">Đăng nhập</button>
-                        <p class="text-center text-sm text-gray-500 mt-6">Chưa có tài khoản? <a href="javascript:void(0)" onclick="switchAuth('register')" class="font-bold" style="color: #dc2626;">Đăng ký ngay</a></p>
+                        <button type="submit" class="auth-btn w-full py-4 text-base text-white font-bold rounded-lg shadow-lg transition-all">Đăng nhập</button>
+                        <p class="text-center text-sm text-gray-500 mt-6">Chưa có tài khoản? <a href="javascript:void(0)" onclick="switchAuth('register')" class="font-bold" style="color: #1e3a8a;">Đăng ký ngay</a></p>
                     </form>
 
                     <form id="form-register" onsubmit="performRegister(event)" class="hidden mt-8">
                         <div id="register-msg" class="hidden mb-4 p-3 text-sm rounded-lg text-center font-semibold border"></div>
                         <div class="mb-4">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Họ và tên</label>
-                            <input id="reg-name" type="text" required class="auth-input w-full px-4 py-3 rounded-lg text-sm" placeholder="Ví dụ: Trần Văn Huy">
+                            <input id="reg-name" type="text" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="Ví dụ: Trần Văn Huy">
                         </div>
                         <div class="mb-4">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Email</label>
-                            <input id="reg-email" type="email" required class="auth-input w-full px-4 py-3 rounded-lg text-sm" placeholder="email@gmail.com">
+                            <input id="reg-email" type="email" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="email@gmail.com">
                         </div>
                         <div class="mb-5">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Mật khẩu</label>
                             <div class="relative">
-                                <input id="reg-password" type="password" required class="auth-input w-full px-4 pr-11 py-3 rounded-lg text-sm" placeholder="Tạo mật khẩu">
+                                <input id="reg-password" type="password" required class="auth-input w-full px-4 pr-11 py-3.5 rounded-lg text-base" placeholder="Tạo mật khẩu">
                                 <button type="button" onclick="toggleAuthPassword('reg-password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center" title="Hiện / ẩn mật khẩu"><i class="fa-regular fa-eye text-gray-400"></i></button>
                             </div>
                         </div>
-                        <button type="submit" class="auth-btn w-full py-3 text-white font-bold rounded-lg shadow-lg transition-all">Đăng ký</button>
-                        <p class="text-center text-sm text-gray-500 mt-6">Đã có tài khoản? <a href="javascript:void(0)" onclick="switchAuth('login')" class="font-bold" style="color: #dc2626;">Đăng nhập ngay</a></p>
+                        <button type="submit" class="auth-btn w-full py-4 text-base text-white font-bold rounded-lg shadow-lg transition-all">Đăng ký</button>
+                        <p class="text-center text-sm text-gray-500 mt-6">Đã có tài khoản? <a href="javascript:void(0)" onclick="switchAuth('login')" class="font-bold" style="color: #1e3a8a;">Đăng nhập ngay</a></p>
                     </form>
+                    </div>
                 </div>
             </div>
         </div>
         <!-- Nút liên hệ góc phải dưới -->
         <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
             <a href="javascript:void(0)" onclick="showToast('Liên hệ cô để được hỗ trợ nhé!'); return false;" title="Zalo" class="w-11 h-11 rounded-full flex items-center justify-center text-white font-black text-xs shadow-lg" style="background-color: #0068ff;">Zalo</a>
-            <a href="javascript:void(0)" onclick="showToast('Liên hệ cô để được hỗ trợ nhé!'); return false;" title="Messenger" class="w-11 h-11 rounded-full flex items-center justify-center text-white shadow-lg" style="background: linear-gradient(135deg, #a033ff, #ff5280, #ff7a59);"><i class="fa-brands fa-facebook-messenger text-xl"></i></a>
-            <a href="javascript:void(0)" onclick="showToast('Liên hệ cô để được hỗ trợ nhé!'); return false;" title="Facebook" class="w-11 h-11 rounded-full flex items-center justify-center text-white shadow-lg" style="background-color: #1877f2;"><i class="fa-brands fa-facebook-f text-xl"></i></a>
         </div>
     </div>
 
