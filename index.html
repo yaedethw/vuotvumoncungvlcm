@@ -89,11 +89,11 @@
         }
 
         @keyframes fadeSlideIn {
-            from { opacity: 0; transform: translateX(28px); }
+            from { opacity: 0; transform: translateX(36px); }
             to { opacity: 1; transform: translateX(0); }
         }
         .animate-view {
-            animation: fadeSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation: fadeSlideIn 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
 
         /* === ANIMATION MƯỢT CHO MỌI CÚ CLICK TAB (ĐĂNG NHẬP -> TRANG CHỦ) === */
@@ -2713,14 +2713,15 @@ syncStreakToCloud();
                 appView.style.opacity = '0';
                 void appView.offsetWidth;
                 appView.style.opacity = '1';
+                renderExamLists();
+                // Đợi màn chính hiện rõ rồi mới trượt màn trang chủ vào,
+                // không thì hiệu ứng trượt bị màn mờ che mất.
                 setTimeout(() => {
                     authView.classList.add('hidden');
                     authView.style.opacity = '';
                     appView.style.opacity = '';
+                    switchView('home');
                 }, 450);
-
-                renderExamLists();
-                switchView('home');
             } else {
                 document.getElementById('login-error').classList.remove('hidden');
             }
