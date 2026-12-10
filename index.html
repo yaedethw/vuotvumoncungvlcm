@@ -705,6 +705,20 @@
             .dock-btn .dock-label { display: none; }
             .dock-popup { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
         }
+        /* === THƯ VIỆN TÀI LIỆU PDF === */
+        #view-documents .doc-card { background-color: #152a4e !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; }
+        #view-documents .doc-title { color: #f8fafc !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        #view-documents .doc-meta { color: #94a3b8 !important; }
+        #view-documents .doc-input { background-color: #0e1d38 !important; color: #f1f5f9 !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; }
+        #view-documents .doc-input::placeholder { color: #7d8aa3 !important; }
+        #view-documents .doc-cat { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 11px 14px; border-radius: 12px; background-color: #152a4e !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; color: #e2e8f0 !important; font-weight: 700; font-size: 14px; cursor: pointer; transition: background 0.15s; text-align: left; }
+        #view-documents .doc-cat:hover { border-color: rgba(255, 255, 255, 0.3) !important; }
+        #view-documents .doc-cat.active { background: linear-gradient(135deg, #dc2626, #b91c1c) !important; border-color: transparent !important; color: #ffffff !important; }
+        #view-documents .doc-cat .doc-count { font-size: 11px; font-weight: 800; background: rgba(255, 255, 255, 0.16); padding: 2px 8px; border-radius: 9999px; }
+        #view-documents .doc-cover-tsa { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+        #view-documents .doc-cover-hsa { background: linear-gradient(135deg, #059669, #065f46); }
+        #view-documents .doc-cover-thpt { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+        #view-documents .doc-cover-note { background: linear-gradient(135deg, #475569, #1e293b); }
     </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden relative">
@@ -1342,26 +1356,62 @@
                 </div>
 
                 <!-- 2.5 TÀI LIỆU -->
-                <div id="view-documents" class="hidden max-w-5xl mx-auto">
-                    <div class="mb-8">
-                        <h1 class="text-2xl font-extrabold text-navy">Tài liệu học tập & Ghi chú</h1>
-                    </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <div class="lg:col-span-1">
-                            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                                <h3 class="text-lg font-bold text-navy mb-4 border-b border-gray-100 pb-2">Thêm tài liệu</h3>
-                                <form onsubmit="addDocument(event)">
-                                    <div class="mb-4">
-                                        <input id="doc-title" type="text" required class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm" placeholder="Tên tài liệu hoặc link ghi chú...">
-                                    </div>
-                                    <button type="submit" class="w-full py-2.5 bg-navy text-white font-bold rounded-lg shadow-md transition text-sm" style="background-color: #1a365d;">Lưu tài liệu</button>
-                                </form>
-                            </div>
+                <div id="view-documents" class="hidden max-w-6xl mx-auto">
+                    <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                        <div>
+                            <h1 class="text-2xl font-extrabold text-white">TÀI LIỆU</h1>
+                            <p class="text-sm mt-1" style="color: #94a3b8;">Thư viện đề thi PDF &amp; ghi chú của bạn.</p>
                         </div>
-                        <div class="lg:col-span-2">
-                            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 min-h-[400px]">
-                                <h3 class="text-lg font-bold text-navy mb-4 border-b border-gray-100 pb-2">Danh sách tài liệu</h3>
-                                <div id="document-list" class="space-y-4"></div>
+                        <div class="relative w-full md:w-72">
+                            <input id="doc-search" type="text" oninput="renderDocs()" placeholder="Tìm kiếm tài liệu..." class="doc-input w-full pl-4 pr-10 py-2.5 rounded-full text-sm focus:outline-none">
+                            <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2" style="color: #94a3b8;"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col lg:flex-row gap-6 items-start">
+                        <aside class="w-full lg:w-64 shrink-0 space-y-6">
+                            <div>
+                                <h3 class="font-extrabold text-white mb-3">Danh mục</h3>
+                                <div class="space-y-2" id="doc-categories">
+                                    <button type="button" onclick="setDocCategory('all')" data-cat="all" class="doc-cat active">
+                                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-layer-group text-red-400"></i> Tất cả tài liệu</span>
+                                        <span class="doc-count" id="doc-count-all">0</span>
+                                    </button>
+                                    <button type="button" onclick="setDocCategory('TSA')" data-cat="TSA" class="doc-cat">
+                                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-pen text-purple-400"></i> Tài liệu TSA</span>
+                                        <span class="doc-count" id="doc-count-TSA">0</span>
+                                    </button>
+                                    <button type="button" onclick="setDocCategory('HSA')" data-cat="HSA" class="doc-cat">
+                                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-compass-drafting text-emerald-400"></i> Tài liệu HSA</span>
+                                        <span class="doc-count" id="doc-count-HSA">0</span>
+                                    </button>
+                                    <button type="button" onclick="setDocCategory('THPT')" data-cat="THPT" class="doc-cat">
+                                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-graduation-cap text-blue-400"></i> Tài liệu THPT</span>
+                                        <span class="doc-count" id="doc-count-THPT">0</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="doc-card rounded-2xl p-5">
+                                <h3 class="font-bold text-white mb-4">Thêm tài liệu PDF</h3>
+                                <form onsubmit="addDocument(event)" class="space-y-3">
+                                    <input id="doc-title" type="text" required placeholder="Tên tài liệu..." class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
+                                    <select id="doc-category" class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
+                                        <option value="TSA">Tài liệu TSA</option>
+                                        <option value="HSA">Tài liệu HSA</option>
+                                        <option value="THPT">Tài liệu THPT</option>
+                                    </select>
+                                    <input id="doc-link" type="text" required placeholder="Link PDF (Google Drive) hoặc tên file, VD: de-thi.pdf" class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
+                                    <input id="doc-size" type="text" placeholder="Dung lượng, VD: 1.2 MB (không bắt buộc)" class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
+                                    <button type="submit" class="w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg shadow-md transition text-sm">Lưu tài liệu</button>
+                                </form>
+                                <p class="text-xs mt-3 leading-relaxed" style="color: #94a3b8;">Mẹo: để file PDF mở được trên web, bạn copy file PDF vào cùng thư mục với file index.html rồi ghi tên file vào ô link.</p>
+                            </div>
+                        </aside>
+                        <div class="flex-1 w-full min-w-0">
+                            <div id="doc-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+                            <div id="doc-empty" class="hidden text-center py-16">
+                                <div class="text-4xl mb-3">📄</div>
+                                <p class="font-bold text-white">Không tìm thấy tài liệu nào.</p>
+                                <p class="text-sm mt-1" style="color: #94a3b8;">Thử đổi danh mục, từ tìm kiếm khác hoặc thêm tài liệu mới.</p>
                             </div>
                         </div>
                     </div>
@@ -2552,15 +2602,110 @@ async function syncStreakToCloud() {
             showToast("Đã lưu cài đặt!");
         }
 
+        // --- THƯ VIỆN TÀI LIỆU PDF ---
+        let activeDocCategory = 'all';
+
+        function getAllDocs() {
+            const lib = (typeof libraryDocs !== 'undefined' ? libraryDocs : []).map(d => ({ ...d, link: d.file, builtin: true, downloads: getDocDownloads(d.id) }));
+            const mine = (currentUser.documents || []).map(d => ({ ...d, builtin: false, downloads: d.downloads || 0 }));
+            return lib.concat(mine);
+        }
+        function getDocDownloads(id) {
+            try { const m = JSON.parse(localStorage.getItem('vlcm_doc_downloads') || '{}'); return m[id] || 0; } catch (e) { return 0; }
+        }
+        function setDocDownloads(id, n) {
+            try { const m = JSON.parse(localStorage.getItem('vlcm_doc_downloads') || '{}'); m[id] = n; localStorage.setItem('vlcm_doc_downloads', JSON.stringify(m)); } catch (e) {}
+        }
+        function setDocCategory(cat) {
+            activeDocCategory = cat;
+            document.querySelectorAll('#doc-categories .doc-cat').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+            renderDocs();
+        }
+        function normText(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+        function renderDocs() {
+            const grid = document.getElementById('doc-grid');
+            const empty = document.getElementById('doc-empty');
+            if (!grid) return;
+            const searchEl = document.getElementById('doc-search');
+            const q = normText(searchEl ? searchEl.value : '');
+            const all = getAllDocs();
+            const countFor = c => c === 'all' ? all.length : all.filter(d => (d.category || '') === c).length;
+            ['all', 'TSA', 'HSA', 'THPT'].forEach(c => {
+                const el = document.getElementById('doc-count-' + c);
+                if (el) el.textContent = countFor(c);
+            });
+            const list = all.filter(d => (activeDocCategory === 'all' || (d.category || '') === activeDocCategory) && (!q || normText(d.title).includes(q)));
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                if (empty) empty.classList.remove('hidden');
+                return;
+            }
+            if (empty) empty.classList.add('hidden');
+            grid.innerHTML = list.map(doc => {
+                const coverCls = doc.category === 'TSA' ? 'doc-cover-tsa' : doc.category === 'HSA' ? 'doc-cover-hsa' : doc.category === 'THPT' ? 'doc-cover-thpt' : 'doc-cover-note';
+                const code = doc.code || (doc.category ? doc.category : 'GHI CHÚ');
+                const size = doc.size ? `<span>${doc.size}</span>` : '';
+                const date = doc.date ? `<span>${doc.date}</span>` : '';
+                const safeLink = (doc.link || '').replace(/'/g, '%27');
+                const linkBtn = doc.link
+                    ? `<button type="button" onclick="downloadDoc('${doc.id}', '${safeLink}')" class="mt-4 w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg transition-colors text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-download"></i> Tải xuống</button>`
+                    : '';
+                const delBtn = doc.builtin ? '' : `<button type="button" onclick="deleteDocument(${doc.id})" title="Xóa tài liệu" class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-black/30 hover:bg-red-600 text-white flex items-center justify-center transition-colors"><i class="fa-regular fa-trash-can text-sm"></i></button>`;
+                return `
+                <div class="doc-card rounded-2xl overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
+                    <div class="relative h-40 ${coverCls} flex items-center justify-center overflow-hidden shrink-0">
+                        ${delBtn}
+                        <span class="text-white font-black text-2xl tracking-wide opacity-90 px-4 text-center">${code}</span>
+                        <span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-extrabold px-2 py-1 rounded">PDF</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <h3 class="doc-title font-bold text-sm leading-snug">${doc.title}</h3>
+                        <div class="doc-meta flex flex-wrap items-center gap-x-3 gap-y-1 text-xs mt-2">
+                            <span><i class="fa-solid fa-download"></i> <span id="dl-${doc.id}">${doc.downloads}</span> lượt tải</span>
+                            ${size}
+                            ${date}
+                        </div>
+                        ${linkBtn}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function downloadDoc(id, link) {
+            const isBuiltin = (typeof libraryDocs !== 'undefined' ? libraryDocs : []).some(d => d.id === id);
+            if (isBuiltin) {
+                const n = getDocDownloads(id) + 1;
+                setDocDownloads(id, n);
+                const el = document.getElementById('dl-' + id);
+                if (el) el.textContent = n;
+            } else {
+                const doc = (currentUser.documents || []).find(d => String(d.id) === String(id));
+                if (doc) {
+                    doc.downloads = (doc.downloads || 0) + 1;
+                    let users = JSON.parse(localStorage.getItem('yaecute_users'));
+                    users[currentSessionEmail] = currentUser;
+                    localStorage.setItem('yaecute_users', JSON.stringify(users));
+                    const el = document.getElementById('dl-' + id);
+                    if (el) el.textContent = doc.downloads;
+                }
+            }
+            window.open(link, '_blank');
+        }
+
         function addDocument(event) {
             event.preventDefault();
-            const title = document.getElementById('doc-title').value;
-            currentUser.documents.unshift({ id: Date.now(), title: title, date: new Date().toLocaleDateString('vi-VN') });
+            const title = document.getElementById('doc-title').value.trim();
+            const category = document.getElementById('doc-category').value;
+            const link = document.getElementById('doc-link').value.trim();
+            const size = document.getElementById('doc-size').value.trim();
+            if (!currentUser.documents) currentUser.documents = [];
+            currentUser.documents.unshift({ id: Date.now(), title: title, category: category, link: link, size: size, date: new Date().toLocaleDateString('vi-VN'), downloads: 0 });
             let users = JSON.parse(localStorage.getItem('yaecute_users'));
             users[currentSessionEmail] = currentUser;
             localStorage.setItem('yaecute_users', JSON.stringify(users));
             event.target.reset();
-            loadDocuments();
+            renderDocs();
             showToast("Thêm tài liệu thành công!");
         }
 
@@ -2569,26 +2714,11 @@ async function syncStreakToCloud() {
             let users = JSON.parse(localStorage.getItem('yaecute_users'));
             users[currentSessionEmail] = currentUser;
             localStorage.setItem('yaecute_users', JSON.stringify(users));
-            loadDocuments();
+            renderDocs();
         }
 
         function loadDocuments() {
-            const list = document.getElementById('document-list');
-            list.innerHTML = '';
-            if(!currentUser.documents || currentUser.documents.length === 0) {
-                list.innerHTML = '<p class="text-gray-400">Chưa có tài liệu nào.</p>';
-                return;
-            }
-            currentUser.documents.forEach(doc => {
-                list.innerHTML += `
-                    <div class="flex justify-between items-center p-3.5 bg-gray-50 rounded-xl border border-gray-100">
-                        <div>
-                            <div class="font-bold text-sm text-navy">${doc.title}</div>
-                            <div class="text-xs text-gray-500 mt-0.5">${doc.date}</div>
-                        </div>
-                        <button onclick="deleteDocument(${doc.id})" class="text-gray-400 hover:text-red-500 p-2"><i class="fa-regular fa-trash-can"></i></button>
-                    </div>`;
-            });
+            renderDocs();
         }
 
         function showToast(msg) {
