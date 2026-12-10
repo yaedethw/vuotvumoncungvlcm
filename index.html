@@ -513,6 +513,9 @@
         #main-sidebar #practice-submenu {
             border-left-color: rgba(255, 255, 255, 0.16) !important;
         }
+        #main-sidebar #courses-submenu {
+            border-left-color: rgba(255, 255, 255, 0.16) !important;
+        }
         #main-sidebar .border-t {
             border-top-color: rgba(255, 255, 255, 0.1) !important;
         }
@@ -998,9 +1001,31 @@
                         </div>
                     </div>
 
-                    <a href="javascript:void(0)" onclick="switchView('tsa-review')" id="nav-tsa-review" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
-                        <i class="fa-solid fa-book-open-reader w-5 text-center text-rose-500"></i> Tổng ôn TSA
-                    </a>
+                    <!-- NHÓM GỘP: KHÓA HỌC CỦA TÔI (TSA, HSA, THPT) -->
+                    <div>
+                        <button type="button" id="btn-courses-menu" onclick="toggleCoursesMenu()"
+                                class="w-full nav-item flex items-center justify-between px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm cursor-pointer">
+                            <span class="flex items-center gap-3">
+                                <i class="fa-solid fa-book w-5 text-center text-amber-500"></i>
+                                <span>Khóa học của tôi</span>
+                            </span>
+                            <i id="courses-menu-arrow" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform duration-200"></i>
+                        </button>
+
+                        <!-- 3 khóa học sổ xuống -->
+                        <div id="courses-submenu" class="hidden mt-1.5 ml-4 pl-3 border-l-2 border-gray-100 space-y-1">
+                            <a href="javascript:void(0)" onclick="switchView('course-tsa-list')" id="nav-course-tsa-list" class="nav-item flex items-center gap-3 px-3 py-2.5 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
+                                <i class="fa-solid fa-file-pen w-4 text-center text-purple-500"></i> Khóa học TSA
+                            </a>
+                            <a href="javascript:void(0)" onclick="switchView('course-hsa-list')" id="nav-course-hsa-list" class="nav-item flex items-center gap-3 px-3 py-2.5 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
+                                <i class="fa-solid fa-compass-drafting w-4 text-center text-emerald-500"></i> Khóa học HSA
+                            </a>
+                            <a href="javascript:void(0)" onclick="switchView('course-thpt-list')" id="nav-course-thpt-list" class="nav-item flex items-center gap-3 px-3 py-2.5 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
+                                <i class="fa-solid fa-graduation-cap w-4 text-center text-blue-500"></i> Khóa học THPT
+                            </a>
+                        </div>
+                    </div>
+
                     <a href="javascript:void(0)" onclick="switchView('realtime-exam')" id="nav-realtime-exam" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
                         <i class="fa-solid fa-bolt w-5 text-center text-orange-400"></i> Phòng Thực Chiến
                     </a>
@@ -1186,25 +1211,7 @@
                             </div>
                         </div>
                     </div>
-<!-- KHỐI TỔNG ÔN TSA (KIỂU 2 - NỔI BẬT) -->
-                    <div onclick="switchView('tsa-review')" class="mt-8 bg-gradient-to-r from-rose-50 via-white to-purple-50 rounded-2xl p-6 md:p-7 shadow-sm border-2 border-rose-200 hover:border-rose-400 hover:shadow-md active:scale-[0.99] transition-all cursor-pointer flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-                        <div class="flex items-center gap-5">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500 to-purple-600 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
-                                <i class="fa-solid fa-layer-group"></i>
-                            </div>
-                            <div>
-                                <span class="inline-block px-2.5 py-0.5 bg-rose-100 text-rose-700 text-[10px] font-extrabold rounded-full uppercase tracking-wider mb-1.5">
-                                    <i class="fa-solid fa-fire mr-1"></i> LỘ TRÌNH CHUYÊN ĐỀ
-                                </span>
-                                <h4 class="text-xl font-extrabold text-navy leading-tight">Tổng ôn TSA — Lý thuyết & Bài tập theo chuyên đề</h4>
-                                <p class="text-xs md:text-sm text-gray-500 mt-1">Hệ thống hóa kiến thức trọng tâm Tư duy Toán học, Đọc hiểu và Khoa học kèm bài tập thực hành.</p>
-                            </div>
-                        </div>
-                        <button type="button" class="px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl shadow-sm transition-colors text-sm shrink-0 pointer-events-none flex items-center gap-2">
-                            Vào tổng ôn <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-                    <!-- BẢNG VÀNG CHUỖI HỌC TẬP -->
+<!-- BẢNG VÀNG CHUỖI HỌC TẬP -->
                     <div class="mt-12 mb-6 flex justify-between items-end">
                         <div>
                             <h3 class="text-2xl font-extrabold text-navy">Bảng Vàng Nỗ Lực 🏆</h3>
@@ -1218,74 +1225,7 @@
                         </ul>
                     </div>
                 </div>
-<!-- 2.1B TRANG TỔNG ÔN TSA THEO CHUYÊN ĐỀ -->
-                <div id="view-tsa-review" class="hidden max-w-6xl mx-auto pb-20">
-                    <div class="mb-6">
-                        <h2 class="text-2xl font-extrabold text-navy">Tổng ôn TSA theo Chuyên đề</h2>
-                        <p class="text-gray-500 mt-1">Ôn tập lý thuyết cô đọng kết hợp làm bài tập vận dụng từng phần.</p>
-                    </div>
-
-                    <!-- Thanh chuyển Tab 3 mảng TSA -->
-                    <div class="flex flex-wrap gap-2 mb-8 bg-white p-2 rounded-xl shadow-sm border border-gray-100 w-max max-w-full">
-                        <button onclick="filterTSAReview('math')" id="tab-review-math" class="tsa-review-tab px-6 py-2.5 rounded-lg font-bold text-sm bg-rose-50 text-rose-700 transition-colors">
-                            Tư duy Toán học
-                        </button>
-                        <button onclick="filterTSAReview('reading')" id="tab-review-reading" class="tsa-review-tab px-6 py-2.5 rounded-lg font-bold text-sm text-gray-500 hover:bg-gray-50 transition-colors">
-                            Tư duy Đọc hiểu
-                        </button>
-                        <button onclick="filterTSAReview('science')" id="tab-review-science" class="tsa-review-tab px-6 py-2.5 rounded-lg font-bold text-sm text-gray-500 hover:bg-gray-50 transition-colors">
-                            Tư duy Khoa học
-                        </button>
-                    </div>
-
-                    <!-- Danh sách thẻ chuyên đề -->
-                    <div id="tsa-review-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-                </div>
-
-                <!-- MODAL XEM LÝ THUYẾT CHUYÊN ĐỀ -->
-                <div id="modal-tsa-theory" onclick="if(event.target === this) closeTheoryModal()" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-                    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden border border-gray-100 animate-view">
-                        <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-rose-50/60 shrink-0">
-                            <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center">
-                                    <i class="fa-solid fa-book-open"></i>
-                                </div>
-                                <h3 id="theory-modal-title" class="text-lg font-extrabold text-navy">Lý thuyết chuyên đề</h3>
-                            </div>
-                            <button type="button" onclick="closeTheoryModal()" class="w-8 h-8 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-white flex items-center justify-center cursor-pointer">
-                                <i class="fa-solid fa-xmark text-lg"></i>
-                            </button>
-                        </div>
-                        <div id="theory-modal-body" class="p-6 overflow-y-auto text-gray-700 text-sm md:text-base leading-relaxed space-y-3"></div>
-                        <div class="p-4 border-t border-gray-100 bg-gray-50 flex justify-end gap-3 shrink-0">
-                            <button type="button" onclick="closeTheoryModal()" class="px-5 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-xl text-sm cursor-pointer">Đóng</button>
-                        </div>
-                    </div>
-                </div>
-                <!-- MODAL CHỌN BÀI TẬP THEO CHUYÊN ĐỀ -->
-                <div id="modal-tsa-exercises" onclick="if(event.target === this) closeExercisesModal()" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-                    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden border border-gray-100 animate-view">
-                        <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-blue-50/70 shrink-0">
-                            <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-xl bg-navy text-white flex items-center justify-center" style="background-color: #1a365d;">
-                                    <i class="fa-solid fa-list-check"></i>
-                                </div>
-                                <div>
-                                    <h3 id="exercises-modal-title" class="text-lg font-extrabold text-navy leading-tight">Danh sách bài tập</h3>
-                                    <p class="text-xs text-gray-500 mt-0.5">Chọn bài hoặc đề luyện tập bên dưới để bắt đầu làm</p>
-                                </div>
-                            </div>
-                            <button type="button" onclick="closeExercisesModal()" class="w-8 h-8 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-white flex items-center justify-center cursor-pointer">
-                                <i class="fa-solid fa-xmark text-lg"></i>
-                            </button>
-                        </div>
-                        <div id="exercises-modal-body" class="p-5 overflow-y-auto space-y-3 bg-gray-50/50"></div>
-                        <div class="p-4 border-t border-gray-100 bg-white flex justify-end shrink-0">
-                            <button type="button" onclick="closeExercisesModal()" class="px-5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl text-sm cursor-pointer">Đóng</button>
-                        </div>
-                    </div>
-                </div>
-                <!-- 2.2 DANH SÁCH ĐỀ THI LÝ THUYẾT (Solo TSA) -->
+<!-- 2.2 DANH SÁCH ĐỀ THI LÝ THUYẾT (Solo TSA) -->
                 <div id="view-exam-list" class="hidden max-w-6xl mx-auto">
                     <div class="mb-6">
                         <h2 class="text-2xl font-extrabold text-navy">Kỳ thi Đánh giá tư duy TSA</h2>
@@ -1338,6 +1278,31 @@
                         <button onclick="filterTHPT('biology')" id="tab-biology" class="thpt-tab px-6 py-2.5 rounded-lg font-bold text-sm text-gray-500 hover:bg-gray-50 transition-colors">Sinh học</button>
                     </div>
                     <div id="thpt-exam-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+                </div>
+
+                <!-- 2.3B DANH SÁCH KHÓA HỌC TSA -->
+                <div id="view-course-tsa-list" class="hidden max-w-6xl mx-auto">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-extrabold text-navy">Khóa học TSA</h2>
+                        <p class="text-gray-500 mt-1">Các khóa học Đánh giá tư duy TSA của VLCM.</p>
+                    </div>
+                    <div id="course-tsa-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+                </div>
+                <!-- 2.3C DANH SÁCH KHÓA HỌC HSA -->
+                <div id="view-course-hsa-list" class="hidden max-w-6xl mx-auto">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-extrabold text-navy">Khóa học HSA</h2>
+                        <p class="text-gray-500 mt-1">Các khóa học Đánh giá năng lực HSA (ĐHQG Hà Nội) của VLCM.</p>
+                    </div>
+                    <div id="course-hsa-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+                </div>
+                <!-- 2.3D DANH SÁCH KHÓA HỌC THPT -->
+                <div id="view-course-thpt-list" class="hidden max-w-6xl mx-auto">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-extrabold text-navy">Khóa học THPT</h2>
+                        <p class="text-gray-500 mt-1">Các khóa học THPT &amp; ôn thi tốt nghiệp của VLCM.</p>
+                    </div>
+                    <div id="course-thpt-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
                 </div>
 
                 <!-- 2.4 PHÒNG THI TRỰC TIẾP (SOCKET.IO / GIẢ LẬP ĐẤU TRỰC TIẾP) -->
@@ -2242,6 +2207,53 @@ function togglePracticeMenu(forceOpen = false) {
                 arrow.classList.toggle('rotate-180', !isHidden);
             }
         }
+        function toggleCoursesMenu(forceOpen = false) {
+            const submenu = document.getElementById('courses-submenu');
+            const arrow = document.getElementById('courses-menu-arrow');
+            if (!submenu || !arrow) return;
+
+            if (forceOpen) {
+                submenu.classList.remove('hidden');
+                arrow.classList.add('rotate-180');
+            } else {
+                const isHidden = submenu.classList.toggle('hidden');
+                arrow.classList.toggle('rotate-180', !isHidden);
+            }
+        }
+
+        // --- DANH SÁCH KHÓA HỌC (đọc từ coursesMeta trong data.js) ---
+        function renderCourseList(type) {
+            const map = { 'TSA': 'course-tsa-container', 'HSA': 'course-hsa-container', 'THPT': 'course-thpt-container' };
+            const container = document.getElementById(map[type]);
+            if (!container) return;
+            const list = (typeof coursesMeta !== 'undefined' ? coursesMeta : []).filter(c => c.type === type);
+            if (list.length === 0) {
+                container.innerHTML = `<div class="col-span-full bg-white rounded-2xl shadow-sm border border-dashed border-gray-300 p-10 text-center">
+                    <div class="text-4xl mb-3">📚</div>
+                    <p class="font-bold text-navy">Chưa có khóa học nào trong mục này.</p>
+                    <p class="text-sm text-gray-500 mt-1">Khóa học đang được cập nhật, quay lại sau nhé.</p>
+                </div>`;
+                return;
+            }
+            container.innerHTML = list.map(course => `
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 hover:border-blue-300 overflow-hidden flex flex-col hover:shadow-md transition">
+                    <div class="relative h-40 bg-amber-50 flex items-center justify-center overflow-hidden">
+                        <i class="fa-solid fa-book-open text-6xl text-amber-300"></i>
+                        ${course.isVip ? '<div class="absolute top-3 right-3 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow"><i class="fa-solid fa-crown"></i> VIP</div>' : ''}
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 mt-2 leading-snug">${course.title}</h3>
+                        <div class="flex gap-4 mb-6 text-sm text-gray-600 mt-auto">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-regular fa-circle-play"></i></div>
+                                <div><span class="block text-[10px] text-gray-400 uppercase">Bài học</span><span class="font-bold">${course.lessons || 0} bài</span></div>
+                            </div>
+                        </div>
+                        <button onclick="showToast('Khóa học đang được cập nhật nội dung.')" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-lg transition-colors text-sm">Vào học</button>
+                    </div>
+                </div>`).join('');
+        }
+
         function switchView(viewName) {
             document.getElementById('profile-dropdown').classList.add('hidden');
             document.getElementById('view-search-results').classList.add('hidden');
@@ -2255,7 +2267,7 @@ function togglePracticeMenu(forceOpen = false) {
                 backdrop.classList.add('hidden');
             }
 
-            const views = ['view-home', 'view-tsa-review', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-realtime-exam', 'view-documents', 'view-settings', 'view-history'];
+            const views = ['view-home', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-documents', 'view-settings', 'view-history'];
             
             views.forEach(v => {
                 let el = document.getElementById(v);
@@ -2274,11 +2286,24 @@ function togglePracticeMenu(forceOpen = false) {
                 document.getElementById('nav-home').classList.add('active');
                 renderStreakLeaderboard(); 
             }
-             else if (viewName === 'tsa-review') {
-           targetView = document.getElementById('view-tsa-review');
-           targetView.classList.add('block');
-           document.getElementById('nav-tsa-review').classList.add('active');
-           filterTSAReview('math');
+             else if (viewName === 'course-tsa-list') {
+                targetView = document.getElementById('view-course-tsa-list');
+                targetView.classList.add('block');
+                document.getElementById('nav-course-tsa-list').classList.add('active');
+                toggleCoursesMenu(true);
+                renderCourseList('TSA');
+            } else if (viewName === 'course-hsa-list') {
+                targetView = document.getElementById('view-course-hsa-list');
+                targetView.classList.add('block');
+                document.getElementById('nav-course-hsa-list').classList.add('active');
+                toggleCoursesMenu(true);
+                renderCourseList('HSA');
+            } else if (viewName === 'course-thpt-list') {
+                targetView = document.getElementById('view-course-thpt-list');
+                targetView.classList.add('block');
+                document.getElementById('nav-course-thpt-list').classList.add('active');
+                toggleCoursesMenu(true);
+                renderCourseList('THPT');
             } else if (viewName === 'exam-list') {
                 targetView = document.getElementById('view-exam-list');
                 targetView.classList.add('block');
