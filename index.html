@@ -88,12 +88,12 @@
             border-radius: 50%;
         }
 
-        @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateX(28px); }
+            to { opacity: 1; transform: translateX(0); }
         }
         .animate-view {
-            animation: fadeSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation: fadeSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
 
         /* === ANIMATION MƯỢT CHO MỌI CÚ CLICK TAB (ĐĂNG NHẬP -> TRANG CHỦ) === */
@@ -114,6 +114,15 @@
             transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
         }
         #main-sidebar .nav-item:active { transform: scale(0.97); }
+        /* Form đăng nhập / đăng ký: đổi form thì trượt ngang (cũ trượt ra trái,
+           mới trượt vào từ phải) — xem switchAuth */
+        #auth-form-panel { transition: transform 0.18s ease, opacity 0.18s ease; }
+        #auth-form-panel.auth-slide-out { transform: translateX(-32px); opacity: 0; }
+        @keyframes authSlideInRight {
+            from { opacity: 0; transform: translateX(32px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        #auth-form-panel.auth-slide-in { animation: authSlideInRight 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
         /* Nút đăng nhập / đăng ký: bấm xuống nhẹ */
         #view-auth .auth-btn { transition: background-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease; }
         #view-auth .auth-btn:active { transform: scale(0.98); }
@@ -917,7 +926,7 @@
                 </div>
                 <!-- PHẢI: FORM ĐĂNG NHẬP / ĐĂNG KÝ -->
                 <div class="auth-enter-right px-6 py-12 md:px-14 md:py-16 flex flex-col justify-center bg-white md:border-l md:border-gray-100">
-                    <div class="w-full max-w-lg mx-auto">
+                    <div id="auth-form-panel" class="w-full max-w-lg mx-auto">
                     <h2 id="auth-title" class="text-3xl md:text-4xl font-black text-center tracking-wide" style="color: #1e3a8a;">ĐĂNG NHẬP</h2>
                     <p class="text-center text-gray-500 text-sm mt-2">(Hệ thống học tập và luyện thi trực tuyến VLCM)</p>
 
@@ -2392,27 +2401,41 @@ syncStreakToCloud();
             el.classList.add('animate-view');
         }
 
+        let authSwapTimer = null;
         function switchAuth(mode) {
             const formLogin = document.getElementById('form-login');
             const formRegister = document.getElementById('form-register');
             const title = document.getElementById('auth-title');
             const welcome = document.getElementById('auth-welcome-title');
+            const panel = document.getElementById('auth-form-panel');
 
-            if (mode === 'login') {
-                formLogin.classList.replace('hidden', 'block');
-                formRegister.classList.replace('block', 'hidden');
-                if (title) title.textContent = 'ĐĂNG NHẬP';
-                if (welcome) welcome.textContent = 'CHÀO MỪNG QUAY LẠI';
-                replayAnim(formLogin);
+            const doSwap = () => {
+                if (mode === 'login') {
+                    formLogin.classList.replace('hidden', 'block');
+                    formRegister.classList.replace('block', 'hidden');
+                    if (title) title.textContent = 'ĐĂNG NHẬP';
+                    if (welcome) welcome.textContent = 'CHÀO MỪNG QUAY LẠI';
+                } else {
+                    formRegister.classList.replace('hidden', 'block');
+                    formLogin.classList.replace('block', 'hidden');
+                    if (title) title.textContent = 'ĐĂNG KÝ';
+                    if (welcome) welcome.textContent = 'CHÀO MỪNG ĐẾN VỚI VLCM';
+                }
                 replayAnim(welcome);
-            } else {
-                formRegister.classList.replace('hidden', 'block');
-                formLogin.classList.replace('block', 'hidden');
-                if (title) title.textContent = 'ĐĂNG KÝ';
-                if (welcome) welcome.textContent = 'CHÀO MỪNG ĐẾN VỚI VLCM';
-                replayAnim(formRegister);
-                replayAnim(welcome);
-            }
+            };
+
+            // Không có panel thì đổi ngay như cũ; có panel thì trượt 2 nhịp:
+            // form cũ trượt ra trái, rồi form mới trượt vào từ phải.
+            if (!panel) { doSwap(); return; }
+            if (authSwapTimer) clearTimeout(authSwapTimer);
+            panel.classList.remove('auth-slide-in');
+            panel.classList.add('auth-slide-out');
+            authSwapTimer = setTimeout(() => {
+                doSwap();
+                panel.classList.remove('auth-slide-out');
+                panel.classList.add('auth-slide-in');
+                authSwapTimer = null;
+            }, 180);
         }
 
         function toggleAuthPassword(inputId, btn) {
