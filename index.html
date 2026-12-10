@@ -96,6 +96,41 @@
             animation: fadeSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
 
+        /* === ANIMATION MƯỢT CHO MỌI CÚ CLICK TAB (ĐĂNG NHẬP -> TRANG CHỦ) === */
+        /* Màn đăng nhập: 2 bên trượt nhẹ vào khi mở trang */
+        @keyframes authSlideLeft {
+            from { opacity: 0; transform: translateX(-24px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes authSlideRight {
+            from { opacity: 0; transform: translateX(24px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        /* Chỉ chạy khi màn intro vừa mở ra (xem skipIntro) để không bị intro che mất */
+        #view-auth.auth-show .auth-enter-left { animation: authSlideLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        #view-auth.auth-show .auth-enter-right { animation: authSlideRight 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+        /* Tab sidebar: bấm vào có cảm giác nhấn + đổi trạng thái mượt */
+        #main-sidebar .nav-item {
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+        }
+        #main-sidebar .nav-item:active { transform: scale(0.97); }
+        /* Nút đăng nhập / đăng ký: bấm xuống nhẹ */
+        #view-auth .auth-btn { transition: background-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease; }
+        #view-auth .auth-btn:active { transform: scale(0.98); }
+        /* Hộp chọn nhanh trên dock: bật lên nhẹ */
+        @keyframes dockPopupIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(10px) scale(0.96); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+        }
+        .dock-popup { animation: dockPopupIn 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+        /* Màn hình chính mờ dần vào khi đăng nhập xong */
+        #app-container { transition: opacity 0.45s ease; }
+        /* Tôn trọng người dùng bật giảm chuyển động */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-view, .auth-enter-left, .auth-enter-right, .dock-popup { animation: none !important; }
+            .nav-item, .dock-btn, #view-auth .auth-btn, #app-container, #view-auth { transition-duration: 0.01ms !important; }
+        }
+
         /* === CSS CHO TRỢ LÝ GEMINI === */
         .gemini-fab {
             position: fixed;
@@ -804,7 +839,7 @@
         <div class="relative z-10 min-h-screen flex">
             <div class="w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden">
                 <!-- TRÁI: CHÀO MỪNG + MINH HỌA -->
-                <div class="flex flex-col items-center justify-center text-center px-6 py-12 md:px-12 md:py-16">
+                <div class="auth-enter-left flex flex-col items-center justify-center text-center px-6 py-12 md:px-12 md:py-16">
                     <h1 id="auth-welcome-title" class="text-4xl md:text-5xl font-black tracking-wide" style="color: #1e3a8a;">CHÀO MỪNG QUAY LẠI</h1>
                     <p class="text-gray-600 mt-3 text-sm md:text-base">Hệ thống học tập và luyện thi trực tuyến<br>VLCM</p>
                     </svg>
@@ -881,7 +916,7 @@
                     </div>
                 </div>
                 <!-- PHẢI: FORM ĐĂNG NHẬP / ĐĂNG KÝ -->
-                <div class="px-6 py-12 md:px-14 md:py-16 flex flex-col justify-center bg-white md:border-l md:border-gray-100">
+                <div class="auth-enter-right px-6 py-12 md:px-14 md:py-16 flex flex-col justify-center bg-white md:border-l md:border-gray-100">
                     <div class="w-full max-w-lg mx-auto">
                     <h2 id="auth-title" class="text-3xl md:text-4xl font-black text-center tracking-wide" style="color: #1e3a8a;">ĐĂNG NHẬP</h2>
                     <p class="text-center text-gray-500 text-sm mt-2">(Hệ thống học tập và luyện thi trực tuyến VLCM)</p>
@@ -939,7 +974,7 @@
         </div>
         <!-- 1.5 QUÊN MẬT KHẨU (GỬI MÃ VỀ EMAIL) -->
         <div id="modal-forgot-password" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" onclick="if(event.target === this) closeForgotPasswordModal()">
-            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 relative">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 relative animate-view">
                 <button onclick="closeForgotPasswordModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors" title="Đóng">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
@@ -951,14 +986,14 @@
                 <h3 class="text-xl font-black text-center text-gray-800">Quên mật khẩu?</h3>
                 <p class="text-center text-sm text-gray-500 mt-1 mb-6">Mình gửi mã xác nhận về email của bạn, nhập mã rồi đặt mật khẩu mới là xong.</p>
 
-                <div id="fp-step-1">
+                <div id="fp-step-1" class="animate-view">
                     <label class="block text-sm font-bold text-gray-800 mb-2">Email đăng ký tài khoản</label>
                     <input id="fp-email" type="email" class="auth-input w-full px-4 py-3 rounded-lg text-sm" placeholder="Email của bạn">
                     <p id="fp-error-1" class="hidden text-sm font-semibold mt-2" style="color: #dc2626;"></p>
                     <button type="button" onclick="sendForgotPasswordCode()" class="auth-btn w-full py-3 mt-4 text-white font-bold rounded-lg shadow-lg transition-all">Gửi mã về email</button>
                 </div>
 
-                <div id="fp-step-2" class="hidden">
+                <div id="fp-step-2" class="hidden animate-view">
                     <p class="text-sm text-gray-600 mb-3">Mã đã gửi về email <b id="fp-sent-to" class="text-gray-800"></b>. Bạn mở email để lấy mã rồi nhập vào đây nhé (mã có hiệu lực 10 phút).</p>
                     <label class="block text-sm font-bold text-gray-800 mb-2">Mã xác nhận (6 số)</label>
                     <input id="fp-code" type="text" inputmode="numeric" maxlength="6" class="auth-input w-full px-4 py-3 rounded-lg text-sm text-center tracking-[0.3em] font-bold" placeholder="______">
@@ -967,7 +1002,7 @@
                     <p class="text-center text-sm text-gray-500 mt-4">Không nhận được mã? <a href="javascript:void(0)" onclick="sendForgotPasswordCode(true)" class="font-bold" style="color: #1e3a8a;">Gửi lại mã</a></p>
                 </div>
 
-                <div id="fp-step-3" class="hidden">
+                <div id="fp-step-3" class="hidden animate-view">
                     <label class="block text-sm font-bold text-gray-800 mb-2">Mật khẩu mới</label>
                     <div class="relative">
                         <input id="fp-new-password" type="password" class="auth-input w-full px-4 pr-11 py-3 rounded-lg text-sm" placeholder="Nhập mật khẩu mới">
@@ -979,7 +1014,7 @@
                     <button type="button" onclick="resetForgotPassword()" class="auth-btn w-full py-3 mt-4 text-white font-bold rounded-lg shadow-lg transition-all">Đổi mật khẩu</button>
                 </div>
 
-                <div id="fp-step-done" class="hidden text-center">
+                <div id="fp-step-done" class="hidden text-center animate-view">
                     <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-3xl mx-auto mb-4"><i class="fa-solid fa-check"></i></div>
                     <p class="font-bold text-gray-800">Đổi mật khẩu thành công!</p>
                     <p class="text-sm text-gray-500 mt-1">Bạn đăng nhập lại bằng mật khẩu mới nhé.</p>
@@ -1129,7 +1164,7 @@
                         </button>
 
                         <!-- 3 phòng luyện sổ xuống -->
-                        <div id="practice-submenu" class="hidden mt-1.5 ml-4 pl-3 border-l-2 border-gray-100 space-y-1">
+                        <div id="practice-submenu" class="hidden animate-view mt-1.5 ml-4 pl-3 border-l-2 border-gray-100 space-y-1">
                             <a href="javascript:void(0)" onclick="switchView('exam-list')" id="nav-exam-list" class="nav-item flex items-center gap-3 px-3 py-2.5 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
                                 <i class="fa-solid fa-file-pen w-4 text-center text-purple-500"></i> Thư viện Đề thi TSA
                             </a>
@@ -1154,7 +1189,7 @@
                         </button>
 
                         <!-- 3 khóa học sổ xuống -->
-                        <div id="courses-submenu" class="hidden mt-1.5 ml-4 pl-3 border-l-2 border-gray-100 space-y-1">
+                        <div id="courses-submenu" class="hidden animate-view mt-1.5 ml-4 pl-3 border-l-2 border-gray-100 space-y-1">
                             <a href="javascript:void(0)" onclick="switchView('course-tsa-list')" id="nav-course-tsa-list" class="nav-item flex items-center gap-3 px-3 py-2.5 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
                                 <i class="fa-solid fa-file-pen w-4 text-center text-purple-500"></i> Khóa học TSA
                             </a>
@@ -2067,6 +2102,9 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             const intro = document.getElementById('vlcm-intro');
             if (intro && !intro.classList.contains('fade-out')) {
                 intro.classList.add('fade-out');
+                // Intro vừa mở ra thì 2 bên màn đăng nhập trượt nhẹ vào
+                const authView = document.getElementById('view-auth');
+                if (authView) authView.classList.add('auth-show');
                 setTimeout(() => intro.remove(), 600);
             }
         }
@@ -2346,6 +2384,14 @@ syncStreakToCloud();
         }
 
         // --- HỆ THỐNG ĐĂNG NHẬP ---
+        // Chạy lại hiệu ứng mờ + trượt nhẹ cho một phần tử (dùng khi đổi tab/form)
+        function replayAnim(el) {
+            if (!el) return;
+            el.classList.remove('animate-view');
+            void el.offsetWidth;
+            el.classList.add('animate-view');
+        }
+
         function switchAuth(mode) {
             const formLogin = document.getElementById('form-login');
             const formRegister = document.getElementById('form-register');
@@ -2357,11 +2403,15 @@ syncStreakToCloud();
                 formRegister.classList.replace('block', 'hidden');
                 if (title) title.textContent = 'ĐĂNG NHẬP';
                 if (welcome) welcome.textContent = 'CHÀO MỪNG QUAY LẠI';
+                replayAnim(formLogin);
+                replayAnim(welcome);
             } else {
                 formRegister.classList.replace('hidden', 'block');
                 formLogin.classList.replace('block', 'hidden');
                 if (title) title.textContent = 'ĐĂNG KÝ';
                 if (welcome) welcome.textContent = 'CHÀO MỪNG ĐẾN VỚI VLCM';
+                replayAnim(formRegister);
+                replayAnim(welcome);
             }
         }
 
@@ -2632,9 +2682,20 @@ syncStreakToCloud();
                 document.getElementById('display-user-name').textContent = currentUser.name;
                 document.getElementById('display-user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
                 
-                document.getElementById('view-auth').classList.add('hidden');
-                document.getElementById('app-container').classList.replace('hidden', 'flex');
-                
+                // Mờ dần màn đăng nhập rồi mới ẩn, màn chính mờ dần hiện ra
+                const authView = document.getElementById('view-auth');
+                const appView = document.getElementById('app-container');
+                authView.style.opacity = '0';
+                appView.classList.replace('hidden', 'flex');
+                appView.style.opacity = '0';
+                void appView.offsetWidth;
+                appView.style.opacity = '1';
+                setTimeout(() => {
+                    authView.classList.add('hidden');
+                    authView.style.opacity = '';
+                    appView.style.opacity = '';
+                }, 450);
+
                 renderExamLists();
                 switchView('home');
             } else {
@@ -2644,8 +2705,19 @@ syncStreakToCloud();
         function logoutUser(event) {
             event.preventDefault();
             currentSessionEmail = null;
-            document.getElementById('app-container').classList.replace('flex', 'hidden');
-            document.getElementById('view-auth').classList.remove('hidden');
+            // Mờ dần màn chính rồi mới ẩn, màn đăng nhập mờ dần hiện ra
+            const authView = document.getElementById('view-auth');
+            const appView = document.getElementById('app-container');
+            appView.style.opacity = '0';
+            authView.classList.remove('hidden');
+            authView.style.opacity = '0';
+            void authView.offsetWidth;
+            authView.style.opacity = '1';
+            setTimeout(() => {
+                appView.classList.replace('flex', 'hidden');
+                appView.style.opacity = '';
+                authView.style.opacity = '';
+            }, 450);
         }
 
         function toggleDropdown() {
