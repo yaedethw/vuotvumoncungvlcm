@@ -9,6 +9,7 @@
     
     <!-- Thư viện Socket.io Client CDN (An toàn khi chạy trên GitHub Pages) -->
     <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <!-- Thư viện MathJax -->
     <script>
@@ -935,6 +936,56 @@
         <!-- Nút liên hệ góc phải dưới -->
         <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
             <a href="javascript:void(0)" onclick="showToast('Liên hệ cô để được hỗ trợ nhé!'); return false;" title="Zalo" class="w-11 h-11 rounded-full flex items-center justify-center text-white font-black text-xs shadow-lg" style="background-color: #0068ff;">Zalo</a>
+        </div>
+        <!-- 1.5 QUÊN MẬT KHẨU (GỬI MÃ VỀ EMAIL) -->
+        <div id="modal-forgot-password" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" onclick="if(event.target === this) closeForgotPasswordModal()">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 relative">
+                <button onclick="closeForgotPasswordModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors" title="Đóng">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="flex justify-center mb-4">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center text-3xl" style="background-color: #dbeafe; color: #1e3a8a;">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-black text-center text-gray-800">Quên mật khẩu?</h3>
+                <p class="text-center text-sm text-gray-500 mt-1 mb-6">Mình gửi mã xác nhận về email của bạn, nhập mã rồi đặt mật khẩu mới là xong.</p>
+
+                <div id="fp-step-1">
+                    <label class="block text-sm font-bold text-gray-800 mb-2">Email đăng ký tài khoản</label>
+                    <input id="fp-email" type="email" class="auth-input w-full px-4 py-3 rounded-lg text-sm" placeholder="Email của bạn">
+                    <p id="fp-error-1" class="hidden text-sm font-semibold mt-2" style="color: #dc2626;"></p>
+                    <button type="button" onclick="sendForgotPasswordCode()" class="auth-btn w-full py-3 mt-4 text-white font-bold rounded-lg shadow-lg transition-all">Gửi mã về email</button>
+                </div>
+
+                <div id="fp-step-2" class="hidden">
+                    <p class="text-sm text-gray-600 mb-3">Mã đã gửi về email <b id="fp-sent-to" class="text-gray-800"></b>. Bạn mở email để lấy mã rồi nhập vào đây nhé (mã có hiệu lực 10 phút).</p>
+                    <label class="block text-sm font-bold text-gray-800 mb-2">Mã xác nhận (6 số)</label>
+                    <input id="fp-code" type="text" inputmode="numeric" maxlength="6" class="auth-input w-full px-4 py-3 rounded-lg text-sm text-center tracking-[0.3em] font-bold" placeholder="______">
+                    <p id="fp-error-2" class="hidden text-sm font-semibold mt-2" style="color: #dc2626;"></p>
+                    <button type="button" onclick="verifyForgotPasswordCode()" class="auth-btn w-full py-3 mt-4 text-white font-bold rounded-lg shadow-lg transition-all">Xác nhận mã</button>
+                    <p class="text-center text-sm text-gray-500 mt-4">Không nhận được mã? <a href="javascript:void(0)" onclick="sendForgotPasswordCode(true)" class="font-bold" style="color: #1e3a8a;">Gửi lại mã</a></p>
+                </div>
+
+                <div id="fp-step-3" class="hidden">
+                    <label class="block text-sm font-bold text-gray-800 mb-2">Mật khẩu mới</label>
+                    <div class="relative">
+                        <input id="fp-new-password" type="password" class="auth-input w-full px-4 pr-11 py-3 rounded-lg text-sm" placeholder="Nhập mật khẩu mới">
+                        <button type="button" onclick="toggleAuthPassword('fp-new-password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center" title="Hiện / ẩn mật khẩu"><i class="fa-regular fa-eye text-gray-400"></i></button>
+                    </div>
+                    <label class="block text-sm font-bold text-gray-800 mb-2 mt-4">Nhập lại mật khẩu mới</label>
+                    <input id="fp-confirm-password" type="password" class="auth-input w-full px-4 py-3 rounded-lg text-sm" placeholder="Nhập lại mật khẩu mới">
+                    <p id="fp-error-3" class="hidden text-sm font-semibold mt-2" style="color: #dc2626;"></p>
+                    <button type="button" onclick="resetForgotPassword()" class="auth-btn w-full py-3 mt-4 text-white font-bold rounded-lg shadow-lg transition-all">Đổi mật khẩu</button>
+                </div>
+
+                <div id="fp-step-done" class="hidden text-center">
+                    <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-3xl mx-auto mb-4"><i class="fa-solid fa-check"></i></div>
+                    <p class="font-bold text-gray-800">Đổi mật khẩu thành công!</p>
+                    <p class="text-sm text-gray-500 mt-1">Bạn đăng nhập lại bằng mật khẩu mới nhé.</p>
+                    <button type="button" onclick="closeForgotPasswordModal(true)" class="auth-btn w-full py-3 mt-6 text-white font-bold rounded-lg shadow-lg transition-all">Đăng nhập ngay</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -2323,8 +2374,139 @@ syncStreakToCloud();
             if (icon) icon.className = show ? 'fa-regular fa-eye-slash text-gray-400' : 'fa-regular fa-eye text-gray-400';
         }
 
+        // --- QUÊN MẬT KHẨU: GỬI MÃ VỀ EMAIL (EMAILJS) ---
+        // Cô điền 3 giá trị này sau khi tạo tài khoản ở emailjs.com:
+        //   1. SERVICE_ID: Email Services -> Gmail -> Service ID
+        //   2. TEMPLATE_ID: Email Templates -> Template ID
+        //   3. PUBLIC_KEY: Account -> API Keys -> Public Key
+        // Mẫu email (Template) cần có: To Email = {{to_email}}, nội dung có {{to_name}} và {{code}}.
+        const EMAILJS_SERVICE_ID = "YOUR_EMAILJS_SERVICE_ID";
+        const EMAILJS_TEMPLATE_ID = "YOUR_EMAILJS_TEMPLATE_ID";
+        const EMAILJS_PUBLIC_KEY = "YOUR_EMAILJS_PUBLIC_KEY";
+        const EMAILJS_CONFIGURED = EMAILJS_SERVICE_ID !== "YOUR_EMAILJS_SERVICE_ID"
+            && EMAILJS_TEMPLATE_ID !== "YOUR_EMAILJS_TEMPLATE_ID"
+            && EMAILJS_PUBLIC_KEY !== "YOUR_EMAILJS_PUBLIC_KEY";
+
+        let fpEmail = '';
+
         function forgotAuthPassword() {
-            showToast('Bạn quên mật khẩu? Nhắn cho cô để được cấp lại mật khẩu mới nhé!');
+            // Mở hộp thoại quên mật khẩu (3 bước: email -> mã -> mật khẩu mới)
+            fpEmail = '';
+            ['fp-step-1', 'fp-step-2', 'fp-step-3', 'fp-step-done'].forEach((id, i) => {
+                document.getElementById(id).classList.toggle('hidden', i !== 0);
+            });
+            ['fp-error-1', 'fp-error-2', 'fp-error-3'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            const em = document.getElementById('fp-email');
+            if (em) em.value = (document.getElementById('login-email').value || '').trim();
+            const code = document.getElementById('fp-code');
+            if (code) code.value = '';
+            const np = document.getElementById('fp-new-password');
+            if (np) np.value = '';
+            const cp = document.getElementById('fp-confirm-password');
+            if (cp) cp.value = '';
+            const modal = document.getElementById('modal-forgot-password');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeForgotPasswordModal(goLogin) {
+            const modal = document.getElementById('modal-forgot-password');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (goLogin) {
+                switchAuth('login');
+                const em = document.getElementById('login-email');
+                if (em && fpEmail) em.value = fpEmail;
+            }
+        }
+        function fpShowError(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+        function fpSafeKey(email) { return email.replace(/[.#$\[\]]/g, '_'); }
+
+        async function fpFindUser(email) {
+            const safeKey = fpSafeKey(email);
+            const existingUsers = JSON.parse(localStorage.getItem('yaecute_users')) || {};
+            if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`);
+                    const cloudUser = await res.json();
+                    if (cloudUser) return cloudUser;
+                } catch (e) {}
+            }
+            return existingUsers[email] || null;
+        }
+
+        async function sendForgotPasswordCode(isResend) {
+            const emailInput = document.getElementById('fp-email');
+            const email = (isResend ? fpEmail : (emailInput.value || '').trim());
+            const errId = isResend ? 'fp-error-2' : 'fp-error-1';
+            if (!email || !email.includes('@')) { fpShowError(errId, 'Bạn nhập đúng email đã đăng ký nhé.'); return; }
+            if (!EMAILJS_CONFIGURED) {
+                fpShowError(errId, 'Chức năng gửi mã đang chờ cô cài đặt, bạn nhắn cho cô để được cấp lại mật khẩu nhé.');
+                return;
+            }
+            const user = await fpFindUser(email);
+            if (!user) { fpShowError(errId, 'Email này chưa đăng ký tài khoản.'); return; }
+            const code = String(Math.floor(100000 + Math.random() * 900000));
+            const record = { code: code, expiresAt: Date.now() + 10 * 60 * 1000 };
+            try { localStorage.setItem('vlcm_reset_' + fpSafeKey(email), JSON.stringify(record)); } catch (e) {}
+            try {
+                await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                    to_email: email,
+                    to_name: user.name || email,
+                    code: code
+                }, { publicKey: EMAILJS_PUBLIC_KEY });
+            } catch (e) {
+                console.error('Lỗi gửi email:', e);
+                fpShowError(errId, 'Không gửi được email, bạn kiểm tra lại mạng rồi thử lại nhé.');
+                return;
+            }
+            fpEmail = email;
+            document.getElementById('fp-error-1').classList.add('hidden');
+            document.getElementById('fp-sent-to').textContent = email;
+            document.getElementById('fp-step-1').classList.add('hidden');
+            document.getElementById('fp-step-2').classList.remove('hidden');
+            showToast('Đã gửi mã về email của bạn!');
+        }
+
+        function verifyForgotPasswordCode() {
+            const input = (document.getElementById('fp-code').value || '').trim();
+            let record = null;
+            try { record = JSON.parse(localStorage.getItem('vlcm_reset_' + fpSafeKey(fpEmail)) || 'null'); } catch (e) {}
+            if (!record) { fpShowError('fp-error-2', 'Chưa có mã nào được gửi, bạn bấm "Gửi lại mã" nhé.'); return; }
+            if (Date.now() > record.expiresAt) { fpShowError('fp-error-2', 'Mã đã hết hạn (10 phút), bạn bấm "Gửi lại mã" để lấy mã mới nhé.'); return; }
+            if (input !== record.code) { fpShowError('fp-error-2', 'Mã chưa đúng, bạn kiểm tra lại email nhé.'); return; }
+            document.getElementById('fp-error-2').classList.add('hidden');
+            document.getElementById('fp-step-2').classList.add('hidden');
+            document.getElementById('fp-step-3').classList.remove('hidden');
+        }
+
+        async function resetForgotPassword() {
+            const np = document.getElementById('fp-new-password').value;
+            const cp = document.getElementById('fp-confirm-password').value;
+            if (!np || np.length < 3) { fpShowError('fp-error-3', 'Mật khẩu mới ít nhất 3 ký tự nhé.'); return; }
+            if (np !== cp) { fpShowError('fp-error-3', 'Hai ô mật khẩu chưa giống nhau.'); return; }
+            const user = await fpFindUser(fpEmail);
+            if (!user) { fpShowError('fp-error-3', 'Không tìm thấy tài khoản, bạn thử lại từ đầu nhé.'); return; }
+            user.password = np;
+            const safeKey = fpSafeKey(fpEmail);
+            const existingUsers = JSON.parse(localStorage.getItem('yaecute_users')) || {};
+            existingUsers[fpEmail] = user;
+            localStorage.setItem('yaecute_users', JSON.stringify(existingUsers));
+            try { localStorage.removeItem('vlcm_reset_' + safeKey); } catch (e) {}
+            if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                try {
+                    await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(user)
+                    });
+                } catch (e) { console.error('Lỗi lưu mật khẩu mới:', e); }
+            }
+            document.getElementById('fp-step-3').classList.add('hidden');
+            document.getElementById('fp-step-done').classList.remove('hidden');
         }
 
         // Ghi nhớ đăng nhập: điền sẵn email đã lưu
