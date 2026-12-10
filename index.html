@@ -1010,6 +1010,10 @@
                     <a href="javascript:void(0)" onclick="switchView('history')" id="nav-history" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
                         <i class="fa-solid fa-clock-rotate-left w-5 text-center text-gray-400"></i> Lịch sử làm bài
                     </a>
+                    <a href="javascript:void(0)" onclick="openVipCodeModal()" id="nav-vip-code" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
+                        <i class="fa-solid fa-crown w-5 text-center text-amber-500"></i> Nhập mã VIP
+                        <span id="vip-status-badge" class="hidden ml-auto text-[10px] font-bold bg-amber-400 text-amber-900 px-2 py-0.5 rounded-full">VIP</span>
+                    </a>
                 </nav>
 
                 <!-- KHỐI CHUỖI HỌC TẬP (STREAK) -->
@@ -1506,6 +1510,37 @@
         </div>
     </div>
 
+    <!-- ================= 3.5 NHẬP MÃ VIP ================= -->
+    <div id="modal-vip-code" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" onclick="if(event.target === this) closeVipCodeModal()">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 relative">
+            <button onclick="closeVipCodeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors" title="Đóng">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex justify-center mb-4">
+                <div class="w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center text-amber-500 text-3xl">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+            </div>
+            <h2 class="text-2xl font-bold text-center text-gray-800 mb-2">Nhập mã VIP</h2>
+            <p class="text-sm text-gray-500 text-center mb-6">Nhập mã do VLCM cung cấp để mở khóa tất cả 9 phòng luyện VIP (TSA &amp; HSA). Mã dùng chung cho tài khoản này và được lưu trên thiết bị.</p>
+            <div id="vip-code-unlocked-box" class="hidden mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl text-center">
+                <p class="text-amber-700 font-bold"><i class="fa-solid fa-circle-check"></i> Tài khoản của bạn đã là VIP</p>
+                <p class="text-sm text-amber-600 mt-1">Bạn đã có thể vào tất cả các phòng luyện VIP.</p>
+            </div>
+            <div id="vip-code-form">
+                <label class="block text-sm font-bold text-navy mb-2">Mã VIP</label>
+                <input id="vip-code-input" type="text" autocomplete="off" placeholder="VD: VLCMVIP2026"
+                    onkeydown="if(event.key === 'Enter') submitVipCode()"
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-amber-400 focus:bg-white text-sm font-bold tracking-wider uppercase placeholder:normal-case placeholder:font-normal">
+                <p id="vip-code-error" class="hidden mt-3 p-3 bg-red-50 text-red-600 text-sm rounded-lg text-center font-semibold border border-red-200"></p>
+                <button onclick="submitVipCode()" class="w-full py-3 mt-4 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow-lg transition-all">
+                    <i class="fa-solid fa-key"></i> Mở khóa VIP
+                </button>
+            </div>
+            <button onclick="closeVipCodeModal()" class="w-full py-2.5 mt-3 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors">Để sau</button>
+        </div>
+    </div>
+
     <!-- ================= 4. PHÒNG THI SOLO ================= -->
     <div id="view-active-exam" class="hidden fixed inset-0 bg-[#f8f9fa] z-50 flex flex-col">
         <header class="bg-white h-16 border-b border-gray-200 flex items-center justify-between px-6 shrink-0 shadow-sm z-20">
@@ -1868,7 +1903,9 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                                 <div><span class="block text-[10px] text-gray-400 uppercase">Thời gian</span><span class="font-bold">${exam.time} phút</span></div>
                             </div>
                         </div>
-                        <button onclick="openConfirmModal('${exam.id}')" class="w-full ${btnBgClass} text-white font-bold py-2.5 rounded-lg transition-colors text-sm">Bắt đầu thi</button>
+                        ${exam.isVip && !isVipUnlocked()
+                            ? `<button onclick="openVipCodeModal('${exam.id}')" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-lg transition-colors text-sm"><i class="fa-solid fa-lock"></i> Nhập mã để mở khóa</button>`
+                            : `<button onclick="openConfirmModal('${exam.id}')" class="w-full ${btnBgClass} text-white font-bold py-2.5 rounded-lg transition-colors text-sm">Bắt đầu thi</button>`}
                     </div>
                 </div>`;
         }
@@ -2168,6 +2205,7 @@ syncStreakToCloud();
                 if (!currentUser.examHistory) currentUser.examHistory = []; 
                 
                 checkAndUpdateStreakOnLogin();
+                updateVipBadge();
 
                 document.getElementById('display-user-name').textContent = currentUser.name;
                 document.getElementById('display-user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
@@ -2499,6 +2537,8 @@ async function syncStreakToCloud() {
         function openConfirmModal(examId) {
             const examInfo = examsMeta.find(e => e.id === examId);
             if(!examInfo) return alert("Không tìm thấy dữ liệu đề thi!");
+            // Phòng luyện VIP: chưa nhập mã thì mở hộp nhập mã thay vì vào thi
+            if (examInfo.isVip && !isVipUnlocked()) { openVipCodeModal(examId); return; }
 
             const actualCount = (allExamsData[examId] && allExamsData[examId].length > 0) ? allExamsData[examId].length : examInfo.questionsCount;
 
@@ -2521,6 +2561,105 @@ async function syncStreakToCloud() {
         function closeConfirmModal() {
             document.getElementById('modal-confirm').classList.add('hidden');
         }
+
+        // ================= HỆ THỐNG MÃ VIP =================
+        // Cách đổi / thêm mã:
+        //  1) Cách chính (khuyên dùng): vào Firebase Console > Realtime Database
+        //     của project vlcm-study, tạo nhánh vipCodes, thêm mã dạng:
+        //     vipCodes / VLCMVIP2026 / { active: true, label: "Mã VIP lớp 12A1" }
+        //     (Rules cần: "vipCodes": { ".read": true }).
+        //  2) Mã dự phòng khi không có mạng / chưa tạo trên Firebase: sửa
+        //     danh sách VIP_FALLBACK_CODES dưới đây.
+        const VIP_FALLBACK_CODES = ["VLCMVIP2026"];
+        let vipPendingExamId = null;
+
+        function isVipUnlocked() {
+            return localStorage.getItem('vlcm_vip_unlocked') === '1'
+                || !!(currentUser && currentUser.isVip);
+        }
+
+        function updateVipBadge() {
+            const badge = document.getElementById('vip-status-badge');
+            if (badge) badge.classList.toggle('hidden', !isVipUnlocked());
+        }
+
+        function openVipCodeModal(pendingExamId) {
+            vipPendingExamId = pendingExamId || null;
+            const modal = document.getElementById('modal-vip-code');
+            const unlockedBox = document.getElementById('vip-code-unlocked-box');
+            const form = document.getElementById('vip-code-form');
+            const err = document.getElementById('vip-code-error');
+            if (!modal) return;
+            const unlocked = isVipUnlocked();
+            if (unlockedBox) unlockedBox.classList.toggle('hidden', !unlocked);
+            if (form) form.classList.toggle('hidden', unlocked);
+            if (err) err.classList.add('hidden');
+            const input = document.getElementById('vip-code-input');
+            if (input) { input.value = ''; setTimeout(() => input.focus(), 50); }
+            updateVipBadge();
+            modal.classList.remove('hidden');
+        }
+
+        function closeVipCodeModal() {
+            const modal = document.getElementById('modal-vip-code');
+            if (modal) modal.classList.add('hidden');
+            vipPendingExamId = null;
+        }
+
+        async function submitVipCode() {
+            const input = document.getElementById('vip-code-input');
+            const err = document.getElementById('vip-code-error');
+            const code = (input ? input.value : '').trim().toUpperCase();
+            const showError = (msg) => { if (err) { err.textContent = msg; err.classList.remove('hidden'); } };
+            if (!code) { showError('Vui lòng nhập mã VIP.'); return; }
+
+            // 1. Kiểm tra mã trên Firebase (nguồn chính, sửa mã không cần sửa code)
+            let valid = false;
+            if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/vipCodes/${encodeURIComponent(code)}.json`);
+                    const data = await res.json();
+                    if (data && data.active !== false) valid = true;
+                } catch (e) {
+                    console.error("Lỗi kiểm tra mã VIP trên Firebase:", e);
+                }
+            }
+            // 2. Dự phòng: mã cứng trong file (khi mất mạng / chưa tạo mã trên Firebase)
+            if (!valid && VIP_FALLBACK_CODES.includes(code)) valid = true;
+
+            if (!valid) { showError('Mã không đúng hoặc đã hết hạn. Vui lòng kiểm tra lại mã.'); return; }
+
+            const pendingExam = vipPendingExamId;
+            grantVipAccess(code);
+            closeVipCodeModal();
+            if (typeof showToast === 'function') showToast('Mở khóa VIP thành công! Bạn đã có thể vào các phòng luyện VIP.');
+            if (pendingExam) openConfirmModal(pendingExam);
+        }
+
+        function grantVipAccess(code) {
+            localStorage.setItem('vlcm_vip_unlocked', '1');
+            localStorage.setItem('vlcm_vip_code', code || '');
+            if (currentUser) {
+                currentUser.isVip = true;
+                if (currentSessionEmail) {
+                    const users = JSON.parse(localStorage.getItem('yaecute_users')) || {};
+                    users[currentSessionEmail] = currentUser;
+                    localStorage.setItem('yaecute_users', JSON.stringify(users));
+                    if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                        const safeKey = currentSessionEmail.replace(/[.#$\[\]]/g, '_');
+                        fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(currentUser)
+                        }).catch(() => {});
+                    }
+                }
+            }
+            updateVipBadge();
+            if (typeof renderExamLists === 'function') renderExamLists();
+        }
+
+        window.addEventListener('DOMContentLoaded', updateVipBadge);
 // --- HỆ THỐNG KÉO THẢ (DRAG & DROP + CHẠM CHỌN MOBILE) ---
         let currentDragData = null;
         let selectedDragChoice = null;
