@@ -728,6 +728,13 @@
         #view-realtime-exam .rt-lb-row.me { background-color: rgba(249, 115, 22, 0.16); border-color: rgba(251, 146, 60, 0.45); font-weight: 700; }
         #view-realtime-exam .rt-lb-name { color: #f8fafc; }
         #view-realtime-exam .rt-room-card { background-color: #152a4e !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; }
+        /* === GIAO DIỆN ĐĂNG NHẬP / ĐĂNG KÝ (ĐỎ - TRẮNG) === */
+        #view-auth .auth-watermark { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Ctext x='30' y='150' font-family='Arial' font-size='56' font-weight='900' fill='%23dc2626' fill-opacity='0.05' transform='rotate(-30 140 140)'%3EVLCM%3C/text%3E%3C/svg%3E"); background-size: 280px 280px; pointer-events: none; }
+        #view-auth .auth-input { background-color: #eef2f7; border: 1px solid transparent; color: #1f2937; }
+        #view-auth .auth-input::placeholder { color: #9ca3af; }
+        #view-auth .auth-input:focus { background-color: #ffffff; border-color: #dc2626; outline: none; }
+        #view-auth .auth-btn { background-color: #dc2626; }
+        #view-auth .auth-btn:hover { background-color: #b91c1c; }
     </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden relative">
@@ -791,70 +798,122 @@
     </div>
 
     <!-- ================= 1. GIAO DIỆN ĐĂNG NHẬP / ĐĂNG KÝ ================= -->
-    <div id="view-auth" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-100 overflow-y-auto py-10 transition-opacity duration-500">
-        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-red-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
-        <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+    <div id="view-auth" class="fixed inset-0 z-50 overflow-y-auto transition-opacity duration-500" style="background-color: #ffffff;">
+        <div class="auth-watermark"></div>
+        <div class="relative z-10 min-h-full flex items-center justify-center py-8 px-4">
+            <div class="bg-white w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+                <!-- TRÁI: CHÀO MỪNG + MINH HỌA -->
+                <div class="flex flex-col items-center justify-center text-center px-6 py-10 md:py-14">
+                    <h1 id="auth-welcome-title" class="text-3xl md:text-4xl font-black tracking-wide" style="color: #dc2626;">CHÀO MỪNG QUAY LẠI</h1>
+                    <p class="text-gray-600 mt-3 text-sm md:text-base">Hệ thống học tập và luyện thi trực tuyến<br>VLCM</p>
+                    <svg viewBox="0 0 440 280" class="w-full max-w-md mt-4" fill="none" role="img" aria-label="Minh họa học tập VLCM">
+                        <defs>
+                            <linearGradient id="authRedGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#ef4444"/>
+                                <stop offset="100%" stop-color="#b91c1c"/>
+                            </linearGradient>
+                        </defs>
+                        <ellipse cx="220" cy="254" rx="185" ry="14" fill="#fee2e2"/>
+                        <!-- sách -->
+                        <rect x="58" y="236" width="86" height="14" rx="3" fill="#fca5a5"/>
+                        <rect x="64" y="222" width="74" height="14" rx="3" fill="#dc2626"/>
+                        <!-- mũ tốt nghiệp -->
+                        <polygon points="48,196 132,196 90,220" fill="#dc2626"/>
+                        <path d="M72 210 h36 v14 a18 10 0 0 1 -36 0 z" fill="#b91c1c"/>
+                        <line x1="126" y1="198" x2="126" y2="224" stroke="#b91c1c" stroke-width="2"/>
+                        <circle cx="126" cy="228" r="4" fill="#f59e0b"/>
+                        <!-- màn hình máy tính -->
+                        <rect x="150" y="86" width="150" height="102" rx="12" fill="url(#authRedGrad)"/>
+                        <rect x="160" y="96" width="130" height="82" rx="8" fill="#ffffff" opacity="0.14"/>
+                        <text x="225" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#ffffff">VLCM</text>
+                        <text x="225" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#fecaca" letter-spacing="2">SCIENCE &amp; TECHNOLOGY</text>
+                        <rect x="216" y="188" width="18" height="30" fill="#b91c1c"/>
+                        <rect x="186" y="216" width="78" height="9" rx="4" fill="#b91c1c"/>
+                        <!-- cốc bút -->
+                        <rect x="306" y="158" width="34" height="42" rx="4" fill="#ef4444"/>
+                        <rect x="312" y="134" width="5" height="30" rx="2" fill="#f59e0b" transform="rotate(-8 314 149)"/>
+                        <rect x="321" y="132" width="5" height="32" rx="2" fill="#3b82f6"/>
+                        <rect x="330" y="136" width="5" height="28" rx="2" fill="#10b981" transform="rotate(8 332 150)"/>
+                        <!-- hộp quà -->
+                        <rect x="322" y="212" width="66" height="40" rx="5" fill="#dc2626"/>
+                        <rect x="314" y="200" width="82" height="14" rx="5" fill="#b91c1c"/>
+                        <rect x="350" y="200" width="9" height="52" fill="#fca5a5"/>
+                        <circle cx="342" cy="196" r="7" fill="#fca5a5"/>
+                        <circle cx="362" cy="196" r="7" fill="#fca5a5"/>
+                        <!-- thẻ điểm TSA -->
+                        <g transform="rotate(-6 70 130)">
+                            <rect x="28" y="108" width="88" height="48" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+                            <text x="72" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#6b7280">Điểm TSA</text>
+                            <text x="72" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="900" fill="#dc2626">96.18</text>
+                        </g>
+                        <!-- trang trí bay -->
+                        <rect x="120" y="60" width="12" height="12" rx="2" fill="#fca5a5" transform="rotate(15 126 66)"/>
+                        <rect x="330" y="60" width="12" height="12" rx="2" fill="#fca5a5" transform="rotate(-12 336 66)"/>
+                        <circle cx="140" cy="110" r="4" fill="#fca5a5"/>
+                        <circle cx="316" cy="120" r="4" fill="#fca5a5"/>
+                        <polyline points="30,80 40,70 50,80 60,70" stroke="#dc2626" stroke-width="2" fill="none"/>
+                        <polyline points="380,90 390,80 400,90 410,80" stroke="#dc2626" stroke-width="2" fill="none"/>
+                        <text x="30" y="220" font-family="Arial, sans-serif" font-size="20" font-weight="900" fill="#fca5a5">+</text>
+                        <text x="408" y="170" font-family="Arial, sans-serif" font-size="20" font-weight="900" fill="#fca5a5">×</text>
+                    </svg>
+                    <p class="text-xs text-gray-400 mt-4">Học tập &bull; Luyện thi TSA - HSA - THPT &bull; Thi đấu trực tiếp</p>
+                </div>
+                <!-- PHẢI: FORM ĐĂNG NHẬP / ĐĂNG KÝ -->
+                <div class="px-6 py-10 md:px-10 md:py-14 flex flex-col justify-center">
+                    <h2 id="auth-title" class="text-2xl md:text-3xl font-black text-center tracking-wide" style="color: #dc2626;">ĐĂNG NHẬP</h2>
+                    <p class="text-center text-gray-500 text-sm mt-2">(Hệ thống học tập và luyện thi trực tuyến VLCM)</p>
 
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 p-8 relative z-10 border border-gray-100">
-            <div class="flex justify-center items-center mb-8">
-                <img src="https://i.postimg.cc/Gm0gGjnj/Gemini-Generated-Image-gqn1iggqn1iggqn1.png" alt="VLCM Logo" class="h-16 object-contain">
+                    <form id="form-login" onsubmit="performLogin(event)" class="block mt-8">
+                        <div id="login-error" class="hidden mb-4 p-3 bg-red-50 text-red-600 text-sm rounded-lg text-center font-semibold border border-red-200">
+                            Email hoặc mật khẩu không chính xác!
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold text-gray-800 mb-2">Tên tài khoản</label>
+                            <input id="login-email" type="email" required class="auth-input w-full px-4 py-3 rounded-lg text-sm" placeholder="Email của bạn">
+                        </div>
+                        <div class="mb-3">
+                            <label class="block text-sm font-bold text-gray-800 mb-2">Mật khẩu</label>
+                            <div class="relative">
+                                <input id="login-password" type="password" required class="auth-input w-full px-4 pr-11 py-3 rounded-lg text-sm" placeholder="Mật khẩu của bạn">
+                                <button type="button" onclick="toggleAuthPassword('login-password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center" title="Hiện / ẩn mật khẩu"><i class="fa-regular fa-eye text-gray-400"></i></button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm mb-5">
+                            <label class="flex items-center gap-2 text-gray-600 cursor-pointer"><input id="auth-remember" type="checkbox" class="w-4 h-4 accent-red-600"> Ghi nhớ đăng nhập</label>
+                            <a href="javascript:void(0)" onclick="forgotAuthPassword()" class="font-bold" style="color: #dc2626;">Quên mật khẩu?</a>
+                        </div>
+                        <button type="submit" class="auth-btn w-full py-3 text-white font-bold rounded-lg shadow-lg transition-all">Đăng nhập</button>
+                        <p class="text-center text-sm text-gray-500 mt-6">Chưa có tài khoản? <a href="javascript:void(0)" onclick="switchAuth('register')" class="font-bold" style="color: #dc2626;">Đăng ký ngay</a></p>
+                    </form>
+
+                    <form id="form-register" onsubmit="performRegister(event)" class="hidden mt-8">
+                        <div id="register-msg" class="hidden mb-4 p-3 text-sm rounded-lg text-center font-semibold border"></div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold text-gray-800 mb-2">Họ và tên</label>
+                            <input id="reg-name" type="text" required class="auth-input w-full px-4 py-3 rounded-lg text-sm" placeholder="Ví dụ: Trần Văn Huy">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold text-gray-800 mb-2">Email</label>
+                            <input id="reg-email" type="email" required class="auth-input w-full px-4 py-3 rounded-lg text-sm" placeholder="email@gmail.com">
+                        </div>
+                        <div class="mb-5">
+                            <label class="block text-sm font-bold text-gray-800 mb-2">Mật khẩu</label>
+                            <div class="relative">
+                                <input id="reg-password" type="password" required class="auth-input w-full px-4 pr-11 py-3 rounded-lg text-sm" placeholder="Tạo mật khẩu">
+                                <button type="button" onclick="toggleAuthPassword('reg-password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center" title="Hiện / ẩn mật khẩu"><i class="fa-regular fa-eye text-gray-400"></i></button>
+                            </div>
+                        </div>
+                        <button type="submit" class="auth-btn w-full py-3 text-white font-bold rounded-lg shadow-lg transition-all">Đăng ký</button>
+                        <p class="text-center text-sm text-gray-500 mt-6">Đã có tài khoản? <a href="javascript:void(0)" onclick="switchAuth('login')" class="font-bold" style="color: #dc2626;">Đăng nhập ngay</a></p>
+                    </form>
+                </div>
             </div>
-
-            <div class="flex mb-6 bg-gray-50 rounded-lg p-1">
-                <button id="tab-login" onclick="switchAuth('login')" class="flex-1 py-2 text-sm font-bold rounded-md bg-white shadow-sm text-navy transition-all">Đăng nhập</button>
-                <button id="tab-register" onclick="switchAuth('register')" class="flex-1 py-2 text-sm font-bold rounded-md text-gray-400 hover:text-navy transition-all">Đăng ký</button>
-            </div>
-
-            <form id="form-login" onsubmit="performLogin(event)" class="block">
-                <div id="login-error" class="hidden mb-4 p-3 bg-red-50 text-red-600 text-sm rounded-lg text-center font-semibold border border-red-200">
-                    Email hoặc mật khẩu không chính xác!
-                </div>
-                <div class="mb-4">
-                    <label class="block text-sm font-bold text-navy mb-2">Email</label>
-                    <div class="relative">
-                        <i class="fa-regular fa-envelope text-gray-400 absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"></i>
-                        <input id="login-email" type="email" required class="w-full pl-10 pr-3 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-400 focus:bg-white text-sm" placeholder="Nhập email (VD: admin@gmail.com)">
-                    </div>
-                </div>
-                <div class="mb-2">
-                    <label class="block text-sm font-bold text-navy mb-2">Mật khẩu</label>
-                    <div class="relative">
-                        <i class="fa-solid fa-lock text-gray-400 absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"></i>
-                        <input id="login-password" type="password" required class="w-full pl-10 pr-3 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-400 focus:bg-white text-sm" placeholder="Nhập mật khẩu (VD: 123)">
-                    </div>
-                </div>
-                <button type="submit" class="w-full py-3 mt-4 bg-custom-red hover:bg-red-800 text-white font-bold rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5">
-                    Đăng nhập
-                </button>
-            </form>
-
-            <form id="form-register" onsubmit="performRegister(event)" class="hidden">
-                <div id="register-msg" class="hidden mb-4 p-3 text-sm rounded-lg text-center font-semibold border"></div>
-                <div class="mb-4">
-                    <label class="block text-sm font-bold text-navy mb-2">Họ và tên</label>
-                    <div class="relative">
-                        <i class="fa-regular fa-user text-gray-400 absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"></i>
-                        <input id="reg-name" type="text" required class="w-full pl-10 pr-3 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm" placeholder="Ví dụ: Trần Văn Huy">
-                    </div>
-                </div>
-                <div class="mb-4">
-                    <label class="block text-sm font-bold text-navy mb-2">Email</label>
-                    <div class="relative">
-                        <i class="fa-regular fa-envelope text-gray-400 absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"></i>
-                        <input id="reg-email" type="email" required class="w-full pl-10 pr-3 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm" placeholder="email@gmail.com">
-                    </div>
-                </div>
-                <div class="mb-6">
-                    <label class="block text-sm font-bold text-navy mb-2">Mật khẩu</label>
-                    <div class="relative">
-                        <i class="fa-solid fa-lock text-gray-400 absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"></i>
-                        <input id="reg-password" type="password" required class="w-full pl-10 pr-3 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm" placeholder="Tạo mật khẩu">
-                    </div>
-                </div>
-                <button type="submit" class="w-full py-3 bg-navy hover:bg-blue-900 text-white font-bold rounded-xl shadow-lg transition-all" style="background-color: #1a365d;">
-                    Tạo tài khoản mới
-                </button>
-            </form>
+        </div>
+        <!-- Nút liên hệ góc phải dưới -->
+        <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+            <a href="javascript:void(0)" onclick="showToast('Liên hệ cô để được hỗ trợ nhé!'); return false;" title="Zalo" class="w-11 h-11 rounded-full flex items-center justify-center text-white font-black text-xs shadow-lg" style="background-color: #0068ff;">Zalo</a>
+            <a href="javascript:void(0)" onclick="showToast('Liên hệ cô để được hỗ trợ nhé!'); return false;" title="Messenger" class="w-11 h-11 rounded-full flex items-center justify-center text-white shadow-lg" style="background: linear-gradient(135deg, #a033ff, #ff5280, #ff7a59);"><i class="fa-brands fa-facebook-messenger text-xl"></i></a>
+            <a href="javascript:void(0)" onclick="showToast('Liên hệ cô để được hỗ trợ nhé!'); return false;" title="Facebook" class="w-11 h-11 rounded-full flex items-center justify-center text-white shadow-lg" style="background-color: #1877f2;"><i class="fa-brands fa-facebook-f text-xl"></i></a>
         </div>
     </div>
 
@@ -2216,23 +2275,47 @@ syncStreakToCloud();
 
         // --- HỆ THỐNG ĐĂNG NHẬP ---
         function switchAuth(mode) {
-            const tabLogin = document.getElementById('tab-login');
-            const tabRegister = document.getElementById('tab-register');
             const formLogin = document.getElementById('form-login');
             const formRegister = document.getElementById('form-register');
+            const title = document.getElementById('auth-title');
+            const welcome = document.getElementById('auth-welcome-title');
 
             if (mode === 'login') {
-                tabLogin.className = "flex-1 py-2 text-sm font-bold rounded-md bg-white shadow-sm text-navy transition-all";
-                tabRegister.className = "flex-1 py-2 text-sm font-bold rounded-md text-gray-400 hover:text-navy transition-all";
                 formLogin.classList.replace('hidden', 'block');
                 formRegister.classList.replace('block', 'hidden');
+                if (title) title.textContent = 'ĐĂNG NHẬP';
+                if (welcome) welcome.textContent = 'CHÀO MỪNG QUAY LẠI';
             } else {
-                tabRegister.className = "flex-1 py-2 text-sm font-bold rounded-md bg-white shadow-sm text-navy transition-all";
-                tabLogin.className = "flex-1 py-2 text-sm font-bold rounded-md text-gray-400 hover:text-navy transition-all";
                 formRegister.classList.replace('hidden', 'block');
                 formLogin.classList.replace('block', 'hidden');
+                if (title) title.textContent = 'ĐĂNG KÝ';
+                if (welcome) welcome.textContent = 'CHÀO MỪNG ĐẾN VỚI VLCM';
             }
         }
+
+        function toggleAuthPassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            const icon = btn ? btn.querySelector('i') : null;
+            if (icon) icon.className = show ? 'fa-regular fa-eye-slash text-gray-400' : 'fa-regular fa-eye text-gray-400';
+        }
+
+        function forgotAuthPassword() {
+            showToast('Bạn quên mật khẩu? Nhắn cho cô để được cấp lại mật khẩu mới nhé!');
+        }
+
+        // Ghi nhớ đăng nhập: điền sẵn email đã lưu
+        try {
+            const savedEmail = localStorage.getItem('vlcm_remember_email');
+            if (savedEmail) {
+                const em = document.getElementById('login-email');
+                const cb = document.getElementById('auth-remember');
+                if (em) em.value = savedEmail;
+                if (cb) cb.checked = true;
+            }
+        } catch (e) {}
 
         
         async function performRegister(event) {
@@ -2330,6 +2413,11 @@ syncStreakToCloud();
 
             if (userData && userData.password === password) {
                 document.getElementById('login-error').classList.add('hidden');
+                try {
+                    const rememberBox = document.getElementById('auth-remember');
+                    if (rememberBox && rememberBox.checked) localStorage.setItem('vlcm_remember_email', email);
+                    else localStorage.removeItem('vlcm_remember_email');
+                } catch (e) {}
                 currentSessionEmail = email;
                 currentUser = userData;
                 if (!currentUser.examHistory) currentUser.examHistory = []; 
