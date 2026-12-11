@@ -1222,6 +1222,54 @@
 
         body.theme-light #view-settings input { color: #1e293b; }
         body.theme-light #view-settings .theme-option-luxury .text-slate-300 { color: #cbd5e1 !important; }
+
+        /* === TRẠNG THÁI Ô SỐ CÂU KHI LÀM BÀI === */
+        .question-grid-btn {
+            position: relative;
+            border: 1px solid transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .question-grid-btn.is-unanswered { background-color: #f3f4f6; color: #4b5563; }
+        .question-grid-btn.is-unanswered:hover { background-color: #e5e7eb; }
+        .question-grid-btn.is-partial {
+            background-color: #facc15;
+            border-color: #eab308;
+            color: #713f12;
+        }
+        .question-grid-btn.is-partial:hover { background-color: #fde047; }
+        .question-grid-btn.is-complete { background-color: #dc2626; color: #ffffff; }
+        .question-grid-btn.is-complete:hover { background-color: #b91c1c; }
+        .question-grid-btn.is-marked {
+            box-shadow: inset 0 0 0 3px #7c3aed;
+        }
+        .question-grid-btn.is-marked::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 11px;
+            height: 11px;
+            border-radius: 9999px;
+            background-color: #7c3aed;
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(76, 29, 149, 0.45);
+        }
+        .question-legend-marked {
+            position: relative;
+            box-shadow: inset 0 0 0 2px #7c3aed;
+        }
+        .question-legend-marked::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            background-color: #7c3aed;
+            border: 1px solid #ffffff;
+        }
     </style>
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
@@ -2450,11 +2498,14 @@
                     </div>
                 </div>
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex-1 hidden md:flex flex-col overflow-hidden">
-                    <h3 class="font-bold text-gray-800 text-sm text-center mb-4">Danh sách câu hỏi</h3>
-                    <div class="flex justify-center gap-4 text-[10px] text-gray-500 mb-6">
+                    <h3 class="font-bold text-gray-800 text-sm text-center mb-3">Danh sách câu hỏi</h3>
+                    <div class="flex flex-wrap justify-center gap-x-3 gap-y-2 text-[10px] text-gray-500 mb-2">
                         <div class="flex items-center gap-1"><div class="w-3 h-3 bg-gray-100 border border-gray-300 rounded-full"></div> Chưa làm</div>
-                        <div class="flex items-center gap-1"><div class="w-3 h-3 bg-red-600 rounded-full"></div> Đã trả lời</div>
+                        <div class="flex items-center gap-1"><div class="w-3 h-3 bg-yellow-400 border border-yellow-500 rounded-full"></div> Đang làm dở</div>
+                        <div class="flex items-center gap-1"><div class="w-3 h-3 bg-red-600 rounded-full"></div> Đã trả lời đủ</div>
+                        <div class="flex items-center gap-1"><div class="question-legend-marked w-3 h-3 bg-gray-100 border border-gray-300 rounded-full"></div> Đánh dấu làm sau</div>
                     </div>
+                    <p class="text-[11px] text-center text-gray-500 mb-4">Nhấp 2 lần vào ô số câu để đánh dấu hoặc bỏ đánh dấu làm sau.</p>
                     <div class="flex-1 overflow-y-auto pr-2 custom-scrollbar">
                         <div class="grid grid-cols-5 gap-3" id="question-grid"></div>
                     </div>
@@ -2729,7 +2780,8 @@
         let currentUser = null;
         let currentExamId = null;
         let currentExamType = 'TSA'; 
-        let userAnswers = {}; 
+        let userAnswers = {};
+        let markedQuestions = new Set();
         let totalExamTime = 0;
         let currentExamTime = 0;
         let soloTimerInterval;
@@ -4272,8 +4324,9 @@ async function syncStreakToCloud() {
             currentExamId = examId;
             currentExamTime = examInfo.time; 
             totalExamTime = examInfo.time * 60;
-            currentExamType = examInfo.type; 
-            userAnswers = {}; 
+            currentExamType = examInfo.type;
+            userAnswers = {};
+            markedQuestions = new Set();
             
             playLogoBounce(() => {
                 document.getElementById('modal-confirm').classList.remove('hidden');
@@ -4649,9 +4702,10 @@ async function syncStreakToCloud() {
                 
                 const examQuestionsData = allExamsData[currentExamId] || [];
                 
+                markedQuestions = new Set();
                 examQuestionsData.forEach((q, index) => {
-                    let classes = "w-10 h-10 rounded-full text-sm font-bold flex items-center justify-center transition-colors cursor-pointer hover:bg-gray-200 bg-gray-100 text-gray-600";
-                    grid.innerHTML += `<button id="grid-btn-${q.id}" onclick="scrollToQuestion(${index + 1})" class="${classes}">${index + 1}</button>`;
+                    const classes = "question-grid-btn is-unanswered w-10 h-10 rounded-full text-sm font-bold flex items-center justify-center transition-colors cursor-pointer";
+                    grid.innerHTML += `<button type="button" id="grid-btn-${q.id}" onclick="scrollToQuestion(${index + 1})" ondblclick="toggleMarkedQuestion(event, ${q.id}, ${index + 1})" title="Câu ${index + 1}: nhấp để tới câu, nhấp 2 lần để đánh dấu làm sau" aria-label="Câu ${index + 1}" class="${classes}">${index + 1}</button>`;
                 });
 
                 const watermark = document.getElementById('watermark-container');
@@ -4735,17 +4789,73 @@ async function syncStreakToCloud() {
             updateQuestionGridStatus(qId, true);
         }
 
-        function updateQuestionGridStatus(qId, isAnswered) {
-            const btn = document.getElementById(`grid-btn-${qId}`);
-            if(btn) {
-                if (isAnswered) {
-                    btn.classList.remove('bg-gray-100', 'text-gray-600');
-                    btn.classList.add('bg-red-600', 'text-white');
-                } else {
-                    btn.classList.remove('bg-red-600', 'text-white');
-                    btn.classList.add('bg-gray-100', 'text-gray-600');
+        function getQuestionAnswerState(q) {
+            if (!q) return 'unanswered';
+            const answer = userAnswers[q.id];
+
+            if (q.type === 'true_false') {
+                const total = Array.isArray(q.propositions) && q.propositions.length > 0
+                    ? q.propositions.length
+                    : Object.keys(q.correctAnswer || {}).length;
+                if (!answer || typeof answer !== 'object' || total === 0) return 'unanswered';
+                let answered = 0;
+                for (let i = 0; i < total; i++) {
+                    if (answer[i] === 'true' || answer[i] === 'false') answered++;
                 }
+                if (answered === 0) return 'unanswered';
+                return answered < total ? 'partial' : 'complete';
             }
+
+            if (q.type === 'drag_drop') {
+                let total = Array.isArray(q.correctAnswer) ? q.correctAnswer.length : 0;
+                if (total === 0) {
+                    const slotNumbers = [...String(q.content || '').matchAll(/\[(\d+)\]/g)].map(m => parseInt(m[1], 10));
+                    total = slotNumbers.length ? Math.max(...slotNumbers) : 0;
+                }
+                if (!answer || typeof answer !== 'object' || total === 0) return 'unanswered';
+                let answered = 0;
+                for (let i = 0; i < total; i++) {
+                    if (answer[i] !== undefined && answer[i] !== null && String(answer[i]).trim() !== '') answered++;
+                }
+                if (answered === 0) return 'unanswered';
+                return answered < total ? 'partial' : 'complete';
+            }
+
+            if (q.type === 'multiple_select') {
+                return Array.isArray(answer) && answer.length > 0 ? 'complete' : 'unanswered';
+            }
+
+            return typeof answer === 'string' && answer.trim() !== '' ? 'complete' : 'unanswered';
+        }
+
+        function updateQuestionGridStatus(qId) {
+            const btn = document.getElementById(`grid-btn-${qId}`);
+            if (!btn) return;
+            const q = getQuestionById(qId);
+            const state = getQuestionAnswerState(q);
+            const isMarked = markedQuestions.has(qId);
+            btn.classList.remove(
+                'bg-gray-100', 'text-gray-600', 'bg-red-600', 'text-white',
+                'is-unanswered', 'is-partial', 'is-complete', 'is-marked'
+            );
+            btn.classList.add('is-' + state);
+            btn.classList.toggle('is-marked', isMarked);
+            const questionNumber = btn.textContent.trim();
+            const stateLabel = state === 'partial'
+                ? 'đang làm dở, chưa trả lời đủ'
+                : (state === 'complete' ? 'đã trả lời đủ' : 'chưa làm');
+            btn.title = `Câu ${questionNumber}: ${stateLabel}${isMarked ? ', đã đánh dấu làm sau' : ''}. Nhấp 2 lần để ${isMarked ? 'bỏ đánh dấu' : 'đánh dấu làm sau'}.`;
+            btn.setAttribute('aria-label', btn.title);
+        }
+
+        function toggleMarkedQuestion(event, qId, questionNumber) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            if (markedQuestions.has(qId)) markedQuestions.delete(qId);
+            else markedQuestions.add(qId);
+            updateQuestionGridStatus(qId);
         }
 
         let questionScrollAnimId = null;
