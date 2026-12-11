@@ -837,6 +837,15 @@
         #view-realtime-exam .rt-lb-row.me { background-color: rgba(249, 115, 22, 0.16); border-color: rgba(251, 146, 60, 0.45); font-weight: 700; }
         #view-realtime-exam .rt-lb-name { color: #f8fafc; }
         #view-realtime-exam .rt-room-card { background-color: #152a4e !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; }
+        #view-realtime-exam .rt-time-option { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.16); background-color: #0e1d38; color: #cbd5e1; font-size: 14px; font-weight: 800; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s; }
+        #view-realtime-exam .rt-time-option:hover { border-color: rgba(248, 113, 113, 0.65); color: #ffffff; }
+        #view-realtime-exam .rt-time-option.active { background-color: #dc2626; border-color: #f87171; color: #ffffff; box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28); }
+        #view-realtime-exam .rt-time-option:active { transform: scale(0.97); }
+        #view-realtime-exam .rt-option:disabled { cursor: not-allowed; opacity: 0.72; }
+        #view-realtime-exam .rt-option.correct { background-color: rgba(22, 163, 74, 0.28) !important; border-color: #22c55e !important; color: #dcfce7 !important; opacity: 1; }
+        #view-realtime-exam .rt-option.wrong { background-color: rgba(220, 38, 38, 0.3) !important; border-color: #ef4444 !important; color: #fee2e2 !important; opacity: 1; }
+        #view-realtime-exam .rt-timebar-track { height: 6px; border-radius: 9999px; background-color: rgba(255, 255, 255, 0.1); overflow: hidden; }
+        #view-realtime-exam .rt-timebar { height: 100%; width: 100%; border-radius: 9999px; background: linear-gradient(90deg, #f97316, #dc2626); transition: width 0.25s linear; }
         /* === GIAO DIỆN ĐĂNG NHẬP / ĐĂNG KÝ (ĐỎ - TRẮNG) === */
         #view-auth .auth-watermark { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Ctext x='30' y='150' font-family='Arial' font-size='56' font-weight='900' fill='%231e3a8a' fill-opacity='0.05' transform='rotate(-30 140 140)'%3EVLCM%3C/text%3E%3C/svg%3E"); background-size: 280px 280px; pointer-events: none; }
         #view-auth .auth-input { background-color: #eef2f7; border: 1px solid transparent; color: #1f2937; }
@@ -1772,7 +1781,46 @@
                                             <i class="fa-solid fa-stopwatch text-3xl text-red-400"></i>
                                         </div>
                                         <h2 class="text-2xl font-bold text-white">Đấu Trường Tốc Độ!</h2>
-                                        <p class="text-sm mt-1 max-w-lg mx-auto" style="color: #94a3b8;">Tạo phòng, đặt mật khẩu rồi rủ bạn bè vào solo 5 câu trắc nghiệm — đề giống nhau cho mọi người trong phòng.</p>
+                                        <p class="text-sm mt-1 max-w-lg mx-auto" style="color: #94a3b8;">Chọn môn, thời gian và số câu, tạo phòng rồi rủ bạn bè vào solo — đề giống nhau cho mọi người trong phòng.</p>
+                                    </div>
+                                    <div class="rt-room-card rounded-2xl p-5 mb-5">
+                                        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                                            <div>
+                                                <h3 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-gear text-amber-400"></i> Cài đặt trận đấu</h3>
+                                                <p class="text-xs mt-1" style="color: #94a3b8;">Áp dụng khi bạn tạo phòng mới hoặc đấu nhanh với Bot. Nếu vào phòng của bạn bè, trận đấu dùng cài đặt của chủ phòng.</p>
+                                            </div>
+                                            <span class="text-xs font-extrabold px-3 py-1.5 rounded-full bg-red-500/15 text-red-300 border border-red-400/25">Trả lời xong vẫn chờ hết giờ</span>
+                                        </div>
+                                        <div class="grid grid-cols-1 xl:grid-cols-[230px_1fr_190px] gap-5">
+                                            <div>
+                                                <label for="rt-subject" class="block text-sm font-bold text-slate-200 mb-2">Môn học</label>
+                                                <select id="rt-subject" onchange="setRtSubject(this.value)" class="rt-input w-full px-3 py-2.5 rounded-lg text-sm font-bold">
+                                                    <option value="all">Tất cả môn</option>
+                                                    <option value="math">Toán học</option>
+                                                    <option value="science">Khoa học TSA/HSA</option>
+                                                    <option value="language">Đọc hiểu / Ngữ văn</option>
+                                                    <option value="physics">Vật lí</option>
+                                                    <option value="chemistry">Hóa học</option>
+                                                    <option value="biology">Sinh học</option>
+                                                </select>
+                                                <p id="rt-subject-pool-note" class="text-xs mt-1.5" style="color: #94a3b8;"></p>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-bold text-slate-200 mb-2">Thời gian cho mỗi câu</p>
+                                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Thời gian cho mỗi câu">
+                                                    <button type="button" class="rt-time-option active" data-rt-time="15" onclick="setRtQuestionTime(15)">15 giây</button>
+                                                    <button type="button" class="rt-time-option" data-rt-time="30" onclick="setRtQuestionTime(30)">30 giây</button>
+                                                    <button type="button" class="rt-time-option" data-rt-time="60" onclick="setRtQuestionTime(60)">1 phút</button>
+                                                    <button type="button" class="rt-time-option" data-rt-time="90" onclick="setRtQuestionTime(90)">1 phút 30 giây</button>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <label for="rt-question-count" class="block text-sm font-bold text-slate-200 mb-2">Số câu hỏi</label>
+                                                <input id="rt-question-count" type="number" min="1" max="100" step="1" value="5" inputmode="numeric" onchange="saveRtSettingsFromLobby(false)" class="rt-input w-full px-3 py-2.5 rounded-lg text-sm font-bold">
+                                                <p id="rt-question-count-note" class="text-xs mt-1.5" style="color: #94a3b8;">Nhập từ 1 đến 100 câu.</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-xs mt-4 flex items-start gap-2" style="color: #94a3b8;"><i class="fa-solid fa-hourglass-half text-amber-400 mt-0.5"></i><span>Sau khi chọn đáp án, đáp án sẽ bị khóa và hệ thống chỉ chuyển sang câu tiếp theo khi đồng hồ của câu hiện tại chạy hết.</span></p>
                                     </div>
                                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                                         <div class="rt-room-card rounded-2xl p-5">
@@ -1813,7 +1861,8 @@
                                         <button type="button" onclick="copyRtRoomCode()" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold"><i class="fa-regular fa-copy"></i> Sao chép</button>
                                     </div>
                                     <p id="rt-room-name-big" class="font-bold text-slate-200 mt-2"></p>
-                                    <p class="text-sm mt-1" style="color: #94a3b8;">Gửi mã phòng (và mật khẩu nếu có) cho bạn bè để họ vào phòng.</p>
+                                    <p id="rt-room-settings" class="text-sm font-bold mt-2 px-4 py-2 rounded-full border border-white/10" style="color:#fcd34d;background-color:#0e1d38;"></p>
+                                    <p class="text-sm mt-3" style="color: #94a3b8;">Gửi mã phòng (và mật khẩu nếu có) cho bạn bè để họ vào phòng.</p>
                                     <div class="w-full max-w-md mt-6 text-left">
                                         <h3 class="font-bold text-white mb-2">Người chơi trong phòng (<span id="rt-room-count">0</span>)</h3>
                                         <ul id="rt-room-players" class="space-y-2"></ul>
@@ -1828,11 +1877,13 @@
                             </div>
 
                             <div id="rt-exam-content" class="hidden flex-1 flex flex-col">
-                                <div class="flex justify-between items-center mb-4 pb-3 border-b border-gray-100">
+                                <div class="flex justify-between items-center mb-3">
                                     <span id="rt-question-progress" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 bg-orange-100 text-orange-700 rounded-full">Câu 1/5</span>
                                     <span id="rt-question-timer" class="text-sm font-black text-custom-red font-mono">15s</span>
                                 </div>
-                                <div id="rt-live-question-text" class="text-lg font-bold text-navy mb-6 leading-relaxed"></div>
+                                <div class="rt-timebar-track mb-4"><div id="rt-question-timebar" class="rt-timebar"></div></div>
+                                <div id="rt-live-question-text" class="text-lg font-bold text-navy mb-4 leading-relaxed"></div>
+                                <p id="rt-answer-status" class="text-sm font-bold mb-4" style="color:#94a3b8;">Chọn một đáp án. Trả lời xong vẫn phải chờ hết thời gian của câu này.</p>
                                 <div id="rt-live-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-auto"></div>
                             </div>
                         </div>
@@ -4938,15 +4989,147 @@ function toggleExplanation(index) {
         }
 
         // --- PHÒNG THẬT QUA FIREBASE (TẠO PHÒNG + MẬT KHẨU + SOLO) ---
-        let rtRoom = null;          // { code, name, isHost, hostKey, myKey, seed, status, pollTimer, started, showedResults }
+        let rtRoom = null;          // { code, name, isHost, hostKey, myKey, seed, settings, status, pollTimer, started, showedResults }
         let rtMode = 'bot';         // 'bot' | 'room'
         let rtLobbyTimer = null;
+        let rtQuestionAnswered = false;
+        let rtQuestionFinished = false;
+        let rtQuestionDeadline = 0;
+        const RT_QUESTION_TIME_OPTIONS = [15, 30, 60, 90];
+        const RT_SUBJECT_LABELS = {
+            all: 'Tất cả môn',
+            math: 'Toán học',
+            science: 'Khoa học TSA/HSA',
+            language: 'Đọc hiểu / Ngữ văn',
+            physics: 'Vật lí',
+            chemistry: 'Hóa học',
+            biology: 'Sinh học'
+        };
+
+        function normalizeRtSettings(raw) {
+            const source = raw || {};
+            const subject = Object.prototype.hasOwnProperty.call(RT_SUBJECT_LABELS, source.subject) ? source.subject : 'all';
+            const questionTime = RT_QUESTION_TIME_OPTIONS.includes(Number(source.questionTime)) ? Number(source.questionTime) : 15;
+            let questionCount = parseInt(source.questionCount, 10);
+            if (!Number.isFinite(questionCount)) questionCount = 5;
+            questionCount = Math.min(100, Math.max(1, questionCount));
+            return { subject: subject, questionTime: questionTime, questionCount: questionCount };
+        }
+        function rtExamSubject(exam) {
+            const id = String((exam && exam.id) || '').toLowerCase();
+            const category = String((exam && exam.category) || '').toLowerCase();
+            const title = String((exam && exam.title) || '').toLowerCase();
+            if (category === 'math' || id.includes('toan') || title.includes('môn toán') || title.includes('toán thpt')) return 'math';
+            if (category === 'language' || id.includes('_van_') || title.includes('định tính')) return 'language';
+            if (category === 'science' || id.includes('khoahoc')) return 'science';
+            if (id.includes('_ly_') || title.includes('vật lí') || title.includes('vật lý')) return 'physics';
+            if (id.includes('_hoa_') || title.includes('hóa học') || title.includes('hóa 12')) return 'chemistry';
+            if (id.includes('_sinh_') || title.includes('sinh học')) return 'biology';
+            return 'all';
+        }
+        function rtQuestionPool(subject) {
+            const normalizedSubject = normalizeRtSettings({ subject: subject }).subject;
+            const pool = [];
+            const seenExamIds = new Set();
+            (typeof examsMeta !== 'undefined' ? examsMeta : []).forEach(exam => {
+                seenExamIds.add(exam.id);
+                if (normalizedSubject !== 'all' && rtExamSubject(exam) !== normalizedSubject) return;
+                (allExamsData[exam.id] || []).forEach(q => {
+                    if (q.type === 'multiple_choice') pool.push(q);
+                });
+            });
+            Object.entries(allExamsData).forEach(([examId, questions]) => {
+                if (seenExamIds.has(examId)) return;
+                if (normalizedSubject !== 'all' && rtExamSubject({ id: examId }) !== normalizedSubject) return;
+                questions.forEach(q => {
+                    if (q.type === 'multiple_choice') pool.push(q);
+                });
+            });
+            return pool;
+        }
+        function loadRtSettings() {
+            try { return normalizeRtSettings(JSON.parse(localStorage.getItem('vlcm_rt_settings') || '{}')); }
+            catch (e) { return normalizeRtSettings({}); }
+        }
+        let rtSettings = loadRtSettings();
+
+        function formatRtDuration(seconds) {
+            if (seconds < 60) return seconds + ' giây';
+            if (seconds === 60) return '1 phút';
+            if (seconds === 90) return '1 phút 30 giây';
+            return Math.floor(seconds / 60) + ' phút ' + (seconds % 60) + ' giây';
+        }
+        function formatRtClock(seconds) {
+            const total = Math.max(0, Math.ceil(seconds));
+            if (total < 60) return total + 's';
+            return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
+        }
+        function rtSettingsSummary(settings) {
+            const normalized = normalizeRtSettings(settings);
+            return RT_SUBJECT_LABELS[normalized.subject] + ' · ' + normalized.questionCount + ' câu · ' + formatRtDuration(normalized.questionTime) + '/câu · chờ hết giờ mới chuyển câu';
+        }
+        function syncRtSettingsUI() {
+            document.querySelectorAll('[data-rt-time]').forEach(btn => {
+                btn.classList.toggle('active', Number(btn.dataset.rtTime) === rtSettings.questionTime);
+            });
+            const subjectSelect = document.getElementById('rt-subject');
+            if (subjectSelect) subjectSelect.value = rtSettings.subject;
+            const poolSize = rtQuestionPool(rtSettings.subject).length;
+            const maxQuestions = Math.min(100, poolSize);
+            const countInput = document.getElementById('rt-question-count');
+            if (countInput) {
+                countInput.max = maxQuestions;
+                countInput.value = rtSettings.questionCount;
+            }
+            const poolNote = document.getElementById('rt-subject-pool-note');
+            if (poolNote) poolNote.textContent = 'Hiện có ' + poolSize + ' câu trắc nghiệm thuộc môn này.';
+            const countNote = document.getElementById('rt-question-count-note');
+            if (countNote) countNote.textContent = 'Nhập từ 1 đến ' + maxQuestions + ' câu.';
+        }
+        function persistRtSettings() {
+            try { localStorage.setItem('vlcm_rt_settings', JSON.stringify(rtSettings)); } catch (e) {}
+        }
+        function setRtSubject(subject) {
+            const normalized = normalizeRtSettings({ ...rtSettings, subject: subject });
+            const maxQuestions = Math.min(100, rtQuestionPool(normalized.subject).length);
+            if (normalized.questionCount > maxQuestions) {
+                normalized.questionCount = Math.max(1, maxQuestions);
+                showToast('Môn ' + RT_SUBJECT_LABELS[normalized.subject] + ' hiện có ' + maxQuestions + ' câu, mình đã chỉnh số câu xuống ' + normalized.questionCount + '.');
+            }
+            rtSettings = normalized;
+            persistRtSettings();
+            syncRtSettingsUI();
+        }
+        function setRtQuestionTime(seconds) {
+            rtSettings = normalizeRtSettings({ ...rtSettings, questionTime: seconds });
+            persistRtSettings();
+            syncRtSettingsUI();
+        }
+        function saveRtSettingsFromLobby(showError = true) {
+            const subjectSelect = document.getElementById('rt-subject');
+            const subject = subjectSelect ? subjectSelect.value : rtSettings.subject;
+            const countInput = document.getElementById('rt-question-count');
+            const questionCount = countInput ? Number(countInput.value) : rtSettings.questionCount;
+            const poolSize = rtQuestionPool(subject).length;
+            const maxQuestions = Math.min(100, poolSize);
+            if (!Number.isInteger(questionCount) || questionCount < 1 || questionCount > maxQuestions) {
+                if (showError) showToast('Số câu hỏi phải là số nguyên từ 1 đến ' + maxQuestions + ' cho môn ' + RT_SUBJECT_LABELS[normalizeRtSettings({ subject: subject }).subject] + '.');
+                return null;
+            }
+            rtSettings = normalizeRtSettings({ subject: subject, questionTime: rtSettings.questionTime, questionCount: questionCount });
+            persistRtSettings();
+            syncRtSettingsUI();
+            return { ...rtSettings };
+        }
+
         const RT_EXAM_CONTENT_HTML = `
-                <div class="flex justify-between items-center mb-4 pb-3 border-b border-gray-100">
+                <div class="flex justify-between items-center mb-3">
                     <span id="rt-question-progress" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 bg-orange-100 text-orange-700 rounded-full">Câu 1/5</span>
                     <span id="rt-question-timer" class="text-sm font-black text-custom-red font-mono">15s</span>
                 </div>
-                <div id="rt-live-question-text" class="text-lg font-bold text-navy mb-6 leading-relaxed"></div>
+                <div class="rt-timebar-track mb-4"><div id="rt-question-timebar" class="rt-timebar"></div></div>
+                <div id="rt-live-question-text" class="text-lg font-bold text-navy mb-4 leading-relaxed"></div>
+                <p id="rt-answer-status" class="text-sm font-bold mb-4" style="color:#94a3b8;">Chọn một đáp án. Trả lời xong vẫn phải chờ hết thời gian của câu này.</p>
                 <div id="rt-live-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-auto"></div>
             `;
 
@@ -4971,18 +5154,16 @@ function toggleExplanation(index) {
                 return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
             };
         }
-        // Chọn 5 câu trắc nghiệm giống nhau cho mọi người trong phòng (theo seed của phòng)
-        function rtPickQuestions(seed) {
-            let pool = [];
-            Object.values(allExamsData).forEach(arr => {
-                arr.forEach(q => { if (q.type === 'multiple_choice') pool.push(q); });
-            });
+        // Chọn câu trắc nghiệm theo môn + số câu đã cài đặt, giống nhau cho mọi người trong phòng (theo seed)
+        function rtPickQuestions(seed, settings) {
+            const normalized = normalizeRtSettings(settings);
+            const pool = rtQuestionPool(normalized.subject);
             const rand = mulberry32(seed);
             for (let i = pool.length - 1; i > 0; i--) {
                 const j = Math.floor(rand() * (i + 1));
                 [pool[i], pool[j]] = [pool[j], pool[i]];
             }
-            return pool.slice(0, 5);
+            return pool.slice(0, normalized.questionCount);
         }
         function rtMyName() { return (currentUser && currentUser.name) ? currentUser.name : 'Bạn'; }
         function rtMyKey() { return 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -5014,6 +5195,8 @@ function toggleExplanation(index) {
 
         async function createRtRoom(event) {
             event.preventDefault();
+            const settings = saveRtSettingsFromLobby(true);
+            if (!settings) return;
             const name = document.getElementById('rt-room-name').value.trim();
             const password = document.getElementById('rt-room-password').value.trim();
             const code = genRoomCode();
@@ -5021,14 +5204,14 @@ function toggleExplanation(index) {
             const myKey = rtMyKey();
             const room = {
                 name: name, password: password, host: myKey, hostName: rtMyName(),
-                seed: seed, status: 'waiting', createdAt: Date.now(), startedAt: null,
+                seed: seed, settings: settings, status: 'waiting', createdAt: Date.now(), startedAt: null,
                 players: { [myKey]: { name: rtMyName(), score: 0, answered: 0, finished: false, joinedAt: Date.now() } }
             };
             try {
                 const res = await fetch(rtRoomUrl(code), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(room) });
                 if (!res.ok) { showToast('Không tạo được phòng, bạn cần thêm nhánh rooms vào Rules Firebase.'); return; }
             } catch (e) { showToast('Không kết nối được Firebase.'); return; }
-            rtRoom = { code: code, name: name, isHost: true, hostKey: myKey, myKey: myKey, seed: seed, status: 'waiting', started: false, showedResults: false };
+            rtRoom = { code: code, name: name, isHost: true, hostKey: myKey, myKey: myKey, seed: seed, settings: settings, status: 'waiting', started: false, showedResults: false };
             rtMode = 'room';
             enterRtRoomWaiting(room);
             showToast('Đã tạo phòng ' + code + '!');
@@ -5052,7 +5235,7 @@ function toggleExplanation(index) {
                 const res = await fetch(rtRoomUrl(code + '/players/' + myKey), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(player) });
                 if (!res.ok) { showToast('Không vào được phòng, bạn cần thêm nhánh rooms vào Rules Firebase.'); return; }
             } catch (e) { showToast('Không kết nối được Firebase.'); return; }
-            rtRoom = { code: code, name: room.name, isHost: false, hostKey: room.host, myKey: myKey, seed: room.seed, status: 'waiting', started: false, showedResults: false };
+            rtRoom = { code: code, name: room.name, isHost: false, hostKey: room.host, myKey: myKey, seed: room.seed, settings: normalizeRtSettings(room.settings), status: 'waiting', started: false, showedResults: false };
             rtMode = 'room';
             enterRtRoomWaiting(room);
             showToast('Đã vào phòng ' + code + '!');
@@ -5075,6 +5258,9 @@ function toggleExplanation(index) {
             document.getElementById('rt-exam-waiting').classList.remove('hidden');
             document.getElementById('rt-room-code-big').textContent = rtRoom.code;
             document.getElementById('rt-room-name-big').textContent = room.name || rtRoom.name;
+            rtRoom.settings = normalizeRtSettings(room.settings || rtRoom.settings);
+            const roomSettingsEl = document.getElementById('rt-room-settings');
+            if (roomSettingsEl) roomSettingsEl.textContent = 'Cài đặt: ' + rtSettingsSummary(rtRoom.settings);
             document.getElementById('btn-start-exam').classList.add('hidden');
             document.getElementById('btn-rt-leave-playing').classList.add('hidden');
             document.getElementById('btn-rt-host-start').classList.toggle('hidden', !rtRoom.isHost);
@@ -5123,7 +5309,7 @@ function toggleExplanation(index) {
                         <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-yellow-400 text-yellow-900' : 'bg-gray-200 text-gray-700'} text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
                         <span class="text-sm rt-lb-name truncate">${p.name}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''}</span>
                     </div>
-                    <span class="text-sm font-black text-red-400 shrink-0">${p.score} đ · ${p.answered || 0}/5</span>
+                    <span class="text-sm font-black text-red-400 shrink-0">${p.score} đ · ${p.answered || 0}/${rtQuestions.length || normalizeRtSettings(rtRoom && rtRoom.settings).questionCount}</span>
                 </li>`).join('');
         }
 
@@ -5144,6 +5330,9 @@ function toggleExplanation(index) {
             if (!room) { showToast('Phòng đã bị giải tán.'); exitRtRoomToLobby(); return; }
             rtRoom.status = room.status;
             if (room.status === 'waiting') {
+                rtRoom.settings = normalizeRtSettings(room.settings || rtRoom.settings);
+                const roomSettingsEl = document.getElementById('rt-room-settings');
+                if (roomSettingsEl) roomSettingsEl.textContent = 'Cài đặt: ' + rtSettingsSummary(rtRoom.settings);
                 renderRtRoomPlayers(room.players || {});
             } else if (room.status === 'playing') {
                 renderRtRoomLeaderboard(room.players || {});
@@ -5161,8 +5350,13 @@ function toggleExplanation(index) {
         function beginRtRoomDuel(room) {
             rtRoom.started = true;
             rtRoom.startedAt = room.startedAt;
-            rtQuestions = rtPickQuestions(room.seed);
-            rtCurrentIndex = 0;
+            rtRoom.settings = normalizeRtSettings(room.settings || rtRoom.settings);
+            rtSettings = { ...rtRoom.settings };
+            rtQuestions = rtPickQuestions(room.seed, rtSettings);
+            // Đồng bộ theo giờ bắt đầu của chủ phòng để mọi người chuyển câu cùng lúc,
+            // kể cả khi máy của người chơi nhận trạng thái "playing" chậm hơn vài giây.
+            const elapsedMs = rtRoom.startedAt ? Math.max(0, Date.now() - rtRoom.startedAt) : 0;
+            rtCurrentIndex = Math.min(rtQuestions.length, Math.floor(elapsedMs / (rtSettings.questionTime * 1000)));
             rtMode = 'room';
             rtPlayers = [{ name: rtMyName(), score: 0, isMe: true }];
             document.getElementById('rt-exam-waiting').classList.add('hidden');
@@ -5257,6 +5451,7 @@ function toggleExplanation(index) {
             document.getElementById('btn-rt-leave-playing').classList.add('hidden');
             setRtStatus('idle');
             document.getElementById('rt-live-leaderboard').innerHTML = '<li class="text-center text-gray-400 text-sm py-4">Nhấn "Bắt đầu thi đấu" để vào bảng xếp hạng...</li>';
+            syncRtSettingsUI();
             refreshOpenRooms();
         }
 
@@ -5297,6 +5492,7 @@ function toggleExplanation(index) {
                     <div class="min-w-0">
                         <div class="font-bold text-white text-sm truncate">${r.name || 'Phòng ' + r.code} ${locked ? '<i class="fa-solid fa-lock text-xs text-amber-400"></i>' : ''}</div>
                         <div class="text-xs mt-0.5" style="color:#94a3b8;">Mã: <b class="text-slate-200 font-mono">${r.code}</b> · Chủ phòng: ${r.hostName || ''} · ${count} người</div>
+                        <div class="text-xs mt-1 font-bold" style="color:#fcd34d;">${rtSettingsSummary(r.settings)}</div>
                     </div>
                     <button type="button" onclick="askJoinOpenRoom('${r.code}', ${locked})" class="shrink-0 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-sm">Vào phòng</button>
                 </div>`;
@@ -5304,6 +5500,7 @@ function toggleExplanation(index) {
         }
         function showRtLobbyInit() {
             if (rtRoom) return;
+            syncRtSettingsUI();
             refreshOpenRooms();
             stopRtLobbyTimer();
             rtLobbyTimer = setInterval(() => { if (!rtRoom) refreshOpenRooms(); }, 10000);
@@ -5315,18 +5512,19 @@ function toggleExplanation(index) {
         let rtPlayers = [];
 
         function startRealtimeExam() {
+            const settings = saveRtSettingsFromLobby(true);
+            if (!settings) return;
             rtMode = 'bot';
             stopRtLobbyTimer();
             document.getElementById('btn-rt-leave-playing').classList.add('hidden');
             document.getElementById('btn-start-exam').classList.remove('hidden');
-            // Lấy ngẫu nhiên 5 câu multiple_choice từ ngân hàng đề
-            let pool = [];
-            Object.values(allExamsData).forEach(arr => {
-                arr.forEach(q => {
-                    if (q.type === 'multiple_choice') pool.push(q);
-                });
-            });
-            rtQuestions = pool.sort(() => 0.5 - Math.random()).slice(0, 5);
+            // Lấy ngẫu nhiên câu multiple_choice theo môn + số câu đã cài đặt
+            const pool = rtQuestionPool(settings.subject);
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            rtQuestions = pool.slice(0, settings.questionCount);
             rtCurrentIndex = 0;
 
             rtPlayers = [
@@ -5390,15 +5588,22 @@ function toggleExplanation(index) {
             }
 
             const q = rtQuestions[rtCurrentIndex];
+            rtQuestionAnswered = false;
+            rtQuestionFinished = false;
             document.getElementById('rt-question-progress').innerText = `Câu ${rtCurrentIndex + 1}/${rtQuestions.length}`;
             document.getElementById('rt-live-question-text').innerHTML = q.content;
+            const statusEl = document.getElementById('rt-answer-status');
+            if (statusEl) {
+                statusEl.textContent = 'Chọn một đáp án. Trả lời xong vẫn phải chờ hết thời gian của câu này.';
+                statusEl.style.color = '#94a3b8';
+            }
 
             const optContainer = document.getElementById('rt-live-options');
             optContainer.innerHTML = '';
             q.options.forEach((opt, idx) => {
                 const char = String.fromCharCode(65 + idx);
                 optContainer.innerHTML += `
-                    <button onclick="answerRealtimeQuestion('${char}')" class="rt-option">
+                    <button type="button" data-rt-answer="${char}" onclick="answerRealtimeQuestion('${char}')" class="rt-option">
                         ${opt}
                     </button>
                 `;
@@ -5408,58 +5613,84 @@ function toggleExplanation(index) {
                 MathJax.typesetPromise([document.getElementById('rt-exam-content')]).catch(() => {});
             }
 
-            let timeLeft = 15;
-            document.getElementById('rt-question-timer').innerText = `${timeLeft}s`;
-            rtTimerInterval = setInterval(() => {
-                timeLeft--;
+            const durationMs = rtSettings.questionTime * 1000;
+            rtQuestionDeadline = (rtMode === 'room' && rtRoom && rtRoom.startedAt)
+                ? rtRoom.startedAt + ((rtCurrentIndex + 1) * durationMs)
+                : Date.now() + durationMs;
+
+            const updateRtTimer = () => {
+                const remainingMs = rtQuestionDeadline - Date.now();
                 const timerEl = document.getElementById('rt-question-timer');
-                if (timerEl) timerEl.innerText = `${timeLeft}s`;
-                if (timeLeft <= 0) {
-                    clearInterval(rtTimerInterval);
-                    answerRealtimeQuestion(null);
-                }
-            }, 1000);
+                const timebarEl = document.getElementById('rt-question-timebar');
+                if (timerEl) timerEl.innerText = formatRtClock(remainingMs / 1000);
+                if (timebarEl) timebarEl.style.width = Math.max(0, Math.min(100, (remainingMs / durationMs) * 100)) + '%';
+                if (remainingMs <= 0) finishRealtimeQuestion();
+            };
+            updateRtTimer();
+            if (!rtQuestionFinished) rtTimerInterval = setInterval(updateRtTimer, 250);
         }
 
         function answerRealtimeQuestion(selectedChar) {
-            clearInterval(rtTimerInterval);
+            if (rtQuestionAnswered || rtQuestionFinished) return;
             const q = rtQuestions[rtCurrentIndex];
+            if (!q || !selectedChar) return;
 
-            // Tính điểm người chơi
+            rtQuestionAnswered = true;
+            const isCorrect = selectedChar === q.correctAnswer;
             const me = rtPlayers.find(p => p.isMe);
-            if (selectedChar && selectedChar === q.correctAnswer) {
-                me.score += 100;
-                showToast("Chính xác! +100 điểm");
-            }
+            if (me && isCorrect) me.score += 100;
 
-            if (rtMode === 'room') {
-                rtCurrentIndex++;
-                syncRtMyProgress(false);
-                setTimeout(loadRealtimeQuestion, 600);
-                return;
-            }
-
-            // Giả lập điểm các đối thủ cùng phòng (chế độ đấu với Bot)
-            rtPlayers.forEach(p => {
-                if (!p.isMe && Math.random() > 0.35) {
-                    p.score += 100;
-                }
+            document.querySelectorAll('[data-rt-answer]').forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.rtAnswer === q.correctAnswer) btn.classList.add('correct');
+                if (btn.dataset.rtAnswer === selectedChar && !isCorrect) btn.classList.add('wrong');
             });
 
-            renderRealtimeLeaderboard();
+            const statusEl = document.getElementById('rt-answer-status');
+            if (statusEl) {
+                statusEl.textContent = isCorrect
+                    ? 'Chính xác! +100 điểm. Đang chờ hết thời gian của câu này để chuyển câu tiếp theo...'
+                    : 'Chưa đúng. Đáp án đúng là ' + q.correctAnswer + '. Đang chờ hết thời gian của câu này để chuyển câu tiếp theo...';
+                statusEl.style.color = isCorrect ? '#4ade80' : '#f87171';
+            }
+            if (isCorrect) showToast('Chính xác! +100 điểm');
+            // Không dừng đồng hồ và không chuyển câu ở đây: finishRealtimeQuestion()
+            // chỉ được gọi khi đồng hồ của câu hiện tại chạy hết.
+        }
+
+        function finishRealtimeQuestion() {
+            if (rtQuestionFinished || rtCurrentIndex >= rtQuestions.length) return;
+            rtQuestionFinished = true;
+            clearInterval(rtTimerInterval);
+
+            if (!rtQuestionAnswered) {
+                const q = rtQuestions[rtCurrentIndex];
+                document.querySelectorAll('[data-rt-answer]').forEach(btn => {
+                    btn.disabled = true;
+                    if (q && btn.dataset.rtAnswer === q.correctAnswer) btn.classList.add('correct');
+                });
+                const statusEl = document.getElementById('rt-answer-status');
+                if (statusEl && q) {
+                    statusEl.textContent = 'Hết thời gian! Đáp án đúng là ' + q.correctAnswer + '.';
+                    statusEl.style.color = '#fbbf24';
+                }
+            }
+
             rtCurrentIndex++;
-            setTimeout(loadRealtimeQuestion, 600);
+            if (rtMode === 'room') {
+                syncRtMyProgress(rtCurrentIndex >= rtQuestions.length);
+            } else {
+                // Bot chỉ cập nhật điểm khi câu hỏi kết thúc, giống người chơi phải chờ hết giờ.
+                rtPlayers.forEach(p => {
+                    if (!p.isMe && Math.random() > 0.35) p.score += 100;
+                });
+                renderRealtimeLeaderboard();
+            }
+            loadRealtimeQuestion();
         }
 
         function resetRealtimeView() {
-            document.getElementById('rt-exam-content').innerHTML = `
-                <div class="flex justify-between items-center mb-4 pb-3 border-b border-gray-100">
-                    <span id="rt-question-progress" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 bg-orange-100 text-orange-700 rounded-full">Câu 1/5</span>
-                    <span id="rt-question-timer" class="text-sm font-black text-custom-red font-mono">15s</span>
-                </div>
-                <div id="rt-live-question-text" class="text-lg font-bold text-navy mb-6 leading-relaxed"></div>
-                <div id="rt-live-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-auto"></div>
-            `;
+            document.getElementById('rt-exam-content').innerHTML = RT_EXAM_CONTENT_HTML;
             startRealtimeExam();
         }
 
