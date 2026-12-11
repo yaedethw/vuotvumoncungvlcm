@@ -2710,6 +2710,12 @@
                     <input id="input-countdown-date" type="date"
                            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-medium text-gray-800">
                 </div>
+                <div>
+                    <label for="input-countdown-time" class="block text-xs font-bold text-gray-600 uppercase mb-1.5">Giờ bắt đầu thi (nếu biết)</label>
+                    <input id="input-countdown-time" type="time"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-medium text-gray-800">
+                    <p class="text-[11px] text-gray-400 mt-1.5">Để trống thì đếm ngược tới 00:00 ngày thi. Đồng hồ sẽ hiện cả ngày, giờ, phút và giây.</p>
+                </div>
             </div>
 
             <div class="flex gap-3">
@@ -2718,6 +2724,27 @@
                 </button>
                 <button type="button" onclick="saveCountdownSettings()" class="flex-1 py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition-colors text-sm cursor-pointer">
                     Lưu mục tiêu
+                </button>
+            </div>
+        </div>
+    </div>
+<!-- ================= MODAL CHÚC MAY MẮN NGÀY THI ================= -->
+    <div id="modal-exam-day-luck" onclick="if(event.target === this) closeExamDayLuckModal()" class="hidden fixed inset-0 z-[65] flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="exam-day-luck-title">
+        <div class="bg-white rounded-[28px] shadow-2xl w-full max-w-lg overflow-hidden border border-blue-100 animate-view">
+            <div class="bg-gradient-to-r from-blue-700 via-blue-600 to-emerald-500 px-6 py-6 text-white text-center relative">
+                <button type="button" onclick="closeExamDayLuckModal()" aria-label="Đóng" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="text-5xl mb-3">🍀</div>
+                <h3 id="exam-day-luck-title" class="text-2xl font-black">Chúc em thi thật tốt!</h3>
+                <p id="exam-day-luck-subtitle" class="text-sm text-blue-50 mt-1 font-semibold">Hôm nay là ngày thi rồi.</p>
+            </div>
+            <div class="px-6 py-6 text-gray-700 leading-relaxed text-[15px] space-y-4">
+                <p id="exam-day-luck-greeting">Chúc em thật may mắn, bình tĩnh, tự tin và làm bài hết sức mình nhé.</p>
+                <p>Nếu kết quả chưa được như em kỳ vọng thì cũng <b class="text-navy">đừng buồn</b>. Một kỳ thi không quyết định tất cả, phía trước vẫn còn rất nhiều cơ hội đang chờ em.</p>
+                <p>Điều quan trọng nhất hôm nay là em hãy <b class="text-navy">cố gắng hết sức ở lần thi này</b>. Cô và VLCM luôn tin tưởng, đồng hành cùng em! 💙</p>
+                <button type="button" onclick="closeExamDayLuckModal()" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-2xl shadow-lg transition-colors">
+                    Em cảm ơn cô! Em sẵn sàng thi 💪
                 </button>
             </div>
         </div>
@@ -3742,6 +3769,8 @@ syncStreakToCloud();
                     authView.style.opacity = '';
                     appView.style.opacity = '';
                     switchView('home');
+                    renderExamCountdown();
+                    maybeShowExamDayLuckModal();
                 }, 450);
             } else {
                 document.getElementById('login-error').classList.remove('hidden');
@@ -6979,15 +7008,26 @@ function toggleExplanation(index) {
         // --- HỆ THỐNG ĐẾM NGƯỢC NGÀY THI ---
         const DEFAULT_COUNTDOWN = {
             name: 'Kỳ thi mục tiêu',
-            date: '2027-01-17'
+            date: '2027-01-17',
+            time: ''
         };
 
         function getCountdownData() {
             try {
                 const saved = JSON.parse(localStorage.getItem('vlcm_exam_countdown'));
-                if (saved && saved.date) return saved;
+                if (saved && saved.date) return { time: '', ...saved };
             } catch (e) {}
             return { ...DEFAULT_COUNTDOWN };
+        }
+
+        function getCountdownTarget(data) {
+            const [y, m, d] = String(data.date || '').split('-').map(Number);
+            const [hh, mm] = String(data.time || '00:00').split(':').map(Number);
+            return new Date(y, (m || 1) - 1, d || 1, hh || 0, mm || 0, 0, 0);
+        }
+
+        function padCountdownNumber(value) {
+            return String(value).padStart(2, '0');
         }
 
         function renderExamCountdown() {
@@ -6997,44 +7037,97 @@ function toggleExplanation(index) {
             if (!nameEl || !daysEl || !iconWrap) return;
 
             const data = getCountdownData();
-            const [y, m, d] = data.date.split('-').map(Number);
-            const targetDate = new Date(y, m - 1, d);
+            const target = getCountdownTarget(data);
             const now = new Date();
             const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            const diffDays = Math.round((targetDate - today) / (1000 * 60 * 60 * 24));
+            const targetDay = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+            const diffCalendarDays = Math.round((targetDay - today) / (1000 * 60 * 60 * 24));
+            const diffMs = target - now;
 
             nameEl.textContent = data.name || 'Kỳ thi mục tiêu';
-
-            // Tự động đổi màu theo mức độ gấp rút
             iconWrap.className = 'w-7 h-7 rounded-full text-white flex items-center justify-center text-xs shadow-sm group-hover:scale-105 transition-transform';
 
-            if (diffDays > 0) {
-                daysEl.textContent = `Còn ${diffDays} ngày`;
-                if (diffDays <= 7) {
+            if (diffMs > 0) {
+                const totalSeconds = Math.floor(diffMs / 1000);
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                const clock = `${padCountdownNumber(hours)}:${padCountdownNumber(minutes)}:${padCountdownNumber(seconds)}`;
+                daysEl.textContent = diffCalendarDays === 0
+                    ? `Hôm nay thi! Còn ${clock}`
+                    : `Còn ${days} ngày ${clock}`;
+
+                if (diffMs <= 7 * 24 * 60 * 60 * 1000) {
                     iconWrap.classList.add('bg-red-600', 'animate-pulse');
                     daysEl.className = 'block text-xs font-extrabold text-red-600';
-                } else if (diffDays <= 30) {
+                } else if (diffMs <= 30 * 24 * 60 * 60 * 1000) {
                     iconWrap.classList.add('bg-orange-500');
                     daysEl.className = 'block text-xs font-extrabold text-orange-600';
                 } else {
                     iconWrap.classList.add('bg-blue-600');
                     daysEl.className = 'block text-xs font-extrabold text-navy';
                 }
-            } else if (diffDays === 0) {
+            } else if (diffCalendarDays === 0) {
                 daysEl.textContent = 'Hôm nay thi! 🔥';
                 iconWrap.classList.add('bg-red-600', 'animate-bounce');
                 daysEl.className = 'block text-xs font-extrabold text-red-600';
             } else {
-                daysEl.textContent = `Đã qua ${Math.abs(diffDays)} ngày`;
+                daysEl.textContent = `Đã qua ${Math.abs(diffCalendarDays)} ngày`;
                 iconWrap.classList.add('bg-gray-400');
                 daysEl.className = 'block text-xs font-extrabold text-gray-500';
             }
+
+            maybeShowExamDayLuckModal();
+        }
+
+        function getExamDayLuckStorageKey(data) {
+            const account = String(currentSessionEmail || 'guest').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+            const examName = String(data.name || 'ky-thi').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+            return `vlcm_exam_luck_shown_${account}_${data.date}_${examName}`;
+        }
+
+        function maybeShowExamDayLuckModal() {
+            if (!currentUser || !currentSessionEmail) return;
+            if (typeof isExamInProgress !== 'undefined' && isExamInProgress) return;
+            const appView = document.getElementById('app-container');
+            if (!appView || appView.classList.contains('hidden')) return;
+            const modal = document.getElementById('modal-exam-day-luck');
+            if (!modal || !modal.classList.contains('hidden')) return;
+
+            const data = getCountdownData();
+            const target = getCountdownTarget(data);
+            const now = new Date();
+            const isExamDay = now.getFullYear() === target.getFullYear()
+                && now.getMonth() === target.getMonth()
+                && now.getDate() === target.getDate();
+            if (!isExamDay) return;
+
+            const storageKey = getExamDayLuckStorageKey(data);
+            try {
+                if (localStorage.getItem(storageKey) === '1') return;
+                localStorage.setItem(storageKey, '1');
+            } catch (e) {}
+
+            const studentName = currentUser.name || 'em';
+            const examName = data.name || 'kỳ thi';
+            const subtitle = document.getElementById('exam-day-luck-subtitle');
+            const greeting = document.getElementById('exam-day-luck-greeting');
+            if (subtitle) subtitle.textContent = `Hôm nay là ngày thi ${examName} rồi, ${studentName} ơi!`;
+            if (greeting) greeting.textContent = `${studentName} ơi, chúc em thật may mắn, bình tĩnh, tự tin và làm bài hết sức mình nhé. Hít thở sâu, đọc kỹ đề và tin vào những gì em đã ôn luyện.`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeExamDayLuckModal() {
+            document.getElementById('modal-exam-day-luck')?.classList.add('hidden');
         }
 
         function openCountdownModal() {
             const data = getCountdownData();
             document.getElementById('input-countdown-name').value = data.name || '';
             document.getElementById('input-countdown-date').value = data.date || '';
+            const timeInput = document.getElementById('input-countdown-time');
+            if (timeInput) timeInput.value = data.time || '';
             document.getElementById('modal-countdown').classList.remove('hidden');
         }
 
@@ -7045,19 +7138,21 @@ function toggleExplanation(index) {
         function saveCountdownSettings() {
             const name = document.getElementById('input-countdown-name').value.trim() || 'Kỳ thi mục tiêu';
             const date = document.getElementById('input-countdown-date').value;
+            const time = document.getElementById('input-countdown-time')?.value || '';
             if (!date) {
                 if (typeof showToast === 'function') showToast('Vui lòng chọn ngày thi mục tiêu!');
                 return;
             }
-            localStorage.setItem('vlcm_exam_countdown', JSON.stringify({ name, date }));
+            localStorage.setItem('vlcm_exam_countdown', JSON.stringify({ name, date, time }));
             renderExamCountdown();
             closeCountdownModal();
             if (typeof showToast === 'function') showToast('⏳ Đã cập nhật ngày thi mục tiêu!');
+            maybeShowExamDayLuckModal();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             renderExamCountdown();
-            setInterval(renderExamCountdown, 60000);
+            setInterval(renderExamCountdown, 1000);
         });
     </script>
 </body>
