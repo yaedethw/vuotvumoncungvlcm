@@ -369,17 +369,21 @@
             display: block;
         }
 
-        /* Trạng thái gốc: các mảnh trong suốt, chờ bay vào khi overlay bật .active */
+        /* Trạng thái gốc: các mảnh HIỆN SẴN. Khi overlay bật .active, keyframes (fill both)
+           sẽ đưa mảnh về trạng thái 0% (trong suốt, lệch vị trí) rồi bay vào ghép lại.
+           Làm vậy để nếu trình duyệt tắt animation (vd: máy tính bật "giảm chuyển động")
+           thì logo vẫn hiện đầy đủ, không bị trắng trơn. */
         #logo-bounce-overlay .asm-piece,
         #logo-bounce-overlay .asm-node,
         #logo-bounce-overlay .asm-sub {
-            opacity: 0;
+            opacity: 1;
             transform-box: fill-box;
             transform-origin: center;
         }
 
         #logo-bounce-overlay .asm-line {
-            opacity: 0;
+            opacity: 1;
+            stroke-dashoffset: 0;
         }
 
         #logo-bounce-overlay.active .asm-piece {
@@ -399,7 +403,7 @@
         }
 
         #logo-bounce-overlay .asm-load-text {
-            opacity: 0;
+            opacity: 1;
         }
 
         #logo-bounce-overlay.active .asm-load-text {
@@ -429,18 +433,9 @@
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            #logo-bounce-overlay .asm-piece,
-            #logo-bounce-overlay .asm-node,
-            #logo-bounce-overlay .asm-sub,
-            #logo-bounce-overlay .asm-line,
-            #logo-bounce-overlay .asm-load-text {
-                animation: none !important;
-                opacity: 1 !important;
-                transform: none !important;
-                stroke-dashoffset: 0 !important;
-            }
-        }
+        /* Không tắt animation này khi bật "giảm chuyển động": đây là hiệu ứng tải bài
+           mà người dùng yêu cầu, và trạng thái gốc ở trên đã đảm bảo logo vẫn hiện đủ
+           nếu animation không chạy được. */
         /* === CSS CHO CÂU HỎI KÉO THẢ (DRAG & DROP) === */
 .drag-chip {
     display: inline-flex;
@@ -929,9 +924,9 @@
                 <polygon class="asm-piece" style="--fx:-60px; --fy:70px; --fr:25deg; --d:0.14s" points="104,134 86,165.2 50,165.2 32,134 50,102.8 86,102.8" fill="url(#asmHexGlow)" stroke="url(#asmHexRim)" stroke-width="4" stroke-linejoin="round" />
 
                 <!-- 3 cạnh tam giác vẽ dần nối các nút -->
-                <line class="asm-line" style="--d:0.22s" x1="86" y1="46" x2="146" y2="102" stroke="#1e40af" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
-                <line class="asm-line" style="--d:0.28s" x1="146" y1="102" x2="68" y2="134" stroke="#1e40af" stroke-width="8.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
-                <line class="asm-line" style="--d:0.34s" x1="68" y1="134" x2="86" y2="46" stroke="#1e40af" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+                <line class="asm-line" style="--d:0.22s" x1="86" y1="46" x2="146" y2="102" stroke="#1e40af" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" />
+                <line class="asm-line" style="--d:0.28s" x1="146" y1="102" x2="68" y2="134" stroke="#1e40af" stroke-width="8.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" />
+                <line class="asm-line" style="--d:0.34s" x1="68" y1="134" x2="86" y2="46" stroke="#1e40af" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" />
 
                 <!-- 3 nút tròn xanh đậm -->
                 <circle class="asm-node" style="--d:0.38s" cx="86" cy="46" r="9" fill="url(#asmNodeGrad)" stroke="#1e3a8a" stroke-width="2" />
