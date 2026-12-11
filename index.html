@@ -1025,6 +1025,18 @@
             flex-shrink: 0;
         }
         #view-course-tsa-list .tsa-course-card-body { padding: 22px 24px 24px; }
+        /* Chữ trên nền gradient luôn trắng, kể cả khi đổi sang nền sáng */
+        #view-course-tsa-list .tsa-course-top-eyebrow { color: rgba(255, 255, 255, 0.82) !important; }
+        #view-course-tsa-list .tsa-course-top-title { color: #ffffff !important; }
+        #view-course-tsa-list .tsa-course-subtitle { color: #cbd5e1; }
+        #view-course-tsa-list .tsa-course-count { color: #cbd5e1; }
+        #view-course-tsa-list .tsa-course-footer { border-top-color: rgba(255, 255, 255, 0.12); }
+        #view-course-tsa-list .tsa-course-action,
+        #view-course-tsa-list .tsa-course-meta,
+        #view-course-tsa-list .tsa-course-eyebrow,
+        #view-course-tsa-list .tsa-course-empty-icon { color: var(--tsa-accent, #93c5fd); }
+        #view-course-tsa-list .tsa-course-chevron { color: #94a3b8; }
+        .font-option-desc { color: #a8b6cc; }
         #view-course-tsa-list .tsa-course-chip {
             display: inline-flex;
             align-items: center;
@@ -1334,6 +1346,20 @@
         body.theme-light #view-realtime-exam .bg-blue-500 { color: #ffffff !important; }
         body.theme-light #view-realtime-exam button.bg-white\/10 { background-color: #e2e8f0 !important; }
         body.theme-light #rt-room-settings { color: #92400e !important; background-color: #fffbeb !important; border-color: #fde68a !important; }
+        /* Rà soát nền sáng 11/12: nhãn/nút chữ slate-200 và viền trắng trong
+           Phòng Thực Chiến bị chìm trên nền sáng (cài đặt trận đấu, Rời phòng,
+           Làm mới, Đấu Bot, tên/mã phòng, màn kết quả). */
+        body.theme-light #view-realtime-exam .text-slate-200 { color: #334155 !important; }
+        body.theme-light #view-realtime-exam button.border-white\/15,
+        body.theme-light #view-realtime-exam button.border-white\/20 {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            color: #334155 !important;
+        }
+        body.theme-light #view-realtime-exam button.border-white\/15:hover,
+        body.theme-light #view-realtime-exam button.border-white\/20:hover { background-color: #eff6ff !important; }
+        body.theme-light #view-realtime-exam [style*="#fcd34d"] { color: #b45309 !important; }
+        body.theme-light #view-realtime-exam .text-red-300 { color: #b91c1c !important; }
 
         body.theme-light #view-course-tsa-list .tsa-course-card,
         body.theme-light #view-course-tsa-list .tsa-module-card,
@@ -1344,7 +1370,16 @@
             color: #1a365d;
             box-shadow: 0 18px 40px rgba(30, 58, 138, 0.12);
         }
-        body.theme-light #view-course-tsa-list .tsa-course-chip { color: #334155; }
+        body.theme-light #view-course-tsa-list .tsa-course-chip { color: #334155; border: 1px solid rgba(100, 116, 139, 0.18); }
+        body.theme-light #view-course-tsa-list .tsa-course-subtitle { color: #475569; }
+        body.theme-light #view-course-tsa-list .tsa-course-count { color: #64748b; }
+        body.theme-light #view-course-tsa-list .tsa-course-footer { border-top-color: #e2e8f0; }
+        body.theme-light #view-course-tsa-list .tsa-course-action,
+        body.theme-light #view-course-tsa-list .tsa-course-meta,
+        body.theme-light #view-course-tsa-list .tsa-course-eyebrow,
+        body.theme-light #view-course-tsa-list .tsa-course-empty-icon { color: var(--tsa-accent-dark, #1d4ed8); }
+        body.theme-light #view-course-tsa-list .tsa-course-chevron { color: #64748b; }
+        body.theme-light .font-option-desc { color: #64748b; }
         body.theme-light #view-course-tsa-list .tsa-course-back {
             background-color: #ffffff;
             border-color: #cbd5e1;
@@ -2669,7 +2704,7 @@
                                         <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
                                     </span>
                                     <span class="font-preview-be-vietnam block text-sm mt-1">VLCM Học tập và luyện thi TSA · HSA · THPT</span>
-                                    <span class="block text-xs mt-1" style="color:#64748b;">Khuyên dùng: rõ, hiện đại, dấu tiếng Việt đẹp.</span>
+                                    <span class="font-option-desc block text-xs mt-1">Khuyên dùng: rõ, hiện đại, dấu tiếng Việt đẹp.</span>
                                 </button>
                                 <button type="button" class="font-option" data-font-option="inter" onclick="setAppFont('inter')" aria-pressed="false">
                                     <span class="flex items-center justify-between gap-2">
@@ -2677,7 +2712,7 @@
                                         <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
                                     </span>
                                     <span class="font-preview-inter block text-sm mt-1">VLCM Học tập và luyện thi TSA · HSA · THPT</span>
-                                    <span class="block text-xs mt-1" style="color:#64748b;">Gọn, chuyên nghiệp, giống nhiều web học tập quốc tế.</span>
+                                    <span class="font-option-desc block text-xs mt-1">Gọn, chuyên nghiệp, giống nhiều web học tập quốc tế.</span>
                                 </button>
                                 <button type="button" class="font-option" data-font-option="lexend" onclick="setAppFont('lexend')" aria-pressed="false">
                                     <span class="flex items-center justify-between gap-2">
@@ -2685,7 +2720,7 @@
                                         <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
                                     </span>
                                     <span class="font-preview-lexend block text-sm mt-1">VLCM Học tập và luyện thi TSA · HSA · THPT</span>
-                                    <span class="block text-xs mt-1" style="color:#64748b;">Chữ thoáng, dễ đọc khi làm bài dài.</span>
+                                    <span class="font-option-desc block text-xs mt-1">Chữ thoáng, dễ đọc khi làm bài dài.</span>
                                 </button>
                             </div>
                         </div>
@@ -4124,19 +4159,19 @@ function togglePracticeMenu(forceOpen = false) {
             math: {
                 icon: 'fa-calculator',
                 gradient: 'linear-gradient(135deg, #7c3aed, #4c1d95)',
-                accent: '#c4b5fd',
+                accent: '#c4b5fd', accentDark: '#6d28d9',
                 soft: 'rgba(167, 139, 250, 0.18)'
             },
             science: {
                 icon: 'fa-flask',
                 gradient: 'linear-gradient(135deg, #0d9488, #134e4a)',
-                accent: '#5eead4',
+                accent: '#5eead4', accentDark: '#0f766e',
                 soft: 'rgba(45, 212, 191, 0.16)'
             },
             reading: {
                 icon: 'fa-book-open',
                 gradient: 'linear-gradient(135deg, #d97706, #7c2d12)',
-                accent: '#fbbf24',
+                accent: '#fbbf24', accentDark: '#b45309',
                 soft: 'rgba(251, 191, 36, 0.16)'
             }
         };
@@ -4199,20 +4234,20 @@ function togglePracticeMenu(forceOpen = false) {
                 const isList = section.layout === 'list';
                 const moduleChips = section.modules.map(module => `<span class="tsa-course-chip">${module.title}</span>`).join('');
                 return `
-                    <button type="button" class="tsa-course-card" style="--tsa-gradient:${visual.gradient};--tsa-accent:${visual.accent};--tsa-soft:${visual.soft}" onclick="openTsaCourseSection('${section.id}')" aria-label="Mở ${section.title}">
+                    <button type="button" class="tsa-course-card" style="--tsa-gradient:${visual.gradient};--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark};--tsa-soft:${visual.soft}" onclick="openTsaCourseSection('${section.id}')" aria-label="Mở ${section.title}">
                         <span class="tsa-course-card-top">
                             <span class="tsa-course-icon"><i class="fa-solid ${visual.icon}"></i></span>
                             <span>
-                                <span class="block text-xs font-extrabold uppercase tracking-[0.18em] text-white/75">Khóa học TSA</span>
-                                <span class="block text-2xl font-black leading-tight mt-1">${section.title}</span>
+                                <span class="tsa-course-top-eyebrow block text-xs font-extrabold uppercase tracking-[0.18em]">Khóa học TSA</span>
+                                <span class="tsa-course-top-title block text-2xl font-black leading-tight mt-1">${section.title}</span>
                             </span>
                         </span>
                         <span class="tsa-course-card-body block">
-                            <span class="block text-sm leading-relaxed text-slate-300">${section.subtitle}</span>
+                            <span class="tsa-course-subtitle block text-sm leading-relaxed">${section.subtitle}</span>
                             <span class="flex flex-wrap gap-2 mt-5">${moduleChips}</span>
-                            <span class="flex items-center justify-between gap-3 mt-6 pt-5 border-t border-white/10">
-                                <span class="text-sm font-bold text-slate-300">${section.modules.length} ${isList ? 'mục học' : 'thẻ học'}</span>
-                                <span class="inline-flex items-center gap-2 text-sm font-black" style="color:${visual.accent}">${isList ? 'Xem các mục' : 'Xem các thẻ'} <i class="fa-solid fa-arrow-right"></i></span>
+                            <span class="tsa-course-footer flex items-center justify-between gap-3 mt-6 pt-5 border-t">
+                                <span class="tsa-course-count text-sm font-bold">${section.modules.length} ${isList ? 'mục học' : 'thẻ học'}</span>
+                                <span class="tsa-course-action inline-flex items-center gap-2 text-sm font-black">${isList ? 'Xem các mục' : 'Xem các thẻ'} <i class="fa-solid fa-arrow-right"></i></span>
                             </span>
                         </span>
                     </button>`;
@@ -4252,39 +4287,39 @@ function togglePracticeMenu(forceOpen = false) {
                 : 'Bài học đang cập nhật';
 
             const modulesHTML = isList
-                ? `<div class="tsa-course-panel" style="--tsa-accent:${visual.accent};--tsa-soft:${visual.soft}">
+                ? `<div class="tsa-course-panel" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark};--tsa-soft:${visual.soft}">
                         ${section.modules.map((module, index) => `
                             <button type="button" class="tsa-course-list-item" onclick="openTsaCourseModule('${section.id}', '${module.id}')" aria-label="Mở mục ${module.title}">
                                 <span class="tsa-course-number">${index + 1}</span>
                                 <span class="flex-1 min-w-0">
                                     <span class="block text-lg font-extrabold leading-snug">${module.title}</span>
-                                    <span class="block text-sm leading-relaxed text-slate-400 mt-1">${module.subtitle}</span>
-                                    <span class="block text-xs font-bold mt-2" style="color:${visual.accent}">${moduleMeta(module)}</span>
+                                    <span class="tsa-course-subtitle block text-sm leading-relaxed mt-1">${module.subtitle}</span>
+                                    <span class="tsa-course-meta block text-xs font-bold mt-2">${moduleMeta(module)}</span>
                                 </span>
-                                <i class="fa-solid fa-chevron-right text-slate-400 shrink-0"></i>
+                                <i class="fa-solid fa-chevron-right tsa-course-chevron shrink-0"></i>
                             </button>`).join('')}
                     </div>`
-                : `<div class="grid grid-cols-1 md:grid-cols-2 gap-6" style="--tsa-accent:${visual.accent};--tsa-soft:${visual.soft}">
+                : `<div class="grid grid-cols-1 md:grid-cols-2 gap-6" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark};--tsa-soft:${visual.soft}">
                         ${section.modules.map(module => `
                             <button type="button" class="tsa-module-card" onclick="openTsaCourseModule('${section.id}', '${module.id}')" aria-label="Mở thẻ ${module.title}">
                                 <span class="tsa-module-icon"><i class="fa-solid ${module.icon || 'fa-book-open'}"></i></span>
                                 <span class="block text-xl font-black leading-snug">${module.title}</span>
-                                <span class="block text-sm leading-relaxed text-slate-400 mt-2">${module.subtitle}</span>
-                                <span class="flex items-center justify-between gap-3 mt-7 pt-5 border-t border-white/10">
-                                    <span class="text-sm font-bold" style="color:${visual.accent}">${moduleMeta(module)}</span>
+                                <span class="tsa-course-subtitle block text-sm leading-relaxed mt-2">${module.subtitle}</span>
+                                <span class="tsa-course-footer flex items-center justify-between gap-3 mt-7 pt-5 border-t">
+                                    <span class="tsa-course-meta text-sm font-bold">${moduleMeta(module)}</span>
                                     <span class="inline-flex items-center gap-2 text-sm font-black">Vào học <i class="fa-solid fa-arrow-right"></i></span>
                                 </span>
                             </button>`).join('')}
                     </div>`;
 
             container.innerHTML = `<div class="animate-view">
-                <button type="button" class="tsa-course-back mb-6" style="--tsa-accent:${visual.accent}" onclick="renderTsaCourseHome()">
+                <button type="button" class="tsa-course-back mb-6" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}" onclick="renderTsaCourseHome()">
                     <i class="fa-solid fa-arrow-left"></i> Tất cả khóa học TSA
                 </button>
                 <div class="flex items-start gap-4 mb-6">
                     <div class="tsa-course-icon" style="background:${visual.gradient}"><i class="fa-solid ${visual.icon}"></i></div>
                     <div>
-                        <p class="text-xs font-extrabold uppercase tracking-[0.18em]" style="color:${visual.accent}">Khóa học TSA</p>
+                        <p class="tsa-course-eyebrow text-xs font-extrabold uppercase tracking-[0.18em]" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}">Khóa học TSA</p>
                         <h3 class="text-2xl font-black text-navy leading-tight mt-1">${section.title}</h3>
                         <p class="text-sm text-gray-500 mt-1">${isList ? 'Chọn một mục để bắt đầu học.' : 'Chọn một thẻ để bắt đầu học.'}</p>
                     </div>
@@ -4316,24 +4351,24 @@ function togglePracticeMenu(forceOpen = false) {
                 contentHTML = exams.length > 0
                     ? `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">${exams.map(buildExamCardHTML).join('')}</div>`
                     : `<div class="tsa-course-empty">
-                            <i class="fa-solid fa-file-pen text-4xl mb-4" style="color:${visual.accent}"></i>
+                            <i class="fa-solid fa-file-pen tsa-course-empty-icon text-4xl mb-4" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}"></i>
                             <p class="text-lg font-extrabold text-white">Chưa có đề luyện ${section.title}.</p>
                             <p class="text-sm mt-2">VLCM đang cập nhật đề cho phần này, quay lại sau nhé.</p>
                         </div>`;
             } else {
                 contentHTML = `<div class="tsa-course-empty">
-                        <i class="fa-solid ${module.icon || 'fa-book-open'} text-4xl mb-4" style="color:${visual.accent}"></i>
+                        <i class="fa-solid ${module.icon || 'fa-book-open'} tsa-course-empty-icon text-4xl mb-4" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}"></i>
                         <p class="text-lg font-extrabold text-white">Nội dung ${module.title} đang được cập nhật.</p>
                         <p class="text-sm mt-2">Bài học của mục này sẽ được bổ sung tại đây.</p>
                     </div>`;
             }
 
             container.innerHTML = `<div class="animate-view">
-                <button type="button" class="tsa-course-back mb-6" style="--tsa-accent:${visual.accent}" onclick="openTsaCourseSection('${section.id}')">
+                <button type="button" class="tsa-course-back mb-6" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}" onclick="openTsaCourseSection('${section.id}')">
                     <i class="fa-solid fa-arrow-left"></i> Quay lại ${section.title}
                 </button>
                 <div class="mb-6">
-                    <p class="text-xs font-extrabold uppercase tracking-[0.18em]" style="color:${visual.accent}">${section.title}</p>
+                    <p class="tsa-course-eyebrow text-xs font-extrabold uppercase tracking-[0.18em]" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}">${section.title}</p>
                     <h3 class="text-2xl font-black text-navy leading-tight mt-1">${module.title}</h3>
                     <p class="text-sm text-gray-500 mt-1">${module.subtitle}</p>
                 </div>
