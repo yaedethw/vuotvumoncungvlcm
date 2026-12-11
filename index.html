@@ -2645,13 +2645,7 @@
                 <img src="https://i.postimg.cc/Qd9TqDh7/vlcm.png" alt="Logo" class="h-10 object-contain">
                 <h1 class="text-base md:text-xl font-bold text-gray-900 truncate max-w-md md:max-w-2xl" id="active-exam-title">...</h1>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <button id="exam-fullscreen-btn" type="button" onclick="toggleExamFullscreen()" title="Bật/tắt toàn màn hình" aria-label="Bật/tắt toàn màn hình" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-bold rounded-lg transition-colors">
-                    <i id="exam-fullscreen-icon" class="fa-solid fa-expand"></i>
-                    <span id="exam-fullscreen-label" class="hidden sm:inline ml-1">Toàn màn hình</span>
-                </button>
-                <button onclick="submitExam()" class="md:hidden px-4 py-1.5 bg-[#b91c1c] text-white text-sm font-bold rounded-lg">Nộp bài</button>
-            </div>
+            <button onclick="submitExam()" class="md:hidden px-4 py-1.5 bg-[#b91c1c] text-white text-sm font-bold rounded-lg shrink-0">Nộp bài</button>
         </header>
         <div class="flex-1 flex flex-col md:flex-row overflow-hidden p-4 md:p-6 gap-6 relative">
             <div class="flex-1 bg-white rounded-xl shadow-sm border border-gray-200 overflow-y-auto relative flex flex-col">
@@ -2724,6 +2718,28 @@
                 </button>
                 <button type="button" onclick="saveCountdownSettings()" class="flex-1 py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition-colors text-sm cursor-pointer">
                     Lưu mục tiêu
+                </button>
+            </div>
+        </div>
+    </div>
+<!-- ================= MODAL THOÁT TOÀN MÀN HÌNH KHI ĐANG THI (ESC) ================= -->
+    <div id="modal-exam-fullscreen-exit" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4" role="alertdialog" aria-modal="true" aria-labelledby="exam-fullscreen-exit-title">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 border border-gray-100 animate-view">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center text-2xl mb-4">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 id="exam-fullscreen-exit-title" class="text-xl font-extrabold text-navy mb-2">Bạn có chắc muốn nộp bài không?</h3>
+                <p id="exam-fullscreen-exit-desc" class="text-sm text-gray-500 leading-relaxed mb-6">
+                    Bạn vừa thoát khỏi chế độ toàn màn hình. Muốn tiếp tục làm bài, hãy bấm “Tiếp tục làm bài” để quay lại phòng thi. Chỉ khi bấm “Nộp bài” bạn mới thoát khỏi bài thi.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="continueExamAfterFullscreenExit()" class="flex-1 py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition-colors text-sm cursor-pointer">
+                    Tiếp tục làm bài
+                </button>
+                <button type="button" onclick="submitExamFromFullscreenExit()" class="flex-1 py-3 px-4 bg-[#b91c1c] hover:bg-red-800 text-white font-bold rounded-xl shadow-md transition-colors text-sm cursor-pointer">
+                    Nộp bài
                 </button>
             </div>
         </div>
@@ -4880,51 +4896,92 @@ async function syncStreakToCloud() {
 
         // --- CHẾ ĐỘ LÀM BÀI: TOÀN MÀN HÌNH + ẨN GEMINI ---
         let isExamInProgress = false;
-
-        function updateExamFullscreenButton() {
-            const icon = document.getElementById('exam-fullscreen-icon');
-            const label = document.getElementById('exam-fullscreen-label');
-            const isFullscreen = !!document.fullscreenElement;
-            if (icon) icon.className = isFullscreen ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
-            if (label) label.textContent = isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình';
-        }
+        let allowExamFullscreenExit = false;
 
         async function enterExamFullscreen() {
             try {
-                if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-                    await document.documentElement.requestFullscreen();
-                }
+                if (document.fullscreenElement) return true;
+                if (!document.documentElement.requestFullscreen) return false;
+                await document.documentElement.requestFullscreen();
+                return !!document.fullscreenElement;
             } catch (error) {
-                // Một số trình duyệt/điện thoại không cho tự bật toàn màn hình;
-                // học sinh vẫn bấm được nút "Toàn màn hình" ở góc trên phòng thi.
+                return false;
             }
-            updateExamFullscreenButton();
         }
 
         async function exitExamFullscreen() {
+            allowExamFullscreenExit = true;
             try {
                 if (document.fullscreenElement && document.exitFullscreen) {
                     await document.exitFullscreen();
                 }
             } catch (error) {}
-            updateExamFullscreenButton();
         }
 
-        function toggleExamFullscreen() {
-            if (document.fullscreenElement) exitExamFullscreen();
-            else enterExamFullscreen();
+        function hideExamFullscreenExitModal() {
+            document.getElementById('modal-exam-fullscreen-exit')?.classList.add('hidden');
+        }
+
+        function showExamFullscreenExitModal() {
+            const modal = document.getElementById('modal-exam-fullscreen-exit');
+            const desc = document.getElementById('exam-fullscreen-exit-desc');
+            if (!modal) return;
+            const examQuestions = (typeof allExamsData !== 'undefined' && allExamsData[currentExamId]) || [];
+            let answeredCount = 0;
+            examQuestions.forEach(q => {
+                const ans = userAnswers[q.id];
+                if (!ans) return;
+                if (typeof ans === 'string' && ans.trim() !== '') answeredCount++;
+                else if (Array.isArray(ans) && ans.length > 0) answeredCount++;
+                else if (typeof ans === 'object' && Object.keys(ans).length > 0) answeredCount++;
+            });
+            const total = examQuestions.length;
+            const remaining = Math.max(0, total - answeredCount);
+            if (desc) {
+                desc.innerHTML = total > 0
+                    ? `Bạn vừa thoát khỏi chế độ toàn màn hình. Bạn đã trả lời <b class="text-navy">${answeredCount}/${total}</b> câu${remaining > 0 ? ` (còn <b class="text-custom-red">${remaining}</b> câu chưa làm)` : ''}.<br>Muốn tiếp tục làm bài, hãy bấm “Tiếp tục làm bài” để quay lại phòng thi. Chỉ khi bấm “Nộp bài” bạn mới thoát khỏi bài thi.`
+                    : 'Bạn vừa thoát khỏi chế độ toàn màn hình.<br>Muốn tiếp tục làm bài, hãy bấm “Tiếp tục làm bài” để quay lại phòng thi. Chỉ khi bấm “Nộp bài” bạn mới thoát khỏi bài thi.';
+            }
+            modal.classList.remove('hidden');
+        }
+
+        async function continueExamAfterFullscreenExit() {
+            const entered = await enterExamFullscreen();
+            if (entered || !document.documentElement.requestFullscreen) {
+                hideExamFullscreenExitModal();
+                return;
+            }
+            const desc = document.getElementById('exam-fullscreen-exit-desc');
+            if (desc) {
+                desc.innerHTML = 'Trình duyệt chưa cho quay lại toàn màn hình. Hãy bấm <b class="text-navy">“Tiếp tục làm bài”</b> lần nữa, hoặc bấm <b class="text-custom-red">“Nộp bài”</b> để kết thúc bài thi.';
+            }
+        }
+
+        function submitExamFromFullscreenExit() {
+            allowExamFullscreenExit = true;
+            hideExamFullscreenExitModal();
+            submitExam(true);
         }
 
         function setExamMode(active) {
             isExamInProgress = !!active;
+            if (isExamInProgress) allowExamFullscreenExit = false;
             document.body.classList.toggle('exam-in-progress', isExamInProgress);
             if (isExamInProgress) {
                 document.getElementById('gemini-chat-panel')?.classList.remove('active');
+            } else {
+                hideExamFullscreenExitModal();
             }
-            updateExamFullscreenButton();
         }
 
-        document.addEventListener('fullscreenchange', updateExamFullscreenButton);
+        // Trình duyệt luôn cho học sinh bấm Esc để thoát toàn màn hình, web không chặn được phím Esc.
+        // Vì vậy ngay khi thoát toàn màn hình giữa bài thi, hiện bảng bắt chọn:
+        // "Tiếp tục làm bài" (quay lại toàn màn hình) hoặc "Nộp bài" (mới được thoát).
+        document.addEventListener('fullscreenchange', () => {
+            if (isExamInProgress && !document.fullscreenElement && !allowExamFullscreenExit) {
+                showExamFullscreenExitModal();
+            }
+        });
 
         function startActualExam() {
             document.getElementById('modal-confirm').classList.add('hidden');
@@ -5290,6 +5347,8 @@ function openSubmitModal() {
             }
             closeSubmitModal();
             if (forceSubmit) {
+                allowExamFullscreenExit = true;
+                hideExamFullscreenExitModal();
                 clearInterval(soloTimerInterval);
                 
                 let timeRemainingStr = document.getElementById('countdown-timer').innerText;
