@@ -844,6 +844,151 @@
         #view-auth .auth-input:focus { background-color: #ffffff; border-color: #1e3a8a; outline: none; }
         #view-auth .auth-btn { background-color: #1e3a8a; }
         #view-auth .auth-btn:hover { background-color: #172554; }
+
+        /* === KHÓA HỌC TSA: 3 THẺ LỚN + MỤC/THẺ BÊN TRONG === */
+        #view-course-tsa-list .tsa-course-card,
+        #view-course-tsa-list .tsa-module-card {
+            width: 100%;
+            text-align: left;
+            background-color: #152a4e;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            overflow: hidden;
+            color: #f8fafc;
+            cursor: pointer;
+            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.28);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        #view-course-tsa-list .tsa-course-card:hover,
+        #view-course-tsa-list .tsa-module-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--tsa-accent);
+            box-shadow: 0 24px 48px rgba(2, 6, 23, 0.38);
+        }
+        #view-course-tsa-list .tsa-course-card:focus-visible,
+        #view-course-tsa-list .tsa-module-card:focus-visible,
+        #view-course-tsa-list .tsa-course-list-item:focus-visible,
+        #view-course-tsa-list .tsa-course-back:focus-visible {
+            outline: 3px solid var(--tsa-accent, #93c5fd);
+            outline-offset: 3px;
+        }
+        #view-course-tsa-list .tsa-course-card-top {
+            min-height: 154px;
+            padding: 24px;
+            background: var(--tsa-gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 22px;
+        }
+        #view-course-tsa-list .tsa-course-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+        #view-course-tsa-list .tsa-course-card-body { padding: 22px 24px 24px; }
+        #view-course-tsa-list .tsa-course-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 9999px;
+            background-color: var(--tsa-soft);
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        #view-course-tsa-list .tsa-course-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background-color: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        #view-course-tsa-list .tsa-course-back:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.32);
+        }
+        #view-course-tsa-list .tsa-course-panel {
+            background-color: #152a4e;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.28);
+        }
+        /* Toán học: 3 mục dạng danh sách, không phải thẻ */
+        #view-course-tsa-list .tsa-course-list-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 22px 24px;
+            background-color: transparent;
+            border: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        #view-course-tsa-list .tsa-course-list-item:last-child { border-bottom: 0; }
+        #view-course-tsa-list .tsa-course-list-item:hover { background-color: rgba(255, 255, 255, 0.055); }
+        #view-course-tsa-list .tsa-course-number {
+            width: 46px;
+            height: 46px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--tsa-soft);
+            color: var(--tsa-accent);
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+        /* Khoa học / Đọc hiểu: 2 thẻ bên trong */
+        #view-course-tsa-list .tsa-module-card { padding: 26px; min-height: 230px; }
+        #view-course-tsa-list .tsa-module-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--tsa-soft);
+            color: var(--tsa-accent);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        #view-course-tsa-list .tsa-course-empty {
+            background-color: #152a4e;
+            border: 1px dashed rgba(255, 255, 255, 0.24);
+            border-radius: 24px;
+            padding: 44px 24px;
+            text-align: center;
+            color: #cbd5e1;
+        }
+        @media (max-width: 640px) {
+            #view-course-tsa-list .tsa-course-card-top { min-height: 136px; padding: 20px; }
+            #view-course-tsa-list .tsa-course-card-body { padding: 20px; }
+            #view-course-tsa-list .tsa-course-list-item { gap: 14px; padding: 18px; }
+            #view-course-tsa-list .tsa-course-number { width: 40px; height: 40px; }
+            #view-course-tsa-list .tsa-module-card { min-height: 0; padding: 22px; }
+        }
     </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden relative">
@@ -1576,9 +1721,9 @@
                 <div id="view-course-tsa-list" class="hidden max-w-6xl mx-auto">
                     <div class="mb-6">
                         <h2 class="text-2xl font-extrabold text-navy">Khóa học TSA</h2>
-                        <p class="text-gray-500 mt-1">Các khóa học Đánh giá tư duy TSA của VLCM.</p>
+                        <p class="text-gray-500 mt-1" id="course-tsa-subtitle">Chọn một trong 3 phần thi để xem lộ trình học.</p>
                     </div>
-                    <div id="course-tsa-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+                    <div id="course-tsa-container"></div>
                 </div>
                 <!-- 2.3C DANH SÁCH KHÓA HỌC HSA -->
                 <div id="view-course-hsa-list" class="hidden max-w-6xl mx-auto">
@@ -2936,21 +3081,88 @@ function togglePracticeMenu(forceOpen = false) {
             }
         }
 
-        // --- DANH SÁCH KHÓA HỌC (đọc từ coursesMeta trong data.js) ---
-        function renderCourseList(type) {
-            const map = { 'TSA': 'course-tsa-container', 'HSA': 'course-hsa-container', 'THPT': 'course-thpt-container' };
-            const container = document.getElementById(map[type]);
-            if (!container) return;
-            const list = (typeof coursesMeta !== 'undefined' ? coursesMeta : []).filter(c => c.type === type);
-            if (list.length === 0) {
-                container.innerHTML = `<div class="col-span-full bg-white rounded-2xl shadow-sm border border-dashed border-gray-300 p-10 text-center">
-                    <div class="text-4xl mb-3">📚</div>
-                    <p class="font-bold text-navy">Chưa có khóa học nào trong mục này.</p>
-                    <p class="text-sm text-gray-500 mt-1">Khóa học đang được cập nhật, quay lại sau nhé.</p>
-                </div>`;
-                return;
+        // --- KHÓA HỌC TSA: 3 THẺ LỚN ---
+        // Toán học có 3 mục dạng danh sách; Khoa học và Đọc hiểu có 2 thẻ.
+        let currentTsaCourseSectionId = null;
+        let currentTsaCourseModuleId = null;
+
+        const TSA_COURSE_FALLBACK_SECTIONS = [
+            {
+                id: 'math', title: 'Tư duy Toán học', layout: 'list',
+                subtitle: 'Lộ trình học và luyện đề phần Tư duy Toán học trong kỳ thi TSA.',
+                modules: [
+                    { id: 'foundation', title: 'Nền tảng', subtitle: 'Củng cố kiến thức và kĩ năng cốt lõi trước khi bước vào luyện đề.', icon: 'fa-layer-group' },
+                    { id: 'review', title: 'Tổng ôn', subtitle: 'Hệ thống lại các dạng bài trọng tâm của Tư duy Toán học.', icon: 'fa-book-open' },
+                    { id: 'practice', title: 'Luyện đề', subtitle: 'Làm các đề Tư duy Toán học theo cấu trúc TSA.', icon: 'fa-file-pen' }
+                ]
+            },
+            {
+                id: 'science', title: 'Tư duy Khoa học', layout: 'cards',
+                subtitle: 'Lộ trình học và luyện đề phần Tư duy Khoa học trong kỳ thi TSA.',
+                modules: [
+                    { id: 'review-methods', title: 'Tổng ôn & phương pháp kĩ năng', subtitle: 'Hệ thống kiến thức và rèn cách xử lí các dạng câu hỏi Khoa học.', icon: 'fa-flask' },
+                    { id: 'practice', title: 'Luyện đề', subtitle: 'Làm các đề Tư duy Khoa học theo cấu trúc TSA.', icon: 'fa-file-pen' }
+                ]
+            },
+            {
+                id: 'reading', title: 'Tư duy Đọc hiểu', layout: 'cards',
+                subtitle: 'Lộ trình học và luyện đề phần Tư duy Đọc hiểu trong kỳ thi TSA.',
+                modules: [
+                    { id: 'review-methods', title: 'Tổng ôn & phương pháp kĩ năng', subtitle: 'Rèn cách đọc, tìm ý chính và xử lí các dạng câu hỏi đọc hiểu.', icon: 'fa-magnifying-glass' },
+                    { id: 'practice', title: 'Luyện đề', subtitle: 'Làm các đề Tư duy Đọc hiểu theo cấu trúc TSA.', icon: 'fa-file-pen' }
+                ]
             }
-            container.innerHTML = list.map(course => `
+        ];
+
+        const TSA_COURSE_PRESENTATION = {
+            math: {
+                icon: 'fa-calculator',
+                gradient: 'linear-gradient(135deg, #7c3aed, #4c1d95)',
+                accent: '#c4b5fd',
+                soft: 'rgba(167, 139, 250, 0.18)'
+            },
+            science: {
+                icon: 'fa-flask',
+                gradient: 'linear-gradient(135deg, #0d9488, #134e4a)',
+                accent: '#5eead4',
+                soft: 'rgba(45, 212, 191, 0.16)'
+            },
+            reading: {
+                icon: 'fa-book-open',
+                gradient: 'linear-gradient(135deg, #d97706, #7c2d12)',
+                accent: '#fbbf24',
+                soft: 'rgba(251, 191, 36, 0.16)'
+            }
+        };
+
+        function getTsaCourseSections() {
+            return (typeof tsaCourseSections !== 'undefined' && Array.isArray(tsaCourseSections) && tsaCourseSections.length > 0)
+                ? tsaCourseSections
+                : TSA_COURSE_FALLBACK_SECTIONS;
+        }
+
+        function findTsaCourseSection(sectionId) {
+            return getTsaCourseSections().find(section => section.id === sectionId) || null;
+        }
+
+        function findTsaCourseModule(section, moduleId) {
+            return section && Array.isArray(section.modules)
+                ? section.modules.find(module => module.id === moduleId) || null
+                : null;
+        }
+
+        function getTsaPracticeExams(sectionId) {
+            return (typeof examsMeta !== 'undefined' ? examsMeta : [])
+                .filter(exam => exam.type === 'TSA' && exam.category === sectionId);
+        }
+
+        function setTsaCourseSubtitle(text) {
+            const subtitle = document.getElementById('course-tsa-subtitle');
+            if (subtitle) subtitle.innerText = text;
+        }
+
+        function buildGenericCourseCardHTML(course) {
+            return `
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-200 hover:border-blue-300 overflow-hidden flex flex-col hover:shadow-md transition">
                     <div class="relative h-40 bg-amber-50 flex items-center justify-center overflow-hidden">
                         <i class="fa-solid fa-book-open text-6xl text-amber-300"></i>
@@ -2966,7 +3178,182 @@ function togglePracticeMenu(forceOpen = false) {
                         </div>
                         <button onclick="showToast('Khóa học đang được cập nhật nội dung.')" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-lg transition-colors text-sm">Vào học</button>
                     </div>
-                </div>`).join('');
+                </div>`;
+        }
+
+        function renderTsaCourseHome() {
+            const container = document.getElementById('course-tsa-container');
+            if (!container) return;
+            currentTsaCourseSectionId = null;
+            currentTsaCourseModuleId = null;
+            setTsaCourseSubtitle('Chọn một trong 3 phần thi để xem lộ trình học.');
+
+            const sectionsHTML = getTsaCourseSections().map(section => {
+                const visual = TSA_COURSE_PRESENTATION[section.id] || TSA_COURSE_PRESENTATION.math;
+                const isList = section.layout === 'list';
+                const moduleChips = section.modules.map(module => `<span class="tsa-course-chip">${module.title}</span>`).join('');
+                return `
+                    <button type="button" class="tsa-course-card" style="--tsa-gradient:${visual.gradient};--tsa-accent:${visual.accent};--tsa-soft:${visual.soft}" onclick="openTsaCourseSection('${section.id}')" aria-label="Mở ${section.title}">
+                        <span class="tsa-course-card-top">
+                            <span class="tsa-course-icon"><i class="fa-solid ${visual.icon}"></i></span>
+                            <span>
+                                <span class="block text-xs font-extrabold uppercase tracking-[0.18em] text-white/75">Khóa học TSA</span>
+                                <span class="block text-2xl font-black leading-tight mt-1">${section.title}</span>
+                            </span>
+                        </span>
+                        <span class="tsa-course-card-body block">
+                            <span class="block text-sm leading-relaxed text-slate-300">${section.subtitle}</span>
+                            <span class="flex flex-wrap gap-2 mt-5">${moduleChips}</span>
+                            <span class="flex items-center justify-between gap-3 mt-6 pt-5 border-t border-white/10">
+                                <span class="text-sm font-bold text-slate-300">${section.modules.length} ${isList ? 'mục học' : 'thẻ học'}</span>
+                                <span class="inline-flex items-center gap-2 text-sm font-black" style="color:${visual.accent}">${isList ? 'Xem các mục' : 'Xem các thẻ'} <i class="fa-solid fa-arrow-right"></i></span>
+                            </span>
+                        </span>
+                    </button>`;
+            }).join('');
+
+            const genericCourses = (typeof coursesMeta !== 'undefined' ? coursesMeta : []).filter(course => course.type === 'TSA');
+            const genericHTML = genericCourses.length > 0 ? `
+                <div class="mt-10">
+                    <h3 class="text-xl font-extrabold text-navy mb-4">Khóa học khác</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">${genericCourses.map(buildGenericCourseCardHTML).join('')}</div>
+                </div>` : '';
+
+            container.innerHTML = `<div class="animate-view">
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">${sectionsHTML}</div>
+                ${genericHTML}
+            </div>`;
+        }
+
+        function openTsaCourseSection(sectionId) {
+            const section = findTsaCourseSection(sectionId);
+            if (!section) return;
+            currentTsaCourseSectionId = sectionId;
+            currentTsaCourseModuleId = null;
+            renderTsaCourseSection();
+        }
+
+        function renderTsaCourseSection() {
+            const container = document.getElementById('course-tsa-container');
+            const section = findTsaCourseSection(currentTsaCourseSectionId);
+            if (!container || !section) return;
+            const visual = TSA_COURSE_PRESENTATION[section.id] || TSA_COURSE_PRESENTATION.math;
+            const isList = section.layout === 'list';
+            setTsaCourseSubtitle(section.subtitle);
+
+            const moduleMeta = module => module.id === 'practice'
+                ? `${getTsaPracticeExams(section.id).length} đề đang có`
+                : 'Bài học đang cập nhật';
+
+            const modulesHTML = isList
+                ? `<div class="tsa-course-panel" style="--tsa-accent:${visual.accent};--tsa-soft:${visual.soft}">
+                        ${section.modules.map((module, index) => `
+                            <button type="button" class="tsa-course-list-item" onclick="openTsaCourseModule('${section.id}', '${module.id}')" aria-label="Mở mục ${module.title}">
+                                <span class="tsa-course-number">${index + 1}</span>
+                                <span class="flex-1 min-w-0">
+                                    <span class="block text-lg font-extrabold leading-snug">${module.title}</span>
+                                    <span class="block text-sm leading-relaxed text-slate-400 mt-1">${module.subtitle}</span>
+                                    <span class="block text-xs font-bold mt-2" style="color:${visual.accent}">${moduleMeta(module)}</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-right text-slate-400 shrink-0"></i>
+                            </button>`).join('')}
+                    </div>`
+                : `<div class="grid grid-cols-1 md:grid-cols-2 gap-6" style="--tsa-accent:${visual.accent};--tsa-soft:${visual.soft}">
+                        ${section.modules.map(module => `
+                            <button type="button" class="tsa-module-card" onclick="openTsaCourseModule('${section.id}', '${module.id}')" aria-label="Mở thẻ ${module.title}">
+                                <span class="tsa-module-icon"><i class="fa-solid ${module.icon || 'fa-book-open'}"></i></span>
+                                <span class="block text-xl font-black leading-snug">${module.title}</span>
+                                <span class="block text-sm leading-relaxed text-slate-400 mt-2">${module.subtitle}</span>
+                                <span class="flex items-center justify-between gap-3 mt-7 pt-5 border-t border-white/10">
+                                    <span class="text-sm font-bold" style="color:${visual.accent}">${moduleMeta(module)}</span>
+                                    <span class="inline-flex items-center gap-2 text-sm font-black">Vào học <i class="fa-solid fa-arrow-right"></i></span>
+                                </span>
+                            </button>`).join('')}
+                    </div>`;
+
+            container.innerHTML = `<div class="animate-view">
+                <button type="button" class="tsa-course-back mb-6" style="--tsa-accent:${visual.accent}" onclick="renderTsaCourseHome()">
+                    <i class="fa-solid fa-arrow-left"></i> Tất cả khóa học TSA
+                </button>
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="tsa-course-icon" style="background:${visual.gradient}"><i class="fa-solid ${visual.icon}"></i></div>
+                    <div>
+                        <p class="text-xs font-extrabold uppercase tracking-[0.18em]" style="color:${visual.accent}">Khóa học TSA</p>
+                        <h3 class="text-2xl font-black text-navy leading-tight mt-1">${section.title}</h3>
+                        <p class="text-sm text-gray-500 mt-1">${isList ? 'Chọn một mục để bắt đầu học.' : 'Chọn một thẻ để bắt đầu học.'}</p>
+                    </div>
+                </div>
+                ${modulesHTML}
+            </div>`;
+        }
+
+        function openTsaCourseModule(sectionId, moduleId) {
+            const section = findTsaCourseSection(sectionId);
+            const module = findTsaCourseModule(section, moduleId);
+            if (!section || !module) return;
+            currentTsaCourseSectionId = sectionId;
+            currentTsaCourseModuleId = moduleId;
+            renderTsaCourseModule();
+        }
+
+        function renderTsaCourseModule() {
+            const container = document.getElementById('course-tsa-container');
+            const section = findTsaCourseSection(currentTsaCourseSectionId);
+            const module = findTsaCourseModule(section, currentTsaCourseModuleId);
+            if (!container || !section || !module) return;
+            const visual = TSA_COURSE_PRESENTATION[section.id] || TSA_COURSE_PRESENTATION.math;
+            setTsaCourseSubtitle(`${section.title} · ${module.title}`);
+
+            let contentHTML = '';
+            if (module.id === 'practice') {
+                const exams = getTsaPracticeExams(section.id);
+                contentHTML = exams.length > 0
+                    ? `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">${exams.map(buildExamCardHTML).join('')}</div>`
+                    : `<div class="tsa-course-empty">
+                            <i class="fa-solid fa-file-pen text-4xl mb-4" style="color:${visual.accent}"></i>
+                            <p class="text-lg font-extrabold text-white">Chưa có đề luyện ${section.title}.</p>
+                            <p class="text-sm mt-2">VLCM đang cập nhật đề cho phần này, quay lại sau nhé.</p>
+                        </div>`;
+            } else {
+                contentHTML = `<div class="tsa-course-empty">
+                        <i class="fa-solid ${module.icon || 'fa-book-open'} text-4xl mb-4" style="color:${visual.accent}"></i>
+                        <p class="text-lg font-extrabold text-white">Nội dung ${module.title} đang được cập nhật.</p>
+                        <p class="text-sm mt-2">Bài học của mục này sẽ được bổ sung tại đây.</p>
+                    </div>`;
+            }
+
+            container.innerHTML = `<div class="animate-view">
+                <button type="button" class="tsa-course-back mb-6" style="--tsa-accent:${visual.accent}" onclick="openTsaCourseSection('${section.id}')">
+                    <i class="fa-solid fa-arrow-left"></i> Quay lại ${section.title}
+                </button>
+                <div class="mb-6">
+                    <p class="text-xs font-extrabold uppercase tracking-[0.18em]" style="color:${visual.accent}">${section.title}</p>
+                    <h3 class="text-2xl font-black text-navy leading-tight mt-1">${module.title}</h3>
+                    <p class="text-sm text-gray-500 mt-1">${module.subtitle}</p>
+                </div>
+                ${contentHTML}
+            </div>`;
+        }
+
+        // --- DANH SÁCH KHÓA HỌC (đọc từ coursesMeta trong data.js) ---
+        function renderCourseList(type) {
+            if (type === 'TSA') {
+                renderTsaCourseHome();
+                return;
+            }
+            const map = { 'HSA': 'course-hsa-container', 'THPT': 'course-thpt-container' };
+            const container = document.getElementById(map[type]);
+            if (!container) return;
+            const list = (typeof coursesMeta !== 'undefined' ? coursesMeta : []).filter(c => c.type === type);
+            if (list.length === 0) {
+                container.innerHTML = `<div class="col-span-full bg-white rounded-2xl shadow-sm border border-dashed border-gray-300 p-10 text-center">
+                    <div class="text-4xl mb-3">📚</div>
+                    <p class="font-bold text-navy">Chưa có khóa học nào trong mục này.</p>
+                    <p class="text-sm text-gray-500 mt-1">Khóa học đang được cập nhật, quay lại sau nhé.</p>
+                </div>`;
+                return;
+            }
+            container.innerHTML = list.map(buildGenericCourseCardHTML).join('');
         }
 
         // --- THANH ĐIỀU HƯỚNG LIQUID GLASS DƯỚI CÙNG ---
