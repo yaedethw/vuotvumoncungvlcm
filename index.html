@@ -957,6 +957,8 @@
         #view-realtime-exam .rt-lb-row { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); background-color: #0e1d38; }
         #view-realtime-exam .rt-lb-row.me { background-color: rgba(249, 115, 22, 0.16); border-color: rgba(251, 146, 60, 0.45); font-weight: 700; }
         #view-realtime-exam .rt-lb-name { color: #f8fafc; }
+        #view-realtime-exam .rt-avatar { overflow: hidden; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35); }
+        #view-realtime-exam .rt-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
         #view-realtime-exam .rt-room-card { background-color: #152a4e !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; }
         #view-realtime-exam .rt-time-option { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.16); background-color: #0e1d38; color: #cbd5e1; font-size: 14px; font-weight: 800; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s; }
         #view-realtime-exam .rt-time-option:hover { border-color: rgba(248, 113, 113, 0.65); color: #ffffff; }
@@ -3421,6 +3423,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                     currentUser.avatar = canvas.toDataURL('image/jpeg', 0.85);
                     renderUserAvatar();
                     persistCurrentUserProfile();
+                    if (typeof syncRtMyAvatar === 'function') syncRtMyAvatar();
                     showToast('Đã cập nhật ảnh đại diện!');
                     input.value = '';
                 };
@@ -3435,6 +3438,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             delete currentUser.avatar;
             renderUserAvatar();
             persistCurrentUserProfile();
+            if (typeof syncRtMyAvatar === 'function') syncRtMyAvatar();
             showToast('Đã xóa ảnh đại diện!');
         }
         window.addEventListener('DOMContentLoaded', () => {
@@ -6547,6 +6551,26 @@ function toggleExplanation(index) {
             return pool.slice(0, normalized.questionCount);
         }
         function rtMyName() { return (currentUser && currentUser.name) ? currentUser.name : 'Bạn'; }
+        function rtMyAvatar() {
+            const avatar = currentUser && typeof currentUser.avatar === 'string' ? currentUser.avatar : '';
+            return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(avatar) ? avatar : '';
+        }
+        function rtAvatarHTML(player, isMe, sizeClass) {
+            const name = (player && player.name) || '?';
+            let avatar = player && typeof player.avatar === 'string' ? player.avatar : '';
+            if (!avatar && isMe) avatar = rtMyAvatar();
+            if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(avatar)) avatar = '';
+            const initial = escapeHtml(name.trim().charAt(0).toUpperCase() || '?');
+            return `<span class="rt-avatar ${sizeClass} rounded-full bg-blue-500 text-white font-black flex items-center justify-center" title="${escapeHtml(name)}">${avatar ? `<img src="${avatar}" alt="Ảnh đại diện của ${escapeHtml(name)}">` : initial}</span>`;
+        }
+        function syncRtMyAvatar() {
+            if (!rtRoom || !rtRoom.myKey) return;
+            fetch(rtRoomUrl(rtRoom.code + '/players/' + rtRoom.myKey), {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ avatar: rtMyAvatar() || null })
+            }).catch(() => {});
+        }
         function rtMyKey() { return 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
         async function rtFetchRoom(code) {
@@ -6586,7 +6610,7 @@ function toggleExplanation(index) {
             const room = {
                 name: name, password: password, host: myKey, hostName: rtMyName(),
                 seed: seed, settings: settings, status: 'waiting', createdAt: Date.now(), startedAt: null,
-                players: { [myKey]: { name: rtMyName(), score: 0, answered: 0, finished: false, joinedAt: Date.now() } }
+                players: { [myKey]: { name: rtMyName(), avatar: rtMyAvatar() || null, score: 0, answered: 0, finished: false, joinedAt: Date.now() } }
             };
             try {
                 const res = await fetch(rtRoomUrl(code), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(room) });
@@ -6611,7 +6635,7 @@ function toggleExplanation(index) {
             if (room.status !== 'waiting') { showToast('Phòng này đã bắt đầu hoặc đã kết thúc.'); return; }
             if ((room.password || '') !== (password || '')) { showToast('Sai mật khẩu phòng.'); return; }
             const myKey = rtMyKey();
-            const player = { name: rtMyName(), score: 0, answered: 0, finished: false, joinedAt: Date.now() };
+            const player = { name: rtMyName(), avatar: rtMyAvatar() || null, score: 0, answered: 0, finished: false, joinedAt: Date.now() };
             try {
                 const res = await fetch(rtRoomUrl(code + '/players/' + myKey), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(player) });
                 if (!res.ok) { showToast('Không vào được phòng, bạn cần thêm nhánh rooms vào Rules Firebase.'); return; }
@@ -6664,8 +6688,8 @@ function toggleExplanation(index) {
             list.innerHTML = players.map(p => `
                 <li class="flex items-center justify-between p-3 rounded-xl border border-white/10" style="background-color:#0e1d38;">
                     <span class="flex items-center gap-2.5 text-sm font-bold text-white truncate">
-                        <span class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center shrink-0">${(p.name || '?')[0].toUpperCase()}</span>
-                        <span class="truncate">${p.name}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''}</span>
+                        ${rtAvatarHTML(p, rtRoom && p.key === rtRoom.myKey, 'w-9 h-9 text-sm')}
+                        <span class="truncate">${escapeHtml(p.name)}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''}</span>
                         ${rtRoom && p.key === rtRoom.hostKey ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-amber-900 shrink-0">CHỦ PHÒNG</span>' : ''}
                     </span>
                     <span class="text-xs font-bold shrink-0" style="color:#94a3b8;">${p.finished ? 'Đã xong' : 'Đang chờ'}</span>
@@ -6688,7 +6712,8 @@ function toggleExplanation(index) {
                 <li class="rt-lb-row ${rtRoom && p.key === rtRoom.myKey ? 'me' : ''}">
                     <div class="flex items-center gap-2.5 truncate">
                         <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-yellow-400 text-yellow-900' : 'bg-gray-200 text-gray-700'} text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
-                        <span class="text-sm rt-lb-name truncate">${p.name}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''}</span>
+                        ${rtAvatarHTML(p, rtRoom && p.key === rtRoom.myKey, 'w-8 h-8 text-xs')}
+                        <span class="text-sm rt-lb-name truncate">${escapeHtml(p.name)}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''}</span>
                     </div>
                     <span class="text-sm font-black text-red-400 shrink-0">${p.score} đ · ${p.answered || 0}/${rtQuestions.length || normalizeRtSettings(rtRoom && rtRoom.settings).questionCount}</span>
                 </li>`).join('');
@@ -6710,6 +6735,8 @@ function toggleExplanation(index) {
             const room = await rtFetchRoom(rtRoom.code);
             if (!room) { showToast('Phòng đã bị giải tán.'); exitRtRoomToLobby(); return; }
             rtRoom.status = room.status;
+            const myStoredPlayer = room.players && room.players[rtRoom.myKey];
+            if (myStoredPlayer && (myStoredPlayer.avatar || '') !== rtMyAvatar()) syncRtMyAvatar();
             if (room.status === 'waiting') {
                 rtRoom.settings = normalizeRtSettings(room.settings || rtRoom.settings);
                 const roomSettingsEl = document.getElementById('rt-room-settings');
@@ -6739,7 +6766,7 @@ function toggleExplanation(index) {
             const elapsedMs = rtRoom.startedAt ? Math.max(0, Date.now() - rtRoom.startedAt) : 0;
             rtCurrentIndex = Math.min(rtQuestions.length, Math.floor(elapsedMs / (rtSettings.questionTime * 1000)));
             rtMode = 'room';
-            rtPlayers = [{ name: rtMyName(), score: 0, isMe: true }];
+            rtPlayers = [{ name: rtMyName(), avatar: rtMyAvatar(), score: 0, isMe: true }];
             document.getElementById('rt-exam-waiting').classList.add('hidden');
             document.getElementById('rt-exam-content').classList.remove('hidden');
             document.getElementById('btn-rt-leave-playing').classList.remove('hidden');
@@ -6909,7 +6936,7 @@ function toggleExplanation(index) {
             rtCurrentIndex = 0;
 
             rtPlayers = [
-                { name: currentUser ? currentUser.name : "Bạn", score: 0, isMe: true },
+                { name: currentUser ? currentUser.name : "Bạn", avatar: rtMyAvatar(), score: 0, isMe: true },
                 { name: "Nguyễn Minh Tuấn (HUST)", score: 0, isMe: false },
                 { name: "Lê Hoàng Nam (Chuyên KHTN)", score: 0, isMe: false },
                 { name: "Phạm Bảo Ngọc (12A1)", score: 0, isMe: false }
@@ -6932,7 +6959,8 @@ function toggleExplanation(index) {
                     <li class="rt-lb-row ${p.isMe ? 'me' : ''}">
                         <div class="flex items-center gap-2.5 truncate">
                             <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-yellow-400 text-yellow-900' : 'bg-gray-200 text-gray-700'} text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
-                            <span class="text-sm rt-lb-name truncate">${p.name}</span>
+                            ${rtAvatarHTML(p, p.isMe, 'w-8 h-8 text-xs')}
+                            <span class="text-sm rt-lb-name truncate">${escapeHtml(p.name)}${p.isMe ? ' (Bạn)' : ''}</span>
                         </div>
                         <span class="text-sm font-black text-red-400 shrink-0">${p.score} đ</span>
                     </li>
