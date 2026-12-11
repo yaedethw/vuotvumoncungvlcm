@@ -1886,7 +1886,7 @@ const tsaCourseSections = [
                 lessons: [
                     {
                         title: "Số học",
-                        lecture: { url: "", text: "" },
+                        lecture: { url: "https://youtu.be/UXk20NCSe1o", text: "" },
                         handwritten: { url: "", text: "" },
                         homework: { url: "", text: "" },
                     },
