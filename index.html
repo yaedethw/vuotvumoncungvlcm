@@ -2083,16 +2083,16 @@
                 <!-- Điểm tổng + điểm theo phần -->
                 <div class="w-full flex flex-col md:flex-row gap-4 mt-6">
                     <div class="bg-custom-red text-white rounded-2xl p-6 md:w-60 shrink-0 flex flex-col items-center justify-center">
-                        <div class="text-sm font-bold">Điểm bài thi</div>
-                        <div class="text-[11px] font-semibold opacity-75 tracking-widest">OVERALL SCORE</div>
+                        <div class="text-sm font-bold" id="result-score-title">Điểm bài thi</div>
+                        <div class="text-[11px] font-semibold opacity-75 tracking-widest" id="result-score-sub">OVERALL SCORE</div>
                         <div class="flex items-baseline gap-1 mt-2">
                             <span class="text-5xl font-black tracking-tight" id="result-score-value">0.00</span>
-                            <span class="text-lg font-bold opacity-80">/ 100</span>
+                            <span class="text-lg font-bold opacity-80" id="result-score-max">/ 100</span>
                         </div>
                         <div class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mt-3" id="result-exam-type-badge">Hệ số</div>
                     </div>
                     <div class="flex-1 bg-gray-50 rounded-2xl border border-gray-100 px-5 py-4">
-                        <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Số câu đúng theo phần</div>
+                        <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1" id="result-parts-title">Số câu đúng theo phần</div>
                         <div id="result-parts-list"></div>
                     </div>
                 </div>
@@ -4134,39 +4134,74 @@ function openSubmitModal() {
                 document.getElementById('result-accuracy').innerText = accuracy + '%';
                 document.getElementById('result-correct-count').innerText = `${result.correct}/${result.total}`;
 
-                // Điểm tổng thang 100 để hiện trong ô điểm lớn của giấy chứng nhận
-                let overall100;
-                if (currentExamType === 'THPT') {
-                    overall100 = (parseFloat(result.score) * 10).toFixed(2);
-                    document.getElementById('result-exam-type-badge').innerText = "Hệ số: Chuẩn cấu trúc Bộ GD&ĐT";
-                } else {
-                    overall100 = result.total > 0 ? ((result.correct / result.total) * 100).toFixed(2) : '0.00';
-                    document.getElementById('result-exam-type-badge').innerText = currentExamType === 'HSA' ? "Hệ số: Barem HSA (ĐHQGHN)" : "Hệ số: Barem TSA";
-                }
-                document.getElementById('result-score-value').innerText = overall100;
+                // Giấy chứng nhận: HSA dùng mẫu phiếu báo điểm HSA (tổng /150, 3 phần mỗi phần /50);
+                // TSA/THPT dùng mẫu chung (điểm tổng /100, số câu đúng theo từng dạng câu hỏi).
+                const examInfo = examsMeta.find(e => e.id === currentExamId);
+                const examCategory = (examInfo && examInfo.category) || (currentExamId.indexOf('hsa_toan') === 0 ? 'math' : currentExamId.indexOf('hsa_van') === 0 ? 'language' : currentExamId.indexOf('hsa_khoahoc') === 0 ? 'science' : '');
 
-                // Số câu đúng theo từng phần (Trắc nghiệm / Đúng-Sai / Điền đáp án...)
-                const partLabels = { multiple_choice: 'Trắc nghiệm', true_false: 'Đúng / Sai', fill_blank: 'Điền đáp án', drag_drop: 'Kéo thả', multiple_select: 'Chọn nhiều đáp án' };
-                const partOrder = ['multiple_choice', 'true_false', 'fill_blank', 'drag_drop', 'multiple_select'];
-                const examQuestionsData = allExamsData[currentExamId] || [];
-                const partStats = {};
-                partOrder.forEach(t => { partStats[t] = {correct: 0, total: 0}; });
-                examQuestionsData.forEach(q => {
-                    if (!partStats[q.type]) partStats[q.type] = {correct: 0, total: 0};
-                    partStats[q.type].total++;
-                    if (checkQuestionCorrectness(q)) partStats[q.type].correct++;
-                });
-                document.getElementById('result-parts-list').innerHTML = partOrder.filter(t => partStats[t].total > 0).map(t => {
-                    const p = partStats[t];
-                    return `<div class="flex items-center gap-3 py-2.5 border-b border-gray-100 last:border-0">
-                        <div class="w-11 h-11 shrink-0 bg-custom-red text-white rounded-lg flex items-center justify-center text-lg font-black">${p.correct}</div>
-                        <div class="flex-1 text-left">
-                            <div class="text-sm font-bold text-gray-800">${partLabels[t] || t}</div>
-                            <div class="text-xs text-gray-400">Số câu đúng</div>
-                        </div>
-                        <div class="text-sm font-bold text-gray-500">/ ${p.total} câu</div>
-                    </div>`;
-                }).join('');
+                if (currentExamType === 'HSA') {
+                    document.getElementById('result-score-title').innerText = 'Tổng điểm';
+                    document.getElementById('result-score-sub').innerText = 'TOTAL SCORE';
+                    document.getElementById('result-score-max').innerText = '/ 150';
+                    // Tổng HSA = số câu đúng cộng dồn các phần đã làm trong bài này (mỗi đề HSA của VLCM là 1 phần, 50 câu)
+                    document.getElementById('result-score-value').innerText = String(result.correct);
+                    document.getElementById('result-exam-type-badge').innerText = 'Hệ số: Barem HSA (ĐHQGHN)';
+                    document.getElementById('result-parts-title').innerText = 'Điểm theo phần thi HSA';
+                    const hsaSections = [
+                        { key: 'math', vi: 'Toán học và Xử lý số liệu', en: 'Math &amp; Data Analysis', note: 'Bắt buộc - Compulsory' },
+                        { key: 'language', vi: 'Ngôn ngữ - Văn học', en: 'Language - Literature', note: 'Bắt buộc - Compulsory' },
+                        { key: 'science', vi: 'Khoa học hoặc Tiếng Anh', en: 'Science or English', note: 'Tự chọn - Selective' },
+                    ];
+                    document.getElementById('result-parts-list').innerHTML = '<div class="grid grid-cols-3 gap-2">' + hsaSections.map(s => {
+                        const taken = examCategory === s.key;
+                        const scoreTxt = taken ? result.correct : '—';
+                        return `<div class="rounded-xl border-2 p-3 text-center ${taken ? 'border-red-200 bg-red-50' : 'border-gray-100 bg-white'}">
+                            <div class="text-xs font-bold text-gray-800 leading-tight">${s.vi}</div>
+                            <div class="text-[10px] text-gray-400 leading-tight mt-0.5">${s.en}</div>
+                            <div class="text-2xl font-black mt-1.5 ${taken ? 'text-custom-red' : 'text-gray-300'}">${scoreTxt}</div>
+                            <div class="text-[11px] font-bold text-gray-400">| 0 - 50</div>
+                            <div class="text-[10px] text-gray-400 mt-1">${s.note}</div>
+                        </div>`;
+                    }).join('') + '</div>';
+                } else {
+                    document.getElementById('result-score-title').innerText = 'Điểm bài thi';
+                    document.getElementById('result-score-sub').innerText = 'OVERALL SCORE';
+                    document.getElementById('result-score-max').innerText = '/ 100';
+                    document.getElementById('result-parts-title').innerText = 'Số câu đúng theo phần';
+                    // Điểm tổng thang 100 để hiện trong ô điểm lớn của giấy chứng nhận
+                    let overall100;
+                    if (currentExamType === 'THPT') {
+                        overall100 = (parseFloat(result.score) * 10).toFixed(2);
+                        document.getElementById('result-exam-type-badge').innerText = "Hệ số: Chuẩn cấu trúc Bộ GD&ĐT";
+                    } else {
+                        overall100 = result.total > 0 ? ((result.correct / result.total) * 100).toFixed(2) : '0.00';
+                        document.getElementById('result-exam-type-badge').innerText = "Hệ số: Barem TSA";
+                    }
+                    document.getElementById('result-score-value').innerText = overall100;
+
+                    // Số câu đúng theo từng phần (Trắc nghiệm / Đúng-Sai / Điền đáp án...)
+                    const partLabels = { multiple_choice: 'Trắc nghiệm', true_false: 'Đúng / Sai', fill_blank: 'Điền đáp án', drag_drop: 'Kéo thả', multiple_select: 'Chọn nhiều đáp án' };
+                    const partOrder = ['multiple_choice', 'true_false', 'fill_blank', 'drag_drop', 'multiple_select'];
+                    const examQuestionsData = allExamsData[currentExamId] || [];
+                    const partStats = {};
+                    partOrder.forEach(t => { partStats[t] = {correct: 0, total: 0}; });
+                    examQuestionsData.forEach(q => {
+                        if (!partStats[q.type]) partStats[q.type] = {correct: 0, total: 0};
+                        partStats[q.type].total++;
+                        if (checkQuestionCorrectness(q)) partStats[q.type].correct++;
+                    });
+                    document.getElementById('result-parts-list').innerHTML = partOrder.filter(t => partStats[t].total > 0).map(t => {
+                        const p = partStats[t];
+                        return `<div class="flex items-center gap-3 py-2.5 border-b border-gray-100 last:border-0">
+                            <div class="w-11 h-11 shrink-0 bg-custom-red text-white rounded-lg flex items-center justify-center text-lg font-black">${p.correct}</div>
+                            <div class="flex-1 text-left">
+                                <div class="text-sm font-bold text-gray-800">${partLabels[t] || t}</div>
+                                <div class="text-xs text-gray-400">Số câu đúng</div>
+                            </div>
+                            <div class="text-sm font-bold text-gray-500">/ ${p.total} câu</div>
+                        </div>`;
+                    }).join('');
+                }
 
                 lastActiveViewBeforeExam = currentExamType === 'THPT' ? 'exam-school-list' : (currentExamType === 'HSA' ? 'exam-hsa-list' : 'exam-list');
             }
