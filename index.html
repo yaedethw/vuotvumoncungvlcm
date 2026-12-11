@@ -1329,6 +1329,80 @@
             border: 1px solid #ffffff;
         }
 
+        /* === THANH KÉO CHỈNH ĐỘ RỘNG NỘI DUNG / DANH SÁCH CÂU HỎI === */
+        .exam-layout-resizer {
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .exam-layout-resizer {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 14px;
+                width: 14px;
+                margin: 0 -5px;
+                position: relative;
+                z-index: 30;
+                cursor: col-resize;
+                touch-action: none;
+                user-select: none;
+                -webkit-user-select: none;
+                outline: none;
+            }
+            .exam-layout-resizer::before {
+                content: '';
+                position: absolute;
+                top: 12px;
+                bottom: 12px;
+                left: 50%;
+                width: 3px;
+                transform: translateX(-50%);
+                border-radius: 9999px;
+                background-color: #cbd5e1;
+                transition: background-color 0.15s ease, width 0.15s ease;
+            }
+            .exam-layout-resizer:hover::before,
+            .exam-layout-resizer:focus-visible::before,
+            .exam-layout-resizer.dragging::before {
+                width: 5px;
+                background-color: #2563eb;
+            }
+            .exam-layout-resizer-grip {
+                position: relative;
+                z-index: 1;
+                width: 18px;
+                height: 44px;
+                border-radius: 9999px;
+                background-color: #ffffff;
+                border: 1px solid #cbd5e1;
+                box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+                color: #64748b;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 10px;
+                transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+            }
+            .exam-layout-resizer:hover .exam-layout-resizer-grip,
+            .exam-layout-resizer:focus-visible .exam-layout-resizer-grip,
+            .exam-layout-resizer.dragging .exam-layout-resizer-grip {
+                color: #2563eb;
+                border-color: #93c5fd;
+                transform: scale(1.06);
+            }
+        }
+        @media (max-width: 767px) {
+            .exam-side-panel { width: 100% !important; }
+        }
+        body.exam-layout-resizing {
+            cursor: col-resize !important;
+            user-select: none !important;
+            -webkit-user-select: none !important;
+        }
+        body.exam-layout-resizing * {
+            cursor: col-resize !important;
+        }
+
         /* === LỊCH SỬ LÀM BÀI: THPT / HSA / TSA + MÔN CON === */
         .history-type-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
         .history-type-card {
@@ -2647,14 +2721,17 @@
             </div>
             <button onclick="submitExam()" class="md:hidden px-4 py-1.5 bg-[#b91c1c] text-white text-sm font-bold rounded-lg shrink-0">Nộp bài</button>
         </header>
-        <div class="flex-1 flex flex-col md:flex-row overflow-hidden p-4 md:p-6 gap-6 relative">
-            <div class="flex-1 bg-white rounded-xl shadow-sm border border-gray-200 overflow-y-auto relative flex flex-col">
+        <div id="exam-split-layout" class="flex-1 flex flex-col md:flex-row overflow-hidden p-4 md:p-6 gap-6 relative">
+            <div class="flex-1 min-w-0 bg-white rounded-xl shadow-sm border border-gray-200 overflow-y-auto relative flex flex-col">
                 <div class="watermark-bg" id="watermark-container"></div>
                 <div id="exam-content-container" class="p-6 md:p-8 relative z-10 flex-1">
                     <!-- HTML danh sách câu hỏi -->
                 </div>
             </div>
-            <div class="w-full md:w-80 flex flex-col gap-6 shrink-0 max-h-60 md:max-h-full md:h-full">
+            <div class="exam-layout-resizer" data-resizer-for="exam-side-panel" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Kéo sang trái hoặc phải để chỉnh độ rộng nội dung và danh sách câu hỏi" title="Kéo sang trái/phải để chỉnh độ rộng. Nhấp 2 lần để về mặc định.">
+                <span class="exam-layout-resizer-grip"><i class="fa-solid fa-left-right"></i></span>
+            </div>
+            <div id="exam-side-panel" class="exam-side-panel w-full md:w-80 flex flex-col gap-6 shrink-0 max-h-60 md:max-h-full md:h-full">
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
                     <h3 class="font-bold text-gray-800 border-b border-gray-100 pb-3 mb-4 hidden md:block">Thông tin thí sinh</h3>
                     <div class="hidden md:flex items-center gap-2 mb-4 text-gray-700">
@@ -2899,14 +2976,17 @@
                 <i class="fa-solid fa-arrow-left mr-2"></i> Quay lại
             </button>
         </header>
-        <div class="flex-1 flex flex-col md:flex-row overflow-hidden p-4 md:p-6 gap-6 relative">
-            <div class="flex-1 bg-white rounded-xl shadow-sm border border-gray-200 overflow-y-auto relative flex flex-col">
+        <div id="review-split-layout" class="flex-1 flex flex-col md:flex-row overflow-hidden p-4 md:p-6 gap-6 relative">
+            <div class="flex-1 min-w-0 bg-white rounded-xl shadow-sm border border-gray-200 overflow-y-auto relative flex flex-col">
                 <div id="review-content-container" class="p-6 md:p-8 relative z-10 flex-1">
                     <!-- JS sẽ tự động đổ danh sách câu hỏi xem lại vào đây -->
                 </div>
             </div>
+            <div class="exam-layout-resizer" data-resizer-for="review-side-panel" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Kéo sang trái hoặc phải để chỉnh độ rộng nội dung và danh sách câu hỏi" title="Kéo sang trái/phải để chỉnh độ rộng. Nhấp 2 lần để về mặc định.">
+                <span class="exam-layout-resizer-grip"><i class="fa-solid fa-left-right"></i></span>
+            </div>
 
-            <div class="w-full md:w-80 flex flex-col gap-6 shrink-0 max-h-52 md:max-h-full md:h-full">
+            <div id="review-side-panel" class="exam-side-panel w-full md:w-80 flex flex-col gap-6 shrink-0 max-h-52 md:max-h-full md:h-full">
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex-1 flex flex-col overflow-hidden">
                     <h3 class="font-bold text-gray-800 text-sm text-center mb-4">Mức độ hoàn thành</h3>
                     <div class="flex justify-center gap-4 text-[10px] text-gray-500 mb-6 font-bold uppercase">
@@ -4922,6 +5002,99 @@ async function syncStreakToCloud() {
                 MathJax.typesetPromise([container]).catch((err) => console.log(err.message));
             }
         }
+
+        // --- KÉO CHỈNH ĐỘ RỘNG NỘI DUNG / DANH SÁCH CÂU HỎI ---
+        const EXAM_SIDE_PANEL_DEFAULT_WIDTH = 320;
+        const EXAM_SIDE_PANEL_MIN_WIDTH = 220;
+        const EXAM_SIDE_PANEL_MAX_WIDTH = 560;
+        const EXAM_SIDE_PANEL_STORAGE_KEY = 'vlcm_exam_side_panel_width';
+
+        function clampExamSidePanelWidth(width, containerWidth) {
+            const available = Number(containerWidth) || window.innerWidth || 1200;
+            const maxByContainer = Math.max(EXAM_SIDE_PANEL_MIN_WIDTH, available - 460);
+            const maxWidth = Math.min(EXAM_SIDE_PANEL_MAX_WIDTH, maxByContainer);
+            return Math.round(Math.min(maxWidth, Math.max(EXAM_SIDE_PANEL_MIN_WIDTH, Number(width) || EXAM_SIDE_PANEL_DEFAULT_WIDTH)));
+        }
+
+        function applyExamSidePanelWidth(width, save = false) {
+            const panels = ['exam-side-panel', 'review-side-panel']
+                .map(id => document.getElementById(id))
+                .filter(Boolean);
+            const containerWidth = panels[0]?.parentElement?.clientWidth || window.innerWidth || 1200;
+            const clampedWidth = clampExamSidePanelWidth(width, containerWidth);
+            panels.forEach(panel => {
+                panel.style.width = window.innerWidth >= 768 ? clampedWidth + 'px' : '';
+            });
+            if (save) {
+                try { localStorage.setItem(EXAM_SIDE_PANEL_STORAGE_KEY, String(clampedWidth)); } catch (e) {}
+            }
+            return clampedWidth;
+        }
+
+        function getSavedExamSidePanelWidth() {
+            try {
+                const saved = parseInt(localStorage.getItem(EXAM_SIDE_PANEL_STORAGE_KEY), 10);
+                if (Number.isFinite(saved)) return saved;
+            } catch (e) {}
+            return EXAM_SIDE_PANEL_DEFAULT_WIDTH;
+        }
+
+        function initExamLayoutResizers() {
+            applyExamSidePanelWidth(getSavedExamSidePanelWidth());
+            document.querySelectorAll('.exam-layout-resizer').forEach(resizer => {
+                resizer.addEventListener('pointerdown', event => {
+                    if (window.innerWidth < 768) return;
+                    const panel = document.getElementById(resizer.dataset.resizerFor);
+                    if (!panel) return;
+                    event.preventDefault();
+                    const layout = panel.parentElement;
+                    const startX = event.clientX;
+                    const startWidth = panel.getBoundingClientRect().width;
+                    const containerWidth = layout?.clientWidth || window.innerWidth;
+                    let currentWidth = startWidth;
+                    resizer.classList.add('dragging');
+                    document.body.classList.add('exam-layout-resizing');
+
+                    const onPointerMove = moveEvent => {
+                        // Kéo sang trái: cột danh sách câu hỏi to ra, nội dung nhỏ lại.
+                        // Kéo sang phải: nội dung câu hỏi to ra, cột danh sách nhỏ lại.
+                        currentWidth = applyExamSidePanelWidth(startWidth - (moveEvent.clientX - startX), false);
+                        // applyExamSidePanelWidth tự clamp theo layout đầu tiên; clamp lại theo layout đang kéo cho chắc.
+                        currentWidth = clampExamSidePanelWidth(currentWidth, containerWidth);
+                        ['exam-side-panel', 'review-side-panel'].forEach(id => {
+                            const item = document.getElementById(id);
+                            if (item) item.style.width = currentWidth + 'px';
+                        });
+                    };
+                    const onPointerUp = () => {
+                        document.removeEventListener('pointermove', onPointerMove);
+                        document.removeEventListener('pointerup', onPointerUp);
+                        resizer.classList.remove('dragging');
+                        document.body.classList.remove('exam-layout-resizing');
+                        applyExamSidePanelWidth(currentWidth, true);
+                    };
+                    document.addEventListener('pointermove', onPointerMove);
+                    document.addEventListener('pointerup', onPointerUp);
+                });
+
+                resizer.addEventListener('dblclick', () => {
+                    applyExamSidePanelWidth(EXAM_SIDE_PANEL_DEFAULT_WIDTH, true);
+                });
+
+                resizer.addEventListener('keydown', event => {
+                    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                    event.preventDefault();
+                    const panel = document.getElementById(resizer.dataset.resizerFor);
+                    const currentWidth = panel ? panel.getBoundingClientRect().width : getSavedExamSidePanelWidth();
+                    const nextWidth = currentWidth + (event.key === 'ArrowLeft' ? 20 : -20);
+                    applyExamSidePanelWidth(nextWidth, true);
+                });
+            });
+            window.addEventListener('resize', () => {
+                applyExamSidePanelWidth(getSavedExamSidePanelWidth());
+            });
+        }
+        initExamLayoutResizers();
 
         // --- CHẾ ĐỘ LÀM BÀI: TOÀN MÀN HÌNH + ẨN GEMINI ---
         let isExamInProgress = false;
