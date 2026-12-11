@@ -1887,7 +1887,7 @@ const tsaCourseSections = [
                     {
                         title: "Số học",
                         lecture: { url: "https://youtu.be/UXk20NCSe1o", text: "" },
-                        handwritten: { url: "", text: "" },
+                        handwritten: { url: "bvt-bai-01-so-hoc.pdf", text: "" },
                         homework: { url: "", text: "" },
                     },
                     {
