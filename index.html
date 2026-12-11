@@ -2056,39 +2056,70 @@
         <div class="absolute top-[-10%] right-[-10%] w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
         <div class="absolute bottom-[-10%] left-[-10%] w-96 h-96 bg-red-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
 
-        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl mx-4 p-8 md:p-12 relative z-10 border border-gray-100 flex flex-col items-center">
-            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-4xl mb-6 shadow-sm">
-                <i class="fa-solid fa-check-double"></i>
-            </div>
-            
-            <h2 class="text-3xl font-black text-navy mb-2">Hoàn thành bài thi!</h2>
-            <p class="text-gray-500 font-medium mb-8 text-center" id="result-exam-title">Tên kì thi</p>
-
-            <div class="w-full bg-gray-50 rounded-2xl p-8 mb-8 border border-gray-100 flex flex-col items-center justify-center">
-                <div class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-4" id="result-score-label">ĐIỂM SỐ</div>
-                <div class="text-6xl font-black text-custom-red tracking-tighter" id="result-score-value">0.00</div>
-                <div class="text-sm font-semibold text-blue-600 mt-4 bg-blue-50 px-4 py-1.5 rounded-full" id="result-exam-type-badge">Hệ số</div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full mb-10">
-                <div class="bg-white border border-gray-100 rounded-xl p-4 flex flex-col items-center shadow-sm">
-                    <i class="fa-regular fa-clock text-gray-400 text-xl mb-2"></i>
-                    <div class="text-xs text-gray-500 font-bold mb-1">THỜI GIAN LÀM</div>
-                    <div class="text-lg font-black text-navy" id="result-time-spent">00:00</div>
+        <div class="relative z-10 w-full max-w-2xl mx-4 flex flex-col items-center">
+            <!-- Giấy chứng nhận kết quả thi (kiểu phiếu báo điểm TSA, đầu giấy là VLCM) -->
+            <div class="bg-white rounded-3xl shadow-2xl w-full p-8 md:p-10 border-2 border-red-200">
+                <!-- Đầu giấy: VLCM thay cho TSA -->
+                <div class="flex items-start justify-between gap-4 pb-4 border-b-2 border-gray-100">
+                    <div class="text-5xl font-black tracking-tight leading-none" style="color: #1e3a8a;">VLCM</div>
+                    <div class="text-right text-[11px] md:text-xs font-bold leading-relaxed" style="color: #1e3a8a;">
+                        HỆ THỐNG HỌC TẬP VÀ LUYỆN THI<br>
+                        <span class="text-gray-500 font-semibold">TSA &bull; HSA &bull; THPT</span>
+                    </div>
                 </div>
-                <div class="bg-white border border-gray-100 rounded-xl p-4 flex flex-col items-center shadow-sm">
-                    <i class="fa-solid fa-bullseye text-green-500 text-xl mb-2"></i>
-                    <div class="text-xs text-gray-500 font-bold mb-1">ĐỘ CHÍNH XÁC</div>
-                    <div class="text-lg font-black text-navy" id="result-accuracy">0%</div>
+
+                <!-- Băng đỏ tiêu đề -->
+                <div class="bg-custom-red text-white text-center font-black text-lg md:text-xl tracking-wide py-2.5 rounded-lg mt-5">GIẤY CHỨNG NHẬN KẾT QUẢ THI</div>
+                <p class="text-center font-bold tracking-[0.3em] text-custom-red text-xs mt-2">TEST REPORT FORM</p>
+
+                <!-- Thông tin thí sinh -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-left w-full mt-6 text-sm">
+                    <div><span class="text-gray-400 font-semibold">Họ tên:</span> <span class="font-bold text-gray-800" id="result-student-name">...</span></div>
+                    <div><span class="text-gray-400 font-semibold">Ngày thi:</span> <span class="font-bold text-gray-800" id="result-exam-date">...</span></div>
+                    <div><span class="text-gray-400 font-semibold">Tài khoản:</span> <span class="font-bold text-gray-800 break-all" id="result-student-account">...</span></div>
+                    <div><span class="text-gray-400 font-semibold">Đề thi:</span> <span class="font-bold text-gray-800" id="result-exam-title">...</span></div>
                 </div>
-                <div class="bg-white border border-gray-100 rounded-xl p-4 flex flex-col items-center shadow-sm">
-                    <i class="fa-solid fa-chart-simple text-blue-500 text-xl mb-2"></i>
-                    <div class="text-xs text-gray-500 font-bold mb-1">SỐ CÂU ĐÚNG</div>
-                    <div class="text-lg font-black text-navy" id="result-correct-count">0/0</div>
+
+                <!-- Điểm tổng + điểm theo phần -->
+                <div class="w-full flex flex-col md:flex-row gap-4 mt-6">
+                    <div class="bg-custom-red text-white rounded-2xl p-6 md:w-60 shrink-0 flex flex-col items-center justify-center">
+                        <div class="text-sm font-bold">Điểm bài thi</div>
+                        <div class="text-[11px] font-semibold opacity-75 tracking-widest">OVERALL SCORE</div>
+                        <div class="flex items-baseline gap-1 mt-2">
+                            <span class="text-5xl font-black tracking-tight" id="result-score-value">0.00</span>
+                            <span class="text-lg font-bold opacity-80">/ 100</span>
+                        </div>
+                        <div class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mt-3" id="result-exam-type-badge">Hệ số</div>
+                    </div>
+                    <div class="flex-1 bg-gray-50 rounded-2xl border border-gray-100 px-5 py-4">
+                        <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Số câu đúng theo phần</div>
+                        <div id="result-parts-list"></div>
+                    </div>
                 </div>
+
+                <!-- 3 chỉ số nhanh -->
+                <div class="grid grid-cols-3 gap-3 w-full mt-4">
+                    <div class="bg-white border border-gray-100 rounded-xl p-3 flex flex-col items-center shadow-sm">
+                        <i class="fa-regular fa-clock text-gray-400 mb-1"></i>
+                        <div class="text-[11px] text-gray-500 font-bold">THỜI GIAN LÀM</div>
+                        <div class="text-base font-black text-navy" id="result-time-spent">00:00</div>
+                    </div>
+                    <div class="bg-white border border-gray-100 rounded-xl p-3 flex flex-col items-center shadow-sm">
+                        <i class="fa-solid fa-bullseye text-green-500 mb-1"></i>
+                        <div class="text-[11px] text-gray-500 font-bold">ĐỘ CHÍNH XÁC</div>
+                        <div class="text-base font-black text-navy" id="result-accuracy">0%</div>
+                    </div>
+                    <div class="bg-white border border-gray-100 rounded-xl p-3 flex flex-col items-center shadow-sm">
+                        <i class="fa-solid fa-chart-simple text-blue-500 mb-1"></i>
+                        <div class="text-[11px] text-gray-500 font-bold">SỐ CÂU ĐÚNG</div>
+                        <div class="text-base font-black text-navy" id="result-correct-count">0/0</div>
+                    </div>
+                </div>
+
+                <p class="text-center text-xs text-gray-400 mt-6">VLCM &mdash; Hệ thống học tập và luyện thi TSA &bull; HSA &bull; THPT</p>
             </div>
 
-            <div class="flex gap-4 w-full">
+            <div class="flex gap-4 w-full mt-4">
                 <button onclick="closeResultAndGoHome()" class="flex-1 py-3.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition-colors">
                     Trở về thư viện
                 </button>
@@ -4096,19 +4127,46 @@ function openSubmitModal() {
                 document.getElementById('view-exam-result').classList.remove('hidden');
 
                 document.getElementById('result-exam-title').innerText = document.getElementById('active-exam-title').innerText;
+                document.getElementById('result-student-name').innerText = currentUser.name || '—';
+                document.getElementById('result-student-account').innerText = currentSessionEmail || '—';
+                document.getElementById('result-exam-date').innerText = new Date().toLocaleDateString('vi-VN', {day: '2-digit', month: '2-digit', year: 'numeric'});
                 document.getElementById('result-time-spent').innerText = timeFormatted;
                 document.getElementById('result-accuracy').innerText = accuracy + '%';
                 document.getElementById('result-correct-count').innerText = `${result.correct}/${result.total}`;
-                
+
+                // Điểm tổng thang 100 để hiện trong ô điểm lớn của giấy chứng nhận
+                let overall100;
                 if (currentExamType === 'THPT') {
-                    document.getElementById('result-score-label').innerText = "ĐIỂM SỐ (THANG 10)";
-                    document.getElementById('result-score-value').innerText = result.score;
+                    overall100 = (parseFloat(result.score) * 10).toFixed(2);
                     document.getElementById('result-exam-type-badge').innerText = "Hệ số: Chuẩn cấu trúc Bộ GD&ĐT";
                 } else {
-                    document.getElementById('result-score-label').innerText = "TỔNG SỐ CÂU ĐÚNG";
-                    document.getElementById('result-score-value').innerText = `${result.score}/${result.total}`;
+                    overall100 = result.total > 0 ? ((result.correct / result.total) * 100).toFixed(2) : '0.00';
                     document.getElementById('result-exam-type-badge').innerText = currentExamType === 'HSA' ? "Hệ số: Barem HSA (ĐHQGHN)" : "Hệ số: Barem TSA";
                 }
+                document.getElementById('result-score-value').innerText = overall100;
+
+                // Số câu đúng theo từng phần (Trắc nghiệm / Đúng-Sai / Điền đáp án...)
+                const partLabels = { multiple_choice: 'Trắc nghiệm', true_false: 'Đúng / Sai', fill_blank: 'Điền đáp án', drag_drop: 'Kéo thả', multiple_select: 'Chọn nhiều đáp án' };
+                const partOrder = ['multiple_choice', 'true_false', 'fill_blank', 'drag_drop', 'multiple_select'];
+                const examQuestionsData = allExamsData[currentExamId] || [];
+                const partStats = {};
+                partOrder.forEach(t => { partStats[t] = {correct: 0, total: 0}; });
+                examQuestionsData.forEach(q => {
+                    if (!partStats[q.type]) partStats[q.type] = {correct: 0, total: 0};
+                    partStats[q.type].total++;
+                    if (checkQuestionCorrectness(q)) partStats[q.type].correct++;
+                });
+                document.getElementById('result-parts-list').innerHTML = partOrder.filter(t => partStats[t].total > 0).map(t => {
+                    const p = partStats[t];
+                    return `<div class="flex items-center gap-3 py-2.5 border-b border-gray-100 last:border-0">
+                        <div class="w-11 h-11 shrink-0 bg-custom-red text-white rounded-lg flex items-center justify-center text-lg font-black">${p.correct}</div>
+                        <div class="flex-1 text-left">
+                            <div class="text-sm font-bold text-gray-800">${partLabels[t] || t}</div>
+                            <div class="text-xs text-gray-400">Số câu đúng</div>
+                        </div>
+                        <div class="text-sm font-bold text-gray-500">/ ${p.total} câu</div>
+                    </div>`;
+                }).join('');
 
                 lastActiveViewBeforeExam = currentExamType === 'THPT' ? 'exam-school-list' : (currentExamType === 'HSA' ? 'exam-hsa-list' : 'exam-list');
             }
