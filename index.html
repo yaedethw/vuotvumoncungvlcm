@@ -178,7 +178,9 @@
             bottom: 100px;
             right: 30px;
             width: 350px;
+            max-width: calc(100vw - 24px);
             height: 500px;
+            max-height: calc(100dvh - 120px);
             background: white;
             border-radius: 20px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.15);
@@ -197,6 +199,56 @@
             opacity: 1;
             pointer-events: auto;
             transform: translateY(0) scale(1);
+        }
+
+        /* Phóng to khoảng 2/3 màn hình để đọc lời giải và xem ảnh đề rõ hơn */
+        .gemini-chat-panel.expanded {
+            right: 24px;
+            bottom: 24px;
+            width: min(66.666vw, 980px);
+            max-width: calc(100vw - 32px);
+            height: min(88dvh, 920px);
+            max-height: calc(100dvh - 32px);
+            border-radius: 24px;
+        }
+        .gemini-image-preview {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #bfdbfe;
+            border-radius: 14px;
+            background-color: #eff6ff;
+        }
+        .gemini-image-preview img {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #dbeafe;
+            background-color: #ffffff;
+        }
+        .gemini-message-image {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            max-height: 360px;
+            object-fit: contain;
+            border-radius: 14px;
+            margin-bottom: 8px;
+            background-color: #ffffff;
+        }
+        @media (max-width: 720px) {
+            .gemini-chat-panel { right: 12px; bottom: 92px; }
+            .gemini-chat-panel.expanded {
+                right: 8px;
+                bottom: 8px;
+                width: calc(100vw - 16px);
+                max-width: calc(100vw - 16px);
+                height: calc(100dvh - 16px);
+                max-height: calc(100dvh - 16px);
+            }
         }
         
         .sparkle-icon {
@@ -2819,7 +2871,7 @@
         <i class="fa-solid fa-wand-magic-sparkles sparkle-icon"></i>
     </div>
 
-    <div id="gemini-chat-panel" class="gemini-chat-panel border border-blue-100">
+    <div id="gemini-chat-panel" class="gemini-chat-panel border border-blue-100" onpaste="handleGeminiPaste(event)" ondragover="event.preventDefault()" ondrop="handleGeminiDrop(event)">
         <!-- Header -->
         <div class="bg-gradient-to-r from-blue-600 to-blue-400 p-4 flex justify-between items-center text-white shrink-0">
             <div class="flex items-center gap-2 font-bold">
@@ -2829,6 +2881,9 @@
             <div class="flex items-center gap-1">
                 <button type="button" onclick="toggleGeminiKeyBox()" title="Cài đặt API Key" class="hover:bg-white/20 w-8 h-8 rounded-full flex items-center justify-center transition">
                     <i class="fa-solid fa-key text-xs"></i>
+                </button>
+                <button id="gemini-expand-btn" type="button" onclick="toggleGeminiExpanded()" title="Phóng to khoảng 2/3 màn hình" aria-label="Phóng to khoảng 2/3 màn hình" aria-pressed="false" class="hover:bg-white/20 w-8 h-8 rounded-full flex items-center justify-center transition">
+                    <i id="gemini-expand-icon" class="fa-solid fa-expand text-xs"></i>
                 </button>
                 <button type="button" onclick="clearGeminiChat()" title="Xóa đoạn chat" class="hover:bg-white/20 w-8 h-8 rounded-full flex items-center justify-center transition">
                     <i class="fa-regular fa-trash-can text-xs"></i>
@@ -2858,19 +2913,34 @@
                     <i class="fa-solid fa-robot"></i>
                 </div>
                 <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-gray-100 text-gray-700">
-                    Chào bạn! Mình là gia sư AI Gemini. Bạn cần giải thích bài Toán, Lý, Hóa, Sinh hay ôn tập phần nào hôm nay?
+                    Chào bạn! Mình là gia sư AI Gemini. Bạn cần giải thích bài Toán, Lý, Hóa, Sinh hay ôn tập phần nào hôm nay? Bạn cũng có thể bấm biểu tượng ảnh ở dưới để gửi ảnh đề bài cho mình giải.
                 </div>
             </div>
         </div>
 
-        <!-- Ô nhập liệu -->
+        <!-- Ô nhập liệu + gửi ảnh đề bài -->
         <div class="p-3 bg-white border-t border-gray-100 shrink-0">
-            <form onsubmit="sendGeminiMessage(event)" class="relative">
-                <input id="gemini-input" type="text" autocomplete="off" class="w-full bg-gray-100 border border-gray-200 text-sm rounded-full py-2.5 pl-4 pr-12 focus:outline-none focus:border-blue-400 focus:bg-white transition-colors" placeholder="Hỏi trợ lý AI...">
-                <button type="submit" class="absolute right-1.5 top-1.5 w-8 h-8 bg-blue-500 hover:bg-blue-600 text-white rounded-full flex items-center justify-center transition-colors">
+            <div id="gemini-image-preview" class="gemini-image-preview hidden">
+                <img id="gemini-image-preview-img" alt="Ảnh đề bài sắp gửi">
+                <div class="flex-1 min-w-0">
+                    <div id="gemini-image-preview-name" class="text-xs font-bold text-navy truncate">Ảnh đề bài</div>
+                    <div class="text-[11px] text-gray-500">Ảnh sẽ gửi kèm câu hỏi. Không gõ chữ cũng được, Gemini sẽ tự đọc đề và giải.</div>
+                </div>
+                <button type="button" onclick="removeGeminiImage()" title="Bỏ ảnh này" aria-label="Bỏ ảnh này" class="w-8 h-8 rounded-full bg-white hover:bg-red-50 text-gray-500 hover:text-red-600 flex items-center justify-center transition shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="sendGeminiMessage(event)" class="flex items-center gap-2">
+                <input id="gemini-image-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleGeminiImageSelect(event)">
+                <button type="button" onclick="document.getElementById('gemini-image-input').click()" title="Đưa ảnh đề bài cho Gemini giải" aria-label="Đưa ảnh đề bài cho Gemini giải" class="w-10 h-10 shrink-0 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-full flex items-center justify-center transition-colors">
+                    <i class="fa-regular fa-image"></i>
+                </button>
+                <input id="gemini-input" type="text" autocomplete="off" class="flex-1 min-w-0 bg-gray-100 border border-gray-200 text-sm rounded-full py-2.5 px-4 focus:outline-none focus:border-blue-400 focus:bg-white transition-colors" placeholder="Hỏi trợ lý AI hoặc gửi ảnh đề...">
+                <button type="submit" title="Gửi" aria-label="Gửi" class="w-10 h-10 shrink-0 bg-blue-500 hover:bg-blue-600 text-white rounded-full flex items-center justify-center transition-colors">
                     <i class="fa-solid fa-paper-plane text-xs"></i>
                 </button>
             </form>
+            <div class="text-[11px] text-gray-400 mt-2 text-center">Có thể dán ảnh bằng Ctrl+V hoặc kéo thả ảnh vào khung Gemini.</div>
         </div>
     </div>
     
@@ -6458,6 +6528,7 @@ function toggleExplanation(index) {
         // --- LOGIC TRỢ LÝ GEMINI ---
         const GEMINI_MODEL = "gemini-3.5-flash-lite";
         let geminiChatHistory = [];
+        let geminiPendingImage = null; // { name, mimeType, data, dataUrl }
 
         function getGeminiApiKey() {
             return (localStorage.getItem('vlcm_gemini_api_key') || '').trim();
@@ -6490,6 +6561,7 @@ function toggleExplanation(index) {
 
         function clearGeminiChat() {
             geminiChatHistory = [];
+            removeGeminiImage();
             const messagesContainer = document.getElementById('gemini-messages');
             if (!messagesContainer) return;
             messagesContainer.innerHTML = `
@@ -6512,11 +6584,133 @@ function toggleExplanation(index) {
             }
         }
 
+        function toggleGeminiExpanded() {
+            const panel = document.getElementById('gemini-chat-panel');
+            const button = document.getElementById('gemini-expand-btn');
+            const icon = document.getElementById('gemini-expand-icon');
+            if (!panel) return;
+            const expanded = panel.classList.toggle('expanded');
+            if (button) {
+                button.title = expanded ? 'Thu nhỏ khung Gemini' : 'Phóng to khoảng 2/3 màn hình';
+                button.setAttribute('aria-label', button.title);
+                button.setAttribute('aria-pressed', expanded ? 'true' : 'false');
+            }
+            if (icon) icon.className = expanded ? 'fa-solid fa-compress text-xs' : 'fa-solid fa-expand text-xs';
+            const messagesContainer = document.getElementById('gemini-messages');
+            if (messagesContainer) messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            document.getElementById('gemini-input')?.focus();
+        }
+
+        function renderGeminiImagePreview() {
+            const preview = document.getElementById('gemini-image-preview');
+            const img = document.getElementById('gemini-image-preview-img');
+            const name = document.getElementById('gemini-image-preview-name');
+            if (!preview || !img || !name) return;
+            if (!geminiPendingImage) {
+                preview.classList.add('hidden');
+                img.removeAttribute('src');
+                name.textContent = 'Ảnh đề bài';
+                return;
+            }
+            img.src = geminiPendingImage.dataUrl;
+            name.textContent = geminiPendingImage.name || 'Ảnh đề bài';
+            preview.classList.remove('hidden');
+        }
+
+        function removeGeminiImage() {
+            geminiPendingImage = null;
+            const input = document.getElementById('gemini-image-input');
+            if (input) input.value = '';
+            renderGeminiImagePreview();
+        }
+
+        function readGeminiImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('Không đọc được ảnh'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function loadGeminiImage(dataUrl) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = () => reject(new Error('Ảnh không mở được'));
+                img.src = dataUrl;
+            });
+        }
+
+        async function processGeminiImageFile(file) {
+            if (!file) return;
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            if (!allowedTypes.includes(file.type)) {
+                showToast('Chỉ gửi được ảnh JPG, PNG hoặc WebP nhé!');
+                return;
+            }
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('Ảnh hơi lớn, cô chọn ảnh dưới 10 MB nhé!');
+                return;
+            }
+            try {
+                const originalDataUrl = await readGeminiImageFile(file);
+                const img = await loadGeminiImage(originalDataUrl);
+                const maxDimension = 1600;
+                const scale = Math.min(1, maxDimension / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+                const width = Math.max(1, Math.round((img.naturalWidth || img.width) * scale));
+                const height = Math.max(1, Math.round((img.naturalHeight || img.height) * scale));
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+                ctx.drawImage(img, 0, 0, width, height);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+                geminiPendingImage = {
+                    name: file.name || 'Ảnh đề bài',
+                    mimeType: 'image/jpeg',
+                    data: dataUrl.split(',')[1] || '',
+                    dataUrl: dataUrl
+                };
+                renderGeminiImagePreview();
+                document.getElementById('gemini-input')?.focus();
+            } catch (error) {
+                showToast('Không đọc được ảnh này, cô thử ảnh khác nhé!');
+            }
+        }
+
+        function handleGeminiImageSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            processGeminiImageFile(file);
+        }
+
+        function handleGeminiPaste(event) {
+            const items = event.clipboardData && event.clipboardData.items;
+            if (!items) return;
+            for (const item of items) {
+                if (item.type && item.type.startsWith('image/')) {
+                    event.preventDefault();
+                    processGeminiImageFile(item.getAsFile());
+                    break;
+                }
+            }
+        }
+
+        function handleGeminiDrop(event) {
+            event.preventDefault();
+            const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+            if (file) processGeminiImageFile(file);
+        }
+
         function escapeHtml(text) {
-            return text
-                .replace(/&/g, "&")
-                .replace(/</g, "<")
-                .replace(/>/g, ">");
+            return String(text ?? '')
+                .replace(/&/g, '\u0026amp;')
+                .replace(/</g, '\u0026lt;')
+                .replace(/>/g, '\u0026gt;')
+                .replace(/"/g, '\u0026quot;')
+                .replace(/'/g, '\u0026#39;');
         }
 
         function formatGeminiReply(text) {
@@ -6529,8 +6723,12 @@ function toggleExplanation(index) {
         async function sendGeminiMessage(event) {
             event.preventDefault();
             const inputField = document.getElementById('gemini-input');
-            const messageText = inputField.value.trim();
-            if (!messageText) return;
+            let messageText = inputField.value.trim();
+            const pendingImage = geminiPendingImage;
+            if (!messageText && !pendingImage) return;
+            if (!messageText && pendingImage) {
+                messageText = 'Hãy đọc đề trong ảnh và giải chi tiết từng bước cho mình. Nếu ảnh có nhiều câu, hãy giải lần lượt từng câu.';
+            }
 
             const API_KEY = getGeminiApiKey();
             if (!API_KEY) {
@@ -6544,10 +6742,12 @@ function toggleExplanation(index) {
             messagesContainer.innerHTML += `
                 <div class="flex gap-3 flex-row-reverse">
                     <div class="bg-blue-500 text-white p-3 rounded-2xl rounded-tr-none shadow-sm text-sm max-w-[85%] break-words">
+                        ${pendingImage ? `<img src="${pendingImage.dataUrl}" alt="Ảnh đề bài đã gửi" class="gemini-message-image">` : ''}
                         ${escapeHtml(messageText)}
                     </div>
                 </div>`;
             inputField.value = '';
+            if (pendingImage) removeGeminiImage();
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
             const typingId = 'typing-' + Date.now();
@@ -6564,7 +6764,25 @@ function toggleExplanation(index) {
                 </div>`;
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
-            geminiChatHistory.push({ role: "user", parts: [{ text: messageText }] });
+            if (pendingImage) {
+                // Chỉ giữ ảnh mới nhất trong ngữ cảnh để tránh gửi lại nhiều ảnh cũ ở mỗi lượt hỏi.
+                geminiChatHistory = geminiChatHistory.map(item => ({
+                    role: item.role,
+                    parts: item.parts.map(part => part.inlineData
+                        ? { text: '[Đã gửi một ảnh đề bài ở lượt trước]' }
+                        : part)
+                }));
+            }
+            const userParts = [{ text: messageText }];
+            if (pendingImage) {
+                userParts.push({
+                    inlineData: {
+                        mimeType: pendingImage.mimeType,
+                        data: pendingImage.data
+                    }
+                });
+            }
+            geminiChatHistory.push({ role: "user", parts: userParts });
             if (geminiChatHistory.length > 12) geminiChatHistory = geminiChatHistory.slice(-12);
 
             try {
@@ -6579,7 +6797,7 @@ function toggleExplanation(index) {
                         body: JSON.stringify({
                             systemInstruction: {
                                 parts: [{
-                                    text: "Bạn là gia sư AI thân thiện của hệ thống VLCM, chuyên hỗ trợ học sinh Việt Nam ôn thi THPT Quốc gia, TSA và HSA (Toán, Lý, Hóa, Sinh, Văn). Trả lời súc tích, dễ hiểu, từng bước rõ ràng. Dùng định dạng LaTeX $...$ cho công thức toán/hóa."
+                                    text: "Bạn là gia sư AI thân thiện của hệ thống VLCM, chuyên hỗ trợ học sinh Việt Nam ôn thi THPT Quốc gia, TSA và HSA (Toán, Lý, Hóa, Sinh, Văn). Trả lời súc tích, dễ hiểu, từng bước rõ ràng. Dùng định dạng LaTeX $...$ cho công thức toán/hóa. Khi học sinh gửi ảnh đề bài, hãy đọc kỹ toàn bộ ảnh, chép lại ngắn gọn đề/dữ kiện quan trọng rồi giải từng bước; nếu ảnh mờ hoặc thiếu dữ kiện, hãy nói rõ phần chưa đọc được thay vì đoán."
                                 }]
                             },
                             contents: geminiChatHistory
@@ -6593,6 +6811,7 @@ function toggleExplanation(index) {
                 let botReply = "";
                 if (!response.ok) {
                     geminiChatHistory.pop();
+                    if (pendingImage) { geminiPendingImage = pendingImage; renderGeminiImagePreview(); }
                     const errMsg = data.error ? data.error.message : 'API Key không hợp lệ hoặc hết hạn mức';
                     botReply = `Lỗi từ Google: <b>${escapeHtml(errMsg)}</b><br><br>👉 Nhấn biểu tượng chìa khóa <i class="fa-solid fa-key"></i> phía trên để kiểm tra lại API Key nhé.`;
                 } else {
@@ -6616,6 +6835,7 @@ function toggleExplanation(index) {
                 }
             } catch (error) {
                 geminiChatHistory.pop();
+                if (pendingImage) { geminiPendingImage = pendingImage; renderGeminiImagePreview(); }
                 document.getElementById(typingId)?.remove();
                 messagesContainer.innerHTML += `
                     <div class="flex gap-3">
