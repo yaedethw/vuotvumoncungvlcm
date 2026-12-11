@@ -1189,6 +1189,98 @@
         body.theme-light #view-course-tsa-list .tsa-lesson-subtitle,
         body.theme-light #view-course-tsa-list .tsa-lesson-part-desc { color: #64748b; }
         body.theme-light #view-course-tsa-list .tsa-lesson-panel-text { color: #475569; }
+        /* Bố cục học bài: nội dung bên trái, danh sách bài dạng sổ xuống bên phải */
+        #view-course-tsa-list .tsa-lesson-viewer,
+        #view-course-tsa-list .tsa-lesson-sidebar {
+            background-color: #152a4e;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+            color: #f8fafc;
+            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.24);
+        }
+        #view-course-tsa-list .tsa-lesson-viewer { padding: 24px; min-height: 520px; }
+        #view-course-tsa-list .tsa-lesson-sidebar { padding: 18px; align-self: start; }
+        #view-course-tsa-list .tsa-lesson-course-head {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 14px; border-radius: 16px;
+            background-color: rgba(255, 255, 255, 0.07);
+            margin-bottom: 14px;
+        }
+        #view-course-tsa-list .tsa-lesson-course-number {
+            width: 38px; height: 38px; border-radius: 9999px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            background-color: #c51624; color: #ffffff; font-weight: 900;
+        }
+        #view-course-tsa-list .tsa-lesson-progress { color: #fda4af; font-weight: 900; font-size: 13px; }
+        #view-course-tsa-list .tsa-lesson-row {
+            width: 100%; display: flex; align-items: stretch; gap: 0;
+            padding: 0; overflow: hidden; border-radius: 14px;
+            background-color: rgba(255, 255, 255, 0.07);
+            border: 2px solid transparent; color: #f8fafc;
+            text-align: left; cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        #view-course-tsa-list .tsa-lesson-row:hover { background-color: rgba(255, 255, 255, 0.11); }
+        #view-course-tsa-list .tsa-lesson-row.active { border-color: #c51624; background-color: rgba(197, 22, 36, 0.12); }
+        #view-course-tsa-list .tsa-lesson-row-badge {
+            flex-shrink: 0; display: flex; align-items: center;
+            padding: 12px 14px; background-color: #c51624; color: #ffffff;
+            font-weight: 900; font-size: 14px; white-space: nowrap;
+        }
+        #view-course-tsa-list .tsa-lesson-row-title { flex: 1; min-width: 0; padding: 12px 14px; font-weight: 800; line-height: 1.4; }
+        #view-course-tsa-list .tsa-lesson-row-chevron { display: flex; align-items: center; padding-right: 14px; color: #a8b6cc; }
+        #view-course-tsa-list .tsa-lesson-sublist { position: relative; margin: 8px 0 14px 34px; padding-left: 18px; }
+        #view-course-tsa-list .tsa-lesson-sublist::before {
+            content: ""; position: absolute; left: 0; top: 8px; bottom: 8px;
+            border-left: 2px solid #c51624;
+        }
+        #view-course-tsa-list .tsa-lesson-subitem {
+            position: relative; width: 100%; display: flex; align-items: center; gap: 10px;
+            padding: 12px 14px; margin-bottom: 8px; border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.07);
+            border: 1px solid transparent; color: #e2e8f0;
+            text-align: left; font-weight: 700; cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        #view-course-tsa-list .tsa-lesson-subitem::before {
+            content: ""; position: absolute; left: -23px; top: 50%; transform: translateY(-50%);
+            width: 9px; height: 9px; border-radius: 9999px;
+            background-color: #152a4e; border: 2px solid #c51624;
+        }
+        #view-course-tsa-list .tsa-lesson-subitem:hover { background-color: rgba(255, 255, 255, 0.12); }
+        #view-course-tsa-list .tsa-lesson-subitem.active { border-color: #c51624; color: #ffffff; background-color: rgba(197, 22, 36, 0.16); }
+        #view-course-tsa-list .tsa-lesson-subitem-status { margin-left: auto; font-size: 12px; font-weight: 800; color: #94a3b8; white-space: nowrap; }
+        #view-course-tsa-list .tsa-lesson-subitem-status.ready { color: #34d399; }
+        #view-course-tsa-list .tsa-lesson-viewer-empty {
+            min-height: 380px; border-radius: 18px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 32px 24px;
+            background: linear-gradient(135deg, rgba(197, 22, 36, 0.2), rgba(124, 58, 237, 0.16));
+            border: 1px dashed rgba(255, 255, 255, 0.25); color: #e2e8f0;
+        }
+        body.theme-light #view-course-tsa-list .tsa-lesson-viewer,
+        body.theme-light #view-course-tsa-list .tsa-lesson-sidebar {
+            background-color: #ffffff; border-color: #e2e8f0; color: #1a365d;
+            box-shadow: 0 18px 40px rgba(30, 58, 138, 0.1);
+        }
+        body.theme-light #view-course-tsa-list .tsa-lesson-course-head,
+        body.theme-light #view-course-tsa-list .tsa-lesson-row,
+        body.theme-light #view-course-tsa-list .tsa-lesson-subitem { background-color: #f1f5f9; color: #1a365d; }
+        body.theme-light #view-course-tsa-list .tsa-lesson-row:hover,
+        body.theme-light #view-course-tsa-list .tsa-lesson-subitem:hover { background-color: #e8eef7; }
+        body.theme-light #view-course-tsa-list .tsa-lesson-row.active { background-color: #fff1f2; }
+        body.theme-light #view-course-tsa-list .tsa-lesson-subitem.active { background-color: #fff1f2; color: #881337; }
+        body.theme-light #view-course-tsa-list .tsa-lesson-subitem::before { background-color: #ffffff; }
+        body.theme-light #view-course-tsa-list .tsa-lesson-viewer-empty {
+            background: linear-gradient(135deg, #fff1f2, #f5f3ff);
+            border-color: #fecdd3; color: #475569;
+        }
+        body.theme-light #view-course-tsa-list .tsa-lesson-progress { color: #c51624; }
+        @media (max-width: 640px) {
+            #view-course-tsa-list .tsa-lesson-viewer { padding: 18px; min-height: 0; }
+            #view-course-tsa-list .tsa-lesson-viewer-empty { min-height: 260px; }
+            #view-course-tsa-list .tsa-lesson-sublist { margin-left: 22px; }
+        }
         @media (max-width: 640px) {
             #view-course-tsa-list .tsa-course-card-top { min-height: 136px; padding: 20px; }
             #view-course-tsa-list .tsa-course-card-body { padding: 20px; }
@@ -4202,7 +4294,7 @@ function togglePracticeMenu(forceOpen = false) {
                 subtitle: 'Lộ trình học và luyện đề phần Tư duy Toán học trong kỳ thi TSA.',
                 modules: [
                     { id: 'foundation', title: 'Nền tảng', subtitle: 'Củng cố kiến thức và kĩ năng cốt lõi trước khi bước vào luyện đề.', icon: 'fa-layer-group', lessons: [] },
-                    { id: 'review', title: 'Tổng ôn', subtitle: 'Hệ thống lại các dạng bài trọng tâm của Tư duy Toán học.', icon: 'fa-book-open', lessons: [] },
+                    { id: 'review', title: 'Tổng ôn', subtitle: 'Hệ thống lại các dạng bài trọng tâm của Tư duy Toán học.', icon: 'fa-book-open', lessons: [{ title: 'Số học', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: 'Hình học phẳng', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: 'Hàm số và đồ thị', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: 'Hình học không gian', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: 'Một số yếu tố thống kê', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: 'Nguyên hàm - Tích phân', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: 'Phương trình - Bất phương trình - Hệ bất phương trình', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: 'Đại số tổ hợp', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: 'Lượng giác', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: 'Dãy số - Cấp số cộng - Cấp số nhân - Đạo hàm - Giới hạn', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: 'Lũy thừa, mũ và logarit', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: 'Một số yếu tố xác suất', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: 'Phương pháp tọa độ trong không gian', lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }] },
                     { id: 'practice', title: 'Luyện đề', subtitle: 'Làm các đề Tư duy Toán học theo cấu trúc TSA.', icon: 'fa-file-pen' }
                 ]
             },
@@ -4413,7 +4505,7 @@ function togglePracticeMenu(forceOpen = false) {
         }
 
         const TSA_LESSON_PARTS = [
-            { id: 'lecture', title: 'Bài giảng', desc: 'Xem video và nghe cô giảng bài.', icon: 'fa-circle-play', gradient: 'linear-gradient(135deg,#7c3aed,#4c1d95)', color: '#7c3aed', soft: 'rgba(124,58,237,0.18)' },
+            { id: 'lecture', title: 'Video bài giảng', desc: 'Xem video và nghe cô giảng bài.', icon: 'fa-circle-play', gradient: 'linear-gradient(135deg,#7c3aed,#4c1d95)', color: '#7c3aed', soft: 'rgba(124,58,237,0.18)' },
             { id: 'handwritten', title: 'Bản viết tay', desc: 'Xem bản ghi chép, sơ đồ và ví dụ mẫu.', icon: 'fa-pen-nib', gradient: 'linear-gradient(135deg,#0d9488,#134e4a)', color: '#0d9488', soft: 'rgba(13,148,136,0.18)' },
             { id: 'homework', title: 'Bài tập về nhà', desc: 'Làm bài tập để củng cố kiến thức.', icon: 'fa-house-chimney', gradient: 'linear-gradient(135deg,#f59e0b,#b45309)', color: '#d97706', soft: 'rgba(245,158,11,0.2)' }
         ];
@@ -4450,7 +4542,7 @@ function togglePracticeMenu(forceOpen = false) {
             }
             const textHTML = data.text ? `<p class="tsa-lesson-panel-text">${escapeHtml(data.text)}</p>` : '';
             const linkHTML = data.url && !youtube
-                ? `<a class="tsa-lesson-open-btn mt-5" style="--part-gradient:${part.gradient}" href="${escapeHtml(data.url)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Mở ${part.title.toLowerCase()}</a>`
+                ? `<a class="tsa-lesson-open-btn mt-5" style="--part-gradient:${part.gradient}" href="${escapeHtml(data.url)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Mở file ${part.title.toLowerCase()}</a>`
                 : '';
             const emptyHTML = !mediaHTML && !textHTML && !linkHTML
                 ? `<div class="text-center py-8">
@@ -4473,10 +4565,35 @@ function togglePracticeMenu(forceOpen = false) {
             currentTsaLessonPart = 'lecture';
             renderTsaCourseModule();
         }
-        function closeTsaCourseLesson() {
-            currentTsaCourseLessonIndex = null;
-            currentTsaLessonPart = 'lecture';
+        function selectTsaCourseLessonPart(index, partId) {
+            currentTsaCourseLessonIndex = index;
+            currentTsaLessonPart = TSA_LESSON_PARTS.some(part => part.id === partId) ? partId : 'lecture';
             renderTsaCourseModule();
+        }
+        function tsaLessonPartReady(lesson, partId) {
+            const data = normalizeTsaLessonPart(lesson, partId);
+            return !!(data.url || data.text || data.image);
+        }
+        function renderTsaLessonViewerHTML(section, module, lesson, lessonIndex, visual) {
+            const part = TSA_LESSON_PARTS.find(item => item.id === currentTsaLessonPart) || TSA_LESSON_PARTS[0];
+            const data = normalizeTsaLessonPart(lesson, part.id);
+            const ready = tsaLessonPartReady(lesson, part.id);
+            let bodyHTML = '';
+            if (!ready) {
+                bodyHTML = `<div class="tsa-lesson-viewer-empty">
+                        <i class="fa-solid ${part.icon} text-5xl mb-4" style="color:${part.color}"></i>
+                        <p class="text-xl font-black">${escapeHtml(part.title)} đang được cập nhật.</p>
+                        <p class="text-sm mt-2">Cô sẽ bổ sung ${part.id === 'lecture' ? 'video bài giảng' : 'file'} cho bài này tại đây.</p>
+                    </div>`;
+            } else {
+                bodyHTML = tsaLessonPartContentHTML(lesson, part.id).replace('tsa-lesson-panel mt-4', 'tsa-lesson-panel');
+            }
+            return `<section class="tsa-lesson-viewer">
+                        <p class="tsa-course-eyebrow text-xs font-extrabold uppercase tracking-[0.18em]" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}">${escapeHtml(section.title)} · ${escapeHtml(module.title)}</p>
+                        <h4 class="text-2xl font-black leading-tight mt-1">Bài ${lessonIndex + 1}: ${escapeHtml(lesson.title || '')}</h4>
+                        <p class="text-sm font-bold mt-1 mb-5" style="color:${part.color}"><i class="fa-solid ${part.icon} mr-2"></i>${escapeHtml(part.title)}</p>
+                        ${bodyHTML}
+                    </section>`;
         }
         function renderTsaLessonListHTML(section, module, visual) {
             const lessons = Array.isArray(module.lessons) ? module.lessons : [];
@@ -4493,35 +4610,47 @@ function togglePracticeMenu(forceOpen = false) {
                             <p class="text-sm mt-1">Bài học sẽ được bổ sung tại đây.</p>
                         </div>`;
             }
-            return `<div class="grid grid-cols-1 gap-4">${lessons.map((lesson, index) => `
-                <button type="button" class="tsa-lesson-card" style="--tsa-gradient:${visual.gradient};--tsa-accent:${visual.accent}" onclick="openTsaCourseLesson(${index})" aria-label="Mở ${escapeHtml(lesson.title || ('Bài ' + (index + 1)))}">
-                    <span class="tsa-lesson-number">${index + 1}</span>
-                    <span class="flex-1 min-w-0">
-                        <span class="block text-base font-black leading-snug">${escapeHtml(lesson.title || ('Bài ' + (index + 1)))}</span>
-                        ${lesson.subtitle ? `<span class="tsa-lesson-subtitle block text-sm leading-relaxed mt-1">${escapeHtml(lesson.subtitle)}</span>` : ''}
-                        <span class="flex flex-wrap gap-2 mt-3">
-                            ${TSA_LESSON_PARTS.map(part => `<span class="tsa-course-chip" style="--tsa-soft:${part.soft}"><i class="fa-solid ${part.icon} mr-1.5"></i>${part.title}</span>`).join('')}
+            const selectedIndex = Math.min(Math.max(currentTsaCourseLessonIndex || 0, 0), lessons.length - 1);
+            const readyParts = lessons.reduce((sum, lesson) => sum + TSA_LESSON_PARTS.filter(part => tsaLessonPartReady(lesson, part.id)).length, 0);
+            const progress = Math.round((readyParts / (lessons.length * TSA_LESSON_PARTS.length)) * 100);
+            const sidebarHTML = `<aside class="tsa-lesson-sidebar">
+                    <div class="tsa-lesson-course-head">
+                        <span class="tsa-lesson-course-number">1</span>
+                        <span class="flex-1 min-w-0">
+                            <span class="block font-black leading-snug">${escapeHtml(module.title)} ${escapeHtml(section.title)}</span>
+                            <span class="block text-xs font-bold opacity-70 mt-0.5">${lessons.length} bài học</span>
                         </span>
-                    </span>
-                    <i class="fa-solid fa-chevron-right tsa-course-chevron shrink-0"></i>
-                </button>`).join('')}</div>`;
-        }
-        function renderTsaLessonDetailHTML(section, module, visual) {
-            const lessons = Array.isArray(module.lessons) ? module.lessons : [];
-            const lesson = lessons[currentTsaCourseLessonIndex];
-            if (!lesson) return renderTsaLessonListHTML(section, module, visual);
-            return `<button type="button" class="tsa-course-back mb-5" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}" onclick="closeTsaCourseLesson()">
-                        <i class="fa-solid fa-arrow-left"></i> Danh sách bài học
-                    </button>
-                    <div class="mb-5">
-                        <p class="tsa-course-eyebrow text-xs font-extrabold uppercase tracking-[0.18em]" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}">Bài ${currentTsaCourseLessonIndex + 1} · ${escapeHtml(module.title)}</p>
-                        <h4 class="text-2xl font-black text-navy leading-tight mt-1">${escapeHtml(lesson.title || ('Bài ' + (currentTsaCourseLessonIndex + 1)))}</h4>
-                        ${lesson.subtitle ? `<p class="text-sm text-gray-500 mt-1">${escapeHtml(lesson.subtitle)}</p>` : ''}
+                        <span class="tsa-lesson-progress">${progress}%</span>
                     </div>
-                    ${tsaLessonPartCardsHTML(currentTsaLessonPart)}
-                    ${tsaLessonPartContentHTML(lesson, currentTsaLessonPart)}`;
+                    <div class="grid grid-cols-1 gap-2.5">
+                    ${lessons.map((lesson, index) => {
+                        const expanded = index === selectedIndex;
+                        return `<div>
+                            <button type="button" class="tsa-lesson-row ${expanded ? 'active' : ''}" onclick="openTsaCourseLesson(${index})" aria-expanded="${expanded ? 'true' : 'false'}" aria-label="Bài ${index + 1}: ${escapeHtml(lesson.title || '')}">
+                                <span class="tsa-lesson-row-badge">Bài ${index + 1}</span>
+                                <span class="tsa-lesson-row-title">${escapeHtml(lesson.title || ('Bài ' + (index + 1)))}</span>
+                                <span class="tsa-lesson-row-chevron"><i class="fa-solid fa-chevron-${expanded ? 'down' : 'right'}"></i></span>
+                            </button>
+                            ${expanded ? `<div class="tsa-lesson-sublist">
+                                ${TSA_LESSON_PARTS.map(part => {
+                                    const ready = tsaLessonPartReady(lesson, part.id);
+                                    return `<button type="button" class="tsa-lesson-subitem ${currentTsaLessonPart === part.id ? 'active' : ''}" onclick="selectTsaCourseLessonPart(${index}, '${part.id}')" aria-pressed="${currentTsaLessonPart === part.id ? 'true' : 'false'}">
+                                        <i class="fa-solid ${part.icon}" style="color:${part.color}"></i>
+                                        <span>${part.title}</span>
+                                        <span class="tsa-lesson-subitem-status ${ready ? 'ready' : ''}">${ready ? 'Đã có' : 'Chưa có'}</span>
+                                        <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
+                                    </button>`;
+                                }).join('')}
+                            </div>` : ''}
+                        </div>`;
+                    }).join('')}
+                    </div>
+                </aside>`;
+            return `<div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_400px] gap-6 items-start">
+                        ${renderTsaLessonViewerHTML(section, module, lessons[selectedIndex], selectedIndex, visual)}
+                        ${sidebarHTML}
+                    </div>`;
         }
-
         function renderTsaCourseModule() {
             const container = document.getElementById('course-tsa-container');
             const section = findTsaCourseSection(currentTsaCourseSectionId);
@@ -4541,9 +4670,7 @@ function togglePracticeMenu(forceOpen = false) {
                             <p class="text-sm mt-2">VLCM đang cập nhật đề cho phần này, quay lại sau nhé.</p>
                         </div>`;
             } else {
-                contentHTML = currentTsaCourseLessonIndex === null
-                    ? renderTsaLessonListHTML(section, module, visual)
-                    : renderTsaLessonDetailHTML(section, module, visual);
+                contentHTML = renderTsaLessonListHTML(section, module, visual);
             }
 
             container.innerHTML = `<div class="animate-view">
