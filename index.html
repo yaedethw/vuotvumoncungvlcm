@@ -1270,6 +1270,116 @@
             background-color: #7c3aed;
             border: 1px solid #ffffff;
         }
+
+        /* === LỊCH SỬ LÀM BÀI: THPT / HSA / TSA + MÔN CON === */
+        .history-type-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .history-type-card {
+            width: 100%;
+            text-align: left;
+            border-radius: 20px;
+            padding: 18px;
+            border: 2px solid transparent;
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 14px 30px rgba(2, 6, 23, 0.22);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+            opacity: 0.82;
+        }
+        .history-type-card:hover { transform: translateY(-3px); opacity: 1; }
+        .history-type-card.active { border-color: rgba(255, 255, 255, 0.9); opacity: 1; box-shadow: 0 18px 38px rgba(2, 6, 23, 0.34), 0 0 0 3px rgba(59, 130, 246, 0.25); }
+        .history-type-thpt { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+        .history-type-hsa { background: linear-gradient(135deg, #059669, #065f46); }
+        .history-type-tsa { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+        .history-type-icon {
+            width: 42px; height: 42px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            background-color: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            font-size: 19px;
+        }
+        .history-panel {
+            margin-top: 16px;
+            border-radius: 22px;
+            padding: 18px;
+            background-color: #152a4e;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.22);
+        }
+        .history-subject-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .history-subject-chip {
+            border-radius: 9999px;
+            padding: 8px 13px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background-color: rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        .history-subject-chip:hover { color: #ffffff; border-color: rgba(147, 197, 253, 0.55); }
+        .history-subject-chip.active { background-color: #dc2626; border-color: #f87171; color: #ffffff; }
+        .history-subject-count {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 20px; height: 20px; padding: 0 6px; margin-left: 6px;
+            border-radius: 9999px; background-color: rgba(255, 255, 255, 0.18);
+            font-size: 11px; font-weight: 900;
+        }
+        .history-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+        .history-row {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background-color: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+        }
+        .history-row:hover { background-color: rgba(255, 255, 255, 0.08); border-color: rgba(147, 197, 253, 0.35); transform: translateY(-1px); }
+        .history-row-badge {
+            flex-shrink: 0;
+            min-width: 74px;
+            text-align: center;
+            padding: 7px 9px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+        .history-badge-thpt { background-color: rgba(37, 99, 235, 0.22); color: #93c5fd; }
+        .history-badge-hsa { background-color: rgba(5, 150, 105, 0.24); color: #6ee7b7; }
+        .history-badge-tsa { background-color: rgba(124, 58, 237, 0.26); color: #c4b5fd; }
+        .history-row-title { color: #f8fafc; font-weight: 800; line-height: 1.3; }
+        .history-row-meta { color: #94a3b8; font-size: 12px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+        .history-score { color: #f87171; font-size: 22px; font-weight: 900; line-height: 1; white-space: nowrap; }
+        .history-score-unit { color: #94a3b8; font-size: 12px; font-weight: 700; margin-left: 3px; }
+        .history-correct { color: #4ade80; font-size: 12px; font-weight: 800; margin-top: 4px; white-space: nowrap; }
+        .history-empty {
+            margin-top: 16px; padding: 38px 20px; text-align: center;
+            border: 1px dashed rgba(255, 255, 255, 0.22); border-radius: 18px; color: #94a3b8;
+        }
+        body.theme-light .history-panel { background-color: #ffffff; border-color: #e2e8f0; box-shadow: 0 18px 40px rgba(30, 58, 138, 0.1); }
+        body.theme-light .history-subject-chip { background-color: #f8fafc; border-color: #cbd5e1; color: #475569; }
+        body.theme-light .history-subject-chip:hover { color: #1a365d; border-color: #93c5fd; }
+        body.theme-light .history-subject-chip.active { background-color: #dc2626; border-color: #dc2626; color: #ffffff; }
+        body.theme-light .history-row { background-color: #f8fafc; border-color: #e2e8f0; }
+        body.theme-light .history-row:hover { background-color: #eff6ff; border-color: #bfdbfe; }
+        body.theme-light .history-badge-thpt { background-color: #dbeafe; color: #1d4ed8; }
+        body.theme-light .history-badge-hsa { background-color: #d1fae5; color: #047857; }
+        body.theme-light .history-badge-tsa { background-color: #ede9fe; color: #6d28d9; }
+        body.theme-light .history-row-title { color: #1a365d; }
+        body.theme-light .history-row-meta { color: #64748b; }
+        body.theme-light .history-score { color: #dc2626; }
+        body.theme-light .history-score-unit { color: #64748b; }
+        body.theme-light .history-correct { color: #16a34a; }
+        body.theme-light .history-empty { border-color: #cbd5e1; color: #64748b; background-color: #f8fafc; }
+        @media (max-width: 720px) {
+            .history-type-grid { grid-template-columns: 1fr; }
+            .history-type-card { padding: 15px; }
+            .history-panel { padding: 14px; }
+            .history-row { align-items: flex-start; flex-wrap: wrap; }
+            .history-row-badge { min-width: 0; }
+            .history-row-actions { width: 100%; justify-content: space-between; }
+        }
     </style>
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
@@ -2235,12 +2345,12 @@
                 </div>
 
                 <!-- 2.7 LỊCH SỬ LÀM BÀI -->
-                <div id="view-history" class="hidden max-w-5xl mx-auto">
-                    <div class="mb-8">
+                <div id="view-history" class="hidden max-w-6xl mx-auto">
+                    <div class="mb-6">
                         <h1 class="text-2xl font-extrabold text-navy">Lịch sử làm bài</h1>
-                        <p class="text-gray-500 mt-1">Xem lại kết quả, thời gian hoàn thành và đáp án chi tiết các bài thi của bạn.</p>
+                        <p class="text-gray-500 mt-1">Chọn THPT, HSA hoặc TSA, rồi chọn môn/phần thi để xem lại bài làm gọn gàng hơn.</p>
                     </div>
-                    <div id="exam-history-container" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 min-h-[400px] flex flex-col">
+                    <div id="exam-history-container">
                         <div class="text-center text-gray-400 font-medium py-10 mt-10">Đang tải dữ liệu...</div>
                     </div>
                 </div>
@@ -5447,58 +5557,196 @@ function toggleExplanation(index) {
             fastSmoothScroll(scrollContainer, questionElement, 320, 24);
         }
 
-        // --- HÀM HIỂN THỊ LỊCH SỬ LÀM BÀI (CÓ NÚT XEM LẠI ĐÁP ÁN) ---
+        // --- LỊCH SỬ LÀM BÀI: THPT / HSA / TSA + MÔN CON ---
+        let historyFilterType = null;
+        let historyFilterSubject = 'all';
+        const HISTORY_TYPE_OPTIONS = [
+            { type: 'THPT', label: 'THPT', desc: 'Toán · Vật lí · Hóa học · Sinh học', icon: 'fa-school' },
+            { type: 'HSA', label: 'HSA', desc: 'Định lượng · Định tính · Khoa học', icon: 'fa-chart-line' },
+            { type: 'TSA', label: 'TSA', desc: 'Tư duy Toán học · Khoa học · Đọc hiểu', icon: 'fa-brain' }
+        ];
+        const HISTORY_SUBJECT_OPTIONS = {
+            THPT: [
+                { id: 'all', label: 'Tất cả môn' },
+                { id: 'math', label: 'Toán học' },
+                { id: 'physics', label: 'Vật lí' },
+                { id: 'chemistry', label: 'Hóa học' },
+                { id: 'biology', label: 'Sinh học' }
+            ],
+            HSA: [
+                { id: 'all', label: 'Tất cả phần thi' },
+                { id: 'quantitative', label: 'Định lượng' },
+                { id: 'qualitative', label: 'Định tính' },
+                { id: 'science', label: 'Khoa học' }
+            ],
+            TSA: [
+                { id: 'all', label: 'Tất cả phần thi' },
+                { id: 'math', label: 'Tư duy Toán học' },
+                { id: 'science', label: 'Tư duy Khoa học' },
+                { id: 'reading', label: 'Tư duy Đọc hiểu' }
+            ]
+        };
+
+        function classifyHistoryEntry(hist) {
+            const meta = (typeof examsMeta !== 'undefined' ? examsMeta : []).find(e => e.id === hist.examId) || {};
+            const examId = String(hist.examId || meta.id || '').toLowerCase();
+            const title = String(hist.examName || meta.title || '').toLowerCase();
+            const category = String(meta.category || '').toLowerCase();
+            let type = String(meta.type || hist.type || '').toUpperCase();
+            if (!['THPT', 'HSA', 'TSA'].includes(type)) {
+                if (examId.startsWith('hsa_') || title.includes('hsa') || title.includes('đgnl')) type = 'HSA';
+                else if (examId.startsWith('tsa_') || title.includes('tsa')) type = 'TSA';
+                else type = 'THPT';
+            }
+
+            let subject = 'other';
+            let subjectLabel = 'Khác';
+            if (type === 'THPT') {
+                if (examId.includes('_ly_') || title.includes('vật lí') || title.includes('vật lý') || title.includes('nhiệt động') || title.includes('chuyển thể') || title.includes('nhiệt độ')) {
+                    subject = 'physics'; subjectLabel = 'Vật lí';
+                } else if (examId.includes('_hoa_') || title.includes('hóa học') || title.includes('hóa 12')) {
+                    subject = 'chemistry'; subjectLabel = 'Hóa học';
+                } else if (examId.includes('_sinh_') || title.includes('sinh học')) {
+                    subject = 'biology'; subjectLabel = 'Sinh học';
+                } else if (category === 'math' || examId.includes('toan') || title.includes('toán')) {
+                    subject = 'math'; subjectLabel = 'Toán học';
+                }
+            } else if (type === 'HSA') {
+                if (category === 'math' || examId.includes('hsa_toan') || title.includes('định lượng')) {
+                    subject = 'quantitative'; subjectLabel = 'Định lượng';
+                } else if (category === 'language' || examId.includes('hsa_van') || title.includes('định tính')) {
+                    subject = 'qualitative'; subjectLabel = 'Định tính';
+                } else if (category === 'science' || examId.includes('khoahoc') || title.includes('khoa học')) {
+                    subject = 'science'; subjectLabel = 'Khoa học';
+                }
+            } else if (type === 'TSA') {
+                if (category === 'math' || examId.includes('tsa_toan') || title.includes('môn toán') || title.includes('tư duy toán')) {
+                    subject = 'math'; subjectLabel = 'Tư duy Toán học';
+                } else if (category === 'science' || examId.includes('khoahoc') || title.includes('khoa học')) {
+                    subject = 'science'; subjectLabel = 'Tư duy Khoa học';
+                } else if (category === 'language' || category === 'reading' || examId.includes('doc_hieu') || examId.includes('_van_') || title.includes('đọc hiểu')) {
+                    subject = 'reading'; subjectLabel = 'Tư duy Đọc hiểu';
+                } else if (category === 'comprehensive') {
+                    subject = 'comprehensive'; subjectLabel = 'Tổng hợp';
+                }
+            }
+            return { ...hist, historyType: type, historySubject: subject, historySubjectLabel: subjectLabel };
+        }
+
+        function setHistoryType(type) {
+            historyFilterType = ['THPT', 'HSA', 'TSA'].includes(type) ? type : 'THPT';
+            historyFilterSubject = 'all';
+            renderExamHistory();
+        }
+        function setHistorySubject(subject) {
+            historyFilterSubject = subject || 'all';
+            renderExamHistory();
+        }
+
         function renderExamHistory() {
             const container = document.getElementById('exam-history-container');
             if (!container) return;
 
-            if (!currentUser.examHistory || currentUser.examHistory.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center text-gray-400 py-8 mt-10 flex flex-col items-center">
-                        <i class="fa-solid fa-clock-rotate-left text-4xl mb-3 text-gray-200"></i>
-                        <p class="font-medium">Bạn chưa hoàn thành bài thi nào.</p>
-                        <p class="text-sm mt-1">Hãy chọn một đề thi ở thư viện để bắt đầu!</p>
+            const entries = ((currentUser && currentUser.examHistory) || []).map(classifyHistoryEntry);
+            if (!historyFilterType) historyFilterType = entries.length ? entries[0].historyType : 'THPT';
+            if (!['THPT', 'HSA', 'TSA'].includes(historyFilterType)) historyFilterType = 'THPT';
+
+            const typeCounts = { THPT: 0, HSA: 0, TSA: 0 };
+            entries.forEach(entry => { typeCounts[entry.historyType] = (typeCounts[entry.historyType] || 0) + 1; });
+            const entriesInType = entries.filter(entry => entry.historyType === historyFilterType);
+
+            let subjectOptions = [...HISTORY_SUBJECT_OPTIONS[historyFilterType]];
+            entriesInType.forEach(entry => {
+                if (!subjectOptions.some(option => option.id === entry.historySubject)) {
+                    subjectOptions.push({ id: entry.historySubject, label: entry.historySubjectLabel });
+                }
+            });
+            if (!subjectOptions.some(option => option.id === historyFilterSubject)) historyFilterSubject = 'all';
+            const filtered = historyFilterSubject === 'all'
+                ? entriesInType
+                : entriesInType.filter(entry => entry.historySubject === historyFilterSubject);
+            const activeSubject = subjectOptions.find(option => option.id === historyFilterSubject);
+
+            const typeCards = HISTORY_TYPE_OPTIONS.map(option => `
+                <button type="button" onclick="setHistoryType('${option.type}')" class="history-type-card history-type-${option.type.toLowerCase()} ${historyFilterType === option.type ? 'active' : ''}" aria-pressed="${historyFilterType === option.type ? 'true' : 'false'}">
+                    <span class="flex items-start justify-between gap-3">
+                        <span class="history-type-icon"><i class="fa-solid ${option.icon}"></i></span>
+                        <span class="text-right">
+                            <span class="block text-2xl font-black leading-none">${typeCounts[option.type] || 0}</span>
+                            <span class="block text-[11px] font-bold opacity-80 mt-1">bài đã làm</span>
+                        </span>
+                    </span>
+                    <span class="block text-xl font-black mt-4">${option.label}</span>
+                    <span class="block text-xs font-semibold opacity-85 mt-1">${option.desc}</span>
+                </button>
+            `).join('');
+
+            const subjectChips = subjectOptions.map(option => {
+                const count = option.id === 'all'
+                    ? entriesInType.length
+                    : entriesInType.filter(entry => entry.historySubject === option.id).length;
+                return `
+                    <button type="button" onclick="setHistorySubject('${option.id}')" class="history-subject-chip ${historyFilterSubject === option.id ? 'active' : ''}" aria-pressed="${historyFilterSubject === option.id ? 'true' : 'false'}">
+                        ${option.label}<span class="history-subject-count">${count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            let listHTML = '';
+            if (filtered.length === 0) {
+                listHTML = `
+                    <div class="history-empty">
+                        <i class="fa-solid fa-clock-rotate-left text-4xl mb-3 opacity-60"></i>
+                        <p class="font-extrabold text-base">Chưa có bài ${historyFilterType}${historyFilterSubject !== 'all' && activeSubject ? ' · ' + escapeHtml(activeSubject.label) : ''} nào.</p>
+                        <p class="text-sm mt-1">Khi bạn hoàn thành một bài thuộc mục này, lịch sử sẽ hiện ở đây.</p>
                     </div>`;
-                return;
-            }
-
-            let html = '<div class="space-y-4">';
-            currentUser.examHistory.forEach(hist => {
-                let typeBadge = hist.type === 'TSA' 
-                    ? '<span class="bg-purple-100 text-purple-700 px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider">TSA</span>'
-                    : '<span class="bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider">THPT</span>';
-                
-                let scoreDisplay = hist.type === 'THPT' 
-                    ? `<span class="text-2xl font-black text-custom-red">${hist.score}</span><span class="text-sm text-gray-500 ml-1">điểm</span>`
-                    : `<span class="text-2xl font-black text-custom-red">${hist.score}/${hist.total}</span><span class="text-sm text-gray-500 ml-1">câu</span>`;
-
-                html += `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between p-5 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-sm transition-all gap-4">
-                        <div class="flex items-start gap-4">
-                            <div class="mt-1 shrink-0">${typeBadge}</div>
-                            <div>
-                                <div class="font-bold text-navy text-base leading-tight mb-1">${hist.examName}</div>
-                                <div class="text-xs text-gray-500 flex items-center gap-4 mt-2">
-                                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> ${hist.date}</span>
-                                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-clock"></i> ${hist.timeSpent}</span>
+            } else {
+                listHTML = '<div class="history-list">' + filtered.map(hist => {
+                    const total = Number(hist.total) || 0;
+                    const correct = Number(hist.correct) || 0;
+                    const accuracy = total > 0 ? ((correct / total) * 100).toFixed(1).replace(/\.0$/, '') : '0';
+                    const scoreDisplay = hist.historyType === 'THPT'
+                        ? `<span class="history-score">${Number(hist.score || 0).toFixed(2)}</span><span class="history-score-unit">điểm</span>`
+                        : `<span class="history-score">${correct}/${total}</span><span class="history-score-unit">câu</span>`;
+                    return `
+                        <div class="history-row">
+                            <span class="history-row-badge history-badge-${hist.historyType.toLowerCase()}">${escapeHtml(hist.historySubjectLabel)}</span>
+                            <div class="flex-1 min-w-0">
+                                <div class="history-row-title">${escapeHtml(hist.examName || 'Bài thi')}</div>
+                                <div class="history-row-meta">
+                                    <span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(hist.date || '')}</span>
+                                    <span><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(hist.timeSpent || '')}</span>
+                                    <span><i class="fa-solid fa-bullseye mr-1"></i>Độ chính xác ${accuracy}%</span>
                                 </div>
                             </div>
-                        </div>
-                        <div class="flex items-center gap-4 justify-between sm:justify-end shrink-0">
-                            <div class="text-right">
-                                ${scoreDisplay}
-                                <div class="text-xs font-bold text-green-600 mt-0.5">${hist.correct}/${hist.total} câu đúng</div>
+                            <div class="history-row-actions flex items-center gap-4 shrink-0">
+                                <div class="text-right">
+                                    <div>${scoreDisplay}</div>
+                                    <div class="history-correct">${correct}/${total} câu đúng</div>
+                                </div>
+                                <button type="button" onclick="openReviewFromHistory(${hist.id})" class="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg text-xs transition-colors whitespace-nowrap">
+                                    Xem đáp án
+                                </button>
                             </div>
-                            <button onclick="openReviewFromHistory(${hist.id})" class="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg text-xs transition-colors">
-                                Xem đáp án
-                            </button>
                         </div>
+                    `;
+                }).join('') + '</div>';
+            }
+
+            container.innerHTML = `
+                <div class="history-type-grid">${typeCards}</div>
+                <div class="history-panel">
+                    <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-navy">Bài đã làm · ${historyFilterType}</h2>
+                            <p class="text-sm text-gray-500 mt-0.5">Đang xem: ${activeSubject ? escapeHtml(activeSubject.label) : 'Tất cả'} · ${filtered.length} bài</p>
+                        </div>
+                        <span class="text-xs font-bold text-gray-500">Mới nhất ở trên</span>
                     </div>
-                `;
-            });
-            
-            html += '</div>';
-            container.innerHTML = html;
+                    <div class="history-subject-row">${subjectChips}</div>
+                    ${listHTML}
+                </div>
+            `;
         }
 
         // --- PHÒNG THẬT QUA FIREBASE (TẠO PHÒNG + MẬT KHẨU + SOLO) ---
