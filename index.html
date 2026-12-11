@@ -3,6 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="VLCM">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <title>Hệ thống Học tập - YAECUTE</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -327,7 +334,8 @@
             }
         }
 
-        /* === CSS CHO HIỆU ỨNG LOGO BOUNCE KHI BẤM BẮT ĐẦU THI === */
+        /* === CSS CHO HIỆU ỨNG LOGO GHÉP MẢNH KHI BẤM BẮT ĐẦU THI === */
+        /* Các mảnh logo (lục giác, cạnh tam giác, nút tròn, từng chữ V/L/C/M) bay từ ngoài vào và ghép lại thành logo. */
         #logo-bounce-overlay {
             position: fixed;
             inset: 0;
@@ -348,32 +356,90 @@
             pointer-events: auto;
         }
 
-        .bounce-logo-img {
+        .assemble-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 18px 40px rgba(26, 54, 93, 0.16);
+            padding: 22px 26px 18px;
+        }
+
+        .assemble-logo {
             width: 190px;
-            height: 190px;
-            object-fit: contain;
-            filter: drop-shadow(0 12px 24px rgba(26, 54, 93, 0.18));
-            animation: customLogoBounce 0.65s cubic-bezier(0.28, 0.84, 0.42, 1) infinite alternate;
+            height: auto;
+            display: block;
         }
 
-        .bounce-logo-shadow {
-            width: 110px;
-            height: 14px;
-            background: radial-gradient(ellipse, rgba(26, 54, 93, 0.28) 0%, transparent 75%);
-            border-radius: 50%;
-            margin-top: 8px;
-            animation: customShadowBounce 0.65s cubic-bezier(0.28, 0.84, 0.42, 1) infinite alternate;
+        /* Trạng thái gốc: các mảnh trong suốt, chờ bay vào khi overlay bật .active */
+        #logo-bounce-overlay .asm-piece,
+        #logo-bounce-overlay .asm-node,
+        #logo-bounce-overlay .asm-sub {
+            opacity: 0;
+            transform-box: fill-box;
+            transform-origin: center;
         }
 
-        @keyframes customLogoBounce {
-            0% { transform: translateY(-35px) scaleX(0.96) scaleY(1.04); }
-            80% { transform: translateY(0px) scaleX(1.02) scaleY(0.98); }
-            100% { transform: translateY(8px) scaleX(1.12) scaleY(0.88); }
+        #logo-bounce-overlay .asm-line {
+            opacity: 0;
         }
 
-        @keyframes customShadowBounce {
-            0% { transform: scale(0.65); opacity: 0.35; }
-            100% { transform: scale(1.15); opacity: 0.85; }
+        #logo-bounce-overlay.active .asm-piece {
+            animation: asmFlyIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+        }
+
+        #logo-bounce-overlay.active .asm-line {
+            animation: asmDrawLine 0.45s ease-out var(--d, 0s) both;
+        }
+
+        #logo-bounce-overlay.active .asm-node {
+            animation: asmPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) both;
+        }
+
+        #logo-bounce-overlay.active .asm-sub {
+            animation: asmFadeUp 0.45s ease-out var(--d, 0s) both;
+        }
+
+        #logo-bounce-overlay .asm-load-text {
+            opacity: 0;
+        }
+
+        #logo-bounce-overlay.active .asm-load-text {
+            animation: asmFadeUp 0.4s ease-out 1.05s both;
+        }
+
+        @keyframes asmFlyIn {
+            0% { opacity: 0; transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(0.5) rotate(var(--fr, 0deg)); }
+            70% { opacity: 1; transform: translate(0, 0) scale(1.06) rotate(0deg); }
+            100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+        }
+
+        @keyframes asmDrawLine {
+            0% { stroke-dashoffset: 100; opacity: 0; }
+            15% { opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 1; }
+        }
+
+        @keyframes asmPop {
+            0% { opacity: 0; transform: scale(0); }
+            70% { opacity: 1; transform: scale(1.25); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes asmFadeUp {
+            0% { opacity: 0; transform: translateY(8px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #logo-bounce-overlay .asm-piece,
+            #logo-bounce-overlay .asm-node,
+            #logo-bounce-overlay .asm-sub,
+            #logo-bounce-overlay .asm-line,
+            #logo-bounce-overlay .asm-load-text {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+                stroke-dashoffset: 0 !important;
+            }
         }
         /* === CSS CHO CÂU HỎI KÉO THẢ (DRAG & DROP) === */
 .drag-chip {
@@ -835,11 +901,54 @@
         <div class="vlcm-brand-text">VLCM - SCIENCE AND TECHNOLOGY</div>
     </div>
 
-    <!-- ================= 0.5 HIỆU ỨNG LOGO BOUNCE KHI BẤM BẮT ĐẦU THI ================= -->
+    <!-- ================= 0.5 HIỆU ỨNG LOGO GHÉP MẢNH KHI BẤM BẮT ĐẦU THI ================= -->
     <div id="logo-bounce-overlay">
-        <img src="https://i.postimg.cc/Gm0gGjnj/Gemini-Generated-Image-gqn1iggqn1iggqn1.png" alt="VLCM Logo Bounce" class="bounce-logo-img">
-        <div class="bounce-logo-shadow"></div>
-        <p class="mt-6 text-navy font-extrabold text-sm tracking-widest uppercase animate-pulse">Đang tải dữ liệu phòng thi...</p>
+        <div class="assemble-card">
+            <svg class="assemble-logo" viewBox="0 0 200 232" aria-label="VLCM Logo">
+                <defs>
+                    <linearGradient id="asmHexRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8" />
+                        <stop offset="50%" stop-color="#60a5fa" />
+                        <stop offset="100%" stop-color="#2563eb" />
+                    </linearGradient>
+                    <radialGradient id="asmHexGlow" cx="50%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="55%" stop-color="#bae6fd" />
+                        <stop offset="100%" stop-color="#38bdf8" />
+                    </radialGradient>
+                    <radialGradient id="asmNodeGrad" cx="35%" cy="30%" r="65%">
+                        <stop offset="0%" stop-color="#60a5fa" />
+                        <stop offset="55%" stop-color="#1d4ed8" />
+                        <stop offset="100%" stop-color="#1e3a8a" />
+                    </radialGradient>
+                </defs>
+
+                <!-- 3 khối lục giác bay vào từ 3 hướng -->
+                <polygon class="asm-piece" style="--fx:-70px; --fy:-60px; --fr:-40deg; --d:0s" points="108,46 97,65 75,65 64,46 75,27 97,27" fill="url(#asmHexGlow)" stroke="url(#asmHexRim)" stroke-width="3" stroke-linejoin="round" />
+                <polygon class="asm-piece" style="--fx:80px; --fy:-20px; --fr:35deg; --d:0.07s" points="174,102 160,126.2 132,126.2 118,102 132,77.8 160,77.8" fill="url(#asmHexGlow)" stroke="url(#asmHexRim)" stroke-width="3.5" stroke-linejoin="round" />
+                <polygon class="asm-piece" style="--fx:-60px; --fy:70px; --fr:25deg; --d:0.14s" points="104,134 86,165.2 50,165.2 32,134 50,102.8 86,102.8" fill="url(#asmHexGlow)" stroke="url(#asmHexRim)" stroke-width="4" stroke-linejoin="round" />
+
+                <!-- 3 cạnh tam giác vẽ dần nối các nút -->
+                <line class="asm-line" style="--d:0.22s" x1="86" y1="46" x2="146" y2="102" stroke="#1e40af" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+                <line class="asm-line" style="--d:0.28s" x1="146" y1="102" x2="68" y2="134" stroke="#1e40af" stroke-width="8.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+                <line class="asm-line" style="--d:0.34s" x1="68" y1="134" x2="86" y2="46" stroke="#1e40af" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+
+                <!-- 3 nút tròn xanh đậm -->
+                <circle class="asm-node" style="--d:0.38s" cx="86" cy="46" r="9" fill="url(#asmNodeGrad)" stroke="#1e3a8a" stroke-width="2" />
+                <circle class="asm-node" style="--d:0.45s" cx="146" cy="102" r="12" fill="url(#asmNodeGrad)" stroke="#1e3a8a" stroke-width="2.2" />
+                <circle class="asm-node" style="--d:0.52s" cx="68" cy="134" r="16" fill="url(#asmNodeGrad)" stroke="#1e3a8a" stroke-width="2.5" />
+
+                <!-- 4 chữ V L C M bay vào từ 4 hướng rồi ghép thành chữ VLCM -->
+                <text class="asm-piece" style="--fx:-55px; --fy:-55px; --fr:-20deg; --d:0.6s" x="55" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">V</text>
+                <text class="asm-piece" style="--fx:-60px; --fy:55px; --fr:15deg; --d:0.67s" x="85" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">L</text>
+                <text class="asm-piece" style="--fx:60px; --fy:55px; --fr:-15deg; --d:0.74s" x="115" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">C</text>
+                <text class="asm-piece" style="--fx:55px; --fy:-55px; --fr:20deg; --d:0.81s" x="145" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">M</text>
+
+                <!-- Dòng chữ phụ hiện cuối -->
+                <text class="asm-sub" style="--d:0.95s" x="100" y="221" text-anchor="middle" font-size="10" letter-spacing="2.5" fill="#1e3a8a">SCIENCE AND TECHNOLOGY</text>
+            </svg>
+        </div>
+        <p class="asm-load-text mt-6 text-navy font-extrabold text-sm tracking-widest uppercase">Đang tải dữ liệu phòng thi...</p>
     </div>
 
     <!-- ================= 1. GIAO DIỆN ĐĂNG NHẬP / ĐĂNG KÝ ================= -->
@@ -2093,6 +2202,14 @@
     <!-- ================= 6. JAVASCRIPT ================= -->
     <script src="data.js"></script>
     <script>
+        // Đăng ký Service Worker để app cài được lên điện thoại (PWA).
+        // Chỉ chạy khi mở web qua http(s); mở file trực tiếp trên máy thì bỏ qua.
+        if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
+        }
+
         // --- CÁC BIẾN TOÀN CỤC ---
         let currentSessionEmail = null;
         let currentUser = null;
@@ -2122,14 +2239,14 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             setTimeout(skipIntro, 2800);
         });
 
-        // --- HÀM CHẠY HIỆU ỨNG LOGO BOUNCE ---
+        // --- HÀM CHẠY HIỆU ỨNG LOGO GHÉP MẢNH ---
         function playLogoBounce(callback) {
             const overlay = document.getElementById('logo-bounce-overlay');
             overlay.classList.add('active');
             setTimeout(() => {
                 overlay.classList.remove('active');
                 if (typeof callback === 'function') callback();
-            }, 1000);
+            }, 1500);
         }
 
         // --- ĐÓNG / MỞ SIDEBAR TRÊN ĐIỆN THOẠI ---
