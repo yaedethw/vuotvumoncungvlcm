@@ -998,9 +998,233 @@
             #view-course-tsa-list .tsa-course-number { width: 40px; height: 40px; }
             #view-course-tsa-list .tsa-module-card { min-height: 0; padding: 22px; }
         }
+
+        /* === AVATAR + CHỌN GIAO DIỆN TRONG CÀI ĐẶT === */
+        #display-user-avatar { overflow: hidden; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.45); }
+        #display-user-avatar img,
+        #profile-avatar-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        #profile-avatar-preview { overflow: hidden; }
+        .theme-option {
+            width: 100%;
+            text-align: left;
+            border-radius: 18px;
+            padding: 14px;
+            border: 2px solid rgba(148, 163, 184, 0.35);
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .theme-option:hover { transform: translateY(-2px); }
+        .theme-option.active { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22); }
+        .theme-option .theme-check { opacity: 0; transform: scale(0.7); transition: opacity 0.15s ease, transform 0.15s ease; }
+        .theme-option.active .theme-check { opacity: 1; transform: scale(1); }
+        .theme-option-light { background: linear-gradient(135deg, #ffffff, #dbeafe); color: #1a365d; }
+        .theme-option-luxury { background: linear-gradient(135deg, #0b182e, #1e3f78); color: #f8fafc; }
+        .theme-preview { height: 54px; border-radius: 12px; margin-bottom: 12px; position: relative; overflow: hidden; }
+        .theme-preview-light { background: linear-gradient(135deg, #f8fafc, #bfdbfe); border: 1px solid #cbd5e1; }
+        .theme-preview-luxury { background: linear-gradient(135deg, #081426, #173463); border: 1px solid rgba(147, 197, 253, 0.35); }
+        .theme-preview::before,
+        .theme-preview::after { content: ''; position: absolute; border-radius: 9999px; }
+        .theme-preview::before { width: 46px; height: 10px; left: 12px; top: 12px; background: rgba(37, 99, 235, 0.75); }
+        .theme-preview::after { width: 72px; height: 10px; left: 12px; top: 30px; background: rgba(148, 163, 184, 0.55); }
+        .theme-preview-luxury::before { background: rgba(96, 165, 250, 0.9); }
+        .theme-preview-luxury::after { background: rgba(226, 232, 240, 0.35); }
+
+        /* === NỀN SÁNG (mặc định vẫn là nền sang trọng xanh navy như hiện tại) === */
+        body.theme-light { background-color: #eef4fb !important; color: #1e293b; }
+        body.theme-light #app-container { background-color: #eef4fb !important; }
+        body.theme-light #app-container > header {
+            background-color: rgba(255, 255, 255, 0.96) !important;
+            border-bottom: 1px solid #dbe5f1 !important;
+            box-shadow: 0 6px 24px rgba(30, 58, 138, 0.06);
+        }
+        body.theme-light #app-container > header .text-white { color: #1a365d !important; }
+        body.theme-light #app-container > header .text-sky-300 { color: #2563eb !important; }
+        body.theme-light #app-container > header #global-search-input {
+            background-color: #f1f5f9 !important;
+            border-color: #dbe5f1 !important;
+            color: #1e293b !important;
+        }
+        body.theme-light #app-container > header #global-search-input::placeholder { color: #64748b !important; }
+        body.theme-light #app-container > header #display-user-name,
+        body.theme-light #app-container > header #countdown-days-text { color: #1a365d !important; }
+        body.theme-light #app-container > header #countdown-exam-name { color: #2563eb !important; }
+        body.theme-light #app-container > header button[onclick="openCountdownModal()"] {
+            background-color: #eff6ff !important;
+            border-color: #bfdbfe !important;
+        }
+        body.theme-light #app-container > header .text-gray-500 { color: #64748b !important; }
+        body.theme-light #display-user-avatar { box-shadow: 0 0 0 2px #bfdbfe; }
+
+        body.theme-light #main-sidebar {
+            background: linear-gradient(180deg, #ffffff 0%, #eef4fb 100%) !important;
+            border-right: 1px solid #dbe5f1 !important;
+        }
+        body.theme-light #main-sidebar .nav-item { color: #475569 !important; }
+        body.theme-light #main-sidebar .nav-item i { color: #64748b !important; }
+        body.theme-light #main-sidebar #btn-practice-menu svg { color: #dc2626 !important; }
+        body.theme-light #main-sidebar .nav-item:hover { background-color: #e8f0fe !important; color: #1a365d !important; }
+        body.theme-light #main-sidebar .nav-item.active {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 16px -3px rgba(37, 99, 235, 0.45);
+        }
+        body.theme-light #main-sidebar .nav-item.active i,
+        body.theme-light #main-sidebar .nav-item.active svg { color: #ffffff !important; }
+        body.theme-light #main-sidebar #practice-submenu,
+        body.theme-light #main-sidebar #courses-submenu { border-left-color: #cbd5e1 !important; }
+        body.theme-light #main-sidebar .border-t { border-top-color: #e2e8f0 !important; }
+        body.theme-light #main-sidebar .from-orange-50 {
+            background: linear-gradient(135deg, #fff7ed, #ffedd5) !important;
+            border-color: #fed7aa !important;
+        }
+        body.theme-light #main-sidebar .from-orange-50 .bg-white { background-color: #ffffff !important; }
+        body.theme-light #main-sidebar .text-orange-800 { color: #9a3412 !important; }
+        body.theme-light #main-sidebar .text-orange-600 { color: #ea580c !important; }
+        body.theme-light #main-sidebar .text-custom-red { color: #475569 !important; }
+        body.theme-light #main-sidebar a[target="_blank"]:hover { background-color: #e8f0fe !important; }
+
+        body.theme-light #app-container main.bg-study-depth {
+            background: linear-gradient(135deg, #eef4fb 0%, #f8fbff 52%, #e3edf9 100%) !important;
+        }
+        body.theme-light #app-container main.bg-study-depth::before {
+            background-image: radial-gradient(rgba(37, 99, 235, 0.13) 1.5px, transparent 1.5px) !important;
+        }
+        body.theme-light #app-container main.bg-study-depth::after {
+            background: radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.13) 0%, transparent 70%) !important;
+        }
+        body.theme-light #app-container .banner-welcome-depth {
+            background: linear-gradient(120deg, #edf2fb 0%, #ffffff 55%, #dbeafe 100%) !important;
+            border-color: #bfdbfe !important;
+        }
+        body.theme-light #app-container .banner-welcome-depth::before {
+            background-image: radial-gradient(rgba(26, 54, 93, 0.14) 1.4px, transparent 1.4px) !important;
+        }
+        body.theme-light #app-container main .text-navy,
+        body.theme-light #app-container main .text-gray-800 { color: #1a365d !important; }
+        body.theme-light #app-container main .text-gray-500,
+        body.theme-light #app-container main .text-gray-600 { color: #64748b !important; }
+        body.theme-light #app-container main .bg-white {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+        }
+        body.theme-light #app-container main .bg-white:hover { border-color: #93c5fd !important; }
+        body.theme-light #app-container main [style*="#94a3b8"] { color: #64748b !important; }
+        body.theme-light #app-container main [style*="background-color:#0e1d38"],
+        body.theme-light #app-container main [style*="background-color: #0e1d38"],
+        body.theme-light #app-container main [style*="background-color:#152a4e"],
+        body.theme-light #app-container main [style*="background-color: #152a4e"] {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+        }
+        body.theme-light #view-home .bg-purple-50 { background-color: #faf5ff !important; }
+        body.theme-light #view-home .text-purple-900,
+        body.theme-light #view-home .text-purple-700 { color: #6b21a8 !important; }
+        body.theme-light #view-home .bg-emerald-50 { background-color: #ecfdf5 !important; }
+        body.theme-light #view-home .text-emerald-900,
+        body.theme-light #view-home .text-emerald-700 { color: #065f46 !important; }
+        body.theme-light #view-home .bg-blue-50 { background-color: #eff6ff !important; }
+        body.theme-light #view-home .text-blue-900,
+        body.theme-light #view-home .text-blue-800 { color: #1e40af !important; }
+        body.theme-light #view-home .bg-orange-50 { background-color: #fff7ed !important; }
+        body.theme-light #view-home .text-orange-900 { color: #9a3412 !important; }
+
+        body.theme-light #liquid-dock,
+        body.theme-light .dock-popup {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(219, 234, 254, 0.72));
+            border-color: rgba(147, 197, 253, 0.65);
+            box-shadow: 0 12px 32px rgba(30, 58, 138, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+        body.theme-light .dock-btn { color: #64748b; }
+        body.theme-light .dock-btn:hover { background: rgba(37, 99, 235, 0.1); color: #1a365d; }
+        body.theme-light .dock-btn.active { color: #ffffff; }
+        body.theme-light .dock-popup-row:hover { background: rgba(37, 99, 235, 0.1); }
+
+        body.theme-light #view-documents .doc-card,
+        body.theme-light #view-documents .doc-cat {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            color: #334155 !important;
+        }
+        body.theme-light #view-documents .doc-title { color: #1a365d !important; }
+        body.theme-light #view-documents .doc-meta { color: #64748b !important; }
+        body.theme-light #view-documents .doc-input {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.theme-light #view-documents .doc-input::placeholder { color: #94a3b8 !important; }
+        body.theme-light #view-documents .doc-cat:hover { border-color: #93c5fd !important; }
+        body.theme-light #view-documents .doc-cat.active { color: #ffffff !important; }
+        body.theme-light #view-documents h1,
+        body.theme-light #view-documents aside h3,
+        body.theme-light #doc-empty .font-bold { color: #1a365d !important; }
+
+        body.theme-light #view-realtime-exam .rt-input {
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.theme-light #view-realtime-exam .rt-input::placeholder { color: #94a3b8 !important; }
+        body.theme-light #view-realtime-exam .rt-option {
+            background-color: #ffffff;
+            color: #1e293b;
+            border-color: #cbd5e1;
+        }
+        body.theme-light #view-realtime-exam .rt-option:hover { background-color: #fff7ed; border-color: #fb923c; }
+        body.theme-light #view-realtime-exam .rt-option.correct { color: #14532d !important; }
+        body.theme-light #view-realtime-exam .rt-option.wrong { color: #7f1d1d !important; }
+        body.theme-light #view-realtime-exam .rt-lb-row,
+        body.theme-light #view-realtime-exam .rt-room-card {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+        }
+        body.theme-light #view-realtime-exam .rt-lb-row.me { background-color: #fff7ed !important; border-color: #fdba74 !important; }
+        body.theme-light #view-realtime-exam .rt-lb-name { color: #1a365d; }
+        body.theme-light #view-realtime-exam .rt-time-option {
+            background-color: #f8fafc;
+            color: #475569;
+            border-color: #cbd5e1;
+        }
+        body.theme-light #view-realtime-exam .rt-time-option:hover { color: #1a365d; }
+        body.theme-light #view-realtime-exam .rt-time-option.active { background-color: #dc2626; color: #ffffff; }
+        body.theme-light #view-realtime-exam .rt-timebar-track { background-color: #e2e8f0; }
+        body.theme-light #view-realtime-exam .text-white { color: #1a365d !important; }
+        body.theme-light #view-realtime-exam button.bg-red-600,
+        body.theme-light #view-realtime-exam button.bg-emerald-600,
+        body.theme-light #view-realtime-exam button.bg-slate-700,
+        body.theme-light #view-realtime-exam .bg-blue-500 { color: #ffffff !important; }
+        body.theme-light #view-realtime-exam button.bg-white\/10 { background-color: #e2e8f0 !important; }
+        body.theme-light #rt-room-settings { color: #92400e !important; background-color: #fffbeb !important; border-color: #fde68a !important; }
+
+        body.theme-light #view-course-tsa-list .tsa-course-card,
+        body.theme-light #view-course-tsa-list .tsa-module-card,
+        body.theme-light #view-course-tsa-list .tsa-course-panel,
+        body.theme-light #view-course-tsa-list .tsa-course-empty {
+            background-color: #ffffff;
+            border-color: #e2e8f0;
+            color: #1a365d;
+            box-shadow: 0 18px 40px rgba(30, 58, 138, 0.12);
+        }
+        body.theme-light #view-course-tsa-list .tsa-course-chip { color: #334155; }
+        body.theme-light #view-course-tsa-list .tsa-course-back {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+            color: #1a365d;
+        }
+        body.theme-light #view-course-tsa-list .tsa-course-back:hover { background-color: #eff6ff; border-color: #93c5fd; }
+        body.theme-light #view-course-tsa-list .tsa-course-list-item {
+            color: #1a365d;
+            border-bottom-color: #e2e8f0;
+        }
+        body.theme-light #view-course-tsa-list .tsa-course-list-item:hover { background-color: #f8fafc; }
+        body.theme-light #view-course-tsa-list .tsa-course-empty { color: #64748b; }
+        body.theme-light #view-course-tsa-list .tsa-course-empty .text-white { color: #1a365d !important; }
+
+        body.theme-light #view-settings input { color: #1e293b; }
+        body.theme-light #view-settings .theme-option-luxury .text-slate-300 { color: #cbd5e1 !important; }
     </style>
 </head>
-<body class="h-screen flex flex-col overflow-hidden relative">
+<body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
     <!-- ================= 0. MÀN HÌNH INTRO VLCM ================= -->
     <div id="vlcm-intro" onclick="skipIntro()" title="Nhấn để bỏ qua">
@@ -1375,7 +1599,7 @@
                 
                 <div class="relative" id="profile-container">
                     <div class="flex items-center gap-3 cursor-pointer select-none" onclick="toggleDropdown()">
-                        <div id="display-user-avatar" class="w-9 h-9 bg-navy rounded-full flex items-center justify-center text-white text-xs font-bold" style="background-color: #1a365d;">U</div>
+                        <div id="display-user-avatar" title="Ảnh đại diện" class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white text-sm font-bold" style="background-color: #1a365d;">U</div>
                         <div class="hidden md:block text-left">
                             <div id="display-user-name" class="text-sm font-bold text-navy leading-tight">Người dùng</div>
                             <div class="text-xs text-gray-500 leading-tight">Học viên</div>
@@ -1977,7 +2201,56 @@
                 <div id="view-settings" class="hidden max-w-4xl mx-auto">
                     <div class="mb-8">
                         <h1 class="text-2xl font-extrabold text-navy">Hồ sơ cá nhân</h1>
+                        <p class="text-gray-500 mt-1">Cập nhật ảnh đại diện, chọn giao diện và thông tin của bạn.</p>
                     </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                            <h2 class="text-lg font-extrabold text-navy mb-1">Ảnh đại diện</h2>
+                            <p class="text-sm text-gray-500 mb-5">Ảnh này sẽ hiện ở góc trên cùng bên phải, cạnh tên của bạn.</p>
+                            <div class="flex flex-col sm:flex-row items-center gap-5">
+                                <div id="profile-avatar-preview" class="w-24 h-24 rounded-full flex items-center justify-center text-white text-3xl font-black shrink-0 shadow-lg" style="background-color: #1a365d;">U</div>
+                                <div class="text-center sm:text-left">
+                                    <p id="profile-avatar-name" class="font-extrabold text-navy">Người dùng</p>
+                                    <p id="profile-avatar-email" class="text-sm text-gray-500 mb-4">Học viên VLCM</p>
+                                    <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                                        <label for="profile-avatar-input" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold cursor-pointer shadow-sm">
+                                            <i class="fa-solid fa-camera mr-1.5"></i> Chọn ảnh mới
+                                        </label>
+                                        <button id="btn-remove-avatar" type="button" onclick="removeAvatar()" class="hidden px-4 py-2.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-sm font-bold">
+                                            Xóa ảnh
+                                        </button>
+                                    </div>
+                                    <input id="profile-avatar-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleAvatarUpload(event)">
+                                    <p class="text-xs text-gray-500 mt-3">Dùng ảnh JPG, PNG hoặc WebP. Web tự cắt ảnh thành hình vuông.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                            <h2 class="text-lg font-extrabold text-navy mb-1">Giao diện</h2>
+                            <p class="text-sm text-gray-500 mb-5">Chọn nền sáng hoặc nền sang trọng xanh navy như hiện tại.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button type="button" class="theme-option theme-option-light" data-theme-option="light" onclick="setAppTheme('light')" aria-pressed="false">
+                                    <span class="theme-preview theme-preview-light block"></span>
+                                    <span class="flex items-center justify-between gap-2">
+                                        <span class="font-extrabold"><i class="fa-solid fa-sun text-amber-500 mr-1.5"></i>Nền sáng</span>
+                                        <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
+                                    </span>
+                                    <span class="block text-xs mt-1" style="color:#64748b;">Trắng và xanh nhạt, dễ đọc ban ngày.</span>
+                                </button>
+                                <button type="button" class="theme-option theme-option-luxury active" data-theme-option="luxury" onclick="setAppTheme('luxury')" aria-pressed="true">
+                                    <span class="theme-preview theme-preview-luxury block"></span>
+                                    <span class="flex items-center justify-between gap-2">
+                                        <span class="font-extrabold"><i class="fa-solid fa-gem text-sky-300 mr-1.5"></i>Nền sang trọng</span>
+                                        <i class="fa-solid fa-circle-check theme-check text-sky-300"></i>
+                                    </span>
+                                    <span class="block text-xs mt-1 text-slate-300">Xanh navy đậm như giao diện hiện tại.</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
                         <form onsubmit="saveSettings(event)">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -2463,6 +2736,134 @@
         let lastActiveViewBeforeExam = 'exam-list';
 // Dán link Realtime Database của bạn vào đây (không có dấu / ở cuối)
 const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+        // --- GIAO DIỆN SÁNG / SANG TRỌNG + AVATAR ---
+        function normalizeAppTheme(theme) {
+            return theme === 'light' ? 'light' : 'luxury';
+        }
+        function syncThemeOptions(theme) {
+            document.querySelectorAll('[data-theme-option]').forEach(option => {
+                const isActive = option.dataset.themeOption === theme;
+                option.classList.toggle('active', isActive);
+                option.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+        }
+        function applyAppTheme(theme) {
+            const normalized = normalizeAppTheme(theme);
+            document.body.classList.toggle('theme-light', normalized === 'light');
+            document.body.classList.toggle('theme-luxury', normalized === 'luxury');
+            const themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) themeMeta.setAttribute('content', normalized === 'light' ? '#eef4fb' : '#1e3a8a');
+            syncThemeOptions(normalized);
+            return normalized;
+        }
+        function setAppTheme(theme) {
+            const normalized = applyAppTheme(theme);
+            try { localStorage.setItem('vlcm_theme', normalized); } catch (e) {}
+            if (currentUser) {
+                currentUser.theme = normalized;
+                persistCurrentUserProfile();
+            }
+            showToast(normalized === 'light' ? 'Đã chuyển sang nền sáng!' : 'Đã chuyển sang nền sang trọng!');
+        }
+        function renderUserAvatar() {
+            const name = (currentUser && currentUser.name) ? currentUser.name : 'Người dùng';
+            const initial = name.trim().charAt(0).toUpperCase() || 'U';
+            const avatar = currentUser && typeof currentUser.avatar === 'string' && currentUser.avatar.startsWith('data:image/')
+                ? currentUser.avatar
+                : '';
+            const headerAvatar = document.getElementById('display-user-avatar');
+            if (headerAvatar) {
+                headerAvatar.innerHTML = avatar ? `<img src="${avatar}" alt="Ảnh đại diện của ${name}">` : initial;
+            }
+            const preview = document.getElementById('profile-avatar-preview');
+            if (preview) {
+                preview.innerHTML = avatar ? `<img src="${avatar}" alt="Ảnh đại diện của ${name}">` : initial;
+            }
+            const avatarName = document.getElementById('profile-avatar-name');
+            if (avatarName) avatarName.textContent = name;
+            const avatarEmail = document.getElementById('profile-avatar-email');
+            if (avatarEmail) avatarEmail.textContent = currentSessionEmail || 'Học viên VLCM';
+            const removeBtn = document.getElementById('btn-remove-avatar');
+            if (removeBtn) removeBtn.classList.toggle('hidden', !avatar);
+        }
+        function persistCurrentUserProfile() {
+            if (!currentUser || !currentSessionEmail) return;
+            try {
+                const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
+                users[currentSessionEmail] = currentUser;
+                localStorage.setItem('yaecute_users', JSON.stringify(users));
+            } catch (e) {}
+            if (!FIREBASE_DB_URL.includes('DAN_LINK')) {
+                const safeKey = currentSessionEmail.replace(/[.#$\[\]]/g, '_');
+                fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: currentUser.name || '',
+                        dob: currentUser.dob || '',
+                        phone: currentUser.phone || '',
+                        school: currentUser.school || '',
+                        className: currentUser.className || '',
+                        avatar: currentUser.avatar || null,
+                        theme: normalizeAppTheme(currentUser.theme)
+                    })
+                }).catch(() => {});
+            }
+        }
+        function handleAvatarUpload(event) {
+            const input = event.target;
+            const file = input.files && input.files[0];
+            if (!file) return;
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                showToast('Bạn chọn ảnh JPG, PNG hoặc WebP nhé.');
+                input.value = '';
+                return;
+            }
+            if (file.size > 8 * 1024 * 1024) {
+                showToast('Ảnh hơi lớn, bạn chọn ảnh dưới 8 MB nhé.');
+                input.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const size = 256;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    const cropSize = Math.min(img.naturalWidth, img.naturalHeight);
+                    const sx = (img.naturalWidth - cropSize) / 2;
+                    const sy = (img.naturalHeight - cropSize) / 2;
+                    ctx.drawImage(img, sx, sy, cropSize, cropSize, 0, 0, size, size);
+                    if (!currentUser) return;
+                    currentUser.avatar = canvas.toDataURL('image/jpeg', 0.85);
+                    renderUserAvatar();
+                    persistCurrentUserProfile();
+                    showToast('Đã cập nhật ảnh đại diện!');
+                    input.value = '';
+                };
+                img.onerror = () => { showToast('Không đọc được ảnh này, bạn thử ảnh khác nhé.'); input.value = ''; };
+                img.src = reader.result;
+            };
+            reader.onerror = () => { showToast('Không đọc được ảnh này, bạn thử ảnh khác nhé.'); input.value = ''; };
+            reader.readAsDataURL(file);
+        }
+        function removeAvatar() {
+            if (!currentUser) return;
+            delete currentUser.avatar;
+            renderUserAvatar();
+            persistCurrentUserProfile();
+            showToast('Đã xóa ảnh đại diện!');
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            let savedTheme = 'luxury';
+            try { savedTheme = localStorage.getItem('vlcm_theme') || 'luxury'; } catch (e) {}
+            applyAppTheme(savedTheme);
+        });
+
         // --- TỰ ĐỘNG TẮT MÀN HÌNH INTRO PHƯỢNG HOÀNG SAU 2.5 GIÂY ---
         // --- TỰ ĐỘNG TẮT MÀN HÌNH INTRO VLCM SAU 2.8 GIÂY ---
         function skipIntro() {
@@ -2979,6 +3380,7 @@ syncStreakToCloud();
                 name: document.getElementById('reg-name').value.trim(),
                 password: document.getElementById('reg-password').value,
                 documents: [], dob: '', phone: '', school: '', className: '', examHistory: [],
+                avatar: '', theme: normalizeAppTheme(localStorage.getItem('vlcm_theme')),
                 streak: 0,
                 lastExamDate: null
             };
@@ -3061,7 +3463,8 @@ syncStreakToCloud();
                 updateVipBadge();
 
                 document.getElementById('display-user-name').textContent = currentUser.name;
-                document.getElementById('display-user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+                applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
+                renderUserAvatar();
                 
                 // Mờ dần màn đăng nhập rồi mới ẩn, màn chính mờ dần hiện ra
                 const authView = document.getElementById('view-auth');
@@ -3527,6 +3930,8 @@ function togglePracticeMenu(forceOpen = false) {
                 document.getElementById('profile-phone').value = currentUser.phone || '';
                 document.getElementById('profile-school').value = currentUser.school || '';
                 document.getElementById('profile-class').value = currentUser.className || '';
+                applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
+                renderUserAvatar();
             } else if (viewName === 'history') {
                 targetView = document.getElementById('view-history');
                 targetView.classList.add('block');
@@ -3666,11 +4071,9 @@ async function syncStreakToCloud() {
             currentUser.school = document.getElementById('profile-school').value;
             currentUser.className = document.getElementById('profile-class').value;
 
-            let users = JSON.parse(localStorage.getItem('yaecute_users'));
-            users[currentSessionEmail] = currentUser;
-            localStorage.setItem('yaecute_users', JSON.stringify(users));
-            
+            persistCurrentUserProfile();
             document.getElementById('display-user-name').textContent = currentUser.name;
+            renderUserAvatar();
             showToast("Đã lưu cài đặt!");
         }
 
