@@ -141,11 +141,9 @@
         .dock-popup { animation: dockPopupIn 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
         /* Màn hình chính mờ dần vào khi đăng nhập xong */
         #app-container { transition: opacity 0.45s ease; }
-        /* Tôn trọng người dùng bật giảm chuyển động */
-        @media (prefers-reduced-motion: reduce) {
-            .animate-view, .auth-enter-left, .auth-enter-right, .dock-popup { animation: none !important; }
-            .nav-item, .dock-btn, #view-auth .auth-btn, #app-container, #view-auth { transition-duration: 0.01ms !important; }
-        }
+        /* Đã bỏ khối tắt animation khi bật "giảm chuyển động": cô chủ app muốn hiệu ứng
+           trượt nhẹ chạy trên mọi máy (điện thoại và máy tính). Các hiệu ứng ở đây đều
+           nhẹ (trượt 36px, mờ dần, 0.25-0.6s) nên không gây khó chịu. */
 
         /* === CSS CHO TRỢ LÝ GEMINI === */
         .gemini-fab {
