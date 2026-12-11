@@ -201,6 +201,12 @@
             transform: translateY(0) scale(1);
         }
 
+        /* Đang làm bài: ẩn hẳn Gemini, chỉ hiện lại khi nộp bài/xem lại/về thư viện */
+        body.exam-in-progress .gemini-fab,
+        body.exam-in-progress #gemini-chat-panel {
+            display: none !important;
+        }
+
         /* Phóng to khoảng 2/3 màn hình để đọc lời giải và xem ảnh đề rõ hơn */
         .gemini-chat-panel.expanded {
             right: 24px;
@@ -2639,7 +2645,13 @@
                 <img src="https://i.postimg.cc/Qd9TqDh7/vlcm.png" alt="Logo" class="h-10 object-contain">
                 <h1 class="text-base md:text-xl font-bold text-gray-900 truncate max-w-md md:max-w-2xl" id="active-exam-title">...</h1>
             </div>
-            <button onclick="submitExam()" class="md:hidden px-4 py-1.5 bg-[#b91c1c] text-white text-sm font-bold rounded-lg">Nộp bài</button>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="exam-fullscreen-btn" type="button" onclick="toggleExamFullscreen()" title="Bật/tắt toàn màn hình" aria-label="Bật/tắt toàn màn hình" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-bold rounded-lg transition-colors">
+                    <i id="exam-fullscreen-icon" class="fa-solid fa-expand"></i>
+                    <span id="exam-fullscreen-label" class="hidden sm:inline ml-1">Toàn màn hình</span>
+                </button>
+                <button onclick="submitExam()" class="md:hidden px-4 py-1.5 bg-[#b91c1c] text-white text-sm font-bold rounded-lg">Nộp bài</button>
+            </div>
         </header>
         <div class="flex-1 flex flex-col md:flex-row overflow-hidden p-4 md:p-6 gap-6 relative">
             <div class="flex-1 bg-white rounded-xl shadow-sm border border-gray-200 overflow-y-auto relative flex flex-col">
@@ -4866,8 +4878,58 @@ async function syncStreakToCloud() {
             }
         }
 
+        // --- CHẾ ĐỘ LÀM BÀI: TOÀN MÀN HÌNH + ẨN GEMINI ---
+        let isExamInProgress = false;
+
+        function updateExamFullscreenButton() {
+            const icon = document.getElementById('exam-fullscreen-icon');
+            const label = document.getElementById('exam-fullscreen-label');
+            const isFullscreen = !!document.fullscreenElement;
+            if (icon) icon.className = isFullscreen ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+            if (label) label.textContent = isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+        }
+
+        async function enterExamFullscreen() {
+            try {
+                if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                    await document.documentElement.requestFullscreen();
+                }
+            } catch (error) {
+                // Một số trình duyệt/điện thoại không cho tự bật toàn màn hình;
+                // học sinh vẫn bấm được nút "Toàn màn hình" ở góc trên phòng thi.
+            }
+            updateExamFullscreenButton();
+        }
+
+        async function exitExamFullscreen() {
+            try {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    await document.exitFullscreen();
+                }
+            } catch (error) {}
+            updateExamFullscreenButton();
+        }
+
+        function toggleExamFullscreen() {
+            if (document.fullscreenElement) exitExamFullscreen();
+            else enterExamFullscreen();
+        }
+
+        function setExamMode(active) {
+            isExamInProgress = !!active;
+            document.body.classList.toggle('exam-in-progress', isExamInProgress);
+            if (isExamInProgress) {
+                document.getElementById('gemini-chat-panel')?.classList.remove('active');
+            }
+            updateExamFullscreenButton();
+        }
+
+        document.addEventListener('fullscreenchange', updateExamFullscreenButton);
+
         function startActualExam() {
             document.getElementById('modal-confirm').classList.add('hidden');
+            setExamMode(true);
+            enterExamFullscreen();
             
             playLogoBounce(() => {
                 document.getElementById('app-container').classList.add('hidden');
@@ -5277,6 +5339,8 @@ function openSubmitModal() {
 
                 document.getElementById('view-active-exam').classList.add('hidden');
                 document.getElementById('view-exam-result').classList.remove('hidden');
+                setExamMode(false);
+                exitExamFullscreen();
 
                 document.getElementById('result-exam-title').innerText = document.getElementById('active-exam-title').innerText;
                 document.getElementById('result-student-name').innerText = currentUser.name || '—';
@@ -5376,6 +5440,8 @@ function openSubmitModal() {
         }
 
         function closeResultAndGoHome() {
+            setExamMode(false);
+            exitExamFullscreen();
             document.getElementById('view-exam-result').classList.add('hidden');
             document.getElementById('app-container').classList.remove('hidden');
             switchView(lastActiveViewBeforeExam);
@@ -5406,6 +5472,8 @@ function openSubmitModal() {
         }
 
         function openReviewExam() {
+            setExamMode(false);
+            exitExamFullscreen();
             document.getElementById('view-exam-result').classList.add('hidden');
             document.getElementById('app-container').classList.add('hidden');
             document.getElementById('view-exam-review').classList.remove('hidden');
@@ -5616,6 +5684,8 @@ function toggleExplanation(index) {
             icon.classList.toggle('rotate-180', !isHidden);
         }
         function closeReviewAndGoHome() {
+            setExamMode(false);
+            exitExamFullscreen();
             document.getElementById('view-exam-review').classList.add('hidden');
             document.getElementById('app-container').classList.remove('hidden');
             switchView(lastActiveViewBeforeExam);
@@ -6576,6 +6646,7 @@ function toggleExplanation(index) {
         }
 
         function toggleGeminiChat() {
+            if (typeof isExamInProgress !== 'undefined' && isExamInProgress) return;
             const panel = document.getElementById('gemini-chat-panel');
             panel.classList.toggle('active');
             if (panel.classList.contains('active')) {
