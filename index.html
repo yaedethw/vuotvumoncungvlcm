@@ -12,6 +12,9 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <title>Hệ thống Học tập - YAECUTE</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Thư viện Socket.io Client CDN (An toàn khi chạy trên GitHub Pages) -->
@@ -27,9 +30,22 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
     <style>
+        :root {
+            --app-font: 'Be Vietnam Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body[data-font="inter"] {
+            --app-font: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body[data-font="lexend"] {
+            --app-font: 'Lexend', 'Be Vietnam Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: var(--app-font);
             background-color: #f3f4f6;
+            letter-spacing: -0.01em;
+        }
+        button, input, select, textarea {
+            font-family: var(--app-font);
         }
         .text-navy { color: #1a365d; }
         .text-custom-red { color: #c51624; }
@@ -630,10 +646,14 @@
         }
         /* === HIỆU ỨNG ĐÓNG / MỞ SIDEBAR MƯỢT MÀ === */
         #main-sidebar {
+            width: 292px;
+            flex: 0 0 292px;
             transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), padding 0.25s ease, opacity 0.2s ease;
         }
         #main-sidebar .nav-item {
             white-space: nowrap;
+            font-size: 15px;
+            line-height: 1.35;
         }
         #main-sidebar .nav-item:focus {
             outline: none;
@@ -641,6 +661,7 @@
         @media (min-width: 768px) {
             #main-sidebar.sidebar-collapsed {
                 width: 0 !important;
+                flex-basis: 0 !important;
                 padding-left: 0 !important;
                 padding-right: 0 !important;
                 border-right-width: 0 !important;
@@ -1077,6 +1098,24 @@
         .theme-option.active .theme-check { opacity: 1; transform: scale(1); }
         .theme-option-light { background: linear-gradient(135deg, #ffffff, #dbeafe); color: #1a365d; }
         .theme-option-luxury { background: linear-gradient(135deg, #0b182e, #1e3f78); color: #f8fafc; }
+        .font-option {
+            width: 100%;
+            text-align: left;
+            border-radius: 16px;
+            padding: 13px 14px;
+            border: 2px solid rgba(148, 163, 184, 0.35);
+            background-color: rgba(148, 163, 184, 0.08);
+            color: inherit;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .font-option:hover { transform: translateY(-2px); }
+        .font-option.active { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); background-color: rgba(37, 99, 235, 0.1); }
+        .font-option .theme-check { opacity: 0; transform: scale(0.7); transition: opacity 0.15s ease, transform 0.15s ease; }
+        .font-option.active .theme-check { opacity: 1; transform: scale(1); }
+        .font-preview-be-vietnam { font-family: 'Be Vietnam Pro', sans-serif; }
+        .font-preview-inter { font-family: 'Inter', sans-serif; }
+        .font-preview-lexend { font-family: 'Lexend', sans-serif; }
         .theme-preview { height: 54px; border-radius: 12px; margin-bottom: 12px; position: relative; overflow: hidden; }
         .theme-preview-light { background: linear-gradient(135deg, #f8fafc, #bfdbfe); border: 1px solid #cbd5e1; }
         .theme-preview-luxury { background: linear-gradient(135deg, #081426, #173463); border: 1px solid rgba(147, 197, 253, 0.35); }
@@ -1813,7 +1852,7 @@
         <!-- === HEADER === -->
         <header class="bg-white py-3 px-6 flex items-center justify-between border-b border-gray-200 z-30 shrink-0 gap-4">
             <!-- 1. Khu vực Logo -->
-            <div class="flex items-center gap-3 w-auto lg:w-64 shrink-0">
+            <div class="flex items-center gap-3 w-auto lg:w-[292px] shrink-0">
                 <button type="button" onclick="toggleMobileSidebar()" title="Đóng / mở thanh menu" class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-500 hover:text-navy hover:bg-gray-100 transition-colors cursor-pointer shrink-0">
                     <i id="sidebar-toggle-icon" class="fa-solid fa-bars text-lg"></i>
                 </button>
@@ -1918,7 +1957,7 @@
             <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/40 z-20 hidden md:hidden"></div>
 
             <!-- Sidebar -->
-            <aside id="main-sidebar" class="w-64 bg-white border-r border-gray-200 flex-col py-6 px-4 hidden md:flex shrink-0 fixed md:static inset-y-0 left-0 z-30 h-full overflow-y-auto">
+            <aside id="main-sidebar" class="w-[292px] bg-white border-r border-gray-200 flex-col py-6 px-4 hidden md:flex shrink-0 fixed md:static inset-y-0 left-0 z-30 h-full overflow-y-auto">
                 <nav class="flex-1 space-y-2">
                     <a href="javascript:void(0)" onclick="switchView('home')" id="nav-home" class="nav-item active flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
                         <i class="fa-solid fa-house w-5 text-center text-gray-400"></i> Trang chủ
@@ -2538,6 +2577,35 @@
                                     <span class="block text-xs mt-1 text-slate-300">Xanh navy đậm như giao diện hiện tại.</span>
                                 </button>
                             </div>
+
+                            <h3 class="text-sm font-extrabold text-navy mt-6 mb-1">Font chữ</h3>
+                            <p class="text-xs text-gray-500 mb-3">Chọn font dễ đọc cho toàn bộ web. Mình khuyên dùng Be Vietnam Pro vì hỗ trợ tiếng Việt rất đẹp.</p>
+                            <div class="grid grid-cols-1 gap-3">
+                                <button type="button" class="font-option active" data-font-option="be-vietnam" onclick="setAppFont('be-vietnam')" aria-pressed="true">
+                                    <span class="flex items-center justify-between gap-2">
+                                        <span class="font-preview-be-vietnam font-extrabold">Be Vietnam Pro</span>
+                                        <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
+                                    </span>
+                                    <span class="font-preview-be-vietnam block text-sm mt-1">VLCM Học tập và luyện thi TSA · HSA · THPT</span>
+                                    <span class="block text-xs mt-1" style="color:#64748b;">Khuyên dùng: rõ, hiện đại, dấu tiếng Việt đẹp.</span>
+                                </button>
+                                <button type="button" class="font-option" data-font-option="inter" onclick="setAppFont('inter')" aria-pressed="false">
+                                    <span class="flex items-center justify-between gap-2">
+                                        <span class="font-preview-inter font-extrabold">Inter</span>
+                                        <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
+                                    </span>
+                                    <span class="font-preview-inter block text-sm mt-1">VLCM Học tập và luyện thi TSA · HSA · THPT</span>
+                                    <span class="block text-xs mt-1" style="color:#64748b;">Gọn, chuyên nghiệp, giống nhiều web học tập quốc tế.</span>
+                                </button>
+                                <button type="button" class="font-option" data-font-option="lexend" onclick="setAppFont('lexend')" aria-pressed="false">
+                                    <span class="flex items-center justify-between gap-2">
+                                        <span class="font-preview-lexend font-extrabold">Lexend</span>
+                                        <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
+                                    </span>
+                                    <span class="font-preview-lexend block text-sm mt-1">VLCM Học tập và luyện thi TSA · HSA · THPT</span>
+                                    <span class="block text-xs mt-1" style="color:#64748b;">Chữ thoáng, dễ đọc khi làm bài dài.</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -3133,6 +3201,32 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             }
             showToast(normalized === 'light' ? 'Đã chuyển sang nền sáng!' : 'Đã chuyển sang nền sang trọng!');
         }
+        function normalizeAppFont(font) {
+            return ['be-vietnam', 'inter', 'lexend'].includes(font) ? font : 'be-vietnam';
+        }
+        function syncFontOptions(font) {
+            document.querySelectorAll('[data-font-option]').forEach(option => {
+                const isActive = option.dataset.fontOption === font;
+                option.classList.toggle('active', isActive);
+                option.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+        }
+        function applyAppFont(font) {
+            const normalized = normalizeAppFont(font);
+            document.body.dataset.font = normalized;
+            syncFontOptions(normalized);
+            return normalized;
+        }
+        function setAppFont(font) {
+            const normalized = applyAppFont(font);
+            try { localStorage.setItem('vlcm_font', normalized); } catch (e) {}
+            if (currentUser) {
+                currentUser.font = normalized;
+                persistCurrentUserProfile();
+            }
+            const labels = { 'be-vietnam': 'Be Vietnam Pro', inter: 'Inter', lexend: 'Lexend' };
+            showToast('Đã đổi font chữ sang ' + labels[normalized] + '!');
+        }
         function renderUserAvatar() {
             const name = (currentUser && currentUser.name) ? currentUser.name : 'Người dùng';
             const initial = name.trim().charAt(0).toUpperCase() || 'U';
@@ -3173,7 +3267,8 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                         school: currentUser.school || '',
                         className: currentUser.className || '',
                         avatar: currentUser.avatar || null,
-                        theme: normalizeAppTheme(currentUser.theme)
+                        theme: normalizeAppTheme(currentUser.theme),
+                        font: normalizeAppFont(currentUser.font)
                     })
                 }).catch(() => {});
             }
@@ -3227,8 +3322,13 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
         }
         window.addEventListener('DOMContentLoaded', () => {
             let savedTheme = 'luxury';
-            try { savedTheme = localStorage.getItem('vlcm_theme') || 'luxury'; } catch (e) {}
+            let savedFont = 'be-vietnam';
+            try {
+                savedTheme = localStorage.getItem('vlcm_theme') || 'luxury';
+                savedFont = localStorage.getItem('vlcm_font') || 'be-vietnam';
+            } catch (e) {}
             applyAppTheme(savedTheme);
+            applyAppFont(savedFont);
         });
 
         // --- TỰ ĐỘNG TẮT MÀN HÌNH INTRO PHƯỢNG HOÀNG SAU 2.5 GIÂY ---
@@ -3747,7 +3847,7 @@ syncStreakToCloud();
                 name: document.getElementById('reg-name').value.trim(),
                 password: document.getElementById('reg-password').value,
                 documents: [], dob: '', phone: '', school: '', className: '', examHistory: [],
-                avatar: '', theme: normalizeAppTheme(localStorage.getItem('vlcm_theme')),
+                avatar: '', theme: normalizeAppTheme(localStorage.getItem('vlcm_theme')), font: normalizeAppFont(localStorage.getItem('vlcm_font')),
                 streak: 0,
                 lastExamDate: null
             };
@@ -3831,6 +3931,7 @@ syncStreakToCloud();
 
                 document.getElementById('display-user-name').textContent = currentUser.name;
                 applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
+                applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
                 renderUserAvatar();
                 
                 // Mờ dần màn đăng nhập rồi mới ẩn, màn chính mờ dần hiện ra
@@ -4300,6 +4401,7 @@ function togglePracticeMenu(forceOpen = false) {
                 document.getElementById('profile-school').value = currentUser.school || '';
                 document.getElementById('profile-class').value = currentUser.className || '';
                 applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
+                applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
                 renderUserAvatar();
             } else if (viewName === 'history') {
                 targetView = document.getElementById('view-history');
