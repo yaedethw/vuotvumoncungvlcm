@@ -6217,6 +6217,13 @@ function toggleExplanation(index) {
             const title = String(hist.examName || meta.title || '').toLowerCase();
             const category = String(meta.category || '').toLowerCase();
             let type = String(meta.type || hist.type || '').toUpperCase();
+            // Đề cũ đã bị xóa khỏi data.js vẫn phải xếp đúng mục theo mã đề,
+            // kể cả khi lịch sử cũ lưu sai type.
+            if (!meta.type) {
+                if (examId.startsWith('hsa_')) type = 'HSA';
+                else if (examId.startsWith('tsa_')) type = 'TSA';
+                else if (examId.startsWith('thpt_')) type = 'THPT';
+            }
             if (!['THPT', 'HSA', 'TSA'].includes(type)) {
                 if (examId.startsWith('hsa_') || title.includes('hsa') || title.includes('đgnl')) type = 'HSA';
                 else if (examId.startsWith('tsa_') || title.includes('tsa')) type = 'TSA';
