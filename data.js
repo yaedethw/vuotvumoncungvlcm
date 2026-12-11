@@ -1853,6 +1853,14 @@ const allExamsData = {
 const coursesMeta = [];
 
 // --- CẤU TRÚC KHÓA HỌC TSA ---
+// Mỗi bài học trong lessons gồm 3 phần: lecture (Bài giảng),
+// handwritten (Bản viết tay), homework (Bài tập về nhà). Ví dụ:
+// lessons: [{
+//     title: "Bài 1: Hàm số", subtitle: "Nhận dạng đồ thị",
+//     lecture: { url: "https://www.youtube.com/watch?v=...", text: "Ghi chú bài giảng" },
+//     handwritten: { image: "ban-viet-tay-bai-1.jpg", text: "Tóm tắt công thức" },
+//     homework: { text: "Làm bài 1 đến bài 10", url: "https://..." },
+// }],
 // Trang Khóa học TSA có 3 thẻ lớn. Riêng Tư duy Toán học hiển thị 3 mục dạng
 // danh sách (layout: "list"); Tư duy Khoa học và Tư duy Đọc hiểu hiển thị 2 thẻ
 // (layout: "cards").
@@ -1868,12 +1876,14 @@ const tsaCourseSections = [
                 title: "Nền tảng",
                 subtitle: "Củng cố kiến thức và kĩ năng cốt lõi trước khi bước vào luyện đề.",
                 icon: "fa-layer-group",
+                lessons: [],
             },
             {
                 id: "review",
                 title: "Tổng ôn",
                 subtitle: "Hệ thống lại các dạng bài trọng tâm của Tư duy Toán học.",
                 icon: "fa-book-open",
+                lessons: [],
             },
             {
                 id: "practice",
@@ -1894,6 +1904,7 @@ const tsaCourseSections = [
                 title: "Tổng ôn & phương pháp kĩ năng",
                 subtitle: "Hệ thống kiến thức và rèn cách xử lí các dạng câu hỏi Khoa học.",
                 icon: "fa-flask",
+                lessons: [],
             },
             {
                 id: "practice",
@@ -1914,6 +1925,7 @@ const tsaCourseSections = [
                 title: "Tổng ôn & phương pháp kĩ năng",
                 subtitle: "Rèn cách đọc, tìm ý chính và xử lí các dạng câu hỏi đọc hiểu.",
                 icon: "fa-magnifying-glass",
+                lessons: [],
             },
             {
                 id: "practice",
