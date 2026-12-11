@@ -6892,6 +6892,79 @@ const allExamsData = {
 // type nhận 1 trong 3 giá trị: "TSA", "HSA", "THPT".
 const coursesMeta = [];
 
+// --- CẤU TRÚC KHÓA HỌC TSA ---
+// Trang Khóa học TSA có 3 thẻ lớn. Riêng Tư duy Toán học hiển thị 3 mục dạng
+// danh sách (layout: "list"); Tư duy Khoa học và Tư duy Đọc hiểu hiển thị 2 thẻ
+// (layout: "cards").
+const tsaCourseSections = [
+    {
+        id: "math",
+        title: "Tư duy Toán học",
+        subtitle: "Lộ trình học và luyện đề phần Tư duy Toán học trong kỳ thi TSA.",
+        layout: "list",
+        modules: [
+            {
+                id: "foundation",
+                title: "Nền tảng",
+                subtitle: "Củng cố kiến thức và kĩ năng cốt lõi trước khi bước vào luyện đề.",
+                icon: "fa-layer-group",
+            },
+            {
+                id: "review",
+                title: "Tổng ôn",
+                subtitle: "Hệ thống lại các dạng bài trọng tâm của Tư duy Toán học.",
+                icon: "fa-book-open",
+            },
+            {
+                id: "practice",
+                title: "Luyện đề",
+                subtitle: "Làm các đề Tư duy Toán học theo cấu trúc TSA.",
+                icon: "fa-file-pen",
+            },
+        ],
+    },
+    {
+        id: "science",
+        title: "Tư duy Khoa học",
+        subtitle: "Lộ trình học và luyện đề phần Tư duy Khoa học trong kỳ thi TSA.",
+        layout: "cards",
+        modules: [
+            {
+                id: "review-methods",
+                title: "Tổng ôn & phương pháp kĩ năng",
+                subtitle: "Hệ thống kiến thức và rèn cách xử lí các dạng câu hỏi Khoa học.",
+                icon: "fa-flask",
+            },
+            {
+                id: "practice",
+                title: "Luyện đề",
+                subtitle: "Làm các đề Tư duy Khoa học theo cấu trúc TSA.",
+                icon: "fa-file-pen",
+            },
+        ],
+    },
+    {
+        id: "reading",
+        title: "Tư duy Đọc hiểu",
+        subtitle: "Lộ trình học và luyện đề phần Tư duy Đọc hiểu trong kỳ thi TSA.",
+        layout: "cards",
+        modules: [
+            {
+                id: "review-methods",
+                title: "Tổng ôn & phương pháp kĩ năng",
+                subtitle: "Rèn cách đọc, tìm ý chính và xử lí các dạng câu hỏi đọc hiểu.",
+                icon: "fa-magnifying-glass",
+            },
+            {
+                id: "practice",
+                title: "Luyện đề",
+                subtitle: "Làm các đề Tư duy Đọc hiểu theo cấu trúc TSA.",
+                icon: "fa-file-pen",
+            },
+        ],
+    },
+];
+
 // --- THƯ VIỆN TÀI LIỆU PDF (TÀI LIỆU HỌC TẬP) ---
 // Các file PDF này nằm cùng thư mục với index.html. Muốn thêm tài liệu,
 // copy file PDF vào cùng thư mục rồi thêm một dòng vào mảng dưới đây,
