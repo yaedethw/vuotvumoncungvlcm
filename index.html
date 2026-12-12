@@ -1038,8 +1038,8 @@
                                     </button>
                                 </div>
                             </div>
-                            <div class="doc-card rounded-2xl p-5">
-                                <h3 class="font-bold text-white mb-4">Thêm tài liệu PDF</h3>
+                            <div id="doc-admin-form" class="doc-card rounded-2xl p-5 hidden">
+                                <h3 class="font-bold text-white mb-4"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Phần của cô giáo — Đăng tài liệu</h3>
                                 <form onsubmit="addDocument(event)" class="space-y-3">
                                     <input id="doc-title" type="text" required placeholder="Tên tài liệu..." class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
                                     <select id="doc-category" class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
@@ -1047,11 +1047,11 @@
                                         <option value="HSA">Tài liệu HSA</option>
                                         <option value="THPT">Tài liệu THPT</option>
                                     </select>
-                                    <input id="doc-link" type="text" required placeholder="Link PDF (Google Drive) hoặc tên file, VD: de-thi.pdf" class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
+                                    <input id="doc-link" type="text" required placeholder="Tên file PDF trên GitHub, VD: tai-lieu-tsa-01.pdf" class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
                                     <input id="doc-size" type="text" placeholder="Dung lượng, VD: 1.2 MB (không bắt buộc)" class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
                                     <button type="submit" class="w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg shadow-md transition text-sm">Lưu tài liệu</button>
                                 </form>
-                                <p class="text-xs mt-3 leading-relaxed" style="color: #94a3b8;">Mẹo: để file PDF mở được trên web, bạn copy file PDF vào cùng thư mục với file index.html rồi ghi tên file vào ô link.</p>
+                                <p class="text-xs mt-3 leading-relaxed" style="color: #94a3b8;">Cô đưa file PDF lên GitHub (tên không dấu, VD: tai-lieu-tsa-01.pdf) rồi ghi đúng tên file vào ô trên. Học viên chỉ xem và tải, không tự đăng được.</p>
                             </div>
                         </aside>
                         <div class="flex-1 w-full min-w-0">
@@ -1059,7 +1059,7 @@
                             <div id="doc-empty" class="hidden text-center py-16">
                                 <div class="text-4xl mb-3">📄</div>
                                 <p class="font-bold text-white">Không tìm thấy tài liệu nào.</p>
-                                <p class="text-sm mt-1" style="color: #94a3b8;">Thử đổi danh mục, từ tìm kiếm khác hoặc thêm tài liệu mới.</p>
+                                <p class="text-sm mt-1" style="color: #94a3b8;">Cô chưa đăng tài liệu ở mục này, các em chờ cô nhé.</p>
                             </div>
                         </div>
                     </div>
