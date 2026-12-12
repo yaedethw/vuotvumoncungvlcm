@@ -3082,6 +3082,39 @@
                             </div>
                         </form>
                     </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 mt-6">
+                        <h2 class="text-lg font-extrabold text-navy mb-1"><i class="fa-solid fa-lock text-blue-700 mr-1.5"></i>Đổi mật khẩu</h2>
+                        <p class="text-sm text-gray-500 mb-5">Nhập mật khẩu hiện tại, rồi đặt mật khẩu mới từ 6 ký tự trở lên. Đổi xong bạn vẫn đăng nhập bình thường, lần sau dùng mật khẩu mới.</p>
+                        <form onsubmit="changePassword(event)">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-navy mb-2" for="change-pass-current">Mật khẩu hiện tại</label>
+                                    <div class="relative">
+                                        <input id="change-pass-current" type="password" required autocomplete="current-password" class="w-full px-3 py-2.5 pr-10 bg-gray-50 border border-gray-200 rounded-lg text-sm" placeholder="Mật khẩu đang dùng">
+                                        <button type="button" onclick="toggleChangePasswordVisibility('change-pass-current', this)" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-700 px-1" aria-label="Hiện hoặc ẩn mật khẩu"><i class="fa-solid fa-eye"></i></button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-navy mb-2" for="change-pass-new">Mật khẩu mới</label>
+                                    <div class="relative">
+                                        <input id="change-pass-new" type="password" required minlength="6" autocomplete="new-password" class="w-full px-3 py-2.5 pr-10 bg-gray-50 border border-gray-200 rounded-lg text-sm" placeholder="Ít nhất 6 ký tự">
+                                        <button type="button" onclick="toggleChangePasswordVisibility('change-pass-new', this)" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-700 px-1" aria-label="Hiện hoặc ẩn mật khẩu"><i class="fa-solid fa-eye"></i></button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-navy mb-2" for="change-pass-confirm">Nhập lại mật khẩu mới</label>
+                                    <div class="relative">
+                                        <input id="change-pass-confirm" type="password" required minlength="6" autocomplete="new-password" class="w-full px-3 py-2.5 pr-10 bg-gray-50 border border-gray-200 rounded-lg text-sm" placeholder="Gõ lại mật khẩu mới">
+                                        <button type="button" onclick="toggleChangePasswordVisibility('change-pass-confirm', this)" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-700 px-1" aria-label="Hiện hoặc ẩn mật khẩu"><i class="fa-solid fa-eye"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-8 flex justify-end">
+                                <button id="btn-change-password" type="submit" class="px-6 py-2.5 rounded-lg font-bold text-white bg-blue-700 hover:bg-blue-800 shadow-md text-sm"><i class="fa-solid fa-key mr-1.5"></i>Đổi mật khẩu</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
 
                 <div id="toast-success" class="fixed bottom-6 right-6 bg-green-500 text-white px-5 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3 z-50 pointer-events-none">
@@ -3711,6 +3744,80 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                         font: normalizeAppFont(currentUser.font)
                     })
                 }).catch(() => {});
+            }
+        }
+        function toggleChangePasswordVisibility(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const showing = input.type === 'text';
+            input.type = showing ? 'password' : 'text';
+            const icon = button ? button.querySelector('i') : null;
+            if (icon) icon.className = showing ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+        }
+        async function changePassword(event) {
+            event.preventDefault();
+            if (!currentUser || !currentSessionEmail) {
+                showToast('Bạn đăng nhập lại rồi đổi mật khẩu nhé.');
+                return;
+            }
+            const currentInput = document.getElementById('change-pass-current');
+            const newInput = document.getElementById('change-pass-new');
+            const confirmInput = document.getElementById('change-pass-confirm');
+            const button = document.getElementById('btn-change-password');
+            const currentPassword = currentInput ? currentInput.value : '';
+            const newPassword = newInput ? newInput.value : '';
+            const confirmPassword = confirmInput ? confirmInput.value : '';
+            if (!currentUser.password || currentPassword !== currentUser.password) {
+                showToast('Mật khẩu hiện tại chưa đúng, bạn kiểm tra lại nhé.');
+                if (currentInput) currentInput.focus();
+                return;
+            }
+            if (newPassword.length < 6) {
+                showToast('Mật khẩu mới cần từ 6 ký tự trở lên nhé.');
+                if (newInput) newInput.focus();
+                return;
+            }
+            if (newPassword !== confirmPassword) {
+                showToast('Hai lần nhập mật khẩu mới chưa giống nhau.');
+                if (confirmInput) confirmInput.focus();
+                return;
+            }
+            if (newPassword === currentPassword) {
+                showToast('Mật khẩu mới đang trùng mật khẩu hiện tại.');
+                if (newInput) newInput.focus();
+                return;
+            }
+            if (button) {
+                button.disabled = true;
+                button.classList.add('opacity-60', 'cursor-not-allowed');
+            }
+            try {
+                if (!FIREBASE_DB_URL.includes('DAN_LINK')) {
+                    const safeKey = currentSessionEmail.replace(/[.#$\[\]]/g, '_');
+                    const response = await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ password: newPassword })
+                    });
+                    if (!response.ok) throw new Error('firebase');
+                }
+                currentUser.password = newPassword;
+                try {
+                    const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
+                    users[currentSessionEmail] = currentUser;
+                    localStorage.setItem('yaecute_users', JSON.stringify(users));
+                } catch (e) {}
+                if (currentInput) currentInput.value = '';
+                if (newInput) newInput.value = '';
+                if (confirmInput) confirmInput.value = '';
+                showToast('Đã đổi mật khẩu thành công!');
+            } catch (e) {
+                showToast('Chưa đổi được mật khẩu, bạn kiểm tra mạng rồi thử lại nhé.');
+            } finally {
+                if (button) {
+                    button.disabled = false;
+                    button.classList.remove('opacity-60', 'cursor-not-allowed');
+                }
             }
         }
         function handleAvatarUpload(event) {
