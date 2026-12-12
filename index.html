@@ -1007,6 +1007,10 @@
         body.theme-light #view-home .community-comment-bubble { background-color: #f1f5f9; }
         body.theme-light #view-home .community-comments { border-top-color: #e2e8f0; }
 
+
+        /* Cài đặt trang web (menu tên góc trên) */
+        #modal-web-settings .font-option-desc { color: #64748b; }
+        #quick-avatar-preview img { width: 100%; height: 100%; object-fit: cover; border-radius: 9999px; }
         /* Story 12 giờ */
         .story-modal { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px; background-color: rgba(2,6,23,0.72); backdrop-filter: blur(6px); }
         .story-modal.hidden { display: none; }
@@ -2371,6 +2375,9 @@
                             <a href="javascript:void(0)" onclick="switchView('settings')" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-red-700 font-medium">
                                 <i class="fa-regular fa-user w-5 text-center mr-2 text-gray-400"></i> Thông tin cá nhân
                             </a>
+                            <a href="javascript:void(0)" onclick="openWebSettings()" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-700 font-medium">
+                                <i class="fa-solid fa-gear w-5 text-center mr-2 text-gray-400"></i> Cài đặt trang web
+                            </a>
                             <div class="h-px bg-gray-100 my-1 mx-2"></div>
                             <a href="javascript:void(0)" onclick="logoutUser(event)" class="flex items-center px-4 py-3 text-sm text-red-600 hover:bg-red-50 font-bold">
                                 <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center mr-2 text-red-500"></i> Đăng xuất
@@ -3188,6 +3195,82 @@
         </div>
 
 
+
+        <!-- Cài đặt trang web: avatar + nền + font -->
+        <div id="modal-web-settings" class="story-modal hidden" role="dialog" aria-modal="true" aria-label="Cài đặt trang web" onclick="if(event.target===this) closeWebSettings()">
+            <div class="story-create-card animate-view" style="width:min(520px,100%);max-height:92dvh;overflow-y:auto;">
+                <div class="flex items-center justify-between gap-3 mb-1">
+                    <h2 class="text-lg font-black"><i class="fa-solid fa-gear text-blue-700 mr-1.5"></i>Cài đặt trang web</h2>
+                    <button type="button" onclick="closeWebSettings()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <p class="text-sm text-slate-500 mb-5">Thay ảnh đại diện, nền và font chữ. Thay xong áp dụng ngay.</p>
+
+                <h3 class="font-black mb-3">Ảnh đại diện</h3>
+                <div class="flex items-center gap-4 mb-6">
+                    <div id="quick-avatar-preview" class="w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl font-black shrink-0 shadow-lg overflow-hidden" style="background-color:#1a365d;">U</div>
+                    <div class="min-w-0">
+                        <p id="quick-avatar-name" class="font-extrabold truncate">Người dùng</p>
+                        <p id="quick-avatar-email" class="text-sm text-slate-500 mb-3 truncate">Học viên VLCM</p>
+                        <div class="flex flex-wrap gap-2">
+                            <label for="quick-avatar-input" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold cursor-pointer shadow-sm">
+                                <i class="fa-solid fa-camera mr-1.5"></i> Chọn ảnh mới
+                            </label>
+                            <button id="btn-quick-remove-avatar" type="button" onclick="removeAvatar()" class="hidden px-4 py-2.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-sm font-bold">Xóa ảnh</button>
+                        </div>
+                        <input id="quick-avatar-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleAvatarUpload(event)">
+                    </div>
+                </div>
+
+                <h3 class="font-black mb-1">Nền trang web</h3>
+                <p class="text-sm text-slate-500 mb-3">Chọn nền sáng hoặc nền sang trọng xanh navy.</p>
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <button type="button" class="theme-option theme-option-light" data-theme-option="light" onclick="setAppTheme('light')" aria-pressed="false">
+                        <span class="theme-preview theme-preview-light block"></span>
+                        <span class="flex items-center justify-between gap-2">
+                            <span class="font-extrabold"><i class="fa-solid fa-sun text-amber-500 mr-1.5"></i>Nền sáng</span>
+                            <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
+                        </span>
+                    </button>
+                    <button type="button" class="theme-option theme-option-luxury active" data-theme-option="luxury" onclick="setAppTheme('luxury')" aria-pressed="true">
+                        <span class="theme-preview theme-preview-luxury block"></span>
+                        <span class="flex items-center justify-between gap-2">
+                            <span class="font-extrabold"><i class="fa-solid fa-gem text-sky-300 mr-1.5"></i>Nền sang trọng</span>
+                            <i class="fa-solid fa-circle-check theme-check text-sky-300"></i>
+                        </span>
+                    </button>
+                </div>
+
+                <h3 class="font-black mb-1">Font chữ</h3>
+                <p class="text-sm text-slate-500 mb-3">Chọn font dễ đọc cho toàn bộ web.</p>
+                <div class="grid grid-cols-1 gap-3">
+                    <button type="button" class="font-option active" data-font-option="be-vietnam" onclick="setAppFont('be-vietnam')" aria-pressed="true">
+                        <span class="flex items-center justify-between gap-2">
+                            <span class="font-preview-be-vietnam font-extrabold">Be Vietnam Pro</span>
+                            <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
+                        </span>
+                        <span class="font-preview-be-vietnam block text-sm mt-1">VLCM Học tập và luyện thi TSA · HSA · THPT</span>
+                        <span class="font-option-desc block text-xs mt-1">Khuyên dùng: rõ, hiện đại, dấu tiếng Việt đẹp.</span>
+                    </button>
+                    <button type="button" class="font-option" data-font-option="inter" onclick="setAppFont('inter')" aria-pressed="false">
+                        <span class="flex items-center justify-between gap-2">
+                            <span class="font-preview-inter font-extrabold">Inter</span>
+                            <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
+                        </span>
+                        <span class="font-preview-inter block text-sm mt-1">VLCM Học tập và luyện thi TSA · HSA · THPT</span>
+                        <span class="font-option-desc block text-xs mt-1">Gọn, chuyên nghiệp, giống nhiều web học tập quốc tế.</span>
+                    </button>
+                    <button type="button" class="font-option" data-font-option="lexend" onclick="setAppFont('lexend')" aria-pressed="false">
+                        <span class="flex items-center justify-between gap-2">
+                            <span class="font-preview-lexend font-extrabold">Lexend</span>
+                            <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
+                        </span>
+                        <span class="font-preview-lexend block text-sm mt-1">VLCM Học tập và luyện thi TSA · HSA · THPT</span>
+                        <span class="font-option-desc block text-xs mt-1">Chữ thoáng, dễ đọc khi làm bài dài.</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <!-- Đăng story 12 giờ -->
         <div id="modal-create-story" class="story-modal hidden" role="dialog" aria-modal="true" aria-label="Đăng story">
             <div class="story-create-card animate-view">
@@ -3832,6 +3915,29 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             if (avatarEmail) avatarEmail.textContent = currentSessionEmail || 'Học viên VLCM';
             const removeBtn = document.getElementById('btn-remove-avatar');
             if (removeBtn) removeBtn.classList.toggle('hidden', !avatar);
+            const quickPreview = document.getElementById('quick-avatar-preview');
+            if (quickPreview) quickPreview.innerHTML = avatar ? `<img src="${avatar}" alt="Ảnh đại diện của ${name}">` : initial;
+            const quickName = document.getElementById('quick-avatar-name');
+            if (quickName) quickName.textContent = name;
+            const quickEmail = document.getElementById('quick-avatar-email');
+            if (quickEmail) quickEmail.textContent = currentSessionEmail || 'Học viên VLCM';
+            const quickRemoveBtn = document.getElementById('btn-quick-remove-avatar');
+            if (quickRemoveBtn) quickRemoveBtn.classList.toggle('hidden', !avatar);
+        }
+        function openWebSettings() {
+            const dropdown = document.getElementById('profile-dropdown');
+            if (dropdown) dropdown.classList.add('hidden');
+            renderUserAvatar();
+            if (currentUser) {
+                applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
+                applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
+            }
+            const modal = document.getElementById('modal-web-settings');
+            if (modal) modal.classList.remove('hidden');
+        }
+        function closeWebSettings() {
+            const modal = document.getElementById('modal-web-settings');
+            if (modal) modal.classList.add('hidden');
         }
         function persistCurrentUserProfile() {
             if (!currentUser || !currentSessionEmail) return;
