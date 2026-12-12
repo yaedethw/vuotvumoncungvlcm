@@ -88,7 +88,7 @@
             setDocDownloads(id, n);
             const el = document.getElementById('dl-' + id);
             if (el) el.textContent = n;
-            window.open(link, '_blank');
+            window.open(resolveVlcmFile(link), '_blank');
         }
 
         async function addDocument(event) {
