@@ -1033,6 +1033,12 @@
         .story-like-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.4); background-color: rgba(2,6,23,0.45); color: #ffffff; font-weight: 900; cursor: pointer; }
         .story-like-btn.liked { color: #fb7185; border-color: rgba(244,63,94,0.7); }
         .story-nav-zone { position: absolute; top: 0; bottom: 0; width: 34%; z-index: 2; background: transparent; border: 0; cursor: pointer; }
+        .story-author-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 48px; height: 48px; border-radius: 999px; border: 0; background-color: rgba(255,255,255,0.92); color: #1e293b; font-size: 17px; cursor: pointer; box-shadow: 0 10px 28px rgba(2,6,23,0.35); display: flex; align-items: center; justify-content: center; }
+        .story-author-arrow:hover { background-color: #ffffff; }
+        .story-author-arrow.prev { left: max(10px, calc(50% - 285px)); }
+        .story-author-arrow.next { right: max(10px, calc(50% - 285px)); }
+        @media (max-width: 640px) { .story-author-arrow { width: 40px; height: 40px; } }
+        .community-story-count { position: absolute; top: 8px; right: 8px; z-index: 3; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background-color: #2563eb; color: #ffffff; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(2,6,23,0.35); }
         #view-home .community-story-time { display: block; font-size: 12px; font-weight: 800; color: #bfdbfe; margin-top: 2px; }
         #view-home .community-create-avatar { position: absolute; top: 0; left: 0; right: 0; height: 62%; overflow: hidden; }
         #view-home .community-create-avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -3241,7 +3247,8 @@
         </div>
 
         <!-- Xem story -->
-        <div id="modal-story-viewer" class="story-modal hidden" role="dialog" aria-modal="true" aria-label="Xem story">
+        <div id="modal-story-viewer" class="story-modal hidden" role="dialog" aria-modal="true" aria-label="Xem story" ontouchstart="storyTouchStart(event)" ontouchend="storyTouchEnd(event)">
+            <button type="button" class="story-author-arrow prev" onclick="stepStoryAuthor(-1)" aria-label="Tin của người trước"><i class="fa-solid fa-chevron-left"></i></button>
             <div class="story-viewer-card animate-view">
                 <img id="story-viewer-img" class="story-viewer-img" alt="Ảnh story">
                 <div class="story-viewer-shade"></div>
@@ -3262,6 +3269,7 @@
                     <button id="story-like-btn" type="button" onclick="toggleStoryLike()" class="story-like-btn"></button>
                 </div>
             </div>
+            <button type="button" class="story-author-arrow next" onclick="stepStoryAuthor(1)" aria-label="Tin của người tiếp theo"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
 
         <!-- ================= THANH ĐIỀU HƯỚNG LIQUID GLASS DƯỚI CÙNG ================= -->
@@ -5440,6 +5448,9 @@ function togglePracticeMenu(forceOpen = false) {
         let communityPendingImage = '';
         let pendingStoryImage = '';
         let storyViewerIndex = 0;
+        let storyViewerAuthorIndex = 0;
+        let storyTouchX = null;
+        let storySwipedAt = 0;
         let storyViewerTimer = null;
         const STORY_LIFETIME_MS = 12 * 60 * 60 * 1000;
         let communityOpenComments = new Set();
@@ -5530,6 +5541,23 @@ function togglePracticeMenu(forceOpen = false) {
             const minutes = Math.floor((remainMs % 3600000) / 60000);
             return hours > 0 ? `Còn ${hours} giờ ${minutes} phút` : `Còn ${Math.max(1, minutes)} phút`;
         }
+        function storyAuthorGroups() {
+            const groups = [];
+            const byKey = {};
+            communityStories.forEach(story => {
+                const key = story.authorKey || story.authorName || 'vlcm';
+                if (!byKey[key]) { byKey[key] = { key, authorName: story.authorName, authorAvatar: story.authorAvatar, stories: [] }; groups.push(byKey[key]); }
+                byKey[key].stories.push(story);
+            });
+            // Trong 1 người: xem từ tin cũ nhất đến mới nhất như Facebook
+            groups.forEach(group => group.stories.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)));
+            return groups;
+        }
+        function currentStoryGroup() { return storyAuthorGroups()[storyViewerAuthorIndex] || null; }
+        function currentStory() {
+            const group = currentStoryGroup();
+            return group ? (group.stories[storyViewerIndex] || null) : null;
+        }
         function renderCommunityStories() {
             const wrap = document.getElementById('community-stories');
             if (!wrap) return;
@@ -5539,12 +5567,16 @@ function togglePracticeMenu(forceOpen = false) {
                     ${myAvatar}
                     <span class="community-create-plus"><i class="fa-solid fa-plus"></i></span>
                     <span class="community-create-label">Tạo tin</span>
-                </button>` + communityStories.map((story, index) => `
-                <button type="button" class="community-story" onclick="openStoryViewer(${index})" aria-label="Xem story của ${escapeHtml(story.authorName || 'Học viên VLCM')}">
-                    <img src="${escapeHtml(story.image)}" alt="">
-                    <span class="community-story-avatar">${/^data:image\/(jpeg|png|webp);base64,/.test(story.authorAvatar || '') ? `<img src="${escapeHtml(story.authorAvatar)}" alt="">` : escapeHtml(String(story.authorName || 'V').trim().charAt(0).toUpperCase())}</span>
-                    <span class="community-story-shade">${escapeHtml(story.authorName || 'Học viên VLCM')}<span class="community-story-time">${storyRemainingText(story)}</span></span>
-                </button>`).join('');
+                </button>` + storyAuthorGroups().map((group, groupIndex) => {
+                const latest = group.stories[group.stories.length - 1];
+                return `
+                <button type="button" class="community-story" onclick="openStoryViewer(${groupIndex})" aria-label="Xem ${group.stories.length} story của ${escapeHtml(group.authorName || 'Học viên VLCM')}">
+                    <img src="${escapeHtml(latest.image)}" alt="">
+                    ${group.stories.length > 1 ? `<span class="community-story-count">${group.stories.length}</span>` : ''}
+                    <span class="community-story-avatar">${/^data:image\/(jpeg|png|webp);base64,/.test(group.authorAvatar || '') ? `<img src="${escapeHtml(group.authorAvatar)}" alt="">` : escapeHtml(String(group.authorName || 'V').trim().charAt(0).toUpperCase())}</span>
+                    <span class="community-story-shade">${escapeHtml(group.authorName || 'Học viên VLCM')}<span class="community-story-time">${storyRemainingText(latest)}</span></span>
+                </button>`;
+            }).join('');
         }
         function openCreateStory() {
             if (!currentUser) { showToast('Bạn đăng nhập trước đã nhé.', 'error'); return; }
@@ -5622,9 +5654,11 @@ function togglePracticeMenu(forceOpen = false) {
                 if (button) button.disabled = false;
             }
         }
-        function openStoryViewer(index) {
-            if (!communityStories.length) return;
-            storyViewerIndex = Math.max(0, Math.min(index || 0, communityStories.length - 1));
+        function openStoryViewer(groupIndex) {
+            const groups = storyAuthorGroups();
+            if (!groups.length) return;
+            storyViewerAuthorIndex = Math.max(0, Math.min(groupIndex || 0, groups.length - 1));
+            storyViewerIndex = 0;
             const modal = document.getElementById('modal-story-viewer');
             if (modal) modal.classList.remove('hidden');
             renderStoryViewer();
@@ -5634,15 +5668,51 @@ function togglePracticeMenu(forceOpen = false) {
             if (modal) modal.classList.add('hidden');
             if (storyViewerTimer) { clearTimeout(storyViewerTimer); storyViewerTimer = null; }
         }
+        // Chạm vào màn hình: chuyển tin của cùng 1 người; hết tin của họ thì sang người kế
         function stepStory(delta) {
+            if (Date.now() - storySwipedAt < 350) return;
+            const groups = storyAuthorGroups();
+            const group = groups[storyViewerAuthorIndex];
+            if (!group) { closeStoryViewer(); return; }
             const next = storyViewerIndex + delta;
-            if (next < 0) { renderStoryViewer(); return; }
-            if (next >= communityStories.length) { closeStoryViewer(); return; }
-            storyViewerIndex = next;
+            if (next >= group.stories.length) {
+                if (storyViewerAuthorIndex + 1 >= groups.length) { closeStoryViewer(); return; }
+                storyViewerAuthorIndex += 1;
+                storyViewerIndex = 0;
+            } else if (next < 0) {
+                if (storyViewerAuthorIndex <= 0) { renderStoryViewer(); return; }
+                storyViewerAuthorIndex -= 1;
+                storyViewerIndex = groups[storyViewerAuthorIndex].stories.length - 1;
+            } else {
+                storyViewerIndex = next;
+            }
             renderStoryViewer();
         }
+        // Mũi tên / vuốt ngang: nhảy sang tin của người khác
+        function stepStoryAuthor(delta) {
+            const groups = storyAuthorGroups();
+            const next = storyViewerAuthorIndex + delta;
+            if (next < 0) { renderStoryViewer(); return; }
+            if (next >= groups.length) { closeStoryViewer(); return; }
+            storyViewerAuthorIndex = next;
+            storyViewerIndex = 0;
+            renderStoryViewer();
+        }
+        function storyTouchStart(event) {
+            const touch = event.changedTouches && event.changedTouches[0];
+            storyTouchX = touch ? touch.clientX : null;
+        }
+        function storyTouchEnd(event) {
+            const touch = event.changedTouches && event.changedTouches[0];
+            if (storyTouchX === null || !touch) return;
+            const dx = touch.clientX - storyTouchX;
+            storyTouchX = null;
+            if (Math.abs(dx) < 55) return;
+            storySwipedAt = Date.now();
+            stepStoryAuthor(dx < 0 ? 1 : -1);
+        }
         function renderStoryViewer() {
-            const story = communityStories[storyViewerIndex];
+            const story = currentStory();
             if (!story) { closeStoryViewer(); return; }
             const img = document.getElementById('story-viewer-img');
             if (img) img.src = story.image;
@@ -5670,14 +5740,15 @@ function togglePracticeMenu(forceOpen = false) {
             if (deleteBtn) deleteBtn.classList.toggle('hidden', !(story.authorKey === communityUserKey() || isCommunityAdmin()));
             const progress = document.getElementById('story-progress');
             if (progress) {
-                progress.innerHTML = communityStories.map((item, i) =>
+                const group = currentStoryGroup();
+                progress.innerHTML = (group ? group.stories : []).map((item, i) =>
                     `<span class="story-progress-seg"><span class="story-progress-fill ${i < storyViewerIndex ? 'done' : (i === storyViewerIndex ? 'playing' : '')}"></span></span>`).join('');
             }
             if (storyViewerTimer) clearTimeout(storyViewerTimer);
             storyViewerTimer = setTimeout(() => stepStory(1), 5000);
         }
         async function toggleStoryLike() {
-            const story = communityStories[storyViewerIndex];
+            const story = currentStory();
             if (!story || !currentUser) return;
             const myKey = communityUserKey();
             const liked = !!(story.likes && story.likes[myKey]);
@@ -5696,17 +5767,19 @@ function togglePracticeMenu(forceOpen = false) {
             }
         }
         async function deleteCurrentStory() {
-            const story = communityStories[storyViewerIndex];
+            const story = currentStory();
             if (!story) return;
             if (!confirm('Xóa story này nhé?')) return;
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/communityStories/${story.id}.json`, { method: 'DELETE' });
                 if (!res.ok) throw new Error('story delete failed');
-                communityStories.splice(storyViewerIndex, 1);
+                communityStories = communityStories.filter(item => item.id !== story.id);
                 renderCommunityStories();
-                if (!communityStories.length) closeStoryViewer();
+                const groups = storyAuthorGroups();
+                if (!groups.length) closeStoryViewer();
                 else {
-                    if (storyViewerIndex >= communityStories.length) storyViewerIndex = communityStories.length - 1;
+                    if (storyViewerAuthorIndex >= groups.length) storyViewerAuthorIndex = groups.length - 1;
+                    if (storyViewerIndex >= groups[storyViewerAuthorIndex].stories.length) storyViewerIndex = groups[storyViewerAuthorIndex].stories.length - 1;
                     renderStoryViewer();
                 }
                 showToast('Đã xóa story.');
