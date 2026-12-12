@@ -1876,7 +1876,56 @@ const tsaCourseSections = [
                 title: "Nền tảng",
                 subtitle: "Củng cố kiến thức và kĩ năng cốt lõi trước khi bước vào luyện đề.",
                 icon: "fa-layer-group",
-                lessons: [],
+                lessons: [
+                    {
+                        title: "Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số",
+                        lecture: { url: "", text: "" },
+                        handwritten: { url: "", text: "" },
+                        homework: { url: "", text: "" },
+                    },
+                    {
+                        title: "Tọa độ của vectơ trong không gian",
+                        lecture: { url: "", text: "" },
+                        handwritten: { url: "", text: "" },
+                        homework: { url: "", text: "" },
+                    },
+                    {
+                        title: "Các số đặc trưng đo mức độ phân tán cho mẫu số liệu ghép nhóm",
+                        lecture: { url: "", text: "" },
+                        handwritten: { url: "", text: "" },
+                        homework: { url: "", text: "" },
+                    },
+                    {
+                        title: "Kiểm tra",
+                        lecture: { url: "", text: "" },
+                        handwritten: { url: "", text: "" },
+                        homework: { url: "", text: "" },
+                    },
+                    {
+                        title: "Nguyên hàm - Tích phân",
+                        lecture: { url: "", text: "" },
+                        handwritten: { url: "", text: "" },
+                        homework: { url: "", text: "" },
+                    },
+                    {
+                        title: "Phương trình mặt phẳng, đường thẳng, mặt cầu trong không gian",
+                        lecture: { url: "", text: "" },
+                        handwritten: { url: "", text: "" },
+                        homework: { url: "", text: "" },
+                    },
+                    {
+                        title: "Một số yếu tố xác suất",
+                        lecture: { url: "", text: "" },
+                        handwritten: { url: "", text: "" },
+                        homework: { url: "", text: "" },
+                    },
+                    {
+                        title: "Kiểm tra",
+                        lecture: { url: "", text: "" },
+                        handwritten: { url: "", text: "" },
+                        homework: { url: "", text: "" },
+                    },
+                ],
             },
             {
                 id: "review",
@@ -1888,7 +1937,7 @@ const tsaCourseSections = [
                         title: "Số học",
                         lecture: { url: "https://youtu.be/UXk20NCSe1o", text: "" },
                         handwritten: { url: "bvt-bai-01-so-hoc.pdf", text: "" },
-                        homework: { url: "Bài tập 3.pdf", text: "" },
+                        homework: { url: "", text: "" },
                     },
                     {
                         title: "Hình học phẳng",
