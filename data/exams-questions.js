@@ -1,45 +1,4 @@
 const allExamsData = {
-    tsa_01: [
-        {
-            id: 1,
-            type: "true_false",
-            content:
-                "Cho hàm số $y = f(x) = \\sqrt{1 + \\cos(x)}$. Khi ta xét $x \\in (0, \\pi)$, các nhận định dưới đây là đúng hay sai?",
-            propositions: [
-                "Phương trình $\\sqrt{1 + \\cos(x)} = \\cos\\left(\\frac{x}{2}\\right)$ có nghiệm",
-                "Phương trình $\\sqrt{1 + \\cos(x)} = \\cos\\left(\\frac{x}{4}\\right)$ có nghiệm",
-                "Phương trình $\\sqrt{1 + \\cos(x)} = \\cos\\left(\\frac{\\pi}{8}\\right)$ có đúng 01 nghiệm",
-            ],
-            correctAnswer: { 0: "true", 1: "false", 2: "true" },
-        },
-        {
-            id: 2,
-            type: "fill_blank",
-            content:
-                "Bất phương trình $(\\log_2 x)^2 + \\log_3 \\frac{36}{x} \\leq \\left(1 + \\log_3 \\frac{36}{x}\\right) \\log_2 x$ có tập nghiệm là $x \\in [a, b]$. Giá trị của $a + b/2 =$",
-            correctAnswer: "10",
-        },
-        {
-            id: 7,
-            type: "multiple_choice",
-            content: "Cho hàm số: $y = \\frac{1+x}{1-x}$. Nhận xét nào sau đây đúng?",
-            options: [
-                "A. Đồ thị hàm số có TCN $y = 1$, TCĐ $x = 1$",
-                "B. Đồ thị hàm số có TCN $y = -1$, TCĐ $x = 1$",
-                "C. Đồ thị hàm số có TCN $y = 1$, TCĐ $x = -1$",
-                "D. Đồ thị hàm số có TCN $y = -1$, TCĐ $x = -1$",
-            ],
-            correctAnswer: "B",
-        },
-    ],
-    tsa_02: [
-        {
-            id: 101,
-            type: "fill_blank",
-            content: "Tính $l = \\lim_{x \\to 0} \\frac{1-\\cos 2x}{x} =$",
-            correctAnswer: "0",
-        },
-    ],
     hsa_toan_01: [
         {
             id: 1001,
