@@ -417,15 +417,15 @@
             position: fixed;
             inset: 0;
             z-index: 9998;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(8px);
+            background: radial-gradient(circle at 50% 42%, rgba(219,234,254,0.55), rgba(255,255,255,0.78) 62%, rgba(239,246,255,0.88));
+            backdrop-filter: blur(10px);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.45s ease;
         }
 
         #logo-bounce-overlay.active {
@@ -434,10 +434,10 @@
         }
 
         .assemble-card {
-            background: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 18px 40px rgba(26, 54, 93, 0.16);
-            padding: 22px 26px 18px;
+            background: transparent;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 10px;
         }
 
         .assemble-logo {
@@ -464,19 +464,19 @@
         }
 
         #logo-bounce-overlay.active .asm-piece {
-            animation: asmFlyIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+            animation: asmFlyIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
         }
 
         #logo-bounce-overlay.active .asm-line {
-            animation: asmDrawLine 0.45s ease-out var(--d, 0s) both;
+            animation: asmDrawLine 0.8s ease-out var(--d, 0s) both;
         }
 
         #logo-bounce-overlay.active .asm-node {
-            animation: asmPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) both;
+            animation: asmPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) both;
         }
 
         #logo-bounce-overlay.active .asm-sub {
-            animation: asmFadeUp 0.45s ease-out var(--d, 0s) both;
+            animation: asmFadeUp 0.8s ease-out var(--d, 0s) both;
         }
 
         #logo-bounce-overlay .asm-load-text {
@@ -484,7 +484,7 @@
         }
 
         #logo-bounce-overlay.active .asm-load-text {
-            animation: asmFadeUp 0.4s ease-out 1.05s both;
+            animation: asmFadeUp 0.7s ease-out 1.85s both;
         }
 
         @keyframes asmFlyIn {
@@ -2085,28 +2085,28 @@
                 </defs>
 
                 <!-- 3 khối lục giác bay vào từ 3 hướng -->
-                <polygon class="asm-piece" style="--fx:-70px; --fy:-60px; --fr:-40deg; --d:0s" points="108,46 97,65 75,65 64,46 75,27 97,27" fill="url(#asmHexGlow)" stroke="url(#asmHexRim)" stroke-width="3" stroke-linejoin="round" />
-                <polygon class="asm-piece" style="--fx:80px; --fy:-20px; --fr:35deg; --d:0.07s" points="174,102 160,126.2 132,126.2 118,102 132,77.8 160,77.8" fill="url(#asmHexGlow)" stroke="url(#asmHexRim)" stroke-width="3.5" stroke-linejoin="round" />
-                <polygon class="asm-piece" style="--fx:-60px; --fy:70px; --fr:25deg; --d:0.14s" points="104,134 86,165.2 50,165.2 32,134 50,102.8 86,102.8" fill="url(#asmHexGlow)" stroke="url(#asmHexRim)" stroke-width="4" stroke-linejoin="round" />
+                <polygon class="asm-piece" style="--fx:-70px; --fy:-60px; --fr:-40deg; --d:0.00s" points="108,46 97,65 75,65 64,46 75,27 97,27" fill="url(#asmHexGlow)" stroke="url(#asmHexRim)" stroke-width="3" stroke-linejoin="round" />
+                <polygon class="asm-piece" style="--fx:80px; --fy:-20px; --fr:35deg; --d:0.12s" points="174,102 160,126.2 132,126.2 118,102 132,77.8 160,77.8" fill="url(#asmHexGlow)" stroke="url(#asmHexRim)" stroke-width="3.5" stroke-linejoin="round" />
+                <polygon class="asm-piece" style="--fx:-60px; --fy:70px; --fr:25deg; --d:0.23s" points="104,134 86,165.2 50,165.2 32,134 50,102.8 86,102.8" fill="url(#asmHexGlow)" stroke="url(#asmHexRim)" stroke-width="4" stroke-linejoin="round" />
 
                 <!-- 3 cạnh tam giác vẽ dần nối các nút -->
-                <line class="asm-line" style="--d:0.22s" x1="86" y1="46" x2="146" y2="102" stroke="#1e40af" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" />
-                <line class="asm-line" style="--d:0.28s" x1="146" y1="102" x2="68" y2="134" stroke="#1e40af" stroke-width="8.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" />
-                <line class="asm-line" style="--d:0.34s" x1="68" y1="134" x2="86" y2="46" stroke="#1e40af" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" />
+                <line class="asm-line" style="--d:0.36s" x1="86" y1="46" x2="146" y2="102" stroke="#1e40af" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" />
+                <line class="asm-line" style="--d:0.46s" x1="146" y1="102" x2="68" y2="134" stroke="#1e40af" stroke-width="8.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" />
+                <line class="asm-line" style="--d:0.56s" x1="68" y1="134" x2="86" y2="46" stroke="#1e40af" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" />
 
                 <!-- 3 nút tròn xanh đậm -->
-                <circle class="asm-node" style="--d:0.38s" cx="86" cy="46" r="9" fill="url(#asmNodeGrad)" stroke="#1e3a8a" stroke-width="2" />
-                <circle class="asm-node" style="--d:0.45s" cx="146" cy="102" r="12" fill="url(#asmNodeGrad)" stroke="#1e3a8a" stroke-width="2.2" />
-                <circle class="asm-node" style="--d:0.52s" cx="68" cy="134" r="16" fill="url(#asmNodeGrad)" stroke="#1e3a8a" stroke-width="2.5" />
+                <circle class="asm-node" style="--d:0.63s" cx="86" cy="46" r="9" fill="url(#asmNodeGrad)" stroke="#1e3a8a" stroke-width="2" />
+                <circle class="asm-node" style="--d:0.74s" cx="146" cy="102" r="12" fill="url(#asmNodeGrad)" stroke="#1e3a8a" stroke-width="2.2" />
+                <circle class="asm-node" style="--d:0.86s" cx="68" cy="134" r="16" fill="url(#asmNodeGrad)" stroke="#1e3a8a" stroke-width="2.5" />
 
                 <!-- 4 chữ V L C M bay vào từ 4 hướng rồi ghép thành chữ VLCM -->
-                <text class="asm-piece" style="--fx:-55px; --fy:-55px; --fr:-20deg; --d:0.6s" x="55" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">V</text>
-                <text class="asm-piece" style="--fx:-60px; --fy:55px; --fr:15deg; --d:0.67s" x="85" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">L</text>
-                <text class="asm-piece" style="--fx:60px; --fy:55px; --fr:-15deg; --d:0.74s" x="115" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">C</text>
-                <text class="asm-piece" style="--fx:55px; --fy:-55px; --fr:20deg; --d:0.81s" x="145" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">M</text>
+                <text class="asm-piece" style="--fx:-55px; --fy:-55px; --fr:-20deg; --d:0.99s" x="55" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">V</text>
+                <text class="asm-piece" style="--fx:-60px; --fy:55px; --fr:15deg; --d:1.11s" x="85" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">L</text>
+                <text class="asm-piece" style="--fx:60px; --fy:55px; --fr:-15deg; --d:1.22s" x="115" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">C</text>
+                <text class="asm-piece" style="--fx:55px; --fy:-55px; --fr:20deg; --d:1.34s" x="145" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">M</text>
 
                 <!-- Dòng chữ phụ hiện cuối -->
-                <text class="asm-sub" style="--d:0.95s" x="100" y="221" text-anchor="middle" font-size="10" letter-spacing="2.5" fill="#1e3a8a">SCIENCE AND TECHNOLOGY</text>
+                <text class="asm-sub" style="--d:1.57s" x="100" y="221" text-anchor="middle" font-size="10" letter-spacing="2.5" fill="#1e3a8a">SCIENCE AND TECHNOLOGY</text>
             </svg>
         </div>
         <p class="asm-load-text mt-6 text-navy font-extrabold text-sm tracking-widest uppercase">Đang tải dữ liệu phòng thi...</p>
@@ -4083,7 +4083,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             setTimeout(() => {
                 overlay.classList.remove('active');
                 if (typeof callback === 'function') callback();
-            }, 1500);
+            }, 2700);
         }
 
         // --- ĐÓNG / MỞ SIDEBAR TRÊN ĐIỆN THOẠI ---
