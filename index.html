@@ -4997,12 +4997,14 @@ function togglePracticeMenu(forceOpen = false) {
             </div>`;
         }
 
-        const TSA_LIVE_ROOMS = {
-            math: 'VLCM-TSA-ToanHoc-Live-8f3k2',
-            science: 'VLCM-TSA-KhoaHoc-Live-5m7x9',
-            reading: 'VLCM-TSA-DocHieu-Live-3q8w4'
-        };
-        function openTsaLive(sectionId) {
+        let tsaLiveMeetUrl = '';
+        function normalizeMeetUrl(raw) {
+            const text = String(raw || '').trim();
+            const match = text.match(/meet\.google\.com\/([a-z]{3}-[a-z]{4}-[a-z]{3})/i)
+                || text.match(/^([a-z]{3}-[a-z]{4}-[a-z]{3})$/i);
+            return match ? 'https://meet.google.com/' + match[1].toLowerCase() : '';
+        }
+        async function openTsaLive(sectionId) {
             const section = findTsaCourseSection(sectionId);
             const container = document.getElementById('course-tsa-container');
             if (!section || !container) return;
@@ -5010,35 +5012,86 @@ function togglePracticeMenu(forceOpen = false) {
             currentTsaCourseModuleId = 'live';
             const visual = TSA_COURSE_PRESENTATION[section.id] || TSA_COURSE_PRESENTATION.math;
             setTsaCourseSubtitle('Phòng live trực tiếp ' + section.title + '.');
-            const room = TSA_LIVE_ROOMS[section.id] || TSA_LIVE_ROOMS.math;
-            const displayName = encodeURIComponent('"' + String((currentUser && currentUser.name) || 'Học viên VLCM').replace(/"/g, '') + '"');
-            const liveUrl = 'https://meet.jit.si/' + room
-                + '#userInfo.displayName=' + displayName
-                + '&config.prejoinPageEnabled=false'
-                + '&config.startWithAudioMuted=true'
-                + '&config.startWithVideoMuted=true'
-                + '&interfaceConfig.SHOW_JITSI_WATERMARK=false';
+            container.innerHTML = `<div class="animate-view"><div class="community-empty">Đang tải phòng live...</div></div>`;
+            tsaLiveMeetUrl = '';
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/liveRooms/${section.id}.json`);
+                if (res.ok) {
+                    const data = await res.json();
+                    tsaLiveMeetUrl = normalizeMeetUrl(data && data.url);
+                }
+            } catch (e) { /* chưa có link hoặc chưa mở quyền Firebase */ }
+            if (currentTsaCourseModuleId !== 'live' || currentTsaCourseSectionId !== section.id) return;
+            const admin = typeof isCommunityAdmin === 'function' && isCommunityAdmin();
+            const joinHTML = tsaLiveMeetUrl
+                ? `<a href="${tsaLiveMeetUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl text-white text-lg font-black shadow-lg hover:brightness-110 transition" style="background:linear-gradient(135deg,#16a34a,#166534)">
+                        <i class="fa-solid fa-video text-xl"></i> Vào phòng Google Meet
+                   </a>
+                   <p class="text-sm text-gray-500 mt-4">Phòng: <span class="font-black text-gray-700">${tsaLiveMeetUrl.replace('https://','')}</span> · Bấm nút là mở Meet ở tab mới, đăng nhập Gmail rồi bấm <strong>Tham gia ngay</strong>.</p>`
+                : `<div class="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-slate-100 text-slate-500 font-black">
+                        <i class="fa-regular fa-clock text-xl"></i> Cô chưa mở phòng live môn này
+                   </div>
+                   <p class="text-sm text-gray-500 mt-4">Khi cô mở buổi live, nút vào phòng Google Meet sẽ hiện ở đây. Các em quay lại sau nhé.</p>`;
+            const adminHTML = admin ? `
+                <div class="mt-8 text-left rounded-2xl border border-blue-200 bg-blue-50 p-5">
+                    <p class="font-black text-blue-900 mb-1"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Phần của cô giáo</p>
+                    <p class="text-sm text-blue-900/80 leading-relaxed mb-4">Cô mở <strong>meet.google.com</strong> → <strong>Cuộc họp mới</strong> → <strong>Bắt đầu cuộc họp tức thì</strong>, copy link phòng (dạng meet.google.com/abc-defg-hij) rồi dán vào ô dưới, bấm <strong>Lưu link live</strong>. Học viên vào mục này sẽ thấy nút vào phòng ngay. Hết buổi, bấm <strong>Đóng phòng</strong> để ẩn nút.</p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input id="tsa-live-meet-input" type="text" value="${escapeHtml(tsaLiveMeetUrl)}" placeholder="Dán link Google Meet vào đây..." class="flex-1 px-4 py-3 rounded-xl border border-blue-200 bg-white text-sm font-bold text-slate-800">
+                        <button type="button" onclick="saveTsaLiveMeet('${section.id}')" class="px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black shadow">Lưu link live</button>
+                        <button type="button" onclick="clearTsaLiveMeet('${section.id}')" class="px-5 py-3 rounded-xl bg-white border border-red-200 text-red-600 font-black hover:bg-red-50">Đóng phòng</button>
+                    </div>
+                </div>` : '';
             container.innerHTML = `<div class="animate-view">
                 <button type="button" class="tsa-course-back mb-6" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}" onclick="renderTsaCourseSection()">
                     <i class="fa-solid fa-arrow-left"></i> ${section.title}
                 </button>
-                <div class="flex items-start gap-4 mb-5">
-                    <div class="tsa-course-icon" style="background:linear-gradient(135deg,#ef4444,#991b1b)"><i class="fa-solid fa-tower-broadcast"></i></div>
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="tsa-course-icon" style="background:linear-gradient(135deg,#16a34a,#14532d)"><i class="fa-solid fa-video"></i></div>
                     <div>
                         <p class="flex items-center gap-2"><span class="tsa-live-badge">LIVE</span><span class="text-xs font-extrabold uppercase tracking-[0.18em] text-gray-500">Khóa học TSA</span></p>
                         <h3 class="text-2xl font-black text-navy leading-tight mt-1">Live trực tiếp · ${section.title}</h3>
-                        <p class="text-sm text-gray-500 mt-1">Giáo viên và học viên gặp nhau trực tiếp trong phòng này.</p>
+                        <p class="text-sm text-gray-500 mt-1">Học trực tiếp với cô qua Google Meet: nghe giảng, bật mic hỏi bài, giơ tay và nhắn tin trong buổi live.</p>
                     </div>
                 </div>
-                <div class="tsa-live-note mb-5">
-                    <i class="fa-solid fa-circle-info mr-1"></i>
-                    Khi vào phòng, trình duyệt sẽ hỏi quyền <strong>mic và camera</strong> — bấm <strong>Cho phép</strong> nhé.
-                    Mặc định mic/camera đang tắt; muốn hỏi bài thì bật mic, bấm <strong>giơ tay</strong> hoặc nhắn tin trong phòng.
-                    Cô là người vào phòng đầu tiên sẽ là chủ phòng (tắt mic, đuổi người lạ được).
+                <div class="rounded-3xl border border-gray-200 bg-white shadow-sm p-8 md:p-10 text-center">
+                    <div class="mx-auto mb-5 w-20 h-20 rounded-full flex items-center justify-center text-3xl text-white shadow-lg" style="background:linear-gradient(135deg,#22c55e,#15803d)"><i class="fa-solid fa-video"></i></div>
+                    ${joinHTML}
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 text-left">
+                        <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4"><p class="font-black text-slate-800 text-sm"><i class="fa-solid fa-microphone-slash text-green-600 mr-1.5"></i>Tắt mic khi vào</p><p class="text-xs text-slate-500 mt-1 leading-relaxed">Chỉ bật mic khi cô mời phát biểu để lớp đỡ ồn.</p></div>
+                        <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4"><p class="font-black text-slate-800 text-sm"><i class="fa-solid fa-hand text-green-600 mr-1.5"></i>Giơ tay hỏi bài</p><p class="text-xs text-slate-500 mt-1 leading-relaxed">Bấm nút giơ tay trong Meet hoặc nhắn tin ở khung trò chuyện.</p></div>
+                        <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4"><p class="font-black text-slate-800 text-sm"><i class="fa-solid fa-display text-green-600 mr-1.5"></i>Xem cô chia sẻ màn hình</p><p class="text-xs text-slate-500 mt-1 leading-relaxed">Cô trình chiếu bài giảng, các em theo dõi và ghi chép.</p></div>
+                    </div>
+                    ${adminHTML}
                 </div>
-                <iframe class="tsa-live-frame" src="${liveUrl}" title="Phòng live ${section.title}" allow="camera; microphone; display-capture; autoplay; clipboard-write" allowfullscreen></iframe>
-                <p class="text-xs text-gray-500 mt-3">Phòng live dùng Jitsi Meet miễn phí, không cần cài thêm ứng dụng. Nếu khung live không tải được, <a class="font-black text-blue-700 underline" href="https://meet.jit.si/${room}" target="_blank" rel="noopener">bấm vào đây để mở phòng live ở tab mới</a>.</p>
             </div>`;
+        }
+        async function saveTsaLiveMeet(sectionId) {
+            const input = document.getElementById('tsa-live-meet-input');
+            const url = normalizeMeetUrl(input && input.value);
+            if (!url) { showToast('Link chưa đúng dạng Google Meet. Ví dụ đúng: meet.google.com/abc-defg-hij', 'error'); return; }
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/liveRooms/${sectionId}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url, updatedAt: Date.now(), by: (currentUser && currentUser.email) || '' })
+                });
+                if (!res.ok) throw new Error('save live failed');
+                showToast('Đã mở phòng live. Học viên vào mục Live là thấy nút vào phòng.');
+                openTsaLive(sectionId);
+            } catch (e) {
+                showToast('Chưa lưu được. Cô kiểm tra quyền Firebase cho mục liveRooms nhé.', 'error');
+            }
+        }
+        async function clearTsaLiveMeet(sectionId) {
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/liveRooms/${sectionId}.json`, { method: 'DELETE' });
+                if (!res.ok) throw new Error('clear live failed');
+                showToast('Đã đóng phòng live.');
+                openTsaLive(sectionId);
+            } catch (e) {
+                showToast('Chưa đóng được phòng. Cô kiểm tra quyền Firebase cho mục liveRooms nhé.', 'error');
+            }
         }
 
         function openTsaCourseModule(sectionId, moduleId) {
