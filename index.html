@@ -3346,8 +3346,9 @@
     <div id="modal-confirm" class="hidden fixed inset-0 z-50 flex items-center justify-center">
         <div class="absolute inset-0 bg-[#fff5f5] opacity-90" style="background-image: radial-gradient(#fecdd3 1px, transparent 1px); background-size: 20px 20px;"></div>
         <div class="relative bg-white rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] w-full max-w-md p-8 md:p-10 border border-gray-100 z-10 mx-4">
-            <div class="flex justify-center mb-4">
-                <img src="https://i.postimg.cc/Gm0gGjnj/Gemini-Generated-Image-gqn1iggqn1iggqn1.png" alt="VLCM Logo" class="h-16 object-contain animate-bounce">
+            <div class="flex flex-col items-center mb-5">
+                <img src="https://i.postimg.cc/Gm0gGjnj/Gemini-Generated-Image-gqn1iggqn1iggqn1.png" alt="VLCM Logo" class="h-20 object-contain">
+                <p id="confirm-brand" class="mt-2 text-base font-black tracking-wide text-center" style="color:#1e3a8a;">VLCM - Kì thi Đánh Giá Tư Duy</p>
             </div>
             <h2 class="text-2xl font-bold text-center text-gray-800 mb-8">Xác nhận thông tin dự thi</h2>
             <div class="space-y-4 mb-8">
@@ -6132,6 +6133,12 @@ function togglePracticeMenu(forceOpen = false) {
             document.getElementById('confirm-time').innerText = examInfo.time + " phút";
             document.getElementById('confirm-questions').innerText = actualCount + " câu";
             document.getElementById('confirm-name').innerText = currentUser.name;
+            const confirmBrand = document.getElementById('confirm-brand');
+            if (confirmBrand) {
+                confirmBrand.innerText = examInfo.type === 'HSA'
+                    ? 'VLCM - Kì thi Đánh Giá Năng Lực'
+                    : (examInfo.type === 'THPT' ? 'VLCM - Kì thi Tốt Nghiệp THPT' : 'VLCM - Kì thi Đánh Giá Tư Duy');
+            }
             
             currentExamId = examId;
             currentExamTime = examInfo.time; 
