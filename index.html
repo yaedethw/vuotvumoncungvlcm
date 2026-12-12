@@ -1303,6 +1303,11 @@
             box-shadow: 0 18px 40px rgba(2, 6, 23, 0.28);
         }
         /* Toán học: 3 mục dạng danh sách, không phải thẻ */
+        .tsa-live-badge { display: inline-flex; align-items: center; gap: 6px; background-color: #dc2626; color: #ffffff; font-size: 11px; font-weight: 900; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 999px; }
+        .tsa-live-badge::before { content: ''; width: 7px; height: 7px; border-radius: 999px; background-color: #ffffff; animation: tsaLivePulse 1.2s ease-in-out infinite; }
+        @keyframes tsaLivePulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+        .tsa-live-frame { width: 100%; height: min(72dvh, 720px); min-height: 440px; border: 0; border-radius: 18px; background-color: #0f172a; box-shadow: 0 18px 44px rgba(2,6,23,0.28); }
+        .tsa-live-note { background-color: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; border-radius: 14px; padding: 12px 16px; font-size: 13px; font-weight: 700; line-height: 1.6; }
         #view-course-tsa-list .tsa-course-list-item {
             width: 100%;
             display: flex;
@@ -4978,6 +4983,61 @@ function togglePracticeMenu(forceOpen = false) {
                     </div>
                 </div>
                 ${modulesHTML}
+                <button type="button" class="tsa-course-panel w-full text-left mt-6" style="--tsa-accent:#f87171;--tsa-accent-dark:#b91c1c;--tsa-soft:rgba(220,38,38,0.14)" onclick="openTsaLive('${section.id}')" aria-label="Vào phòng live trực tiếp ${section.title}">
+                    <span class="tsa-course-list-item" style="border-bottom:0;">
+                        <span class="tsa-course-number" style="background-color:rgba(220,38,38,0.14);color:#dc2626;"><i class="fa-solid fa-tower-broadcast"></i></span>
+                        <span class="flex-1 min-w-0">
+                            <span class="flex items-center gap-2 flex-wrap"><span class="block text-lg font-extrabold leading-snug">Live trực tiếp</span><span class="tsa-live-badge">LIVE</span></span>
+                            <span class="tsa-course-subtitle block text-sm leading-relaxed mt-1">Vào phòng học trực tiếp với giáo viên: nghe giảng, bật mic hỏi bài, giơ tay và nhắn tin trong buổi live.</span>
+                            <span class="tsa-course-meta block text-xs font-bold mt-2" style="color:#dc2626;">Bấm để vào phòng live ${section.title}</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right tsa-course-chevron shrink-0"></i>
+                    </span>
+                </button>
+            </div>`;
+        }
+
+        const TSA_LIVE_ROOMS = {
+            math: 'VLCM-TSA-ToanHoc-Live-8f3k2',
+            science: 'VLCM-TSA-KhoaHoc-Live-5m7x9',
+            reading: 'VLCM-TSA-DocHieu-Live-3q8w4'
+        };
+        function openTsaLive(sectionId) {
+            const section = findTsaCourseSection(sectionId);
+            const container = document.getElementById('course-tsa-container');
+            if (!section || !container) return;
+            currentTsaCourseSectionId = sectionId;
+            currentTsaCourseModuleId = 'live';
+            const visual = TSA_COURSE_PRESENTATION[section.id] || TSA_COURSE_PRESENTATION.math;
+            setTsaCourseSubtitle('Phòng live trực tiếp ' + section.title + '.');
+            const room = TSA_LIVE_ROOMS[section.id] || TSA_LIVE_ROOMS.math;
+            const displayName = encodeURIComponent('"' + String((currentUser && currentUser.name) || 'Học viên VLCM').replace(/"/g, '') + '"');
+            const liveUrl = 'https://meet.jit.si/' + room
+                + '#userInfo.displayName=' + displayName
+                + '&config.prejoinPageEnabled=false'
+                + '&config.startWithAudioMuted=true'
+                + '&config.startWithVideoMuted=true'
+                + '&interfaceConfig.SHOW_JITSI_WATERMARK=false';
+            container.innerHTML = `<div class="animate-view">
+                <button type="button" class="tsa-course-back mb-6" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}" onclick="renderTsaCourseSection()">
+                    <i class="fa-solid fa-arrow-left"></i> ${section.title}
+                </button>
+                <div class="flex items-start gap-4 mb-5">
+                    <div class="tsa-course-icon" style="background:linear-gradient(135deg,#ef4444,#991b1b)"><i class="fa-solid fa-tower-broadcast"></i></div>
+                    <div>
+                        <p class="flex items-center gap-2"><span class="tsa-live-badge">LIVE</span><span class="text-xs font-extrabold uppercase tracking-[0.18em] text-gray-500">Khóa học TSA</span></p>
+                        <h3 class="text-2xl font-black text-navy leading-tight mt-1">Live trực tiếp · ${section.title}</h3>
+                        <p class="text-sm text-gray-500 mt-1">Giáo viên và học viên gặp nhau trực tiếp trong phòng này.</p>
+                    </div>
+                </div>
+                <div class="tsa-live-note mb-5">
+                    <i class="fa-solid fa-circle-info mr-1"></i>
+                    Khi vào phòng, trình duyệt sẽ hỏi quyền <strong>mic và camera</strong> — bấm <strong>Cho phép</strong> nhé.
+                    Mặc định mic/camera đang tắt; muốn hỏi bài thì bật mic, bấm <strong>giơ tay</strong> hoặc nhắn tin trong phòng.
+                    Cô là người vào phòng đầu tiên sẽ là chủ phòng (tắt mic, đuổi người lạ được).
+                </div>
+                <iframe class="tsa-live-frame" src="${liveUrl}" title="Phòng live ${section.title}" allow="camera; microphone; display-capture; autoplay; clipboard-write" allowfullscreen></iframe>
+                <p class="text-xs text-gray-500 mt-3">Phòng live dùng Jitsi Meet miễn phí, không cần cài thêm ứng dụng. Nếu khung live không tải được, <a class="font-black text-blue-700 underline" href="https://meet.jit.si/${room}" target="_blank" rel="noopener">bấm vào đây để mở phòng live ở tab mới</a>.</p>
             </div>`;
         }
 
