@@ -5063,7 +5063,16 @@ function togglePracticeMenu(forceOpen = false) {
                     <p class="font-black text-blue-900 mb-1"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Phần của cô giáo</p>
                     <p class="text-sm text-blue-900/80 leading-relaxed mb-4">Cô mở <strong>meet.google.com</strong> → <strong>Cuộc họp mới</strong> → <strong>Bắt đầu cuộc họp tức thì</strong>, copy link phòng (dạng meet.google.com/abc-defg-hij) rồi dán vào ô dưới, bấm <strong>Lưu link live</strong>. Học viên vào mục này sẽ thấy nút vào phòng ngay. Hết buổi, bấm <strong>Đóng phòng</strong> để ẩn nút.</p>
                     <label class="block text-sm font-black text-blue-900 mb-1.5">Giờ bắt đầu bài học (để hiện đếm ngược cho học viên)</label>
-                    <input id="tsa-live-start-input" type="datetime-local" value="${tsaLiveStartsAt ? new Date(tsaLiveStartsAt - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ''}" class="w-full sm:w-auto px-4 py-3 rounded-xl border border-blue-200 bg-white text-sm font-bold text-slate-800 mb-3">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <input id="tsa-live-date-input" type="date" value="${(() => { const d = tsaLiveStartsAt ? new Date(tsaLiveStartsAt) : new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })()}" class="px-4 py-3 rounded-xl border border-blue-200 bg-white text-sm font-bold text-slate-800">
+                        <select id="tsa-live-hour-input" class="px-3 py-3 rounded-xl border border-blue-200 bg-white text-sm font-black text-slate-800" aria-label="Giờ bắt đầu">
+                            ${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${h === (tsaLiveStartsAt ? new Date(tsaLiveStartsAt).getHours() : 20) ? 'selected' : ''}>${String(h).padStart(2, '0')} giờ</option>`).join('')}
+                        </select>
+                        <select id="tsa-live-minute-input" class="px-3 py-3 rounded-xl border border-blue-200 bg-white text-sm font-black text-slate-800" aria-label="Phút bắt đầu">
+                            ${[0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(m => `<option value="${m}" ${m === (tsaLiveStartsAt ? Math.round(new Date(tsaLiveStartsAt).getMinutes() / 5) * 5 % 60 : 0) ? 'selected' : ''}>${String(m).padStart(2, '0')} phút</option>`).join('')}
+                        </select>
+                        <span class="text-xs font-bold text-blue-900/70">Ví dụ: chọn ngày hôm nay, 20 giờ, 00 phút là 8 giờ tối nay.</span>
+                    </div>
                     <div class="flex flex-col sm:flex-row gap-3">
                         <input id="tsa-live-meet-input" type="text" value="${escapeHtml(tsaLiveMeetUrl)}" placeholder="Dán link Google Meet vào đây..." class="flex-1 px-4 py-3 rounded-xl border border-blue-200 bg-white text-sm font-bold text-slate-800">
                         <button type="button" onclick="saveTsaLiveMeet('${section.id}')" class="px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black shadow">Lưu link live</button>
@@ -5103,8 +5112,14 @@ function togglePracticeMenu(forceOpen = false) {
         async function saveTsaLiveMeet(sectionId) {
             const input = document.getElementById('tsa-live-meet-input');
             const url = normalizeMeetUrl(input && input.value);
-            const startInput = document.getElementById('tsa-live-start-input');
-            const startsAt = startInput && startInput.value ? new Date(startInput.value).getTime() : 0;
+            const dateInput = document.getElementById('tsa-live-date-input');
+            const hourInput = document.getElementById('tsa-live-hour-input');
+            const minuteInput = document.getElementById('tsa-live-minute-input');
+            let startsAt = 0;
+            if (dateInput && dateInput.value) {
+                const parts = dateInput.value.split('-').map(Number);
+                startsAt = new Date(parts[0], parts[1] - 1, parts[2], Number(hourInput && hourInput.value) || 0, Number(minuteInput && minuteInput.value) || 0).getTime();
+            }
             if (!url && !startsAt) { showToast('Cô dán link Google Meet hoặc chọn giờ bắt đầu bài học nhé. Link đúng dạng: meet.google.com/abc-defg-hij', 'error'); return; }
             if (input && input.value.trim() && !url) { showToast('Link chưa đúng dạng Google Meet. Ví dụ đúng: meet.google.com/abc-defg-hij', 'error'); return; }
             try {
