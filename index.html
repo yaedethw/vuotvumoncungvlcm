@@ -1184,7 +1184,6 @@
         #view-auth .auth-stat-chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 9999px; background-color: rgba(255,255,255,0.82); border: 1px solid #bfdbfe; color: #1e3a8a; font-weight: 900; font-size: 13px; box-shadow: 0 8px 20px rgba(30,58,138,0.12); }
         #view-auth .auth-right { background: linear-gradient(160deg, rgba(255,255,255,0.35), rgba(219,234,254,0.55)) !important; }
         #view-auth #auth-form-panel { background-color: #ffffff; border: 1px solid #dbeafe; border-radius: 26px; padding: 38px 36px; box-shadow: 0 28px 60px rgba(30,58,138,0.18); }
-        #view-auth .auth-logo-badge { width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 900; font-size: 21px; letter-spacing: 0.04em; background: linear-gradient(135deg,#2563eb,#1e3a8a); box-shadow: 0 16px 32px rgba(30,58,138,0.32); }
         #view-auth .auth-input-wrap { position: relative; }
         #view-auth .auth-input-wrap > i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #93c5fd; pointer-events: none; }
         #view-auth .auth-input-wrap .auth-input { padding-left: 44px; }
@@ -2127,7 +2126,7 @@
                     <h1 id="auth-welcome-title" class="text-4xl md:text-5xl font-black tracking-wide" style="color: #1e3a8a;">CHÀO MỪNG QUAY LẠI</h1>
                     <p class="text-gray-600 mt-3 text-sm md:text-base">Hệ thống học tập và luyện thi trực tuyến<br>VLCM</p>
                     </svg>
-                    <svg viewBox="0 0 440 280" class="w-full max-w-lg mt-6" fill="none" role="img" aria-label="Minh họa học tập VLCM: bảng công thức, dụng cụ thí nghiệm và hình học">
+                    <svg viewBox="0 0 440 280" class="w-full max-w-lg mt-6" fill="none" role="img" aria-label="Minh họa học tập VLCM: huy hiệu VLCM và dụng cụ thí nghiệm">
                         <defs>
                             <linearGradient id="authBlueGrad" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#2563eb"/>
@@ -2142,21 +2141,14 @@
                         <path d="M72 210 h36 v14 a18 10 0 0 1 -36 0 z" fill="#172554"/>
                         <line x1="126" y1="198" x2="126" y2="224" stroke="#172554" stroke-width="2"/>
                         <circle cx="126" cy="228" r="4" fill="#f59e0b"/>
-                        <!-- bảng công thức -->
-                        <rect x="138" y="68" width="174" height="114" rx="8" fill="#172554" stroke="#3b82f6" stroke-width="3"/>
-                        <rect x="138" y="182" width="174" height="8" rx="3" fill="#1e40af"/>
-                        <rect x="158" y="190" width="10" height="58" fill="#1e40af"/>
-                        <rect x="282" y="190" width="10" height="58" fill="#1e40af"/>
-                        <text x="152" y="98" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">a² + b² = c²</text>
-                        <text x="152" y="124" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#bfdbfe">E = mc²</text>
-                        <text x="152" y="150" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">∫ x dx = x²/2</text>
-                        <text x="152" y="170" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">S = πr²</text>
-                        <polygon points="262,92 262,128 296,128" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
-                        <path d="M262 120 h8 v8" fill="none" stroke="#ffffff" stroke-width="1.5"/>
-                        <text x="252" y="112" font-family="Arial, sans-serif" font-size="11" fill="#bfdbfe">a</text>
-                        <text x="276" y="142" font-family="Arial, sans-serif" font-size="11" fill="#bfdbfe">b</text>
-                        <text x="284" y="102" font-family="Arial, sans-serif" font-size="11" fill="#bfdbfe">c</text>
-                        <text x="258" y="164" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#bfdbfe">H₂O</text>
+                        <!-- huy hiệu VLCM thay bảng công thức -->
+                        <polygon points="225,52 292,91 292,169 225,208 158,169 158,91" fill="url(#authBlueGrad)" stroke="#93c5fd" stroke-width="3" stroke-linejoin="round"/>
+                        <polygon points="225,66 280,98 280,162 225,194 170,162 170,98" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linejoin="round"/>
+                        <text x="225" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="2" fill="#ffffff">VLCM</text>
+                        <text x="225" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#bfdbfe">SCIENCE AND TECHNOLOGY</text>
+                        <circle cx="225" cy="86" r="5" fill="#f59e0b"/>
+                        <circle cx="188" cy="176" r="4" fill="#7dd3fc"/>
+                        <circle cx="262" cy="176" r="4" fill="#7dd3fc"/>
                         <!-- bình tam giác (dụng cụ thí nghiệm) -->
                         <rect x="344" y="192" width="14" height="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
                         <polygon points="344,208 358,208 374,248 328,248" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
@@ -2207,7 +2199,7 @@
                 <!-- PHẢI: FORM ĐĂNG NHẬP / ĐĂNG KÝ -->
                 <div class="auth-enter-right auth-right px-6 py-12 md:px-14 md:py-16 flex flex-col justify-center md:border-l md:border-blue-100">
                     <div id="auth-form-panel" class="w-full max-w-lg mx-auto">
-                    <div class="auth-logo-badge">VLCM</div>
+                    <img src="https://i.postimg.cc/Gm0gGjnj/Gemini-Generated-Image-gqn1iggqn1iggqn1.png" alt="VLCM Logo" class="h-24 object-contain mx-auto mb-3">
                     <h2 id="auth-title" class="text-3xl md:text-4xl font-black text-center tracking-wide" style="color: #1e3a8a;">ĐĂNG NHẬP</h2>
                     <p class="text-center text-gray-500 text-sm mt-2">(Hệ thống học tập và luyện thi trực tuyến VLCM)</p>
 
