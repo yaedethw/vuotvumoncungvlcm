@@ -233,6 +233,17 @@
             max-height: calc(100dvh - 32px);
             border-radius: 24px;
         }
+        .gemini-vlcm-header { background: linear-gradient(135deg, #0f2145 0%, #1e3a8a 55%, #2563eb 100%); position: relative; overflow: hidden; }
+        .gemini-vlcm-header::after { content: 'π  √x  ∫  H₂O  ★'; position: absolute; right: 110px; top: 6px; color: rgba(255,255,255,0.14); font-weight: 900; font-size: 13px; letter-spacing: 6px; pointer-events: none; }
+        .gemini-vlcm-badge { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 900; font-size: 11px; letter-spacing: 0.04em; background: linear-gradient(145deg, #38bdf8, #1d4ed8); clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); filter: drop-shadow(0 6px 14px rgba(2,6,23,0.35)); }
+        .gemini-online-dot { width: 8px; height: 8px; border-radius: 999px; background-color: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,0.25); display: inline-block; }
+        #gemini-messages { background: linear-gradient(180deg, #eef4ff 0%, #f8fbff 45%, #ffffff 100%); }
+        .gemini-welcome-card { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #ffffff; border-radius: 20px; padding: 18px; box-shadow: 0 16px 34px rgba(30,58,138,0.28); position: relative; overflow: hidden; }
+        .gemini-welcome-card::after { content: 'VLCM'; position: absolute; right: -6px; bottom: -18px; font-size: 64px; font-weight: 900; color: rgba(255,255,255,0.10); letter-spacing: 2px; pointer-events: none; }
+        .gemini-quick-chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; border: 1px solid #bfdbfe; background-color: #ffffff; color: #1e3a8a; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: all 0.18s ease; box-shadow: 0 4px 14px rgba(30,58,138,0.08); }
+        .gemini-quick-chip:hover { background-color: #1e3a8a; color: #ffffff; transform: translateY(-1px); }
+        #gemini-messages .bg-blue-500 { background: linear-gradient(135deg, #2563eb, #1e3a8a) !important; }
+        .gemini-fab { background: linear-gradient(145deg, #38bdf8, #1e3a8a) !important; box-shadow: 0 12px 30px rgba(30,58,138,0.45) !important; }
         .gemini-image-preview {
             display: flex;
             align-items: center;
@@ -3703,10 +3714,13 @@
 
     <div id="gemini-chat-panel" class="gemini-chat-panel border border-blue-100" onpaste="handleGeminiPaste(event)" ondragover="event.preventDefault()" ondrop="handleGeminiDrop(event)">
         <!-- Header -->
-        <div class="bg-gradient-to-r from-blue-600 to-blue-400 p-4 flex justify-between items-center text-white shrink-0">
-            <div class="flex items-center gap-2 font-bold">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                Trợ lý Gemini
+        <div class="gemini-vlcm-header p-4 flex justify-between items-center text-white shrink-0">
+            <div class="flex items-center gap-3 relative z-10">
+                <span class="gemini-vlcm-badge">VLCM</span>
+                <span>
+                    <span class="block font-black leading-tight">Gia sư AI VLCM</span>
+                    <span class="flex items-center gap-1.5 text-[11px] font-bold text-blue-100"><span class="gemini-online-dot"></span> Science and Technology · Sẵn sàng giải bài</span>
+                </span>
             </div>
             <div class="flex items-center gap-1">
                 <button type="button" onclick="toggleGeminiKeyBox()" title="Cài đặt API Key" class="hover:bg-white/20 w-8 h-8 rounded-full flex items-center justify-center transition">
@@ -3737,13 +3751,24 @@
         </div>
         
         <!-- Khu vực hiển thị tin nhắn -->
-        <div id="gemini-messages" class="flex-1 p-4 overflow-y-auto bg-gray-50/50 text-sm space-y-4">
+        <div id="gemini-messages" class="flex-1 p-4 overflow-y-auto text-sm space-y-4">
+            <div class="gemini-welcome-card">
+                <p class="text-[11px] font-black uppercase tracking-[0.2em] text-sky-200">VLCM · Science and Technology</p>
+                <p class="text-lg font-black mt-1 relative z-10">Chào em, hôm nay mình chinh phục bài nào?</p>
+                <p class="text-sm text-blue-100 leading-relaxed mt-1 relative z-10">Gửi đề Toán, Lý, Hóa, Sinh hoặc ảnh chụp đề bài, gia sư AI VLCM sẽ đọc đề và giải từng bước cho em.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" class="gemini-quick-chip" onclick="geminiQuickAsk('Hãy giải thích cho em một bài Toán TSA mẫu, từng bước dễ hiểu.')"><i class="fa-solid fa-calculator"></i> Giải bài Toán</button>
+                <button type="button" class="gemini-quick-chip" onclick="geminiQuickAsk('Hãy tóm tắt lý thuyết trọng tâm để ôn thi TSA hôm nay cho em.')"><i class="fa-solid fa-book-open"></i> Ôn lý thuyết TSA</button>
+                <button type="button" class="gemini-quick-chip" onclick="document.getElementById('gemini-image-input').click()"><i class="fa-regular fa-image"></i> Gửi ảnh đề bài</button>
+                <button type="button" class="gemini-quick-chip" onclick="geminiQuickAsk('Hãy cho em một mẹo làm bài nhanh và tránh bẫy trong đề TSA.')"><i class="fa-solid fa-bolt"></i> Mẹo làm bài nhanh</button>
+            </div>
             <div class="flex gap-3">
-                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-robot"></i>
+                <div class="w-8 h-8 rounded-full text-white flex items-center justify-center shrink-0 shadow" style="background:linear-gradient(145deg,#38bdf8,#1e3a8a)">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
                 </div>
-                <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-gray-100 text-gray-700">
-                    Chào bạn! Mình là gia sư AI Gemini. Bạn cần giải thích bài Toán, Lý, Hóa, Sinh hay ôn tập phần nào hôm nay? Bạn cũng có thể bấm biểu tượng ảnh ở dưới để gửi ảnh đề bài cho mình giải.
+                <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-blue-100 text-gray-700">
+                    Em cứ gõ câu hỏi hoặc bấm biểu tượng ảnh ở dưới để gửi ảnh đề bài nhé. Mình giải từng bước, chỗ nào chưa hiểu em hỏi tiếp luôn.
                 </div>
             </div>
         </div>
@@ -3765,8 +3790,8 @@
                 <button type="button" onclick="document.getElementById('gemini-image-input').click()" title="Đưa ảnh đề bài cho Gemini giải" aria-label="Đưa ảnh đề bài cho Gemini giải" class="w-10 h-10 shrink-0 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-full flex items-center justify-center transition-colors">
                     <i class="fa-regular fa-image"></i>
                 </button>
-                <input id="gemini-input" type="text" autocomplete="off" class="flex-1 min-w-0 bg-gray-100 border border-gray-200 text-sm rounded-full py-2.5 px-4 focus:outline-none focus:border-blue-400 focus:bg-white transition-colors" placeholder="Hỏi trợ lý AI hoặc gửi ảnh đề...">
-                <button type="submit" title="Gửi" aria-label="Gửi" class="w-10 h-10 shrink-0 bg-blue-500 hover:bg-blue-600 text-white rounded-full flex items-center justify-center transition-colors">
+                <input id="gemini-input" type="text" autocomplete="off" class="flex-1 min-w-0 bg-gray-100 border border-gray-200 text-sm rounded-full py-2.5 px-4 focus:outline-none focus:border-blue-400 focus:bg-white transition-colors" placeholder="Hỏi gia sư AI VLCM hoặc gửi ảnh đề...">
+                <button type="submit" title="Gửi" aria-label="Gửi" class="w-10 h-10 shrink-0 text-white rounded-full flex items-center justify-center transition hover:brightness-110" style="background:linear-gradient(145deg,#38bdf8,#1e3a8a)">
                     <i class="fa-solid fa-paper-plane text-xs"></i>
                 </button>
             </form>
@@ -8805,6 +8830,12 @@ function toggleExplanation(index) {
                 .replace(/\n/g, '<br>');
         }
 
+        function geminiQuickAsk(text) {
+            const input = document.getElementById('gemini-input');
+            if (!input) return;
+            input.value = text;
+            sendGeminiMessage({ preventDefault() {} });
+        }
         async function sendGeminiMessage(event) {
             event.preventDefault();
             const inputField = document.getElementById('gemini-input');
