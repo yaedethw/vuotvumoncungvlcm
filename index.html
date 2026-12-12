@@ -3395,10 +3395,10 @@
                 </div>
             </div>
             <h2 class="text-2xl font-bold text-center text-gray-800 mb-2">Nhập mã VIP</h2>
-            <p class="text-sm text-gray-500 text-center mb-6">Nhập mã do VLCM cung cấp để mở khóa tất cả 9 phòng luyện VIP (TSA &amp; HSA). Mã dùng chung cho tài khoản này và được lưu trên thiết bị.</p>
+            <p id="vip-code-desc" class="text-sm text-gray-500 text-center mb-6">Nhập mã do VLCM cung cấp để mở khóa phòng luyện hoặc khóa học của bạn.</p>
             <div id="vip-code-unlocked-box" class="hidden mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl text-center">
                 <p class="text-amber-700 font-bold"><i class="fa-solid fa-circle-check"></i> Tài khoản của bạn đã là VIP</p>
-                <p class="text-sm text-amber-600 mt-1">Bạn đã có thể vào tất cả các phòng luyện VIP.</p>
+                <p id="vip-code-unlocked-scopes" class="text-sm text-amber-600 mt-1"></p>
             </div>
             <div id="vip-code-form">
                 <label class="block text-sm font-bold text-navy mb-2">Mã VIP</label>
@@ -4977,6 +4977,10 @@ function togglePracticeMenu(forceOpen = false) {
         function openTsaCourseSection(sectionId) {
             const section = findTsaCourseSection(sectionId);
             if (!section) return;
+            if (!isVipUnlocked('course-tsa-full') && !isVipUnlocked('course-tsa-review-' + sectionId)) {
+                requireVipScope('course-tsa-review-' + sectionId, () => openTsaCourseSection(sectionId));
+                return;
+            }
             currentTsaCourseSectionId = sectionId;
             currentTsaCourseModuleId = null;
             currentTsaCourseLessonIndex = null;
@@ -5203,6 +5207,13 @@ function togglePracticeMenu(forceOpen = false) {
             const section = findTsaCourseSection(sectionId);
             const module = findTsaCourseModule(section, moduleId);
             if (!section || !module) return;
+            const isReviewModule = moduleId === 'review' || moduleId === 'review-methods';
+            const neededScope = isReviewModule ? 'course-tsa-review-' + sectionId
+                : (moduleId === 'practice' && !isVipUnlocked('course-tsa-full') && isVipUnlocked('practice-tsa') ? 'practice-tsa' : 'course-tsa-full');
+            if (!isVipUnlocked(neededScope)) {
+                requireVipScope(neededScope, () => openTsaCourseModule(sectionId, moduleId));
+                return;
+            }
             currentTsaCourseSectionId = sectionId;
             currentTsaCourseModuleId = moduleId;
             currentTsaCourseLessonIndex = null;
@@ -5453,6 +5464,10 @@ function togglePracticeMenu(forceOpen = false) {
         });
 
         function switchView(viewName) {
+            if ((viewName === 'course-hsa-list' && !isVipUnlocked('course-hsa')) || (viewName === 'course-thpt-list' && !isVipUnlocked('course-thpt'))) {
+                requireVipScope(viewName === 'course-hsa-list' ? 'course-hsa' : 'course-thpt', () => switchView(viewName));
+                return;
+            }
             document.getElementById('profile-dropdown').classList.add('hidden');
             document.getElementById('view-search-results').classList.add('hidden');
 
@@ -6477,7 +6492,7 @@ function togglePracticeMenu(forceOpen = false) {
             const examInfo = examsMeta.find(e => e.id === examId);
             if(!examInfo) return alert("Không tìm thấy dữ liệu đề thi!");
             // Phòng luyện VIP: chưa nhập mã thì mở hộp nhập mã thay vì vào thi
-            if (examInfo.isVip && !isVipUnlocked()) { openVipCodeModal(examId); return; }
+            if (examInfo.isVip && !isVipUnlocked('practice-' + String(examInfo.type || '').toLowerCase())) { openVipCodeModal(examId, 'practice-' + String(examInfo.type || '').toLowerCase()); return; }
 
             const actualCount = (allExamsData[examId] && allExamsData[examId].length > 0) ? allExamsData[examId].length : examInfo.questionsCount;
 
@@ -6517,11 +6532,43 @@ function togglePracticeMenu(forceOpen = false) {
         //  2) Mã dự phòng khi không có mạng / chưa tạo trên Firebase: sửa
         //     danh sách VIP_FALLBACK_CODES dưới đây.
         const VIP_FALLBACK_CODES = ["VLCMVIP2026"];
+        const VIP_SCOPE_LABELS = {
+            'all': 'Tất cả phòng luyện & khóa học',
+            'practice-tsa': 'Phòng luyện TSA',
+            'practice-hsa': 'Phòng luyện HSA',
+            'practice-thpt': 'Phòng luyện THPT',
+            'course-tsa-full': 'Khóa học TSA (toàn bộ)',
+            'course-tsa-review-math': 'Tổng ôn Tư duy Toán học TSA',
+            'course-tsa-review-reading': 'Tổng ôn Tư duy Đọc hiểu (Văn) TSA',
+            'course-tsa-review-science': 'Tổng ôn Tư duy Khoa học TSA',
+            'course-hsa': 'Khóa học HSA',
+            'course-thpt': 'Khóa học THPT'
+        };
         let vipPendingExamId = null;
+        let vipPendingScope = null;
+        let vipPendingAction = null;
 
-        function isVipUnlocked() {
-            return localStorage.getItem('vlcm_vip_unlocked') === '1'
-                || !!(currentUser && currentUser.isVip);
+        function getVipScopes() {
+            let scopes = [];
+            try { scopes = JSON.parse(localStorage.getItem('vlcm_vip_scopes') || '[]'); } catch (e) { scopes = []; }
+            if (!Array.isArray(scopes)) scopes = [];
+            if (currentUser && Array.isArray(currentUser.vipScopes)) scopes = scopes.concat(currentUser.vipScopes);
+            // Mã cũ (trước khi chia phạm vi) mở tất cả
+            if (localStorage.getItem('vlcm_vip_unlocked') === '1' || (currentUser && currentUser.isVip && !scopes.length)) scopes.push('all');
+            return [...new Set(scopes)];
+        }
+        function isVipUnlocked(scope) {
+            const scopes = getVipScopes();
+            if (!scope) return scopes.length > 0;
+            if (scopes.includes('all') || scopes.includes(scope)) return true;
+            if (scope.startsWith('course-tsa-review-') && scopes.includes('course-tsa-full')) return true;
+            return false;
+        }
+        function requireVipScope(scope, action) {
+            if (isVipUnlocked(scope)) { if (action) action(); return true; }
+            vipPendingAction = action || null;
+            openVipCodeModal(null, scope);
+            return false;
         }
 
         function updateVipBadge() {
@@ -6529,16 +6576,26 @@ function togglePracticeMenu(forceOpen = false) {
             if (badge) badge.classList.toggle('hidden', !isVipUnlocked());
         }
 
-        function openVipCodeModal(pendingExamId) {
+        function openVipCodeModal(pendingExamId, scope) {
             vipPendingExamId = pendingExamId || null;
+            vipPendingScope = scope || null;
             const modal = document.getElementById('modal-vip-code');
             const unlockedBox = document.getElementById('vip-code-unlocked-box');
             const form = document.getElementById('vip-code-form');
             const err = document.getElementById('vip-code-error');
+            const desc = document.getElementById('vip-code-desc');
             if (!modal) return;
-            const unlocked = isVipUnlocked();
-            if (unlockedBox) unlockedBox.classList.toggle('hidden', !unlocked);
-            if (form) form.classList.toggle('hidden', unlocked);
+            const scopes = getVipScopes();
+            const hasAll = scopes.includes('all');
+            if (desc) desc.textContent = scope
+                ? 'Phần này cần mã mở khóa: ' + (VIP_SCOPE_LABELS[scope] || scope) + '. Nhập mã do VLCM cung cấp nhé.'
+                : 'Nhập mã do VLCM cung cấp để mở khóa phòng luyện hoặc khóa học của bạn. Mỗi mã mở một phần riêng, bạn có thể nhập thêm mã khác bất cứ lúc nào.';
+            if (unlockedBox) {
+                unlockedBox.classList.toggle('hidden', !scopes.length);
+                const scopeText = document.getElementById('vip-code-unlocked-scopes');
+                if (scopeText) scopeText.textContent = 'Đã mở khóa: ' + scopes.map(item => VIP_SCOPE_LABELS[item] || item).join(' · ');
+            }
+            if (form) form.classList.toggle('hidden', hasAll);
             if (err) err.classList.add('hidden');
             const input = document.getElementById('vip-code-input');
             if (input) { input.value = ''; setTimeout(() => input.focus(), 50); }
@@ -6550,6 +6607,8 @@ function togglePracticeMenu(forceOpen = false) {
             const modal = document.getElementById('modal-vip-code');
             if (modal) modal.classList.add('hidden');
             vipPendingExamId = null;
+            vipPendingScope = null;
+            vipPendingAction = null;
         }
 
         async function submitVipCode() {
@@ -6559,40 +6618,53 @@ function togglePracticeMenu(forceOpen = false) {
             const showError = (msg) => { if (err) { err.textContent = msg; err.classList.remove('hidden'); } };
             if (!code) { showError('Vui lòng nhập mã VIP.'); return; }
 
-            // 1. Kiểm tra mã trên Firebase (nguồn chính, sửa mã không cần sửa code)
             let valid = false;
+            let codeScope = 'all';
             if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
                 try {
                     const res = await fetch(`${FIREBASE_DB_URL}/vipCodes/${encodeURIComponent(code)}.json`);
                     const data = await res.json();
-                    if (data && data.active !== false) valid = true;
+                    if (data && data.active !== false) {
+                        valid = true;
+                        codeScope = data.scope || 'all';
+                    }
                 } catch (e) {
                     console.error("Lỗi kiểm tra mã VIP trên Firebase:", e);
                 }
             }
-            // 2. Dự phòng: mã cứng trong file (khi mất mạng / chưa tạo mã trên Firebase)
-            if (!valid && VIP_FALLBACK_CODES.includes(code)) valid = true;
+            if (!valid && VIP_FALLBACK_CODES.includes(code)) { valid = true; codeScope = 'all'; }
 
             if (!valid) { showError('Mã không đúng hoặc đã hết hạn. Vui lòng kiểm tra lại mã.'); return; }
+            if (vipPendingScope && codeScope !== 'all' && codeScope !== vipPendingScope
+                && !(vipPendingScope.startsWith('course-tsa-review-') && codeScope === 'course-tsa-full')) {
+                showError('Mã này mở phần "' + (VIP_SCOPE_LABELS[codeScope] || codeScope) + '", không phải phần bạn đang vào. Hãy nhập đúng mã của phần này nhé.');
+                return;
+            }
 
             const pendingExam = vipPendingExamId;
-            grantVipAccess(code);
+            const pendingAction = vipPendingAction;
+            grantVipAccess(code, codeScope);
             closeVipCodeModal();
-            if (typeof showToast === 'function') showToast('Mở khóa VIP thành công! Bạn đã có thể vào các phòng luyện VIP.');
+            if (typeof showToast === 'function') showToast('Mở khóa thành công: ' + (VIP_SCOPE_LABELS[codeScope] || codeScope) + '!');
             if (pendingExam) openConfirmModal(pendingExam);
+            else if (pendingAction) pendingAction();
         }
 
-        function grantVipAccess(code) {
-            localStorage.setItem('vlcm_vip_unlocked', '1');
+        function grantVipAccess(code, scope) {
+            const scopes = getVipScopes();
+            if (!scopes.includes(scope)) scopes.push(scope);
+            localStorage.setItem('vlcm_vip_scopes', JSON.stringify(scopes));
             localStorage.setItem('vlcm_vip_code', code || '');
+            if (scope === 'all') localStorage.setItem('vlcm_vip_unlocked', '1');
             if (currentUser) {
-                currentUser.isVip = true;
+                currentUser.vipScopes = scopes;
+                if (scope === 'all') currentUser.isVip = true;
                 if (currentSessionEmail) {
                     const users = JSON.parse(localStorage.getItem('yaecute_users')) || {};
                     users[currentSessionEmail] = currentUser;
                     localStorage.setItem('yaecute_users', JSON.stringify(users));
                     if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
-                        const safeKey = currentSessionEmail.replace(/[.#$\[\]]/g, '_');
+                        const safeKey = currentSessionEmail.replace(/[.#$[\]]/g, '_');
                         fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
                             method: 'PUT',
                             headers: { 'Content-Type': 'application/json' },
