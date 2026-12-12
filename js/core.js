@@ -6,13 +6,13 @@
             });
         }
 
-        // File PDF của cô nằm trong thư mục files/ trên GitHub.
+        // File PDF của cô nằm trong thư mục file/ trên GitHub.
         // Chỉ cần ghi tên file (VD: bvt-bai-01-so-hoc.pdf), web tự tìm trong files/.
         function resolveVlcmFile(url) {
             const value = String(url || '').trim();
             if (!value || /^https?:\/\//i.test(value) || value.startsWith('data:') || value.startsWith('/')) return value;
             if (value.includes('/')) return value;
-            return 'files/' + value;
+            return 'file/' + value;
         }
 
         // --- CÁC BIẾN TOÀN CỤC ---
