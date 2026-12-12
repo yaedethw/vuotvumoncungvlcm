@@ -1176,6 +1176,29 @@
         #view-auth .auth-input:focus { background-color: #ffffff; border-color: #1e3a8a; outline: none; }
         #view-auth .auth-btn { background-color: #1e3a8a; }
         #view-auth .auth-btn:hover { background-color: #172554; }
+        /* Đăng nhập nâng cấp */
+        #view-auth { background: linear-gradient(120deg,#dbeafe 0%,#eff6ff 42%,#ffffff 100%) !important; }
+        #view-auth .auth-left { position: relative; overflow: hidden; background: radial-gradient(circle at 18% 12%, rgba(59,130,246,0.22), transparent 42%), radial-gradient(circle at 86% 88%, rgba(14,165,233,0.2), transparent 45%), linear-gradient(160deg, rgba(219,234,254,0.65), rgba(255,255,255,0.15)); }
+        #view-auth .auth-float { position: absolute; font-weight: 900; color: rgba(30,58,138,0.16); pointer-events: none; animation: authFloat 6s ease-in-out infinite; }
+        @keyframes authFloat { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-16px) rotate(4deg); } }
+        #view-auth .auth-stat-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+        #view-auth .auth-stat-chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 9999px; background-color: rgba(255,255,255,0.82); border: 1px solid #bfdbfe; color: #1e3a8a; font-weight: 900; font-size: 13px; box-shadow: 0 8px 20px rgba(30,58,138,0.12); }
+        #view-auth .auth-right { background: linear-gradient(160deg, rgba(255,255,255,0.35), rgba(219,234,254,0.55)) !important; }
+        #view-auth #auth-form-panel { background-color: #ffffff; border: 1px solid #dbeafe; border-radius: 26px; padding: 38px 36px; box-shadow: 0 28px 60px rgba(30,58,138,0.18); }
+        #view-auth .auth-logo-badge { width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 900; font-size: 21px; letter-spacing: 0.04em; background: linear-gradient(135deg,#2563eb,#1e3a8a); box-shadow: 0 16px 32px rgba(30,58,138,0.32); }
+        #view-auth .auth-input-wrap { position: relative; }
+        #view-auth .auth-input-wrap > i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #93c5fd; pointer-events: none; }
+        #view-auth .auth-input-wrap .auth-input { padding-left: 44px; }
+        #view-auth .auth-input:focus { box-shadow: 0 0 0 4px rgba(37,99,235,0.16); }
+        #view-auth .auth-btn { background: linear-gradient(135deg,#2563eb,#1e3a8a); }
+        #view-auth .auth-btn:hover { background: linear-gradient(135deg,#1d4ed8,#172554); transform: translateY(-2px); box-shadow: 0 16px 30px rgba(30,58,138,0.3); }
+        #view-auth .auth-btn:disabled { opacity: 0.75; cursor: wait; transform: none; }
+        #view-auth .auth-caps { display: none; margin-top: 8px; font-size: 13px; font-weight: 800; color: #d97706; }
+        #view-auth .auth-caps.show { display: block; }
+        #view-auth .auth-strength { height: 8px; border-radius: 9999px; background-color: #e2e8f0; overflow: hidden; margin-top: 10px; }
+        #view-auth .auth-strength-fill { height: 100%; width: 0; border-radius: 9999px; background-color: #dc2626; transition: width 0.25s ease, background-color 0.25s ease; }
+        @media (max-width: 767px) { #view-auth #auth-form-panel { padding: 30px 22px; } }
+
 
         /* === KHÓA HỌC TSA: 3 THẺ LỚN + MỤC/THẺ BÊN TRONG === */
         #view-course-tsa-list .tsa-course-card,
@@ -2096,7 +2119,12 @@
         <div class="relative z-10 min-h-screen flex">
             <div class="w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden">
                 <!-- TRÁI: CHÀO MỪNG + MINH HỌA -->
-                <div class="auth-enter-left flex flex-col items-center justify-center text-center px-6 py-12 md:px-12 md:py-16">
+                <div class="auth-enter-left auth-left flex flex-col items-center justify-center text-center px-6 py-12 md:px-12 md:py-16">
+                    <span class="auth-float" style="left:7%;top:9%;font-size:30px;">π</span>
+                    <span class="auth-float" style="right:9%;top:14%;font-size:24px;animation-delay:1.2s;">√x</span>
+                    <span class="auth-float" style="left:11%;bottom:16%;font-size:22px;animation-delay:2s;">∫ dx</span>
+                    <span class="auth-float" style="right:7%;bottom:24%;font-size:28px;animation-delay:0.6s;">H₂O</span>
+                    <span class="auth-float" style="left:44%;top:5%;font-size:20px;animation-delay:1.7s;">★</span>
                     <h1 id="auth-welcome-title" class="text-4xl md:text-5xl font-black tracking-wide" style="color: #1e3a8a;">CHÀO MỪNG QUAY LẠI</h1>
                     <p class="text-gray-600 mt-3 text-sm md:text-base">Hệ thống học tập và luyện thi trực tuyến<br>VLCM</p>
                     </svg>
@@ -2169,12 +2197,18 @@
                     <div class="mt-8 space-y-3 text-left w-full max-w-sm">
                         <div class="flex items-center gap-3 text-sm font-semibold text-gray-700"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: #dbeafe;"><i class="fa-solid fa-check text-sm" style="color: #1e3a8a;"></i></span> Luyện thi TSA - HSA - THPT</div>
                         <div class="flex items-center gap-3 text-sm font-semibold text-gray-700"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: #dbeafe;"><i class="fa-solid fa-bolt text-sm" style="color: #1e3a8a;"></i></span> Thi đấu trực tiếp cùng bạn bè</div>
-                        <div class="flex items-center gap-3 text-sm font-semibold text-gray-700"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: #dbeafe;"><i class="fa-solid fa-trophy text-sm" style="color: #1e3a8a;"></i></span> Bảng vàng &amp; chuỗi ngày học tập</div>
+                        <div class="flex items-center gap-3 text-sm font-semibold text-gray-700"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: #dbeafe;"><i class="fa-solid fa-users text-sm" style="color: #1e3a8a;"></i></span> Cộng đồng học viên VLCM</div>
+                    </div>
+                    <div class="auth-stat-chips">
+                        <span class="auth-stat-chip"><i class="fa-solid fa-brain"></i> TSA · HSA · THPT</span>
+                        <span class="auth-stat-chip"><i class="fa-solid fa-bolt"></i> Phòng Thực Chiến</span>
+                        <span class="auth-stat-chip"><i class="fa-solid fa-circle-play"></i> Story 12 giờ</span>
                     </div>
                 </div>
                 <!-- PHẢI: FORM ĐĂNG NHẬP / ĐĂNG KÝ -->
-                <div class="auth-enter-right px-6 py-12 md:px-14 md:py-16 flex flex-col justify-center bg-white md:border-l md:border-gray-100">
+                <div class="auth-enter-right auth-right px-6 py-12 md:px-14 md:py-16 flex flex-col justify-center md:border-l md:border-blue-100">
                     <div id="auth-form-panel" class="w-full max-w-lg mx-auto">
+                    <div class="auth-logo-badge">VLCM</div>
                     <h2 id="auth-title" class="text-3xl md:text-4xl font-black text-center tracking-wide" style="color: #1e3a8a;">ĐĂNG NHẬP</h2>
                     <p class="text-center text-gray-500 text-sm mt-2">(Hệ thống học tập và luyện thi trực tuyến VLCM)</p>
 
@@ -2184,12 +2218,13 @@
                         </div>
                         <div class="mb-4">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Tên tài khoản</label>
-                            <input id="login-email" type="email" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="Email của bạn">
+                            <div class="auth-input-wrap"><i class="fa-regular fa-envelope"></i><input id="login-email" type="email" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="Email của bạn"></div>
                         </div>
                         <div class="mb-3">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Mật khẩu</label>
                             <div class="relative">
-                                <input id="login-password" type="password" required class="auth-input w-full px-4 pr-11 py-3.5 rounded-lg text-base" placeholder="Mật khẩu của bạn">
+                                <div class="auth-input-wrap"><i class="fa-solid fa-lock"></i><input id="login-password" type="password" required class="auth-input w-full px-4 pr-11 py-3.5 rounded-lg text-base" placeholder="Mật khẩu của bạn" onkeyup="checkCapsLock(event, 'login-caps')"></div>
+                                <p id="login-caps" class="auth-caps"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Bạn đang bật Caps Lock!</p>
                                 <button type="button" onclick="toggleAuthPassword('login-password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center" title="Hiện / ẩn mật khẩu"><i class="fa-regular fa-eye text-gray-400"></i></button>
                             </div>
                         </div>
@@ -2197,7 +2232,7 @@
                             <label class="flex items-center gap-2 text-gray-600 cursor-pointer"><input id="auth-remember" type="checkbox" class="w-4 h-4 accent-blue-800"> Ghi nhớ đăng nhập</label>
                             <a href="javascript:void(0)" onclick="forgotAuthPassword()" class="font-bold" style="color: #1e3a8a;">Quên mật khẩu?</a>
                         </div>
-                        <button type="submit" class="auth-btn w-full py-4 text-base text-white font-bold rounded-lg shadow-lg transition-all">Đăng nhập</button>
+                        <button id="btn-login-submit" type="submit" class="auth-btn w-full py-4 text-base text-white font-bold rounded-lg shadow-lg transition-all">Đăng nhập</button>
                         <p class="text-center text-sm text-gray-500 mt-6">Chưa có tài khoản? <a href="javascript:void(0)" onclick="switchAuth('register')" class="font-bold" style="color: #1e3a8a;">Đăng ký ngay</a></p>
                     </form>
 
@@ -2205,20 +2240,23 @@
                         <div id="register-msg" class="hidden mb-4 p-3 text-sm rounded-lg text-center font-semibold border"></div>
                         <div class="mb-4">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Họ và tên</label>
-                            <input id="reg-name" type="text" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="Ví dụ: Trần Văn Huy">
+                            <div class="auth-input-wrap"><i class="fa-regular fa-user"></i><input id="reg-name" type="text" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="Ví dụ: Trần Văn Huy"></div>
                         </div>
                         <div class="mb-4">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Email</label>
-                            <input id="reg-email" type="email" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="email@gmail.com">
+                            <div class="auth-input-wrap"><i class="fa-regular fa-envelope"></i><input id="reg-email" type="email" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="email@gmail.com"></div>
                         </div>
                         <div class="mb-5">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Mật khẩu</label>
                             <div class="relative">
-                                <input id="reg-password" type="password" required class="auth-input w-full px-4 pr-11 py-3.5 rounded-lg text-base" placeholder="Tạo mật khẩu">
+                                <div class="auth-input-wrap"><i class="fa-solid fa-lock"></i><input id="reg-password" type="password" required class="auth-input w-full px-4 pr-11 py-3.5 rounded-lg text-base" placeholder="Tạo mật khẩu" onkeyup="checkCapsLock(event, 'reg-caps')" oninput="updatePasswordStrength(this.value)"></div>
+                                <p id="reg-caps" class="auth-caps"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Bạn đang bật Caps Lock!</p>
+                                <div class="auth-strength"><div id="reg-strength-fill" class="auth-strength-fill"></div></div>
+                                <p id="reg-strength-text" class="text-xs font-bold text-gray-500 mt-2">Mật khẩu từ 6 ký tự, thêm số và chữ hoa sẽ mạnh hơn.</p>
                                 <button type="button" onclick="toggleAuthPassword('reg-password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center" title="Hiện / ẩn mật khẩu"><i class="fa-regular fa-eye text-gray-400"></i></button>
                             </div>
                         </div>
-                        <button type="submit" class="auth-btn w-full py-4 text-base text-white font-bold rounded-lg shadow-lg transition-all">Đăng ký</button>
+                        <button id="btn-register-submit" type="submit" class="auth-btn w-full py-4 text-base text-white font-bold rounded-lg shadow-lg transition-all">Đăng ký</button>
                         <p class="text-center text-sm text-gray-500 mt-6">Đã có tài khoản? <a href="javascript:void(0)" onclick="switchAuth('login')" class="font-bold" style="color: #1e3a8a;">Đăng nhập ngay</a></p>
                     </form>
                     </div>
@@ -3040,83 +3078,7 @@
                 <div id="view-settings" class="hidden max-w-4xl mx-auto">
                     <div class="mb-8">
                         <h1 class="text-2xl font-extrabold text-navy">Hồ sơ cá nhân</h1>
-                        <p class="text-gray-500 mt-1">Cập nhật ảnh đại diện, chọn giao diện và thông tin của bạn.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                            <h2 class="text-lg font-extrabold text-navy mb-1">Ảnh đại diện</h2>
-                            <p class="text-sm text-gray-500 mb-5">Ảnh này sẽ hiện ở góc trên cùng bên phải, cạnh tên của bạn.</p>
-                            <div class="flex flex-col sm:flex-row items-center gap-5">
-                                <div id="profile-avatar-preview" class="w-24 h-24 rounded-full flex items-center justify-center text-white text-3xl font-black shrink-0 shadow-lg" style="background-color: #1a365d;">U</div>
-                                <div class="text-center sm:text-left">
-                                    <p id="profile-avatar-name" class="font-extrabold text-navy">Người dùng</p>
-                                    <p id="profile-avatar-email" class="text-sm text-gray-500 mb-4">Học viên VLCM</p>
-                                    <div class="flex flex-wrap justify-center sm:justify-start gap-2">
-                                        <label for="profile-avatar-input" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold cursor-pointer shadow-sm">
-                                            <i class="fa-solid fa-camera mr-1.5"></i> Chọn ảnh mới
-                                        </label>
-                                        <button id="btn-remove-avatar" type="button" onclick="removeAvatar()" class="hidden px-4 py-2.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-sm font-bold">
-                                            Xóa ảnh
-                                        </button>
-                                    </div>
-                                    <input id="profile-avatar-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleAvatarUpload(event)">
-                                    <p class="text-xs text-gray-500 mt-3">Dùng ảnh JPG, PNG hoặc WebP. Web tự cắt ảnh thành hình vuông.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                            <h2 class="text-lg font-extrabold text-navy mb-1">Giao diện</h2>
-                            <p class="text-sm text-gray-500 mb-5">Chọn nền sáng hoặc nền sang trọng xanh navy như hiện tại.</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <button type="button" class="theme-option theme-option-light" data-theme-option="light" onclick="setAppTheme('light')" aria-pressed="false">
-                                    <span class="theme-preview theme-preview-light block"></span>
-                                    <span class="flex items-center justify-between gap-2">
-                                        <span class="font-extrabold"><i class="fa-solid fa-sun text-amber-500 mr-1.5"></i>Nền sáng</span>
-                                        <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
-                                    </span>
-                                    <span class="block text-xs mt-1" style="color:#64748b;">Trắng và xanh nhạt, dễ đọc ban ngày.</span>
-                                </button>
-                                <button type="button" class="theme-option theme-option-luxury active" data-theme-option="luxury" onclick="setAppTheme('luxury')" aria-pressed="true">
-                                    <span class="theme-preview theme-preview-luxury block"></span>
-                                    <span class="flex items-center justify-between gap-2">
-                                        <span class="font-extrabold"><i class="fa-solid fa-gem text-sky-300 mr-1.5"></i>Nền sang trọng</span>
-                                        <i class="fa-solid fa-circle-check theme-check text-sky-300"></i>
-                                    </span>
-                                    <span class="block text-xs mt-1 text-slate-300">Xanh navy đậm như giao diện hiện tại.</span>
-                                </button>
-                            </div>
-
-                            <h3 class="text-sm font-extrabold text-navy mt-6 mb-1">Font chữ</h3>
-                            <p class="text-xs text-gray-500 mb-3">Chọn font dễ đọc cho toàn bộ web. Mình khuyên dùng Be Vietnam Pro vì hỗ trợ tiếng Việt rất đẹp.</p>
-                            <div class="grid grid-cols-1 gap-3">
-                                <button type="button" class="font-option active" data-font-option="be-vietnam" onclick="setAppFont('be-vietnam')" aria-pressed="true">
-                                    <span class="flex items-center justify-between gap-2">
-                                        <span class="font-preview-be-vietnam font-extrabold">Be Vietnam Pro</span>
-                                        <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
-                                    </span>
-                                    <span class="font-preview-be-vietnam block text-sm mt-1">VLCM Học tập và luyện thi TSA · HSA · THPT</span>
-                                    <span class="font-option-desc block text-xs mt-1">Khuyên dùng: rõ, hiện đại, dấu tiếng Việt đẹp.</span>
-                                </button>
-                                <button type="button" class="font-option" data-font-option="inter" onclick="setAppFont('inter')" aria-pressed="false">
-                                    <span class="flex items-center justify-between gap-2">
-                                        <span class="font-preview-inter font-extrabold">Inter</span>
-                                        <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
-                                    </span>
-                                    <span class="font-preview-inter block text-sm mt-1">VLCM Học tập và luyện thi TSA · HSA · THPT</span>
-                                    <span class="font-option-desc block text-xs mt-1">Gọn, chuyên nghiệp, giống nhiều web học tập quốc tế.</span>
-                                </button>
-                                <button type="button" class="font-option" data-font-option="lexend" onclick="setAppFont('lexend')" aria-pressed="false">
-                                    <span class="flex items-center justify-between gap-2">
-                                        <span class="font-preview-lexend font-extrabold">Lexend</span>
-                                        <i class="fa-solid fa-circle-check theme-check text-blue-600"></i>
-                                    </span>
-                                    <span class="font-preview-lexend block text-sm mt-1">VLCM Học tập và luyện thi TSA · HSA · THPT</span>
-                                    <span class="font-option-desc block text-xs mt-1">Chữ thoáng, dễ đọc khi làm bài dài.</span>
-                                </button>
-                            </div>
-                        </div>
+                        <p class="text-gray-500 mt-1">Cập nhật thông tin của bạn. Ảnh đại diện, nền và font chữ nằm ở mục <strong>Cài đặt trang web</strong> khi bấm vào tên ở góc trên.</p>
                     </div>
 
                     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
@@ -4589,6 +4551,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
         
         async function performRegister(event) {
             event.preventDefault();
+            setAuthLoading('btn-register-submit', true, 'Đang đăng ký...', 'Đăng ký');
             const email = document.getElementById('reg-email').value.trim();
             const safeKey = email.replace(/[.#$\[\]]/g, '_');
             const existingUsers = JSON.parse(localStorage.getItem('yaecute_users')) || {};
@@ -4605,6 +4568,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             }
 
             if (cloudUser || existingUsers[email]) {
+                setAuthLoading('btn-register-submit', false, '', 'Đăng ký');
                 alert("Email này đã được đăng ký!");
                 return;
             }
@@ -4634,13 +4598,53 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                 }
             }
 
+            setAuthLoading('btn-register-submit', false, '', 'Đăng ký');
             alert("Đăng ký thành công! Vui lòng đăng nhập.");
             switchAuth('login');
             document.getElementById('login-email').value = email;
         }
 
+
+        function checkCapsLock(event, elementId) {
+            const el = document.getElementById(elementId);
+            if (!el || !event.getModifierState) return;
+            el.classList.toggle('show', !!event.getModifierState('CapsLock'));
+        }
+        function updatePasswordStrength(value) {
+            const fill = document.getElementById('reg-strength-fill');
+            const text = document.getElementById('reg-strength-text');
+            if (!fill || !text) return;
+            let score = 0;
+            if (value.length >= 6) score++;
+            if (value.length >= 10) score++;
+            if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score++;
+            if (/\d/.test(value)) score++;
+            if (/[^A-Za-z0-9]/.test(value)) score++;
+            const levels = [
+                { width: '8%', color: '#dc2626', label: 'Mật khẩu còn yếu, bạn thêm ký tự nhé.' },
+                { width: '28%', color: '#f97316', label: 'Mật khẩu hơi yếu.' },
+                { width: '50%', color: '#f59e0b', label: 'Mật khẩu tạm ổn.' },
+                { width: '72%', color: '#65a30d', label: 'Mật khẩu khá mạnh.' },
+                { width: '88%', color: '#16a34a', label: 'Mật khẩu mạnh.' },
+                { width: '100%', color: '#15803d', label: 'Mật khẩu rất mạnh!' }
+            ];
+            const level = levels[value ? score : 0];
+            fill.style.width = value ? level.width : '0';
+            fill.style.backgroundColor = level.color;
+            text.textContent = value ? level.label : 'Mật khẩu từ 6 ký tự, thêm số và chữ hoa sẽ mạnh hơn.';
+        }
+        function setAuthLoading(buttonId, loading, loadingText, normalText) {
+            const button = document.getElementById(buttonId);
+            if (!button) return;
+            button.disabled = !!loading;
+            button.innerHTML = loading
+                ? `<i class="fa-solid fa-circle-notch fa-spin mr-2"></i>${loadingText}`
+                : normalText;
+        }
+
         async function performLogin(event) {
             event.preventDefault();
+            setAuthLoading('btn-login-submit', true, 'Đang đăng nhập...', 'Đăng nhập');
             const email = document.getElementById('login-email').value.trim();
             const password = document.getElementById('login-password').value;
             const safeKey = email.replace(/[.#$\[\]]/g, '_');
@@ -4720,11 +4724,13 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                     maybeShowExamDayLuckModal();
                 }, 450);
             } else {
+                setAuthLoading('btn-login-submit', false, '', 'Đăng nhập');
                 document.getElementById('login-error').classList.remove('hidden');
             }
         }
         function logoutUser(event) {
             event.preventDefault();
+            setAuthLoading('btn-login-submit', false, '', 'Đăng nhập');
             currentSessionEmail = null;
             // Mờ dần màn chính rồi mới ẩn, màn đăng nhập mờ dần hiện ra
             const authView = document.getElementById('view-auth');
