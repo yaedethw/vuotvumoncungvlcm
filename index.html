@@ -2725,19 +2725,6 @@
                         </div>
                     </div>
 
-<!-- BẢNG VÀNG CHUỖI HỌC TẬP -->
-                    <div class="mt-9 mb-4 flex justify-between items-end">
-                        <div>
-                            <h3 class="home-section-title text-2xl font-extrabold text-navy">Bảng Vàng Nỗ Lực 🏆</h3>
-                            <p class="text-gray-500 text-sm mt-1">Top những học viên giữ lửa học tập kiên trì nhất</p>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                        <ul id="streak-leaderboard-list" class="divide-y divide-gray-100">
-                            <li class="p-8 text-center text-gray-400 font-medium">Đang tải dữ liệu...</li>
-                        </ul>
-                    </div>
                     </div>
                 </div>
 <!-- 2.2 DANH SÁCH ĐỀ THI LÝ THUYẾT (Solo TSA) -->
@@ -4141,7 +4128,6 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             const users = JSON.parse(localStorage.getItem('yaecute_users')) || {};
             users[currentSessionEmail] = currentUser;
             localStorage.setItem('yaecute_users', JSON.stringify(users));
-syncStreakToCloud();
 
             document.querySelectorAll(`[data-star-exam="${examId}"]`).forEach(btn => {
                 const icon = btn.querySelector('i');
@@ -5174,7 +5160,6 @@ function togglePracticeMenu(forceOpen = false) {
                 targetView = document.getElementById('view-home');
                 targetView.classList.add('block');
                 document.getElementById('nav-home').classList.add('active');
-                renderStreakLeaderboard();
                 renderHomeDashboard();
             }
              else if (viewName === 'course-tsa-list') {
@@ -5253,27 +5238,6 @@ function togglePracticeMenu(forceOpen = false) {
             updateDockActive(viewName);
             if (viewName !== 'realtime-exam') stopRtLobbyTimer();
         }
-
-async function syncStreakToCloud() {
-    if (!currentUser || !currentSessionEmail || FIREBASE_DB_URL.includes("DAN_LINK")) return;
-    // Đổi ký tự đặc biệt trong email để làm key hợp lệ trên Firebase
-    const safeKey = currentSessionEmail.replace(/[.#$\[\]]/g, '_');
-    try {
-        await fetch(`${FIREBASE_DB_URL}/leaderboard/${safeKey}.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                email: currentSessionEmail,
-                name: currentUser.name || 'Học viên ẩn danh',
-                streak: currentUser.streak || 0,
-                updatedAt: Date.now()
-            })
-        });
-    } catch (e) {
-        console.error("Lỗi đồng bộ Bảng Vàng:", e);
-    }
-}
-        // --- BẢNG XẾP HẠNG CHUỖI HỌC TẬP ---
 
         // --- TRANG CHỦ: HÔM NAY / HỌC TIẾP / THÔNG BÁO / SỐ LIỆU THẺ ---
         let homeAnnouncementLoadedAt = 0;
@@ -5861,96 +5825,6 @@ async function syncStreakToCloud() {
             } catch (e) { showToast('Chưa xóa được bình luận.', 'error'); }
         }
 
-        async function renderStreakLeaderboard() {
-            const listContainer = document.getElementById('streak-leaderboard-list');
-            if (!listContainer) return;
-
-            let usersArray = [];
-
-            if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
-                try {
-                    const res = await fetch(`${FIREBASE_DB_URL}/leaderboard.json`);
-                    const data = await res.json();
-                    if (data) {
-                        // Chuỗi chỉ còn hiệu lực nếu bạn ấy học hôm nay hoặc hôm qua.
-                        // Ai nghỉ quá 1 ngày là đứt chuỗi -> không tính nữa, dù trên
-                        // Firebase vẫn còn số chuỗi cũ.
-                        const startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0);
-                        const startOfYesterday = new Date(startOfToday); startOfYesterday.setDate(startOfYesterday.getDate() - 1);
-                        usersArray = Object.values(data).map(u => {
-                            const alive = u.updatedAt && new Date(u.updatedAt) >= startOfYesterday;
-                            return {
-                                email: u.email,
-                                name: u.name || 'Học viên ẩn danh',
-                                streak: alive ? (u.streak || 0) : 0
-                            };
-                        });
-                    }
-                } catch (e) {
-                    console.error("Không tải được Bảng Vàng online:", e);
-                }
-            }
-
-            if (usersArray.length === 0) {
-                const usersObj = JSON.parse(localStorage.getItem('yaecute_users')) || {};
-                const todayStr = new Date().toISOString().split('T')[0];
-                const yestStr = new Date(Date.now() - 86400000).toISOString().split('T')[0];
-                for (const email in usersObj) {
-                    const lastDate = usersObj[email].lastExamDate;
-                    const alive = lastDate === todayStr || lastDate === yestStr;
-                    usersArray.push({
-                        email: email,
-                        name: usersObj[email].name || 'Học viên ẩn danh',
-                        streak: alive ? (usersObj[email].streak || 0) : 0
-                    });
-                }
-            }
-
-            // Chỉ hiện những bạn còn giữ chuỗi (chuỗi > 0). Ai đứt chuỗi thì mất
-            // khỏi bảng luôn, không hiện với 0 ngày nữa.
-            const activeUsers = usersArray.filter(u => u.streak > 0);
-            activeUsers.sort((a, b) => b.streak - a.streak);
-            const topUsers = activeUsers.slice(0, 5);
-            listContainer.innerHTML = '';
-
-            if (topUsers.length === 0) {
-                listContainer.innerHTML = '<li class="p-8 text-center text-gray-500">Chưa có ai đạt chuỗi học tập. Hãy là người đầu tiên! 🔥</li>';
-                return;
-            }
-
-            topUsers.forEach((user, index) => {
-                let rankIcon = '';
-                if (index === 0) rankIcon = '<i class="fa-solid fa-trophy text-yellow-400 text-2xl drop-shadow-md"></i>';
-                else if (index === 1) rankIcon = '<i class="fa-solid fa-medal text-gray-300 text-xl"></i>';
-                else if (index === 2) rankIcon = '<i class="fa-solid fa-medal text-orange-400 text-xl"></i>';
-                else rankIcon = `<span class="text-gray-400 font-black text-lg w-6 text-center">${index + 1}</span>`;
-
-                const isCurrentUser = user.email === currentSessionEmail;
-                const bgClass = isCurrentUser ? 'bg-orange-50/50' : 'bg-white';
-                const nameClass = isCurrentUser ? 'text-orange-600' : 'text-navy';
-
-                listContainer.innerHTML += `
-                    <li class="flex items-center justify-between p-4 ${bgClass} hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-5">
-                            <div class="w-8 flex justify-center shrink-0">${rankIcon}</div>
-                            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-white shadow-sm shrink-0" style="background-color: #1a365d;">
-                                ${user.name.charAt(0).toUpperCase()}
-                            </div>
-                            <div class="font-bold ${nameClass} truncate max-w-[150px] md:max-w-xs">
-                                ${user.name} ${isCurrentUser ? '<span class="text-[10px] bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full ml-1 uppercase">Bạn</span>' : ''}
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <i class="fa-solid fa-fire-flame-curved text-orange-500"></i>
-                            <span class="font-black text-gray-800 text-lg w-6 text-right">${user.streak}</span>
-                            <span class="text-xs text-gray-500 font-medium">ngày</span>
-                        </div>
-                    </li>
-                `;
-            });
-        }
-    
-
         // --- CÀI ĐẶT & TÀI LIỆU ---
         function saveSettings(event) {
             event.preventDefault();
@@ -6121,8 +5995,6 @@ async function syncStreakToCloud() {
             users[currentSessionEmail] = currentUser;
             localStorage.setItem('yaecute_users', JSON.stringify(users));
 
-            // Đã đứt chuỗi thì đẩy số 0 lên Bảng Vàng luôn, không để số cũ còn hiện.
-            if (streakWasReset) syncStreakToCloud();
 
             renderStreakUI();
         }
@@ -7092,9 +6964,7 @@ function openSubmitModal() {
                     currentUser.lastExamDate = todayStr;
                     showToast(`🔥 Tuyệt vời! Bạn đã đạt chuỗi ${currentUser.streak} ngày!`);
                     renderStreakUI(); 
-                    await syncStreakToCloud();
-                    renderStreakLeaderboard();
-                }
+                    }
 
                 // --- LƯU LỊCH SỬ LÀM BÀI ---
                 if (!currentUser.examHistory) {
