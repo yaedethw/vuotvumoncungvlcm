@@ -426,10 +426,10 @@
             } else if (data.image) {
                 mediaHTML = `<img class="tsa-lesson-image mb-5" src="${escapeHtml(data.image)}" alt="${escapeHtml(part.title)}">`;
             } else if (part.id === 'handwritten' && /\.(png|jpe?g|webp)(\?.*)?$/i.test(data.url || '')) {
-                mediaHTML = `<img class="tsa-lesson-image mb-5" src="${escapeHtml(data.url)}" alt="Bản viết tay">`;
+                mediaHTML = `<img class="tsa-lesson-image mb-5" src="${escapeHtml(resolveVlcmFile(data.url))}" alt="Bản viết tay">`;
             }
             const textHTML = data.text ? `<p class="tsa-lesson-panel-text">${escapeHtml(data.text)}</p>` : '';
-            const downloadUrl = data.url || data.image || '';
+            const downloadUrl = resolveVlcmFile(data.url || data.image || '');
             const isLocalFile = downloadUrl && !/^https?:\/\//i.test(downloadUrl);
             const fileName = isLocalFile ? downloadUrl.split('/').pop() : '';
             const linkHTML = downloadUrl && !youtube
