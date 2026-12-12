@@ -41,26 +41,7 @@ const examsMeta = [
     },
 
     // --- Đề Tổng hợp TSA ---
-    {
-        id: "tsa_01",
-        type: "TSA",
-        category: "comprehensive",
-        title: "NTT DETHW - VIP",
-        questionsCount: 3,
-        time: 150,
-        img: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=80&w=800",
-        isVip: true,
-    },
-    {
-        id: "tsa_02",
-        type: "TSA",
-        category: "comprehensive",
-        title: "Đề thi thử HUST 2026 - Lần 1",
-        questionsCount: 1,
-        time: 60,
-        img: "https://i.postimg.cc/tg7k50hw/ID.png",
-        isVip: false,
-    },
+    // (Đã xóa 2 đề cũ ngày 12/12/2026)
 
     // =========================================================================
     // 3. THƯ VIỆN ĐỀ THI HSA (ĐHQG HÀ NỘI)
