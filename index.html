@@ -842,6 +842,38 @@
         #view-home .home-course-card h4 { font-size: 17px; line-height: 1.3; margin-bottom: 5px; }
         #view-home .home-course-card p { font-size: 12.5px; line-height: 1.5; margin-bottom: 14px; }
         #view-home .home-course-link { font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 7px; }
+
+        /* Trang chủ nâng cấp: hôm nay / học tiếp / thông báo / thẻ màu */
+        #view-home .home-today-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 22px; }
+        #view-home .home-stat { position: relative; overflow: hidden; border-radius: 18px; padding: 18px; color: #ffffff; box-shadow: 0 14px 30px rgba(2,6,23,0.22); }
+        #view-home .home-stat i.watermark { position: absolute; right: -8px; bottom: -16px; font-size: 76px; opacity: 0.16; }
+        #view-home .home-stat-label { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.92; }
+        #view-home .home-stat-value { font-size: 30px; font-weight: 900; line-height: 1.15; margin-top: 4px; }
+        #view-home .home-stat-sub { font-size: 13px; font-weight: 700; opacity: 0.92; margin-top: 2px; }
+        #view-home .home-stat-fire { background: linear-gradient(135deg,#f97316,#dc2626); }
+        #view-home .home-stat-exams { background: linear-gradient(135deg,#7c3aed,#4c1d95); }
+        #view-home .home-stat-accuracy { background: linear-gradient(135deg,#059669,#065f46); }
+        #view-home .home-stat-countdown { background: linear-gradient(135deg,#2563eb,#1e3a8a); cursor: pointer; }
+        #view-home .home-continue { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; border-radius: 20px; padding: 20px 22px; margin-bottom: 22px; background: linear-gradient(120deg,#1e3a8a,#2563eb 62%,#0ea5e9); color: #ffffff; box-shadow: 0 16px 34px rgba(30,58,138,0.32); }
+        #view-home .home-continue-icon { width: 56px; height: 56px; border-radius: 16px; background-color: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+        #view-home .home-continue-btn { margin-left: auto; padding: 12px 20px; border-radius: 9999px; border: 0; background-color: #ffffff; color: #1e40af; font-weight: 900; cursor: pointer; box-shadow: 0 8px 20px rgba(2,6,23,0.22); }
+        #view-home .home-continue-btn:hover { background-color: #dbeafe; }
+        #view-home .home-announce-strip { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border-radius: 16px; padding: 14px 18px; margin-bottom: 26px; cursor: pointer; background-color: #152a4e; border: 1px solid rgba(147,197,253,0.45); color: #e2e8f0; box-shadow: 0 10px 24px rgba(2,6,23,0.18); }
+        #view-home .home-announce-strip .badge { flex-shrink: 0; padding: 5px 11px; border-radius: 9999px; background-color: #1e40af; color: #ffffff; font-size: 12px; font-weight: 900; }
+        body.theme-light #view-home .home-announce-strip { background-color: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+        #view-home .home-card { transition: transform 0.22s ease, box-shadow 0.22s ease; }
+        #view-home .home-card:hover { transform: translateY(-5px); box-shadow: 0 20px 38px rgba(2,6,23,0.24) !important; }
+        #view-home .home-card-top { position: relative; overflow: hidden; }
+        #view-home .home-card-top .watermark { position: absolute; right: -14px; bottom: -26px; font-size: 118px; opacity: 0.15; color: #ffffff; }
+        #view-home .home-card-top-tsa { background: linear-gradient(135deg,#7c3aed,#4c1d95) !important; }
+        #view-home .home-card-top-hsa { background: linear-gradient(135deg,#059669,#064e3b) !important; }
+        #view-home .home-card-top-thpt { background: linear-gradient(135deg,#2563eb,#172554) !important; }
+        #view-home .home-card-top-rt { background: linear-gradient(135deg,#f97316,#9a3412) !important; }
+        #view-home .home-card-top span.title { color: #ffffff !important; opacity: 1 !important; position: relative; z-index: 1; text-shadow: 0 3px 14px rgba(2,6,23,0.35); }
+        #view-home .home-card-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; margin-bottom: 14px; }
+        @media (max-width: 900px) { #view-home .home-today-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (max-width: 520px) { #view-home .home-today-grid { grid-template-columns: 1fr 1fr; gap: 10px; } #view-home .home-stat-value { font-size: 23px; } #view-home .home-continue-btn { margin-left: 0; width: 100%; } }
+
         /* Trao đổi / Cộng đồng trên trang chủ */
         #view-home .community-tabs {
             display: grid; grid-template-columns: 1fr 1fr; gap: 0;
@@ -2571,6 +2603,12 @@
                         </div>
                     </div>
 
+
+                    <!-- HÔM NAY CỦA EM + HỌC TIẾP + THÔNG BÁO -->
+                    <div id="home-today" class="home-today-grid"></div>
+                    <div id="home-continue"></div>
+                    <button type="button" id="home-announcement" class="home-announce-strip hidden" onclick="setHomeTab('community')"></button>
+
                     <div class="flex justify-between items-end mb-4">
                         <h3 class="home-section-title text-2xl font-extrabold text-navy">Phòng luyện dành cho học viên VLCM</h3>
                     </div>
@@ -2578,28 +2616,32 @@
                     <div class="home-card-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                         <!-- 1. Card Chuyển tới Phòng Solo TSA -->
                         <div onclick="switchView('exam-list')" class="bg-white rounded-2xl shadow-sm border-2 border-purple-200 hover:border-purple-400 overflow-hidden hover:shadow-md active:scale-95 transition-all duration-200 home-card cursor-pointer flex flex-col h-full">
-                            <div class="home-card-top h-40 bg-purple-50 flex items-center justify-center">
-                                <span class="text-4xl font-extrabold text-purple-900 opacity-80">TSA & VLCM</span>
+                            <div class="home-card-top home-card-top-tsa h-40 flex items-center justify-center">
+                                <i class="fa-solid fa-brain watermark"></i>
+                                <span class="title text-4xl font-extrabold">TSA & VLCM</span>
                             </div>
                             <div class="home-card-body p-6 flex flex-col flex-1">
                                 <span class="inline-block px-3 py-1 bg-purple-100 text-purple-800 text-[10px] font-bold rounded mb-3 w-max"><i class="fa-solid fa-laptop-file mr-1"></i> THƯ VIỆN ĐỀ</span>
                                 <h4 class="font-bold text-navy text-lg leading-tight mb-2">Luyện đề Đánh giá tư duy</h4>
-                                <p class="text-xs text-gray-500 mb-6 flex-1">Cập nhật đề thi mới nhất từ HUST</p>
+                                <p class="text-xs text-gray-500 mb-3 flex-1">Cập nhật đề thi mới nhất từ HUST</p>
+                                <span id="home-meta-tsa" class="home-card-meta text-purple-700"></span>
                                 <button class="w-full py-2.5 bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold rounded-lg transition-colors text-sm pointer-events-none">Xem danh sách đề</button>
                             </div>
                         </div>
 
                         <!-- 2. Card Chuyển tới Thư viện Đề HSA (MỚI THÊM VÀO NGAY SAU TSA) -->
                         <div onclick="switchView('exam-hsa-list')" class="bg-white rounded-2xl shadow-sm border-2 border-emerald-200 hover:border-emerald-400 overflow-hidden hover:shadow-md active:scale-95 transition-all duration-200 home-card cursor-pointer flex flex-col h-full">
-                            <div class="home-card-top h-40 bg-emerald-50 flex items-center justify-center relative overflow-hidden">
-                                <span class="text-4xl font-extrabold text-emerald-900 opacity-80 z-10">HSA - VNU</span>
+                            <div class="home-card-top home-card-top-hsa h-40 flex items-center justify-center relative overflow-hidden">
+                                <i class="fa-solid fa-graduation-cap watermark"></i>
+                                <span class="title text-4xl font-extrabold z-10">HSA - VNU</span>
                             </div>
                             <div class="home-card-body p-6 flex flex-col flex-1">
                                 <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded mb-3 w-max uppercase tracking-wider">
                                     <i class="fa-solid fa-compass-drafting mr-1"></i> ĐGNL ĐHQGHN
                                 </span>
                                 <h4 class="font-bold text-navy text-lg leading-tight mb-2">Luyện đề Đánh giá năng lực</h4>
-                                <p class="text-xs text-gray-500 mb-6 flex-1">Định lượng, Định tính & Khoa học chuẩn cấu trúc HSA</p>
+                                <p class="text-xs text-gray-500 mb-3 flex-1">Định lượng, Định tính & Khoa học chuẩn cấu trúc HSA</p>
+                                <span id="home-meta-hsa" class="home-card-meta text-emerald-700"></span>
                                 <button class="w-full py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-lg transition-colors text-sm pointer-events-none">
                                     Xem danh sách đề
                                 </button>
@@ -2608,15 +2650,17 @@
 
                         <!-- 3. Card Chuyển tới Đề thi Trường/Sở -->
                         <div onclick="switchView('exam-school-list')" class="bg-white rounded-2xl shadow-sm border-2 border-blue-200 hover:border-blue-400 overflow-hidden hover:shadow-md active:scale-95 transition-all duration-200 home-card cursor-pointer flex flex-col h-full">
-                            <div class="home-card-top h-40 bg-blue-50 flex items-center justify-center relative overflow-hidden">
-                                <span class="text-4xl font-extrabold text-blue-900 opacity-80 z-10">THPT & SỞ GD</span>
+                            <div class="home-card-top home-card-top-thpt h-40 flex items-center justify-center relative overflow-hidden">
+                                <i class="fa-solid fa-school watermark"></i>
+                                <span class="title text-4xl font-extrabold z-10">THPT & SỞ GD</span>
                             </div>
                             <div class="home-card-body p-6 flex flex-col flex-1">
                                 <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-[10px] font-bold rounded mb-3 w-max uppercase tracking-wider">
                                     <i class="fa-solid fa-school mr-1"></i> THI THỬ 2026
                                 </span>
                                 <h4 class="font-bold text-navy text-lg leading-tight mb-2">Đề thi Trường/Sở</h4>
-                                <p class="text-xs text-gray-500 mb-6 flex-1">Tổng hợp đề thi thử bám sát cấu trúc mới của Bộ GD&ĐT</p>
+                                <p class="text-xs text-gray-500 mb-3 flex-1">Tổng hợp đề thi thử bám sát cấu trúc mới của Bộ GD&ĐT</p>
+                                <span id="home-meta-thpt" class="home-card-meta text-blue-700"></span>
                                 <button class="w-full py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold rounded-lg transition-colors text-sm pointer-events-none">
                                     Xem danh sách đề
                                 </button>
@@ -2625,13 +2669,15 @@
 
                         <!-- 4. Card Chuyển tới Phòng Thực chiến Socket -->
                         <div onclick="switchView('realtime-exam')" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md active:scale-95 transition-all duration-200 home-card cursor-pointer flex flex-col h-full">
-                            <div class="home-card-top h-40 bg-orange-50 flex items-center justify-center relative overflow-hidden">
-                                <span class="text-4xl font-extrabold text-orange-900 opacity-80 z-10">Thực Chiến</span>
+                            <div class="home-card-top home-card-top-rt h-40 flex items-center justify-center relative overflow-hidden">
+                                <i class="fa-solid fa-bolt watermark"></i>
+                                <span class="title text-4xl font-extrabold z-10">Thực Chiến</span>
                             </div>
                             <div class="home-card-body p-6 flex flex-col flex-1">
                                 <span class="inline-block px-3 py-1 bg-orange-100 text-orange-800 text-[10px] font-bold rounded mb-3 w-max uppercase tracking-wider"><i class="fa-solid fa-users mr-1"></i> MULTIPLAYER</span>
                                 <h4 class="font-bold text-navy text-lg leading-tight mb-2">Phòng Thi Trực Tiếp</h4>
-                                <p class="text-xs text-gray-500 mb-6 flex-1">Thi đấu Real-time cùng bạn bè</p>
+                                <p class="text-xs text-gray-500 mb-3 flex-1">Thi đấu Real-time cùng bạn bè</p>
+                                <span id="home-meta-rt" class="home-card-meta text-orange-700"></span>
                                 <button class="w-full py-2.5 bg-orange-50 hover:bg-orange-100 text-orange-900 font-bold rounded-lg transition-colors text-sm pointer-events-none">Vào Phòng Ngay</button>
                             </div>
                         </div>
@@ -2651,6 +2697,7 @@
                                 <span class="inline-block px-2.5 py-1 bg-purple-100 text-purple-800 text-[10px] font-bold rounded mb-2 w-max uppercase tracking-wider">Khóa học TSA</span>
                                 <h4 class="font-extrabold text-navy">Đánh giá tư duy</h4>
                                 <p class="text-gray-500">Tư duy Toán học, Tư duy Khoa học và Tư duy Đọc hiểu.</p>
+                                <span id="home-meta-course-tsa" class="home-card-meta text-purple-700"></span>
                                 <span class="home-course-link text-purple-700">Vào khóa học <i class="fa-solid fa-arrow-right"></i></span>
                             </div>
                         </div>
@@ -2661,6 +2708,7 @@
                                 <span class="inline-block px-2.5 py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded mb-2 w-max uppercase tracking-wider">Khóa học HSA</span>
                                 <h4 class="font-extrabold text-navy">Đánh giá năng lực</h4>
                                 <p class="text-gray-500">Định lượng, Định tính và Khoa học theo cấu trúc HSA.</p>
+                                <span id="home-meta-course-hsa" class="home-card-meta text-emerald-700"></span>
                                 <span class="home-course-link text-emerald-700">Vào khóa học <i class="fa-solid fa-arrow-right"></i></span>
                             </div>
                         </div>
@@ -2671,6 +2719,7 @@
                                 <span class="inline-block px-2.5 py-1 bg-blue-100 text-blue-800 text-[10px] font-bold rounded mb-2 w-max uppercase tracking-wider">Khóa học THPT</span>
                                 <h4 class="font-extrabold text-navy">Ôn thi tốt nghiệp THPT</h4>
                                 <p class="text-gray-500">Toán học, Vật lí, Hóa học và Sinh học lớp 12.</p>
+                                <span id="home-meta-course-thpt" class="home-card-meta text-blue-700"></span>
                                 <span class="home-course-link text-blue-700">Vào khóa học <i class="fa-solid fa-arrow-right"></i></span>
                             </div>
                         </div>
@@ -5125,7 +5174,8 @@ function togglePracticeMenu(forceOpen = false) {
                 targetView = document.getElementById('view-home');
                 targetView.classList.add('block');
                 document.getElementById('nav-home').classList.add('active');
-                renderStreakLeaderboard(); 
+                renderStreakLeaderboard();
+                renderHomeDashboard();
             }
              else if (viewName === 'course-tsa-list') {
                 targetView = document.getElementById('view-course-tsa-list');
@@ -5224,6 +5274,113 @@ async function syncStreakToCloud() {
     }
 }
         // --- BẢNG XẾP HẠNG CHUỖI HỌC TẬP ---
+
+        // --- TRANG CHỦ: HÔM NAY / HỌC TIẾP / THÔNG BÁO / SỐ LIỆU THẺ ---
+        let homeAnnouncementLoadedAt = 0;
+        function renderHomeDashboard() {
+            const today = document.getElementById('home-today');
+            const cont = document.getElementById('home-continue');
+            if (!today || !cont) return;
+            const history = (currentUser && Array.isArray(currentUser.examHistory)) ? currentUser.examHistory : [];
+            const streak = (currentUser && currentUser.streak) || 0;
+            let totalCorrect = 0, totalQuestions = 0;
+            history.forEach(h => { totalCorrect += Number(h.correct) || 0; totalQuestions += Number(h.total) || 0; });
+            const accuracy = totalQuestions > 0 ? Math.round(totalCorrect * 100 / totalQuestions) : null;
+            let countdownValue = '—', countdownSub = 'Bấm để đặt ngày thi';
+            try {
+                const data = getCountdownData();
+                const target = getCountdownTarget(data);
+                const diffMs = target - new Date();
+                countdownSub = data.name || 'Kỳ thi mục tiêu';
+                if (diffMs > 0) {
+                    const days = Math.floor(diffMs / 86400000);
+                    const hours = Math.floor((diffMs % 86400000) / 3600000);
+                    countdownValue = days > 0 ? `Còn ${days} ngày` : `Còn ${hours} giờ`;
+                } else countdownValue = 'Hôm nay thi! 🔥';
+            } catch (e) {}
+            today.innerHTML = `
+                <div class="home-stat home-stat-fire"><i class="fa-solid fa-fire watermark"></i>
+                    <p class="home-stat-label">Chuỗi học tập</p>
+                    <p class="home-stat-value">${streak} ngày 🔥</p>
+                    <p class="home-stat-sub">${streak > 0 ? 'Giữ lửa mỗi ngày nhé!' : 'Làm 1 đề hôm nay để bắt đầu!'}</p>
+                </div>
+                <div class="home-stat home-stat-exams"><i class="fa-solid fa-file-pen watermark"></i>
+                    <p class="home-stat-label">Số đề đã làm</p>
+                    <p class="home-stat-value">${history.length} đề</p>
+                    <p class="home-stat-sub">${history.length ? 'Cố gắng thêm mỗi ngày!' : 'Chưa làm đề nào'}</p>
+                </div>
+                <div class="home-stat home-stat-accuracy"><i class="fa-solid fa-bullseye watermark"></i>
+                    <p class="home-stat-label">Độ chính xác</p>
+                    <p class="home-stat-value">${accuracy === null ? '—' : accuracy + '%'}</p>
+                    <p class="home-stat-sub">${totalQuestions ? `Đúng ${totalCorrect}/${totalQuestions} câu` : 'Làm bài để có số liệu'}</p>
+                </div>
+                <div class="home-stat home-stat-countdown" onclick="openCountdownModal()" role="button" aria-label="Đếm ngược ngày thi"><i class="fa-solid fa-hourglass-half watermark"></i>
+                    <p class="home-stat-label">Đếm ngược ngày thi</p>
+                    <p class="home-stat-value">${escapeHtml(countdownValue)}</p>
+                    <p class="home-stat-sub">${escapeHtml(countdownSub)}</p>
+                </div>`;
+            const latest = history[0];
+            if (latest) {
+                const examExists = typeof examsMeta !== 'undefined' && examsMeta.some(e => e.id === latest.examId);
+                cont.innerHTML = `<div class="home-continue">
+                    <div class="home-continue-icon"><i class="fa-solid fa-play"></i></div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-black uppercase tracking-wider text-blue-100">Học tiếp</p>
+                        <p class="text-lg font-black leading-snug">${escapeHtml(latest.examName || 'Đề thi gần nhất')}</p>
+                        <p class="text-sm font-bold text-blue-100">Lần trước: đúng ${latest.correct ?? '—'}/${latest.total ?? '—'} câu · ${escapeHtml(latest.date || '')}</p>
+                    </div>
+                    ${examExists
+                        ? `<button type="button" class="home-continue-btn" onclick="openConfirmModal('${latest.examId}')">Làm lại đề này <i class="fa-solid fa-arrow-right ml-1"></i></button>`
+                        : `<button type="button" class="home-continue-btn" onclick="openReviewFromHistory(${latest.id})">Xem lại đáp án <i class="fa-solid fa-arrow-right ml-1"></i></button>`}
+                </div>`;
+            } else {
+                cont.innerHTML = `<div class="home-continue">
+                    <div class="home-continue-icon"><i class="fa-solid fa-rocket"></i></div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-black uppercase tracking-wider text-blue-100">Bắt đầu học</p>
+                        <p class="text-lg font-black leading-snug">Chào ${escapeHtml((currentUser && currentUser.name) || 'bạn')}! Bắt đầu với khóa học TSA nhé</p>
+                        <p class="text-sm font-bold text-blue-100">Nền tảng, Tổng ôn và Luyện đề Tư duy Toán học đang chờ bạn.</p>
+                    </div>
+                    <button type="button" class="home-continue-btn" onclick="switchView('course-tsa-list')">Vào khóa học <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                </div>`;
+            }
+            // Số liệu thật trên các thẻ
+            const setMeta = (id, text) => { const el = document.getElementById(id); if (el) el.innerHTML = text; };
+            if (typeof examsMeta !== 'undefined') {
+                const count = type => examsMeta.filter(e => e.type === type).length;
+                setMeta('home-meta-tsa', `<i class="fa-solid fa-layer-group"></i> ${count('TSA')} đề luyện TSA`);
+                setMeta('home-meta-hsa', `<i class="fa-solid fa-layer-group"></i> ${count('HSA')} đề luyện HSA`);
+                setMeta('home-meta-thpt', `<i class="fa-solid fa-layer-group"></i> ${count('THPT')} đề Trường/Sở`);
+                setMeta('home-meta-course-tsa', `<i class="fa-solid fa-book-open"></i> 21 bài Nền tảng + Tổng ôn Toán`);
+                setMeta('home-meta-course-hsa', `<i class="fa-solid fa-book-open"></i> Định lượng · Định tính · Khoa học`);
+                setMeta('home-meta-course-thpt', `<i class="fa-solid fa-book-open"></i> Toán · Vật lí · Hóa học · Sinh học`);
+            }
+            setMeta('home-meta-rt', `<i class="fa-solid fa-users"></i> Tạo phòng, đấu cùng bạn bè`);
+            loadHomeAnnouncement();
+        }
+        async function loadHomeAnnouncement() {
+            const strip = document.getElementById('home-announcement');
+            if (!strip) return;
+            if (Date.now() - homeAnnouncementLoadedAt < 60000 && strip.innerHTML) return;
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/communityPosts.json`);
+                if (!res.ok) throw new Error('announcement load failed');
+                const data = await res.json();
+                const announcements = Object.values(data || {})
+                    .filter(post => post && post.type === 'announcement')
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                homeAnnouncementLoadedAt = Date.now();
+                if (!announcements.length) { strip.classList.add('hidden'); strip.innerHTML = ''; return; }
+                const latest = announcements[0];
+                strip.innerHTML = `<span class="badge">📣 Thông báo VLCM</span>
+                    <span class="flex-1 min-w-0 font-bold" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(latest.text || 'Xem thông báo mới của cô nhé!')}</span>
+                    <i class="fa-solid fa-chevron-right"></i>`;
+                strip.classList.remove('hidden');
+            } catch (e) {
+                strip.classList.add('hidden');
+            }
+        }
+
         // --- TRAO ĐỔI / CỘNG ĐỒNG VLCM ---
         const COMMUNITY_ADMIN_EMAILS = ['admin@gmail.com'];
         let communityPosts = [];
