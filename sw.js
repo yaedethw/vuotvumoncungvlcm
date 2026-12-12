@@ -1,7 +1,7 @@
 // Service Worker cho app VLCM: lưu sẵn vỏ app (trang chính, dữ liệu đề,
 // tài liệu PDF, icon) để mở nhanh và dùng được khi mạng chập chờn.
 // Chỉ cache file của chính web mình; Firebase, CDN... để mạng xử lý.
-const CACHE_NAME = 'vlcm-v48';
+const CACHE_NAME = 'vlcm-v50';
 const APP_SHELL = [
     'index.html',
     'css/vlcm.css',
@@ -23,11 +23,6 @@ const APP_SHELL = [
     'icon-192.png',
     'icon-512.png',
     'icon-maskable-512.png',
-    'de-tsa-tong-hop-40-cau.pdf',
-    'de-tsa-tong-hop-40-cau-402.pdf',
-    'de-tsa-tu-duy-toan-hoc-40-cau.pdf',
-    'bai-kiem-tra-toan-12-ham-so.pdf',
-    'bai-thi-hoa-12-chuong-5.pdf'
 ];
 
 self.addEventListener('install', (event) => {
