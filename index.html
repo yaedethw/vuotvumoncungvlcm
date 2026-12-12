@@ -4998,6 +4998,30 @@ function togglePracticeMenu(forceOpen = false) {
         }
 
         let tsaLiveMeetUrl = '';
+        let tsaLiveStartsAt = 0;
+        let tsaLiveCountdownTimer = null;
+        function tsaLiveCountdownText() {
+            if (!tsaLiveStartsAt) return '';
+            const diff = tsaLiveStartsAt - Date.now();
+            if (diff <= 0) return 'Buổi live đã bắt đầu. Vào phòng học ngay nhé!';
+            const totalSec = Math.floor(diff / 1000);
+            const days = Math.floor(totalSec / 86400);
+            const hours = Math.floor((totalSec % 86400) / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            const pad = n => String(n).padStart(2, '0');
+            return (days > 0 ? days + ' ngày ' : '') + pad(hours) + ':' + pad(mins) + ':' + pad(secs);
+        }
+        function startTsaLiveCountdown() {
+            if (tsaLiveCountdownTimer) { clearInterval(tsaLiveCountdownTimer); tsaLiveCountdownTimer = null; }
+            const tick = () => {
+                const el = document.getElementById('tsa-live-countdown');
+                if (!el) { clearInterval(tsaLiveCountdownTimer); tsaLiveCountdownTimer = null; return; }
+                el.textContent = tsaLiveCountdownText();
+            };
+            tick();
+            tsaLiveCountdownTimer = setInterval(tick, 1000);
+        }
         function normalizeMeetUrl(raw) {
             const text = String(raw || '').trim();
             const match = text.match(/meet\.google\.com\/([a-z]{3}-[a-z]{4}-[a-z]{3})/i)
@@ -5014,11 +5038,13 @@ function togglePracticeMenu(forceOpen = false) {
             setTsaCourseSubtitle('Phòng live trực tiếp ' + section.title + '.');
             container.innerHTML = `<div class="animate-view"><div class="community-empty">Đang tải phòng live...</div></div>`;
             tsaLiveMeetUrl = '';
+            tsaLiveStartsAt = 0;
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/liveRooms/${section.id}.json`);
                 if (res.ok) {
                     const data = await res.json();
                     tsaLiveMeetUrl = normalizeMeetUrl(data && data.url);
+                    tsaLiveStartsAt = Number(data && data.startsAt) || 0;
                 }
             } catch (e) { /* chưa có link hoặc chưa mở quyền Firebase */ }
             if (currentTsaCourseModuleId !== 'live' || currentTsaCourseSectionId !== section.id) return;
@@ -5036,6 +5062,8 @@ function togglePracticeMenu(forceOpen = false) {
                 <div class="mt-8 text-left rounded-2xl border border-blue-200 bg-blue-50 p-5">
                     <p class="font-black text-blue-900 mb-1"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Phần của cô giáo</p>
                     <p class="text-sm text-blue-900/80 leading-relaxed mb-4">Cô mở <strong>meet.google.com</strong> → <strong>Cuộc họp mới</strong> → <strong>Bắt đầu cuộc họp tức thì</strong>, copy link phòng (dạng meet.google.com/abc-defg-hij) rồi dán vào ô dưới, bấm <strong>Lưu link live</strong>. Học viên vào mục này sẽ thấy nút vào phòng ngay. Hết buổi, bấm <strong>Đóng phòng</strong> để ẩn nút.</p>
+                    <label class="block text-sm font-black text-blue-900 mb-1.5">Giờ bắt đầu bài học (để hiện đếm ngược cho học viên)</label>
+                    <input id="tsa-live-start-input" type="datetime-local" value="${tsaLiveStartsAt ? new Date(tsaLiveStartsAt - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ''}" class="w-full sm:w-auto px-4 py-3 rounded-xl border border-blue-200 bg-white text-sm font-bold text-slate-800 mb-3">
                     <div class="flex flex-col sm:flex-row gap-3">
                         <input id="tsa-live-meet-input" type="text" value="${escapeHtml(tsaLiveMeetUrl)}" placeholder="Dán link Google Meet vào đây..." class="flex-1 px-4 py-3 rounded-xl border border-blue-200 bg-white text-sm font-bold text-slate-800">
                         <button type="button" onclick="saveTsaLiveMeet('${section.id}')" class="px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black shadow">Lưu link live</button>
@@ -5056,6 +5084,11 @@ function togglePracticeMenu(forceOpen = false) {
                 </div>
                 <div class="rounded-3xl border border-gray-200 bg-white shadow-sm p-8 md:p-10 text-center">
                     <div class="mx-auto mb-5 w-20 h-20 rounded-full flex items-center justify-center text-3xl text-white shadow-lg" style="background:linear-gradient(135deg,#22c55e,#15803d)"><i class="fa-solid fa-video"></i></div>
+                    ${tsaLiveStartsAt ? `<div class="mb-6">
+                        <p class="text-xs font-black uppercase tracking-[0.18em] text-red-500"><i class="fa-solid fa-hourglass-half mr-1.5"></i>Đếm ngược bắt đầu bài học</p>
+                        <p id="tsa-live-countdown" class="text-4xl md:text-5xl font-black text-slate-800 tabular-nums mt-2"></p>
+                        <p class="text-sm text-gray-500 mt-2">Buổi live bắt đầu lúc <strong class="text-gray-700">${new Date(tsaLiveStartsAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' })}</strong></p>
+                    </div>` : ''}
                     ${joinHTML}
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 text-left">
                         <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4"><p class="font-black text-slate-800 text-sm"><i class="fa-solid fa-microphone-slash text-green-600 mr-1.5"></i>Tắt mic khi vào</p><p class="text-xs text-slate-500 mt-1 leading-relaxed">Chỉ bật mic khi cô mời phát biểu để lớp đỡ ồn.</p></div>
@@ -5065,19 +5098,23 @@ function togglePracticeMenu(forceOpen = false) {
                     ${adminHTML}
                 </div>
             </div>`;
+            startTsaLiveCountdown();
         }
         async function saveTsaLiveMeet(sectionId) {
             const input = document.getElementById('tsa-live-meet-input');
             const url = normalizeMeetUrl(input && input.value);
-            if (!url) { showToast('Link chưa đúng dạng Google Meet. Ví dụ đúng: meet.google.com/abc-defg-hij', 'error'); return; }
+            const startInput = document.getElementById('tsa-live-start-input');
+            const startsAt = startInput && startInput.value ? new Date(startInput.value).getTime() : 0;
+            if (!url && !startsAt) { showToast('Cô dán link Google Meet hoặc chọn giờ bắt đầu bài học nhé. Link đúng dạng: meet.google.com/abc-defg-hij', 'error'); return; }
+            if (input && input.value.trim() && !url) { showToast('Link chưa đúng dạng Google Meet. Ví dụ đúng: meet.google.com/abc-defg-hij', 'error'); return; }
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/liveRooms/${sectionId}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ url, updatedAt: Date.now(), by: (currentUser && currentUser.email) || '' })
+                    body: JSON.stringify({ url, startsAt, updatedAt: Date.now(), by: (currentUser && currentUser.email) || '' })
                 });
                 if (!res.ok) throw new Error('save live failed');
-                showToast('Đã mở phòng live. Học viên vào mục Live là thấy nút vào phòng.');
+                showToast('Đã lưu buổi live. Học viên vào mục Live là thấy đếm ngược và nút vào phòng.');
                 openTsaLive(sectionId);
             } catch (e) {
                 showToast('Chưa lưu được. Cô kiểm tra quyền Firebase cho mục liveRooms nhé.', 'error');
