@@ -844,19 +844,18 @@
         #view-home .home-course-link { font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 7px; }
 
         /* Trang chủ nâng cấp: hôm nay / học tiếp / thông báo / thẻ màu */
-        #view-home .home-today-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 22px; }
-        #view-home .home-stat { position: relative; overflow: hidden; border-radius: 18px; padding: 18px; color: #ffffff; box-shadow: 0 14px 30px rgba(2,6,23,0.22); }
-        #view-home .home-stat i.watermark { position: absolute; right: -8px; bottom: -16px; font-size: 76px; opacity: 0.16; }
-        #view-home .home-stat-label { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.92; }
-        #view-home .home-stat-value { font-size: 30px; font-weight: 900; line-height: 1.15; margin-top: 4px; }
-        #view-home .home-stat-sub { font-size: 13px; font-weight: 700; opacity: 0.92; margin-top: 2px; }
+        #view-home .home-today-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-bottom: 18px; }
+        #view-home .home-stat { position: relative; overflow: hidden; border-radius: 16px; padding: 13px 16px; color: #ffffff; box-shadow: 0 14px 30px rgba(2,6,23,0.22); }
+        #view-home .home-stat i.watermark { position: absolute; right: -6px; bottom: -14px; font-size: 56px; opacity: 0.16; }
+        #view-home .home-stat-label { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.92; }
+        #view-home .home-stat-value { font-size: 22px; font-weight: 900; line-height: 1.15; margin-top: 4px; }
+        #view-home .home-stat-sub { font-size: 12px; font-weight: 700; opacity: 0.92; margin-top: 2px; }
         #view-home .home-stat-fire { background: linear-gradient(135deg,#f97316,#dc2626); }
         #view-home .home-stat-exams { background: linear-gradient(135deg,#7c3aed,#4c1d95); }
-        #view-home .home-stat-accuracy { background: linear-gradient(135deg,#059669,#065f46); }
         #view-home .home-stat-countdown { background: linear-gradient(135deg,#2563eb,#1e3a8a); cursor: pointer; }
-        #view-home .home-continue { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; border-radius: 20px; padding: 20px 22px; margin-bottom: 22px; background: linear-gradient(120deg,#1e3a8a,#2563eb 62%,#0ea5e9); color: #ffffff; box-shadow: 0 16px 34px rgba(30,58,138,0.32); }
-        #view-home .home-continue-icon { width: 56px; height: 56px; border-radius: 16px; background-color: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
-        #view-home .home-continue-btn { margin-left: auto; padding: 12px 20px; border-radius: 9999px; border: 0; background-color: #ffffff; color: #1e40af; font-weight: 900; cursor: pointer; box-shadow: 0 8px 20px rgba(2,6,23,0.22); }
+        #view-home .home-continue { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-radius: 16px; padding: 12px 16px; margin-top: 26px; margin-bottom: 4px; background: linear-gradient(120deg,#1e3a8a,#2563eb 62%,#0ea5e9); color: #ffffff; box-shadow: 0 16px 34px rgba(30,58,138,0.32); }
+        #view-home .home-continue-icon { width: 40px; height: 40px; border-radius: 12px; background-color: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+        #view-home .home-continue-btn { margin-left: auto; padding: 8px 16px; font-size: 14px; border-radius: 9999px; border: 0; background-color: #ffffff; color: #1e40af; font-weight: 900; cursor: pointer; box-shadow: 0 8px 20px rgba(2,6,23,0.22); }
         #view-home .home-continue-btn:hover { background-color: #dbeafe; }
         #view-home .home-announce-strip { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border-radius: 16px; padding: 14px 18px; margin-bottom: 26px; cursor: pointer; background-color: #152a4e; border: 1px solid rgba(147,197,253,0.45); color: #e2e8f0; box-shadow: 0 10px 24px rgba(2,6,23,0.18); }
         #view-home .home-announce-strip .badge { flex-shrink: 0; padding: 5px 11px; border-radius: 9999px; background-color: #1e40af; color: #ffffff; font-size: 12px; font-weight: 900; }
@@ -871,8 +870,8 @@
         #view-home .home-card-top-rt { background: linear-gradient(135deg,#f97316,#9a3412) !important; }
         #view-home .home-card-top span.title { color: #ffffff !important; opacity: 1 !important; position: relative; z-index: 1; text-shadow: 0 3px 14px rgba(2,6,23,0.35); }
         #view-home .home-card-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; margin-bottom: 14px; }
-        @media (max-width: 900px) { #view-home .home-today-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-        @media (max-width: 520px) { #view-home .home-today-grid { grid-template-columns: 1fr 1fr; gap: 10px; } #view-home .home-stat-value { font-size: 23px; } #view-home .home-continue-btn { margin-left: 0; width: 100%; } }
+        @media (max-width: 900px) { #view-home .home-today-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+        @media (max-width: 520px) { #view-home .home-today-grid { grid-template-columns: 1fr; gap: 10px; } #view-home .home-stat-value { font-size: 20px; } #view-home .home-continue-btn { margin-left: 0; width: 100%; } }
 
         /* Trao đổi / Cộng đồng trên trang chủ */
         #view-home .community-tabs {
@@ -2651,7 +2650,6 @@
 
                     <!-- HÔM NAY CỦA EM + HỌC TIẾP + THÔNG BÁO -->
                     <div id="home-today" class="home-today-grid"></div>
-                    <div id="home-continue"></div>
                     <button type="button" id="home-announcement" class="home-announce-strip hidden" onclick="setHomeTab('community')"></button>
 
                     <div class="flex justify-between items-end mb-4">
@@ -2727,6 +2725,7 @@
                             </div>
                         </div>
                     </div>
+                    <div id="home-continue"></div>
                     <!-- KHÓA HỌC TRÊN TRANG CHỦ -->
                     <div class="mt-9 mb-4 flex justify-between items-end">
                         <div>
@@ -5359,9 +5358,6 @@ function togglePracticeMenu(forceOpen = false) {
             if (!today || !cont) return;
             const history = (currentUser && Array.isArray(currentUser.examHistory)) ? currentUser.examHistory : [];
             const streak = (currentUser && currentUser.streak) || 0;
-            let totalCorrect = 0, totalQuestions = 0;
-            history.forEach(h => { totalCorrect += Number(h.correct) || 0; totalQuestions += Number(h.total) || 0; });
-            const accuracy = totalQuestions > 0 ? Math.round(totalCorrect * 100 / totalQuestions) : null;
             let countdownValue = '—', countdownSub = 'Bấm để đặt ngày thi';
             try {
                 const data = getCountdownData();
@@ -5385,11 +5381,6 @@ function togglePracticeMenu(forceOpen = false) {
                     <p class="home-stat-value">${history.length} đề</p>
                     <p class="home-stat-sub">${history.length ? 'Cố gắng thêm mỗi ngày!' : 'Chưa làm đề nào'}</p>
                 </div>
-                <div class="home-stat home-stat-accuracy"><i class="fa-solid fa-bullseye watermark"></i>
-                    <p class="home-stat-label">Độ chính xác</p>
-                    <p class="home-stat-value">${accuracy === null ? '—' : accuracy + '%'}</p>
-                    <p class="home-stat-sub">${totalQuestions ? `Đúng ${totalCorrect}/${totalQuestions} câu` : 'Làm bài để có số liệu'}</p>
-                </div>
                 <div class="home-stat home-stat-countdown" onclick="openCountdownModal()" role="button" aria-label="Đếm ngược ngày thi"><i class="fa-solid fa-hourglass-half watermark"></i>
                     <p class="home-stat-label">Đếm ngược ngày thi</p>
                     <p class="home-stat-value">${escapeHtml(countdownValue)}</p>
@@ -5400,9 +5391,9 @@ function togglePracticeMenu(forceOpen = false) {
                 const examExists = typeof examsMeta !== 'undefined' && examsMeta.some(e => e.id === latest.examId);
                 cont.innerHTML = `<div class="home-continue">
                     <div class="home-continue-icon"><i class="fa-solid fa-play"></i></div>
-                    <div class="min-w-0">
-                        <p class="text-xs font-black uppercase tracking-wider text-blue-100">Học tiếp</p>
-                        <p class="text-lg font-black leading-snug">${escapeHtml(latest.examName || 'Đề thi gần nhất')}</p>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[11px] font-black uppercase tracking-wider text-blue-100">Học tiếp</p>
+                        <p class="font-black leading-snug truncate">${escapeHtml(latest.examName || 'Đề thi gần nhất')}</p>
                         <p class="text-sm font-bold text-blue-100">Lần trước: đúng ${latest.correct ?? '—'}/${latest.total ?? '—'} câu · ${escapeHtml(latest.date || '')}</p>
                     </div>
                     ${examExists
@@ -5412,9 +5403,9 @@ function togglePracticeMenu(forceOpen = false) {
             } else {
                 cont.innerHTML = `<div class="home-continue">
                     <div class="home-continue-icon"><i class="fa-solid fa-rocket"></i></div>
-                    <div class="min-w-0">
-                        <p class="text-xs font-black uppercase tracking-wider text-blue-100">Bắt đầu học</p>
-                        <p class="text-lg font-black leading-snug">Chào ${escapeHtml((currentUser && currentUser.name) || 'bạn')}! Bắt đầu với khóa học TSA nhé</p>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[11px] font-black uppercase tracking-wider text-blue-100">Bắt đầu học</p>
+                        <p class="font-black leading-snug">Chào ${escapeHtml((currentUser && currentUser.name) || 'bạn')}! Bắt đầu với khóa học TSA nhé</p>
                         <p class="text-sm font-bold text-blue-100">Nền tảng, Tổng ôn và Luyện đề Tư duy Toán học đang chờ bạn.</p>
                     </div>
                     <button type="button" class="home-continue-btn" onclick="switchView('course-tsa-list')">Vào khóa học <i class="fa-solid fa-arrow-right ml-1"></i></button>
