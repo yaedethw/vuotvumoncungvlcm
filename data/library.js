@@ -1,0 +1,42 @@
+const libraryDocs = [
+    {
+        id: "lib_tsa_401",
+        category: "TSA",
+        title: "Đề TSA Tổng hợp 40 câu – Mã 401",
+        file: "de-tsa-tong-hop-40-cau.pdf",
+        size: "295 KB",
+        code: "MÃ 401",
+    },
+    {
+        id: "lib_tsa_402",
+        category: "TSA",
+        title: "Đề TSA Tổng hợp 40 câu – Mã 402",
+        file: "de-tsa-tong-hop-40-cau-402.pdf",
+        size: "407 KB",
+        code: "MÃ 402",
+    },
+    {
+        id: "lib_tsa_301",
+        category: "TSA",
+        title: "Đề TSA Tư duy Toán học 40 câu – Mã 301",
+        file: "de-tsa-tu-duy-toan-hoc-40-cau.pdf",
+        size: "185 KB",
+        code: "MÃ 301",
+    },
+    {
+        id: "lib_thpt_toan101",
+        category: "THPT",
+        title: "Bài kiểm tra Toán 12 – Hàm số – Mã 101",
+        file: "bai-kiem-tra-toan-12-ham-so.pdf",
+        size: "247 KB",
+        code: "MÃ 101",
+    },
+    {
+        id: "lib_thpt_hoa201",
+        category: "THPT",
+        title: "Bài kiểm tra Hóa 12 chương 5 – Mã 201",
+        file: "bai-thi-hoa-12-chuong-5.pdf",
+        size: "254 KB",
+        code: "MÃ 201",
+    },
+];

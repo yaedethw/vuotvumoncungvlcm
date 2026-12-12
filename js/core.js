@@ -1,0 +1,566 @@
+        // Đăng ký Service Worker để app cài được lên điện thoại (PWA).
+        // Chỉ chạy khi mở web qua http(s); mở file trực tiếp trên máy thì bỏ qua.
+        if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
+        }
+
+        // --- CÁC BIẾN TOÀN CỤC ---
+        let currentSessionEmail = null;
+        let currentUser = null;
+        let currentExamId = null;
+        let currentExamType = 'TSA'; 
+        let userAnswers = {};
+        let markedQuestions = new Set();
+        let totalExamTime = 0;
+        let currentExamTime = 0;
+        let soloTimerInterval;
+        let lastActiveViewBeforeExam = 'exam-list';
+// Dán link Realtime Database của bạn vào đây (không có dấu / ở cuối)
+const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+        // --- GIAO DIỆN SÁNG / SANG TRỌNG + AVATAR ---
+        function normalizeAppTheme(theme) {
+            return theme === 'light' ? 'light' : 'luxury';
+        }
+        function syncThemeOptions(theme) {
+            document.querySelectorAll('[data-theme-option]').forEach(option => {
+                const isActive = option.dataset.themeOption === theme;
+                option.classList.toggle('active', isActive);
+                option.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+        }
+        function applyAppTheme(theme) {
+            const normalized = normalizeAppTheme(theme);
+            document.body.classList.toggle('theme-light', normalized === 'light');
+            document.body.classList.toggle('theme-luxury', normalized === 'luxury');
+            const themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) themeMeta.setAttribute('content', normalized === 'light' ? '#eef4fb' : '#1e3a8a');
+            syncThemeOptions(normalized);
+            return normalized;
+        }
+        function setAppTheme(theme) {
+            const normalized = applyAppTheme(theme);
+            try { localStorage.setItem('vlcm_theme', normalized); } catch (e) {}
+            if (currentUser) {
+                currentUser.theme = normalized;
+                persistCurrentUserProfile();
+            }
+            showToast(normalized === 'light' ? 'Đã chuyển sang nền sáng!' : 'Đã chuyển sang nền sang trọng!');
+        }
+        function normalizeAppFont(font) {
+            return ['be-vietnam', 'inter', 'lexend'].includes(font) ? font : 'be-vietnam';
+        }
+        function syncFontOptions(font) {
+            document.querySelectorAll('[data-font-option]').forEach(option => {
+                const isActive = option.dataset.fontOption === font;
+                option.classList.toggle('active', isActive);
+                option.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+        }
+        function applyAppFont(font) {
+            const normalized = normalizeAppFont(font);
+            document.body.dataset.font = normalized;
+            syncFontOptions(normalized);
+            return normalized;
+        }
+        function setAppFont(font) {
+            const normalized = applyAppFont(font);
+            try { localStorage.setItem('vlcm_font', normalized); } catch (e) {}
+            if (currentUser) {
+                currentUser.font = normalized;
+                persistCurrentUserProfile();
+            }
+            const labels = { 'be-vietnam': 'Be Vietnam Pro', inter: 'Inter', lexend: 'Lexend' };
+            showToast('Đã đổi font chữ sang ' + labels[normalized] + '!');
+        }
+        function renderUserAvatar() {
+            const name = (currentUser && currentUser.name) ? currentUser.name : 'Người dùng';
+            const initial = name.trim().charAt(0).toUpperCase() || 'U';
+            const avatar = currentUser && typeof currentUser.avatar === 'string' && currentUser.avatar.startsWith('data:image/')
+                ? currentUser.avatar
+                : '';
+            const headerAvatar = document.getElementById('display-user-avatar');
+            if (headerAvatar) {
+                headerAvatar.innerHTML = avatar ? `<img src="${avatar}" alt="Ảnh đại diện của ${name}">` : initial;
+            }
+            const preview = document.getElementById('profile-avatar-preview');
+            if (preview) {
+                preview.innerHTML = avatar ? `<img src="${avatar}" alt="Ảnh đại diện của ${name}">` : initial;
+            }
+            const avatarName = document.getElementById('profile-avatar-name');
+            if (avatarName) avatarName.textContent = name;
+            const avatarEmail = document.getElementById('profile-avatar-email');
+            if (avatarEmail) avatarEmail.textContent = currentSessionEmail || 'Học viên VLCM';
+            const removeBtn = document.getElementById('btn-remove-avatar');
+            if (removeBtn) removeBtn.classList.toggle('hidden', !avatar);
+            const quickPreview = document.getElementById('quick-avatar-preview');
+            if (quickPreview) quickPreview.innerHTML = avatar ? `<img src="${avatar}" alt="Ảnh đại diện của ${name}">` : initial;
+            const quickName = document.getElementById('quick-avatar-name');
+            if (quickName) quickName.textContent = name;
+            const quickEmail = document.getElementById('quick-avatar-email');
+            if (quickEmail) quickEmail.textContent = currentSessionEmail || 'Học viên VLCM';
+            const quickRemoveBtn = document.getElementById('btn-quick-remove-avatar');
+            if (quickRemoveBtn) quickRemoveBtn.classList.toggle('hidden', !avatar);
+        }
+        function openWebSettings() {
+            const dropdown = document.getElementById('profile-dropdown');
+            if (dropdown) dropdown.classList.add('hidden');
+            renderUserAvatar();
+            if (currentUser) {
+                applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
+                applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
+            }
+            const modal = document.getElementById('modal-web-settings');
+            if (modal) modal.classList.remove('hidden');
+        }
+        function closeWebSettings() {
+            const modal = document.getElementById('modal-web-settings');
+            if (modal) modal.classList.add('hidden');
+        }
+        function persistCurrentUserProfile() {
+            if (!currentUser || !currentSessionEmail) return;
+            try {
+                const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
+                users[currentSessionEmail] = currentUser;
+                localStorage.setItem('yaecute_users', JSON.stringify(users));
+            } catch (e) {}
+            if (!FIREBASE_DB_URL.includes('DAN_LINK')) {
+                const safeKey = currentSessionEmail.replace(/[.#$\[\]]/g, '_');
+                fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: currentUser.name || '',
+                        dob: currentUser.dob || '',
+                        phone: currentUser.phone || '',
+                        school: currentUser.school || '',
+                        className: currentUser.className || '',
+                        avatar: currentUser.avatar || null,
+                        theme: normalizeAppTheme(currentUser.theme),
+                        font: normalizeAppFont(currentUser.font)
+                    })
+                }).catch(() => {});
+            }
+        }
+        function toggleChangePasswordVisibility(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const showing = input.type === 'text';
+            input.type = showing ? 'password' : 'text';
+            const icon = button ? button.querySelector('i') : null;
+            if (icon) icon.className = showing ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+        }
+        async function changePassword(event) {
+            event.preventDefault();
+            if (!currentUser || !currentSessionEmail) {
+                showToast('Bạn đăng nhập lại rồi đổi mật khẩu nhé.');
+                return;
+            }
+            const currentInput = document.getElementById('change-pass-current');
+            const newInput = document.getElementById('change-pass-new');
+            const confirmInput = document.getElementById('change-pass-confirm');
+            const button = document.getElementById('btn-change-password');
+            const currentPassword = currentInput ? currentInput.value : '';
+            const newPassword = newInput ? newInput.value : '';
+            const confirmPassword = confirmInput ? confirmInput.value : '';
+            if (!currentUser.password || currentPassword !== currentUser.password) {
+                showToast('Mật khẩu hiện tại chưa đúng, bạn kiểm tra lại nhé.');
+                if (currentInput) currentInput.focus();
+                return;
+            }
+            if (newPassword.length < 6) {
+                showToast('Mật khẩu mới cần từ 6 ký tự trở lên nhé.');
+                if (newInput) newInput.focus();
+                return;
+            }
+            if (newPassword !== confirmPassword) {
+                showToast('Hai lần nhập mật khẩu mới chưa giống nhau.');
+                if (confirmInput) confirmInput.focus();
+                return;
+            }
+            if (newPassword === currentPassword) {
+                showToast('Mật khẩu mới đang trùng mật khẩu hiện tại.');
+                if (newInput) newInput.focus();
+                return;
+            }
+            if (button) {
+                button.disabled = true;
+                button.classList.add('opacity-60', 'cursor-not-allowed');
+            }
+            try {
+                if (!FIREBASE_DB_URL.includes('DAN_LINK')) {
+                    const safeKey = currentSessionEmail.replace(/[.#$\[\]]/g, '_');
+                    const response = await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ password: newPassword })
+                    });
+                    if (!response.ok) throw new Error('firebase');
+                }
+                currentUser.password = newPassword;
+                try {
+                    const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
+                    users[currentSessionEmail] = currentUser;
+                    localStorage.setItem('yaecute_users', JSON.stringify(users));
+                } catch (e) {}
+                if (currentInput) currentInput.value = '';
+                if (newInput) newInput.value = '';
+                if (confirmInput) confirmInput.value = '';
+                showToast('Đã đổi mật khẩu thành công!');
+            } catch (e) {
+                showToast('Chưa đổi được mật khẩu, bạn kiểm tra mạng rồi thử lại nhé.');
+            } finally {
+                if (button) {
+                    button.disabled = false;
+                    button.classList.remove('opacity-60', 'cursor-not-allowed');
+                }
+            }
+        }
+        function handleAvatarUpload(event) {
+            const input = event.target;
+            const file = input.files && input.files[0];
+            if (!file) return;
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                showToast('Bạn chọn ảnh JPG, PNG hoặc WebP nhé.');
+                input.value = '';
+                return;
+            }
+            if (file.size > 8 * 1024 * 1024) {
+                showToast('Ảnh hơi lớn, bạn chọn ảnh dưới 8 MB nhé.');
+                input.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const size = 256;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    const cropSize = Math.min(img.naturalWidth, img.naturalHeight);
+                    const sx = (img.naturalWidth - cropSize) / 2;
+                    const sy = (img.naturalHeight - cropSize) / 2;
+                    ctx.drawImage(img, sx, sy, cropSize, cropSize, 0, 0, size, size);
+                    if (!currentUser) return;
+                    currentUser.avatar = canvas.toDataURL('image/jpeg', 0.85);
+                    renderUserAvatar();
+                    persistCurrentUserProfile();
+                    if (typeof syncRtMyAvatar === 'function') syncRtMyAvatar();
+                    showToast('Đã cập nhật ảnh đại diện!');
+                    input.value = '';
+                };
+                img.onerror = () => { showToast('Không đọc được ảnh này, bạn thử ảnh khác nhé.'); input.value = ''; };
+                img.src = reader.result;
+            };
+            reader.onerror = () => { showToast('Không đọc được ảnh này, bạn thử ảnh khác nhé.'); input.value = ''; };
+            reader.readAsDataURL(file);
+        }
+        function removeAvatar() {
+            if (!currentUser) return;
+            delete currentUser.avatar;
+            renderUserAvatar();
+            persistCurrentUserProfile();
+            if (typeof syncRtMyAvatar === 'function') syncRtMyAvatar();
+            showToast('Đã xóa ảnh đại diện!');
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            let savedTheme = 'luxury';
+            let savedFont = 'be-vietnam';
+            try {
+                savedTheme = localStorage.getItem('vlcm_theme') || 'luxury';
+                savedFont = localStorage.getItem('vlcm_font') || 'be-vietnam';
+            } catch (e) {}
+            applyAppTheme(savedTheme);
+            applyAppFont(savedFont);
+        });
+
+        // --- TỰ ĐỘNG TẮT MÀN HÌNH INTRO PHƯỢNG HOÀNG SAU 2.5 GIÂY ---
+        // --- TỰ ĐỘNG TẮT MÀN HÌNH INTRO VLCM SAU 2.8 GIÂY ---
+        function skipIntro() {
+            const intro = document.getElementById('vlcm-intro');
+            if (intro && !intro.classList.contains('fade-out')) {
+                intro.classList.add('fade-out');
+                // Intro vừa mở ra thì 2 bên màn đăng nhập trượt nhẹ vào
+                const authView = document.getElementById('view-auth');
+                if (authView) authView.classList.add('auth-show');
+                setTimeout(() => intro.remove(), 600);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(skipIntro, 2800);
+        });
+
+        // --- HÀM CHẠY HIỆU ỨNG LOGO GHÉP MẢNH ---
+        function playLogoBounce(callback) {
+            const overlay = document.getElementById('logo-bounce-overlay');
+            overlay.classList.add('active');
+            setTimeout(() => {
+                overlay.classList.remove('active');
+                if (typeof callback === 'function') callback();
+            }, 2700);
+        }
+
+        // --- ĐÓNG / MỞ SIDEBAR TRÊN ĐIỆN THOẠI ---
+        // --- ĐÓNG / MỞ SIDEBAR TRÊN CẢ MÁY TÍNH VÀ ĐIỆN THOẠI ---
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('main-sidebar');
+            const backdrop = document.getElementById('mobile-sidebar-backdrop');
+            if (!sidebar) return;
+
+            if (window.innerWidth >= 768) {
+                // Máy tính: thu gọn / mở rộng mượt và tự nhớ trạng thái
+                const isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+                localStorage.setItem('vlcm_sidebar_collapsed', isCollapsed ? '1' : '0');
+            } else {
+                // Điện thoại: bật / tắt ngăn kéo như cũ
+                if (sidebar.classList.contains('hidden')) {
+                    sidebar.classList.remove('hidden');
+                    sidebar.classList.add('flex');
+                    backdrop.classList.remove('hidden');
+                } else {
+                    sidebar.classList.add('hidden');
+                    sidebar.classList.remove('flex');
+                    backdrop.classList.add('hidden');
+                }
+            }
+        }
+
+        // Tự động khôi phục trạng thái đóng/mở sidebar lần truy cập trước
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('vlcm_sidebar_collapsed') === '1') {
+                document.getElementById('main-sidebar')?.classList.add('sidebar-collapsed');
+            }
+        });
+
+        // --- HÀM RENDER THẺ ĐỀ THI DÙNG CHUNG (CÓ NGÔI SAO ĐÁNH DẤU ĐÃ LÀM) ---
+        function buildExamCardHTML(exam) {
+            const isTSA = exam.type === 'TSA';
+            const isHSA = exam.type === 'HSA';
+            const isUrlImg = exam.img && (exam.img.startsWith('http://') || exam.img.startsWith('https://') || exam.img.startsWith('data:'));
+            const isStarred = currentUser && Array.isArray(currentUser.starredExams) && currentUser.starredExams.includes(exam.id);
+            
+            const coverBgClass = isTSA ? 'bg-purple-100' : (isHSA ? 'bg-emerald-100' : 'bg-blue-100');
+            const iconColorClass = isTSA ? 'text-purple-300' : (isHSA ? 'text-emerald-300' : 'text-blue-300');
+            const btnBgClass = isTSA ? 'bg-purple-600 hover:bg-purple-700' : (isHSA ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-600 hover:bg-blue-700');
+            const qIconBgClass = isTSA ? 'bg-purple-50 text-purple-600' : (isHSA ? 'bg-emerald-50 text-emerald-600' : 'bg-blue-50 text-blue-500');
+            const actualCount = (allExamsData[exam.id] && allExamsData[exam.id].length > 0) ? allExamsData[exam.id].length : exam.questionsCount;
+
+            const mediaHTML = isUrlImg
+                ? `<img src="${exam.img}" class="w-full h-full object-cover" alt="Cover" onerror="this.onerror=null;this.src='https://via.placeholder.com/400x200?text=YAECUTE+EXAM';">`
+                : `<i class="fa-solid ${exam.img || 'fa-file-signature'} text-6xl ${iconColorClass}"></i>`;
+
+            const starBtnClass = isStarred
+                ? 'bg-amber-50 border-amber-300 text-amber-400'
+                : 'bg-white/90 border-gray-200 text-gray-400 hover:text-amber-400';
+            const starIconClass = isStarred ? 'fa-solid fa-star' : 'fa-regular fa-star';
+
+            return `
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 hover:border-blue-300 overflow-hidden flex flex-col hover:shadow-md transition">
+                    <div class="relative h-48 ${coverBgClass} flex items-center justify-center overflow-hidden">
+                        ${mediaHTML}
+                        <button type="button"
+                                onclick="toggleExamStar(event, '${exam.id}')"
+                                data-star-exam="${exam.id}"
+                                title="${isStarred ? 'Đã làm xong (nhấn để bỏ đánh dấu)' : 'Nhấn để đánh dấu đã làm đề này'}"
+                                class="absolute top-3 left-3 w-8 h-8 rounded-full border shadow-sm flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer z-10 ${starBtnClass}">
+                            <i class="${starIconClass} text-sm"></i>
+                        </button>
+                        ${exam.isVip ? '<div class="absolute top-3 right-3 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow"><i class="fa-solid fa-crown"></i> VIP</div>' : ''}
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 mt-2 leading-snug">${exam.title}</h3>
+                        <div class="flex gap-4 mb-6 text-sm text-gray-600 mt-auto">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full ${qIconBgClass} flex items-center justify-center"><i class="fa-regular fa-circle-question"></i></div>
+                                <div><span class="block text-[10px] text-gray-400 uppercase">Câu hỏi</span><span class="font-bold">${actualCount} câu</span></div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-green-50 flex items-center justify-center text-green-500"><i class="fa-regular fa-clock"></i></div>
+                                <div><span class="block text-[10px] text-gray-400 uppercase">Thời gian</span><span class="font-bold">${exam.time} phút</span></div>
+                            </div>
+                        </div>
+                        ${exam.isVip && !isVipUnlocked()
+                            ? `<button onclick="openVipCodeModal('${exam.id}')" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-lg transition-colors text-sm"><i class="fa-solid fa-lock"></i> Nhập mã để mở khóa</button>`
+                            : `<button onclick="openConfirmModal('${exam.id}')" class="w-full ${btnBgClass} text-white font-bold py-2.5 rounded-lg transition-colors text-sm">Bắt đầu thi</button>`}
+                    </div>
+                </div>`;
+        }
+
+        // --- HÀM BẬT / TẮT NGÔI SAO ĐÁNH DẤU ĐÃ LÀM ĐỀ ---
+        function toggleExamStar(event, examId) {
+            event.stopPropagation();
+            if (!currentUser || !currentSessionEmail) return;
+
+            if (!Array.isArray(currentUser.starredExams)) {
+                currentUser.starredExams = [];
+            }
+
+            const idx = currentUser.starredExams.indexOf(examId);
+            const isNowStarred = idx === -1;
+
+            if (isNowStarred) {
+                currentUser.starredExams.push(examId);
+                showToast("⭐ Đã đánh dấu hoàn thành đề này!");
+            } else {
+                currentUser.starredExams.splice(idx, 1);
+                showToast("Đã bỏ đánh dấu đề này.");
+            }
+
+            const users = JSON.parse(localStorage.getItem('yaecute_users')) || {};
+            users[currentSessionEmail] = currentUser;
+            localStorage.setItem('yaecute_users', JSON.stringify(users));
+
+            document.querySelectorAll(`[data-star-exam="${examId}"]`).forEach(btn => {
+                const icon = btn.querySelector('i');
+                if (isNowStarred) {
+                    btn.classList.remove('bg-white/90', 'border-gray-200', 'text-gray-400', 'hover:text-amber-400');
+                    btn.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-400');
+                    icon.className = 'fa-solid fa-star text-sm';
+                    btn.title = 'Đã làm xong (nhấn để bỏ đánh dấu)';
+                } else {
+                    btn.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-400');
+                    btn.classList.add('bg-white/90', 'border-gray-200', 'text-gray-400', 'hover:text-amber-400');
+                    icon.className = 'fa-regular fa-star text-sm';
+                    btn.title = 'Nhấn để đánh dấu đã làm đề này';
+                }
+            });
+        }
+
+        // --- HÀM LỌC VÀ RENDER ĐỀ THI TSA ---
+        function filterTSA(category) {
+            document.querySelectorAll('.tsa-tab').forEach(tab => {
+                tab.classList.remove('bg-purple-50', 'text-purple-700');
+                tab.classList.add('text-gray-500', 'hover:bg-gray-50');
+            });
+            const activeTab = document.getElementById(`tab-tsa-${category}`);
+            if(activeTab) {
+                activeTab.classList.remove('text-gray-500', 'hover:bg-gray-50');
+                activeTab.classList.add('bg-purple-50', 'text-purple-700');
+            }
+
+            const tsaContainer = document.getElementById('tsa-exam-container');
+            tsaContainer.innerHTML = '';
+            
+            const filteredExams = examsMeta.filter(exam => exam.type === 'TSA' && exam.category === category);
+
+            if (filteredExams.length === 0) {
+                tsaContainer.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500 bg-white rounded-2xl border border-gray-100 font-semibold shadow-sm">Chưa có đề thi nào trong mục này.</div>`;
+                return;
+            }
+
+            filteredExams.forEach(exam => {
+                tsaContainer.innerHTML += buildExamCardHTML(exam);
+            });
+        }
+
+        // --- HÀM LỌC VÀ RENDER ĐỀ THI HSA (MỚI) ---
+        function filterHSA(category) {
+            document.querySelectorAll('.hsa-tab').forEach(tab => {
+                tab.classList.remove('bg-emerald-50', 'text-emerald-700');
+                tab.classList.add('text-gray-500', 'hover:bg-gray-50');
+            });
+            const activeTab = document.getElementById(`tab-hsa-${category}`);
+            if (activeTab) {
+                activeTab.classList.remove('text-gray-500', 'hover:bg-gray-50');
+                activeTab.classList.add('bg-emerald-50', 'text-emerald-700');
+            }
+
+            const hsaContainer = document.getElementById('hsa-exam-container');
+            if (!hsaContainer) return;
+            hsaContainer.innerHTML = '';
+            
+            const filteredExams = examsMeta.filter(exam => exam.type === 'HSA' && exam.category === category);
+
+            if (filteredExams.length === 0) {
+                hsaContainer.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500 bg-white rounded-2xl border border-gray-100 font-semibold shadow-sm">Chưa có đề thi HSA nào trong mục này.</div>`;
+                return;
+            }
+
+            filteredExams.forEach(exam => {
+                hsaContainer.innerHTML += buildExamCardHTML(exam);
+            });
+        }
+
+        // --- HÀM LỌC VÀ RENDER 4 MÔN THPT ---
+        function filterTHPT(subject) {
+            document.querySelectorAll('.thpt-tab').forEach(tab => {
+                tab.classList.remove('bg-blue-50', 'text-blue-700');
+                tab.classList.add('text-gray-500', 'hover:bg-gray-50');
+            });
+            const activeTab = document.getElementById(`tab-${subject}`);
+            if(activeTab) {
+                activeTab.classList.remove('text-gray-500', 'hover:bg-gray-50');
+                activeTab.classList.add('bg-blue-50', 'text-blue-700');
+            }
+
+            const thptContainer = document.getElementById('thpt-exam-container');
+            thptContainer.innerHTML = '';
+            const filteredExams = examsMeta.filter(exam => exam.type === 'THPT' && exam.subject === subject);
+
+            if (filteredExams.length === 0) {
+                thptContainer.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500 bg-white rounded-2xl border border-gray-100 font-semibold shadow-sm">Chưa có đề thi nào trong mục này.</div>`;
+                return;
+            }
+
+            filteredExams.forEach(exam => {
+                thptContainer.innerHTML += buildExamCardHTML(exam);
+            });
+        }
+
+        // --- HÀM TÌM KIẾM ĐỀ THI TRÊN HEADER ---
+        function handleSearchExam(keyword) {
+            const q = keyword.trim().toLowerCase();
+            if (!q) {
+                clearSearch();
+                return;
+            }
+
+            const views = ['view-home', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-realtime-exam', 'view-documents', 'view-settings', 'view-history'];
+            views.forEach(v => {
+                const el = document.getElementById(v);
+                if (el) { el.classList.add('hidden'); el.classList.remove('block', 'flex'); }
+            });
+
+            const searchView = document.getElementById('view-search-results');
+            searchView.classList.remove('hidden');
+            searchView.classList.add('block');
+
+            const matched = examsMeta.filter(e => 
+                e.title.toLowerCase().includes(q) || 
+                e.type.toLowerCase().includes(q) || 
+                (e.subject && e.subject.toLowerCase().includes(q))
+            );
+
+            document.getElementById('search-Summary-text').innerText = `Tìm thấy ${matched.length} đề thi khớp với từ khóa "${keyword}"`;
+            const container = document.getElementById('search-exam-container');
+            container.innerHTML = '';
+
+            if (matched.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500 bg-white rounded-2xl border border-gray-100 font-semibold shadow-sm">Không tìm thấy đề thi nào phù hợp.</div>`;
+                return;
+            }
+
+            matched.forEach(exam => {
+                container.innerHTML += buildExamCardHTML(exam);
+            });
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('global-search-input');
+            if (input) input.value = '';
+            document.getElementById('view-search-results').classList.add('hidden');
+            switchView('home');
+        }
+
+        // --- HÀM TỰ ĐỘNG SINH UI DANH SÁCH ĐỀ THI ---
+        function renderExamLists() {
+            filterTSA('math');
+            filterHSA('math');
+            filterTHPT('math');
+        }
+

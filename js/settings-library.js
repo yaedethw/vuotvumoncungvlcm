@@ -1,0 +1,191 @@
+        // --- CÀI ĐẶT & TÀI LIỆU ---
+        function saveSettings(event) {
+            event.preventDefault();
+            currentUser.name = document.getElementById('profile-name').value;
+            currentUser.dob = document.getElementById('profile-dob').value;
+            currentUser.phone = document.getElementById('profile-phone').value;
+            currentUser.school = document.getElementById('profile-school').value;
+            currentUser.className = document.getElementById('profile-class').value;
+
+            persistCurrentUserProfile();
+            document.getElementById('display-user-name').textContent = currentUser.name;
+            renderUserAvatar();
+            showToast("Đã lưu cài đặt!");
+        }
+
+        // --- THƯ VIỆN TÀI LIỆU PDF ---
+        let activeDocCategory = 'all';
+
+        function getAllDocs() {
+            const lib = (typeof libraryDocs !== 'undefined' ? libraryDocs : []).map(d => ({ ...d, link: d.file, builtin: true, downloads: getDocDownloads(d.id) }));
+            const mine = (currentUser.documents || []).map(d => ({ ...d, builtin: false, downloads: d.downloads || 0 }));
+            return lib.concat(mine);
+        }
+        function getDocDownloads(id) {
+            try { const m = JSON.parse(localStorage.getItem('vlcm_doc_downloads') || '{}'); return m[id] || 0; } catch (e) { return 0; }
+        }
+        function setDocDownloads(id, n) {
+            try { const m = JSON.parse(localStorage.getItem('vlcm_doc_downloads') || '{}'); m[id] = n; localStorage.setItem('vlcm_doc_downloads', JSON.stringify(m)); } catch (e) {}
+        }
+        function setDocCategory(cat) {
+            activeDocCategory = cat;
+            document.querySelectorAll('#doc-categories .doc-cat').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+            renderDocs();
+        }
+        function normText(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+        function renderDocs() {
+            const grid = document.getElementById('doc-grid');
+            const empty = document.getElementById('doc-empty');
+            if (!grid) return;
+            const searchEl = document.getElementById('doc-search');
+            const q = normText(searchEl ? searchEl.value : '');
+            const all = getAllDocs();
+            const countFor = c => c === 'all' ? all.length : all.filter(d => (d.category || '') === c).length;
+            ['all', 'TSA', 'HSA', 'THPT'].forEach(c => {
+                const el = document.getElementById('doc-count-' + c);
+                if (el) el.textContent = countFor(c);
+            });
+            const list = all.filter(d => (activeDocCategory === 'all' || (d.category || '') === activeDocCategory) && (!q || normText(d.title).includes(q)));
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                if (empty) empty.classList.remove('hidden');
+                return;
+            }
+            if (empty) empty.classList.add('hidden');
+            grid.innerHTML = list.map(doc => {
+                const coverCls = doc.category === 'TSA' ? 'doc-cover-tsa' : doc.category === 'HSA' ? 'doc-cover-hsa' : doc.category === 'THPT' ? 'doc-cover-thpt' : 'doc-cover-note';
+                const code = doc.code || (doc.category ? doc.category : 'GHI CHÚ');
+                const size = doc.size ? `<span>${doc.size}</span>` : '';
+                const date = doc.date ? `<span>${doc.date}</span>` : '';
+                const safeLink = (doc.link || '').replace(/'/g, '%27');
+                const linkBtn = doc.link
+                    ? `<button type="button" onclick="downloadDoc('${doc.id}', '${safeLink}')" class="mt-4 w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg transition-colors text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-download"></i> Tải xuống</button>`
+                    : '';
+                const delBtn = doc.builtin ? '' : `<button type="button" onclick="deleteDocument(${doc.id})" title="Xóa tài liệu" class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-black/30 hover:bg-red-600 text-white flex items-center justify-center transition-colors"><i class="fa-regular fa-trash-can text-sm"></i></button>`;
+                return `
+                <div class="doc-card rounded-2xl overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
+                    <div class="relative h-40 ${coverCls} flex items-center justify-center overflow-hidden shrink-0">
+                        ${delBtn}
+                        <span class="text-white font-black text-2xl tracking-wide opacity-90 px-4 text-center">${code}</span>
+                        <span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-extrabold px-2 py-1 rounded">PDF</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <h3 class="doc-title font-bold text-sm leading-snug">${doc.title}</h3>
+                        <div class="doc-meta flex flex-wrap items-center gap-x-3 gap-y-1 text-xs mt-2">
+                            <span><i class="fa-solid fa-download"></i> <span id="dl-${doc.id}">${doc.downloads}</span> lượt tải</span>
+                            ${size}
+                            ${date}
+                        </div>
+                        ${linkBtn}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function downloadDoc(id, link) {
+            const isBuiltin = (typeof libraryDocs !== 'undefined' ? libraryDocs : []).some(d => d.id === id);
+            if (isBuiltin) {
+                const n = getDocDownloads(id) + 1;
+                setDocDownloads(id, n);
+                const el = document.getElementById('dl-' + id);
+                if (el) el.textContent = n;
+            } else {
+                const doc = (currentUser.documents || []).find(d => String(d.id) === String(id));
+                if (doc) {
+                    doc.downloads = (doc.downloads || 0) + 1;
+                    let users = JSON.parse(localStorage.getItem('yaecute_users'));
+                    users[currentSessionEmail] = currentUser;
+                    localStorage.setItem('yaecute_users', JSON.stringify(users));
+                    const el = document.getElementById('dl-' + id);
+                    if (el) el.textContent = doc.downloads;
+                }
+            }
+            window.open(link, '_blank');
+        }
+
+        function addDocument(event) {
+            event.preventDefault();
+            const title = document.getElementById('doc-title').value.trim();
+            const category = document.getElementById('doc-category').value;
+            const link = document.getElementById('doc-link').value.trim();
+            const size = document.getElementById('doc-size').value.trim();
+            if (!currentUser.documents) currentUser.documents = [];
+            currentUser.documents.unshift({ id: Date.now(), title: title, category: category, link: link, size: size, date: new Date().toLocaleDateString('vi-VN'), downloads: 0 });
+            let users = JSON.parse(localStorage.getItem('yaecute_users'));
+            users[currentSessionEmail] = currentUser;
+            localStorage.setItem('yaecute_users', JSON.stringify(users));
+            event.target.reset();
+            renderDocs();
+            showToast("Thêm tài liệu thành công!");
+        }
+
+        function deleteDocument(docId) {
+            currentUser.documents = currentUser.documents.filter(d => d.id !== docId);
+            let users = JSON.parse(localStorage.getItem('yaecute_users'));
+            users[currentSessionEmail] = currentUser;
+            localStorage.setItem('yaecute_users', JSON.stringify(users));
+            renderDocs();
+        }
+
+        function loadDocuments() {
+            renderDocs();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-success');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
+
+        // --- LOGIC CHUỖI HỌC TẬP ---
+        function checkAndUpdateStreakOnLogin() {
+            if (!currentUser) return;
+
+            let streakWasReset = false;
+
+            if (typeof currentUser.streak === 'undefined') currentUser.streak = 0;
+            if (typeof currentUser.lastExamDate === 'undefined') currentUser.lastExamDate = null;
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0); 
+
+            if (currentUser.lastExamDate) {
+                const lastDate = new Date(currentUser.lastExamDate);
+                lastDate.setHours(0, 0, 0, 0);
+                
+                const diffTime = Math.abs(today - lastDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                if (diffDays > 1 && currentUser.streak > 0) {
+                    currentUser.streak = 0;
+                    streakWasReset = true;
+                }
+            }
+
+            let users = JSON.parse(localStorage.getItem('yaecute_users'));
+            users[currentSessionEmail] = currentUser;
+            localStorage.setItem('yaecute_users', JSON.stringify(users));
+
+
+            renderStreakUI();
+        }
+
+        function renderStreakUI() {
+            const streakCountEl = document.getElementById('streak-days-count');
+            const streakIcon = document.getElementById('streak-icon');
+            
+            if(streakCountEl && currentUser) {
+                streakCountEl.innerText = currentUser.streak || 0;
+                
+                if (currentUser.streak > 0) {
+                    streakIcon.classList.remove('text-gray-400');
+                    streakIcon.classList.add('text-orange-500', 'animate-pulse'); 
+                } else {
+                    streakIcon.classList.remove('text-orange-500', 'animate-pulse');
+                    streakIcon.classList.add('text-gray-400');
+                }
+            }
+        }
+

@@ -1,0 +1,431 @@
+        // --- HỆ THỐNG ĐĂNG NHẬP ---
+        // Chạy lại hiệu ứng mờ + trượt nhẹ cho một phần tử (dùng khi đổi tab/form)
+        function replayAnim(el) {
+            if (!el) return;
+            el.classList.remove('animate-view');
+            void el.offsetWidth;
+            el.classList.add('animate-view');
+        }
+
+        let authSwapTimer = null;
+        function switchAuth(mode) {
+            const formLogin = document.getElementById('form-login');
+            const formRegister = document.getElementById('form-register');
+            const title = document.getElementById('auth-title');
+            const welcome = document.getElementById('auth-welcome-title');
+            const panel = document.getElementById('auth-form-panel');
+
+            const doSwap = () => {
+                if (mode === 'login') {
+                    formLogin.classList.replace('hidden', 'block');
+                    formRegister.classList.replace('block', 'hidden');
+                    if (title) title.textContent = 'ĐĂNG NHẬP';
+                    if (welcome) welcome.textContent = 'CHÀO MỪNG QUAY LẠI';
+                } else {
+                    formRegister.classList.replace('hidden', 'block');
+                    formLogin.classList.replace('block', 'hidden');
+                    if (title) title.textContent = 'ĐĂNG KÝ';
+                    if (welcome) welcome.textContent = 'CHÀO MỪNG ĐẾN VỚI VLCM';
+                }
+                replayAnim(welcome);
+            };
+
+            // Không có panel thì đổi ngay như cũ; có panel thì trượt 2 nhịp:
+            // form cũ trượt ra trái, rồi form mới trượt vào từ phải.
+            if (!panel) { doSwap(); return; }
+            if (authSwapTimer) clearTimeout(authSwapTimer);
+            panel.classList.remove('auth-slide-in');
+            panel.classList.add('auth-slide-out');
+            authSwapTimer = setTimeout(() => {
+                doSwap();
+                panel.classList.remove('auth-slide-out');
+                panel.classList.add('auth-slide-in');
+                authSwapTimer = null;
+            }, 180);
+        }
+
+        function toggleAuthPassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            const icon = btn ? btn.querySelector('i') : null;
+            if (icon) icon.className = show ? 'fa-regular fa-eye-slash text-gray-400' : 'fa-regular fa-eye text-gray-400';
+        }
+
+        // --- QUÊN MẬT KHẨU: GỬI MÃ VỀ EMAIL (EMAILJS) ---
+        // Cô điền 3 giá trị này sau khi tạo tài khoản ở emailjs.com:
+        //   1. SERVICE_ID: Email Services -> Gmail -> Service ID
+        //   2. TEMPLATE_ID: Email Templates -> Template ID
+        //   3. PUBLIC_KEY: Account -> API Keys -> Public Key
+        // Mẫu email (Template) cần có: To Email = {{to_email}}, nội dung có {{to_name}} và {{code}}.
+        const EMAILJS_SERVICE_ID = "service_1qg7igp";
+        const EMAILJS_TEMPLATE_ID = "template_0b65a0f";
+        const EMAILJS_PUBLIC_KEY = "Jvb7Zd2tz33ei71jy";
+        const EMAILJS_CONFIGURED = EMAILJS_SERVICE_ID !== "YOUR_EMAILJS_SERVICE_ID"
+            && EMAILJS_TEMPLATE_ID !== "YOUR_EMAILJS_TEMPLATE_ID"
+            && EMAILJS_PUBLIC_KEY !== "YOUR_EMAILJS_PUBLIC_KEY";
+
+        let fpEmail = '';
+
+        function forgotAuthPassword() {
+            // Mở hộp thoại quên mật khẩu (3 bước: email -> mã -> mật khẩu mới)
+            fpEmail = '';
+            ['fp-step-1', 'fp-step-2', 'fp-step-3', 'fp-step-done'].forEach((id, i) => {
+                document.getElementById(id).classList.toggle('hidden', i !== 0);
+            });
+            ['fp-error-1', 'fp-error-2', 'fp-error-3'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            const em = document.getElementById('fp-email');
+            if (em) em.value = (document.getElementById('login-email').value || '').trim();
+            const code = document.getElementById('fp-code');
+            if (code) code.value = '';
+            const np = document.getElementById('fp-new-password');
+            if (np) np.value = '';
+            const cp = document.getElementById('fp-confirm-password');
+            if (cp) cp.value = '';
+            const modal = document.getElementById('modal-forgot-password');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeForgotPasswordModal(goLogin) {
+            const modal = document.getElementById('modal-forgot-password');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (goLogin) {
+                switchAuth('login');
+                const em = document.getElementById('login-email');
+                if (em && fpEmail) em.value = fpEmail;
+            }
+        }
+        function fpShowError(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+        function fpSafeKey(email) { return email.replace(/[.#$\[\]]/g, '_'); }
+
+        async function fpFindUser(email) {
+            const safeKey = fpSafeKey(email);
+            const existingUsers = JSON.parse(localStorage.getItem('yaecute_users')) || {};
+            if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`);
+                    const cloudUser = await res.json();
+                    if (cloudUser) return cloudUser;
+                } catch (e) {}
+            }
+            return existingUsers[email] || null;
+        }
+
+        async function sendForgotPasswordCode(isResend) {
+            const emailInput = document.getElementById('fp-email');
+            const email = (isResend ? fpEmail : (emailInput.value || '').trim());
+            const errId = isResend ? 'fp-error-2' : 'fp-error-1';
+            if (!email || !email.includes('@')) { fpShowError(errId, 'Bạn nhập đúng email đã đăng ký nhé.'); return; }
+            if (!EMAILJS_CONFIGURED) {
+                fpShowError(errId, 'Chức năng gửi mã đang chờ cô cài đặt, bạn nhắn cho cô để được cấp lại mật khẩu nhé.');
+                return;
+            }
+            const user = await fpFindUser(email);
+            if (!user) { fpShowError(errId, 'Email này chưa đăng ký tài khoản.'); return; }
+            const code = String(Math.floor(100000 + Math.random() * 900000));
+            const record = { code: code, expiresAt: Date.now() + 10 * 60 * 1000 };
+            try { localStorage.setItem('vlcm_reset_' + fpSafeKey(email), JSON.stringify(record)); } catch (e) {}
+            try {
+                await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                    to_email: email,
+                    to_name: user.name || email,
+                    code: code
+                }, { publicKey: EMAILJS_PUBLIC_KEY });
+            } catch (e) {
+                console.error('Lỗi gửi email:', e);
+                const detail = (e && (e.text || e.message)) ? ' (Lỗi: ' + (e.text || e.message) + ')' : '';
+                fpShowError(errId, 'Không gửi được email, bạn kiểm tra lại mạng rồi thử lại nhé.' + detail);
+                return;
+            }
+            fpEmail = email;
+            document.getElementById('fp-error-1').classList.add('hidden');
+            document.getElementById('fp-sent-to').textContent = email;
+            document.getElementById('fp-step-1').classList.add('hidden');
+            document.getElementById('fp-step-2').classList.remove('hidden');
+            showToast('Đã gửi mã về email của bạn!');
+        }
+
+        function verifyForgotPasswordCode() {
+            const input = (document.getElementById('fp-code').value || '').trim();
+            let record = null;
+            try { record = JSON.parse(localStorage.getItem('vlcm_reset_' + fpSafeKey(fpEmail)) || 'null'); } catch (e) {}
+            if (!record) { fpShowError('fp-error-2', 'Chưa có mã nào được gửi, bạn bấm "Gửi lại mã" nhé.'); return; }
+            if (Date.now() > record.expiresAt) { fpShowError('fp-error-2', 'Mã đã hết hạn (10 phút), bạn bấm "Gửi lại mã" để lấy mã mới nhé.'); return; }
+            if (input !== record.code) { fpShowError('fp-error-2', 'Mã chưa đúng, bạn kiểm tra lại email nhé.'); return; }
+            document.getElementById('fp-error-2').classList.add('hidden');
+            document.getElementById('fp-step-2').classList.add('hidden');
+            document.getElementById('fp-step-3').classList.remove('hidden');
+        }
+
+        async function resetForgotPassword() {
+            const np = document.getElementById('fp-new-password').value;
+            const cp = document.getElementById('fp-confirm-password').value;
+            if (!np || np.length < 3) { fpShowError('fp-error-3', 'Mật khẩu mới ít nhất 3 ký tự nhé.'); return; }
+            if (np !== cp) { fpShowError('fp-error-3', 'Hai ô mật khẩu chưa giống nhau.'); return; }
+            const user = await fpFindUser(fpEmail);
+            if (!user) { fpShowError('fp-error-3', 'Không tìm thấy tài khoản, bạn thử lại từ đầu nhé.'); return; }
+            user.password = np;
+            const safeKey = fpSafeKey(fpEmail);
+            const existingUsers = JSON.parse(localStorage.getItem('yaecute_users')) || {};
+            existingUsers[fpEmail] = user;
+            localStorage.setItem('yaecute_users', JSON.stringify(existingUsers));
+            try { localStorage.removeItem('vlcm_reset_' + safeKey); } catch (e) {}
+            if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                try {
+                    await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(user)
+                    });
+                } catch (e) { console.error('Lỗi lưu mật khẩu mới:', e); }
+            }
+            document.getElementById('fp-step-3').classList.add('hidden');
+            document.getElementById('fp-step-done').classList.remove('hidden');
+        }
+
+        // Ghi nhớ đăng nhập: điền sẵn email đã lưu
+        try {
+            const savedEmail = localStorage.getItem('vlcm_remember_email');
+            if (savedEmail) {
+                const em = document.getElementById('login-email');
+                const cb = document.getElementById('auth-remember');
+                if (em) em.value = savedEmail;
+                if (cb) cb.checked = true;
+            }
+        } catch (e) {}
+
+        
+        async function performRegister(event) {
+            event.preventDefault();
+            setAuthLoading('btn-register-submit', true, 'Đang đăng ký...', 'Đăng ký');
+            const email = document.getElementById('reg-email').value.trim();
+            const safeKey = email.replace(/[.#$\[\]]/g, '_');
+            const existingUsers = JSON.parse(localStorage.getItem('yaecute_users')) || {};
+
+            // Kiểm tra tài khoản đã tồn tại trên Firebase chưa
+            let cloudUser = null;
+            if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`);
+                    cloudUser = await res.json();
+                } catch (e) {
+                    console.error("Lỗi kiểm tra tài khoản:", e);
+                }
+            }
+
+            if (cloudUser || existingUsers[email]) {
+                setAuthLoading('btn-register-submit', false, '', 'Đăng ký');
+                alert("Email này đã được đăng ký!");
+                return;
+            }
+
+            const newUser = {
+                name: document.getElementById('reg-name').value.trim(),
+                password: document.getElementById('reg-password').value,
+                documents: [], dob: '', phone: '', school: '', className: '', examHistory: [],
+                avatar: '', theme: normalizeAppTheme(localStorage.getItem('vlcm_theme')), font: normalizeAppFont(localStorage.getItem('vlcm_font')),
+                streak: 0,
+                lastExamDate: null
+            };
+
+            // Lưu lên máy và đẩy lên Firebase
+            existingUsers[email] = newUser;
+            localStorage.setItem('yaecute_users', JSON.stringify(existingUsers));
+
+            if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                try {
+                    await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(newUser)
+                    });
+                } catch (e) {
+                    console.error("Lỗi lưu tài khoản lên Firebase:", e);
+                }
+            }
+
+            setAuthLoading('btn-register-submit', false, '', 'Đăng ký');
+            alert("Đăng ký thành công! Vui lòng đăng nhập.");
+            switchAuth('login');
+            document.getElementById('login-email').value = email;
+        }
+
+
+        function checkCapsLock(event, elementId) {
+            const el = document.getElementById(elementId);
+            if (!el || !event.getModifierState) return;
+            el.classList.toggle('show', !!event.getModifierState('CapsLock'));
+        }
+        function updatePasswordStrength(value) {
+            const fill = document.getElementById('reg-strength-fill');
+            const text = document.getElementById('reg-strength-text');
+            if (!fill || !text) return;
+            let score = 0;
+            if (value.length >= 6) score++;
+            if (value.length >= 10) score++;
+            if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score++;
+            if (/\d/.test(value)) score++;
+            if (/[^A-Za-z0-9]/.test(value)) score++;
+            const levels = [
+                { width: '8%', color: '#dc2626', label: 'Mật khẩu còn yếu, bạn thêm ký tự nhé.' },
+                { width: '28%', color: '#f97316', label: 'Mật khẩu hơi yếu.' },
+                { width: '50%', color: '#f59e0b', label: 'Mật khẩu tạm ổn.' },
+                { width: '72%', color: '#65a30d', label: 'Mật khẩu khá mạnh.' },
+                { width: '88%', color: '#16a34a', label: 'Mật khẩu mạnh.' },
+                { width: '100%', color: '#15803d', label: 'Mật khẩu rất mạnh!' }
+            ];
+            const level = levels[value ? score : 0];
+            fill.style.width = value ? level.width : '0';
+            fill.style.backgroundColor = level.color;
+            text.textContent = value ? level.label : 'Mật khẩu từ 6 ký tự, thêm số và chữ hoa sẽ mạnh hơn.';
+        }
+        function setAuthLoading(buttonId, loading, loadingText, normalText) {
+            const button = document.getElementById(buttonId);
+            if (!button) return;
+            button.disabled = !!loading;
+            button.innerHTML = loading
+                ? `<i class="fa-solid fa-circle-notch fa-spin mr-2"></i>${loadingText}`
+                : normalText;
+        }
+
+        async function performLogin(event) {
+            event.preventDefault();
+            setAuthLoading('btn-login-submit', true, 'Đang đăng nhập...', 'Đăng nhập');
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const safeKey = email.replace(/[.#$\[\]]/g, '_');
+            const existingUsers = JSON.parse(localStorage.getItem('yaecute_users')) || {};
+
+            if (email === 'admin@gmail.com' && !existingUsers['admin@gmail.com']) {
+                existingUsers['admin@gmail.com'] = { 
+                    name: 'Admin VIP', password: '123', documents: [], dob: '2008-01-01', phone: '0987654321', school: 'HUST', className: '12A1', examHistory: [], streak: 1, lastExamDate: null
+                };
+                localStorage.setItem('yaecute_users', JSON.stringify(existingUsers));
+            }
+
+            // 1. Thử tải tài khoản từ Firebase về trước
+            let userData = null;
+            if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                try {
+                    const res = await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`);
+                    const cloudUser = await res.json();
+                    if (cloudUser) {
+                        userData = cloudUser;
+                        existingUsers[email] = cloudUser;
+                        localStorage.setItem('yaecute_users', JSON.stringify(existingUsers));
+                    }
+                } catch (e) {
+                    console.error("Lỗi tải tài khoản từ Firebase:", e);
+                }
+            }
+
+            // 2. Nếu chưa có trên Firebase (tài khoản cũ tạo trên máy tính) thì lấy từ máy và tự đồng bộ lên Firebase
+            if (!userData && existingUsers[email]) {
+                userData = existingUsers[email];
+                if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                    fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(userData)
+                    }).catch(() => {});
+                }
+            }
+
+            if (userData && userData.password === password) {
+                document.getElementById('login-error').classList.add('hidden');
+                try {
+                    const rememberBox = document.getElementById('auth-remember');
+                    if (rememberBox && rememberBox.checked) localStorage.setItem('vlcm_remember_email', email);
+                    else localStorage.removeItem('vlcm_remember_email');
+                } catch (e) {}
+                currentSessionEmail = email;
+                currentUser = userData;
+                if (!currentUser.examHistory) currentUser.examHistory = []; 
+                
+                checkAndUpdateStreakOnLogin();
+                updateVipBadge();
+
+                document.getElementById('display-user-name').textContent = currentUser.name;
+                applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
+                applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
+                renderUserAvatar();
+                
+                // Mờ dần màn đăng nhập rồi mới ẩn, màn chính mờ dần hiện ra
+                const authView = document.getElementById('view-auth');
+                const appView = document.getElementById('app-container');
+                authView.style.opacity = '0';
+                appView.classList.replace('hidden', 'flex');
+                appView.style.opacity = '0';
+                void appView.offsetWidth;
+                appView.style.opacity = '1';
+                renderExamLists();
+                // Đợi màn chính hiện rõ rồi mới trượt màn trang chủ vào,
+                // không thì hiệu ứng trượt bị màn mờ che mất.
+                setTimeout(() => {
+                    authView.classList.add('hidden');
+                    authView.style.opacity = '';
+                    appView.style.opacity = '';
+                    switchView('home');
+                    renderExamCountdown();
+                    maybeShowExamDayLuckModal();
+                }, 450);
+            } else {
+                setAuthLoading('btn-login-submit', false, '', 'Đăng nhập');
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+        function logoutUser(event) {
+            event.preventDefault();
+            setAuthLoading('btn-login-submit', false, '', 'Đăng nhập');
+            currentSessionEmail = null;
+            // Mờ dần màn chính rồi mới ẩn, màn đăng nhập mờ dần hiện ra
+            const authView = document.getElementById('view-auth');
+            const appView = document.getElementById('app-container');
+            appView.style.opacity = '0';
+            authView.classList.remove('hidden');
+            authView.style.opacity = '0';
+            void authView.offsetWidth;
+            authView.style.opacity = '1';
+            setTimeout(() => {
+                appView.classList.replace('flex', 'hidden');
+                appView.style.opacity = '';
+                authView.style.opacity = '';
+            }, 450);
+        }
+
+        function toggleDropdown() {
+            document.getElementById('profile-dropdown').classList.toggle('hidden');
+        }
+function togglePracticeMenu(forceOpen = false) {
+            const submenu = document.getElementById('practice-submenu');
+            const arrow = document.getElementById('practice-menu-arrow');
+            if (!submenu || !arrow) return;
+
+            if (forceOpen) {
+                submenu.classList.remove('hidden');
+                arrow.classList.add('rotate-180');
+            } else {
+                const isHidden = submenu.classList.toggle('hidden');
+                arrow.classList.toggle('rotate-180', !isHidden);
+            }
+        }
+        function toggleCoursesMenu(forceOpen = false) {
+            const submenu = document.getElementById('courses-submenu');
+            const arrow = document.getElementById('courses-menu-arrow');
+            if (!submenu || !arrow) return;
+
+            if (forceOpen) {
+                submenu.classList.remove('hidden');
+                arrow.classList.add('rotate-180');
+            } else {
+                const isHidden = submenu.classList.toggle('hidden');
+                arrow.classList.toggle('rotate-180', !isHidden);
+            }
+        }
+
