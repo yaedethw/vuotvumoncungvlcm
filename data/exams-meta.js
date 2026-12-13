@@ -82,6 +82,17 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: false,
     },
+    {
+        id: "thpt_thanhhoa_01",
+        type: "THPT",
+        subject: "math",
+        category: "math",
+        title: "Khảo sát Toán 12 lần 2 - Sở GD&ĐT Thanh Hóa 2025-2026 (Mã đề 1102)",
+        questionsCount: 22,
+        time: 90,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
 ];
 
 // --- DỮ LIỆU CÂU HỎI CHI TIẾT TỪNG ĐỀ ---
