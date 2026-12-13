@@ -1448,6 +1448,10 @@
                     <div id="exam-passage-content"></div>
                 </div>
             </section>
+            <!-- Thanh kéo chỉnh độ rộng văn bản / câu hỏi trong giới hạn, văn bản không biến mất -->
+            <div id="exam-passage-resizer" class="exam-passage-resizer hidden" tabindex="0" role="separator" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="65" aria-valuenow="52" aria-label="Kéo sang trái hoặc phải để chỉnh độ rộng văn bản và câu hỏi trong giới hạn" title="Kéo sang trái/phải để chỉnh độ rộng văn bản và câu hỏi. Nhấp 2 lần để về mặc định.">
+                <span class="exam-passage-resizer-grip"><i class="fa-solid fa-left-right"></i></span>
+            </div>
             <!-- Câu hỏi bên phải (đề khác: chiếm toàn bộ chiều rộng) -->
             <section id="exam-questions-panel" class="exam-questions-panel" aria-label="Câu hỏi">
                 <div class="exam-panel-header exam-questions-header">
@@ -1957,7 +1961,7 @@
     </div>
 
     <script src="data/exams-meta.js"></script>
-    <script src="data/exams-questions.js?v=80"></script>
+    <script src="data/exams-questions.js?v=81"></script>
     <script src="data/courses.js"></script>
     <script src="data/library.js"></script>
     <script src="js/core.js"></script>
