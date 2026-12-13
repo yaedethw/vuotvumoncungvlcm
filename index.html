@@ -1464,7 +1464,7 @@
         </div>
         <!-- Menu điền đáp án góc dưới bên phải: bật/tắt được, dùng cho mọi phòng luyện -->
         <div id="exam-answer-menu" class="exam-answer-menu">
-            <div id="exam-answer-panel" class="exam-answer-panel hidden" role="dialog" aria-label="Menu trả lời câu hỏi và nộp bài">
+            <div id="exam-answer-panel" class="exam-answer-panel" role="dialog" aria-hidden="true" aria-label="Menu trả lời câu hỏi và nộp bài">
                 <div class="exam-answer-panel-header">
                     <h3><i class="fa-solid fa-list-ol"></i> Danh sách câu hỏi</h3>
                     <button type="button" onclick="toggleExamAnswerMenu(false)" aria-label="Đóng menu đáp án" title="Đóng menu">
@@ -1479,7 +1479,7 @@
                     <span><i class="exam-legend-dot is-complete"></i> Đã trả lời đủ</span>
                     <span><i class="exam-legend-dot question-legend-marked"></i> Đánh dấu làm sau</span>
                 </div>
-                <p class="exam-answer-hint">Bấm số câu để nhảy tới câu đó. Nhấp 2 lần vào ô số để đánh dấu hoặc bỏ đánh dấu làm sau.</p>
+                <p class="exam-answer-hint">Bấm số câu để nhảy tới câu đó, menu vẫn mở. Bấm nút Đáp án lần nữa hoặc dấu X để đóng menu. Nhấp 2 lần vào ô số để đánh dấu làm sau.</p>
                 <div class="exam-answer-grid-wrap custom-scrollbar">
                     <div class="exam-answer-grid" id="question-grid"></div>
                 </div>
@@ -1693,7 +1693,7 @@
                 <button onclick="closeResultAndGoHome()" class="flex-1 py-3.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition-colors">
                     Trở về thư viện
                 </button>
-                <button onclick="openReviewExam()" class="flex-1 py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl shadow-lg transition-colors">
+                <button onclick="openReviewExam()" class="result-review-btn flex-1 py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl shadow-lg transition-colors">
                     Xem đáp án chi tiết
                 </button>
             </div>
@@ -1957,7 +1957,7 @@
     </div>
 
     <script src="data/exams-meta.js"></script>
-    <script src="data/exams-questions.js?v=79"></script>
+    <script src="data/exams-questions.js?v=80"></script>
     <script src="data/courses.js"></script>
     <script src="data/library.js"></script>
     <script src="js/core.js"></script>
