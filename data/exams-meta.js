@@ -104,6 +104,17 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: false,
     },
+    {
+        id: "thpt_nq_1201",
+        type: "THPT",
+        subject: "math",
+        category: "math",
+        title: "Thi thử TN THPT 2026 Toán - Ngô Quyền TP.HCM (Mã 1201)",
+        questionsCount: 22,
+        time: 90,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
 ];
 
 // --- DỮ LIỆU CÂU HỎI CHI TIẾT TỪNG ĐỀ ---
