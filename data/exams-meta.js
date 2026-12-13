@@ -93,6 +93,17 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: false,
     },
+    {
+        id: "thpt_lhp_01",
+        type: "THPT",
+        subject: "math",
+        category: "math",
+        title: "Thi thử TN THPT 2026 Toán - Chuyên Lê Hồng Phong TP.HCM (Mã đề 0101)",
+        questionsCount: 22,
+        time: 90,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
 ];
 
 // --- DỮ LIỆU CÂU HỎI CHI TIẾT TỪNG ĐỀ ---
