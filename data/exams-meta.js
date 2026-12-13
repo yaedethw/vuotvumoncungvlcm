@@ -137,6 +137,17 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: false,
     },
+    {
+        id: "thpt_hy_01",
+        type: "THPT",
+        subject: "chemistry",
+        category: "chemistry",
+        title: "Thi thử TN THPT Hóa học - Hưng Nhân, Hưng Yên lần 1",
+        questionsCount: 28,
+        time: 50,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
 ];
 
 // --- DỮ LIỆU CÂU HỎI CHI TIẾT TỪNG ĐỀ ---
