@@ -115,6 +115,17 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: false,
     },
+    {
+        id: "thpt_hn_01",
+        type: "THPT",
+        subject: "math",
+        category: "math",
+        title: "Khảo sát chất lượng Toán 12 - Sở GD&ĐT Hà Nội 2025-2026 (Mã đề 1307)",
+        questionsCount: 22,
+        time: 90,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
 ];
 
 // --- DỮ LIỆU CÂU HỎI CHI TIẾT TỪNG ĐỀ ---
