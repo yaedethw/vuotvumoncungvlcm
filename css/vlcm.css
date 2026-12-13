@@ -18,10 +18,11 @@
         .text-navy { color: #1a365d; }
         .text-custom-red { color: #c51624; }
         .bg-custom-red { background-color: #c51624; }
-        /* Màu xanh dương cho bảng kết quả bài thi TSA/THPT (thương hiệu VLCM) */
+        /* Bảng kết quả: THPT xanh dương, TSA đỏ như cũ, HSA xanh lá */
         .bg-vlcm-blue { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
         .text-vlcm-blue { color: #1d4ed8; }
-        /* Màu xanh lá cho bảng kết quả HSA (để khác hẳn bảng xanh dương TSA/THPT) */
+        .bg-vlcm-red { background: linear-gradient(135deg, #991b1c, #c51624); }
+        .text-vlcm-red { color: #c51624; }
         .bg-hsa-green { background-color: #15803d; }
         .text-hsa-green { color: #15803d; }
         .border-hsa-green { border-color: #bbf7d0; }
@@ -1969,7 +1970,7 @@
         .history-badge-tsa { background-color: rgba(124, 58, 237, 0.26); color: #c4b5fd; }
         .history-row-title { color: #f8fafc; font-weight: 800; line-height: 1.3; }
         .history-row-meta { color: #94a3b8; font-size: 12px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
-        .history-score { color: #f87171; font-size: 22px; font-weight: 900; line-height: 1; white-space: nowrap; }
+        .history-score { color: #60a5fa; font-size: 22px; font-weight: 900; line-height: 1; white-space: nowrap; }
         .history-score-unit { color: #94a3b8; font-size: 12px; font-weight: 700; margin-left: 3px; }
         .history-correct { color: #4ade80; font-size: 12px; font-weight: 800; margin-top: 4px; white-space: nowrap; }
         .history-empty {
@@ -1987,7 +1988,7 @@
         body.theme-light .history-badge-tsa { background-color: #ede9fe; color: #6d28d9; }
         body.theme-light .history-row-title { color: #1a365d; }
         body.theme-light .history-row-meta { color: #64748b; }
-        body.theme-light .history-score { color: #dc2626; }
+        body.theme-light .history-score { color: #1d4ed8; }
         body.theme-light .history-score-unit { color: #64748b; }
         body.theme-light .history-correct { color: #16a34a; }
         body.theme-light .history-empty { border-color: #cbd5e1; color: #64748b; background-color: #f8fafc; }
@@ -2127,11 +2128,14 @@ body.theme-luxury .reading-passage .reading-intro{color:#fcd34d}
 }
 .exam-question-item { scroll-margin-top: 16px; }
 
-/* Menu điền đáp án: nút nổi + bảng bật/tắt ở góc dưới bên phải */
+/* Menu điền đáp án: nút nổi + bảng trượt vào từ bên phải ở góc dưới bên phải.
+   Bấm số câu menu vẫn mở; chỉ bấm nút menu lần nữa / dấu X mới trượt ra đóng. */
 .exam-answer-menu {
     position: absolute; right: 18px; bottom: 18px; z-index: 60;
     display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+    pointer-events: none;
 }
+.exam-answer-menu .exam-answer-toggle { pointer-events: auto; }
 .exam-answer-toggle {
     display: inline-flex; align-items: center; gap: 9px;
     background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #ffffff;
@@ -2153,11 +2157,14 @@ body.theme-luxury .reading-passage .reading-intro{color:#fcd34d}
     border: 1px solid #dbe3ee; border-radius: 20px;
     box-shadow: 0 24px 60px rgba(15, 23, 42, 0.30);
     padding: 18px; display: flex; flex-direction: column; overflow: hidden;
-    animation: examAnswerMenuIn 0.18s ease;
+    transform: translateX(calc(100% + 28px)); opacity: 0;
+    visibility: hidden; pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
 }
-@keyframes examAnswerMenuIn {
-    from { opacity: 0; transform: translateY(10px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+.exam-answer-panel.is-open {
+    transform: translateX(0); opacity: 1;
+    visibility: visible; pointer-events: auto;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s;
 }
 .exam-answer-panel-header {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px;
@@ -2209,4 +2216,32 @@ body.theme-luxury .reading-passage .reading-intro{color:#fcd34d}
     .exam-answer-panel { width: min(348px, calc(100vw - 24px)); max-height: min(74vh, calc(100dvh - 104px)); }
     .exam-answer-toggle { font-size: 15px; padding: 12px 17px; }
 }
-#exam-passage-panel.hidden, .exam-answer-panel.hidden { display: none !important; }
+#exam-passage-panel.hidden { display: none !important; }
+
+/* ===== Bảng kết quả: TSA đỏ như cũ, THPT xanh dương, HSA xanh lá ===== */
+#view-exam-result #result-banner-tsa.bg-vlcm-blue,
+#view-exam-result #result-score-box.bg-vlcm-blue,
+#view-exam-result #result-parts-list .bg-vlcm-blue {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb) !important;
+    color: #ffffff !important;
+}
+#view-exam-result #result-banner-tsa.bg-vlcm-red,
+#view-exam-result #result-score-box.bg-vlcm-red,
+#view-exam-result #result-parts-list .bg-vlcm-red {
+    background: linear-gradient(135deg, #991b1c, #c51624) !important;
+    color: #ffffff !important;
+}
+#view-exam-result #result-banner-tsa-sub.text-vlcm-blue { color: #1d4ed8 !important; }
+#view-exam-result #result-banner-tsa-sub.text-vlcm-red { color: #c51624 !important; }
+#view-exam-result.result-theme-thpt #result-paper { border-color: #bfdbfe !important; }
+#view-exam-result.result-theme-tsa #result-paper { border-color: #fecaca !important; }
+#view-exam-result.result-theme-tsa .result-review-btn { background-color: #b91c1c !important; }
+#view-exam-result.result-theme-tsa .result-review-btn:hover { background-color: #991b1c !important; }
+#view-exam-result #result-score-box.bg-hsa-green { background-color: #15803d !important; color: #ffffff !important; }
+/* Điểm trong lịch sử theo màu kỳ thi: TSA đỏ, THPT xanh dương, HSA xanh lá */
+.history-score.history-score-tsa { color: #f87171; }
+.history-score.history-score-thpt { color: #60a5fa; }
+.history-score.history-score-hsa { color: #4ade80; }
+body.theme-light .history-score.history-score-tsa { color: #dc2626; }
+body.theme-light .history-score.history-score-thpt { color: #1d4ed8; }
+body.theme-light .history-score.history-score-hsa { color: #15803d; }
