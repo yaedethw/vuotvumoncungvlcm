@@ -70,7 +70,18 @@ const examsMeta = [
     // =========================================================================
     // 4. ĐỀ THI THỬ THPT & SỞ GIÁO DỤC
     // =========================================================================
-    // (Đã xóa toàn bộ đề cũ, chờ thay mới)
+    // --- Toán THPT (đề trường / sở) ---
+    {
+        id: "thpt_nk_011",
+        type: "THPT",
+        subject: "math",
+        category: "math",
+        title: "KSCL định kỳ Toán 12 - Nguyễn Khuyến TP.HCM (Mã 011)",
+        questionsCount: 22,
+        time: 90,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
 ];
 
 // --- DỮ LIỆU CÂU HỎI CHI TIẾT TỪNG ĐỀ ---
