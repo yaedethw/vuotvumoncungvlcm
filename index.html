@@ -1427,51 +1427,72 @@
 
     <!-- ================= 4. PHÒNG THI SOLO ================= -->
     <div id="view-active-exam" class="hidden fixed inset-0 bg-[#f8f9fa] z-50 flex flex-col">
-        <header class="bg-white h-16 border-b border-gray-200 flex items-center justify-between px-6 shrink-0 shadow-sm z-20">
-            <div class="flex items-center gap-3">
+        <header class="bg-white h-16 border-b border-gray-200 flex items-center justify-between gap-3 px-4 md:px-6 shrink-0 shadow-sm z-20">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
                 <img src="https://i.postimg.cc/Qd9TqDh7/vlcm.png" alt="Logo" class="h-10 object-contain">
                 <h1 class="text-base md:text-xl font-bold text-gray-900 truncate max-w-md md:max-w-2xl" id="active-exam-title">...</h1>
             </div>
-            <button onclick="submitExam()" class="md:hidden px-4 py-1.5 bg-[#b91c1c] text-white text-sm font-bold rounded-lg shrink-0">Nộp bài</button>
+            <div class="exam-header-timer shrink-0" title="Thời gian còn lại">
+                <i class="fa-regular fa-clock"></i>
+                <span id="countdown-timer">00:00:00</span>
+            </div>
         </header>
-        <div id="exam-split-layout" class="flex-1 flex flex-col md:flex-row overflow-hidden p-4 md:p-6 gap-6 relative">
-            <div class="flex-1 min-w-0 bg-white rounded-xl shadow-sm border border-gray-200 overflow-y-auto relative flex flex-col">
-                <div class="watermark-bg" id="watermark-container"></div>
-                <div id="exam-content-container" class="p-6 md:p-8 relative z-10 flex-1">
-                    <!-- HTML danh sách câu hỏi -->
+        <div id="exam-split-layout" class="exam-layout">
+            <!-- Đọc hiểu / Khoa học TSA: văn bản, ngữ liệu bên trái -->
+            <section id="exam-passage-panel" class="exam-passage-panel hidden" aria-label="Văn bản, ngữ liệu">
+                <div class="exam-panel-header">
+                    <span><i class="fa-solid fa-book-open"></i> Văn bản / Ngữ liệu</span>
+                    <span id="exam-passage-range" class="exam-passage-range"></span>
                 </div>
-            </div>
-            <div class="exam-layout-resizer" data-resizer-for="exam-side-panel" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Kéo sang trái hoặc phải để chỉnh độ rộng nội dung và danh sách câu hỏi" title="Kéo sang trái/phải để chỉnh độ rộng. Nhấp 2 lần để về mặc định.">
-                <span class="exam-layout-resizer-grip"><i class="fa-solid fa-left-right"></i></span>
-            </div>
-            <div id="exam-side-panel" class="exam-side-panel w-full md:w-80 flex flex-col gap-6 shrink-0 max-h-60 md:max-h-full md:h-full">
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
-                    <h3 class="font-bold text-gray-800 border-b border-gray-100 pb-3 mb-4 hidden md:block">Thông tin thí sinh</h3>
-                    <div class="hidden md:flex items-center gap-2 mb-4 text-gray-700">
-                        Họ tên: <span class="font-bold text-black" id="exam-student-name">...</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-gray-600 text-sm">Thời gian còn lại</span>
-                        <span class="text-2xl font-black text-gray-900 font-mono tracking-wider" id="countdown-timer">00:00:00</span>
-                    </div>
+                <div id="exam-passage-scroll" class="exam-passage-scroll custom-scrollbar">
+                    <div id="exam-passage-content"></div>
                 </div>
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 flex-1 hidden md:flex flex-col overflow-hidden">
-                    <h3 class="font-bold text-gray-800 text-sm text-center mb-3">Danh sách câu hỏi</h3>
-                    <div class="flex flex-wrap justify-center gap-x-3 gap-y-2 text-[10px] text-gray-500 mb-2">
-                        <div class="flex items-center gap-1"><div class="w-3 h-3 bg-gray-100 border border-gray-300 rounded-full"></div> Chưa làm</div>
-                        <div class="flex items-center gap-1"><div class="w-3 h-3 bg-yellow-400 border border-yellow-500 rounded-full"></div> Đang làm dở</div>
-                        <div class="flex items-center gap-1"><div class="w-3 h-3 bg-red-600 rounded-full"></div> Đã trả lời đủ</div>
-                        <div class="flex items-center gap-1"><div class="question-legend-marked w-3 h-3 bg-gray-100 border border-gray-300 rounded-full"></div> Đánh dấu làm sau</div>
-                    </div>
-                    <p class="text-[11px] text-center text-gray-500 mb-4">Nhấp 2 lần vào ô số câu để đánh dấu hoặc bỏ đánh dấu làm sau.</p>
-                    <div class="flex-1 overflow-y-auto pr-2 custom-scrollbar">
-                        <div class="grid grid-cols-5 gap-3" id="question-grid"></div>
-                    </div>
-                    <div class="pt-4 mt-4 border-t border-gray-100">
-                        <button onclick="submitExam()" class="w-full bg-[#b91c1c] hover:bg-red-800 text-white font-bold py-2.5 rounded-lg transition-colors">Nộp bài</button>
+            </section>
+            <!-- Câu hỏi bên phải (đề khác: chiếm toàn bộ chiều rộng) -->
+            <section id="exam-questions-panel" class="exam-questions-panel" aria-label="Câu hỏi">
+                <div class="exam-panel-header exam-questions-header">
+                    <span><i class="fa-solid fa-list-check"></i> Câu hỏi</span>
+                    <span id="exam-questions-hint" class="exam-questions-hint"></span>
+                </div>
+                <div id="exam-questions-scroll" class="exam-questions-scroll custom-scrollbar">
+                    <div class="watermark-bg" id="watermark-container"></div>
+                    <div id="exam-content-container" class="relative z-10">
+                        <!-- HTML danh sách câu hỏi -->
                     </div>
                 </div>
+            </section>
+        </div>
+        <!-- Menu điền đáp án góc dưới bên phải: bật/tắt được, dùng cho mọi phòng luyện -->
+        <div id="exam-answer-menu" class="exam-answer-menu">
+            <div id="exam-answer-panel" class="exam-answer-panel hidden" role="dialog" aria-label="Menu trả lời câu hỏi và nộp bài">
+                <div class="exam-answer-panel-header">
+                    <h3><i class="fa-solid fa-list-ol"></i> Danh sách câu hỏi</h3>
+                    <button type="button" onclick="toggleExamAnswerMenu(false)" aria-label="Đóng menu đáp án" title="Đóng menu">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="exam-answer-student">Họ tên: <span id="exam-student-name">...</span></div>
+                <div id="exam-answer-progress" class="exam-answer-progress">Đã trả lời đủ 0/0 câu</div>
+                <div class="exam-answer-legend">
+                    <span><i class="exam-legend-dot is-unanswered"></i> Chưa làm</span>
+                    <span><i class="exam-legend-dot is-partial"></i> Đang làm dở</span>
+                    <span><i class="exam-legend-dot is-complete"></i> Đã trả lời đủ</span>
+                    <span><i class="exam-legend-dot question-legend-marked"></i> Đánh dấu làm sau</span>
+                </div>
+                <p class="exam-answer-hint">Bấm số câu để nhảy tới câu đó. Nhấp 2 lần vào ô số để đánh dấu hoặc bỏ đánh dấu làm sau.</p>
+                <div class="exam-answer-grid-wrap custom-scrollbar">
+                    <div class="exam-answer-grid" id="question-grid"></div>
+                </div>
+                <button type="button" onclick="toggleExamAnswerMenu(false); submitExam()" class="exam-answer-submit">
+                    <i class="fa-solid fa-paper-plane"></i> Nộp bài
+                </button>
             </div>
+            <button type="button" id="exam-answer-toggle" class="exam-answer-toggle" onclick="toggleExamAnswerMenu()" aria-expanded="false" aria-controls="exam-answer-panel" title="Mở menu đáp án và nộp bài">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Đáp án</span>
+                <span id="exam-answer-badge" class="exam-answer-badge">0/0</span>
+                <i class="fa-solid fa-chevron-up exam-answer-chevron"></i>
+            </button>
         </div>
     </div>
     <!-- ================= MODAL CÀI ĐẶT ĐẾM NGƯỢC NGÀY THI ================= -->
@@ -1936,7 +1957,7 @@
     </div>
 
     <script src="data/exams-meta.js"></script>
-    <script src="data/exams-questions.js?v=78"></script>
+    <script src="data/exams-questions.js?v=79"></script>
     <script src="data/courses.js"></script>
     <script src="data/library.js"></script>
     <script src="js/core.js"></script>
