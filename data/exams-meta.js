@@ -26,7 +26,26 @@ const examsMeta = [
     },
 
     // --- Tư duy Đọc hiểu ---
-    // (Chưa có đề)
+    {
+        id: "tsa_dochieu_01",
+        type: "TSA",
+        category: "reading",
+        title: "Luyện đề TSA26AB - Tư duy Đọc hiểu số 1 (Live TSA08)",
+        questionsCount: 20,
+        time: 60,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+    {
+        id: "tsa_dochieu_02",
+        type: "TSA",
+        category: "reading",
+        title: "Luyện đề TSA26AB - Tư duy Đọc hiểu số 2 (Live TSA08)",
+        questionsCount: 20,
+        time: 60,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
 
     // --- Tư duy Khoa học ---
     {
