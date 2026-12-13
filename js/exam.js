@@ -543,6 +543,9 @@
             const questionsHint = document.getElementById('exam-questions-hint');
             if (layout) layout.classList.toggle('is-split', examSplitLayout);
             if (passagePanel) passagePanel.classList.toggle('hidden', !examSplitLayout);
+            const passageResizer = document.getElementById('exam-passage-resizer');
+            if (passageResizer) passageResizer.classList.toggle('hidden', !examSplitLayout);
+            if (examSplitLayout) applyExamPassageWidth(getSavedExamPassageWidth(), false);
             if (questionsHint) {
                 questionsHint.textContent = examSplitLayout
                     ? (meta.category === 'reading' ? 'Đọc văn bản bên trái' : 'Xem ngữ liệu bên trái')
@@ -760,6 +763,110 @@
             });
         }
         initExamLayoutResizers();
+
+        // --- THANH KÉO GIỮA CỘT VĂN BẢN VÀ CỘT CÂU HỎI (Đọc hiểu / Khoa học) ---
+        // Kéo trái/phải chỉnh độ rộng hai cột trong giới hạn: văn bản tối thiểu
+        // 25% và tối đa 65% (câu hỏi luôn còn tối thiểu 35%), văn bản không
+        // biến mất hẳn. Nhấp đúp về mặc định. Lựa chọn lưu lại cho lần thi sau.
+        const EXAM_PASSAGE_WIDTH_STORAGE_KEY = 'vlcm_exam_passage_width_pct';
+        const EXAM_PASSAGE_MIN_PCT = 25;
+        const EXAM_PASSAGE_MAX_PCT = 65;
+
+        function clampExamPassageWidth(pct) {
+            const value = Number(pct);
+            if (!Number.isFinite(value)) return EXAM_PASSAGE_MIN_PCT;
+            return Math.round(Math.min(EXAM_PASSAGE_MAX_PCT, Math.max(EXAM_PASSAGE_MIN_PCT, value)) * 10) / 10;
+        }
+
+        function applyExamPassageWidth(pct, save = false) {
+            const layout = document.getElementById('exam-split-layout');
+            const resizer = document.getElementById('exam-passage-resizer');
+            if (pct === null || pct === undefined) {
+                // Chưa chọn / nhấp đúp reset: dùng mặc định CSS (52% máy tính, 42% điện thoại).
+                if (layout) layout.style.removeProperty('--exam-passage-pct');
+                if (resizer) resizer.setAttribute('aria-valuenow', window.innerWidth < 768 ? '42' : '52');
+                if (save) { try { localStorage.removeItem(EXAM_PASSAGE_WIDTH_STORAGE_KEY); } catch (e) {} }
+                return null;
+            }
+            const clamped = clampExamPassageWidth(pct);
+            if (layout) layout.style.setProperty('--exam-passage-pct', clamped + '%');
+            if (resizer) resizer.setAttribute('aria-valuenow', String(Math.round(clamped)));
+            if (save) {
+                try { localStorage.setItem(EXAM_PASSAGE_WIDTH_STORAGE_KEY, String(clamped)); } catch (e) {}
+            }
+            return clamped;
+        }
+
+        function getSavedExamPassageWidth() {
+            try {
+                const saved = parseFloat(localStorage.getItem(EXAM_PASSAGE_WIDTH_STORAGE_KEY));
+                if (Number.isFinite(saved)) return saved;
+            } catch (e) {}
+            return null;
+        }
+
+        function initExamPassageResizer() {
+            const resizer = document.getElementById('exam-passage-resizer');
+            const layout = document.getElementById('exam-split-layout');
+            if (!resizer || !layout || resizer.dataset.passageResizerBound) return;
+            resizer.dataset.passageResizerBound = '1';
+            applyExamPassageWidth(getSavedExamPassageWidth(), false);
+
+            resizer.addEventListener('pointerdown', event => {
+                event.preventDefault();
+                const rect = layout.getBoundingClientRect();
+                const isMobile = window.innerWidth < 768;
+                const padding = isMobile ? 10 : 16;
+                let currentPct = getSavedExamPassageWidth();
+                resizer.classList.add('dragging');
+                document.body.classList.add('exam-passage-resizing');
+                try { resizer.setPointerCapture(event.pointerId); } catch (e) {}
+
+                const pctFromPointer = pointerEvent => {
+                    if (isMobile) {
+                        const innerHeight = Math.max(1, rect.height - padding * 2);
+                        return ((pointerEvent.clientY - rect.top - padding) / innerHeight) * 100;
+                    }
+                    const innerWidth = Math.max(1, rect.width - padding * 2);
+                    return ((pointerEvent.clientX - rect.left - padding) / innerWidth) * 100;
+                };
+                const onPointerMove = moveEvent => {
+                    currentPct = applyExamPassageWidth(pctFromPointer(moveEvent), false);
+                };
+                const onPointerUp = () => {
+                    document.removeEventListener('pointermove', onPointerMove);
+                    document.removeEventListener('pointerup', onPointerUp);
+                    document.removeEventListener('pointercancel', onPointerUp);
+                    resizer.classList.remove('dragging');
+                    document.body.classList.remove('exam-passage-resizing');
+                    if (currentPct !== null && currentPct !== undefined) {
+                        applyExamPassageWidth(currentPct, true);
+                    }
+                };
+                // Kéo ngay tới vị trí con trỏ để cột bám theo tay.
+                currentPct = applyExamPassageWidth(pctFromPointer(event), false);
+                document.addEventListener('pointermove', onPointerMove);
+                document.addEventListener('pointerup', onPointerUp);
+                document.addEventListener('pointercancel', onPointerUp);
+            });
+
+            resizer.addEventListener('dblclick', () => {
+                applyExamPassageWidth(null, true);
+            });
+
+            resizer.addEventListener('keydown', event => {
+                const isMobile = window.innerWidth < 768;
+                const decreaseKey = isMobile ? 'ArrowUp' : 'ArrowLeft';
+                const increaseKey = isMobile ? 'ArrowDown' : 'ArrowRight';
+                if (event.key !== decreaseKey && event.key !== increaseKey) return;
+                event.preventDefault();
+                const saved = getSavedExamPassageWidth();
+                const current = saved === null ? (isMobile ? 42 : 52) : saved;
+                const next = current + (event.key === decreaseKey ? -4 : 4);
+                applyExamPassageWidth(next, true);
+            });
+        }
+        initExamPassageResizer();
 
         // --- CHẾ ĐỘ LÀM BÀI: TOÀN MÀN HÌNH + ẨN GEMINI ---
         let isExamInProgress = false;
