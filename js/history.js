@@ -154,11 +154,12 @@
                     const correct = Number(hist.correct) || 0;
                     const accuracy = total > 0 ? ((correct / total) * 100).toFixed(1).replace(/\.0$/, '') : '0';
                     const comboPending = typeof isPendingComboHistoryEntry === 'function' && isPendingComboHistoryEntry(hist, currentUser);
+                    const scoreThemeClass = 'history-score-' + String(hist.historyType || 'thpt').toLowerCase();
                     const scoreDisplay = comboPending
-                        ? `<span class="history-score">Đang chấm</span>`
+                        ? `<span class="history-score ${scoreThemeClass}">Đang chấm</span>`
                         : hist.historyType === 'THPT'
-                        ? `<span class="history-score">${Number(hist.score || 0).toFixed(2)}</span><span class="history-score-unit">điểm</span>`
-                        : `<span class="history-score">${correct}/${total}</span><span class="history-score-unit">câu</span>`;
+                        ? `<span class="history-score ${scoreThemeClass}">${Number(hist.score || 0).toFixed(2)}</span><span class="history-score-unit">/ 10 điểm</span>`
+                        : `<span class="history-score ${scoreThemeClass}">${correct}/${total}</span><span class="history-score-unit">câu</span>`;
                     return `
                         <div class="history-row">
                             <span class="history-row-badge history-badge-${hist.historyType.toLowerCase()}">${escapeHtml(hist.historySubjectLabel)}</span>

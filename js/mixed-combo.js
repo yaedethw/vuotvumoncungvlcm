@@ -696,7 +696,7 @@
             result.innerHTML = `
                 <div class="vlcm-feature-label">Kết quả tra cứu <span class="vlcm-sbd-badge">${vlcmEsc(user.sbd || '')}</span></div>
                 <div class="text-lg font-black text-navy mb-1">${vlcmEsc(user.name || 'Học viên VLCM')}</div>
-                ${best ? `<div class="text-sm font-bold text-gray-600 mb-3">Điểm tổ hợp cao nhất: <span class="text-custom-red">${vlcmEsc(best.code)} · ${parseFloat(best.total).toFixed(2)} / 30</span></div>` : ''}
+                ${best ? `<div class="text-sm font-bold text-gray-600 mb-3">Điểm tổ hợp cao nhất: <span class="text-blue-700">${vlcmEsc(best.code)} · ${parseFloat(best.total).toFixed(2)} / 30</span></div>` : ''}
                 ${records.length ? records.map(r => {
                     const availableAt = comboRecordAvailableAt(r);
                     if (!isComboRecordAvailable(r, now)) {

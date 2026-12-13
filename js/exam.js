@@ -490,14 +490,18 @@
             }, { passive: true });
         }
 
-        // Menu điền đáp án góc dưới bên phải: bật/tắt, lưới số câu, nút nộp bài.
+        // Menu điền đáp án góc dưới bên phải: bấm nút menu thì bảng trượt vào từ
+        // bên phải, bấm nút menu lần nữa (hoặc dấu X) mới trượt ra đóng lại.
+        // Bấm số câu trong menu chỉ nhảy tới câu, menu vẫn mở.
         function toggleExamAnswerMenu(force) {
             const panel = document.getElementById('exam-answer-panel');
             const menu = document.getElementById('exam-answer-menu');
             const toggle = document.getElementById('exam-answer-toggle');
             if (!panel) return;
-            const willOpen = force !== undefined ? !!force : panel.classList.contains('hidden');
-            panel.classList.toggle('hidden', !willOpen);
+            const willOpen = force !== undefined ? !!force : !panel.classList.contains('is-open');
+            panel.classList.remove('hidden');
+            panel.classList.toggle('is-open', willOpen);
+            panel.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
             if (menu) menu.classList.toggle('is-open', willOpen);
             if (toggle) {
                 toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
@@ -1076,8 +1080,8 @@
         function scrollToQuestion(index) {
             const questionElement = document.getElementById('question-' + index);
             const scrollContainer = document.getElementById('exam-questions-scroll');
-            // Nhảy câu từ menu: đóng menu để nhìn rõ câu hỏi, cột trái đổi đúng văn bản của câu.
-            toggleExamAnswerMenu(false);
+            // Nhảy câu từ menu: menu VẪN MỞ (chỉ đóng khi bấm nút menu lần nữa
+            // hoặc dấu X), cột trái đổi đúng văn bản của câu.
             const groupIndex = examQuestionPassageGroup[index - 1];
             if (groupIndex !== undefined) showExamPassageGroup(groupIndex);
             fastSmoothScroll(scrollContainer, questionElement, 320, 24);
@@ -1308,16 +1312,18 @@ function openSubmitModal() {
                 document.getElementById('result-accuracy').innerText = accuracy + '%';
                 document.getElementById('result-correct-count').innerText = `${result.correct}/${result.total}`;
 
-                // Bảng kết quả: HSA dùng mẫu kết quả HSA (tổng /150, 3 phần mỗi phần /50);
-                // TSA thang 100; THPT cùng mẫu nhưng thang điểm 10 chuẩn Bộ.
+                // Bảng kết quả: HSA xanh lá (tổng /150, 3 phần mỗi phần /50);
+                // TSA nền đỏ như cũ, thang 100; THPT nền xanh dương, thang điểm 10 chuẩn Bộ.
                 const examInfo = examsMeta.find(e => e.id === currentExamId);
                 const examCategory = (examInfo && examInfo.category) || (currentExamId.indexOf('hsa_toan') === 0 ? 'math' : currentExamId.indexOf('hsa_van') === 0 ? 'language' : currentExamId.indexOf('hsa_khoahoc') === 0 ? 'science' : '');
 
                 if (currentExamType === 'HSA') {
-                    // Kết quả HSA: nền xanh lá (khác hẳn bảng xanh dương TSA/THPT)
+                    // Kết quả HSA: nền xanh lá (khác hẳn TSA đỏ và THPT xanh dương)
+                    document.getElementById('view-exam-result').classList.remove('result-theme-tsa', 'result-theme-thpt');
+                    document.getElementById('view-exam-result').classList.add('result-theme-hsa');
                     document.getElementById('result-paper').classList.remove('border-blue-200');
                     document.getElementById('result-paper').classList.add('border-hsa-green');
-                    document.getElementById('result-score-box').classList.remove('bg-vlcm-blue');
+                    document.getElementById('result-score-box').classList.remove('bg-vlcm-blue', 'bg-vlcm-red');
                     document.getElementById('result-score-box').classList.add('bg-hsa-green');
                     document.getElementById('result-banner-tsa').classList.add('hidden');
                     document.getElementById('result-banner-tsa-sub').classList.add('hidden');
@@ -1346,13 +1352,23 @@ function openSubmitModal() {
                         </div>`;
                     }).join('') + '</div>';
                 } else {
-                    // Kết quả TSA/THPT: nền xanh dương VLCM
+                    // Kết quả: THPT nền xanh dương, TSA nền đỏ như cũ.
+                    const isThptResult = currentExamType === 'THPT';
+                    const resultBgClass = isThptResult ? 'bg-vlcm-blue' : 'bg-vlcm-red';
+                    const resultTextClass = isThptResult ? 'text-vlcm-blue' : 'text-vlcm-red';
+                    document.getElementById('view-exam-result').classList.remove('result-theme-tsa', 'result-theme-thpt', 'result-theme-hsa');
+                    document.getElementById('view-exam-result').classList.add(isThptResult ? 'result-theme-thpt' : 'result-theme-tsa');
                     document.getElementById('result-paper').classList.add('border-blue-200');
                     document.getElementById('result-paper').classList.remove('border-hsa-green');
-                    document.getElementById('result-score-box').classList.add('bg-vlcm-blue');
-                    document.getElementById('result-score-box').classList.remove('bg-hsa-green');
-                    document.getElementById('result-banner-tsa').classList.remove('hidden');
-                    document.getElementById('result-banner-tsa-sub').classList.remove('hidden');
+                    const resultScoreBox = document.getElementById('result-score-box');
+                    resultScoreBox.classList.remove('bg-vlcm-blue', 'bg-vlcm-red', 'bg-hsa-green');
+                    resultScoreBox.classList.add(resultBgClass);
+                    const resultBanner = document.getElementById('result-banner-tsa');
+                    resultBanner.classList.remove('hidden', 'bg-vlcm-blue', 'bg-vlcm-red');
+                    resultBanner.classList.add(resultBgClass);
+                    const resultBannerSub = document.getElementById('result-banner-tsa-sub');
+                    resultBannerSub.classList.remove('hidden', 'text-vlcm-blue', 'text-vlcm-red');
+                    resultBannerSub.classList.add(resultTextClass);
                     document.getElementById('result-banner-hsa').classList.add('hidden');
                     document.getElementById('result-score-title').innerText = 'Điểm bài thi';
                     document.getElementById('result-score-sub').innerText = 'OVERALL SCORE';
@@ -1384,7 +1400,7 @@ function openSubmitModal() {
                     document.getElementById('result-parts-list').innerHTML = partOrder.filter(t => partStats[t].total > 0).map(t => {
                         const p = partStats[t];
                         return `<div class="flex items-center gap-3 py-2.5 border-b border-gray-100 last:border-0">
-                            <div class="w-11 h-11 shrink-0 bg-vlcm-blue text-white rounded-lg flex items-center justify-center text-lg font-black">${p.correct}</div>
+                            <div class="w-11 h-11 shrink-0 ${resultBgClass} text-white rounded-lg flex items-center justify-center text-lg font-black">${p.correct}</div>
                             <div class="flex-1 text-left">
                                 <div class="text-sm font-bold text-gray-800">${partLabels[t] || t}</div>
                                 <div class="text-xs text-gray-400">Số câu đúng</div>
