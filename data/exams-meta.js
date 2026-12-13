@@ -300,6 +300,18 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: false,
     },
+
+    {
+        id: "thpt_hp_sinh_101",
+        type: "THPT",
+        subject: "biology",
+        category: "biology",
+        title: "Khảo sát kỳ thi tốt nghiệp THPT Sinh học - Sở GD&ĐT Hải Phòng 2025-2026 (Mã 101)",
+        questionsCount: 28,
+        time: 50,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
 ];
 
 // --- DỮ LIỆU CÂU HỎI CHI TIẾT TỪNG ĐỀ ---
