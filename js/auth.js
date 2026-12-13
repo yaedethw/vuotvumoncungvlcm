@@ -225,7 +225,10 @@
                 return;
             }
 
+            let newSbd = '';
+            try { newSbd = formatSbd(await allocateSbdNumber()); } catch (e) {}
             const newUser = {
+                sbd: newSbd,
                 name: document.getElementById('reg-name').value.trim(),
                 password: document.getElementById('reg-password').value,
                 documents: [], dob: '', phone: '', school: '', className: '', examHistory: [],
@@ -250,8 +253,27 @@
                 }
             }
 
+            // Kiểm tra trùng SBD do đăng ký cùng lúc, trùng thì cấp số khác
+            if (newSbd && !FIREBASE_DB_URL.includes("DAN_LINK")) {
+                try {
+                    const allUsers = await fetchAllUsers();
+                    const duplicate = Object.entries(allUsers).some(([key, u]) => key !== safeKey && u && u.sbd === newSbd);
+                    if (duplicate) {
+                        const fixed = await claimSbdForEmail(email, async (value) => {
+                            newUser.sbd = value;
+                            existingUsers[email] = newUser;
+                            localStorage.setItem('yaecute_users', JSON.stringify(existingUsers));
+                            await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
+                                method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ sbd: value })
+                            });
+                        });
+                        if (fixed) newSbd = fixed;
+                    }
+                } catch (e) {}
+            }
             setAuthLoading('btn-register-submit', false, '', 'Đăng ký');
-            alert("Đăng ký thành công! Vui lòng đăng nhập.");
+            alert("Đăng ký thành công! Số báo danh của bạn là " + (newUser.sbd || newSbd || 'sẽ được cấp khi đăng nhập') + ". Vui lòng đăng nhập.");
             switchAuth('login');
             document.getElementById('login-email').value = email;
         }
@@ -350,6 +372,9 @@
                 
                 checkAndUpdateStreakOnLogin();
                 updateVipBadge();
+                ensureCurrentUserSbd();
+                syncScoresFromHistory();
+                loadMixedExamsForUser().then(() => { if (typeof filterTHPT === 'function') filterTHPT('math'); });
 
                 document.getElementById('display-user-name').textContent = currentUser.name;
                 applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');

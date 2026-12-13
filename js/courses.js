@@ -720,6 +720,8 @@
                 
                 document.getElementById('profile-name').value = currentUser.name || '';
                 document.getElementById('profile-email').value = currentSessionEmail || '';
+                const sbdInput = document.getElementById('profile-sbd');
+                if (sbdInput) sbdInput.value = currentUser.sbd || 'Đang cấp...';
                 document.getElementById('profile-dob').value = currentUser.dob || '';
                 document.getElementById('profile-phone').value = currentUser.phone || '';
                 document.getElementById('profile-school').value = currentUser.school || '';

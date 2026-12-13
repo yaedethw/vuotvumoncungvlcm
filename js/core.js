@@ -147,6 +147,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                         school: currentUser.school || '',
                         className: currentUser.className || '',
                         avatar: currentUser.avatar || null,
+                        sbd: currentUser.sbd || null,
                         theme: normalizeAppTheme(currentUser.theme),
                         font: normalizeAppFont(currentUser.font)
                     })

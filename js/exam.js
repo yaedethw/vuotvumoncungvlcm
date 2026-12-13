@@ -1016,9 +1016,12 @@ function openSubmitModal() {
                     currentUser.examHistory = []; 
                 }
                 
+                const submittedMeta = examsMeta.find(e => e.id === currentExamId) || {};
                 currentUser.examHistory.unshift({
                     id: Date.now(),
                     examId: currentExamId,
+                    subject: submittedMeta.subject || null,
+                    sbd: currentUser.sbd || null,
                     examName: document.getElementById('active-exam-title').innerText,
                     type: currentExamType,
                     score: result.score,
@@ -1032,6 +1035,7 @@ function openSubmitModal() {
                 let users = JSON.parse(localStorage.getItem('yaecute_users'));
                 users[currentSessionEmail] = currentUser;
                 localStorage.setItem('yaecute_users', JSON.stringify(users));
+                recordScoreSummary(currentUser.examHistory[0]);
 
                 document.getElementById('view-active-exam').classList.add('hidden');
                 document.getElementById('view-exam-result').classList.remove('hidden');
@@ -1040,6 +1044,8 @@ function openSubmitModal() {
 
                 document.getElementById('result-exam-title').innerText = document.getElementById('active-exam-title').innerText;
                 document.getElementById('result-student-name').innerText = currentUser.name || '—';
+                const resultSbd = document.getElementById('result-student-sbd');
+                if (resultSbd) resultSbd.innerText = currentUser.sbd || '—';
                 document.getElementById('result-student-account').innerText = currentSessionEmail || '—';
                 document.getElementById('result-exam-date').innerText = new Date().toLocaleDateString('vi-VN', {day: '2-digit', month: '2-digit', year: 'numeric'});
                 document.getElementById('result-time-spent').innerText = timeFormatted;

@@ -189,7 +189,7 @@
                             <h2 class="text-lg font-extrabold text-navy">Bài đã làm · ${historyFilterType}</h2>
                             <p class="text-sm text-gray-500 mt-0.5">Đang xem: ${activeSubject ? escapeHtml(activeSubject.label) : 'Tất cả'} · ${filtered.length} bài</p>
                         </div>
-                        <span class="text-xs font-bold text-gray-500">Mới nhất ở trên</span>
+                        <span class="text-xs font-bold text-gray-500">${currentUser && currentUser.sbd ? 'Số báo danh <span class="vlcm-sbd-badge">' + escapeHtml(currentUser.sbd) + '</span> · ' : ''}Mới nhất ở trên</span>
                     </div>
                     <div class="history-subject-row">${subjectChips}</div>
                     ${listHTML}
