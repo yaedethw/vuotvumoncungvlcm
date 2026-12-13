@@ -2,7 +2,8 @@
         const MIXED_SUBJECTS = {
             math: { label: 'Toán học', short: 'Toán', time: 90, structure: { multiple_choice: 12, true_false: 4, fill_blank: 6 } },
             chemistry: { label: 'Hóa học', short: 'Hóa', time: 50, structure: { multiple_choice: 18, true_false: 4, fill_blank: 6 } },
-            physics: { label: 'Vật lí', short: 'Vật lí', time: 50, structure: { multiple_choice: 18, true_false: 4, fill_blank: 6 } }
+            physics: { label: 'Vật lí', short: 'Vật lí', time: 50, structure: { multiple_choice: 18, true_false: 4, fill_blank: 6 } },
+            biology: { label: 'Sinh học', short: 'Sinh', time: 50, structure: { multiple_choice: 18, true_false: 4, fill_blank: 6 } }
         };
         const COMBO_SUBJECT_LABELS = {
             math: 'Toán', physics: 'Vật lí', chemistry: 'Hóa', biology: 'Sinh',
@@ -375,7 +376,7 @@
             const note = document.getElementById('mixed-structure-note');
             if (note) note.textContent = av.available
                 ? `Bài thi ghép ${combo.code} gồm 3 môn làm tuần tự: ${combo.subjects.map(x => COMBO_SUBJECT_LABELS[x]).join(' → ')}. Nộp xong một môn mới chuyển sang môn tiếp theo, không quay lại môn đã nộp. Mỗi lần ghép ra một bài thi khác nhau.`
-                : `Tổ hợp ${combo.code} chưa đủ đề môn ${av.missing.map(m => COMBO_SUBJECT_LABELS[m]).join(', ')} nên chưa ghép được. Hiện ghép được tổ hợp A00 (Toán + Vật lí + Hóa).`;
+                : `Tổ hợp ${combo.code} chưa đủ đề môn ${av.missing.map(m => COMBO_SUBJECT_LABELS[m]).join(', ')} nên chưa ghép được. Hiện ghép được tổ hợp ${COMBO_DEFINITIONS.filter(c => comboAvailability(c).available).map(c => c.code).join(', ') || 'chưa có tổ hợp nào'}.`;
             const btn = document.getElementById('btn-create-mixed');
             if (btn) btn.disabled = !av.available;
             const mine = document.getElementById('mixed-my-list');
