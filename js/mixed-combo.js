@@ -22,6 +22,9 @@
         let comboExamSession = null;
         let mixedExamDefs = [];
         let comboUsersCache = null;
+        const COMBO_RESULT_DELAY_MS = 15 * 60 * 1000;
+        let comboLookupTimer = null;
+        let comboLookupUser = null;
 
         function vlcmSafeKey(email) { return String(email || '').replace(/[.#$\[\]]/g, '_'); }
         function vlcmEsc(text) {
@@ -113,6 +116,56 @@
                     showToast('Số báo danh của bạn là ' + sbd + '!');
                 }
             } catch (e) { /* Mạng lỗi: lần đăng nhập sau cấp tiếp */ }
+        }
+
+
+        // --- CHỜ CHẤM ĐIỂM 15 PHÚT CHO BÀI THI GHÉP 3 MÔN ---
+        function comboRecordAvailableAt(record) {
+            if (!record) return 0;
+            const availableAt = Number(record.availableAt);
+            if (availableAt > 0) return availableAt;
+            const finishedAt = Number(record.finishedAt);
+            if (finishedAt > 0) return finishedAt + COMBO_RESULT_DELAY_MS;
+            return 0; // Bài cũ không có availableAt: coi như đã có điểm
+        }
+        function isComboRecordAvailable(record, now) {
+            const availableAt = comboRecordAvailableAt(record);
+            return !availableAt || (now || Date.now()) >= availableAt;
+        }
+        function formatComboClock(ts) {
+            return new Date(ts).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        }
+        function formatComboCountdown(ms) {
+            const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            return minutes + ' phút ' + String(seconds).padStart(2, '0') + ' giây';
+        }
+        function isComboPartExamId(examId) {
+            return /^combo_[a-z0-9]+_/i.test(String(examId || ''));
+        }
+        // Điểm từng môn của bài thi ghép chỉ được tính khi lần thi đó đã đủ
+        // 15 phút; điểm đề lẻ giữ nguyên.
+        function filterAvailableScores(user, scores, now) {
+            const at = now || Date.now();
+            const availableExamIds = new Set();
+            (Array.isArray(user && user.comboExams) ? user.comboExams : []).forEach(record => {
+                if (record && isComboRecordAvailable(record, at) && Array.isArray(record.perSubject)) {
+                    record.perSubject.forEach(x => { if (x && x.examId) availableExamIds.add(x.examId); });
+                }
+            });
+            return (scores || []).filter(score => {
+                if (!score || !isComboPartExamId(score.examId)) return true;
+                return availableExamIds.has(score.examId);
+            });
+        }
+        function isPendingComboHistoryEntry(hist, user, now) {
+            if (!hist || !isComboPartExamId(hist.examId)) return false;
+            const at = now || Date.now();
+            const records = Array.isArray(user && user.comboExams) ? user.comboExams : [];
+            const record = records.find(r => r && Array.isArray(r.perSubject) && r.perSubject.some(x => x && x.examId === hist.examId));
+            if (record) return !isComboRecordAvailable(record, at);
+            return true; // Đang thi dở 3 môn, chưa nộp xong môn cuối
         }
 
         // --- ĐIỂM TÓM TẮT LÊN FIREBASE ĐỂ XẾP HẠNG TỔ HỢP ---
@@ -366,6 +419,7 @@
                 total: (results[i] && results[i].total) || 0,
                 examId: session.examIds[i]
             }));
+            const finishedAt = Date.now();
             return {
                 id: session.id,
                 code: session.code,
@@ -374,7 +428,9 @@
                 scores: Object.fromEntries(perSubject.map(x => [x.subject, x.score])),
                 total: Math.round(perSubject.reduce((a, x) => a + x.score, 0) * 100) / 100,
                 sbd: sbd || null,
-                at: Date.now(),
+                at: finishedAt,
+                finishedAt,
+                availableAt: finishedAt + COMBO_RESULT_DELAY_MS,
                 date: new Date().toLocaleDateString('vi-VN') + ' ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
             };
         }
@@ -475,26 +531,19 @@
         }
         function showComboResult(record) {
             const body = document.getElementById('combo-result-body');
+            const availableAt = comboRecordAvailableAt(record);
             if (body) {
                 body.innerHTML = `
                     <div class="text-center mb-4">
-                        <div class="vlcm-feature-label" style="margin-bottom:.3rem">Bài thi ghép ${vlcmEsc(record.code)} ${record.sbd ? `<span class="vlcm-sbd-badge">${vlcmEsc(record.sbd)}</span>` : ''}</div>
+                        <div class="vlcm-feature-label" style="margin-bottom:.3rem">Đã nộp bài thi ghép ${vlcmEsc(record.code)} ${record.sbd ? `<span class="vlcm-sbd-badge">${vlcmEsc(record.sbd)}</span>` : ''}</div>
                         <div class="font-bold text-gray-700">${vlcmEsc(currentUser ? currentUser.name : '')}</div>
                     </div>
-                    <div class="vlcm-combo-summary">
-                        ${record.perSubject.map(x => `
-                            <div class="vlcm-combo-cell">
-                                <div class="lbl">${COMBO_SUBJECT_LABELS[x.subject]}</div>
-                                <div class="val">${x.score.toFixed(2)}</div>
-                                <div class="text-[11px] font-semibold text-gray-500">thang 10 · đúng ${x.correct}/${x.total} câu</div>
-                            </div>`).join('')}
-                        <div class="vlcm-combo-cell total">
-                            <div class="lbl">Tổng ${vlcmEsc(record.code)}</div>
-                            <div class="val">${record.total.toFixed(2)}</div>
-                            <div class="text-[11px] font-semibold text-blue-200">thang 30</div>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-600 font-semibold text-center">Kết quả đã lưu. Vào mục <b>Tra cứu điểm tổ hợp</b> và điền số báo danh <b>${vlcmEsc(record.sbd || '')}</b> để xem lại.</p>`;
+                    <div class="vlcm-feature-note" style="text-align:center">
+                        <i class="fa-solid fa-hourglass-half" style="font-size:1.6rem;display:block;margin-bottom:.5rem"></i>
+                        Bạn đã nộp bài thi 3 môn tổ hợp <b>${vlcmEsc(record.code)}</b>.<br>
+                        Vui lòng truy cập mục <b>Tra cứu điểm tổ hợp</b> sau <b>15 phút</b> để hệ thống chấm điểm${record.sbd ? `, điền số báo danh <b>${vlcmEsc(record.sbd)}</b>` : ''}.<br>
+                        Điểm sẽ có từ lúc <b>${vlcmEsc(formatComboClock(availableAt))}</b>.
+                    </div>`;
             }
             document.getElementById('modal-combo-result').classList.remove('hidden');
         }
@@ -543,7 +592,7 @@
             return Math.round(Math.max(...list.map(s => parseFloat(s.score))) * 100) / 100;
         }
         function computeComboRow(user, combo, mode) {
-            const scores = mergeScoreSummaries(user && user.scores, scoreSummaryFromHistory(user && user.examHistory));
+            const scores = filterAvailableScores(user, mergeScoreSummaries(user && user.scores, scoreSummaryFromHistory(user && user.examHistory)));
             const perSubject = combo.subjects.map(subject => computeSubjectScore(scores, subject, mode));
             const complete = perSubject.every(v => v !== null);
             const total = complete ? Math.round(perSubject.reduce((a, b) => a + b, 0) * 100) / 100 : null;
@@ -567,6 +616,7 @@
                     `<option value="${c.code}">${c.code} · ${c.subjects.map(s => COMBO_SUBJECT_LABELS[s]).join(' + ')}</option>`
                 ).join('');
             }
+            stopComboLookupTimer(); comboLookupUser = null;
             const input = document.getElementById('combo-sbd-input');
             if (input) input.value = '';
             const result = document.getElementById('combo-lookup-result');
@@ -575,7 +625,30 @@
             loadComboData(false);
             if (input) setTimeout(() => input.focus(), 50);
         }
-        function closeComboModal() { document.getElementById('modal-combo').classList.add('hidden'); }
+        function stopComboLookupTimer() {
+            if (comboLookupTimer) { clearInterval(comboLookupTimer); comboLookupTimer = null; }
+        }
+        function startComboLookupTimer() {
+            stopComboLookupTimer();
+            const tick = () => {
+                const els = document.querySelectorAll('.combo-pending-countdown');
+                if (!els.length) { stopComboLookupTimer(); return; }
+                let ready = false;
+                els.forEach(el => {
+                    const remaining = Number(el.getAttribute('data-available-at')) - Date.now();
+                    if (remaining <= 0) ready = true;
+                    else el.textContent = 'Còn ' + formatComboCountdown(remaining) + ' nữa.';
+                });
+                if (ready) {
+                    stopComboLookupTimer();
+                    if (comboLookupUser) renderSbdLookupResult(comboLookupUser);
+                    renderComboRanking();
+                }
+            };
+            comboLookupTimer = setInterval(tick, 1000);
+            tick();
+        }
+        function closeComboModal() { stopComboLookupTimer(); comboLookupUser = null; document.getElementById('modal-combo').classList.add('hidden'); }
         async function loadComboData(force) {
             const ranking = document.getElementById('combo-ranking');
             if (ranking) ranking.innerHTML = '<div class="text-center text-gray-500 font-semibold py-8"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Đang tải điểm của lớp...</div>';
@@ -609,10 +682,13 @@
         function renderSbdLookupResult(user) {
             const result = document.getElementById('combo-lookup-result');
             if (!result) return;
+            comboLookupUser = user;
+            const now = Date.now();
             const records = (Array.isArray(user.comboExams) ? user.comboExams : [])
                 .filter(r => r && r.code && Array.isArray(r.perSubject))
-                .sort((a, b) => (b.at || 0) - (a.at || 0));
-            const best = records.length ? records.reduce((a, b) => (parseFloat(b.total) > parseFloat(a.total) ? b : a)) : null;
+                .sort((a, b) => (b.finishedAt || b.at || 0) - (a.finishedAt || a.at || 0));
+            const availableRecords = records.filter(r => isComboRecordAvailable(r, now));
+            const best = availableRecords.length ? availableRecords.reduce((a, b) => (parseFloat(b.total) > parseFloat(a.total) ? b : a)) : null;
             const singleRows = COMBO_DEFINITIONS
                 .map(combo => ({ combo, ...computeComboRow(user, combo, 'best') }))
                 .filter(r => r.complete);
@@ -620,7 +696,23 @@
                 <div class="vlcm-feature-label">Kết quả tra cứu <span class="vlcm-sbd-badge">${vlcmEsc(user.sbd || '')}</span></div>
                 <div class="text-lg font-black text-navy mb-1">${vlcmEsc(user.name || 'Học viên VLCM')}</div>
                 ${best ? `<div class="text-sm font-bold text-gray-600 mb-3">Điểm tổ hợp cao nhất: <span class="text-custom-red">${vlcmEsc(best.code)} · ${parseFloat(best.total).toFixed(2)} / 30</span></div>` : ''}
-                ${records.length ? records.map(r => `
+                ${records.length ? records.map(r => {
+                    const availableAt = comboRecordAvailableAt(r);
+                    if (!isComboRecordAvailable(r, now)) {
+                        return `
+                    <div class="vlcm-lookup-record">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="font-black text-navy">Thi ghép ${vlcmEsc(r.code)}</span>
+                            <span class="text-xs font-bold text-gray-500">${vlcmEsc(r.date || '')}</span>
+                        </div>
+                        <div class="vlcm-feature-note" style="margin:0;text-align:center">
+                            <i class="fa-solid fa-hourglass-half mr-1"></i>
+                            Đang chấm điểm, vui lòng tra cứu lại sau <b>${vlcmEsc(formatComboClock(availableAt))}</b>.<br>
+                            <span class="combo-pending-countdown" data-available-at="${availableAt}">Còn ${vlcmEsc(formatComboCountdown(availableAt - now))} nữa.</span>
+                        </div>
+                    </div>`;
+                    }
+                    return `
                     <div class="vlcm-lookup-record">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <span class="font-black text-navy">Thi ghép ${vlcmEsc(r.code)}</span>
@@ -639,11 +731,14 @@
                                 <div class="text-[11px] font-semibold text-blue-200">thang 30</div>
                             </div>
                         </div>
-                    </div>`).join('')
+                    </div>`;
+                }).join('')
                 : '<div class="vlcm-feature-note">Học viên này chưa làm bài thi ghép 3 môn nào.</div>'}
                 ${singleRows.length ? `
                     <div class="vlcm-feature-label" style="margin-top:1rem">Điểm tổ hợp từ các đề lẻ đã làm (điểm môn cao nhất)</div>
                     ${singleRows.map(r => `<div class="vlcm-my-mixed-row"><span class="flex-1 font-bold text-sm text-gray-800">${r.combo.code} · ${r.combo.subjects.map((x, i) => COMBO_SUBJECT_LABELS[x] + ' ' + r.perSubject[i].toFixed(2)).join(' + ')}</span><span class="font-black text-navy">${r.total.toFixed(2)} / 30</span></div>`).join('')}` : ''}`;
+            if (records.some(r => !isComboRecordAvailable(r, now))) startComboLookupTimer();
+            else stopComboLookupTimer();
         }
         function renderComboRanking() {
             const select = document.getElementById('combo-select');
@@ -685,5 +780,5 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="text-xs text-gray-500 font-semibold mt-3">Học viên chưa đủ 3 môn được xếp sau và chưa có điểm tổng. Điểm tự cập nhật mỗi khi nộp bài.</p>`;
+                <p class="text-xs text-gray-500 font-semibold mt-3">Học viên chưa đủ 3 môn được xếp sau và chưa có điểm tổng. Điểm thi ghép 3 môn hiện sau 15 phút chấm điểm; điểm đề lẻ cập nhật ngay khi nộp bài.</p>`;
         }

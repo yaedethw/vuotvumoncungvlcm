@@ -153,7 +153,10 @@
                     const total = Number(hist.total) || 0;
                     const correct = Number(hist.correct) || 0;
                     const accuracy = total > 0 ? ((correct / total) * 100).toFixed(1).replace(/\.0$/, '') : '0';
-                    const scoreDisplay = hist.historyType === 'THPT'
+                    const comboPending = typeof isPendingComboHistoryEntry === 'function' && isPendingComboHistoryEntry(hist, currentUser);
+                    const scoreDisplay = comboPending
+                        ? `<span class="history-score">Đang chấm</span>`
+                        : hist.historyType === 'THPT'
                         ? `<span class="history-score">${Number(hist.score || 0).toFixed(2)}</span><span class="history-score-unit">điểm</span>`
                         : `<span class="history-score">${correct}/${total}</span><span class="history-score-unit">câu</span>`;
                     return `
@@ -164,17 +167,17 @@
                                 <div class="history-row-meta">
                                     <span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(hist.date || '')}</span>
                                     <span><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(hist.timeSpent || '')}</span>
-                                    <span><i class="fa-solid fa-bullseye mr-1"></i>Độ chính xác ${accuracy}%</span>
+                                    ${comboPending ? '<span><i class="fa-solid fa-hourglass-half mr-1"></i>Đang chấm điểm, tra cứu sau 15 phút</span>' : `<span><i class="fa-solid fa-bullseye mr-1"></i>Độ chính xác ${accuracy}%</span>`}
                                 </div>
                             </div>
                             <div class="history-row-actions flex items-center gap-4 shrink-0">
                                 <div class="text-right">
                                     <div>${scoreDisplay}</div>
-                                    <div class="history-correct">${correct}/${total} câu đúng</div>
+                                    <div class="history-correct">${comboPending ? 'Chưa có điểm' : correct + '/' + total + ' câu đúng'}</div>
                                 </div>
-                                <button type="button" onclick="openReviewFromHistory(${hist.id})" class="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg text-xs transition-colors whitespace-nowrap">
+                                ${comboPending ? '' : `<button type="button" onclick="openReviewFromHistory(${hist.id})" class="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg text-xs transition-colors whitespace-nowrap">
                                     Xem đáp án
-                                </button>
+                                </button>`}
                             </div>
                         </div>
                     `;
