@@ -1106,7 +1106,7 @@ function openSubmitModal() {
                 recordScoreSummary(currentUser.examHistory[0]);
 
                 // Bài thi ghép 3 môn: chuyển môn tiếp theo / hiện kết quả tổ hợp
-                // thay cho giấy chứng nhận một môn.
+                // thay cho bảng kết quả một môn.
                 if (typeof handleComboPartSubmitted === 'function' && handleComboPartSubmitted(result)) {
                     return;
                 }
@@ -1126,16 +1126,16 @@ function openSubmitModal() {
                 document.getElementById('result-accuracy').innerText = accuracy + '%';
                 document.getElementById('result-correct-count').innerText = `${result.correct}/${result.total}`;
 
-                // Giấy chứng nhận: HSA dùng mẫu phiếu báo điểm HSA (tổng /150, 3 phần mỗi phần /50);
-                // TSA/THPT dùng mẫu chung (điểm tổng /100, số câu đúng theo từng dạng câu hỏi).
+                // Bảng kết quả: HSA dùng mẫu kết quả HSA (tổng /150, 3 phần mỗi phần /50);
+                // TSA thang 100; THPT cùng mẫu nhưng thang điểm 10 chuẩn Bộ.
                 const examInfo = examsMeta.find(e => e.id === currentExamId);
                 const examCategory = (examInfo && examInfo.category) || (currentExamId.indexOf('hsa_toan') === 0 ? 'math' : currentExamId.indexOf('hsa_van') === 0 ? 'language' : currentExamId.indexOf('hsa_khoahoc') === 0 ? 'science' : '');
 
                 if (currentExamType === 'HSA') {
-                    // Giấy báo điểm HSA: nền xanh lá (khác hẳn giấy đỏ TSA), không có chữ "giấy chứng nhận"
-                    document.getElementById('result-paper').classList.remove('border-red-200');
+                    // Kết quả HSA: nền xanh lá (khác hẳn bảng xanh dương TSA/THPT)
+                    document.getElementById('result-paper').classList.remove('border-blue-200');
                     document.getElementById('result-paper').classList.add('border-hsa-green');
-                    document.getElementById('result-score-box').classList.remove('bg-custom-red');
+                    document.getElementById('result-score-box').classList.remove('bg-vlcm-blue');
                     document.getElementById('result-score-box').classList.add('bg-hsa-green');
                     document.getElementById('result-banner-tsa').classList.add('hidden');
                     document.getElementById('result-banner-tsa-sub').classList.add('hidden');
@@ -1164,28 +1164,29 @@ function openSubmitModal() {
                         </div>`;
                     }).join('') + '</div>';
                 } else {
-                    // Giấy chứng nhận TSA/THPT: nền đỏ như cũ
-                    document.getElementById('result-paper').classList.add('border-red-200');
+                    // Kết quả TSA/THPT: nền xanh dương VLCM
+                    document.getElementById('result-paper').classList.add('border-blue-200');
                     document.getElementById('result-paper').classList.remove('border-hsa-green');
-                    document.getElementById('result-score-box').classList.add('bg-custom-red');
+                    document.getElementById('result-score-box').classList.add('bg-vlcm-blue');
                     document.getElementById('result-score-box').classList.remove('bg-hsa-green');
                     document.getElementById('result-banner-tsa').classList.remove('hidden');
                     document.getElementById('result-banner-tsa-sub').classList.remove('hidden');
                     document.getElementById('result-banner-hsa').classList.add('hidden');
                     document.getElementById('result-score-title').innerText = 'Điểm bài thi';
                     document.getElementById('result-score-sub').innerText = 'OVERALL SCORE';
-                    document.getElementById('result-score-max').innerText = '/ 100';
                     document.getElementById('result-parts-title').innerText = 'Số câu đúng theo phần';
-                    // Điểm tổng thang 100 để hiện trong ô điểm lớn của giấy chứng nhận
-                    let overall100;
+                    // THPT thang điểm 10 chuẩn Bộ; TSA thang điểm 100.
+                    let overallScore;
                     if (currentExamType === 'THPT') {
-                        overall100 = (parseFloat(result.score) * 10).toFixed(2);
-                        document.getElementById('result-exam-type-badge').innerText = "Hệ số: Chuẩn cấu trúc Bộ GD&ĐT";
+                        overallScore = (parseFloat(result.score) || 0).toFixed(2);
+                        document.getElementById('result-score-max').innerText = '/ 10';
+                        document.getElementById('result-exam-type-badge').innerText = "Thang điểm 10 · Chuẩn cấu trúc Bộ GD&ĐT";
                     } else {
-                        overall100 = result.total > 0 ? ((result.correct / result.total) * 100).toFixed(2) : '0.00';
-                        document.getElementById('result-exam-type-badge').innerText = "Hệ số: Barem TSA";
+                        overallScore = result.total > 0 ? ((result.correct / result.total) * 100).toFixed(2) : '0.00';
+                        document.getElementById('result-score-max').innerText = '/ 100';
+                        document.getElementById('result-exam-type-badge').innerText = "Thang điểm 100 · Barem TSA";
                     }
-                    document.getElementById('result-score-value').innerText = overall100;
+                    document.getElementById('result-score-value').innerText = overallScore;
 
                     // Số câu đúng theo từng phần (Trắc nghiệm / Đúng-Sai / Điền đáp án...)
                     const partLabels = { multiple_choice: 'Trắc nghiệm', true_false: 'Đúng / Sai', fill_blank: 'Điền đáp án', drag_drop: 'Kéo thả', multiple_select: 'Chọn nhiều đáp án' };
@@ -1201,7 +1202,7 @@ function openSubmitModal() {
                     document.getElementById('result-parts-list').innerHTML = partOrder.filter(t => partStats[t].total > 0).map(t => {
                         const p = partStats[t];
                         return `<div class="flex items-center gap-3 py-2.5 border-b border-gray-100 last:border-0">
-                            <div class="w-11 h-11 shrink-0 bg-custom-red text-white rounded-lg flex items-center justify-center text-lg font-black">${p.correct}</div>
+                            <div class="w-11 h-11 shrink-0 bg-vlcm-blue text-white rounded-lg flex items-center justify-center text-lg font-black">${p.correct}</div>
                             <div class="flex-1 text-left">
                                 <div class="text-sm font-bold text-gray-800">${partLabels[t] || t}</div>
                                 <div class="text-xs text-gray-400">Số câu đúng</div>

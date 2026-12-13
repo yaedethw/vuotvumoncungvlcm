@@ -554,7 +554,7 @@
             if (typeof switchView === 'function') switchView('exam-school-list');
         }
         // Được js/exam.js gọi ngay sau khi nộp một môn. Trả true nếu đã xử lý
-        // chuyển môn/kết quả tổ hợp để exam.js không hiện giấy chứng nhận 1 môn.
+        // chuyển môn/kết quả tổ hợp để exam.js không hiện bảng kết quả 1 môn.
         function handleComboPartSubmitted(result) {
             const session = comboExamSession;
             if (!session || session.finished) return false;
@@ -766,7 +766,7 @@
                     <table class="vlcm-combo-table">
                         <thead><tr>
                             <th>Hạng</th><th>Số báo danh</th><th style="text-align:left">Họ tên</th>
-                            ${combo.subjects.map(s => `<th>${COMBO_SUBJECT_LABELS[s]}</th>`).join('')}
+                            ${combo.subjects.map(s => `<th>${COMBO_SUBJECT_LABELS[s]} / 10</th>`).join('')}
                             <th>Tổng / 30</th>
                         </tr></thead>
                         <tbody>
