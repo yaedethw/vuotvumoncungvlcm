@@ -2091,8 +2091,39 @@ body.theme-luxury .reading-passage .reading-intro{color:#fcd34d}
     box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
     display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
 }
-.exam-passage-panel { flex: 1 1 52%; }
-.exam-questions-panel { flex: 1 1 48%; }
+.exam-layout.is-split { gap: 0; }
+.exam-passage-panel { flex: 0 1 var(--exam-passage-pct, 52%); }
+.exam-questions-panel { flex: 1 1 0; }
+/* Thanh kéo giữa cột văn bản và cột câu hỏi */
+.exam-passage-resizer {
+    flex: 0 0 20px; width: 20px; position: relative; z-index: 30;
+    display: flex; align-items: center; justify-content: center;
+    cursor: col-resize; touch-action: none;
+    user-select: none; -webkit-user-select: none; outline: none;
+}
+.exam-passage-resizer.hidden { display: none !important; }
+.exam-passage-resizer::before {
+    content: ''; position: absolute; top: 10px; bottom: 10px; left: 50%;
+    width: 3px; transform: translateX(-50%); border-radius: 9999px;
+    background-color: #cbd5e1; transition: background-color 0.15s ease, width 0.15s ease;
+}
+.exam-passage-resizer:hover::before,
+.exam-passage-resizer:focus-visible::before,
+.exam-passage-resizer.dragging::before { width: 5px; background-color: #2563eb; }
+.exam-passage-resizer-grip {
+    position: relative; z-index: 1; width: 20px; height: 52px;
+    border-radius: 9999px; background-color: #ffffff; border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18); color: #64748b;
+    display: flex; align-items: center; justify-content: center; font-size: 11px;
+    transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.exam-passage-resizer:hover .exam-passage-resizer-grip,
+.exam-passage-resizer:focus-visible .exam-passage-resizer-grip,
+.exam-passage-resizer.dragging .exam-passage-resizer-grip {
+    color: #2563eb; border-color: #93c5fd; transform: scale(1.07);
+}
+body.exam-passage-resizing { cursor: col-resize !important; user-select: none !important; -webkit-user-select: none !important; }
+body.exam-passage-resizing * { cursor: col-resize !important; }
 .exam-layout:not(.is-split) .exam-questions-panel {
     flex: 1 1 auto; width: min(1120px, 100%); margin: 0 auto;
 }
@@ -2206,8 +2237,18 @@ body.theme-luxury .reading-passage .reading-intro{color:#fcd34d}
 /* Điện thoại: văn bản trên, câu hỏi dưới; menu không tràn màn hình */
 @media (max-width: 767px) {
     .exam-layout { flex-direction: column; gap: 10px; padding: 10px; }
-    .exam-layout.is-split .exam-passage-panel { flex: 0 0 42%; }
-    .exam-layout.is-split .exam-questions-panel { flex: 1 1 auto; }
+    .exam-layout.is-split { gap: 0; }
+    .exam-layout.is-split .exam-passage-panel { flex: 0 1 var(--exam-passage-pct, 42%); }
+    .exam-layout.is-split .exam-questions-panel { flex: 1 1 0; }
+    /* Điện thoại: thanh kéo ngang chỉnh chiều cao văn bản trong giới hạn */
+    .exam-passage-resizer { flex: 0 0 20px; width: auto; height: 20px; cursor: row-resize; }
+    .exam-passage-resizer::before { top: 50%; bottom: auto; left: 10px; right: 10px; width: auto; height: 3px; transform: translateY(-50%); transition: background-color 0.15s ease, height 0.15s ease; }
+    .exam-passage-resizer:hover::before,
+    .exam-passage-resizer:focus-visible::before,
+    .exam-passage-resizer.dragging::before { width: auto; height: 5px; }
+    .exam-passage-resizer-grip { width: 52px; height: 20px; }
+    .exam-passage-resizer-grip i { transform: rotate(90deg); }
+    body.exam-passage-resizing, body.exam-passage-resizing * { cursor: row-resize !important; }
     .exam-passage-scroll { padding: 14px 16px 24px; }
     .exam-questions-scroll { padding: 16px 16px 110px; }
     .exam-panel-header { padding: 10px 14px; font-size: 15px; }
