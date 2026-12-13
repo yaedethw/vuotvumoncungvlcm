@@ -18,7 +18,10 @@
         .text-navy { color: #1a365d; }
         .text-custom-red { color: #c51624; }
         .bg-custom-red { background-color: #c51624; }
-        /* Màu xanh lá cho giấy báo điểm HSA (để khác hẳn giấy đỏ của TSA) */
+        /* Màu xanh dương cho bảng kết quả bài thi TSA/THPT (thương hiệu VLCM) */
+        .bg-vlcm-blue { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+        .text-vlcm-blue { color: #1d4ed8; }
+        /* Màu xanh lá cho bảng kết quả HSA (để khác hẳn bảng xanh dương TSA/THPT) */
         .bg-hsa-green { background-color: #15803d; }
         .text-hsa-green { color: #15803d; }
         .border-hsa-green { border-color: #bbf7d0; }
