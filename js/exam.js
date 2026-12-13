@@ -197,7 +197,7 @@
             return (allExamsData[currentExamId] || []).find(item => item.id === qId);
         }
 
-        function buildDragDropExamHTML(q) {
+        function buildDragDropExamHTML(q, contentOverride) {
             const choicesHTML = (q.choices || []).map((choice, cIdx) => `
                 <div id="drag-chip-${q.id}-${cIdx}"
                      class="drag-chip"
@@ -208,7 +208,7 @@
                 </div>
             `).join('');
 
-            const contentWithSlots = q.content.replace(/(\\sqrt\[\d+\])|\[(\d+)\]/g, (match, sqrtMatch, num) => {
+            const contentWithSlots = String(contentOverride !== undefined ? contentOverride : q.content).replace(/(\\sqrt\[\d+\])|\[(\d+)\]/g, (match, sqrtMatch, num) => {
                 if (sqrtMatch) return sqrtMatch;
                 const slotIdx = parseInt(num, 10) - 1;
                 return `<span id="drop-zone-${q.id}-${slotIdx}"
@@ -364,8 +364,8 @@
             while (parts.length < total) parts.push('');
             return parts.slice(0, Math.max(total, 1));
         }
-        function fillBlankDisplayContent(q) {
-            let content = String(q.content || '');
+        function fillBlankDisplayContent(q, contentOverride) {
+            let content = String(contentOverride !== undefined ? contentOverride : (q.content || ''));
             if (getFillBlankCorrectParts(q).length > 1) {
                 content = content
                     .replace(/\(nhập các từ theo thứ tự, cách nhau bằng dấu chấm phẩy\)/gi, '(điền vào từng ô trống bên dưới theo thứ tự)')
@@ -384,22 +384,192 @@
             userAnswers[qId] = parts.slice(0, totalParts).join('; ');
             updateQuestionGridStatus(qId);
         }
+        // --- BỐ CỤC PHÒNG THI: VĂN BẢN TRÁI - CÂU HỎI PHẢI + MENU ĐÁP ÁN GÓC DƯỚI PHẢI ---
+        // Tư duy Đọc hiểu và Tư duy Khoa học (TSA): văn bản/ngữ liệu hiện cột trái cuộn riêng,
+        // câu hỏi cột phải cuộn riêng. Văn bản nằm ở câu đầu mỗi nhóm trong dữ liệu đề,
+        // tách ra cột trái và tự đổi theo nhóm câu học sinh đang xem.
+        let examSplitLayout = false;
+        let examPassageGroups = [];
+        let examQuestionPassageGroup = [];
+        let examCurrentPassageGroup = -1;
+
+        function isSplitPassageExam(meta) {
+            return !!(meta && meta.type === 'TSA' && (meta.category === 'reading' || meta.category === 'science'));
+        }
+
+        // Tách khối văn bản ở đầu nội dung câu hỏi (nếu có) khỏi phần câu hỏi.
+        function splitPassageContent(content) {
+            const raw = String(content || '');
+            const trimmed = raw.replace(/^\s+/, '');
+            if (!/^<div[\s>]/i.test(trimmed)) return { passage: '', stem: raw };
+            const firstTagEnd = trimmed.indexOf('>');
+            const firstTag = trimmed.slice(0, firstTagEnd + 1);
+            const headText = trimmed.slice(0, 400);
+            const isPassage = /reading-passage/.test(firstTag) || headText.includes('Đọc văn bản sau');
+            if (!isPassage) return { passage: '', stem: raw };
+            // Tìm thẻ </div> khớp với div mở đầu (đếm độ sâu vì văn bản có div lồng nhau).
+            const tagRe = /<\/?div\b[^>]*>/gi;
+            let depth = 0;
+            let match;
+            while ((match = tagRe.exec(trimmed)) !== null) {
+                if (match[0].startsWith('</')) depth--;
+                else if (!match[0].endsWith('/>')) depth++;
+                if (depth === 0) {
+                    const end = match.index + match[0].length;
+                    return { passage: trimmed.slice(0, end), stem: trimmed.slice(end).replace(/^\s+/, '') };
+                }
+            }
+            return { passage: '', stem: raw };
+        }
+
+        // Gom câu theo nhóm văn bản: câu có văn bản mở nhóm mới, các câu sau dùng chung.
+        function buildExamPassageGroups(examData) {
+            const groups = [];
+            const questionGroup = [];
+            const stems = [];
+            examData.forEach((q, index) => {
+                const split = splitPassageContent(q.content);
+                if (split.passage) {
+                    groups.push({ html: split.passage, start: index, end: index });
+                } else if (groups.length === 0) {
+                    groups.push({
+                        html: '<div class="exam-passage-placeholder"><i class="fa-solid fa-book-open"></i><br>Đọc kỹ ngữ liệu của nhóm câu hỏi này ở cột bên phải, rồi trả lời từng câu nhé.</div>',
+                        start: index, end: index
+                    });
+                }
+                const groupIndex = groups.length - 1;
+                groups[groupIndex].end = index;
+                questionGroup[index] = groupIndex;
+                stems[index] = split.passage ? split.stem : q.content;
+            });
+            return { groups, questionGroup, stems };
+        }
+
+        function showExamPassageGroup(groupIndex) {
+            if (!examSplitLayout) return;
+            const group = examPassageGroups[groupIndex];
+            if (!group || groupIndex === examCurrentPassageGroup) return;
+            examCurrentPassageGroup = groupIndex;
+            const content = document.getElementById('exam-passage-content');
+            const range = document.getElementById('exam-passage-range');
+            const scroll = document.getElementById('exam-passage-scroll');
+            if (content) content.innerHTML = group.html;
+            if (range) {
+                range.textContent = group.start === group.end
+                    ? `Câu ${group.start + 1}`
+                    : `Câu ${group.start + 1} – ${group.end + 1}`;
+            }
+            if (scroll) scroll.scrollTop = 0;
+            if (window.MathJax && content) {
+                MathJax.typesetPromise([content]).catch((err) => console.log(err.message));
+            }
+        }
+
+        // Cuộn cột câu hỏi tới nhóm nào thì cột trái tự hiện văn bản của nhóm đó.
+        let examPassageSpyRaf = null;
+        function initExamPassageScrollSpy() {
+            const scroll = document.getElementById('exam-questions-scroll');
+            if (!scroll || scroll.dataset.passageSpyBound) return;
+            scroll.dataset.passageSpyBound = '1';
+            scroll.addEventListener('scroll', () => {
+                if (!examSplitLayout || examPassageSpyRaf) return;
+                examPassageSpyRaf = requestAnimationFrame(() => {
+                    examPassageSpyRaf = null;
+                    const items = scroll.querySelectorAll('.exam-question-item');
+                    if (!items.length) return;
+                    const scrollRect = scroll.getBoundingClientRect();
+                    let currentIndex = 0;
+                    items.forEach(item => {
+                        if (item.getBoundingClientRect().top - scrollRect.top <= 140) {
+                            currentIndex = parseInt(item.dataset.index, 10) || 0;
+                        }
+                    });
+                    const groupIndex = examQuestionPassageGroup[currentIndex];
+                    if (groupIndex !== undefined) showExamPassageGroup(groupIndex);
+                });
+            }, { passive: true });
+        }
+
+        // Menu điền đáp án góc dưới bên phải: bật/tắt, lưới số câu, nút nộp bài.
+        function toggleExamAnswerMenu(force) {
+            const panel = document.getElementById('exam-answer-panel');
+            const menu = document.getElementById('exam-answer-menu');
+            const toggle = document.getElementById('exam-answer-toggle');
+            if (!panel) return;
+            const willOpen = force !== undefined ? !!force : panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !willOpen);
+            if (menu) menu.classList.toggle('is-open', willOpen);
+            if (toggle) {
+                toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                toggle.title = willOpen ? 'Đóng menu đáp án' : 'Mở menu đáp án và nộp bài';
+            }
+            if (willOpen) updateExamAnswerProgress();
+        }
+
+        function updateExamAnswerProgress() {
+            const badge = document.getElementById('exam-answer-badge');
+            const progress = document.getElementById('exam-answer-progress');
+            const examData = (typeof allExamsData !== 'undefined' && allExamsData[currentExamId]) || [];
+            let complete = 0;
+            let partial = 0;
+            examData.forEach(q => {
+                const state = getQuestionAnswerState(q);
+                if (state === 'complete') complete++;
+                else if (state === 'partial') partial++;
+            });
+            if (badge) badge.textContent = `${complete}/${examData.length}`;
+            if (progress) {
+                progress.textContent = `Đã trả lời đủ ${complete}/${examData.length} câu`
+                    + (partial > 0 ? ` · Đang làm dở ${partial} câu` : '');
+            }
+        }
+
         function renderExamContainer(examData) {
-            const container = document.getElementById('exam-content-container'); 
-            container.innerHTML = ''; 
+            const container = document.getElementById('exam-content-container');
+            container.innerHTML = '';
             container.classList.toggle('reading-exam', examData.some(q => String(q.content || '').includes('reading-passage')));
+
+            // Bật/tắt bố cục 2 cột theo loại đề.
+            const meta = (typeof examsMeta !== 'undefined')
+                ? examsMeta.find(e => e.id === currentExamId)
+                : null;
+            examSplitLayout = isSplitPassageExam(meta);
+            const layout = document.getElementById('exam-split-layout');
+            const passagePanel = document.getElementById('exam-passage-panel');
+            const questionsHint = document.getElementById('exam-questions-hint');
+            if (layout) layout.classList.toggle('is-split', examSplitLayout);
+            if (passagePanel) passagePanel.classList.toggle('hidden', !examSplitLayout);
+            if (questionsHint) {
+                questionsHint.textContent = examSplitLayout
+                    ? (meta.category === 'reading' ? 'Đọc văn bản bên trái' : 'Xem ngữ liệu bên trái')
+                    : '';
+            }
+            toggleExamAnswerMenu(false);
+
+            let stems = examData.map(q => q.content);
+            examPassageGroups = [];
+            examQuestionPassageGroup = [];
+            examCurrentPassageGroup = -1;
+            if (examSplitLayout) {
+                const built = buildExamPassageGroups(examData);
+                examPassageGroups = built.groups;
+                examQuestionPassageGroup = built.questionGroup;
+                stems = built.stems;
+            }
 
             if(examData.length === 0) {
                 container.innerHTML = '<p class="text-center text-gray-500 mt-10">Dữ liệu đề thi đang được cập nhật...</p>';
+                updateExamAnswerProgress();
                 return;
             }
 
             examData.forEach((q, index) => {
+                const stem = stems[index];
                 let questionHTML = `
-                    <div id="question-${index + 1}" class="flex items-start gap-4 mb-10 scroll-mt-6">
+                    <div id="question-${index + 1}" data-index="${index}" class="exam-question-item flex items-start gap-4 mb-10 scroll-mt-6">
                         <div class="w-10 h-10 shrink-0 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">${index + 1}</div>
-                        <div class="pt-1 flex-1 text-lg text-gray-800 w-full">
-                            <div class="mb-4 leading-relaxed">${q.type === 'drag_drop' ? buildDragDropExamHTML(q) : (q.type === 'fill_blank' ? fillBlankDisplayContent(q) : q.content)}</div>
+                        <div class="pt-1 flex-1 text-lg text-gray-800 w-full min-w-0">
+                            <div class="mb-4 leading-relaxed">${q.type === 'drag_drop' ? buildDragDropExamHTML(q, stem) : (q.type === 'fill_blank' ? fillBlankDisplayContent(q, stem) : stem)}</div>
                 `;
 
                 if (q.type === 'true_false') {
@@ -482,6 +652,12 @@
                 questionHTML += `</div></div>`;
                 container.innerHTML += questionHTML;
             });
+
+            const questionsScroll = document.getElementById('exam-questions-scroll');
+            if (questionsScroll) questionsScroll.scrollTop = 0;
+            initExamPassageScrollSpy();
+            if (examSplitLayout) showExamPassageGroup(0);
+            updateExamAnswerProgress();
 
             if (window.MathJax) {
                 MathJax.typesetPromise([container]).catch((err) => console.log(err.message));
@@ -658,6 +834,7 @@
                 document.getElementById('gemini-chat-panel')?.classList.remove('active');
             } else {
                 hideExamFullscreenExitModal();
+                toggleExamAnswerMenu(false);
             }
         }
 
@@ -842,6 +1019,7 @@
                 : (state === 'complete' ? 'đã trả lời đủ' : 'chưa làm');
             btn.title = `Câu ${questionNumber}: ${stateLabel}${isMarked ? ', đã đánh dấu làm sau' : ''}. Nhấp 2 lần để ${isMarked ? 'bỏ đánh dấu' : 'đánh dấu làm sau'}.`;
             btn.setAttribute('aria-label', btn.title);
+            updateExamAnswerProgress();
         }
 
         function toggleMarkedQuestion(event, qId, questionNumber) {
@@ -897,7 +1075,11 @@
 
         function scrollToQuestion(index) {
             const questionElement = document.getElementById('question-' + index);
-            const scrollContainer = document.getElementById('exam-content-container')?.parentElement;
+            const scrollContainer = document.getElementById('exam-questions-scroll');
+            // Nhảy câu từ menu: đóng menu để nhìn rõ câu hỏi, cột trái đổi đúng văn bản của câu.
+            toggleExamAnswerMenu(false);
+            const groupIndex = examQuestionPassageGroup[index - 1];
+            if (groupIndex !== undefined) showExamPassageGroup(groupIndex);
             fastSmoothScroll(scrollContainer, questionElement, 320, 24);
         }
 
