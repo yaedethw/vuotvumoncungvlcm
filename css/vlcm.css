@@ -2045,3 +2045,11 @@
 body.theme-light .vlcm-feature-modal{background:#fff;color:#1f2937}
 body:not(.theme-light) .vlcm-feature-modal{background:#f8fafc;color:#1f2937}
 @media (max-width:560px){.thpt-corner-btn{padding:.6rem .85rem;font-size:.82rem}.vlcm-feature-body{padding:1rem}}
+
+.vlcm-chip-disabled{opacity:.45;cursor:not-allowed}
+.vlcm-sbd-input{flex:1;min-width:200px;padding:.7rem .9rem;border-radius:.8rem;border:2px solid #bfdbfe;background:#eff6ff;color:#1a365d;font-weight:900;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;outline:none}
+.vlcm-sbd-input:focus{border-color:#2563eb;background:#fff}
+.vlcm-combo-step{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .85rem;border-radius:9999px;border:2px solid #e5e7eb;background:#f9fafb;color:#6b7280;font-weight:800;font-size:.85rem}
+.vlcm-combo-step.current{border-color:#1a365d;background:#1a365d;color:#fff}
+.vlcm-combo-step.done{border-color:#bbf7d0;background:#f0fdf4;color:#15803d}
+.vlcm-lookup-record{border:1px solid #e5e7eb;border-radius:1rem;padding:.9rem;margin-bottom:.75rem;background:#fff}
