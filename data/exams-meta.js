@@ -181,6 +181,29 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: false,
     },
+    // --- Vật lí THPT (đề trường / sở) ---
+    {
+        id: "thpt_tq_01",
+        type: "THPT",
+        subject: "physics",
+        category: "physics",
+        title: "Thi thử TN THPT 2026 Vật lí lần 1 - Chuyên Tuyên Quang (Mã đề 102)",
+        questionsCount: 28,
+        time: 50,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
+    {
+        id: "thpt_pbc_01",
+        type: "THPT",
+        subject: "physics",
+        category: "physics",
+        title: "Khảo sát, đánh giá chất lượng Vật lí 2025-2026 - Chuyên Phan Bội Châu, Nghệ An (Mã đề 0201)",
+        questionsCount: 28,
+        time: 50,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
 ];
 
 // --- DỮ LIỆU CÂU HỎI CHI TIẾT TỪNG ĐỀ ---
