@@ -1586,12 +1586,12 @@
     <!-- ================= 5. KẾT QUẢ HIỆN ĐẠI ================= -->
     <div id="view-exam-result" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-gray-50 overflow-y-auto py-10">
         <div class="absolute top-[-10%] right-[-10%] w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
-        <div class="absolute bottom-[-10%] left-[-10%] w-96 h-96 bg-red-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-96 h-96 bg-sky-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
 
         <div class="relative z-10 w-full max-w-2xl mx-4 flex flex-col items-center">
-            <!-- Giấy chứng nhận kết quả thi (kiểu phiếu báo điểm TSA, đầu giấy là VLCM) -->
-            <div class="bg-white rounded-3xl shadow-2xl w-full p-8 md:p-10 border-2 border-red-200" id="result-paper">
-                <!-- Đầu giấy: VLCM thay cho TSA -->
+            <!-- Bảng kết quả bài thi (đầu bảng là VLCM) -->
+            <div class="bg-white rounded-3xl shadow-2xl w-full p-8 md:p-10 border-2 border-blue-200" id="result-paper">
+                <!-- Đầu bảng: VLCM -->
                 <div class="flex items-start justify-between gap-4 pb-4 border-b-2 border-gray-100">
                     <div class="text-5xl font-black tracking-tight leading-none" style="color: #1e3a8a;">VLCM</div>
                     <div class="text-right text-[11px] md:text-xs font-bold leading-relaxed" style="color: #1e3a8a;">
@@ -1600,11 +1600,11 @@
                     </div>
                 </div>
 
-                <!-- Băng đỏ tiêu đề (chỉ dùng cho TSA/THPT) -->
-                <div class="bg-custom-red text-white text-center font-black text-lg md:text-xl tracking-wide py-2.5 rounded-lg mt-5" id="result-banner-tsa">GIẤY CHỨNG NHẬN KẾT QUẢ THI</div>
-                <p class="text-center font-bold tracking-[0.3em] text-custom-red text-xs mt-2" id="result-banner-tsa-sub">TEST REPORT FORM</p>
+                <!-- Băng xanh dương tiêu đề (chỉ dùng cho TSA/THPT) -->
+                <div class="bg-vlcm-blue text-white text-center font-black text-lg md:text-xl tracking-wide py-2.5 rounded-lg mt-5" id="result-banner-tsa">KẾT QUẢ BÀI THI</div>
+                <p class="text-center font-bold tracking-[0.3em] text-vlcm-blue text-xs mt-2" id="result-banner-tsa-sub">VLCM &middot; TSA &bull; HSA &bull; THPT</p>
 
-                <!-- Tiêu đề kiểu phiếu báo điểm HSA (chỉ hiện khi làm đề HSA, không có chữ "giấy chứng nhận") -->
+                <!-- Tiêu đề kết quả HSA (chỉ hiện khi làm đề HSA) -->
                 <div id="result-banner-hsa" class="hidden mt-5">
                     <div class="flex items-start justify-between gap-4">
                         <div>
@@ -1631,7 +1631,7 @@
 
                 <!-- Điểm tổng + điểm theo phần -->
                 <div class="w-full flex flex-col md:flex-row gap-4 mt-6">
-                    <div class="bg-custom-red text-white rounded-2xl p-6 md:w-60 shrink-0 flex flex-col items-center justify-center" id="result-score-box">
+                    <div class="bg-vlcm-blue text-white rounded-2xl p-6 md:w-60 shrink-0 flex flex-col items-center justify-center" id="result-score-box">
                         <div class="text-sm font-bold" id="result-score-title">Điểm bài thi</div>
                         <div class="text-[11px] font-semibold opacity-75 tracking-widest" id="result-score-sub">OVERALL SCORE</div>
                         <div class="flex items-baseline gap-1 mt-2">
@@ -1672,7 +1672,7 @@
                 <button onclick="closeResultAndGoHome()" class="flex-1 py-3.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition-colors">
                     Trở về thư viện
                 </button>
-                <button onclick="openReviewExam()" class="flex-1 py-3.5 bg-custom-red hover:bg-red-800 text-white font-bold rounded-xl shadow-lg transition-colors">
+                <button onclick="openReviewExam()" class="flex-1 py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl shadow-lg transition-colors">
                     Xem đáp án chi tiết
                 </button>
             </div>
@@ -1936,7 +1936,7 @@
     </div>
 
     <script src="data/exams-meta.js"></script>
-    <script src="data/exams-questions.js?v=76"></script>
+    <script src="data/exams-questions.js?v=78"></script>
     <script src="data/courses.js"></script>
     <script src="data/library.js"></script>
     <script src="js/core.js"></script>
