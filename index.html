@@ -1841,61 +1841,102 @@
     
     <!-- ================= 6. JAVASCRIPT (tách theo tính năng) ================= -->
 
-    <!-- GHÉP ĐỀ TỪ ĐỀ TRƯỜNG/SỞ -->
-    <div id="modal-mixed-exam" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 p-3" onclick="if(event.target===this) closeMixedExamModal()" role="dialog" aria-modal="true" aria-label="Ghép đề">
-        <div class="vlcm-feature-modal">
+    <!-- GHÉP ĐỀ 3 MÔN THEO TỔ HỢP -->
+    <div id="modal-mixed-exam" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 p-3" onclick="if(event.target===this) closeMixedExamModal()" role="dialog" aria-modal="true" aria-label="Ghép đề 3 môn">
+        <div class="vlcm-feature-modal vlcm-feature-modal-wide">
             <div class="vlcm-feature-head">
                 <div>
-                    <h3><i class="fa-solid fa-shuffle"></i> Ghép đề mới</h3>
-                    <p>Bốc ngẫu nhiên câu hỏi từ các đề trường/sở thành một đề đúng cấu trúc.</p>
+                    <h3><i class="fa-solid fa-shuffle"></i> Ghép đề thi 3 môn</h3>
+                    <p>Chọn tổ hợp, web bốc câu từ các đề trường/sở thành một bài thi 3 môn làm tuần tự như thi thật.</p>
                 </div>
                 <button type="button" class="vlcm-feature-close" onclick="closeMixedExamModal()" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="vlcm-feature-body">
-                <div class="vlcm-feature-label">1. Chọn môn</div>
-                <div id="mixed-subject-row" class="flex flex-wrap gap-2 mb-4"></div>
-                <div class="vlcm-feature-label">2. Chọn đề nguồn <span class="font-semibold normal-case tracking-normal">(bỏ tick đề không muốn lấy câu)</span></div>
-                <div id="mixed-source-list" class="vlcm-source-list"></div>
+                <div class="vlcm-feature-label">1. Chọn tổ hợp</div>
+                <div id="mixed-combo-row" class="flex flex-wrap gap-2 mb-4"></div>
+                <div class="vlcm-feature-label">2. Chọn đề nguồn từng môn <span class="font-semibold normal-case tracking-normal">(bỏ tick đề không muốn lấy câu)</span></div>
+                <div id="mixed-source-list" class="vlcm-source-list" style="max-height:320px"></div>
                 <div id="mixed-structure-note" class="vlcm-feature-note"></div>
-                <button type="button" id="btn-create-mixed" onclick="createMixedExam()" class="vlcm-feature-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Ghép đề ngay</button>
+                <button type="button" id="btn-create-mixed" onclick="createMixedExam()" class="vlcm-feature-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Ghép đề và bắt đầu thi 3 môn</button>
                 <div id="mixed-my-list"></div>
             </div>
         </div>
     </div>
 
-    <!-- TRA CỨU ĐIỂM TỔ HỢP 3 MÔN -->
+    <!-- MÀN CHUYỂN MÔN BÀI THI GHÉP -->
+    <div id="modal-combo-transition" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/60 p-3" role="dialog" aria-modal="true" aria-label="Chuyển môn bài thi ghép">
+        <div class="vlcm-feature-modal">
+            <div class="vlcm-feature-head">
+                <div>
+                    <h3 id="combo-transition-title">Bài thi ghép 3 môn</h3>
+                    <p>Làm tuần tự từng môn, nộp xong một môn mới chuyển sang môn tiếp theo.</p>
+                </div>
+            </div>
+            <div class="vlcm-feature-body">
+                <div id="combo-transition-progress" class="flex flex-wrap gap-2 mb-4"></div>
+                <p id="combo-transition-desc" class="text-sm font-semibold text-gray-700 leading-relaxed mb-4"></p>
+                <button type="button" id="btn-combo-next" onclick="startComboPart()" class="vlcm-feature-primary"><i class="fa-solid fa-play"></i> Bắt đầu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- KẾT QUẢ BÀI THI GHÉP 3 MÔN -->
+    <div id="modal-combo-result" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/60 p-3" role="dialog" aria-modal="true" aria-label="Kết quả bài thi ghép">
+        <div class="vlcm-feature-modal vlcm-feature-modal-wide">
+            <div class="vlcm-feature-head">
+                <div>
+                    <h3><i class="fa-solid fa-trophy"></i> Kết quả bài thi ghép 3 môn</h3>
+                    <p>Điểm từng môn thang 10, tổng tổ hợp thang 30.</p>
+                </div>
+                <button type="button" class="vlcm-feature-close" onclick="closeComboResult()" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="vlcm-feature-body">
+                <div id="combo-result-body"></div>
+                <button type="button" onclick="closeComboResult()" class="vlcm-feature-primary" style="margin-top:1rem">Về Phòng luyện THPT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRA CỨU ĐIỂM TỔ HỢP BẰNG SỐ BÁO DANH -->
     <div id="modal-combo" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 p-3" onclick="if(event.target===this) closeComboModal()" role="dialog" aria-modal="true" aria-label="Tra cứu điểm tổ hợp">
         <div class="vlcm-feature-modal vlcm-feature-modal-wide">
             <div class="vlcm-feature-head">
                 <div>
                     <h3><i class="fa-solid fa-ranking-star"></i> Tra cứu điểm tổ hợp 3 môn</h3>
-                    <p>Điểm môn thang 10 từ các đề THPT đã làm, cộng thành điểm tổ hợp thang 30.</p>
+                    <p>Điền số báo danh để xem điểm 3 môn và tổng tổ hợp của học viên.</p>
                 </div>
                 <button type="button" class="vlcm-feature-close" onclick="closeComboModal()" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="vlcm-feature-body">
-                <div class="flex flex-wrap items-end gap-3 mb-4">
+                <label class="vlcm-feature-label" for="combo-sbd-input">Số báo danh</label>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <input id="combo-sbd-input" type="text" placeholder="Ví dụ: VLCM0001" autocomplete="off"
+                        onkeydown="if(event.key==='Enter') searchComboBySbd()"
+                        class="vlcm-sbd-input">
+                    <button type="button" onclick="searchComboBySbd()" class="vlcm-feature-secondary" style="background:linear-gradient(135deg,#c51624,#e11d48);color:#fff;border-color:#c51624"><i class="fa-solid fa-magnifying-glass"></i> Tra cứu</button>
+                </div>
+                <div id="combo-lookup-result"></div>
+                <div class="flex flex-wrap items-end gap-3 mb-4" style="margin-top:1.25rem">
                     <div class="flex-1 min-w-[180px]">
-                        <label class="vlcm-feature-label" for="combo-select">Tổ hợp xét tuyển</label>
-                        <select id="combo-select" onchange="renderComboResults()" class="vlcm-feature-select"></select>
+                        <label class="vlcm-feature-label" for="combo-select">Bảng xếp hạng theo tổ hợp</label>
+                        <select id="combo-select" onchange="renderComboRanking()" class="vlcm-feature-select"></select>
                     </div>
                     <div class="flex-1 min-w-[180px]">
                         <label class="vlcm-feature-label" for="combo-mode">Cách lấy điểm môn</label>
-                        <select id="combo-mode" onchange="renderComboResults()" class="vlcm-feature-select">
+                        <select id="combo-mode" onchange="renderComboRanking()" class="vlcm-feature-select">
                             <option value="best">Điểm cao nhất</option>
                             <option value="latest">Lần làm gần nhất</option>
                         </select>
                     </div>
                     <button type="button" onclick="loadComboData(true)" class="vlcm-feature-secondary"><i class="fa-solid fa-rotate"></i> Tải lại</button>
                 </div>
-                <div id="combo-my-summary"></div>
                 <div id="combo-ranking"></div>
             </div>
         </div>
     </div>
 
     <script src="data/exams-meta.js"></script>
-    <script src="data/exams-questions.js?v=64"></script>
+    <script src="data/exams-questions.js?v=65"></script>
     <script src="data/courses.js"></script>
     <script src="data/library.js"></script>
     <script src="js/core.js"></script>
