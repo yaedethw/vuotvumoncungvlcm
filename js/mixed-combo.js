@@ -18,6 +18,8 @@
             { code: 'B08', subjects: ['math', 'biology', 'english'] }
         ];
         let mixedSelectedSubject = 'math';
+        let mixedSelectedCombo = 'A00';
+        let comboExamSession = null;
         let mixedExamDefs = [];
         let comboUsersCache = null;
 
@@ -231,7 +233,7 @@
                 id: def.id, type: 'THPT', subject: def.subject, category: def.subject,
                 title: def.title, questionsCount: questions.length,
                 time: MIXED_SUBJECTS[def.subject] ? MIXED_SUBJECTS[def.subject].time : 50,
-                img: 'fa-shuffle', isVip: false, isMixed: true
+                img: 'fa-shuffle', isVip: false, isMixed: true, hideFromList: !!def.hideFromList, comboCode: def.comboCode || null
             };
             if (existingIdx >= 0) examsMeta[existingIdx] = meta; else examsMeta.push(meta);
             allExamsData[def.id] = questions;
@@ -270,44 +272,65 @@
             mixedExamDefs.forEach(materializeMixedExam);
             saveMixedDefsLocally();
         }
+        // --- GHÉP ĐỀ 3 MÔN THEO TỔ HỢP ---
+        function comboSubjectAvailable(subject) {
+            if (!MIXED_SUBJECTS[subject]) return false;
+            const sources = mixedSourceExams(subject).map(e => e.id);
+            try { buildMixedQuestionRefs(subject, sources, () => 0.5); return true; }
+            catch (e) { return false; }
+        }
+        function comboAvailability(combo) {
+            const missing = combo.subjects.filter(subject => !comboSubjectAvailable(subject));
+            return { available: missing.length === 0, missing };
+        }
         function openMixedExamModal() {
             if (!currentUser || !currentSessionEmail) { showToast('Bạn đăng nhập trước rồi ghép đề nhé.'); return; }
             document.getElementById('modal-mixed-exam').classList.remove('hidden');
             renderMixedModal();
         }
         function closeMixedExamModal() { document.getElementById('modal-mixed-exam').classList.add('hidden'); }
-        function setMixedSubject(subject) {
-            if (!MIXED_SUBJECTS[subject]) return;
-            mixedSelectedSubject = subject;
+        function setMixedCombo(code) {
+            if (!COMBO_DEFINITIONS.some(c => c.code === code)) return;
+            mixedSelectedCombo = code;
             renderMixedModal();
         }
         function renderMixedModal() {
-            const row = document.getElementById('mixed-subject-row');
+            const combo = COMBO_DEFINITIONS.find(c => c.code === mixedSelectedCombo) || COMBO_DEFINITIONS[0];
+            const row = document.getElementById('mixed-combo-row');
             if (row) {
-                row.innerHTML = Object.entries(MIXED_SUBJECTS).map(([key, s]) =>
-                    `<button type="button" onclick="setMixedSubject('${key}')" class="vlcm-subject-chip ${mixedSelectedSubject === key ? 'active' : ''}">${s.label}</button>`
-                ).join('');
+                row.innerHTML = COMBO_DEFINITIONS.map(c => {
+                    const av = comboAvailability(c);
+                    return `<button type="button" ${av.available ? '' : 'disabled'} onclick="setMixedCombo('${c.code}')" title="${av.available ? '' : 'Chưa đủ đề môn ' + av.missing.map(m => COMBO_SUBJECT_LABELS[m]).join(', ')}" class="vlcm-subject-chip ${mixedSelectedCombo === c.code ? 'active' : ''} ${av.available ? '' : 'vlcm-chip-disabled'}">${c.code} · ${c.subjects.map(x => COMBO_SUBJECT_LABELS[x]).join(' + ')}${av.available ? '' : ' (chưa đủ đề)'}</button>`;
+                }).join('');
             }
-            const sources = mixedSourceExams(mixedSelectedSubject);
             const list = document.getElementById('mixed-source-list');
             if (list) {
-                list.innerHTML = sources.length ? sources.map(e => `
-                    <label class="vlcm-source-item">
-                        <input type="checkbox" class="mixed-source-check" value="${vlcmEsc(e.id)}" checked>
-                        <span class="flex-1">${vlcmEsc(e.title)}</span>
-                        <span class="text-xs text-gray-400 font-bold">${(allExamsData[e.id] || []).length} câu</span>
-                    </label>`).join('')
-                    : '<div class="text-sm text-gray-500 font-semibold py-3">Chưa có đề nguồn cho môn này.</div>';
+                list.innerHTML = combo.subjects.map(subject => {
+                    if (!MIXED_SUBJECTS[subject]) return `<div class="vlcm-feature-note">Môn ${COMBO_SUBJECT_LABELS[subject]} chưa có đề trường/sở trên web nên chưa ghép được tổ hợp ${combo.code}.</div>`;
+                    const sources = mixedSourceExams(subject);
+                    const st = MIXED_SUBJECTS[subject].structure;
+                    return `<div class="vlcm-feature-label" style="margin-top:.8rem">${MIXED_SUBJECTS[subject].label} · ${st.multiple_choice} trắc nghiệm + ${st.true_false} đúng/sai + ${st.fill_blank} trả lời ngắn · ${MIXED_SUBJECTS[subject].time} phút</div>` +
+                        (sources.length ? sources.map(e => `
+                        <label class="vlcm-source-item">
+                            <input type="checkbox" class="mixed-source-check" data-subject="${subject}" value="${vlcmEsc(e.id)}" checked>
+                            <span class="flex-1">${vlcmEsc(e.title)}</span>
+                            <span class="text-xs text-gray-400 font-bold">${(allExamsData[e.id] || []).length} câu</span>
+                        </label>`).join('') : '<div class="text-sm text-gray-500 font-semibold py-2">Chưa có đề nguồn cho môn này.</div>');
+                }).join('');
             }
-            const st = MIXED_SUBJECTS[mixedSelectedSubject].structure;
+            const av = comboAvailability(combo);
             const note = document.getElementById('mixed-structure-note');
-            if (note) note.textContent = `Cấu trúc đề ghép ${MIXED_SUBJECTS[mixedSelectedSubject].label}: ${st.multiple_choice} câu trắc nghiệm + ${st.true_false} câu đúng/sai + ${st.fill_blank} câu trả lời ngắn, thời gian ${MIXED_SUBJECTS[mixedSelectedSubject].time} phút. Mỗi lần ghép ra một đề khác nhau.`;
+            if (note) note.textContent = av.available
+                ? `Bài thi ghép ${combo.code} gồm 3 môn làm tuần tự: ${combo.subjects.map(x => COMBO_SUBJECT_LABELS[x]).join(' → ')}. Nộp xong một môn mới chuyển sang môn tiếp theo, không quay lại môn đã nộp. Mỗi lần ghép ra một bài thi khác nhau.`
+                : `Tổ hợp ${combo.code} chưa đủ đề môn ${av.missing.map(m => COMBO_SUBJECT_LABELS[m]).join(', ')} nên chưa ghép được. Hiện ghép được tổ hợp A00 (Toán + Vật lí + Hóa).`;
+            const btn = document.getElementById('btn-create-mixed');
+            if (btn) btn.disabled = !av.available;
             const mine = document.getElementById('mixed-my-list');
             if (mine) {
-                const myDefs = mixedExamDefs.filter(d => d.subject === mixedSelectedSubject);
+                const myDefs = mixedExamDefs.filter(d => !d.hideFromList);
                 mine.innerHTML = myDefs.length ? `
                     <div class="vlcm-my-mixed">
-                        <div class="vlcm-feature-label">Đề ghép của bạn (${myDefs.length})</div>
+                        <div class="vlcm-feature-label">Đề ghép 1 môn đã tạo trước đây (${myDefs.length})</div>
                         ${myDefs.map(d => `
                             <div class="vlcm-my-mixed-row">
                                 <i class="fa-solid fa-shuffle text-blue-700"></i>
@@ -319,8 +342,9 @@
             }
         }
         function startMixedExam(examId) {
+            const def = mixedExamDefs.find(d => d.id === examId);
             closeMixedExamModal();
-            filterTHPT(mixedSelectedSubject);
+            if (def) filterTHPT(def.subject);
             openConfirmModal(examId);
         }
         async function deleteMixedExam(examId) {
@@ -332,40 +356,181 @@
             saveMixedDefsLocally();
             saveMixedDefsToFirebase();
             renderMixedModal();
-            filterTHPT(mixedSelectedSubject);
             showToast('Đã xóa đề ghép.');
+        }
+        function buildComboExamRecord(session, results, sbd) {
+            const perSubject = session.subjects.map((subject, i) => ({
+                subject,
+                score: Math.round((parseFloat(results[i] && results[i].score) || 0) * 100) / 100,
+                correct: (results[i] && results[i].correct) || 0,
+                total: (results[i] && results[i].total) || 0,
+                examId: session.examIds[i]
+            }));
+            return {
+                id: session.id,
+                code: session.code,
+                subjects: [...session.subjects],
+                perSubject,
+                scores: Object.fromEntries(perSubject.map(x => [x.subject, x.score])),
+                total: Math.round(perSubject.reduce((a, x) => a + x.score, 0) * 100) / 100,
+                sbd: sbd || null,
+                at: Date.now(),
+                date: new Date().toLocaleDateString('vi-VN') + ' ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+            };
         }
         async function createMixedExam() {
             if (!currentUser || !currentSessionEmail) { showToast('Bạn đăng nhập trước rồi ghép đề nhé.'); return; }
-            const sourceIds = [...document.querySelectorAll('.mixed-source-check:checked')].map(el => el.value);
-            if (!sourceIds.length) { showToast('Bạn tick chọn ít nhất một đề nguồn nhé.'); return; }
+            const combo = COMBO_DEFINITIONS.find(c => c.code === mixedSelectedCombo) || COMBO_DEFINITIONS[0];
+            const av = comboAvailability(combo);
+            if (!av.available) { showToast(`Tổ hợp ${combo.code} chưa đủ đề môn ${av.missing.map(m => COMBO_SUBJECT_LABELS[m]).join(', ')}.`); return; }
             const btn = document.getElementById('btn-create-mixed');
             if (btn) btn.disabled = true;
             try {
-                const refs = buildMixedQuestionRefs(mixedSelectedSubject, sourceIds);
-                const number = mixedExamDefs.filter(d => d.subject === mixedSelectedSubject)
-                    .reduce((max, d) => Math.max(max, Number(d.number) || 0), 0) + 1;
-                const def = {
-                    id: `mixed_${mixedSelectedSubject}_${Date.now().toString(36)}${Math.floor(Math.random() * 46656).toString(36)}`,
-                    subject: mixedSelectedSubject,
-                    number,
-                    title: `Đề ghép ${MIXED_SUBJECTS[mixedSelectedSubject].short} số ${number}`,
-                    sourceExamIds: sourceIds,
-                    questionRefs: refs,
-                    createdAt: Date.now()
-                };
-                if (!materializeMixedExam(def)) throw new Error('Không ghép được đề, bạn thử lại nhé.');
-                mixedExamDefs.push(def);
+                const sessionId = 'combo_' + combo.code.toLowerCase() + '_' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
+                const defs = combo.subjects.map(subject => {
+                    const sourceIds = [...document.querySelectorAll(`.mixed-source-check[data-subject="${subject}"]:checked`)].map(el => el.value);
+                    if (!sourceIds.length) throw new Error(`Bạn tick chọn ít nhất một đề nguồn môn ${COMBO_SUBJECT_LABELS[subject]} nhé.`);
+                    return {
+                        id: `${sessionId}_${subject}`,
+                        subject,
+                        title: `Thi ghép ${combo.code} · ${MIXED_SUBJECTS[subject].label}`,
+                        sourceExamIds: sourceIds,
+                        questionRefs: buildMixedQuestionRefs(subject, sourceIds),
+                        createdAt: Date.now(),
+                        comboCode: combo.code,
+                        comboSessionId: sessionId,
+                        hideFromList: true
+                    };
+                });
+                defs.forEach(def => { if (!materializeMixedExam(def)) throw new Error('Không ghép được đề, bạn thử lại nhé.'); });
+                mixedExamDefs.push(...defs);
                 saveMixedDefsLocally();
                 saveMixedDefsToFirebase();
+                comboExamSession = {
+                    id: sessionId, code: combo.code, subjects: [...combo.subjects],
+                    examIds: defs.map(d => d.id), index: 0, results: [], awaitingNext: false, finished: false
+                };
                 closeMixedExamModal();
-                filterTHPT(mixedSelectedSubject);
-                showToast('Đã ghép xong ' + def.title + '. Chúc bạn làm bài tốt!');
+                showComboTransition(true);
             } catch (e) {
                 showToast(e.message || 'Không ghép được đề, bạn thử lại nhé.');
             } finally {
                 if (btn) btn.disabled = false;
             }
+        }
+        function comboExamAwaitingNext() {
+            return !!(comboExamSession && comboExamSession.awaitingNext && !comboExamSession.finished);
+        }
+        function showComboTransition(isStart) {
+            const session = comboExamSession;
+            if (!session) return;
+            const subject = session.subjects[session.index];
+            const meta = MIXED_SUBJECTS[subject];
+            const title = document.getElementById('combo-transition-title');
+            const desc = document.getElementById('combo-transition-desc');
+            const progress = document.getElementById('combo-transition-progress');
+            const btn = document.getElementById('btn-combo-next');
+            if (title) title.textContent = isStart ? `Bài thi ghép ${session.code} · 3 môn` : `Đã nộp môn ${COMBO_SUBJECT_LABELS[session.subjects[session.index - 1]]}`;
+            if (desc) desc.innerHTML = `Môn <b>${session.index + 1}/3: ${meta.label}</b> · ${(allExamsData[session.examIds[session.index]] || []).length} câu · ${meta.time} phút.<br>Thứ tự thi: ${session.subjects.map((x, i) => i < session.index ? `<s>${COMBO_SUBJECT_LABELS[x]}</s>` : COMBO_SUBJECT_LABELS[x]).join(' → ')}. Nộp môn này rồi không quay lại được.`;
+            if (progress) progress.innerHTML = session.subjects.map((x, i) =>
+                `<span class="vlcm-combo-step ${i < session.index ? 'done' : i === session.index ? 'current' : ''}">${i < session.index ? '<i class="fa-solid fa-check"></i>' : i + 1} ${COMBO_SUBJECT_LABELS[x]}</span>`).join('');
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-play"></i> Bắt đầu môn ${meta.label}`;
+            document.getElementById('modal-combo-transition').classList.remove('hidden');
+        }
+        function startComboPart() {
+            const session = comboExamSession;
+            if (!session || session.finished) return;
+            document.getElementById('modal-combo-transition').classList.add('hidden');
+            session.awaitingNext = false;
+            const subject = session.subjects[session.index];
+            currentExamId = session.examIds[session.index];
+            currentExamTime = MIXED_SUBJECTS[subject].time;
+            totalExamTime = currentExamTime * 60;
+            currentExamType = 'THPT';
+            userAnswers = {};
+            markedQuestions = new Set();
+            startActualExam();
+        }
+        async function saveComboExamRecord(record) {
+            if (!currentUser) return;
+            if (!Array.isArray(currentUser.comboExams)) currentUser.comboExams = [];
+            currentUser.comboExams = [record, ...currentUser.comboExams.filter(r => r && r.id !== record.id)].slice(0, 100);
+            try {
+                const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
+                if (currentSessionEmail) {
+                    users[currentSessionEmail] = currentUser;
+                    localStorage.setItem('yaecute_users', JSON.stringify(users));
+                }
+                localStorage.setItem('vlcm_combo_exams_' + vlcmSafeKey(currentSessionEmail || 'guest'), JSON.stringify(currentUser.comboExams));
+            } catch (e) {}
+            comboUsersCache = null;
+            if (!currentSessionEmail) return;
+            try {
+                await fetch(`${FIREBASE_DB_URL}/users/${vlcmSafeKey(currentSessionEmail)}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ comboExams: currentUser.comboExams, scores: currentUser.scores || [], sbd: currentUser.sbd || null })
+                });
+            } catch (e) { /* Mất mạng: kết quả vẫn lưu trên máy */ }
+        }
+        function showComboResult(record) {
+            const body = document.getElementById('combo-result-body');
+            if (body) {
+                body.innerHTML = `
+                    <div class="text-center mb-4">
+                        <div class="vlcm-feature-label" style="margin-bottom:.3rem">Bài thi ghép ${vlcmEsc(record.code)} ${record.sbd ? `<span class="vlcm-sbd-badge">${vlcmEsc(record.sbd)}</span>` : ''}</div>
+                        <div class="font-bold text-gray-700">${vlcmEsc(currentUser ? currentUser.name : '')}</div>
+                    </div>
+                    <div class="vlcm-combo-summary">
+                        ${record.perSubject.map(x => `
+                            <div class="vlcm-combo-cell">
+                                <div class="lbl">${COMBO_SUBJECT_LABELS[x.subject]}</div>
+                                <div class="val">${x.score.toFixed(2)}</div>
+                                <div class="text-[11px] font-semibold text-gray-500">thang 10 · đúng ${x.correct}/${x.total} câu</div>
+                            </div>`).join('')}
+                        <div class="vlcm-combo-cell total">
+                            <div class="lbl">Tổng ${vlcmEsc(record.code)}</div>
+                            <div class="val">${record.total.toFixed(2)}</div>
+                            <div class="text-[11px] font-semibold text-blue-200">thang 30</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 font-semibold text-center">Kết quả đã lưu. Vào mục <b>Tra cứu điểm tổ hợp</b> và điền số báo danh <b>${vlcmEsc(record.sbd || '')}</b> để xem lại.</p>`;
+            }
+            document.getElementById('modal-combo-result').classList.remove('hidden');
+        }
+        function closeComboResult() {
+            document.getElementById('modal-combo-result').classList.add('hidden');
+            document.getElementById('app-container').classList.remove('hidden');
+            if (typeof switchView === 'function') switchView('exam-school-list');
+        }
+        // Được js/exam.js gọi ngay sau khi nộp một môn. Trả true nếu đã xử lý
+        // chuyển môn/kết quả tổ hợp để exam.js không hiện giấy chứng nhận 1 môn.
+        function handleComboPartSubmitted(result) {
+            const session = comboExamSession;
+            if (!session || session.finished) return false;
+            if (session.awaitingNext) { showComboTransition(false); return true; }
+            if (currentExamId !== session.examIds[session.index]) return false;
+            session.results[session.index] = {
+                subject: session.subjects[session.index],
+                score: parseFloat(result.score) || 0,
+                correct: result.correct,
+                total: result.total
+            };
+            document.getElementById('view-active-exam').classList.add('hidden');
+            if (session.index < session.subjects.length - 1) {
+                session.index++;
+                session.awaitingNext = true;
+                showComboTransition(false);
+                return true;
+            }
+            session.finished = true;
+            const record = buildComboExamRecord(session, session.results, currentUser ? currentUser.sbd : null);
+            saveComboExamRecord(record);
+            setExamMode(false);
+            exitExamFullscreen();
+            showComboResult(record);
+            comboExamSession = null;
+            return true;
         }
 
         // --- TRA CỨU ĐIỂM TỔ HỢP ---
@@ -385,6 +550,15 @@
             const partial = Math.round(perSubject.reduce((a, b) => a + (b || 0), 0) * 100) / 100;
             return { perSubject, complete, total, partial };
         }
+        function normalizeSbdInput(value) {
+            return String(value || '').replace(/\s+/g, '').toUpperCase();
+        }
+        function findUserBySbd(usersObj, input) {
+            const target = normalizeSbdInput(input);
+            if (!target) return null;
+            const entry = Object.entries(usersObj || {}).find(([, u]) => u && normalizeSbdInput(u.sbd) === target);
+            return entry ? { key: entry[0], user: entry[1] } : null;
+        }
         function openComboModal() {
             if (!currentUser || !currentSessionEmail) { showToast('Bạn đăng nhập trước rồi tra cứu điểm nhé.'); return; }
             const select = document.getElementById('combo-select');
@@ -393,8 +567,13 @@
                     `<option value="${c.code}">${c.code} · ${c.subjects.map(s => COMBO_SUBJECT_LABELS[s]).join(' + ')}</option>`
                 ).join('');
             }
+            const input = document.getElementById('combo-sbd-input');
+            if (input) input.value = '';
+            const result = document.getElementById('combo-lookup-result');
+            if (result) result.innerHTML = '<div class="vlcm-feature-note" style="margin-top:0">Điền số báo danh của học viên rồi bấm <b>Tra cứu</b> để xem điểm 3 môn và tổng tổ hợp.</div>';
             document.getElementById('modal-combo').classList.remove('hidden');
             loadComboData(false);
+            if (input) setTimeout(() => input.focus(), 50);
         }
         function closeComboModal() { document.getElementById('modal-combo').classList.add('hidden'); }
         async function loadComboData(force) {
@@ -404,32 +583,73 @@
                 try { comboUsersCache = await fetchAllUsers(); }
                 catch (e) { comboUsersCache = {}; }
             }
-            renderComboResults();
+            renderComboRanking();
         }
-        function renderComboResults() {
+        async function searchComboBySbd() {
+            const input = document.getElementById('combo-sbd-input');
+            const result = document.getElementById('combo-lookup-result');
+            const sbd = normalizeSbdInput(input ? input.value : '');
+            if (!result) return;
+            if (!sbd) {
+                result.innerHTML = '<div class="vlcm-feature-note" style="margin-top:0">Bạn chưa điền số báo danh. Ví dụ: <b>VLCM0001</b>.</div>';
+                if (input) input.focus();
+                return;
+            }
+            result.innerHTML = '<div class="text-center text-gray-500 font-semibold py-6"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Đang tra cứu ' + vlcmEsc(sbd) + '...</div>';
+            try { comboUsersCache = await fetchAllUsers(); } catch (e) { /* dùng cache cũ nếu mất mạng */ }
+            const found = findUserBySbd(comboUsersCache || {}, sbd);
+            if (!found) {
+                result.innerHTML = `<div class="vlcm-feature-note" style="margin-top:0">Không tìm thấy học viên có số báo danh <b>${vlcmEsc(sbd)}</b>. Bạn kiểm tra lại số báo danh rồi tra cứu nhé.</div>`;
+                renderComboRanking();
+                return;
+            }
+            renderSbdLookupResult(found.user);
+            renderComboRanking();
+        }
+        function renderSbdLookupResult(user) {
+            const result = document.getElementById('combo-lookup-result');
+            if (!result) return;
+            const records = (Array.isArray(user.comboExams) ? user.comboExams : [])
+                .filter(r => r && r.code && Array.isArray(r.perSubject))
+                .sort((a, b) => (b.at || 0) - (a.at || 0));
+            const best = records.length ? records.reduce((a, b) => (parseFloat(b.total) > parseFloat(a.total) ? b : a)) : null;
+            const singleRows = COMBO_DEFINITIONS
+                .map(combo => ({ combo, ...computeComboRow(user, combo, 'best') }))
+                .filter(r => r.complete);
+            result.innerHTML = `
+                <div class="vlcm-feature-label">Kết quả tra cứu <span class="vlcm-sbd-badge">${vlcmEsc(user.sbd || '')}</span></div>
+                <div class="text-lg font-black text-navy mb-1">${vlcmEsc(user.name || 'Học viên VLCM')}</div>
+                ${best ? `<div class="text-sm font-bold text-gray-600 mb-3">Điểm tổ hợp cao nhất: <span class="text-custom-red">${vlcmEsc(best.code)} · ${parseFloat(best.total).toFixed(2)} / 30</span></div>` : ''}
+                ${records.length ? records.map(r => `
+                    <div class="vlcm-lookup-record">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="font-black text-navy">Thi ghép ${vlcmEsc(r.code)}</span>
+                            <span class="text-xs font-bold text-gray-500">${vlcmEsc(r.date || '')}</span>
+                        </div>
+                        <div class="vlcm-combo-summary" style="margin-bottom:0">
+                            ${r.perSubject.map(x => `
+                                <div class="vlcm-combo-cell">
+                                    <div class="lbl">${COMBO_SUBJECT_LABELS[x.subject] || vlcmEsc(x.subject)}</div>
+                                    <div class="val">${parseFloat(x.score).toFixed(2)}</div>
+                                    <div class="text-[11px] font-semibold text-gray-500">thang 10</div>
+                                </div>`).join('')}
+                            <div class="vlcm-combo-cell total">
+                                <div class="lbl">Tổng ${vlcmEsc(r.code)}</div>
+                                <div class="val">${parseFloat(r.total).toFixed(2)}</div>
+                                <div class="text-[11px] font-semibold text-blue-200">thang 30</div>
+                            </div>
+                        </div>
+                    </div>`).join('')
+                : '<div class="vlcm-feature-note">Học viên này chưa làm bài thi ghép 3 môn nào.</div>'}
+                ${singleRows.length ? `
+                    <div class="vlcm-feature-label" style="margin-top:1rem">Điểm tổ hợp từ các đề lẻ đã làm (điểm môn cao nhất)</div>
+                    ${singleRows.map(r => `<div class="vlcm-my-mixed-row"><span class="flex-1 font-bold text-sm text-gray-800">${r.combo.code} · ${r.combo.subjects.map((x, i) => COMBO_SUBJECT_LABELS[x] + ' ' + r.perSubject[i].toFixed(2)).join(' + ')}</span><span class="font-black text-navy">${r.total.toFixed(2)} / 30</span></div>`).join('')}` : ''}`;
+        }
+        function renderComboRanking() {
             const select = document.getElementById('combo-select');
             const modeEl = document.getElementById('combo-mode');
             const combo = COMBO_DEFINITIONS.find(c => c.code === (select && select.value)) || COMBO_DEFINITIONS[0];
             const mode = modeEl ? modeEl.value : 'best';
-            const myRow = computeComboRow(currentUser || {}, combo, mode);
-            const summary = document.getElementById('combo-my-summary');
-            if (summary) {
-                summary.innerHTML = `
-                    <div class="vlcm-feature-label">Điểm của bạn ${currentUser && currentUser.sbd ? `<span class="vlcm-sbd-badge">${vlcmEsc(currentUser.sbd)}</span>` : ''} · Tổ hợp ${combo.code}</div>
-                    <div class="vlcm-combo-summary">
-                        ${combo.subjects.map((s, i) => `
-                            <div class="vlcm-combo-cell">
-                                <div class="lbl">${COMBO_SUBJECT_LABELS[s]}</div>
-                                <div class="val">${myRow.perSubject[i] === null ? '—' : myRow.perSubject[i].toFixed(2)}</div>
-                                <div class="text-[11px] font-semibold text-gray-500">${myRow.perSubject[i] === null ? 'Chưa có điểm' : 'thang 10'}</div>
-                            </div>`).join('')}
-                        <div class="vlcm-combo-cell total">
-                            <div class="lbl">Tổng ${combo.code}</div>
-                            <div class="val">${myRow.total === null ? '—' : myRow.total.toFixed(2)}</div>
-                            <div class="text-[11px] font-semibold text-blue-200">${myRow.total === null ? 'Chưa đủ 3 môn' : 'thang 30'}</div>
-                        </div>
-                    </div>`;
-            }
             const ranking = document.getElementById('combo-ranking');
             if (!ranking) return;
             const myKey = vlcmSafeKey(currentSessionEmail || '');
@@ -441,7 +661,7 @@
                     return (b.total !== null ? b.total : b.partial) - (a.total !== null ? a.total : a.partial);
                 });
             if (!rows.length) {
-                ranking.innerHTML = '<div class="text-center text-gray-500 font-semibold py-8">Chưa có học viên nào có điểm tổ hợp ' + combo.code + '. Làm một đề THPT để mở bảng xếp hạng nhé!</div>';
+                ranking.innerHTML = '<div class="text-center text-gray-500 font-semibold py-8">Chưa có học viên nào có điểm tổ hợp ' + combo.code + '. Ghép một bài thi 3 môn để mở bảng xếp hạng nhé!</div>';
                 return;
             }
             ranking.innerHTML = `
@@ -465,5 +685,5 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="text-xs text-gray-500 font-semibold mt-3">Học viên chưa đủ 3 môn được xếp sau và chưa có điểm tổng. Điểm tự cập nhật mỗi khi nộp bài đề THPT.</p>`;
+                <p class="text-xs text-gray-500 font-semibold mt-3">Học viên chưa đủ 3 môn được xếp sau và chưa có điểm tổng. Điểm tự cập nhật mỗi khi nộp bài.</p>`;
         }

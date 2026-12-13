@@ -980,6 +980,13 @@ function openSubmitModal() {
             submitExam(true);
         }
         async function submitExam(forceSubmit = false) {
+            // Đang ở màn chuyển môn của bài thi ghép 3 môn: không nộp lại môn cũ.
+            if (typeof comboExamAwaitingNext === 'function' && comboExamAwaitingNext()) {
+                allowExamFullscreenExit = false;
+                hideExamFullscreenExitModal();
+                if (typeof showComboTransition === 'function') showComboTransition(false);
+                return;
+            }
             if (!forceSubmit) {
                 openSubmitModal();
                 return;
@@ -1036,6 +1043,12 @@ function openSubmitModal() {
                 users[currentSessionEmail] = currentUser;
                 localStorage.setItem('yaecute_users', JSON.stringify(users));
                 recordScoreSummary(currentUser.examHistory[0]);
+
+                // Bài thi ghép 3 môn: chuyển môn tiếp theo / hiện kết quả tổ hợp
+                // thay cho giấy chứng nhận một môn.
+                if (typeof handleComboPartSubmitted === 'function' && handleComboPartSubmitted(result)) {
+                    return;
+                }
 
                 document.getElementById('view-active-exam').classList.add('hidden');
                 document.getElementById('view-exam-result').classList.remove('hidden');

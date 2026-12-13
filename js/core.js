@@ -510,7 +510,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
 
             const thptContainer = document.getElementById('thpt-exam-container');
             thptContainer.innerHTML = '';
-            const filteredExams = examsMeta.filter(exam => exam.type === 'THPT' && exam.subject === subject);
+            const filteredExams = examsMeta.filter(exam => exam.type === 'THPT' && exam.subject === subject && !exam.hideFromList);
 
             if (filteredExams.length === 0) {
                 thptContainer.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500 bg-white rounded-2xl border border-gray-100 font-semibold shadow-sm">Chưa có đề thi nào trong mục này.</div>`;
