@@ -266,6 +266,29 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: false,
     },
+    // --- Sinh học THPT (đề trường / sở) ---
+    {
+        id: "thpt_hl_0401",
+        type: "THPT",
+        subject: "biology",
+        category: "biology",
+        title: "Khảo sát khối 12 lần 1 Sinh học - Chuyên Hạ Long 2025-2026 (Mã 0401)",
+        questionsCount: 28,
+        time: 50,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
+    {
+        id: "thpt_hn_sinh_2205",
+        type: "THPT",
+        subject: "biology",
+        category: "biology",
+        title: "Khảo sát chất lượng Sinh học lớp 12 - Sở GD&ĐT Hà Nội 2025-2026 (Mã 2205)",
+        questionsCount: 28,
+        time: 50,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
 ];
 
 // --- DỮ LIỆU CÂU HỎI CHI TIẾT TỪNG ĐỀ ---
