@@ -2053,3 +2053,16 @@ body:not(.theme-light) .vlcm-feature-modal{background:#f8fafc;color:#1f2937}
 .vlcm-combo-step.current{border-color:#1a365d;background:#1a365d;color:#fff}
 .vlcm-combo-step.done{border-color:#bbf7d0;background:#f0fdf4;color:#15803d}
 .vlcm-lookup-record{border:1px solid #e5e7eb;border-radius:1rem;padding:.9rem;margin-bottom:.75rem;background:#fff}
+
+/* ===== Bài đọc hiểu TSA: chữ to, cách đoạn như thi thật ===== */
+.reading-passage{background:#f8fafc;border:1px solid #e2e8f0;border-left:5px solid #f59e0b;border-radius:14px;padding:22px 26px;margin:0 0 22px;color:#1f2937;font-size:19px;line-height:1.8;text-align:justify;max-height:62vh;overflow-y:auto;scrollbar-width:thin}
+.reading-passage .reading-intro{font-weight:700;font-size:17px;color:#92400e;margin-bottom:10px;text-align:left}
+.reading-passage .reading-title{font-weight:800;font-size:22px;line-height:1.4;text-align:center;color:#1a365d;margin:6px 0 18px;text-transform:uppercase}
+.reading-passage p{margin:0 0 1em;text-indent:1.6em}
+.reading-passage p:last-child{margin-bottom:0}
+.reading-passage .reading-para-num{font-weight:800;color:#b45309}
+.reading-exam .text-lg{font-size:19px;line-height:1.75}
+body.theme-luxury .reading-passage{background:#111c30;border-color:#24365a;color:#e5edf9}
+body.theme-luxury .reading-passage .reading-title{color:#fbbf24}
+body.theme-luxury .reading-passage .reading-intro{color:#fcd34d}
+@media (max-width:640px){.reading-passage{font-size:17.5px;line-height:1.75;padding:16px 16px;max-height:none}.reading-passage .reading-title{font-size:19px}.reading-passage p{text-indent:1.2em}.reading-exam .text-lg{font-size:17.5px}}
