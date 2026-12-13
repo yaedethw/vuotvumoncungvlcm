@@ -352,9 +352,42 @@
                 return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 mx-1 rounded-lg border border-red-300 bg-red-50 text-base">${wrongPart} <i class="fa-solid fa-arrow-right text-xs text-gray-400"></i> <span class="text-green-700 font-bold">${cAns}</span></span>`;
             });
         }
+
+        // --- CÂU ĐIỀN NHIỀU CHỖ TRỐNG: đáp án chuẩn ngăn cách bằng dấu chấm phẩy ---
+        function getFillBlankCorrectParts(q) {
+            return String((q && q.correctAnswer) || '').split(';').map(x => x.trim()).filter(x => x !== '');
+        }
+        function getFillBlankUserParts(q) {
+            const total = getFillBlankCorrectParts(q).length;
+            const raw = typeof userAnswers[q.id] === 'string' ? userAnswers[q.id] : '';
+            const parts = raw.split(';').map(x => x.trim());
+            while (parts.length < total) parts.push('');
+            return parts.slice(0, Math.max(total, 1));
+        }
+        function fillBlankDisplayContent(q) {
+            let content = String(q.content || '');
+            if (getFillBlankCorrectParts(q).length > 1) {
+                content = content
+                    .replace(/\(nhập các từ theo thứ tự, cách nhau bằng dấu chấm phẩy\)/gi, '(điền vào từng ô trống bên dưới theo thứ tự)')
+                    .replace(/\(nhập[^)]*cách nhau bằng dấu chấm phẩy[^)]*\)/gi, '(điền vào từng ô trống bên dưới theo thứ tự)');
+            }
+            return content;
+        }
+        function escapeFillBlankAttr(val) {
+            return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        }
+        function saveFillBlankPart(qId, partIdx, totalParts, value) {
+            const raw = typeof userAnswers[qId] === 'string' ? userAnswers[qId] : '';
+            const parts = raw.split(';').map(x => x.trim());
+            while (parts.length < totalParts) parts.push('');
+            parts[partIdx] = value.trim();
+            userAnswers[qId] = parts.slice(0, totalParts).join('; ');
+            updateQuestionGridStatus(qId);
+        }
         function renderExamContainer(examData) {
             const container = document.getElementById('exam-content-container'); 
             container.innerHTML = ''; 
+            container.classList.toggle('reading-exam', examData.some(q => String(q.content || '').includes('reading-passage')));
 
             if(examData.length === 0) {
                 container.innerHTML = '<p class="text-center text-gray-500 mt-10">Dữ liệu đề thi đang được cập nhật...</p>';
@@ -366,7 +399,7 @@
                     <div id="question-${index + 1}" class="flex items-start gap-4 mb-10 scroll-mt-6">
                         <div class="w-10 h-10 shrink-0 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">${index + 1}</div>
                         <div class="pt-1 flex-1 text-lg text-gray-800 w-full">
-                            <div class="mb-4 leading-relaxed">${q.type === 'drag_drop' ? buildDragDropExamHTML(q) : q.content}</div>
+                            <div class="mb-4 leading-relaxed">${q.type === 'drag_drop' ? buildDragDropExamHTML(q) : (q.type === 'fill_blank' ? fillBlankDisplayContent(q) : q.content)}</div>
                 `;
 
                 if (q.type === 'true_false') {
@@ -397,12 +430,27 @@
                     questionHTML += `</tbody></table></div>`;
                 } 
                 else if (q.type === 'fill_blank') {
-                    questionHTML += `
+                    const fbParts = getFillBlankCorrectParts(q);
+                    if (fbParts.length > 1) {
+                        const userParts = getFillBlankUserParts(q);
+                        questionHTML += `<div class="mt-4 flex flex-col gap-3"><span class="font-semibold text-gray-700">Điền vào từng ô trống:</span><div class="flex flex-wrap gap-3">`;
+                        fbParts.forEach((_, partIdx) => {
+                            questionHTML += `
+                                <label class="flex items-center gap-2">
+                                    <span class="text-sm font-bold text-gray-500">Ô ${partIdx + 1}:</span>
+                                    <input type="text" value="${escapeFillBlankAttr(userParts[partIdx])}" oninput="saveFillBlankPart(${q.id}, ${partIdx}, ${fbParts.length}, this.value)" class="w-44 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 font-mono" placeholder="Điền ô ${partIdx + 1}...">
+                                </label>`;
+                        });
+                        questionHTML += `</div></div>`;
+                    } else {
+                        const currentVal = typeof userAnswers[q.id] === 'string' ? userAnswers[q.id] : '';
+                        questionHTML += `
                         <div class="mt-4 flex flex-wrap items-center gap-3">
                             <span class="font-semibold text-gray-700">Điền đáp án:</span>
-                            <input type="text" oninput="saveFillBlank(${q.id}, this.value)" class="w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 font-mono" placeholder="Nhập giá trị...">
+                            <input type="text" value="${escapeFillBlankAttr(currentVal)}" oninput="saveFillBlank(${q.id}, this.value)" class="w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 font-mono" placeholder="Nhập giá trị...">
                         </div>
                     `;
+                    }
                 }
                 else if (q.type === 'multiple_choice') {
                     questionHTML += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">`;
@@ -759,6 +807,16 @@
                 return answered < total ? 'partial' : 'complete';
             }
 
+            if (q.type === 'fill_blank') {
+                const total = getFillBlankCorrectParts(q).length;
+                if (total > 1) {
+                    const filled = getFillBlankUserParts(q).filter(x => x.trim() !== '').length;
+                    if (filled === 0) return 'unanswered';
+                    return filled < total ? 'partial' : 'complete';
+                }
+                return typeof answer === 'string' && answer.trim() !== '' ? 'complete' : 'unanswered';
+            }
+
             if (q.type === 'multiple_select') {
                 return Array.isArray(answer) && answer.length > 0 ? 'complete' : 'unanswered';
             }
@@ -846,11 +904,14 @@
         // --- CHUẨN HÓA SO SÁNH ĐÁP ÁN ĐIỀN KHUYẾT ---
         function normalizeBlankAnswer(val) {
             if (typeof val !== 'string') return '';
-            return val
+            return val.split(';').map(part => part
                 .trim()
-                .replace(/\s*;\s*/g, '; ')
+                .replace(/\s+/g, ' ')
                 .replace(/,/g, '.')
-                .toLowerCase();
+                .replace(/[.]+$/, '')
+                .trim()
+                .toLowerCase()
+            ).join('; ');
         }
 
         function isFillBlankMatch(userVal, correctVal) {
@@ -1223,6 +1284,7 @@ function openSubmitModal() {
         function renderReviewContainer(examData) {
             const container = document.getElementById('review-content-container'); 
             container.innerHTML = ''; 
+            container.classList.toggle('reading-exam', examData.some(q => String(q.content || '').includes('reading-passage')));
 
             examData.forEach((q, index) => {
                 let isFullyCorrect = checkQuestionCorrectness(q);
@@ -1233,7 +1295,7 @@ function openSubmitModal() {
                     <div id="review-question-${index + 1}" class="flex items-start gap-4 mb-8 scroll-mt-6 p-6 rounded-2xl border ${borderColor}">
                         <div class="w-10 h-10 shrink-0 ${qColor} text-white rounded-full flex items-center justify-center font-bold text-lg shadow-sm">${index + 1}</div>
                         <div class="pt-1 flex-1 text-lg text-gray-800 w-full">
-                            <div class="mb-4 leading-relaxed font-medium">${q.type === 'drag_drop' ? buildDragDropReviewHTML(q) : q.content}</div>
+                            <div class="mb-4 leading-relaxed font-medium">${q.type === 'drag_drop' ? buildDragDropReviewHTML(q) : (q.type === 'fill_blank' ? fillBlankDisplayContent(q) : q.content)}</div>
                 `;
 
                 if (q.type === 'true_false') {
@@ -1277,6 +1339,26 @@ function openSubmitModal() {
                     });
                     questionHTML += `</tbody></table></div>`;
                 } 
+                else if (q.type === 'fill_blank' && getFillBlankCorrectParts(q).length > 1) {
+                    const correctParts = getFillBlankCorrectParts(q);
+                    const userParts = getFillBlankUserParts(q);
+                    let isCorrect = isFillBlankMatch(userAnswers[q.id], q.correctAnswer);
+                    const userChips = correctParts.map((cPart, partIdx) => {
+                        const uPart = userParts[partIdx] || '';
+                        const partOk = normalizeBlankAnswer(uPart) === normalizeBlankAnswer(cPart);
+                        return `<div class="flex items-center gap-2"><span class="text-sm font-bold text-gray-500">Ô ${partIdx + 1}:</span><div class="px-4 py-2 border rounded-lg font-mono font-bold ${partOk ? 'border-green-500 bg-green-50 text-green-700' : (uPart === '' ? 'border-gray-300 bg-gray-100 text-gray-500' : 'border-red-500 bg-red-50 text-red-700')}">${uPart === '' ? 'Bỏ trống' : uPart}</div>${partOk ? '<i class="fa-solid fa-check text-green-500"></i>' : '<i class="fa-solid fa-xmark text-red-500"></i>'}</div>`;
+                    }).join('');
+                    const correctChips = correctParts.map((cPart, partIdx) => `<div class="flex items-center gap-2"><span class="text-sm font-bold text-gray-500">Ô ${partIdx + 1}:</span><div class="px-4 py-2 border border-green-500 bg-green-50 rounded-lg font-mono font-bold text-green-700">${cPart}</div></div>`).join('');
+                    questionHTML += `
+                        <div class="mt-4 flex flex-col gap-3 p-4 bg-white rounded-xl border border-gray-200">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span class="font-semibold text-gray-500 text-sm uppercase">Câu trả lời của bạn:</span>
+                                ${userChips}
+                            </div>
+                            ${!isCorrect ? `<div class="flex flex-wrap items-center gap-3 mt-2"><span class="font-semibold text-gray-500 text-sm uppercase">Đáp án chuẩn:</span>${correctChips}</div>` : ''}
+                        </div>
+                    `;
+                }
                 else if (q.type === 'fill_blank') {
                     let uAns = userAnswers[q.id] || "";
                     let isCorrect = isFillBlankMatch(uAns, q.correctAnswer);
