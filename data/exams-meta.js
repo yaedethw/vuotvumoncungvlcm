@@ -289,6 +289,17 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: false,
     },
+    {
+        id: "thpt_tq_sinh_0414",
+        type: "THPT",
+        subject: "biology",
+        category: "biology",
+        title: "Thi thử TN THPT 2026 Sinh học lần 2 - Sở Tuyên Quang (Mã 0414)",
+        questionsCount: 28,
+        time: 50,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
 ];
 
 // --- DỮ LIỆU CÂU HỎI CHI TIẾT TỪNG ĐỀ ---
