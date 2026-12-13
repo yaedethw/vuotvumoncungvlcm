@@ -312,6 +312,17 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: false,
     },
+    {
+        id: "thpt_pt_sinh_0428",
+        type: "THPT",
+        subject: "biology",
+        category: "biology",
+        title: "KSCL học sinh lớp 12 THPT đợt 2 Sinh học - Sở Phú Thọ 2025-2026 (Mã 0428)",
+        questionsCount: 28,
+        time: 50,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: false,
+    },
 ];
 
 // --- DỮ LIỆU CÂU HỎI CHI TIẾT TỪNG ĐỀ ---
