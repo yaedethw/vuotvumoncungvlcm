@@ -395,9 +395,9 @@
 
     
         
-                <button type="button" onclick="openVlcmWallet()" title="Ví VLCM và nạp tiền" class="wallet-header-btn">
+                <button type="button" onclick="openMoneyHub('topup')" title="Ví &amp; Khóa học: nạp tiền, mua khóa học, lịch sử giao dịch" class="wallet-header-btn">
                     <i class="fa-solid fa-wallet"></i>
-                    <span class="wallet-header-label">Ví</span>
+                    <span class="wallet-header-label">Ví &amp; Khóa học</span>
                     <span id="wallet-balance-header" class="wallet-balance-header">0đ</span>
                 </button>
 
@@ -420,9 +420,6 @@
                         <div class="py-1">
                             <a href="javascript:void(0)" onclick="switchView('settings')" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-red-700 font-medium">
                                 <i class="fa-regular fa-user w-5 text-center mr-2 text-gray-400"></i> Thông tin cá nhân
-                            </a>
-                            <a href="javascript:void(0)" onclick="openVlcmWallet()" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-emerald-700 font-medium">
-                                <i class="fa-solid fa-wallet w-5 text-center mr-2 text-emerald-500"></i> Ví và nạp tiền
                             </a>
                             <a href="javascript:void(0)" onclick="openWebSettings()" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-700 font-medium">
                                 <i class="fa-solid fa-gear w-5 text-center mr-2 text-gray-400"></i> Cài đặt trang web
@@ -520,26 +517,11 @@
                     <a href="javascript:void(0)" onclick="switchView('history')" id="nav-history" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
                         <i class="fa-solid fa-clock-rotate-left w-5 text-center text-gray-400"></i> Lịch sử làm bài
                     </a>
-                    <a href="javascript:void(0)" onclick="openShopModal()" id="nav-shop" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
-                        <i class="fa-solid fa-cart-shopping w-5 text-center text-amber-500"></i> Mua khóa học
+                    <a href="javascript:void(0)" onclick="openMoneyHub('shop')" id="nav-money" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
+                        <i class="fa-solid fa-wallet w-5 text-center text-emerald-500"></i> Ví &amp; Khóa học
                         <span id="shop-status-badge" class="hidden ml-auto text-[10px] font-bold bg-amber-400 text-amber-900 px-2 py-0.5 rounded-full"></span>
                     </a>
-                    <a href="javascript:void(0)" onclick="openShopModal(null, null, null, true)" id="nav-price-admin" class="nav-item hidden flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
-                        <i class="fa-solid fa-tags w-5 text-center text-amber-600"></i> Chỉnh giá khóa học
-                    </a>
-                    <a href="javascript:void(0)" onclick="openVlcmWallet()" id="nav-wallet" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
-                        <i class="fa-solid fa-wallet w-5 text-center text-emerald-500"></i> Ví và nạp tiền
-                    </a>
-                    <a href="javascript:void(0)" onclick="openVlcmWallet(true)" id="nav-topup-admin" class="nav-item hidden flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
-                        <i class="fa-solid fa-circle-check w-5 text-center text-emerald-600"></i> Duyệt nạp tiền
-                    </a>
                 </nav>
-
-                <div class="wallet-sidebar-card">
-                    <div class="wallet-sidebar-label">Số dư ví VLCM</div>
-                    <div id="wallet-balance-sidebar" class="wallet-sidebar-balance">0đ</div>
-                    <button type="button" onclick="openVlcmWallet()"><i class="fa-solid fa-plus"></i> Nạp tiền</button>
-                </div>
 
                 <!-- KHỐI CHUỖI HỌC TẬP (STREAK) -->
                 <div class="mt-4 mb-2 bg-gradient-to-br from-orange-50 to-red-50 border border-orange-100 rounded-xl p-4 flex items-center gap-3 shadow-sm relative group cursor-default">
@@ -1117,9 +1099,9 @@
                         <div>
                             <div class="wallet-profile-label">Số dư ví VLCM</div>
                             <div id="wallet-balance-profile" class="wallet-profile-balance">0đ</div>
-                            <div class="text-sm text-emerald-100 mt-1">Nạp bằng chuyển khoản, cô giáo kiểm tra rồi duyệt cộng tiền.</div>
+                            <div class="text-sm text-emerald-100 mt-1">Nạp tiền, mua khóa học và lịch sử giao dịch nằm chung ở mục Ví &amp; Khóa học.</div>
                         </div>
-                        <button type="button" onclick="openVlcmWallet()" class="wallet-profile-topup-btn"><i class="fa-solid fa-plus"></i> Nạp tiền</button>
+                        <button type="button" onclick="openMoneyHub('topup')" class="wallet-profile-topup-btn"><i class="fa-solid fa-wallet"></i> Ví &amp; Khóa học</button>
                     </div>
 
                     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
@@ -1431,69 +1413,37 @@
         </div>
     </div>
 
-    <!-- ================= MUA KHÓA HỌC BẰNG SỐ DƯ VÍ ================= -->
-    <div id="modal-shop" class="hidden fixed inset-0 z-[61] flex items-center justify-center bg-slate-900/55 backdrop-blur-xs p-3" onclick="if(event.target === this) closeShopModal()" role="dialog" aria-modal="true" aria-label="Mua khóa học VLCM">
-        <div class="wallet-modal-card shop-modal-card animate-view">
+    <!-- ================= VÍ & KHÓA HỌC: MỌI THỨ TIỀN BẠC GỘP MỘT CHỖ ================= -->
+    <div id="modal-money" class="hidden fixed inset-0 z-[62] flex items-center justify-center bg-slate-900/55 backdrop-blur-xs p-3" onclick="if(event.target === this) closeMoneyHub()" role="dialog" aria-modal="true" aria-label="Ví và khóa học VLCM">
+        <div class="wallet-modal-card money-modal-card animate-view">
             <div class="wallet-modal-head">
                 <div class="wallet-modal-title">
-                    <div class="wallet-modal-icon shop-modal-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <div class="wallet-modal-icon money-modal-icon"><i class="fa-solid fa-wallet"></i></div>
                     <div>
-                        <h2>Mua khóa học</h2>
-                        <p id="shop-desc">Chọn gói em muốn học, mua bằng số dư ví VLCM. Chưa đủ tiền thì nạp thêm vào ví trước nhé.</p>
+                        <h2>Ví &amp; Khóa học</h2>
+                        <p>Nạp tiền, mua khóa học và xem lịch sử giao dịch, tất cả ở một chỗ này.</p>
                     </div>
                 </div>
-                <button type="button" class="wallet-close-btn" onclick="closeShopModal()" aria-label="Đóng cửa hàng"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="wallet-close-btn" onclick="closeMoneyHub()" aria-label="Đóng Ví và Khóa học"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
-            <div class="wallet-balance-banner shop-balance-banner">
+            <div class="wallet-balance-banner money-balance-banner">
                 <div>
                     <small>Số dư ví của em</small>
-                    <strong id="shop-balance">0đ</strong>
-                </div>
-                <button type="button" class="shop-topup-btn" onclick="closeShopModal(); openVlcmWallet()"><i class="fa-solid fa-plus"></i> Nạp tiền vào ví</button>
-            </div>
-
-            <div id="shop-package-list" class="shop-package-list"></div>
-
-            <section id="shop-admin-section" class="wallet-section hidden" aria-label="Chỉnh giá khóa học">
-                <div class="wallet-panel">
-                    <h3><i class="fa-solid fa-tags"></i>Phần của cô giáo: Chỉnh giá khóa học</h3>
-                    <p class="wallet-admin-note">Cô sửa giá từng gói rồi bấm Lưu bảng giá, học sinh sẽ thấy giá mới ngay. Đặt giá <strong>0</strong> nghĩa là gói đó miễn phí, học sinh vào luôn không cần mua.</p>
-                    <div id="shop-price-inputs" class="shop-price-inputs"></div>
-                    <button type="button" class="wallet-submit-btn shop-save-prices-btn" onclick="saveCoursePrices()">
-                        <i class="fa-solid fa-floppy-disk"></i> Lưu bảng giá
-                    </button>
-                    <h3 class="shop-history-title"><i class="fa-solid fa-receipt"></i>Lịch sử mua của học sinh</h3>
-                    <div id="shop-purchase-history" class="wallet-history-list"></div>
-                </div>
-            </section>
-
-            <button type="button" onclick="closeShopModal()" class="shop-later-btn">Để sau</button>
-        </div>
-    </div>
-
-    <!-- ================= VÍ VLCM / NẠP TIỀN DUYỆT TAY ================= -->
-    <div id="modal-wallet" class="hidden fixed inset-0 z-[62] flex items-center justify-center bg-slate-900/55 backdrop-blur-xs p-3" onclick="if(event.target === this) closeVlcmWallet()" role="dialog" aria-modal="true" aria-label="Ví VLCM và nạp tiền">
-        <div class="wallet-modal-card animate-view">
-            <div class="wallet-modal-head">
-                <div class="wallet-modal-title">
-                    <div class="wallet-modal-icon"><i class="fa-solid fa-wallet"></i></div>
-                    <div>
-                        <h2>Ví VLCM</h2>
-                        <p>Nạp tiền bằng chuyển khoản ngân hàng. Chuyển xong bấm “Tôi đã chuyển khoản”, cô kiểm tra rồi duyệt cộng tiền vào ví.</p>
-                    </div>
-                </div>
-                <button type="button" class="wallet-close-btn" onclick="closeVlcmWallet()" aria-label="Đóng ví"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-
-            <div class="wallet-balance-banner">
-                <div>
-                    <small>Số dư hiện tại</small>
                     <strong id="wallet-balance-modal">0đ</strong>
                 </div>
-                <span><i class="fa-solid fa-shield-halved"></i> Chỉ cộng tiền sau khi cô duyệt</span>
+                <span><i class="fa-solid fa-shield-halved"></i> Nạp tiền được cô duyệt rồi mới cộng vào ví</span>
             </div>
 
+            <div class="money-tabs" role="tablist" aria-label="Ví và khóa học">
+                <button type="button" class="money-tab" data-money-tab="topup" role="tab" onclick="switchMoneyTab('topup')"><i class="fa-solid fa-money-bill-wave"></i> Nạp tiền</button>
+                <button type="button" class="money-tab" data-money-tab="shop" role="tab" onclick="switchMoneyTab('shop')"><i class="fa-solid fa-cart-shopping"></i> Mua khóa học</button>
+                <button type="button" class="money-tab" data-money-tab="history" role="tab" onclick="switchMoneyTab('history')"><i class="fa-solid fa-receipt"></i> Lịch sử giao dịch</button>
+                <button type="button" class="money-tab money-tab-admin hidden" data-money-tab="approve" role="tab" onclick="switchMoneyTab('approve')"><i class="fa-solid fa-circle-check"></i> Duyệt nạp tiền</button>
+                <button type="button" class="money-tab money-tab-admin hidden" data-money-tab="prices" role="tab" onclick="switchMoneyTab('prices')"><i class="fa-solid fa-tags"></i> Chỉnh giá</button>
+            </div>
+
+            <section class="money-panel" data-money-panel="topup" aria-label="Nạp tiền">
             <div class="wallet-grid">
                 <section class="wallet-panel" aria-label="Chọn số tiền nạp">
                     <h3><i class="fa-solid fa-money-bill-wave"></i>1. Chọn số tiền nạp</h3>
@@ -1547,19 +1497,53 @@
                 </section>
             </div>
 
-            <section class="wallet-section" aria-label="Lịch sử nạp tiền">
+            </section>
+
+            <section class="money-panel hidden" data-money-panel="shop" aria-label="Mua khóa học">
+                <div class="shop-intro">
+                    <div>
+                        <h3><i class="fa-solid fa-graduation-cap"></i> Chọn gói học phù hợp với em</h3>
+                        <p id="shop-desc">Chọn gói em muốn học, mua bằng số dư ví VLCM. Chưa đủ tiền thì nạp thêm vào ví trước nhé.</p>
+                    </div>
+                    <div class="shop-intro-balance"><small>Số dư</small><strong id="shop-balance">0đ</strong>
+                        <button type="button" class="shop-topup-btn" onclick="switchMoneyTab('topup')"><i class="fa-solid fa-plus"></i> Nạp tiền</button>
+                    </div>
+                </div>
+                <div id="shop-package-list" class="shop-package-list"></div>
+            </section>
+
+            <section class="money-panel hidden" data-money-panel="history" aria-label="Lịch sử giao dịch">
                 <div class="wallet-panel">
-                    <h3><i class="fa-solid fa-clock-rotate-left"></i>Lịch sử nạp của em</h3>
-                    <div id="wallet-history-list" class="wallet-history-list"></div>
+                    <h3><i class="fa-solid fa-receipt"></i>Lịch sử giao dịch của em</h3>
+                    <p class="wallet-admin-note">Nạp tiền và mua khóa học hiện chung một dòng thời gian, mới nhất ở trên.</p>
+                    <div id="money-history-list" class="wallet-history-list"></div>
                 </div>
             </section>
 
+            <section class="money-panel hidden" data-money-panel="approve" aria-label="Duyệt nạp tiền">
             <section id="wallet-admin-section" class="wallet-section hidden" aria-label="Duyệt nạp tiền">
                 <div class="wallet-panel">
                     <h3><i class="fa-solid fa-user-check"></i>Phần của cô giáo: Duyệt nạp tiền</h3>
                     <p class="wallet-admin-note">Cô đối chiếu số tiền và nội dung trong app Techcombank trước khi bấm Duyệt. Mỗi yêu cầu chỉ cộng tiền một lần; yêu cầu đã duyệt hoặc đã từ chối sẽ không xử lý lại.</p>
                     <div id="wallet-admin-list" class="wallet-admin-list"></div>
                 </div>
+            </section>
+            </section>
+
+            <section class="money-panel hidden" data-money-panel="prices" aria-label="Chỉnh giá khóa học">
+            <section id="shop-admin-section" class="wallet-section hidden" aria-label="Chỉnh giá khóa học">
+                <div class="wallet-panel">
+                    <h3><i class="fa-solid fa-tags"></i>Phần của cô giáo: Chỉnh giá khóa học</h3>
+                    <p class="wallet-admin-note">Cô sửa giá từng gói rồi bấm Lưu bảng giá, học sinh sẽ thấy giá mới ngay. Đặt giá <strong>0</strong> nghĩa là gói đó miễn phí, học sinh vào luôn không cần mua.</p>
+                    <div id="shop-price-inputs" class="shop-price-inputs"></div>
+                    <button type="button" class="wallet-submit-btn shop-save-prices-btn" onclick="saveCoursePrices()">
+                        <i class="fa-solid fa-floppy-disk"></i> Lưu bảng giá
+                    </button>
+                    <h3 class="shop-history-title"><i class="fa-solid fa-receipt"></i>Lịch sử mua của học sinh</h3>
+                    <div id="shop-purchase-history" class="wallet-history-list"></div>
+                </div>
+            </section>
+
             </section>
         </div>
     </div>
@@ -2100,7 +2084,7 @@
     </div>
 
     <script src="data/exams-meta.js"></script>
-    <script src="data/exams-questions.js?v=86"></script>
+    <script src="data/exams-questions.js?v=87"></script>
     <script src="data/courses.js"></script>
     <script src="data/library.js"></script>
     <script src="js/core.js"></script>
@@ -2113,7 +2097,7 @@
     <script src="js/realtime.js"></script>
     <script src="js/gemini-countdown.js"></script>
     <script src="js/mixed-combo.js"></script>
-    <script src="js/wallet.js?v=86"></script>
+    <script src="js/wallet.js?v=87"></script>
     <script src="js/guard.js"></script>
 </body>
 </html>
