@@ -1708,6 +1708,12 @@ function openSubmitModal() {
                 }
                 
                 const submittedMeta = examsMeta.find(e => e.id === currentExamId) || {};
+                const historyPartStats = {};
+                (allExamsData[currentExamId] || []).forEach(q => {
+                    if (!historyPartStats[q.type]) historyPartStats[q.type] = { correct: 0, total: 0 };
+                    historyPartStats[q.type].total++;
+                    if (checkQuestionCorrectness(q)) historyPartStats[q.type].correct++;
+                });
                 currentUser.examHistory.unshift({
                     id: Date.now(),
                     examId: currentExamId,
@@ -1718,6 +1724,7 @@ function openSubmitModal() {
                     score: result.score,
                     total: result.total,
                     correct: result.correct,
+                    partStats: historyPartStats,
                     timeSpent: timeFormatted,
                     savedAnswers: JSON.parse(JSON.stringify(userAnswers)),
                     date: new Date().toLocaleDateString('vi-VN') + ' ' + new Date().toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'})
