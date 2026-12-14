@@ -234,6 +234,8 @@
                 documents: [], dob: '', phone: '', school: '', className: '', examHistory: [],
                 avatar: '', theme: normalizeAppTheme(localStorage.getItem('vlcm_theme')), font: normalizeAppFont(localStorage.getItem('vlcm_font')),
                 streak: 0,
+                balance: 0,
+                walletHistory: [],
                 lastExamDate: null
             };
 
@@ -368,7 +370,9 @@
                 } catch (e) {}
                 currentSessionEmail = email;
                 currentUser = userData;
-                if (!currentUser.examHistory) currentUser.examHistory = []; 
+                if (!currentUser.examHistory) currentUser.examHistory = [];
+                currentUser.balance = Math.max(0, Math.round(Number(currentUser.balance) || 0));
+                if (!Array.isArray(currentUser.walletHistory)) currentUser.walletHistory = []; 
                 
                 checkAndUpdateStreakOnLogin();
                 updateVipBadge();
@@ -380,6 +384,7 @@
                 applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
                 applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
                 renderUserAvatar();
+                if (typeof refreshVlcmWalletBalance === 'function') refreshVlcmWalletBalance();
                 
                 // Mờ dần màn đăng nhập rồi mới ẩn, màn chính mờ dần hiện ra
                 const authView = document.getElementById('view-auth');

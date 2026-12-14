@@ -822,6 +822,7 @@
                 applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
                 applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
                 renderUserAvatar();
+                if (typeof refreshVlcmWalletBalance === 'function') refreshVlcmWalletBalance();
             } else if (viewName === 'history') {
                 targetView = document.getElementById('view-history');
                 targetView.classList.add('block');
