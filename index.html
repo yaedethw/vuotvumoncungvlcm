@@ -395,6 +395,12 @@
 
     
         
+                <button type="button" onclick="openVlcmWallet()" title="Ví VLCM và nạp tiền" class="wallet-header-btn">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span class="wallet-header-label">Ví</span>
+                    <span id="wallet-balance-header" class="wallet-balance-header">0đ</span>
+                </button>
+
                 <button type="button" onclick="openNotifications()" title="Thông báo và quy định lớp học" aria-label="Thông báo và quy định lớp học" class="relative text-gray-500 hover:text-navy transition">
                     <i class="fa-regular fa-bell text-xl"></i>
                     <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
@@ -414,6 +420,9 @@
                         <div class="py-1">
                             <a href="javascript:void(0)" onclick="switchView('settings')" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-red-700 font-medium">
                                 <i class="fa-regular fa-user w-5 text-center mr-2 text-gray-400"></i> Thông tin cá nhân
+                            </a>
+                            <a href="javascript:void(0)" onclick="openVlcmWallet()" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-emerald-700 font-medium">
+                                <i class="fa-solid fa-wallet w-5 text-center mr-2 text-emerald-500"></i> Ví và nạp tiền
                             </a>
                             <a href="javascript:void(0)" onclick="openWebSettings()" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-700 font-medium">
                                 <i class="fa-solid fa-gear w-5 text-center mr-2 text-gray-400"></i> Cài đặt trang web
@@ -515,7 +524,19 @@
                         <i class="fa-solid fa-crown w-5 text-center text-amber-500"></i> Nhập mã VIP
                         <span id="vip-status-badge" class="hidden ml-auto text-[10px] font-bold bg-amber-400 text-amber-900 px-2 py-0.5 rounded-full">VIP</span>
                     </a>
+                    <a href="javascript:void(0)" onclick="openVlcmWallet()" id="nav-wallet" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
+                        <i class="fa-solid fa-wallet w-5 text-center text-emerald-500"></i> Ví và nạp tiền
+                    </a>
+                    <a href="javascript:void(0)" onclick="openVlcmWallet(true)" id="nav-topup-admin" class="nav-item hidden flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
+                        <i class="fa-solid fa-circle-check w-5 text-center text-emerald-600"></i> Duyệt nạp tiền
+                    </a>
                 </nav>
+
+                <div class="wallet-sidebar-card">
+                    <div class="wallet-sidebar-label">Số dư ví VLCM</div>
+                    <div id="wallet-balance-sidebar" class="wallet-sidebar-balance">0đ</div>
+                    <button type="button" onclick="openVlcmWallet()"><i class="fa-solid fa-plus"></i> Nạp tiền</button>
+                </div>
 
                 <!-- KHỐI CHUỖI HỌC TẬP (STREAK) -->
                 <div class="mt-4 mb-2 bg-gradient-to-br from-orange-50 to-red-50 border border-orange-100 rounded-xl p-4 flex items-center gap-3 shadow-sm relative group cursor-default">
@@ -1089,6 +1110,15 @@
                         <p class="text-gray-500 mt-1">Cập nhật thông tin của bạn. Ảnh đại diện, nền và font chữ nằm ở mục <strong>Cài đặt trang web</strong> khi bấm vào tên ở góc trên.</p>
                     </div>
 
+                    <div class="wallet-profile-card">
+                        <div>
+                            <div class="wallet-profile-label">Số dư ví VLCM</div>
+                            <div id="wallet-balance-profile" class="wallet-profile-balance">0đ</div>
+                            <div class="text-sm text-emerald-100 mt-1">Nạp bằng chuyển khoản, cô giáo kiểm tra rồi duyệt cộng tiền.</div>
+                        </div>
+                        <button type="button" onclick="openVlcmWallet()" class="wallet-profile-topup-btn"><i class="fa-solid fa-plus"></i> Nạp tiền</button>
+                    </div>
+
                     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
                         <form onsubmit="saveSettings(event)">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1103,6 +1133,10 @@
                                 <div>
                                     <label class="block text-sm font-bold text-navy mb-2">Số báo danh</label>
                                     <input id="profile-sbd" type="text" disabled class="w-full px-3 py-2.5 bg-blue-50 border border-blue-200 rounded-lg text-navy font-extrabold tracking-wider text-sm cursor-not-allowed" placeholder="Đang cấp...">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-navy mb-2">Số dư ví</label>
+                                    <input id="profile-balance" type="text" disabled class="w-full px-3 py-2.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-800 font-extrabold text-sm cursor-not-allowed" value="0đ">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-bold text-navy mb-2">Ngày sinh</label>
@@ -1422,6 +1456,99 @@
                 </button>
             </div>
             <button onclick="closeVipCodeModal()" class="w-full py-2.5 mt-3 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors">Để sau</button>
+        </div>
+    </div>
+
+
+    <!-- ================= VÍ VLCM / NẠP TIỀN DUYỆT TAY ================= -->
+    <div id="modal-wallet" class="hidden fixed inset-0 z-[62] flex items-center justify-center bg-slate-900/55 backdrop-blur-xs p-3" onclick="if(event.target === this) closeVlcmWallet()" role="dialog" aria-modal="true" aria-label="Ví VLCM và nạp tiền">
+        <div class="wallet-modal-card animate-view">
+            <div class="wallet-modal-head">
+                <div class="wallet-modal-title">
+                    <div class="wallet-modal-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <div>
+                        <h2>Ví VLCM</h2>
+                        <p>Nạp tiền bằng chuyển khoản ngân hàng. Chuyển xong bấm “Tôi đã chuyển khoản”, cô kiểm tra rồi duyệt cộng tiền vào ví.</p>
+                    </div>
+                </div>
+                <button type="button" class="wallet-close-btn" onclick="closeVlcmWallet()" aria-label="Đóng ví"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="wallet-balance-banner">
+                <div>
+                    <small>Số dư hiện tại</small>
+                    <strong id="wallet-balance-modal">0đ</strong>
+                </div>
+                <span><i class="fa-solid fa-shield-halved"></i> Chỉ cộng tiền sau khi cô duyệt</span>
+            </div>
+
+            <div class="wallet-grid">
+                <section class="wallet-panel" aria-label="Chọn số tiền nạp">
+                    <h3><i class="fa-solid fa-money-bill-wave"></i>1. Chọn số tiền nạp</h3>
+                    <div class="wallet-presets">
+                        <button type="button" class="wallet-preset-btn" data-topup-amount="20000" onclick="setVlcmTopupAmount(20000)">20.000đ</button>
+                        <button type="button" class="wallet-preset-btn" data-topup-amount="50000" onclick="setVlcmTopupAmount(50000)">50.000đ</button>
+                        <button type="button" class="wallet-preset-btn" data-topup-amount="100000" onclick="setVlcmTopupAmount(100000)">100.000đ</button>
+                        <button type="button" class="wallet-preset-btn" data-topup-amount="200000" onclick="setVlcmTopupAmount(200000)">200.000đ</button>
+                        <button type="button" class="wallet-preset-btn" data-topup-amount="500000" onclick="setVlcmTopupAmount(500000)">500.000đ</button>
+                    </div>
+                    <label class="wallet-custom-label" for="wallet-custom-amount">Hoặc nhập số tiền khác, tối thiểu 10.000đ</label>
+                    <input id="wallet-custom-amount" class="wallet-custom-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 75.000" oninput="onVlcmTopupCustomInput(this)">
+                    <p id="wallet-topup-error" class="wallet-error hidden mt-3"></p>
+                    <ol class="wallet-steps">
+                        <li>Chọn số tiền, mã QR bên cạnh tự đổi đúng số tiền.</li>
+                        <li>Mở app ngân hàng, quét QR và giữ nguyên nội dung chuyển khoản.</li>
+                        <li>Chuyển xong quay lại bấm <strong>Tôi đã chuyển khoản</strong>.</li>
+                        <li>Cô đối chiếu tiền vào tài khoản rồi duyệt, số dư sẽ tăng.</li>
+                    </ol>
+                </section>
+
+                <section class="wallet-panel wallet-qr-wrap" aria-label="Mã QR chuyển khoản">
+                    <h3 class="text-left"><i class="fa-solid fa-qrcode"></i>2. Quét mã để chuyển khoản</h3>
+                    <img id="wallet-qr-image" class="wallet-qr-image" alt="Mã QR chuyển khoản Techcombank">
+                    <div class="wallet-transfer-list">
+                        <div class="wallet-transfer-row">
+                            <div><small>Ngân hàng</small><strong id="wallet-bank-name">Techcombank</strong></div>
+                        </div>
+                        <div class="wallet-transfer-row">
+                            <div><small>Số tài khoản</small><strong id="wallet-account-no">19077841622018</strong></div>
+                            <button type="button" class="wallet-copy-btn" onclick="copyVlcmWalletField('account')"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <div class="wallet-transfer-row">
+                            <div><small>Chủ tài khoản</small><strong id="wallet-account-name">TRAN VAN HUY</strong></div>
+                        </div>
+                        <div class="wallet-transfer-row">
+                            <div><small>Số tiền</small><strong id="wallet-transfer-amount">50.000đ</strong></div>
+                            <button type="button" class="wallet-copy-btn" onclick="copyVlcmWalletField('amount')"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <div class="wallet-transfer-row">
+                            <div><small>Nội dung chuyển khoản</small><strong id="wallet-transfer-content"></strong></div>
+                            <button type="button" class="wallet-copy-btn" onclick="copyVlcmWalletField('content')"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <div class="wallet-transfer-row">
+                            <div><small>Mã giao dịch</small><strong id="wallet-transfer-code"></strong></div>
+                        </div>
+                    </div>
+                    <button type="button" id="wallet-submit-transfer" class="wallet-submit-btn" onclick="submitVlcmTopupRequest()">
+                        <i class="fa-solid fa-paper-plane"></i> Tôi đã chuyển khoản
+                    </button>
+                </section>
+            </div>
+
+            <section class="wallet-section" aria-label="Lịch sử nạp tiền">
+                <div class="wallet-panel">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i>Lịch sử nạp của em</h3>
+                    <div id="wallet-history-list" class="wallet-history-list"></div>
+                </div>
+            </section>
+
+            <section id="wallet-admin-section" class="wallet-section hidden" aria-label="Duyệt nạp tiền">
+                <div class="wallet-panel">
+                    <h3><i class="fa-solid fa-user-check"></i>Phần của cô giáo: Duyệt nạp tiền</h3>
+                    <p class="wallet-admin-note">Cô đối chiếu số tiền và nội dung trong app Techcombank trước khi bấm Duyệt. Mỗi yêu cầu chỉ cộng tiền một lần; yêu cầu đã duyệt hoặc đã từ chối sẽ không xử lý lại.</p>
+                    <div id="wallet-admin-list" class="wallet-admin-list"></div>
+                </div>
+            </section>
         </div>
     </div>
 
@@ -1961,7 +2088,7 @@
     </div>
 
     <script src="data/exams-meta.js"></script>
-    <script src="data/exams-questions.js?v=83"></script>
+    <script src="data/exams-questions.js?v=84"></script>
     <script src="data/courses.js"></script>
     <script src="data/library.js"></script>
     <script src="js/core.js"></script>
@@ -1974,6 +2101,7 @@
     <script src="js/realtime.js"></script>
     <script src="js/gemini-countdown.js"></script>
     <script src="js/mixed-combo.js"></script>
+    <script src="js/wallet.js?v=84"></script>
     <script src="js/guard.js"></script>
 </body>
 </html>
