@@ -41,16 +41,16 @@
         // Cô giáo chỉnh giá trong mục "Chỉnh giá khóa học" (chỉ admin thấy),
         // giá lưu ở Firebase /coursePrices; giá 0đ = miễn phí, mở luôn.
         const COURSE_PACKAGES = [
-            { scope: 'course-tsa-full', label: 'Khóa học TSA (toàn bộ)', desc: 'Toàn bộ Toán, Đọc hiểu, Khoa học và luyện đề TSA.', defaultPrice: 299000, icon: 'fa-graduation-cap', group: 'Khóa học TSA' },
-            { scope: 'course-tsa-review-math', label: 'Tổng ôn Tư duy Toán học TSA', desc: 'Chỉ phần Tổng ôn Toán học trong khóa TSA.', defaultPrice: 149000, icon: 'fa-square-root-variable', group: 'Khóa học TSA' },
-            { scope: 'course-tsa-review-reading', label: 'Tổng ôn Tư duy Đọc hiểu TSA', desc: 'Chỉ phần Tổng ôn Đọc hiểu trong khóa TSA.', defaultPrice: 99000, icon: 'fa-book-open', group: 'Khóa học TSA' },
-            { scope: 'course-tsa-review-science', label: 'Tổng ôn Tư duy Khoa học TSA', desc: 'Chỉ phần Tổng ôn Khoa học trong khóa TSA.', defaultPrice: 149000, icon: 'fa-flask', group: 'Khóa học TSA' },
-            { scope: 'practice-tsa', label: 'Phòng luyện TSA', desc: 'Mở các đề luyện TSA trong phòng luyện.', defaultPrice: 149000, icon: 'fa-pen-to-square', group: 'Phòng luyện' },
-            { scope: 'practice-hsa', label: 'Phòng luyện HSA', desc: 'Mở các đề luyện HSA trong phòng luyện.', defaultPrice: 99000, icon: 'fa-pen-to-square', group: 'Phòng luyện' },
-            { scope: 'practice-thpt', label: 'Phòng luyện THPT', desc: 'Mở các đề luyện THPT trong phòng luyện.', defaultPrice: 99000, icon: 'fa-pen-to-square', group: 'Phòng luyện' },
-            { scope: 'course-hsa', label: 'Khóa học HSA', desc: 'Toàn bộ khóa học HSA.', defaultPrice: 199000, icon: 'fa-graduation-cap', group: 'Khóa học khác' },
-            { scope: 'course-thpt', label: 'Khóa học THPT', desc: 'Toàn bộ khóa học THPT.', defaultPrice: 199000, icon: 'fa-graduation-cap', group: 'Khóa học khác' },
-            { scope: 'all', label: 'Trọn bộ tất cả', desc: 'Mở tất cả phòng luyện và khóa học trên VLCM.', defaultPrice: 399000, icon: 'fa-crown', group: 'Trọn bộ' }
+            { scope: 'course-tsa-full', label: 'Khóa học TSA (toàn bộ)', desc: 'Toàn bộ Toán, Đọc hiểu, Khoa học và luyện đề TSA.', defaultPrice: 299000, icon: 'fa-graduation-cap', group: 'Khóa học TSA', theme: 'theme-tsa', badge: 'Phổ biến', features: ['Toán, Đọc hiểu, Khoa học', 'Tổng ôn + phương pháp kĩ năng', 'Luyện đề TSA đi kèm'] },
+            { scope: 'course-tsa-review-math', label: 'Tổng ôn Tư duy Toán học TSA', desc: 'Chỉ phần Tổng ôn Toán học trong khóa TSA.', defaultPrice: 149000, icon: 'fa-square-root-variable', group: 'Khóa học TSA', theme: 'theme-tsa', badge: '', features: ['13 bài Tổng ôn Toán', 'Video, bản viết tay, bài tập', 'Học theo từng chuyên đề'] },
+            { scope: 'course-tsa-review-reading', label: 'Tổng ôn Tư duy Đọc hiểu TSA', desc: 'Chỉ phần Tổng ôn Đọc hiểu trong khóa TSA.', defaultPrice: 99000, icon: 'fa-book-open', group: 'Khóa học TSA', theme: 'theme-reading', badge: '', features: ['5 mục phương pháp đọc hiểu', '14 bài kĩ năng và chủ đề', 'Video, bản viết tay, bài tập'] },
+            { scope: 'course-tsa-review-science', label: 'Tổng ôn Tư duy Khoa học TSA', desc: 'Chỉ phần Tổng ôn Khoa học trong khóa TSA.', defaultPrice: 149000, icon: 'fa-flask', group: 'Khóa học TSA', theme: 'theme-science', badge: '', features: ['Phương pháp kĩ năng ngữ liệu', 'Vật lí, Sinh học, Hóa học', '56 bài tổng ôn'] },
+            { scope: 'practice-tsa', label: 'Phòng luyện TSA', desc: 'Mở các đề luyện TSA trong phòng luyện.', defaultPrice: 149000, icon: 'fa-pen-to-square', group: 'Phòng luyện', theme: 'theme-tsa', badge: '', features: ['Đề Toán, Khoa học, Đọc hiểu', 'Thi thử như thi thật', 'Xem đáp án chi tiết'] },
+            { scope: 'practice-hsa', label: 'Phòng luyện HSA', desc: 'Mở các đề luyện HSA trong phòng luyện.', defaultPrice: 99000, icon: 'fa-pen-to-square', group: 'Phòng luyện', theme: 'theme-hsa', badge: '', features: ['Đề Định lượng HSA', 'Thi thử tính giờ', 'Xem đáp án chi tiết'] },
+            { scope: 'practice-thpt', label: 'Phòng luyện THPT', desc: 'Mở các đề luyện THPT trong phòng luyện.', defaultPrice: 99000, icon: 'fa-pen-to-square', group: 'Phòng luyện', theme: 'theme-thpt', badge: '', features: ['Đề trường, sở các môn', 'Ghép đề tổ hợp A00, B00', 'Tra cứu điểm theo SBD'] },
+            { scope: 'course-hsa', label: 'Khóa học HSA', desc: 'Toàn bộ khóa học HSA.', defaultPrice: 199000, icon: 'fa-graduation-cap', group: 'Khóa học khác', theme: 'theme-hsa', badge: '', features: ['Toàn bộ khóa học HSA', 'Bài giảng theo chuyên đề', 'Bản viết tay và bài tập'] },
+            { scope: 'course-thpt', label: 'Khóa học THPT', desc: 'Toàn bộ khóa học THPT.', defaultPrice: 199000, icon: 'fa-graduation-cap', group: 'Khóa học khác', theme: 'theme-thpt', badge: '', features: ['Toàn bộ khóa học THPT', 'Bài giảng theo chuyên đề', 'Bản viết tay và bài tập'] },
+            { scope: 'all', label: 'Trọn bộ tất cả', desc: 'Mở tất cả phòng luyện và khóa học trên VLCM.', defaultPrice: 399000, icon: 'fa-crown', group: 'Trọn bộ', theme: 'theme-all', badge: 'Tiết kiệm nhất', features: ['Mọi phòng luyện TSA, HSA, THPT', 'Mọi khóa học trên VLCM', 'Mua một lần, mở tất cả'] }
         ];
         const COURSE_SCOPE_LABELS = {};
         COURSE_PACKAGES.forEach(pkg => { COURSE_SCOPE_LABELS[pkg.scope] = pkg.label; });
@@ -132,7 +132,7 @@
             }
             updateShopBadge();
             if (currentUser && typeof renderExamLists === 'function') renderExamLists();
-            const modal = document.getElementById('modal-shop');
+            const modal = document.getElementById('modal-money');
             if (modal && !modal.classList.contains('hidden')) renderShopPackages();
             return coursePrices;
         }
@@ -144,11 +144,7 @@
                 badge.classList.toggle('hidden', !owned);
                 badge.textContent = owned ? ('Đã mở ' + owned) : '';
             }
-            const priceNav = document.getElementById('nav-price-admin');
-            if (priceNav) {
-                const admin = typeof isVlcmWalletAdmin === 'function' && isVlcmWalletAdmin();
-                priceNav.classList.toggle('hidden', !admin);
-            }
+            if (typeof renderVlcmWalletBalance === 'function') renderVlcmWalletBalance();
         }
         // Tên cũ, giữ tương thích với auth.js
         function updateVipBadge() { updateShopBadge(); }
@@ -166,30 +162,37 @@
                 const free = !owned && coursePricesLoaded && price === 0;
                 const highlight = shopPendingScope === pkg.scope;
                 const missing = price - balance;
+                const buying = shopBuyingScopes.has(pkg.scope);
                 let action = '';
                 if (owned) {
                     action = '<button type="button" class="shop-buy-btn is-owned" disabled><i class="fa-solid fa-circle-check"></i> Đã mở khóa</button>';
                 } else if (free) {
                     action = `<button type="button" class="shop-buy-btn is-free" onclick="buyCoursePackage('${pkg.scope}')"><i class="fa-solid fa-lock-open"></i> Miễn phí, mở ngay</button>`;
                 } else if (missing > 0) {
-                    action = `<button type="button" class="shop-buy-btn is-topup" onclick="closeShopModal(); openVlcmWallet()"><i class="fa-solid fa-wallet"></i> Thiếu ${formatShopMoney(missing)}, nạp tiền</button>`;
+                    action = `<button type="button" class="shop-buy-btn is-topup" onclick="switchMoneyTab('topup')"><i class="fa-solid fa-wallet"></i> Thiếu ${formatShopMoney(missing)}, nạp tiền</button>`;
                 } else {
-                    action = `<button type="button" class="shop-buy-btn" ${shopBuyingScopes.has(pkg.scope) ? 'disabled' : ''} onclick="buyCoursePackage('${pkg.scope}')"><i class="fa-solid fa-cart-shopping"></i> ${shopBuyingScopes.has(pkg.scope) ? 'Đang mua...' : 'Mua ngay'}</button>`;
+                    action = `<button type="button" class="shop-buy-btn" ${buying ? 'disabled' : ''} onclick="buyCoursePackage('${pkg.scope}')"><i class="fa-solid fa-cart-shopping"></i> ${buying ? 'Đang mua...' : 'Mua ngay'}</button>`;
                 }
                 const groupHead = pkg.group !== lastGroup ? `<div class="shop-group-title">${shopEscape(pkg.group)}</div>` : '';
                 lastGroup = pkg.group;
+                const badge = owned ? '<span class="shop-badge is-owned"><i class="fa-solid fa-circle-check"></i> Đã mở khóa</span>'
+                    : free ? '<span class="shop-badge is-free">Miễn phí</span>'
+                    : pkg.badge ? `<span class="shop-badge is-hot"><i class="fa-solid fa-fire"></i> ${shopEscape(pkg.badge)}</span>` : '';
+                const feats = (pkg.features || []).map(f => `<li><i class="fa-solid fa-check"></i>${shopEscape(f)}</li>`).join('');
                 return groupHead + `
-                <div class="shop-package${highlight ? ' is-highlight' : ''}${owned ? ' is-owned' : ''}" id="shop-package-${pkg.scope}">
-                    <div class="shop-package-icon"><i class="fa-solid ${pkg.icon}"></i></div>
-                    <div class="shop-package-main">
-                        <strong>${shopEscape(pkg.label)}</strong>
-                        <span>${shopEscape(pkg.desc)}</span>
+                <article class="shop-package ${pkg.theme || ''}${highlight ? ' is-highlight' : ''}${owned ? ' is-owned' : ''}${pkg.scope === 'all' ? ' is-featured' : ''}" id="shop-package-${pkg.scope}">
+                    <div class="shop-package-top">
+                        <div class="shop-package-icon"><i class="fa-solid ${pkg.icon}"></i></div>
+                        ${badge}
                     </div>
-                    <div class="shop-package-side">
-                        <div class="shop-package-price">${owned ? 'Đã sở hữu' : (price === 0 && coursePricesLoaded ? 'Miễn phí' : formatShopMoney(price))}</div>
+                    <strong class="shop-package-name">${shopEscape(pkg.label)}</strong>
+                    <span class="shop-package-desc">${shopEscape(pkg.desc)}</span>
+                    <ul class="shop-package-features">${feats}</ul>
+                    <div class="shop-package-foot">
+                        <div class="shop-package-price">${owned ? 'Đã sở hữu' : (price === 0 && coursePricesLoaded ? 'Miễn phí' : formatShopMoney(price))}<small>${owned ? 'Học thoải mái' : 'trả một lần'}</small></div>
                         ${action}
                     </div>
-                </div>`;
+                </article>`;
             }).join('');
             renderShopAdminPrices();
         }
@@ -307,32 +310,21 @@
             shopPendingScope = scope || null;
             shopPendingAction = action || null;
             shopPendingExamId = examId || null;
-            const modal = document.getElementById('modal-shop');
-            if (modal) modal.classList.remove('hidden');
             const desc = document.getElementById('shop-desc');
             if (desc) desc.textContent = scope
                 ? 'Phần em đang vào thuộc gói "' + (COURSE_SCOPE_LABELS[scope] || scope) + '". Mua bằng số dư ví là vào học ngay.'
-                : 'Chọn gói em muốn học, mua bằng số dư ví VLCM. Chưa đủ tiền thì nạp thêm vào ví trước nhé.';
+                : 'Chọn gói em muốn học, mua bằng số dư ví VLCM. Chưa đủ tiền thì chuyển sang tab Nạp tiền nhé.';
+            if (typeof openMoneyHub === 'function') await openMoneyHub(adminFocus ? 'prices' : 'shop');
             renderShopPackages();
             updateShopBadge();
-            if (typeof refreshVlcmWalletBalance === 'function') await refreshVlcmWalletBalance();
-            await loadCoursePrices(true);
-            renderShopPackages();
             if (shopPendingScope) {
                 const card = document.getElementById('shop-package-' + shopPendingScope);
                 if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
-            if (typeof isVlcmWalletAdmin === 'function' && isVlcmWalletAdmin()) {
-                loadShopPurchaseHistory();
-                if (adminFocus) {
-                    const section = document.getElementById('shop-admin-section');
-                    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            }
+            if (typeof isVlcmWalletAdmin === 'function' && isVlcmWalletAdmin()) loadShopPurchaseHistory();
         }
         function closeShopModal() {
-            const modal = document.getElementById('modal-shop');
-            if (modal) modal.classList.add('hidden');
+            if (typeof closeMoneyHub === 'function') closeMoneyHub();
             shopPendingExamId = null;
             shopPendingScope = null;
             shopPendingAction = null;

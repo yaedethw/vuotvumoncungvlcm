@@ -10,6 +10,8 @@
         let vlcmTopupDraft = null;
         let vlcmTopupSubmitting = false;
         const vlcmTopupProcessingIds = new Set();
+        let vlcmTopupRequestsCache = [];
+        let vlcmMoneyTab = 'topup';
 
         function vlcmWalletSafeKey(email) {
             return String(email || '').trim().toLowerCase().replace(/[.#$\[\]]/g, '_');
@@ -85,18 +87,17 @@
         }
         function renderVlcmWalletBalance() {
             const balanceText = formatVlcmMoney(getVlcmBalance(currentUser));
-            ['wallet-balance-header', 'wallet-balance-sidebar', 'wallet-balance-profile', 'wallet-balance-modal', 'shop-balance'].forEach(id => {
+            ['wallet-balance-header', 'wallet-balance-profile', 'wallet-balance-modal', 'shop-balance'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.textContent = balanceText;
             });
             const profileBalance = document.getElementById('profile-balance');
             if (profileBalance) profileBalance.value = balanceText;
-            const adminNav = document.getElementById('nav-topup-admin');
-            if (adminNav) adminNav.classList.toggle('hidden', !isVlcmWalletAdmin());
+            const admin = isVlcmWalletAdmin();
+            document.querySelectorAll('.money-tab-admin').forEach(tab => tab.classList.toggle('hidden', !admin));
             const adminSection = document.getElementById('wallet-admin-section');
-            if (adminSection) adminSection.classList.toggle('hidden', !isVlcmWalletAdmin());
-            const priceNav = document.getElementById('nav-price-admin');
-            if (priceNav) priceNav.classList.toggle('hidden', !isVlcmWalletAdmin());
+            if (adminSection) adminSection.classList.toggle('hidden', !admin);
+            if (!admin && (vlcmMoneyTab === 'approve' || vlcmMoneyTab === 'prices')) switchMoneyTab('topup');
         }
         async function refreshVlcmWalletBalance() {
             if (!currentUser || !currentSessionEmail) { renderVlcmWalletBalance(); return 0; }
@@ -231,23 +232,45 @@
                 .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
         }
         function renderVlcmTopupHistory(requests) {
-            const box = document.getElementById('wallet-history-list');
+            // Lịch sử giao dịch gộp: nạp tiền (yêu cầu) + mua khóa học
+            // (walletHistory) chung một dòng thời gian, mới nhất ở trên.
+            vlcmTopupRequestsCache = Array.isArray(requests) ? requests : vlcmTopupRequestsCache;
+            const box = document.getElementById('money-history-list');
             if (!box) return;
             const myKey = vlcmWalletSafeKey(currentSessionEmail);
-            const mine = (requests || []).filter(item =>
-                item.userKey === myKey || String(item.email || '').toLowerCase() === String(currentSessionEmail || '').toLowerCase()
-            );
-            if (!mine.length) {
-                box.innerHTML = '<div class="wallet-empty">Em chưa có yêu cầu nạp tiền nào.</div>';
+            const items = [];
+            (vlcmTopupRequestsCache || []).forEach(item => {
+                if (item.userKey === myKey || String(item.email || '').toLowerCase() === String(currentSessionEmail || '').toLowerCase()) {
+                    items.push({ kind: 'topup', amount: item.amount, createdAt: item.createdAt,
+                        title: 'Nạp tiền vào ví', meta: (item.code || item.id || '') + ' · ' + formatVlcmTopupTime(item.createdAt),
+                        status: item.status });
+                }
+            });
+            const history = (currentUser && Array.isArray(currentUser.walletHistory)) ? currentUser.walletHistory : [];
+            history.forEach(item => {
+                if (item && item.type === 'purchase') {
+                    items.push({ kind: 'purchase', amount: item.amount, createdAt: item.createdAt,
+                        title: 'Mua ' + (item.label || item.scope || 'khóa học'),
+                        meta: formatVlcmTopupTime(item.createdAt) + (item.balanceAfter != null ? ' · Số dư còn ' + formatVlcmMoney(item.balanceAfter) : ''),
+                        status: 'approved' });
+                }
+            });
+            items.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+            if (!items.length) {
+                box.innerHTML = '<div class="wallet-empty">Em chưa có giao dịch nào. Nạp tiền hoặc mua khóa học, lịch sử sẽ hiện ở đây.</div>';
                 return;
             }
-            box.innerHTML = mine.map(item => `
-                <div class="wallet-history-item">
+            box.innerHTML = items.map(item => `
+                <div class="wallet-history-item money-history-item is-${item.kind}">
+                    <div class="money-history-icon"><i class="fa-solid ${item.kind === 'purchase' ? 'fa-cart-shopping' : 'fa-money-bill-wave'}"></i></div>
                     <div class="wallet-history-main">
-                        <strong>${formatVlcmMoney(item.amount)}</strong>
-                        <span>${vlcmWalletEscape(item.code || item.id)} · ${formatVlcmTopupTime(item.createdAt)}</span>
+                        <strong>${vlcmWalletEscape(item.title)}</strong>
+                        <span>${vlcmWalletEscape(item.meta)}</span>
                     </div>
-                    <span class="wallet-status ${vlcmTopupStatusClass(item.status)}">${vlcmTopupStatusLabel(item.status)}</span>
+                    <div class="money-history-side">
+                        <span class="money-history-amount ${item.kind === 'purchase' ? 'is-out' : 'is-in'}">${item.kind === 'purchase' ? '−' : '+'}${formatVlcmMoney(item.amount)}</span>
+                        <span class="wallet-status ${vlcmTopupStatusClass(item.status)}">${item.kind === 'purchase' ? 'Đã mua' : vlcmTopupStatusLabel(item.status)}</span>
+                    </div>
                 </div>`).join('');
         }
         function renderVlcmTopupAdmin(requests) {
@@ -294,9 +317,9 @@
         }
         async function loadVlcmWalletData() {
             renderVlcmWalletBalance();
-            const historyBox = document.getElementById('wallet-history-list');
+            const historyBox = document.getElementById('money-history-list');
             const adminBox = document.getElementById('wallet-admin-list');
-            if (historyBox) historyBox.innerHTML = '<div class="wallet-empty">Đang tải lịch sử nạp...</div>';
+            if (historyBox) historyBox.innerHTML = '<div class="wallet-empty">Đang tải lịch sử giao dịch...</div>';
             if (adminBox && isVlcmWalletAdmin()) adminBox.innerHTML = '<div class="wallet-empty">Đang tải yêu cầu chờ duyệt...</div>';
             try {
                 const requests = await fetchVlcmTopupRequests();
@@ -310,26 +333,45 @@
                 return [];
             }
         }
-        async function openVlcmWallet(adminFocus) {
-            if (!currentUser || !currentSessionEmail) { showToast('Em đăng nhập trước rồi nạp tiền nhé.', 'error'); return; }
+        function switchMoneyTab(tab) {
+            const admin = isVlcmWalletAdmin();
+            if ((tab === 'approve' || tab === 'prices') && !admin) tab = 'topup';
+            vlcmMoneyTab = tab;
+            document.querySelectorAll('[data-money-tab]').forEach(btn => {
+                const active = btn.dataset.moneyTab === tab;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-money-panel]').forEach(panel => {
+                panel.classList.toggle('hidden', panel.dataset.moneyPanel !== tab);
+            });
+            if (tab === 'history') renderVlcmTopupHistory(vlcmTopupRequestsCache);
+            if (tab === 'shop' && typeof renderShopPackages === 'function') renderShopPackages();
+            return tab;
+        }
+        async function openMoneyHub(tab) {
+            if (!currentUser || !currentSessionEmail) { showToast('Em đăng nhập trước rồi vào Ví & Khóa học nhé.', 'error'); return; }
             const dropdown = document.getElementById('profile-dropdown');
             if (dropdown) dropdown.classList.add('hidden');
-            const modal = document.getElementById('modal-wallet');
+            const modal = document.getElementById('modal-money');
             if (modal) modal.classList.remove('hidden');
             currentUser.balance = getVlcmBalance(currentUser);
             renderVlcmWalletBalance();
+            switchMoneyTab(tab || vlcmMoneyTab || 'topup');
             if (!vlcmTopupDraft || vlcmTopupDraft.submitted) setVlcmTopupAmount(50000, false);
             else renderVlcmTopupDraft();
             await Promise.all([refreshVlcmWalletBalance(), loadVlcmWalletData()]);
-            if (adminFocus && isVlcmWalletAdmin()) {
-                const section = document.getElementById('wallet-admin-section');
-                if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            if (typeof loadCoursePrices === 'function') await loadCoursePrices(true);
+            if (vlcmMoneyTab === 'shop' && typeof renderShopPackages === 'function') renderShopPackages();
+            if (vlcmMoneyTab === 'prices' && typeof loadShopPurchaseHistory === 'function') loadShopPurchaseHistory();
         }
-        function closeVlcmWallet() {
-            const modal = document.getElementById('modal-wallet');
+        function closeMoneyHub() {
+            const modal = document.getElementById('modal-money');
             if (modal) modal.classList.add('hidden');
         }
+        // Tên cũ giữ tương thích với các chỗ gọi trước đây
+        async function openVlcmWallet(adminFocus) { return openMoneyHub(adminFocus ? 'approve' : 'topup'); }
+        function closeVlcmWallet() { closeMoneyHub(); }
         async function submitVlcmTopupRequest() {
             if (!currentUser || !currentSessionEmail) { showToast('Em đăng nhập trước rồi nạp tiền nhé.', 'error'); return null; }
             if (!vlcmTopupDraft || vlcmTopupDraft.amount < VLCM_TOPUP_MIN) {
