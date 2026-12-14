@@ -1709,10 +1709,35 @@ function openSubmitModal() {
                 
                 const submittedMeta = examsMeta.find(e => e.id === currentExamId) || {};
                 const historyPartStats = {};
+                const historyTopicStats = {};
+                const topicContext = {
+                    type: currentExamType,
+                    subject: submittedMeta.subject || submittedMeta.category || null,
+                    category: submittedMeta.category || null
+                };
                 (allExamsData[currentExamId] || []).forEach(q => {
                     if (!historyPartStats[q.type]) historyPartStats[q.type] = { correct: 0, total: 0 };
                     historyPartStats[q.type].total++;
-                    if (checkQuestionCorrectness(q)) historyPartStats[q.type].correct++;
+                    const isCorrect = checkQuestionCorrectness(q);
+                    if (isCorrect) historyPartStats[q.type].correct++;
+                    // Lưu đúng/sai theo chuyên đề để Đánh giá lực học nhận xét
+                    // cụ thể (yếu Hàm số, Este, Vật lí nhiệt...) kể cả khi đề
+                    // bị xóa khỏi kho sau này.
+                    if (typeof classifyQuestionTopic === 'function') {
+                        const topic = classifyQuestionTopic(q, topicContext);
+                        if (topic) {
+                            if (!historyTopicStats[topic.id]) {
+                                historyTopicStats[topic.id] = {
+                                    label: topic.label, tip: topic.tip, correct: 0, total: 0,
+                                    type: currentExamType,
+                                    subject: topicContext.subject,
+                                    subjectLabel: submittedMeta.subjectLabel || null
+                                };
+                            }
+                            historyTopicStats[topic.id].total++;
+                            if (isCorrect) historyTopicStats[topic.id].correct++;
+                        }
+                    }
                 });
                 currentUser.examHistory.unshift({
                     id: Date.now(),
@@ -1725,6 +1750,7 @@ function openSubmitModal() {
                     total: result.total,
                     correct: result.correct,
                     partStats: historyPartStats,
+                    topicStats: historyTopicStats,
                     timeSpent: timeFormatted,
                     savedAnswers: JSON.parse(JSON.stringify(userAnswers)),
                     date: new Date().toLocaleDateString('vi-VN') + ' ' + new Date().toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'})
@@ -1734,6 +1760,7 @@ function openSubmitModal() {
                 users[currentSessionEmail] = currentUser;
                 localStorage.setItem('yaecute_users', JSON.stringify(users));
                 recordScoreSummary(currentUser.examHistory[0]);
+                if (typeof persistExamHistoryToFirebase === 'function') persistExamHistoryToFirebase();
 
                 // Bài thi ghép 3 môn: chuyển môn tiếp theo / hiện kết quả tổ hợp
                 // thay cho bảng kết quả một môn.
