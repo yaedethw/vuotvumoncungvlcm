@@ -575,7 +575,132 @@ const tsaCourseSections = [
                 title: "Tổng ôn & phương pháp kĩ năng",
                 subtitle: "Rèn cách đọc, tìm ý chính và xử lí các dạng câu hỏi đọc hiểu.",
                 icon: "fa-magnifying-glass",
-                lessons: [],
+                lessonGroups: [
+                    {
+                        id: "dh-phuong-phap-doc",
+                        title: "1. Phương pháp đọc văn bản",
+                        subtitle: "Cách đọc để nắm ý chính, chi tiết và suy luận trong văn bản.",
+                        icon: "fa-book-open",
+                        lessons: [
+                            {
+                                title: "Đọc và xác định nội dung chính",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                            {
+                                title: "Đọc và tìm thông tin chi tiết trong văn bản",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                            {
+                                title: "Đọc và suy luận thông tin trong văn bản",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                        ],
+                    },
+                    {
+                        id: "dh-nhan-dien-van-ban",
+                        title: "2. Nhận diện văn bản thường gặp",
+                        subtitle: "Nhận diện các loại văn bản và cấu trúc đoạn văn thường gặp.",
+                        icon: "fa-file-lines",
+                        lessons: [
+                            {
+                                title: "Đọc hiểu văn bản khoa học - kỹ thuật",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                            {
+                                title: "Đọc hiểu văn bản xã hội - nhân văn",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                            {
+                                title: "Đọc hiểu văn bản báo chí - kinh tế",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                            {
+                                title: "Trả lời câu hỏi về ý chính và cấu trúc đoạn văn",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                        ],
+                    },
+                    {
+                        id: "dh-ky-nang-tra-loi",
+                        title: "3. Kỹ năng trả lời một số dạng câu hỏi",
+                        subtitle: "Xử lí câu hỏi chi tiết, suy luận, đúng - sai và nghĩa của từ.",
+                        icon: "fa-circle-question",
+                        lessons: [
+                            {
+                                title: "Trả lời câu hỏi về chi tiết và suy luận",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                            {
+                                title: "Xử lý câu hỏi đúng – sai trong văn bản",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                            {
+                                title: "Xác định nghĩa của từ trong văn bản",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                        ],
+                    },
+                    {
+                        id: "dh-chu-de",
+                        title: "4. Một số chủ đề thường gặp",
+                        subtitle: "Làm quen các chủ đề văn bản hay xuất hiện trong đề TSA.",
+                        icon: "fa-layer-group",
+                        lessons: [
+                            {
+                                title: "Giáo dục, công nghệ và đổi mới",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                            {
+                                title: "Tâm lý học, hành vi và xã hội",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                            {
+                                title: "Khoa học ứng dụng và nghiên cứu mới",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                        ],
+                    },
+                    {
+                        id: "dh-chien-thuat",
+                        title: "5. Phương pháp làm bài và chiến thuật làm bài",
+                        subtitle: "Chiến thuật loại trừ và chọn đáp án chính xác khi làm bài.",
+                        icon: "fa-bullseye",
+                        lessons: [
+                            {
+                                title: "Kỹ năng loại trừ và chọn đáp án chính xác",
+                                lecture: { url: "", text: "" },
+                                handwritten: { url: "", text: "" },
+                                homework: { url: "", text: "" },
+                            },
+                        ],
+                    },
+                ],
             },
             {
                 id: "practice",
