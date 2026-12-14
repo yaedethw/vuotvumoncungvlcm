@@ -520,9 +520,12 @@
                     <a href="javascript:void(0)" onclick="switchView('history')" id="nav-history" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
                         <i class="fa-solid fa-clock-rotate-left w-5 text-center text-gray-400"></i> Lịch sử làm bài
                     </a>
-                    <a href="javascript:void(0)" onclick="openVipCodeModal()" id="nav-vip-code" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
-                        <i class="fa-solid fa-crown w-5 text-center text-amber-500"></i> Nhập mã VIP
-                        <span id="vip-status-badge" class="hidden ml-auto text-[10px] font-bold bg-amber-400 text-amber-900 px-2 py-0.5 rounded-full">VIP</span>
+                    <a href="javascript:void(0)" onclick="openShopModal()" id="nav-shop" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
+                        <i class="fa-solid fa-cart-shopping w-5 text-center text-amber-500"></i> Mua khóa học
+                        <span id="shop-status-badge" class="hidden ml-auto text-[10px] font-bold bg-amber-400 text-amber-900 px-2 py-0.5 rounded-full"></span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openShopModal(null, null, null, true)" id="nav-price-admin" class="nav-item hidden flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
+                        <i class="fa-solid fa-tags w-5 text-center text-amber-600"></i> Chỉnh giá khóa học
                     </a>
                     <a href="javascript:void(0)" onclick="openVlcmWallet()" id="nav-wallet" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
                         <i class="fa-solid fa-wallet w-5 text-center text-emerald-500"></i> Ví và nạp tiền
@@ -1428,37 +1431,46 @@
         </div>
     </div>
 
-    <!-- ================= 3.5 NHẬP MÃ VIP ================= -->
-    <div id="modal-vip-code" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" onclick="if(event.target === this) closeVipCodeModal()">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 relative">
-            <button onclick="closeVipCodeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors" title="Đóng">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="flex justify-center mb-4">
-                <div class="w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center text-amber-500 text-3xl">
-                    <i class="fa-solid fa-crown"></i>
+    <!-- ================= MUA KHÓA HỌC BẰNG SỐ DƯ VÍ ================= -->
+    <div id="modal-shop" class="hidden fixed inset-0 z-[61] flex items-center justify-center bg-slate-900/55 backdrop-blur-xs p-3" onclick="if(event.target === this) closeShopModal()" role="dialog" aria-modal="true" aria-label="Mua khóa học VLCM">
+        <div class="wallet-modal-card shop-modal-card animate-view">
+            <div class="wallet-modal-head">
+                <div class="wallet-modal-title">
+                    <div class="wallet-modal-icon shop-modal-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <div>
+                        <h2>Mua khóa học</h2>
+                        <p id="shop-desc">Chọn gói em muốn học, mua bằng số dư ví VLCM. Chưa đủ tiền thì nạp thêm vào ví trước nhé.</p>
+                    </div>
                 </div>
+                <button type="button" class="wallet-close-btn" onclick="closeShopModal()" aria-label="Đóng cửa hàng"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <h2 class="text-2xl font-bold text-center text-gray-800 mb-2">Nhập mã VIP</h2>
-            <p id="vip-code-desc" class="text-sm text-gray-500 text-center mb-6">Nhập mã do VLCM cung cấp để mở khóa phòng luyện hoặc khóa học của bạn.</p>
-            <div id="vip-code-unlocked-box" class="hidden mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl text-center">
-                <p class="text-amber-700 font-bold"><i class="fa-solid fa-circle-check"></i> Tài khoản của bạn đã là VIP</p>
-                <p id="vip-code-unlocked-scopes" class="text-sm text-amber-600 mt-1"></p>
+
+            <div class="wallet-balance-banner shop-balance-banner">
+                <div>
+                    <small>Số dư ví của em</small>
+                    <strong id="shop-balance">0đ</strong>
+                </div>
+                <button type="button" class="shop-topup-btn" onclick="closeShopModal(); openVlcmWallet()"><i class="fa-solid fa-plus"></i> Nạp tiền vào ví</button>
             </div>
-            <div id="vip-code-form">
-                <label class="block text-sm font-bold text-navy mb-2">Mã VIP</label>
-                <input id="vip-code-input" type="text" autocomplete="off" placeholder="VD: VLCMVIP2026"
-                    onkeydown="if(event.key === 'Enter') submitVipCode()"
-                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-amber-400 focus:bg-white text-sm font-bold tracking-wider uppercase placeholder:normal-case placeholder:font-normal">
-                <p id="vip-code-error" class="hidden mt-3 p-3 bg-red-50 text-red-600 text-sm rounded-lg text-center font-semibold border border-red-200"></p>
-                <button onclick="submitVipCode()" class="w-full py-3 mt-4 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow-lg transition-all">
-                    <i class="fa-solid fa-key"></i> Mở khóa VIP
-                </button>
-            </div>
-            <button onclick="closeVipCodeModal()" class="w-full py-2.5 mt-3 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors">Để sau</button>
+
+            <div id="shop-package-list" class="shop-package-list"></div>
+
+            <section id="shop-admin-section" class="wallet-section hidden" aria-label="Chỉnh giá khóa học">
+                <div class="wallet-panel">
+                    <h3><i class="fa-solid fa-tags"></i>Phần của cô giáo: Chỉnh giá khóa học</h3>
+                    <p class="wallet-admin-note">Cô sửa giá từng gói rồi bấm Lưu bảng giá, học sinh sẽ thấy giá mới ngay. Đặt giá <strong>0</strong> nghĩa là gói đó miễn phí, học sinh vào luôn không cần mua.</p>
+                    <div id="shop-price-inputs" class="shop-price-inputs"></div>
+                    <button type="button" class="wallet-submit-btn shop-save-prices-btn" onclick="saveCoursePrices()">
+                        <i class="fa-solid fa-floppy-disk"></i> Lưu bảng giá
+                    </button>
+                    <h3 class="shop-history-title"><i class="fa-solid fa-receipt"></i>Lịch sử mua của học sinh</h3>
+                    <div id="shop-purchase-history" class="wallet-history-list"></div>
+                </div>
+            </section>
+
+            <button type="button" onclick="closeShopModal()" class="shop-later-btn">Để sau</button>
         </div>
     </div>
-
 
     <!-- ================= VÍ VLCM / NẠP TIỀN DUYỆT TAY ================= -->
     <div id="modal-wallet" class="hidden fixed inset-0 z-[62] flex items-center justify-center bg-slate-900/55 backdrop-blur-xs p-3" onclick="if(event.target === this) closeVlcmWallet()" role="dialog" aria-modal="true" aria-label="Ví VLCM và nạp tiền">
@@ -1493,7 +1505,7 @@
                         <button type="button" class="wallet-preset-btn" data-topup-amount="500000" onclick="setVlcmTopupAmount(500000)">500.000đ</button>
                     </div>
                     <label class="wallet-custom-label" for="wallet-custom-amount">Hoặc nhập số tiền khác, tối thiểu 10.000đ</label>
-                    <input id="wallet-custom-amount" class="wallet-custom-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 75.000" oninput="onVlcmTopupCustomInput(this)">
+                    <input id="wallet-custom-amount" class="wallet-custom-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 75.000" onfocus="this.select()" oninput="onVlcmTopupCustomInput(this)">
                     <p id="wallet-topup-error" class="wallet-error hidden mt-3"></p>
                     <ol class="wallet-steps">
                         <li>Chọn số tiền, mã QR bên cạnh tự đổi đúng số tiền.</li>
@@ -2088,7 +2100,7 @@
     </div>
 
     <script src="data/exams-meta.js"></script>
-    <script src="data/exams-questions.js?v=84"></script>
+    <script src="data/exams-questions.js?v=86"></script>
     <script src="data/courses.js"></script>
     <script src="data/library.js"></script>
     <script src="js/core.js"></script>
@@ -2101,7 +2113,7 @@
     <script src="js/realtime.js"></script>
     <script src="js/gemini-countdown.js"></script>
     <script src="js/mixed-combo.js"></script>
-    <script src="js/wallet.js?v=84"></script>
+    <script src="js/wallet.js?v=86"></script>
     <script src="js/guard.js"></script>
 </body>
 </html>
