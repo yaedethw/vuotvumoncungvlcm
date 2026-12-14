@@ -2472,4 +2472,201 @@ body.theme-light .wallet-panel, body.theme-light .wallet-history-item, body.them
     .wallet-header-btn { padding: 8px 10px; }
     .wallet-header-btn .wallet-header-label { display: none; }
 }
-#nav-topup-admin.hidden, #wallet-admin-section.hidden, #modal-wallet.hidden { display: none !important; }
+#wallet-admin-section.hidden { display: none !important; }
+
+/* ===== Mua khóa học bằng số dư ví (thay nhập mã VIP) ===== */
+.shop-modal-card { width: min(860px, 100%); }
+.shop-modal-icon { background: linear-gradient(135deg, #92400e, #f59e0b); }
+.shop-balance-banner { background: linear-gradient(135deg, #78350f, #d97706); }
+.shop-balance-banner small { color: #fde68a; }
+.shop-topup-btn {
+    border: none; border-radius: 11px; padding: 11px 16px;
+    background: #ffffff; color: #92400e; font-weight: 950; cursor: pointer;
+}
+.shop-topup-btn:hover { filter: brightness(.97); }
+.shop-package-list { display: grid; gap: 10px; }
+.shop-group-title {
+    margin-top: 10px; color: #92400e; font-size: 12px; font-weight: 950;
+    letter-spacing: .12em; text-transform: uppercase;
+}
+.shop-group-title:first-child { margin-top: 0; }
+.shop-package {
+    display: flex; align-items: center; gap: 14px;
+    background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px;
+}
+.shop-package.is-highlight { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
+.shop-package.is-owned { background: #f0fdf4; border-color: #bbf7d0; }
+.shop-package-icon {
+    width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; font-size: 20px;
+}
+.shop-package.is-owned .shop-package-icon { background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #166534; }
+.shop-package-main { flex: 1; min-width: 0; }
+.shop-package-main strong { display: block; color: #1a365d; font-size: 16px; line-height: 1.35; }
+.shop-package-main span { display: block; color: #64748b; font-size: 13px; line-height: 1.5; margin-top: 2px; }
+.shop-package-side { display: grid; gap: 7px; justify-items: stretch; flex-shrink: 0; min-width: 168px; }
+.shop-package-price { text-align: right; color: #b45309; font-size: 19px; font-weight: 950; font-variant-numeric: tabular-nums; }
+.shop-package.is-owned .shop-package-price { color: #166534; font-size: 15px; }
+.shop-buy-btn {
+    border: none; border-radius: 11px; padding: 11px 14px; cursor: pointer;
+    background: linear-gradient(135deg, #b45309, #f59e0b); color: #ffffff;
+    font-weight: 950; font-size: 14px; box-shadow: 0 8px 18px rgba(217,119,6,.3);
+}
+.shop-buy-btn:hover { filter: brightness(1.05); }
+.shop-buy-btn:disabled { box-shadow: none; cursor: not-allowed; opacity: .75; }
+.shop-buy-btn.is-owned { background: #dcfce7; color: #166534; }
+.shop-buy-btn.is-free { background: linear-gradient(135deg, #065f46, #10b981); box-shadow: 0 8px 18px rgba(5,150,105,.3); }
+.shop-buy-btn.is-topup { background: #fff7ed; color: #9a3412; border: 2px solid #fed7aa; box-shadow: none; }
+.shop-price-inputs { display: grid; gap: 9px; }
+.shop-price-row {
+    display: flex; align-items: center; gap: 10px;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 9px 12px;
+}
+.shop-price-row span { flex: 1; min-width: 0; color: #1a365d; font-weight: 850; font-size: 14px; }
+.shop-price-row input {
+    width: 150px; box-sizing: border-box; border: 2px solid #dbe3ee; border-radius: 10px;
+    padding: 9px 11px; background: #ffffff; color: #111827; font-size: 16px; font-weight: 900;
+    text-align: right; outline: none; font-variant-numeric: tabular-nums;
+}
+.shop-price-row input:focus { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
+.shop-price-row small { color: #64748b; font-weight: 900; }
+.shop-save-prices-btn { background: linear-gradient(135deg, #92400e, #f59e0b); box-shadow: 0 12px 26px rgba(217,119,6,.32); }
+.shop-history-title { margin-top: 22px !important; }
+.shop-later-btn {
+    width: 100%; margin-top: 16px; border: none; background: transparent; cursor: pointer;
+    padding: 10px; color: #64748b; font-size: 14px; font-weight: 800;
+}
+.shop-later-btn:hover { color: #334155; }
+body.theme-light .shop-package { background: #ffffff; }
+@media (max-width: 640px) {
+    .shop-package { align-items: flex-start; flex-wrap: wrap; padding: 13px; }
+    .shop-package-main { flex: 1 1 calc(100% - 62px); }
+    .shop-package-side { width: 100%; min-width: 0; grid-template-columns: 1fr 1.4fr; align-items: center; }
+    .shop-package-price { text-align: left; }
+    .shop-price-row { flex-wrap: wrap; }
+    .shop-price-row span { flex: 1 1 100%; }
+    .shop-price-row input { flex: 1; width: auto; }
+}
+#shop-admin-section.hidden { display: none !important; }
+
+/* ===== Ví & Khóa học: mọi thứ tiền bạc gộp một chỗ ===== */
+.money-modal-card { width: min(980px, 100%); }
+.money-modal-icon { background: linear-gradient(135deg, #065f46, #0ea5e9); }
+.money-balance-banner { background: linear-gradient(135deg, #064e3b, #059669 55%, #0284c7); margin-bottom: 14px; }
+.money-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+    background: #e8eef6; border: 1px solid #dbe3ee; border-radius: 16px; padding: 7px;
+}
+.money-tab {
+    flex: 1 1 auto; border: none; background: transparent; cursor: pointer;
+    border-radius: 11px; padding: 11px 13px; color: #475569;
+    font-size: 14px; font-weight: 950; white-space: nowrap; transition: all .18s ease;
+}
+.money-tab i { margin-right: 6px; }
+.money-tab:hover { background: #ffffff; color: #1a365d; }
+.money-tab.active {
+    background: linear-gradient(135deg, #065f46, #059669); color: #ffffff;
+    box-shadow: 0 8px 20px rgba(5,150,105,.32);
+}
+.money-tab-admin.active { background: linear-gradient(135deg, #92400e, #d97706); box-shadow: 0 8px 20px rgba(217,119,6,.32); }
+.money-panel.hidden, .money-tab.hidden, #modal-money.hidden { display: none !important; }
+.money-history-item { justify-content: flex-start; }
+.money-history-icon {
+    width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 17px;
+    background: #ecfdf5; color: #059669;
+}
+.money-history-item.is-purchase .money-history-icon { background: #fff7ed; color: #d97706; }
+.money-history-item .wallet-history-main { flex: 1; min-width: 0; }
+.money-history-item .wallet-history-main strong { color: #1a365d; font-size: 15.5px; }
+.money-history-side { display: grid; gap: 5px; justify-items: end; flex-shrink: 0; }
+.money-history-amount { font-size: 16.5px; font-weight: 950; font-variant-numeric: tabular-nums; }
+.money-history-amount.is-in { color: #059669; }
+.money-history-amount.is-out { color: #d97706; }
+
+/* Thẻ gói khóa học: lưới thẻ màu theo nhóm, không còn danh sách phẳng */
+.shop-intro {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    background: linear-gradient(135deg, #1a365d, #2563eb); color: #ffffff;
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 18px;
+    box-shadow: 0 14px 32px rgba(37,99,235,.28);
+}
+.shop-intro h3 { margin: 0; font-size: 19px; font-weight: 950; }
+.shop-intro h3 i { color: #fbbf24; margin-right: 7px; }
+.shop-intro p { margin: 5px 0 0; color: #dbeafe; font-size: 13.5px; line-height: 1.55; max-width: 560px; }
+.shop-intro-balance { display: grid; gap: 5px; justify-items: end; }
+.shop-intro-balance small { color: #bfdbfe; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; font-size: 10.5px; }
+.shop-intro-balance strong { font-size: 25px; font-weight: 950; font-variant-numeric: tabular-nums; }
+.shop-package-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.shop-group-title {
+    grid-column: 1 / -1; margin: 8px 0 -2px; color: #1a365d; font-size: 13px;
+    display: flex; align-items: center; gap: 10px;
+}
+.shop-group-title::after { content: ''; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #cbd5e1, transparent); }
+.shop-package {
+    --pkg-a: #b45309; --pkg-b: #f59e0b; --pkg-soft: #fffbeb; --pkg-line: #fde68a;
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    background: linear-gradient(165deg, var(--pkg-soft), #ffffff 62%);
+    border: 2px solid var(--pkg-line); border-radius: 20px; padding: 18px;
+    position: relative; overflow: hidden;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.shop-package::before {
+    content: ''; position: absolute; inset: 0 0 auto 0; height: 6px;
+    background: linear-gradient(90deg, var(--pkg-a), var(--pkg-b));
+}
+.shop-package:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15,23,42,.14); border-color: var(--pkg-b); }
+.shop-package.theme-tsa { --pkg-a: #7c2d12; --pkg-b: #dc2626; --pkg-soft: #fef2f2; --pkg-line: #fecaca; }
+.shop-package.theme-reading { --pkg-a: #92400e; --pkg-b: #f59e0b; --pkg-soft: #fffbeb; --pkg-line: #fde68a; }
+.shop-package.theme-science { --pkg-a: #065f46; --pkg-b: #14b8a6; --pkg-soft: #f0fdfa; --pkg-line: #99f6e4; }
+.shop-package.theme-hsa { --pkg-a: #14532d; --pkg-b: #22c55e; --pkg-soft: #f0fdf4; --pkg-line: #bbf7d0; }
+.shop-package.theme-thpt { --pkg-a: #1e3a8a; --pkg-b: #3b82f6; --pkg-soft: #eff6ff; --pkg-line: #bfdbfe; }
+.shop-package.theme-all { --pkg-a: #581c87; --pkg-b: #d97706; --pkg-soft: #faf5ff; --pkg-line: #e9d5ff; }
+.shop-package.is-featured { grid-column: 1 / -1; border-width: 3px; box-shadow: 0 16px 38px rgba(88,28,135,.18); }
+.shop-package.is-highlight { border-color: var(--pkg-b); box-shadow: 0 0 0 4px rgba(245,158,11,.25), 0 18px 36px rgba(15,23,42,.14); }
+.shop-package.is-owned { background: linear-gradient(165deg, #f0fdf4, #ffffff 62%); border-color: #86efac; }
+.shop-package-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.shop-package-icon {
+    width: 54px; height: 54px; border-radius: 16px; font-size: 23px; color: #ffffff;
+    background: linear-gradient(135deg, var(--pkg-a), var(--pkg-b));
+    box-shadow: 0 10px 22px rgba(15,23,42,.2);
+}
+.shop-package.is-owned .shop-package-icon { background: linear-gradient(135deg, #166534, #22c55e); }
+.shop-badge {
+    display: inline-flex; align-items: center; gap: 5px; border-radius: 9999px;
+    padding: 5px 11px; font-size: 11.5px; font-weight: 950; white-space: nowrap;
+}
+.shop-badge.is-hot { background: linear-gradient(135deg, #b45309, #f59e0b); color: #ffffff; box-shadow: 0 6px 16px rgba(217,119,6,.35); }
+.shop-badge.is-owned { background: #dcfce7; color: #166534; }
+.shop-badge.is-free { background: #d1fae5; color: #065f46; }
+.shop-package-name { display: block; color: #1a365d; font-size: 17.5px; font-weight: 950; line-height: 1.35; }
+.shop-package-desc { display: block; color: #64748b; font-size: 13px; line-height: 1.55; margin-top: 4px; }
+.shop-package-features { list-style: none; margin: 13px 0 16px; padding: 0; display: grid; gap: 7px; flex: 1; }
+.shop-package-features li { color: #334155; font-size: 13.5px; font-weight: 750; display: flex; gap: 8px; align-items: baseline; }
+.shop-package-features li i { color: var(--pkg-b); font-size: 11px; }
+.shop-package-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    border-top: 1.5px dashed var(--pkg-line); padding-top: 14px;
+}
+.shop-package-price { text-align: left; color: var(--pkg-a); font-size: 24px; line-height: 1.05; }
+.shop-package-price small { display: block; color: #94a3b8; font-size: 11px; font-weight: 800; margin-top: 3px; }
+.shop-package.is-owned .shop-package-price { color: #166534; font-size: 19px; }
+.shop-package-foot .shop-buy-btn {
+    background: linear-gradient(135deg, var(--pkg-a), var(--pkg-b));
+    padding: 12px 20px; font-size: 15px; border-radius: 13px;
+    box-shadow: 0 10px 22px rgba(15,23,42,.22); transition: transform .15s ease, filter .15s ease;
+}
+.shop-package-foot .shop-buy-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.shop-package-foot .shop-buy-btn.is-owned { background: #dcfce7; color: #166534; box-shadow: none; }
+.shop-package-foot .shop-buy-btn.is-free { background: linear-gradient(135deg, #065f46, #10b981); }
+.shop-package-foot .shop-buy-btn.is-topup { background: #ffffff; color: #9a3412; border: 2px solid #fed7aa; box-shadow: none; }
+body.theme-light .money-tabs { background: #dbe7f5; }
+body.theme-light .shop-package { background: linear-gradient(165deg, var(--pkg-soft), #ffffff 62%); }
+@media (max-width: 720px) {
+    .shop-package-list { grid-template-columns: 1fr; }
+    .shop-package.is-featured { grid-column: auto; }
+    .money-tab { flex: 1 1 42%; padding: 10px 8px; font-size: 13px; }
+    .shop-intro-balance { justify-items: start; }
+    .money-history-item { flex-direction: row; align-items: center; }
+}
