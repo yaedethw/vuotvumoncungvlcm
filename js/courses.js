@@ -118,7 +118,7 @@
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-200 hover:border-blue-300 overflow-hidden flex flex-col hover:shadow-md transition">
                     <div class="relative h-40 bg-amber-50 flex items-center justify-center overflow-hidden">
                         <i class="fa-solid fa-book-open text-6xl text-amber-300"></i>
-                        ${course.isVip ? '<div class="absolute top-3 right-3 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow"><i class="fa-solid fa-crown"></i> VIP</div>' : ''}
+                        ${course.isVip ? '<div class="absolute top-3 right-3 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow"><i class="fa-solid fa-lock"></i> Trả phí</div>' : ''}
                     </div>
                     <div class="p-5 flex flex-col flex-1">
                         <h3 class="text-lg font-bold text-gray-800 mb-4 mt-2 leading-snug">${course.title}</h3>
@@ -182,7 +182,7 @@
             const section = findTsaCourseSection(sectionId);
             if (!section) return;
             if (!isVipUnlocked('course-tsa-full') && !isVipUnlocked('course-tsa-review-' + sectionId)) {
-                requireVipScope('course-tsa-review-' + sectionId, () => openTsaCourseSection(sectionId));
+                requirePurchaseScope('course-tsa-review-' + sectionId, () => openTsaCourseSection(sectionId));
                 return;
             }
             currentTsaCourseSectionId = sectionId;
@@ -415,7 +415,7 @@
             const neededScope = isReviewModule ? 'course-tsa-review-' + sectionId
                 : (moduleId === 'practice' && !isVipUnlocked('course-tsa-full') && isVipUnlocked('practice-tsa') ? 'practice-tsa' : 'course-tsa-full');
             if (!isVipUnlocked(neededScope)) {
-                requireVipScope(neededScope, () => openTsaCourseModule(sectionId, moduleId));
+                requirePurchaseScope(neededScope, () => openTsaCourseModule(sectionId, moduleId));
                 return;
             }
             currentTsaCourseSectionId = sectionId;
@@ -729,7 +729,7 @@
 
         function switchView(viewName) {
             if ((viewName === 'course-hsa-list' && !isVipUnlocked('course-hsa')) || (viewName === 'course-thpt-list' && !isVipUnlocked('course-thpt'))) {
-                requireVipScope(viewName === 'course-hsa-list' ? 'course-hsa' : 'course-thpt', () => switchView(viewName));
+                requirePurchaseScope(viewName === 'course-hsa-list' ? 'course-hsa' : 'course-thpt', () => switchView(viewName));
                 return;
             }
             document.getElementById('profile-dropdown').classList.add('hidden');

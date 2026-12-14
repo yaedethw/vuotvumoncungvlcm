@@ -85,7 +85,7 @@
         }
         function renderVlcmWalletBalance() {
             const balanceText = formatVlcmMoney(getVlcmBalance(currentUser));
-            ['wallet-balance-header', 'wallet-balance-sidebar', 'wallet-balance-profile', 'wallet-balance-modal'].forEach(id => {
+            ['wallet-balance-header', 'wallet-balance-sidebar', 'wallet-balance-profile', 'wallet-balance-modal', 'shop-balance'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.textContent = balanceText;
             });
@@ -95,6 +95,8 @@
             if (adminNav) adminNav.classList.toggle('hidden', !isVlcmWalletAdmin());
             const adminSection = document.getElementById('wallet-admin-section');
             if (adminSection) adminSection.classList.toggle('hidden', !isVlcmWalletAdmin());
+            const priceNav = document.getElementById('nav-price-admin');
+            if (priceNav) priceNav.classList.toggle('hidden', !isVlcmWalletAdmin());
         }
         async function refreshVlcmWalletBalance() {
             if (!currentUser || !currentSessionEmail) { renderVlcmWalletBalance(); return 0; }
@@ -135,8 +137,23 @@
             if (focusCustom && custom) custom.focus();
         }
         function onVlcmTopupCustomInput(input) {
-            const value = parseVlcmMoneyInput(input.value);
-            input.value = value ? value.toLocaleString('vi-VN') : '';
+            // Đếm số chữ số trước con trỏ để khôi phục đúng vị trí sau khi
+            // chèn dấu chấm hàng nghìn; nếu không, con trỏ nhảy và số gõ
+            // tiếp bị chèn lệch, trông như tự thêm số 0.
+            const caret = typeof input.selectionStart === 'number' ? input.selectionStart : input.value.length;
+            const digitsBeforeCaret = input.value.slice(0, caret).replace(/[^0-9]/g, '').length;
+            let digits = input.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 12);
+            const value = digits ? Number(digits) : 0;
+            const formatted = value ? value.toLocaleString('vi-VN') : '';
+            if (input.value !== formatted) {
+                input.value = formatted;
+                let pos = 0, seen = 0;
+                while (pos < formatted.length && seen < digitsBeforeCaret) {
+                    if (/[0-9]/.test(formatted[pos])) seen++;
+                    pos++;
+                }
+                try { input.setSelectionRange(pos, pos); } catch (e) {}
+            }
             setVlcmTopupAmount(value, false);
         }
         function renderVlcmTopupDraft() {

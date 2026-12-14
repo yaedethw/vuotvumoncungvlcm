@@ -328,7 +328,7 @@
 
             if (email === 'admin@gmail.com' && !existingUsers['admin@gmail.com']) {
                 existingUsers['admin@gmail.com'] = { 
-                    name: 'Admin VIP', password: '123', documents: [], dob: '2008-01-01', phone: '0987654321', school: 'HUST', className: '12A1', examHistory: [], streak: 1, lastExamDate: null
+                    name: 'Admin VLCM', password: '123', documents: [], dob: '2008-01-01', phone: '0987654321', school: 'HUST', className: '12A1', examHistory: [], streak: 1, lastExamDate: null
                 };
                 localStorage.setItem('yaecute_users', JSON.stringify(existingUsers));
             }
@@ -375,7 +375,7 @@
                 if (!Array.isArray(currentUser.walletHistory)) currentUser.walletHistory = []; 
                 
                 checkAndUpdateStreakOnLogin();
-                updateVipBadge();
+                updateShopBadge();
                 ensureCurrentUserSbd();
                 syncScoresFromHistory();
                 loadMixedExamsForUser().then(() => { if (typeof filterTHPT === 'function') filterTHPT('math'); });
@@ -385,6 +385,7 @@
                 applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
                 renderUserAvatar();
                 if (typeof refreshVlcmWalletBalance === 'function') refreshVlcmWalletBalance();
+                if (typeof loadCoursePrices === 'function') loadCoursePrices(true);
                 
                 // Mờ dần màn đăng nhập rồi mới ẩn, màn chính mờ dần hiện ra
                 const authView = document.getElementById('view-auth');

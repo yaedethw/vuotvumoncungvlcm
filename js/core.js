@@ -380,7 +380,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                                 class="absolute top-3 left-3 w-8 h-8 rounded-full border shadow-sm flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer z-10 ${starBtnClass}">
                             <i class="${starIconClass} text-sm"></i>
                         </button>
-                        ${exam.isVip ? '<div class="absolute top-3 right-3 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow"><i class="fa-solid fa-crown"></i> VIP</div>' : ''}
+                        ${exam.isVip ? '<div class="absolute top-3 right-3 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow"><i class="fa-solid fa-lock"></i> Trả phí</div>' : ''}
                     </div>
                     <div class="p-5 flex flex-col flex-1">
                         <h3 class="text-lg font-bold text-gray-800 mb-4 mt-2 leading-snug">${exam.title}</h3>
@@ -394,8 +394,8 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                                 <div><span class="block text-[10px] text-gray-400 uppercase">Thời gian</span><span class="font-bold">${exam.time} phút</span></div>
                             </div>
                         </div>
-                        ${exam.isVip && !isVipUnlocked()
-                            ? `<button onclick="openVipCodeModal('${exam.id}')" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-lg transition-colors text-sm"><i class="fa-solid fa-lock"></i> Nhập mã để mở khóa</button>`
+                        ${exam.isVip && !isVipUnlocked('practice-' + String(exam.type || '').toLowerCase())
+                            ? `<button onclick="openShopModal('practice-' + String('${exam.type}').toLowerCase(), null, '${exam.id}')" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-lg transition-colors text-sm"><i class="fa-solid fa-cart-shopping"></i> Mua để mở khóa${coursePricesLoaded ? ' · ' + formatShopMoney(getCoursePrice('practice-' + String(exam.type || '').toLowerCase())) : ''}</button>`
                             : `<button onclick="openConfirmModal('${exam.id}')" class="w-full ${btnBgClass} text-white font-bold py-2.5 rounded-lg transition-colors text-sm">Bắt đầu thi</button>`}
                     </div>
                 </div>`;

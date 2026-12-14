@@ -2,8 +2,8 @@
         function openConfirmModal(examId) {
             const examInfo = examsMeta.find(e => e.id === examId);
             if(!examInfo) return alert("Không tìm thấy dữ liệu đề thi!");
-            // Phòng luyện VIP: chưa nhập mã thì mở hộp nhập mã thay vì vào thi
-            if (examInfo.isVip && !isVipUnlocked('practice-' + String(examInfo.type || '').toLowerCase())) { openVipCodeModal(examId, 'practice-' + String(examInfo.type || '').toLowerCase()); return; }
+            // Đề trả phí: chưa mua gói phòng luyện thì mở cửa hàng thay vì vào thi
+            if (examInfo.isVip && !isVipUnlocked('practice-' + String(examInfo.type || '').toLowerCase())) { openShopModal('practice-' + String(examInfo.type || '').toLowerCase(), null, examId); return; }
 
             const actualCount = (allExamsData[examId] && allExamsData[examId].length > 0) ? allExamsData[examId].length : examInfo.questionsCount;
 
@@ -34,161 +34,428 @@
             document.getElementById('modal-confirm').classList.add('hidden');
         }
 
-        // ================= HỆ THỐNG MÃ VIP =================
-        // Cách đổi / thêm mã:
-        //  1) Cách chính (khuyên dùng): vào Firebase Console > Realtime Database
-        //     của project vlcm-study, tạo nhánh vipCodes, thêm mã dạng:
-        //     vipCodes / VLCMVIP2026 / { active: true, label: "Mã VIP lớp 12A1" }
-        //     (Rules cần: "vipCodes": { ".read": true }).
-        //  2) Mã dự phòng khi không có mạng / chưa tạo trên Firebase: sửa
-        //     danh sách VIP_FALLBACK_CODES dưới đây.
-        const VIP_FALLBACK_CODES = ["VLCMVIP2026"];
-        const VIP_SCOPE_LABELS = {
-            'all': 'Tất cả phòng luyện & khóa học',
-            'practice-tsa': 'Phòng luyện TSA',
-            'practice-hsa': 'Phòng luyện HSA',
-            'practice-thpt': 'Phòng luyện THPT',
-            'course-tsa-full': 'Khóa học TSA (toàn bộ)',
-            'course-tsa-review-math': 'Tổng ôn Tư duy Toán học TSA',
-            'course-tsa-review-reading': 'Tổng ôn Tư duy Đọc hiểu (Văn) TSA',
-            'course-tsa-review-science': 'Tổng ôn Tư duy Khoa học TSA',
-            'course-hsa': 'Khóa học HSA',
-            'course-thpt': 'Khóa học THPT'
-        };
-        let vipPendingExamId = null;
-        let vipPendingScope = null;
-        let vipPendingAction = null;
+        // ================= MUA KHÓA HỌC BẰNG SỐ DƯ VÍ =================
+        // Thay hệ thống mã VIP cũ: học sinh nạp tiền vào ví rồi mua từng
+        // gói. Quyền đã mở bằng mã cũ vẫn giữ nguyên vì vẫn lưu trong
+        // vipScopes (tên trường cũ) trên tài khoản và máy học sinh.
+        // Cô giáo chỉnh giá trong mục "Chỉnh giá khóa học" (chỉ admin thấy),
+        // giá lưu ở Firebase /coursePrices; giá 0đ = miễn phí, mở luôn.
+        const COURSE_PACKAGES = [
+            { scope: 'course-tsa-full', label: 'Khóa học TSA (toàn bộ)', desc: 'Toàn bộ Toán, Đọc hiểu, Khoa học và luyện đề TSA.', defaultPrice: 299000, icon: 'fa-graduation-cap', group: 'Khóa học TSA' },
+            { scope: 'course-tsa-review-math', label: 'Tổng ôn Tư duy Toán học TSA', desc: 'Chỉ phần Tổng ôn Toán học trong khóa TSA.', defaultPrice: 149000, icon: 'fa-square-root-variable', group: 'Khóa học TSA' },
+            { scope: 'course-tsa-review-reading', label: 'Tổng ôn Tư duy Đọc hiểu TSA', desc: 'Chỉ phần Tổng ôn Đọc hiểu trong khóa TSA.', defaultPrice: 99000, icon: 'fa-book-open', group: 'Khóa học TSA' },
+            { scope: 'course-tsa-review-science', label: 'Tổng ôn Tư duy Khoa học TSA', desc: 'Chỉ phần Tổng ôn Khoa học trong khóa TSA.', defaultPrice: 149000, icon: 'fa-flask', group: 'Khóa học TSA' },
+            { scope: 'practice-tsa', label: 'Phòng luyện TSA', desc: 'Mở các đề luyện TSA trong phòng luyện.', defaultPrice: 149000, icon: 'fa-pen-to-square', group: 'Phòng luyện' },
+            { scope: 'practice-hsa', label: 'Phòng luyện HSA', desc: 'Mở các đề luyện HSA trong phòng luyện.', defaultPrice: 99000, icon: 'fa-pen-to-square', group: 'Phòng luyện' },
+            { scope: 'practice-thpt', label: 'Phòng luyện THPT', desc: 'Mở các đề luyện THPT trong phòng luyện.', defaultPrice: 99000, icon: 'fa-pen-to-square', group: 'Phòng luyện' },
+            { scope: 'course-hsa', label: 'Khóa học HSA', desc: 'Toàn bộ khóa học HSA.', defaultPrice: 199000, icon: 'fa-graduation-cap', group: 'Khóa học khác' },
+            { scope: 'course-thpt', label: 'Khóa học THPT', desc: 'Toàn bộ khóa học THPT.', defaultPrice: 199000, icon: 'fa-graduation-cap', group: 'Khóa học khác' },
+            { scope: 'all', label: 'Trọn bộ tất cả', desc: 'Mở tất cả phòng luyện và khóa học trên VLCM.', defaultPrice: 399000, icon: 'fa-crown', group: 'Trọn bộ' }
+        ];
+        const COURSE_SCOPE_LABELS = {};
+        COURSE_PACKAGES.forEach(pkg => { COURSE_SCOPE_LABELS[pkg.scope] = pkg.label; });
+        // Tên cũ giữ để các chỗ khác trong code không phải sửa hàng loạt
+        const VIP_SCOPE_LABELS = COURSE_SCOPE_LABELS;
+        let coursePrices = {};
+        COURSE_PACKAGES.forEach(pkg => { coursePrices[pkg.scope] = pkg.defaultPrice; });
+        let coursePricesLoaded = false;
+        let shopPendingExamId = null;
+        let shopPendingScope = null;
+        let shopPendingAction = null;
+        const shopBuyingScopes = new Set();
 
+        function formatShopMoney(amount) {
+            if (typeof formatVlcmMoney === 'function') return formatVlcmMoney(amount);
+            return Math.max(0, Math.round(Number(amount) || 0)).toLocaleString('vi-VN') + 'đ';
+        }
+        function shopEscape(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+        function getCoursePackage(scope) {
+            return COURSE_PACKAGES.find(pkg => pkg.scope === scope) || null;
+        }
+        function getCoursePrice(scope) {
+            const value = Number(coursePrices[scope]);
+            if (Number.isFinite(value) && value >= 0) return Math.round(value);
+            const pkg = getCoursePackage(scope);
+            return pkg ? pkg.defaultPrice : 0;
+        }
         function getVipScopes() {
             let scopes = [];
             try { scopes = JSON.parse(localStorage.getItem('vlcm_vip_scopes') || '[]'); } catch (e) { scopes = []; }
             if (!Array.isArray(scopes)) scopes = [];
             if (currentUser && Array.isArray(currentUser.vipScopes)) scopes = scopes.concat(currentUser.vipScopes);
-            // Mã cũ (trước khi chia phạm vi) mở tất cả
+            // Quyền cũ (trước khi chia phạm vi / mã cũ) mở tất cả, giữ nguyên
             if (localStorage.getItem('vlcm_vip_unlocked') === '1' || (currentUser && currentUser.isVip && !scopes.length)) scopes.push('all');
             return [...new Set(scopes)];
         }
+        function isScopeOwned(scope, scopes) {
+            const owned = scopes || getVipScopes();
+            if (!scope) return owned.length > 0;
+            if (owned.includes('all') || owned.includes(scope)) return true;
+            if (scope.startsWith('course-tsa-review-') && owned.includes('course-tsa-full')) return true;
+            return false;
+        }
         function isVipUnlocked(scope) {
-            const scopes = getVipScopes();
-            if (!scope) return scopes.length > 0;
-            if (scopes.includes('all') || scopes.includes(scope)) return true;
-            if (scope.startsWith('course-tsa-review-') && scopes.includes('course-tsa-full')) return true;
+            if (isScopeOwned(scope)) return true;
+            // Cô đặt giá 0đ thì phần đó miễn phí, mở luôn không cần mua
+            if (scope && coursePricesLoaded && getCoursePrice(scope) === 0) return true;
+            if (!scope && coursePricesLoaded) return COURSE_PACKAGES.some(pkg => getCoursePrice(pkg.scope) === 0);
             return false;
         }
-        function requireVipScope(scope, action) {
+        function requirePurchaseScope(scope, action) {
             if (isVipUnlocked(scope)) { if (action) action(); return true; }
-            vipPendingAction = action || null;
-            openVipCodeModal(null, scope);
+            openShopModal(scope, action || null, null);
             return false;
         }
+        // Tên cũ, giữ tương thích
+        function requireVipScope(scope, action) { return requirePurchaseScope(scope, action); }
 
-        function updateVipBadge() {
-            const badge = document.getElementById('vip-status-badge');
-            if (badge) badge.classList.toggle('hidden', !isVipUnlocked());
-        }
-
-        function openVipCodeModal(pendingExamId, scope) {
-            vipPendingExamId = pendingExamId || null;
-            vipPendingScope = scope || null;
-            const modal = document.getElementById('modal-vip-code');
-            const unlockedBox = document.getElementById('vip-code-unlocked-box');
-            const form = document.getElementById('vip-code-form');
-            const err = document.getElementById('vip-code-error');
-            const desc = document.getElementById('vip-code-desc');
-            if (!modal) return;
-            const scopes = getVipScopes();
-            const hasAll = scopes.includes('all');
-            if (desc) desc.textContent = scope
-                ? 'Phần này cần mã mở khóa: ' + (VIP_SCOPE_LABELS[scope] || scope) + '. Nhập mã do VLCM cung cấp nhé.'
-                : 'Nhập mã do VLCM cung cấp để mở khóa phòng luyện hoặc khóa học của bạn. Mỗi mã mở một phần riêng, bạn có thể nhập thêm mã khác bất cứ lúc nào.';
-            if (unlockedBox) {
-                unlockedBox.classList.toggle('hidden', !scopes.length);
-                const scopeText = document.getElementById('vip-code-unlocked-scopes');
-                if (scopeText) scopeText.textContent = 'Đã mở khóa: ' + scopes.map(item => VIP_SCOPE_LABELS[item] || item).join(' · ');
+        async function loadCoursePrices(force) {
+            if (coursePricesLoaded && !force) return coursePrices;
+            try {
+                const res = await fetch(FIREBASE_DB_URL + '/coursePrices.json');
+                if (!res.ok) throw new Error('course-prices-' + res.status);
+                const data = await res.json();
+                if (data && typeof data === 'object') {
+                    COURSE_PACKAGES.forEach(pkg => {
+                        const value = Number(data[pkg.scope]);
+                        if (Number.isFinite(value) && value >= 0) coursePrices[pkg.scope] = Math.round(value);
+                    });
+                }
+                coursePricesLoaded = true;
+            } catch (e) {
+                // Chưa tải được giá (mạng/quyền Firebase): dùng giá mặc định
+                // trong code để học sinh vẫn xem và mua được.
             }
-            if (form) form.classList.toggle('hidden', hasAll);
-            if (err) err.classList.add('hidden');
-            const input = document.getElementById('vip-code-input');
-            if (input) { input.value = ''; setTimeout(() => input.focus(), 50); }
-            updateVipBadge();
-            modal.classList.remove('hidden');
+            updateShopBadge();
+            if (currentUser && typeof renderExamLists === 'function') renderExamLists();
+            const modal = document.getElementById('modal-shop');
+            if (modal && !modal.classList.contains('hidden')) renderShopPackages();
+            return coursePrices;
         }
 
-        function closeVipCodeModal() {
-            const modal = document.getElementById('modal-vip-code');
-            if (modal) modal.classList.add('hidden');
-            vipPendingExamId = null;
-            vipPendingScope = null;
-            vipPendingAction = null;
+        function updateShopBadge() {
+            const badge = document.getElementById('shop-status-badge');
+            const owned = getVipScopes().length;
+            if (badge) {
+                badge.classList.toggle('hidden', !owned);
+                badge.textContent = owned ? ('Đã mở ' + owned) : '';
+            }
+            const priceNav = document.getElementById('nav-price-admin');
+            if (priceNav) {
+                const admin = typeof isVlcmWalletAdmin === 'function' && isVlcmWalletAdmin();
+                priceNav.classList.toggle('hidden', !admin);
+            }
+        }
+        // Tên cũ, giữ tương thích với auth.js
+        function updateVipBadge() { updateShopBadge(); }
+
+        function renderShopPackages() {
+            const list = document.getElementById('shop-package-list');
+            const balanceEl = document.getElementById('shop-balance');
+            const balance = typeof getVlcmBalance === 'function' ? getVlcmBalance(currentUser) : Math.max(0, Math.round(Number(currentUser && currentUser.balance) || 0));
+            if (balanceEl) balanceEl.textContent = formatShopMoney(balance);
+            if (!list) return;
+            let lastGroup = '';
+            list.innerHTML = COURSE_PACKAGES.map(pkg => {
+                const price = getCoursePrice(pkg.scope);
+                const owned = isScopeOwned(pkg.scope);
+                const free = !owned && coursePricesLoaded && price === 0;
+                const highlight = shopPendingScope === pkg.scope;
+                const missing = price - balance;
+                let action = '';
+                if (owned) {
+                    action = '<button type="button" class="shop-buy-btn is-owned" disabled><i class="fa-solid fa-circle-check"></i> Đã mở khóa</button>';
+                } else if (free) {
+                    action = `<button type="button" class="shop-buy-btn is-free" onclick="buyCoursePackage('${pkg.scope}')"><i class="fa-solid fa-lock-open"></i> Miễn phí, mở ngay</button>`;
+                } else if (missing > 0) {
+                    action = `<button type="button" class="shop-buy-btn is-topup" onclick="closeShopModal(); openVlcmWallet()"><i class="fa-solid fa-wallet"></i> Thiếu ${formatShopMoney(missing)}, nạp tiền</button>`;
+                } else {
+                    action = `<button type="button" class="shop-buy-btn" ${shopBuyingScopes.has(pkg.scope) ? 'disabled' : ''} onclick="buyCoursePackage('${pkg.scope}')"><i class="fa-solid fa-cart-shopping"></i> ${shopBuyingScopes.has(pkg.scope) ? 'Đang mua...' : 'Mua ngay'}</button>`;
+                }
+                const groupHead = pkg.group !== lastGroup ? `<div class="shop-group-title">${shopEscape(pkg.group)}</div>` : '';
+                lastGroup = pkg.group;
+                return groupHead + `
+                <div class="shop-package${highlight ? ' is-highlight' : ''}${owned ? ' is-owned' : ''}" id="shop-package-${pkg.scope}">
+                    <div class="shop-package-icon"><i class="fa-solid ${pkg.icon}"></i></div>
+                    <div class="shop-package-main">
+                        <strong>${shopEscape(pkg.label)}</strong>
+                        <span>${shopEscape(pkg.desc)}</span>
+                    </div>
+                    <div class="shop-package-side">
+                        <div class="shop-package-price">${owned ? 'Đã sở hữu' : (price === 0 && coursePricesLoaded ? 'Miễn phí' : formatShopMoney(price))}</div>
+                        ${action}
+                    </div>
+                </div>`;
+            }).join('');
+            renderShopAdminPrices();
         }
 
-        async function submitVipCode() {
-            const input = document.getElementById('vip-code-input');
-            const err = document.getElementById('vip-code-error');
-            const code = (input ? input.value : '').trim().toUpperCase();
-            const showError = (msg) => { if (err) { err.textContent = msg; err.classList.remove('hidden'); } };
-            if (!code) { showError('Vui lòng nhập mã VIP.'); return; }
+        function renderShopAdminPrices() {
+            const section = document.getElementById('shop-admin-section');
+            const box = document.getElementById('shop-price-inputs');
+            if (!section || !box) return;
+            const admin = typeof isVlcmWalletAdmin === 'function' && isVlcmWalletAdmin();
+            section.classList.toggle('hidden', !admin);
+            if (!admin) { box.innerHTML = ''; return; }
+            // Không vẽ lại khi cô đang gõ dở trong một ô giá
+            if (box.contains(document.activeElement)) return;
+            box.innerHTML = COURSE_PACKAGES.map(pkg => `
+                <label class="shop-price-row">
+                    <span>${shopEscape(pkg.label)}</span>
+                    <input type="text" inputmode="numeric" autocomplete="off"
+                        data-price-scope="${pkg.scope}"
+                        value="${getCoursePrice(pkg.scope).toLocaleString('vi-VN')}"
+                        onfocus="this.select()" oninput="onShopPriceInput(this)"
+                        aria-label="Giá ${shopEscape(pkg.label)}">
+                    <small>đ</small>
+                </label>`).join('');
+        }
+        function onShopPriceInput(input) {
+            const caret = typeof input.selectionStart === 'number' ? input.selectionStart : input.value.length;
+            const digitsBeforeCaret = input.value.slice(0, caret).replace(/[^0-9]/g, '').length;
+            const digits = input.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 12);
+            const value = digits ? Number(digits) : 0;
+            const formatted = value ? value.toLocaleString('vi-VN') : '0';
+            if (input.value !== formatted) {
+                input.value = formatted;
+                let pos = 0, seen = 0;
+                while (pos < formatted.length && seen < digitsBeforeCaret) {
+                    if (/[0-9]/.test(formatted[pos])) seen++;
+                    pos++;
+                }
+                try { input.setSelectionRange(pos, pos); } catch (e) {}
+            }
+        }
+        async function saveCoursePrices() {
+            if (!(typeof isVlcmWalletAdmin === 'function' && isVlcmWalletAdmin())) {
+                showToast('Chỉ cô giáo mới chỉnh giá được.', 'error');
+                return false;
+            }
+            const next = {};
+            document.querySelectorAll('[data-price-scope]').forEach(input => {
+                const scope = input.dataset.priceScope;
+                const digits = String(input.value || '').replace(/[^0-9]/g, '');
+                next[scope] = digits ? Math.round(Number(digits)) : 0;
+            });
+            COURSE_PACKAGES.forEach(pkg => {
+                if (!(pkg.scope in next)) next[pkg.scope] = getCoursePrice(pkg.scope);
+            });
+            try {
+                const res = await fetch(FIREBASE_DB_URL + '/coursePrices.json', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(next)
+                });
+                if (!res.ok) throw new Error('course-prices-save-' + res.status);
+                coursePrices = next;
+                coursePricesLoaded = true;
+                showToast('Đã lưu bảng giá. Học sinh sẽ thấy giá mới ngay.');
+                renderShopPackages();
+                if (typeof renderExamLists === 'function') renderExamLists();
+                return true;
+            } catch (e) {
+                showToast('Chưa lưu được giá. Cô kiểm tra quyền Firebase cho mục coursePrices nhé.', 'error');
+                return false;
+            }
+        }
 
-            let valid = false;
-            let codeScope = 'all';
-            if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
-                try {
-                    const res = await fetch(`${FIREBASE_DB_URL}/vipCodes/${encodeURIComponent(code)}.json`);
-                    const data = await res.json();
-                    if (data && data.active !== false) {
-                        valid = true;
-                        codeScope = data.scope || 'all';
-                    }
-                } catch (e) {
-                    console.error("Lỗi kiểm tra mã VIP trên Firebase:", e);
+        async function loadShopPurchaseHistory() {
+            const box = document.getElementById('shop-purchase-history');
+            if (!box) return [];
+            if (!(typeof isVlcmWalletAdmin === 'function' && isVlcmWalletAdmin())) { box.innerHTML = ''; return []; }
+            box.innerHTML = '<div class="wallet-empty">Đang tải lịch sử mua...</div>';
+            try {
+                const res = await fetch(FIREBASE_DB_URL + '/users.json');
+                if (!res.ok) throw new Error('users-' + res.status);
+                const users = await res.json();
+                const purchases = [];
+                Object.values(users || {}).forEach(user => {
+                    if (!user || !Array.isArray(user.walletHistory)) return;
+                    user.walletHistory.forEach(item => {
+                        if (item && item.type === 'purchase') {
+                            purchases.push(Object.assign({}, item, {
+                                studentName: item.studentName || user.name || 'Học viên VLCM',
+                                sbd: item.sbd || user.sbd || ''
+                            }));
+                        }
+                    });
+                });
+                purchases.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+                const recent = purchases.slice(0, 30);
+                box.innerHTML = recent.length ? recent.map(item => `
+                    <div class="wallet-history-item">
+                        <div class="wallet-history-main">
+                            <strong>${shopEscape(item.studentName)}${item.sbd ? ' · ' + shopEscape(item.sbd) : ''}</strong>
+                            <span>${shopEscape(item.label || COURSE_SCOPE_LABELS[item.scope] || item.scope || '')} · ${typeof formatVlcmTopupTime === 'function' ? formatVlcmTopupTime(item.createdAt) : ''}</span>
+                        </div>
+                        <span class="wallet-status is-approved">${formatShopMoney(item.amount)}</span>
+                    </div>`).join('')
+                    : '<div class="wallet-empty">Chưa có học sinh nào mua khóa học.</div>';
+                return purchases;
+            } catch (e) {
+                box.innerHTML = '<div class="wallet-empty is-error">Chưa tải được lịch sử mua. Cô kiểm tra quyền Firebase nhé.</div>';
+                return [];
+            }
+        }
+
+        async function openShopModal(scope, action, examId, adminFocus) {
+            if (!currentUser || !currentSessionEmail) { showToast('Em đăng nhập trước rồi mua khóa học nhé.', 'error'); return; }
+            shopPendingScope = scope || null;
+            shopPendingAction = action || null;
+            shopPendingExamId = examId || null;
+            const modal = document.getElementById('modal-shop');
+            if (modal) modal.classList.remove('hidden');
+            const desc = document.getElementById('shop-desc');
+            if (desc) desc.textContent = scope
+                ? 'Phần em đang vào thuộc gói "' + (COURSE_SCOPE_LABELS[scope] || scope) + '". Mua bằng số dư ví là vào học ngay.'
+                : 'Chọn gói em muốn học, mua bằng số dư ví VLCM. Chưa đủ tiền thì nạp thêm vào ví trước nhé.';
+            renderShopPackages();
+            updateShopBadge();
+            if (typeof refreshVlcmWalletBalance === 'function') await refreshVlcmWalletBalance();
+            await loadCoursePrices(true);
+            renderShopPackages();
+            if (shopPendingScope) {
+                const card = document.getElementById('shop-package-' + shopPendingScope);
+                if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            if (typeof isVlcmWalletAdmin === 'function' && isVlcmWalletAdmin()) {
+                loadShopPurchaseHistory();
+                if (adminFocus) {
+                    const section = document.getElementById('shop-admin-section');
+                    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             }
-            if (!valid && VIP_FALLBACK_CODES.includes(code)) { valid = true; codeScope = 'all'; }
-
-            if (!valid) { showError('Mã không đúng hoặc đã hết hạn. Vui lòng kiểm tra lại mã.'); return; }
-            if (vipPendingScope && codeScope !== 'all' && codeScope !== vipPendingScope
-                && !(vipPendingScope.startsWith('course-tsa-review-') && codeScope === 'course-tsa-full')) {
-                showError('Mã này mở phần "' + (VIP_SCOPE_LABELS[codeScope] || codeScope) + '", không phải phần bạn đang vào. Hãy nhập đúng mã của phần này nhé.');
-                return;
-            }
-
-            const pendingExam = vipPendingExamId;
-            const pendingAction = vipPendingAction;
-            grantVipAccess(code, codeScope);
-            closeVipCodeModal();
-            if (typeof showToast === 'function') showToast('Mở khóa thành công: ' + (VIP_SCOPE_LABELS[codeScope] || codeScope) + '!');
-            if (pendingExam) openConfirmModal(pendingExam);
-            else if (pendingAction) pendingAction();
+        }
+        function closeShopModal() {
+            const modal = document.getElementById('modal-shop');
+            if (modal) modal.classList.add('hidden');
+            shopPendingExamId = null;
+            shopPendingScope = null;
+            shopPendingAction = null;
         }
 
-        function grantVipAccess(code, scope) {
-            const scopes = getVipScopes();
-            if (!scopes.includes(scope)) scopes.push(scope);
-            localStorage.setItem('vlcm_vip_scopes', JSON.stringify(scopes));
-            localStorage.setItem('vlcm_vip_code', code || '');
-            if (scope === 'all') localStorage.setItem('vlcm_vip_unlocked', '1');
-            if (currentUser) {
-                currentUser.vipScopes = scopes;
-                if (scope === 'all') currentUser.isVip = true;
+        function syncShopLocalUser(student, scopes) {
+            if (!currentUser) return;
+            currentUser.balance = Math.max(0, Math.round(Number(student.balance) || 0));
+            currentUser.vipScopes = scopes;
+            if (scopes.includes('all')) currentUser.isVip = true;
+            if (Array.isArray(student.walletHistory)) currentUser.walletHistory = student.walletHistory;
+            try {
+                localStorage.setItem('vlcm_vip_scopes', JSON.stringify(scopes));
+                if (scopes.includes('all')) localStorage.setItem('vlcm_vip_unlocked', '1');
                 if (currentSessionEmail) {
-                    const users = JSON.parse(localStorage.getItem('yaecute_users')) || {};
+                    const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
                     users[currentSessionEmail] = currentUser;
                     localStorage.setItem('yaecute_users', JSON.stringify(users));
-                    if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
-                        const safeKey = currentSessionEmail.replace(/[.#$[\]]/g, '_');
-                        fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
-                            method: 'PUT',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify(currentUser)
-                        }).catch(() => {});
-                    }
                 }
-            }
-            updateVipBadge();
+            } catch (e) {}
+            if (typeof renderVlcmWalletBalance === 'function') renderVlcmWalletBalance();
+            updateShopBadge();
             if (typeof renderExamLists === 'function') renderExamLists();
         }
 
-        window.addEventListener('DOMContentLoaded', updateVipBadge);
+        async function buyCoursePackage(scope) {
+            const pkg = getCoursePackage(scope);
+            if (!pkg) return false;
+            if (!currentUser || !currentSessionEmail) { showToast('Em đăng nhập trước rồi mua khóa học nhé.', 'error'); return false; }
+            if (shopBuyingScopes.has(scope)) return false;
+            if (isScopeOwned(scope)) { showToast('Em đã mở khóa gói này rồi.'); renderShopPackages(); return false; }
+            shopBuyingScopes.add(scope);
+            renderShopPackages();
+            try {
+                // Lấy giá mới nhất cô vừa chỉnh trước khi trừ tiền
+                await loadCoursePrices(true);
+                const price = getCoursePrice(scope);
+                const userKey = typeof vlcmWalletSafeKey === 'function'
+                    ? vlcmWalletSafeKey(currentSessionEmail)
+                    : String(currentSessionEmail).trim().toLowerCase().replace(/[.#$\[\]]/g, '_');
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    const res = await fetch(FIREBASE_DB_URL + '/users/' + encodeURIComponent(userKey) + '.json', {
+                        headers: { 'X-Firebase-ETag': 'true' }
+                    });
+                    if (!res.ok) throw new Error('user-read-' + res.status);
+                    const etag = res.headers.get('ETag');
+                    const student = await res.json();
+                    if (!student) throw new Error('student-not-found');
+                    // Gộp quyền cũ trên máy (mã VIP cũ) vào tài khoản để không mất
+                    let scopes = [];
+                    if (Array.isArray(student.vipScopes)) scopes = scopes.concat(student.vipScopes);
+                    scopes = [...new Set(scopes.concat(getVipScopes()))];
+                    if (student.isVip && !scopes.length) scopes.push('all');
+                    const history = Array.isArray(student.walletHistory) ? student.walletHistory.slice() : [];
+                    const alreadyBought = history.some(item => item && item.type === 'purchase' && item.scope === scope);
+                    if (isScopeOwned(scope, scopes) || alreadyBought) {
+                        if (!scopes.includes(scope) && alreadyBought) scopes.push(scope);
+                        syncShopLocalUser(student, scopes);
+                        showToast('Em đã mở khóa gói này rồi, không trừ tiền nữa.');
+                        renderShopPackages();
+                        return false;
+                    }
+                    const balance = Math.max(0, Math.round(Number(student.balance) || 0));
+                    if (balance < price) {
+                        currentUser.balance = balance;
+                        if (typeof renderVlcmWalletBalance === 'function') renderVlcmWalletBalance();
+                        showToast('Ví còn thiếu ' + formatShopMoney(price - balance) + '. Em nạp thêm tiền vào ví nhé.', 'error');
+                        renderShopPackages();
+                        return false;
+                    }
+                    const now = Date.now();
+                    const purchase = {
+                        id: 'BUY' + now.toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase(),
+                        type: 'purchase',
+                        scope,
+                        label: pkg.label,
+                        amount: price,
+                        balanceAfter: balance - price,
+                        studentName: student.name || currentUser.name || 'Học viên VLCM',
+                        sbd: student.sbd || currentUser.sbd || '',
+                        email: currentSessionEmail,
+                        createdAt: now
+                    };
+                    const updated = Object.assign({}, student, {
+                        balance: balance - price,
+                        vipScopes: [...new Set(scopes.concat(scope))],
+                        walletHistory: [purchase].concat(history).slice(0, 100)
+                    });
+                    if (scope === 'all') updated.isVip = true;
+                    const headers = { 'Content-Type': 'application/json' };
+                    if (etag) headers['if-match'] = etag;
+                    const putRes = await fetch(FIREBASE_DB_URL + '/users/' + encodeURIComponent(userKey) + '.json', {
+                        method: 'PUT', headers, body: JSON.stringify(updated)
+                    });
+                    if (putRes.status === 412) continue; // dữ liệu vừa đổi, đọc lại và kiểm tra lại từ đầu
+                    if (!putRes.ok) throw new Error('purchase-write-' + putRes.status);
+                    syncShopLocalUser(updated, updated.vipScopes);
+                    showToast(price === 0
+                        ? 'Đã mở khóa miễn phí: ' + pkg.label + '!'
+                        : 'Mua thành công ' + pkg.label + ' với giá ' + formatShopMoney(price) + '!');
+                    const pendingExam = shopPendingExamId;
+                    const pendingAction = shopPendingAction;
+                    const pendingScope = shopPendingScope;
+                    renderShopPackages();
+                    if (pendingExam || pendingAction || (pendingScope && isScopeOwned(pendingScope))) {
+                        closeShopModal();
+                        if (pendingExam) openConfirmModal(pendingExam);
+                        else if (pendingAction) pendingAction();
+                    }
+                    return true;
+                }
+                showToast('Ví vừa có thay đổi ở nơi khác, em bấm mua lại nhé.', 'error');
+                return false;
+            } catch (e) {
+                showToast('Chưa mua được. Em kiểm tra mạng rồi thử lại, tiền chưa bị trừ nhé.', 'error');
+                return false;
+            } finally {
+                shopBuyingScopes.delete(scope);
+                renderShopPackages();
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => { updateShopBadge(); loadCoursePrices(); });
 // --- HỆ THỐNG KÉO THẢ (DRAG & DROP + CHẠM CHỌN MOBILE) ---
         let currentDragData = null;
         let selectedDragChoice = null;
