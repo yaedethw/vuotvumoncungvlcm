@@ -4,6 +4,7 @@
         let currentTsaCourseModuleId = null;
         let currentTsaCourseLessonIndex = null;
         let currentTsaLessonPart = 'lecture';
+        let currentTsaLessonGroupOpen = {};
 
         const TSA_COURSE_FALLBACK_SECTIONS = [
             {
@@ -19,7 +20,7 @@
                 id: 'science', title: 'Tư duy Khoa học', layout: 'cards',
                 subtitle: 'Lộ trình học và luyện đề phần Tư duy Khoa học trong kỳ thi TSA.',
                 modules: [
-                    { id: 'review-methods', title: 'Tổng ôn & phương pháp kĩ năng', subtitle: 'Hệ thống kiến thức và rèn cách xử lí các dạng câu hỏi Khoa học.', icon: 'fa-flask', lessons: [] },
+                    { id: 'review-methods', title: 'Tổng ôn & phương pháp kĩ năng', subtitle: 'Phương pháp kĩ năng và tổng ôn Vật lí, Sinh học, Hóa học.', icon: 'fa-flask', lessonGroups: [{ id: 'methods', title: '1. Phương pháp kĩ năng', subtitle: 'Nhận diện ngữ liệu và xử lí các dạng câu hỏi Khoa học.', icon: 'fa-compass', lessons: [{ title: "Nhận diện các dạng ngữ liệu và chiến lược làm bài", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Phương pháp xử lí các dạng câu hỏi thuộc ngữ liệu Biểu diễn dữ liệu", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Phương pháp xử lí các dạng câu hỏi thuộc ngữ liệu Tóm tắt nghiên cứu", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Phương pháp xử lí các dạng câu hỏi thuộc ngữ liệu Quan điểm xung đột", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Kĩ năng xử lí dạng bài đúng sai", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Kĩ năng xử lí dạng bài điền đáp án", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Kĩ năng xử lí bài đọc", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }] }, { id: 'subjects', title: '2. Vật lí, Sinh học, Hóa học', subtitle: 'Tổng ôn kiến thức ba môn Khoa học theo từng bài.', icon: 'fa-flask', subgroups: [{ id: 'physics', title: 'Vật lí', icon: 'fa-atom', lessons: [{ title: "Đơn vị đo - Sai số và kĩ năng xử lí sai số trong đo lường các đại lượng", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Động học", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Động lực học chất điểm", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Các định luật bảo toàn", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Dao động", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Sóng", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Trường điện", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Dòng điện và mạch điện", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Vật lí nhiệt", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Khí lí tưởng", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Trường từ", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Hạt nhân nguyên tử", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }] }, { id: 'biology', title: 'Sinh học', icon: 'fa-dna', lessons: [{ title: "Các cấp độ tổ chức của thế giới sống", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Tế bào, đơn vị cấu tạo và chức năng của sự sống", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Khái quát chung về sinh học vi sinh vật", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Trao đổi chất và năng lượng ở thực vật", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Sinh trưởng, phát triển, sinh sản và cảm ứng ở thực vật", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Trao đổi chất và năng lượng ở động vật", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Cảm ứng ở động vật", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Sinh trưởng, phát triển, sinh sản ở động vật", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "DNA - Gene và sự biểu hiện gene", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Biến dị cấp độ phân tử và cấp độ tế bào", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Các quy luật di truyền và di truyền người - Phần 1", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Các quy luật di truyền và di truyền người - Phần 2", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Di truyền học quần thể", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Ứng dụng di truyền học", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Các học thuyết tiến hóa", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Phát sinh sự sống và phát sinh, phát triển loài người", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Sinh thái học cá thể và quần thể", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Sinh thái học quần xã và hệ sinh thái", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }] }, { id: 'chemistry', title: 'Hóa học', icon: 'fa-vial', lessons: [{ title: "Một số kiến thức cơ bản hóa học vô cơ", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Một số phương pháp giải toán cơ bản", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Cấu tạo nguyên tử và Bảng tuần hoàn các nguyên tố hóa học", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Liên kết hóa học và phản ứng oxi hóa - khử", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Năng lượng hóa học và Tốc độ phản ứng hóa học", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Nguyên tố nhóm halogen và hợp chất", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Cân bằng hóa học", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Nitrogen - Sulfur", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Đại cương về hóa học hữu cơ và Hydrocarbon", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Dẫn xuất halogen - alcohol - phenol", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Hợp chất carbonyl - carboxylic acid", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Ester - Lipid", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Carbohydrate", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Hợp chất chứa nitrogen", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Polymer", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Pin điện và điện phân", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Đại cương về kim loại", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Kim loại kiềm và kiềm thổ", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Sơ lược về kim loại chuyển tiếp dãy thứ nhất và phức chất", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }] }] }] },
                     { id: 'practice', title: 'Luyện đề', subtitle: 'Làm các đề Tư duy Khoa học theo cấu trúc TSA.', icon: 'fa-file-pen' }
                 ]
             },
@@ -68,6 +69,38 @@
             return section && Array.isArray(section.modules)
                 ? section.modules.find(module => module.id === moduleId) || null
                 : null;
+        }
+
+        // Bài học có thể nằm phẳng trong module.lessons (Toán) hoặc chia nhóm
+        // module.lessonGroups (Khoa học: Phương pháp kĩ năng + 3 môn).
+        function tsaModuleLessonEntries(module) {
+            const entries = [];
+            if (!module) return entries;
+            if (Array.isArray(module.lessonGroups) && module.lessonGroups.length > 0) {
+                module.lessonGroups.forEach(group => {
+                    const pushAll = (lessons, subgroup) => (Array.isArray(lessons) ? lessons : []).forEach((lesson, i) => {
+                        entries.push({ lesson, groupId: group.id, groupTitle: group.title,
+                            subgroupId: subgroup ? subgroup.id : null,
+                            subgroupTitle: subgroup ? subgroup.title : null,
+                            numberInGroup: i + 1, index: entries.length });
+                    });
+                    pushAll(group.lessons, null);
+                    (Array.isArray(group.subgroups) ? group.subgroups : []).forEach(sub => pushAll(sub.lessons, sub));
+                });
+                return entries;
+            }
+            (Array.isArray(module.lessons) ? module.lessons : []).forEach((lesson, i) => {
+                entries.push({ lesson, groupId: null, groupTitle: null, subgroupId: null,
+                    subgroupTitle: null, numberInGroup: i + 1, index: entries.length });
+            });
+            return entries;
+        }
+        function tsaModuleLessonCount(module) {
+            return tsaModuleLessonEntries(module).length;
+        }
+        function toggleTsaLessonGroup(groupId) {
+            currentTsaLessonGroupOpen[groupId] = !currentTsaLessonGroupOpen[groupId];
+            renderTsaCourseModule();
         }
 
         function getTsaPracticeExams(sectionId) {
@@ -168,8 +201,8 @@
 
             const moduleMeta = module => module.id === 'practice'
                 ? `${getTsaPracticeExams(section.id).length} đề đang có`
-                : (Array.isArray(module.lessons) && module.lessons.length > 0
-                    ? `${module.lessons.length} bài học · Bài giảng · Bản viết tay · Bài tập về nhà`
+                : (tsaModuleLessonCount(module) > 0
+                    ? `${tsaModuleLessonCount(module)} bài học · Bài giảng · Bản viết tay · Bài tập về nhà`
                     : 'Bài giảng · Bản viết tay · Bài tập về nhà');
 
             const modulesHTML = isList
@@ -389,6 +422,10 @@
             currentTsaCourseModuleId = moduleId;
             currentTsaCourseLessonIndex = null;
             currentTsaLessonPart = 'lecture';
+            currentTsaLessonGroupOpen = {};
+            if (Array.isArray(module.lessonGroups) && module.lessonGroups.length > 0) {
+                currentTsaLessonGroupOpen[module.lessonGroups[0].id] = true;
+            }
             renderTsaCourseModule();
         }
 
@@ -467,7 +504,7 @@
             const data = normalizeTsaLessonPart(lesson, partId);
             return !!(data.url || data.text || data.image);
         }
-        function renderTsaLessonViewerHTML(section, module, lesson, lessonIndex, visual) {
+        function renderTsaLessonViewerHTML(section, module, lesson, lessonIndex, visual, entry) {
             const part = TSA_LESSON_PARTS.find(item => item.id === currentTsaLessonPart) || TSA_LESSON_PARTS[0];
             const data = normalizeTsaLessonPart(lesson, part.id);
             const ready = tsaLessonPartReady(lesson, part.id);
@@ -482,14 +519,15 @@
                 bodyHTML = tsaLessonPartContentHTML(lesson, part.id).replace('tsa-lesson-panel mt-4', 'tsa-lesson-panel');
             }
             return `<section class="tsa-lesson-viewer">
-                        <p class="tsa-course-eyebrow text-xs font-extrabold uppercase tracking-[0.18em]" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}">${escapeHtml(section.title)} · ${escapeHtml(module.title)}</p>
-                        <h4 class="text-2xl font-black leading-tight mt-1">Bài ${lessonIndex + 1}: ${escapeHtml(lesson.title || '')}</h4>
+                        <p class="tsa-course-eyebrow text-xs font-extrabold uppercase tracking-[0.18em]" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}">${escapeHtml(section.title)} · ${escapeHtml(module.title)}${entry && entry.groupTitle ? ' · ' + escapeHtml(entry.groupTitle) : ''}${entry && entry.subgroupTitle ? ' · ' + escapeHtml(entry.subgroupTitle) : ''}</p>
+                        <h4 class="text-2xl font-black leading-tight mt-1">Bài ${entry ? entry.numberInGroup : lessonIndex + 1}: ${escapeHtml(lesson.title || '')}</h4>
                         <p class="text-sm font-bold mt-1 mb-5" style="color:${part.color}"><i class="fa-solid ${part.icon} mr-2"></i>${escapeHtml(part.title)}</p>
                         ${bodyHTML}
                     </section>`;
         }
         function renderTsaLessonListHTML(section, module, visual) {
-            const lessons = Array.isArray(module.lessons) ? module.lessons : [];
+            const entries = tsaModuleLessonEntries(module);
+            const lessons = entries.map(entry => entry.lesson);
             if (lessons.length === 0) {
                 return `<div class="mb-4">
                             <h4 class="text-lg font-black text-navy">Mỗi bài học gồm 3 phần</h4>
@@ -506,22 +544,14 @@
             const selectedIndex = Math.min(Math.max(currentTsaCourseLessonIndex || 0, 0), lessons.length - 1);
             const readyParts = lessons.reduce((sum, lesson) => sum + TSA_LESSON_PARTS.filter(part => tsaLessonPartReady(lesson, part.id)).length, 0);
             const progress = Math.round((readyParts / (lessons.length * TSA_LESSON_PARTS.length)) * 100);
-            const sidebarHTML = `<aside class="tsa-lesson-sidebar">
-                    <div class="tsa-lesson-course-head">
-                        <span class="tsa-lesson-course-number">1</span>
-                        <span class="flex-1 min-w-0">
-                            <span class="block font-black leading-snug">${escapeHtml(module.title)} ${escapeHtml(section.title)}</span>
-                            <span class="block text-xs font-bold opacity-70 mt-0.5">${lessons.length} bài học</span>
-                        </span>
-                        <span class="tsa-lesson-progress">${progress}%</span>
-                    </div>
-                    <div class="grid grid-cols-1 gap-2.5">
-                    ${lessons.map((lesson, index) => {
-                        const expanded = index === selectedIndex;
-                        return `<div>
-                            <button type="button" class="tsa-lesson-row ${expanded ? 'active' : ''}" onclick="openTsaCourseLesson(${index})" aria-expanded="${expanded ? 'true' : 'false'}" aria-label="Bài ${index + 1}: ${escapeHtml(lesson.title || '')}">
-                                <span class="tsa-lesson-row-badge">Bài ${index + 1}</span>
-                                <span class="tsa-lesson-row-title">${escapeHtml(lesson.title || ('Bài ' + (index + 1)))}</span>
+            const lessonRowHTML = entry => {
+                const index = entry.index;
+                const lesson = entry.lesson;
+                const expanded = index === selectedIndex;
+                return `<div>
+                            <button type="button" class="tsa-lesson-row ${expanded ? 'active' : ''}" onclick="openTsaCourseLesson(${index})" aria-expanded="${expanded ? 'true' : 'false'}" aria-label="Bài ${entry.numberInGroup}: ${escapeHtml(lesson.title || '')}">
+                                <span class="tsa-lesson-row-badge">Bài ${entry.numberInGroup}</span>
+                                <span class="tsa-lesson-row-title">${escapeHtml(lesson.title || ('Bài ' + entry.numberInGroup))}</span>
                                 <span class="tsa-lesson-row-chevron"><i class="fa-solid fa-chevron-${expanded ? 'down' : 'right'}"></i></span>
                             </button>
                             ${expanded ? `<div class="tsa-lesson-sublist">
@@ -536,11 +566,58 @@
                                 }).join('')}
                             </div>` : ''}
                         </div>`;
-                    }).join('')}
+            };
+            let listBodyHTML = '';
+            if (Array.isArray(module.lessonGroups) && module.lessonGroups.length > 0) {
+                const groupHeadHTML = (id, title, subtitle, icon, count, level) => {
+                    const open = !!currentTsaLessonGroupOpen[id];
+                    return `<button type="button" class="tsa-lesson-group-head ${level === 2 ? 'sub' : ''}" onclick="toggleTsaLessonGroup('${id}')" aria-expanded="${open ? 'true' : 'false'}">
+                                <span class="tsa-lesson-group-icon"><i class="fa-solid ${icon || 'fa-book-open'}"></i></span>
+                                <span class="flex-1 min-w-0">
+                                    <span class="block font-black leading-snug">${escapeHtml(title)}</span>
+                                    ${subtitle ? `<span class="tsa-lesson-group-subtitle block text-xs font-bold mt-0.5">${escapeHtml(subtitle)}</span>` : ''}
+                                </span>
+                                <span class="tsa-lesson-group-count">${count} bài</span>
+                                <i class="fa-solid fa-chevron-${open ? 'down' : 'right'} tsa-lesson-group-chevron"></i>
+                            </button>`;
+                };
+                listBodyHTML = module.lessonGroups.map(group => {
+                    const groupEntries = entries.filter(entry => entry.groupId === group.id);
+                    const open = !!currentTsaLessonGroupOpen[group.id];
+                    let inner = '';
+                    if (open) {
+                        const direct = groupEntries.filter(entry => !entry.subgroupId);
+                        inner += direct.length ? `<div class="grid grid-cols-1 gap-2.5 mt-2.5">${direct.map(lessonRowHTML).join('')}</div>` : '';
+                        inner += (Array.isArray(group.subgroups) ? group.subgroups : []).map(sub => {
+                            const subEntries = groupEntries.filter(entry => entry.subgroupId === sub.id);
+                            const subOpen = !!currentTsaLessonGroupOpen[sub.id];
+                            return `<div class="mt-2.5">
+                                        ${groupHeadHTML(sub.id, sub.title, '', sub.icon, subEntries.length, 2)}
+                                        ${subOpen ? `<div class="grid grid-cols-1 gap-2.5 mt-2.5">${subEntries.map(lessonRowHTML).join('')}</div>` : ''}
+                                    </div>`;
+                        }).join('');
+                    }
+                    return `<div class="tsa-lesson-group">
+                                ${groupHeadHTML(group.id, group.title, group.subtitle, group.icon, groupEntries.length, 1)}
+                                ${inner}
+                            </div>`;
+                }).join('');
+            } else {
+                listBodyHTML = `<div class="grid grid-cols-1 gap-2.5">${entries.map(lessonRowHTML).join('')}</div>`;
+            }
+            const sidebarHTML = `<aside class="tsa-lesson-sidebar">
+                    <div class="tsa-lesson-course-head">
+                        <span class="tsa-lesson-course-number">1</span>
+                        <span class="flex-1 min-w-0">
+                            <span class="block font-black leading-snug">${escapeHtml(module.title)} ${escapeHtml(section.title)}</span>
+                            <span class="block text-xs font-bold opacity-70 mt-0.5">${lessons.length} bài học</span>
+                        </span>
+                        <span class="tsa-lesson-progress">${progress}%</span>
                     </div>
+                    ${listBodyHTML}
                 </aside>`;
             return `<div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_400px] gap-6 items-start">
-                        ${renderTsaLessonViewerHTML(section, module, lessons[selectedIndex], selectedIndex, visual)}
+                        ${renderTsaLessonViewerHTML(section, module, lessons[selectedIndex], selectedIndex, visual, entries[selectedIndex])}
                         ${sidebarHTML}
                     </div>`;
         }
