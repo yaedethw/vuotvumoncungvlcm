@@ -8,8 +8,19 @@
         let assessmentChartSubjectKey = null;
         let assessmentChartPointIndex = null;
         function setHistoryMainTab(tab) {
-            historyMainTab = tab === 'history' ? 'history' : 'assessment';
+            const nextTab = tab === 'history' ? 'history' : 'assessment';
+            // Mỗi lần mở tab Lịch sử, bỏ bộ lọc môn cũ và nhảy tới loại
+            // kỳ thi của bài mới nhất để bài vừa làm không bị che mất.
+            if (nextTab === 'history' && historyMainTab !== 'history') {
+                historyFilterType = null;
+                historyFilterSubject = 'all';
+                historyLastSeenEntryId = null;
+            }
+            historyMainTab = nextTab;
             renderExamHistory();
+            if (historyMainTab === 'history' && typeof refreshExamHistoryFromFirebase === 'function') {
+                refreshExamHistoryFromFirebase(true);
+            }
         }
         function setAssessmentChartSubject(key) {
             assessmentChartSubjectKey = key;
@@ -43,19 +54,137 @@
             });
             return [...map.values()].sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
         }
-        async function persistExamHistoryToFirebase() {
+        function examHistoryAccountKey(email) {
+            return String(email || '').trim().toLowerCase().replace(/[.#$\[\]]/g, '_');
+        }
+        function localExamHistoriesForCurrentAccount() {
+            if (!currentSessionEmail) return [];
+            const wanted = examHistoryAccountKey(currentSessionEmail);
+            const lists = [];
+            try {
+                const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}') || {};
+                Object.entries(users).forEach(([key, user]) => {
+                    // Chỉ lấy bản của đúng tài khoản đang đăng nhập. Chấp
+                    // nhận khác hoa/thường hoặc khóa an toàn của bản cũ,
+                    // tuyệt đối không lấy lịch sử của tài khoản khác.
+                    if (user && examHistoryAccountKey(key) === wanted) lists.push(user.examHistory);
+                });
+            } catch (e) {}
+            return lists;
+        }
+        function saveExamHistoryLocally() {
             if (!currentUser || !currentSessionEmail) return;
             try {
-                if (typeof FIREBASE_DB_URL === 'undefined' || FIREBASE_DB_URL.includes('DAN_LINK')) return;
+                const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}') || {};
+                const existing = users[currentSessionEmail] || {};
+                users[currentSessionEmail] = Object.assign({}, existing, currentUser, {
+                    examHistory: normalizeExamHistoryList(currentUser.examHistory)
+                });
+                localStorage.setItem('yaecute_users', JSON.stringify(users));
+            } catch (e) { /* Máy đầy bộ nhớ: vẫn giữ trong phiên + Firebase */ }
+        }
+        function rehydrateExamHistoryFromLocal() {
+            if (!currentUser || !currentSessionEmail) return normalizeExamHistoryList(currentUser && currentUser.examHistory);
+            const before = normalizeExamHistoryList(currentUser.examHistory);
+            const merged = mergeExamHistories(before, ...localExamHistoriesForCurrentAccount());
+            currentUser.examHistory = merged;
+            if (merged.length !== before.length) saveExamHistoryLocally();
+            return merged;
+        }
+        function mergeComboExamRecords() {
+            const map = new Map();
+            [...arguments].forEach(list => {
+                normalizeExamHistoryList(list).forEach(record => {
+                    if (!record || typeof record !== 'object') return;
+                    const partIds = Array.isArray(record.perSubject)
+                        ? record.perSubject.map(x => x && x.examId).filter(Boolean).join(',')
+                        : '';
+                    const key = String(record.id || '') || (String(record.finishedAt || '') + '|' + partIds);
+                    if (key && !map.has(key)) map.set(key, record);
+                });
+            });
+            return [...map.values()].sort((a, b) => (Number(b.finishedAt) || 0) - (Number(a.finishedAt) || 0));
+        }
+        let examHistoryCloudRefreshInFlight = null;
+        let examHistoryCloudRefreshAt = 0;
+        let examHistoryCloudRefreshEmail = null;
+        async function refreshExamHistoryFromFirebase(force) {
+            if (!currentUser || !currentSessionEmail) return false;
+            if (typeof FIREBASE_DB_URL === 'undefined' || FIREBASE_DB_URL.includes('DAN_LINK')) return false;
+            const emailAtStart = currentSessionEmail;
+            const now = Date.now();
+            if (examHistoryCloudRefreshInFlight && examHistoryCloudRefreshEmail === emailAtStart) {
+                return examHistoryCloudRefreshInFlight;
+            }
+            if (!force && examHistoryCloudRefreshEmail === emailAtStart && now - examHistoryCloudRefreshAt < 30000) return false;
+            examHistoryCloudRefreshEmail = emailAtStart;
+            examHistoryCloudRefreshAt = now;
+            const key = typeof vlcmSafeKey === 'function'
+                ? vlcmSafeKey(emailAtStart)
+                : emailAtStart.replace(/[.#$\[\]]/g, '_');
+            examHistoryCloudRefreshInFlight = (async () => {
+                try {
+                    const [historyRes, comboRes] = await Promise.all([
+                        fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}/examHistory.json`),
+                        fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}/comboExams.json`)
+                    ]);
+                    if (!historyRes.ok) return false;
+                    const cloudHistory = await historyRes.json();
+                    const cloudCombo = comboRes.ok ? await comboRes.json() : null;
+                    // Đã đổi tài khoản trong lúc chờ mạng thì không trộn dữ liệu.
+                    if (!currentUser || currentSessionEmail !== emailAtStart) return false;
+                    const beforeIds = normalizeExamHistoryList(currentUser.examHistory)
+                        .map(e => String(e.id || '') + '|' + String(e.examId || '')).join(',');
+                    rehydrateExamHistoryFromLocal();
+                    currentUser.examHistory = mergeExamHistories(currentUser.examHistory, cloudHistory);
+                    currentUser.comboExams = mergeComboExamRecords(currentUser.comboExams, cloudCombo);
+                    const afterIds = normalizeExamHistoryList(currentUser.examHistory)
+                        .map(e => String(e.id || '') + '|' + String(e.examId || '')).join(',');
+                    saveExamHistoryLocally();
+                    if (beforeIds !== afterIds) {
+                        historyFilterType = null;
+                        historyFilterSubject = 'all';
+                        historyLastSeenEntryId = null;
+                        renderExamHistory();
+                    }
+                    return true;
+                } catch (e) {
+                    return false;
+                } finally {
+                    if (examHistoryCloudRefreshEmail === emailAtStart) examHistoryCloudRefreshInFlight = null;
+                }
+            })();
+            return examHistoryCloudRefreshInFlight;
+        }
+        async function persistExamHistoryToFirebase() {
+            if (!currentUser || !currentSessionEmail) return false;
+            const emailAtStart = currentSessionEmail;
+            try {
+                if (typeof FIREBASE_DB_URL === 'undefined' || FIREBASE_DB_URL.includes('DAN_LINK')) return false;
                 const key = typeof vlcmSafeKey === 'function'
-                    ? vlcmSafeKey(currentSessionEmail)
-                    : currentSessionEmail.replace(/[.#$\[\]]/g, '_');
-                await fetch(`${FIREBASE_DB_URL}/users/${key}.json`, {
+                    ? vlcmSafeKey(emailAtStart)
+                    : emailAtStart.replace(/[.#$\[\]]/g, '_');
+                rehydrateExamHistoryFromLocal();
+                // BẮT BUỘC đọc bản cloud và gộp trước khi ghi. Bản cũ ghi
+                // thẳng lịch sử trong phiên; nếu phiên đang rỗng/cũ do
+                // mạng lỗi, nó xóa mất lịch sử thật trên Firebase.
+                const cloudRes = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}/examHistory.json`);
+                if (!cloudRes.ok) return false;
+                const cloudHistory = await cloudRes.json();
+                if (!currentUser || currentSessionEmail !== emailAtStart) return false;
+                const merged = mergeExamHistories(currentUser.examHistory, cloudHistory).slice(0, 200);
+                currentUser.examHistory = merged;
+                saveExamHistoryLocally();
+                const res = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ examHistory: normalizeExamHistoryList(currentUser.examHistory).slice(0, 200) })
+                    body: JSON.stringify({ examHistory: merged })
                 });
-            } catch (e) { /* Mạng lỗi: bản trên máy vẫn còn, đăng nhập sau gộp lại */ }
+                return res.ok;
+            } catch (e) {
+                /* Mạng lỗi: không ghi đè, bản trên máy vẫn còn để gộp sau */
+                return false;
+            }
         }
         const HISTORY_TYPE_OPTIONS = [
             { type: 'THPT', label: 'THPT', desc: 'Toán · Vật lí · Hóa học · Sinh học', icon: 'fa-school' },
@@ -791,7 +920,12 @@
             const container = document.getElementById('exam-history-container');
             if (!container) return;
 
-            if (currentUser) currentUser.examHistory = mergeExamHistories(currentUser.examHistory);
+            if (currentUser) {
+                rehydrateExamHistoryFromLocal();
+                // Tự tải bản Firebase khi mở khu lịch sử; nếu có bài mới
+                // hơn bản trong phiên, hàm này gộp và vẽ lại danh sách.
+                refreshExamHistoryFromFirebase(false);
+            }
             const entries = ((currentUser && currentUser.examHistory) || []).map(classifyHistoryEntry);
             // Bài mới nhất thuộc loại nào thì mở đúng loại đó, kể cả khi
             // lần xem trước đang lọc loại khác hoặc vừa đổi tài khoản.

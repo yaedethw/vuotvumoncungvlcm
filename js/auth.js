@@ -173,15 +173,21 @@
             user.password = np;
             const safeKey = fpSafeKey(fpEmail);
             const existingUsers = JSON.parse(localStorage.getItem('yaecute_users')) || {};
-            existingUsers[fpEmail] = user;
+            const localBeforeReset = existingUsers[fpEmail] || {};
+            if (typeof mergeExamHistories === 'function') {
+                user.examHistory = mergeExamHistories(localBeforeReset.examHistory, user.examHistory);
+            }
+            existingUsers[fpEmail] = Object.assign({}, localBeforeReset, user);
             localStorage.setItem('yaecute_users', JSON.stringify(existingUsers));
             try { localStorage.removeItem('vlcm_reset_' + safeKey); } catch (e) {}
             if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
                 try {
+                    // Chỉ PATCH mật khẩu: PUT cả tài khoản có thể ghi đè
+                    // mất lịch sử mới hơn đang nằm trên Firebase.
                     await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
-                        method: 'PUT',
+                        method: 'PATCH',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(user)
+                        body: JSON.stringify({ password: np })
                     });
                 } catch (e) { console.error('Lỗi lưu mật khẩu mới:', e); }
             }
@@ -210,15 +216,24 @@
 
             // Kiểm tra tài khoản đã tồn tại trên Firebase chưa
             let cloudUser = null;
+            let cloudCheckFailed = false;
             if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
                 try {
                     const res = await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`);
+                    if (!res.ok) throw new Error('cloud-check-' + res.status);
                     cloudUser = await res.json();
+                    if (cloudUser && cloudUser.error) throw new Error('cloud-check-error');
                 } catch (e) {
+                    cloudCheckFailed = true;
                     console.error("Lỗi kiểm tra tài khoản:", e);
                 }
             }
 
+            if (cloudCheckFailed && !existingUsers[email]) {
+                setAuthLoading('btn-register-submit', false, '', 'Đăng ký');
+                alert("Chưa kiểm tra được tài khoản trên hệ thống, bạn kiểm tra mạng rồi đăng ký lại nhé.");
+                return;
+            }
             if (cloudUser || existingUsers[email]) {
                 setAuthLoading('btn-register-submit', false, '', 'Đăng ký');
                 alert("Email này đã được đăng ký!");
@@ -338,11 +353,23 @@
             if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
                 try {
                     const res = await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`);
-                    const cloudUser = await res.json();
-                    if (cloudUser) {
-                        userData = cloudUser;
-                        existingUsers[email] = cloudUser;
-                        localStorage.setItem('yaecute_users', JSON.stringify(existingUsers));
+                    const cloudUser = res.ok ? await res.json() : null;
+                    if (cloudUser && !cloudUser.error) {
+                        // Không để bản Firebase cũ ghi đè lịch sử chỉ có
+                        // trên máy này: gộp lịch sử hai nơi theo id bài.
+                        // Chấp nhận khóa máy cũ khác hoa/thường, nhưng chỉ
+                        // đúng email đang đăng nhập.
+                        const wantedKey = email.trim().toLowerCase().replace(/[.#$\[\]]/g, '_');
+                        const localHistories = Object.entries(existingUsers)
+                            .filter(([key, user]) => user && key.trim().toLowerCase().replace(/[.#$\[\]]/g, '_') === wantedKey)
+                            .map(([, user]) => user.examHistory);
+                        const localUser = existingUsers[email] || {};
+                        userData = Object.assign({}, localUser, cloudUser);
+                        if (typeof mergeExamHistories === 'function') {
+                            userData.examHistory = mergeExamHistories(...localHistories, cloudUser.examHistory);
+                        }
+                        existingUsers[email] = userData;
+                        try { localStorage.setItem('yaecute_users', JSON.stringify(existingUsers)); } catch (e) {}
                     }
                 } catch (e) {
                     console.error("Lỗi tải tài khoản từ Firebase:", e);
@@ -353,10 +380,14 @@
             if (!userData && existingUsers[email]) {
                 userData = existingUsers[email];
                 if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                    // Không PUT cả tài khoản: nếu lần tải cloud vừa lỗi,
+                    // bản máy cũ/rỗng có thể xóa lịch sử thật trên cloud.
+                    // Lịch sử được đồng bộ riêng bằng cơ chế đọc-gộp-ghi.
+                    const { examHistory, ...profileToSync } = userData;
                     fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
-                        method: 'PUT',
+                        method: 'PATCH',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(userData)
+                        body: JSON.stringify(profileToSync)
                     }).catch(() => {});
                 }
             }
@@ -379,6 +410,7 @@
                 if (typeof migrateLegacyDeviceScopes === 'function') migrateLegacyDeviceScopes();
                 if (typeof cacheAccountScopes === 'function' && typeof getVipScopes === 'function') cacheAccountScopes(getVipScopes());
 
+                if (typeof persistExamHistoryToFirebase === 'function') persistExamHistoryToFirebase();
                 checkAndUpdateStreakOnLogin();
                 updateShopBadge();
                 ensureCurrentUserSbd();

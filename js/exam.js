@@ -482,7 +482,12 @@
                     const updated = Object.assign({}, student, {
                         balance: balance - price,
                         vipScopes: [...new Set(scopes.concat(scope))],
-                        walletHistory: [purchase].concat(history).slice(0, 100)
+                        walletHistory: [purchase].concat(history).slice(0, 100),
+                        // PUT cả tài khoản khi mua: gộp lịch sử máy + cloud
+                        // để không làm mất bài chỉ còn ở một nơi.
+                        examHistory: typeof mergeExamHistories === 'function'
+                            ? mergeExamHistories(currentUser.examHistory, student.examHistory).slice(0, 200)
+                            : (student.examHistory || currentUser.examHistory || [])
                     });
                     if (scope === 'all') updated.isVip = true;
                     const headers = { 'Content-Type': 'application/json' };
@@ -1703,8 +1708,12 @@ function openSubmitModal() {
                     }
 
                 // --- LƯU LỊCH SỬ LÀM BÀI ---
+                // Khôi phục bài cũ của đúng tài khoản từ máy trước khi
+                // thêm bài mới, tránh phiên hiện tại đang thiếu lịch sử
+                // rồi ghi đè mất các bài trước.
+                if (typeof rehydrateExamHistoryFromLocal === 'function') rehydrateExamHistoryFromLocal();
                 if (!currentUser.examHistory) {
-                    currentUser.examHistory = []; 
+                    currentUser.examHistory = [];
                 }
                 
                 const submittedMeta = examsMeta.find(e => e.id === currentExamId) || {};
@@ -1756,9 +1765,15 @@ function openSubmitModal() {
                     date: new Date().toLocaleDateString('vi-VN') + ' ' + new Date().toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'})
                 });
 
-                let users = JSON.parse(localStorage.getItem('yaecute_users'));
-                users[currentSessionEmail] = currentUser;
-                localStorage.setItem('yaecute_users', JSON.stringify(users));
+                try {
+                    let users = JSON.parse(localStorage.getItem('yaecute_users') || '{}') || {};
+                    const existingLocalUser = users[currentSessionEmail] || {};
+                    users[currentSessionEmail] = Object.assign({}, existingLocalUser, currentUser);
+                    localStorage.setItem('yaecute_users', JSON.stringify(users));
+                } catch (e) {
+                    // Máy đầy bộ nhớ không được làm hỏng bài vừa nộp;
+                    // lịch sử vẫn còn trong phiên và được đẩy lên Firebase.
+                }
                 recordScoreSummary(currentUser.examHistory[0]);
                 if (typeof persistExamHistoryToFirebase === 'function') persistExamHistoryToFirebase();
 
