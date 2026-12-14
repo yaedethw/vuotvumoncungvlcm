@@ -29,7 +29,7 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=93">
+    <link rel="stylesheet" href="css/vlcm.css?v=94">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1403,6 +1403,15 @@
                     <div class="font-bold text-gray-800" id="confirm-questions">...</div>
                 </div>
             </div>
+            <div id="exam-fullscreen-recording-wrap" class="hidden mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4">
+                <label for="exam-fullscreen-recording-toggle" class="flex items-start gap-3 cursor-pointer">
+                    <input id="exam-fullscreen-recording-toggle" type="checkbox" class="mt-1 h-5 w-5 shrink-0 accent-amber-600 cursor-pointer" onchange="setExamFullscreenRecordingMode(this.checked)">
+                    <span>
+                        <span class="block font-bold text-amber-900">Tắt toàn màn hình khi làm bài (quay video)</span>
+                        <span class="block text-sm text-amber-800 mt-1">Chỉ tài khoản giáo viên thấy mục này. Bật lên để quay video quảng bá; tắt đi là thi toàn màn hình như bình thường.</span>
+                    </span>
+                </label>
+            </div>
             <p class="text-sm text-gray-600 italic mb-6">Lưu ý: Hệ thống sẽ bắt đầu tính giờ ngay khi bạn nhấn Bắt đầu thi.</p>
             <button onclick="startActualExam()" class="w-full bg-[#b91c1c] hover:bg-red-800 text-white font-bold py-3.5 rounded-lg shadow-md transition-colors flex justify-center items-center gap-2 mb-4">
                 <i class="fa-regular fa-circle-play"></i> Bắt đầu thi
@@ -2083,21 +2092,21 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=93"></script>
-    <script src="data/exams-questions.js?v=93"></script>
-    <script src="data/courses.js?v=93"></script>
-    <script src="data/library.js?v=93"></script>
-    <script src="js/core.js?v=93"></script>
-    <script src="js/auth.js?v=93"></script>
-    <script src="js/courses.js?v=93"></script>
-    <script src="js/home-community.js?v=93"></script>
-    <script src="js/settings-library.js?v=93"></script>
-    <script src="js/exam.js?v=93"></script>
-    <script src="js/history.js?v=93"></script>
-    <script src="js/realtime.js?v=93"></script>
-    <script src="js/gemini-countdown.js?v=93"></script>
-    <script src="js/mixed-combo.js?v=93"></script>
-    <script src="js/wallet.js?v=93"></script>
-    <script src="js/guard.js?v=93"></script>
+    <script src="data/exams-meta.js?v=94"></script>
+    <script src="data/exams-questions.js?v=94"></script>
+    <script src="data/courses.js?v=94"></script>
+    <script src="data/library.js?v=94"></script>
+    <script src="js/core.js?v=94"></script>
+    <script src="js/auth.js?v=94"></script>
+    <script src="js/courses.js?v=94"></script>
+    <script src="js/home-community.js?v=94"></script>
+    <script src="js/settings-library.js?v=94"></script>
+    <script src="js/exam.js?v=94"></script>
+    <script src="js/history.js?v=94"></script>
+    <script src="js/realtime.js?v=94"></script>
+    <script src="js/gemini-countdown.js?v=94"></script>
+    <script src="js/mixed-combo.js?v=94"></script>
+    <script src="js/wallet.js?v=94"></script>
+    <script src="js/guard.js?v=94"></script>
 </body>
 </html>
