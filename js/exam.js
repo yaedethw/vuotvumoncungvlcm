@@ -19,6 +19,7 @@
             }
             
             currentExamId = examId;
+            if (typeof refreshExamFullscreenRecordingToggle === 'function') refreshExamFullscreenRecordingToggle();
             currentExamTime = examInfo.time; 
             totalExamTime = examInfo.time * 60;
             currentExamType = examInfo.type;
@@ -1207,7 +1208,56 @@
         let isExamInProgress = false;
         let allowExamFullscreenExit = false;
 
+        // Công tắc CHỈ dành cho tài khoản giáo viên khi quay video quảng bá:
+        // bật lên thì vào thi không phóng toàn màn hình, không hiện bảng Esc.
+        // Học sinh không thấy công tắc này; kể cả tự sửa localStorage cũng
+        // không áp dụng vì code kiểm tra đúng email giáo viên trước khi dùng.
+        const EXAM_FULLSCREEN_RECORDING_ADMIN_EMAILS = ['trhuyvan270809@gmail.com', 'admin@gmail.com'];
+        function examFullscreenRecordingAdminEmail() {
+            const email = String((typeof currentSessionEmail !== 'undefined' && currentSessionEmail) || (typeof currentUser !== 'undefined' && currentUser && currentUser.email) || '').trim().toLowerCase();
+            return EXAM_FULLSCREEN_RECORDING_ADMIN_EMAILS.includes(email) ? email : '';
+        }
+        function isExamFullscreenDisabledForRecording() {
+            const email = examFullscreenRecordingAdminEmail();
+            if (!email) return false;
+            try {
+                return localStorage.getItem('vlcm_disable_exam_fullscreen_' + email) === '1';
+            } catch (error) {
+                return false;
+            }
+        }
+        function refreshExamFullscreenRecordingToggle() {
+            const wrap = document.getElementById('exam-fullscreen-recording-wrap');
+            const toggle = document.getElementById('exam-fullscreen-recording-toggle');
+            const isAdmin = !!examFullscreenRecordingAdminEmail();
+            if (wrap) wrap.classList.toggle('hidden', !isAdmin);
+            if (toggle) {
+                toggle.checked = isAdmin && isExamFullscreenDisabledForRecording();
+                toggle.disabled = !isAdmin;
+            }
+            return isAdmin;
+        }
+        function setExamFullscreenRecordingMode(enabled) {
+            const email = examFullscreenRecordingAdminEmail();
+            if (!email) {
+                refreshExamFullscreenRecordingToggle();
+                return false;
+            }
+            try {
+                if (enabled) localStorage.setItem('vlcm_disable_exam_fullscreen_' + email, '1');
+                else localStorage.removeItem('vlcm_disable_exam_fullscreen_' + email);
+            } catch (error) {}
+            refreshExamFullscreenRecordingToggle();
+            if (typeof showToast === 'function') {
+                showToast(enabled
+                    ? 'Đã bật chế độ quay video: vào thi sẽ không phóng toàn màn hình.'
+                    : 'Đã tắt chế độ quay video: vào thi sẽ toàn màn hình như thi thật.');
+            }
+            return true;
+        }
+
         async function enterExamFullscreen() {
+            if (isExamFullscreenDisabledForRecording()) return false;
             try {
                 if (document.fullscreenElement) return true;
                 if (!document.documentElement.requestFullscreen) return false;
@@ -1232,6 +1282,7 @@
         }
 
         function showExamFullscreenExitModal() {
+            if (isExamFullscreenDisabledForRecording()) return;
             const modal = document.getElementById('modal-exam-fullscreen-exit');
             const desc = document.getElementById('exam-fullscreen-exit-desc');
             if (!modal) return;
@@ -1288,7 +1339,7 @@
         // Vì vậy ngay khi thoát toàn màn hình giữa bài thi, hiện bảng bắt chọn:
         // "Tiếp tục làm bài" (quay lại toàn màn hình) hoặc "Nộp bài" (mới được thoát).
         document.addEventListener('fullscreenchange', () => {
-            if (isExamInProgress && !document.fullscreenElement && !allowExamFullscreenExit) {
+            if (isExamInProgress && !document.fullscreenElement && !allowExamFullscreenExit && !isExamFullscreenDisabledForRecording()) {
                 showExamFullscreenExitModal();
             }
         });
