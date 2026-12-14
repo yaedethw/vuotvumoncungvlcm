@@ -28,7 +28,7 @@
                 id: 'reading', title: 'Tư duy Đọc hiểu', layout: 'cards',
                 subtitle: 'Lộ trình học và luyện đề phần Tư duy Đọc hiểu trong kỳ thi TSA.',
                 modules: [
-                    { id: 'review-methods', title: 'Tổng ôn & phương pháp kĩ năng', subtitle: 'Rèn cách đọc, tìm ý chính và xử lí các dạng câu hỏi đọc hiểu.', icon: 'fa-magnifying-glass', lessons: [] },
+                    { id: 'review-methods', title: 'Tổng ôn & phương pháp kĩ năng', subtitle: 'Rèn cách đọc, tìm ý chính và xử lí các dạng câu hỏi đọc hiểu.', icon: 'fa-magnifying-glass', lessonGroups: [{ id: 'dh-phuong-phap-doc', title: "1. Phương pháp đọc văn bản", subtitle: "Cách đọc để nắm ý chính, chi tiết và suy luận trong văn bản.", icon: 'fa-book-open', lessons: [{ title: "Đọc và xác định nội dung chính", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Đọc và tìm thông tin chi tiết trong văn bản", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Đọc và suy luận thông tin trong văn bản", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }] }, { id: 'dh-nhan-dien-van-ban', title: "2. Nhận diện văn bản thường gặp", subtitle: "Nhận diện các loại văn bản và cấu trúc đoạn văn thường gặp.", icon: 'fa-file-lines', lessons: [{ title: "Đọc hiểu văn bản khoa học - kỹ thuật", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Đọc hiểu văn bản xã hội - nhân văn", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Đọc hiểu văn bản báo chí - kinh tế", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Trả lời câu hỏi về ý chính và cấu trúc đoạn văn", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }] }, { id: 'dh-ky-nang-tra-loi', title: "3. Kỹ năng trả lời một số dạng câu hỏi", subtitle: "Xử lí câu hỏi chi tiết, suy luận, đúng - sai và nghĩa của từ.", icon: 'fa-circle-question', lessons: [{ title: "Trả lời câu hỏi về chi tiết và suy luận", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Xử lý câu hỏi đúng – sai trong văn bản", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Xác định nghĩa của từ trong văn bản", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }] }, { id: 'dh-chu-de', title: "4. Một số chủ đề thường gặp", subtitle: "Làm quen các chủ đề văn bản hay xuất hiện trong đề TSA.", icon: 'fa-layer-group', lessons: [{ title: "Giáo dục, công nghệ và đổi mới", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Tâm lý học, hành vi và xã hội", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }, { title: "Khoa học ứng dụng và nghiên cứu mới", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }] }, { id: 'dh-chien-thuat', title: "5. Phương pháp làm bài và chiến thuật làm bài", subtitle: "Chiến thuật loại trừ và chọn đáp án chính xác khi làm bài.", icon: 'fa-bullseye', lessons: [{ title: "Kỹ năng loại trừ và chọn đáp án chính xác", lecture: { url: '', text: '' }, handwritten: { url: '', text: '' }, homework: { url: '', text: '' } }] }] },
                     { id: 'practice', title: 'Luyện đề', subtitle: 'Làm các đề Tư duy Đọc hiểu theo cấu trúc TSA.', icon: 'fa-file-pen' }
                 ]
             }
@@ -72,7 +72,7 @@
         }
 
         // Bài học có thể nằm phẳng trong module.lessons (Toán) hoặc chia nhóm
-        // module.lessonGroups (Khoa học: Phương pháp kĩ năng + 3 môn).
+        // module.lessonGroups (Khoa học: 2 mục; Đọc hiểu: 5 mục).
         function tsaModuleLessonEntries(module) {
             const entries = [];
             if (!module) return entries;
@@ -422,10 +422,9 @@
             currentTsaCourseModuleId = moduleId;
             currentTsaCourseLessonIndex = null;
             currentTsaLessonPart = 'lecture';
+            // Không mở sẵn mục nào: học sinh thấy danh sách các mục tổng ôn
+            // trước rồi tự bấm mở mục muốn học (Đọc hiểu và Khoa học).
             currentTsaLessonGroupOpen = {};
-            if (Array.isArray(module.lessonGroups) && module.lessonGroups.length > 0) {
-                currentTsaLessonGroupOpen[module.lessonGroups[0].id] = true;
-            }
             renderTsaCourseModule();
         }
 
@@ -541,7 +540,13 @@
                             <p class="text-sm mt-1">Bài học sẽ được bổ sung tại đây.</p>
                         </div>`;
             }
-            const selectedIndex = Math.min(Math.max(currentTsaCourseLessonIndex || 0, 0), lessons.length - 1);
+            const hasLessonGroups = Array.isArray(module.lessonGroups) && module.lessonGroups.length > 0;
+            const hasLessonSelection = currentTsaCourseLessonIndex !== null && currentTsaCourseLessonIndex !== undefined;
+            // Module chia mục (Đọc hiểu/Khoa học): chưa chọn bài thì không mở sẵn
+            // bài nào, viewer hiện hướng dẫn chọn mục/bài ở danh sách bên phải.
+            const selectedIndex = (hasLessonGroups && !hasLessonSelection)
+                ? -1
+                : Math.min(Math.max(currentTsaCourseLessonIndex || 0, 0), lessons.length - 1);
             const readyParts = lessons.reduce((sum, lesson) => sum + TSA_LESSON_PARTS.filter(part => tsaLessonPartReady(lesson, part.id)).length, 0);
             const progress = Math.round((readyParts / (lessons.length * TSA_LESSON_PARTS.length)) * 100);
             const lessonRowHTML = entry => {
@@ -616,8 +621,19 @@
                     </div>
                     ${listBodyHTML}
                 </aside>`;
+            const viewerHTML = selectedIndex < 0
+                ? `<section class="tsa-lesson-viewer">
+                        <p class="tsa-course-eyebrow text-xs font-extrabold uppercase tracking-[0.18em]" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}">${escapeHtml(section.title)} · ${escapeHtml(module.title)}</p>
+                        <h4 class="text-2xl font-black leading-tight mt-1">Chọn mục tổng ôn để bắt đầu</h4>
+                        <div class="tsa-lesson-viewer-empty mt-5">
+                            <i class="fa-solid fa-hand-pointer text-5xl mb-4" style="color:${visual.accent}"></i>
+                            <p class="text-xl font-black">Em bấm vào một mục ở danh sách bên phải nhé.</p>
+                            <p class="text-sm mt-2">Mở mục muốn học, chọn bài, rồi xem Video bài giảng, Bản viết tay và Bài tập về nhà của bài đó.</p>
+                        </div>
+                    </section>`
+                : renderTsaLessonViewerHTML(section, module, lessons[selectedIndex], selectedIndex, visual, entries[selectedIndex]);
             return `<div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_400px] gap-6 items-start">
-                        ${renderTsaLessonViewerHTML(section, module, lessons[selectedIndex], selectedIndex, visual, entries[selectedIndex])}
+                        ${viewerHTML}
                         ${sidebarHTML}
                     </div>`;
         }
@@ -643,7 +659,7 @@
                 contentHTML = renderTsaLessonListHTML(section, module, visual);
             }
 
-            container.innerHTML = `<div class="animate-view">
+            container.innerHTML = `<div class="animate-view tsa-section-${section.id}">
                 <button type="button" class="tsa-course-back mb-6" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}" onclick="openTsaCourseSection('${section.id}')">
                     <i class="fa-solid fa-arrow-left"></i> Quay lại ${section.title}
                 </button>
