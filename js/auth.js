@@ -372,8 +372,13 @@
                 currentUser = userData;
                 if (!currentUser.examHistory) currentUser.examHistory = [];
                 currentUser.balance = Math.max(0, Math.round(Number(currentUser.balance) || 0));
-                if (!Array.isArray(currentUser.walletHistory)) currentUser.walletHistory = []; 
-                
+                if (!Array.isArray(currentUser.walletHistory)) currentUser.walletHistory = [];
+                // Quyền khóa học theo từng tài khoản: xử lý quyền cũ dùng
+                // chung trên máy (chỉ đồng bộ nếu đúng chủ) và đệm quyền
+                // của riêng tài khoản này, không dùng ké của tài khoản trước.
+                if (typeof migrateLegacyDeviceScopes === 'function') migrateLegacyDeviceScopes();
+                if (typeof cacheAccountScopes === 'function' && typeof getVipScopes === 'function') cacheAccountScopes(getVipScopes());
+
                 checkAndUpdateStreakOnLogin();
                 updateShopBadge();
                 ensureCurrentUserSbd();
@@ -414,7 +419,15 @@
         function logoutUser(event) {
             event.preventDefault();
             setAuthLoading('btn-login-submit', false, '', 'Đăng nhập');
+            // Xóa phiên trong bộ nhớ: quyền khóa học và số dư của tài
+            // khoản vừa đăng xuất không còn hiệu lực trên máy này nữa,
+            // tài khoản đăng nhập tiếp theo chỉ thấy quyền của chính nó.
             currentSessionEmail = null;
+            currentUser = null;
+            if (typeof closeMoneyHub === 'function') closeMoneyHub();
+            if (typeof updateShopBadge === 'function') updateShopBadge();
+            if (typeof renderVlcmWalletBalance === 'function') renderVlcmWalletBalance();
+            if (typeof renderExamLists === 'function') renderExamLists();
             // Mờ dần màn chính rồi mới ẩn, màn đăng nhập mờ dần hiện ra
             const authView = document.getElementById('view-auth');
             const appView = document.getElementById('app-container');

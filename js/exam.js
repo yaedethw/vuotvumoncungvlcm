@@ -36,8 +36,9 @@
 
         // ================= MUA KHÓA HỌC BẰNG SỐ DƯ VÍ =================
         // Thay hệ thống mã VIP cũ: học sinh nạp tiền vào ví rồi mua từng
-        // gói. Quyền đã mở bằng mã cũ vẫn giữ nguyên vì vẫn lưu trong
-        // vipScopes (tên trường cũ) trên tài khoản và máy học sinh.
+        // gói. Quyền mở khóa thuộc về TỪNG TÀI KHOẢN (vipScopes trên tài
+        // khoản Firebase), không dùng chung trên thiết bị: đổi tài khoản
+        // trên cùng máy thì tài khoản kia không có khóa của tài khoản trước.
         // Cô giáo chỉnh giá trong mục "Chỉnh giá khóa học" (chỉ admin thấy),
         // giá lưu ở Firebase /coursePrices; giá 0đ = miễn phí, mở luôn.
         const COURSE_PACKAGES = [
@@ -82,14 +83,83 @@
             const pkg = getCoursePackage(scope);
             return pkg ? pkg.defaultPrice : 0;
         }
+        // Bộ nhớ đệm quyền trên máy gắn theo từng tài khoản, không dùng
+        // chung: khóa chứa email của chủ tài khoản nên tài khoản khác
+        // đăng nhập trên cùng máy không đọc được quyền của tài khoản trước.
+        function accountScopeCacheKey(email) {
+            return 'vlcm_vip_scopes_' + String(email || '').trim().toLowerCase().replace(/[.#$\[\]]/g, '_');
+        }
+        function cacheAccountScopes(scopes) {
+            if (!currentSessionEmail) return;
+            try { localStorage.setItem(accountScopeCacheKey(currentSessionEmail), JSON.stringify([...new Set(scopes || [])])); } catch (e) {}
+        }
         function getVipScopes() {
+            // Chưa đăng nhập thì không có quyền nào, kể cả máy này từng
+            // có tài khoản khác mua khóa học.
+            if (!currentUser || !currentSessionEmail) return [];
             let scopes = [];
-            try { scopes = JSON.parse(localStorage.getItem('vlcm_vip_scopes') || '[]'); } catch (e) { scopes = []; }
-            if (!Array.isArray(scopes)) scopes = [];
-            if (currentUser && Array.isArray(currentUser.vipScopes)) scopes = scopes.concat(currentUser.vipScopes);
-            // Quyền cũ (trước khi chia phạm vi / mã cũ) mở tất cả, giữ nguyên
-            if (localStorage.getItem('vlcm_vip_unlocked') === '1' || (currentUser && currentUser.isVip && !scopes.length)) scopes.push('all');
+            if (Array.isArray(currentUser.vipScopes)) scopes = scopes.concat(currentUser.vipScopes);
+            try {
+                const cached = JSON.parse(localStorage.getItem(accountScopeCacheKey(currentSessionEmail)) || '[]');
+                if (Array.isArray(cached)) scopes = scopes.concat(cached);
+            } catch (e) {}
+            // Quyền cũ trên chính tài khoản này (isVip, trước khi chia
+            // phạm vi) mở tất cả, giữ nguyên cho đúng chủ tài khoản.
+            if (currentUser.isVip && !scopes.length) scopes.push('all');
             return [...new Set(scopes)];
+        }
+        // Quyền cũ chỉ nằm ở khóa dùng chung trên máy (vlcm_vip_scopes /
+        // vlcm_vip_unlocked, thời mã VIP): không tự cấp cho tài khoản
+        // đang đăng nhập. Chỉ khi hồ sơ lưu trên máy cho thấy đúng một
+        // chủ sở hữu và đó là tài khoản đang đăng nhập mới đồng bộ lên
+        // tài khoản đó một lần rồi xóa khóa dùng chung. Nếu chủ là tài
+        // khoản khác, giữ nguyên chờ chủ đăng nhập, tài khoản hiện tại
+        // không được dùng ké.
+        function migrateLegacyDeviceScopes() {
+            if (!currentUser || !currentSessionEmail) return false;
+            let legacy = [];
+            try { legacy = JSON.parse(localStorage.getItem('vlcm_vip_scopes') || '[]'); } catch (e) { legacy = []; }
+            if (!Array.isArray(legacy)) legacy = [];
+            try { if (localStorage.getItem('vlcm_vip_unlocked') === '1' && !legacy.includes('all')) legacy.push('all'); } catch (e) {}
+            if (!legacy.length) return false;
+            const owned = getVipScopes();
+            const clearLegacy = () => {
+                try { localStorage.removeItem('vlcm_vip_scopes'); localStorage.removeItem('vlcm_vip_unlocked'); } catch (e) {}
+            };
+            // Tài khoản này đã có đủ quyền đó trên tài khoản rồi: khóa
+            // dùng chung chỉ là bản sao thừa, xóa để không ai dùng ké.
+            if (legacy.every(scope => owned.includes(scope) || owned.includes('all'))) { clearLegacy(); return false; }
+            let users = {};
+            try { users = JSON.parse(localStorage.getItem('yaecute_users') || '{}') || {}; } catch (e) { users = {}; }
+            const owners = Object.entries(users).filter(([email, user]) => {
+                if (!user || typeof user !== 'object') return false;
+                const userScopes = Array.isArray(user.vipScopes) ? user.vipScopes : [];
+                const bought = Array.isArray(user.walletHistory)
+                    ? user.walletHistory.filter(item => item && item.type === 'purchase' && item.scope).map(item => item.scope)
+                    : [];
+                return legacy.some(scope => userScopes.includes(scope) || bought.includes(scope))
+                    || (legacy.includes('all') && user.isVip);
+            }).map(([email]) => email);
+            if (owners.length !== 1 || owners[0] !== currentSessionEmail) return false;
+            const merged = [...new Set(owned.concat(legacy))];
+            currentUser.vipScopes = merged;
+            if (merged.includes('all')) currentUser.isVip = true;
+            cacheAccountScopes(merged);
+            try {
+                users[currentSessionEmail] = currentUser;
+                localStorage.setItem('yaecute_users', JSON.stringify(users));
+            } catch (e) {}
+            clearLegacy();
+            // Đồng bộ lên Firebase cho đúng tài khoản chủ sở hữu
+            try {
+                const userKey = currentSessionEmail.trim().toLowerCase().replace(/[.#$\[\]]/g, '_');
+                const patch = { vipScopes: merged };
+                if (merged.includes('all')) patch.isVip = true;
+                fetch(FIREBASE_DB_URL + '/users/' + encodeURIComponent(userKey) + '.json', {
+                    method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch)
+                }).catch(() => {});
+            } catch (e) {}
+            return true;
         }
         function isScopeOwned(scope, scopes) {
             const owned = scopes || getVipScopes();
@@ -337,8 +407,8 @@
             if (scopes.includes('all')) currentUser.isVip = true;
             if (Array.isArray(student.walletHistory)) currentUser.walletHistory = student.walletHistory;
             try {
-                localStorage.setItem('vlcm_vip_scopes', JSON.stringify(scopes));
-                if (scopes.includes('all')) localStorage.setItem('vlcm_vip_unlocked', '1');
+                // Đệm quyền theo đúng tài khoản mua, không ghi khóa dùng chung
+                cacheAccountScopes(scopes);
                 if (currentSessionEmail) {
                     const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
                     users[currentSessionEmail] = currentUser;
@@ -373,7 +443,8 @@
                     const etag = res.headers.get('ETag');
                     const student = await res.json();
                     if (!student) throw new Error('student-not-found');
-                    // Gộp quyền cũ trên máy (mã VIP cũ) vào tài khoản để không mất
+                    // Chỉ gộp quyền của chính tài khoản đang mua, không
+                    // lấy quyền dùng chung trên máy của tài khoản khác
                     let scopes = [];
                     if (Array.isArray(student.vipScopes)) scopes = scopes.concat(student.vipScopes);
                     scopes = [...new Set(scopes.concat(getVipScopes()))];
