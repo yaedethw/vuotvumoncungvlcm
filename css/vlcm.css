@@ -1473,6 +1473,39 @@
             background: linear-gradient(135deg, rgba(197, 22, 36, 0.2), rgba(124, 58, 237, 0.16));
             border: 1px dashed rgba(255, 255, 255, 0.25); color: #e2e8f0;
         }
+        #view-course-tsa-list .tsa-lesson-group { margin-bottom: 12px; }
+        #view-course-tsa-list .tsa-lesson-group-head {
+            width: 100%; display: flex; align-items: center; gap: 10px;
+            padding: 13px 14px; border-radius: 14px; text-align: left; cursor: pointer;
+            background: linear-gradient(135deg, rgba(13, 148, 136, 0.32), rgba(19, 78, 74, 0.32));
+            border: 1px solid rgba(94, 234, 212, 0.35); color: #f0fdfa;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        #view-course-tsa-list .tsa-lesson-group-head:hover { border-color: #5eead4; }
+        #view-course-tsa-list .tsa-lesson-group-head.sub {
+            background-color: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.14); color: #f8fafc; padding: 11px 12px;
+        }
+        #view-course-tsa-list .tsa-lesson-group-icon {
+            width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            background-color: #0d9488; color: #ffffff;
+        }
+        #view-course-tsa-list .tsa-lesson-group-head.sub .tsa-lesson-group-icon { width: 30px; height: 30px; background-color: #134e4a; color: #5eead4; }
+        #view-course-tsa-list .tsa-lesson-group-subtitle { color: #99f6e4; line-height: 1.45; }
+        #view-course-tsa-list .tsa-lesson-group-count { flex-shrink: 0; font-size: 12px; font-weight: 900; color: #5eead4; white-space: nowrap; }
+        #view-course-tsa-list .tsa-lesson-group-chevron { flex-shrink: 0; color: #99f6e4; }
+        body.theme-light #view-course-tsa-list .tsa-lesson-group-head {
+            background: linear-gradient(135deg, #ccfbf1, #f0fdfa);
+            border-color: #5eead4; color: #134e4a;
+        }
+        body.theme-light #view-course-tsa-list .tsa-lesson-group-head.sub {
+            background-color: #f1f5f9; border-color: #e2e8f0; color: #1a365d;
+        }
+        body.theme-light #view-course-tsa-list .tsa-lesson-group-subtitle { color: #0f766e; }
+        body.theme-light #view-course-tsa-list .tsa-lesson-group-count { color: #0f766e; }
+        body.theme-light #view-course-tsa-list .tsa-lesson-group-chevron { color: #0f766e; }
+        body.theme-light #view-course-tsa-list .tsa-lesson-group-head.sub .tsa-lesson-group-icon { background-color: #ccfbf1; color: #0f766e; }
         body.theme-light #view-course-tsa-list .tsa-lesson-viewer,
         body.theme-light #view-course-tsa-list .tsa-lesson-sidebar {
             background-color: #ffffff; border-color: #e2e8f0; color: #1a365d;
