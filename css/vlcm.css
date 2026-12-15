@@ -2971,3 +2971,50 @@ body.theme-light .assess-chart-change { color: #b45309; }
 .explanation-box{line-height:1.75;font-size:16.5px}
 .explanation-body{white-space:pre-line;line-height:1.8;letter-spacing:.1px}
 .explanation-body mjx-container{margin:2px 0}
+
+/* ===== Phiếu kết quả TSA kiểu phiếu điểm (nhận diện VLCM) ===== */
+#view-exam-result .result-info-wrap { display: flex; gap: 24px; margin-top: 24px; text-align: left; }
+#view-exam-result .result-info-rows { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+#view-exam-result .result-info-row { display: grid; grid-template-columns: minmax(190px, 42%) 1fr; gap: 14px; align-items: center; font-size: 14.5px; }
+#view-exam-result .result-info-label { color: #374151; font-weight: 600; }
+#view-exam-result .result-info-label i { color: #6b7280; font-weight: 500; }
+#view-exam-result .result-info-value { background: #e5e7eb; color: #111827; font-weight: 700; padding: 7px 12px; min-height: 34px; display: flex; align-items: center; overflow-wrap: anywhere; }
+#view-exam-result .result-avatar-box { flex: 0 0 150px; width: 150px; min-height: 170px; border: 1px solid #d1d5db; background: #f8fafc; display: none; align-items: center; justify-content: center; overflow: hidden; }
+#view-exam-result.result-theme-tsa .result-avatar-box { display: flex; }
+#view-exam-result #result-avatar-initial { font-size: 64px; font-weight: 900; color: #1e3a8a; }
+#view-exam-result #result-avatar-img { width: 100%; height: 100%; object-fit: cover; }
+#view-exam-result .result-paper-footer { display: none; }
+#view-exam-result.result-theme-tsa .result-paper-footer { display: flex; justify-content: space-between; gap: 24px; margin-top: 28px; text-align: left; color: #374151; font-size: 14px; }
+#view-exam-result .result-footer-left { align-self: flex-end; color: #6b7280; font-weight: 600; line-height: 1.6; }
+#view-exam-result .result-footer-right { text-align: center; min-width: 280px; }
+#view-exam-result .result-chairman { margin-top: 14px; font-weight: 800; color: #111827; line-height: 1.5; }
+#view-exam-result .result-chairman i { font-size: 12px; letter-spacing: .04em; }
+#view-exam-result .result-signature { margin-top: 18px; font-size: 44px; font-weight: 900; letter-spacing: .02em; color: #1e3a8a; line-height: 1; }
+#view-exam-result.result-theme-tsa #result-banner-tsa { border-radius: 0; letter-spacing: .06em; }
+#view-exam-result.result-theme-tsa #result-banner-tsa-sub { letter-spacing: .18em; font-size: 15px; margin-top: 12px; }
+#view-exam-result.result-theme-tsa .result-main-row { grid-template-columns: 1.05fr 1fr; min-height: 250px; flex: 0 1 auto; margin-top: 28px; }
+#view-exam-result.result-theme-tsa #result-score-box { align-items: flex-start; text-align: left; border-radius: 14px; padding: 28px; }
+#view-exam-result.result-theme-tsa #result-score-title { font-size: 19px; }
+#view-exam-result.result-theme-tsa #result-score-sub { font-size: 15px; font-style: italic; letter-spacing: 0; text-transform: none; }
+#view-exam-result.result-theme-tsa #result-score-value { font-size: clamp(3.6rem, 6vw, 5rem); }
+#view-exam-result.result-theme-tsa #result-exam-type-badge { display: none; }
+#view-exam-result .result-sections-heading { font-size: 16px; font-weight: 800; color: #111827; margin-bottom: 12px; text-align: left; }
+#view-exam-result .result-sections-heading i { font-weight: 600; }
+#view-exam-result .tsa-section-row { display: flex; align-items: center; gap: 18px; }
+#view-exam-result .tsa-section-count { flex: 0 0 46%; min-height: 64px; border-radius: 10px; background: linear-gradient(135deg, #c2413f, #dc5550); color: #fff; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 10px 16px; }
+#view-exam-result .tsa-section-row:not(.taken) .tsa-section-count { background: #e5e7eb; color: #9ca3af; }
+#view-exam-result .tsa-section-count span { font-size: 34px; font-weight: 900; line-height: 1; }
+#view-exam-result .tsa-section-count small { font-size: 13px; font-weight: 700; opacity: .9; }
+#view-exam-result .tsa-section-name { display: flex; flex-direction: column; text-align: left; line-height: 1.35; }
+#view-exam-result .tsa-section-name b { color: #c2413f; font-size: 15.5px; }
+#view-exam-result .tsa-section-name i { color: #374151; font-size: 13.5px; }
+#view-exam-result .tsa-section-name em { color: #9ca3af; font-size: 12.5px; font-style: normal; }
+@media (max-width: 767px) {
+    #view-exam-result .result-info-wrap { flex-direction: column; }
+    #view-exam-result .result-info-row { grid-template-columns: 1fr; gap: 4px; }
+    #view-exam-result .result-avatar-box { flex-basis: auto; width: 130px; min-height: 150px; align-self: center; }
+    #view-exam-result.result-theme-tsa .result-paper-footer { flex-direction: column; align-items: center; text-align: center; }
+    #view-exam-result .result-footer-left { align-self: center; }
+    #view-exam-result .tsa-section-row { gap: 12px; }
+    #view-exam-result .tsa-section-count { flex-basis: 42%; }
+}
