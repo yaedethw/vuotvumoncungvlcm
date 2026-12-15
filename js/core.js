@@ -84,6 +84,55 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             const labels = { 'be-vietnam': 'Be Vietnam Pro', inter: 'Inter', lexend: 'Lexend' };
             showToast('Đã đổi font chữ sang ' + labels[normalized] + '!');
         }
+        // --- CHẾ ĐỘ MÁY TÍNH TRÊN ĐIỆN THOẠI ---
+        // Bật: viewport rộng 1280 như màn hình máy tính nên toàn bộ web
+        // (kể cả phòng thi Đọc hiểu/Khoa học hai cột) hiện bố cục máy tính,
+        // trình duyệt tự thu vừa màn hình, phóng to hai ngón tay được.
+        // Tắt: viewport theo chiều rộng thiết bị, giao diện điện thoại như cũ.
+        // Lựa chọn lưu theo thiết bị (localStorage), mặc định tắt. Script
+        // trong <head> của index.html áp dụng sớm khi mở web để không nhấp nháy.
+        const VLCM_DESKTOP_MODE_KEY = 'vlcm_desktop_mode';
+        const VLCM_VIEWPORT_DESKTOP = 'width=1280';
+        const VLCM_VIEWPORT_MOBILE = 'width=device-width, initial-scale=1.0';
+        function isDesktopModeOn() {
+            try { return localStorage.getItem(VLCM_DESKTOP_MODE_KEY) === '1'; } catch (e) { return false; }
+        }
+        function syncDesktopModeToggle() {
+            const on = isDesktopModeOn();
+            const toggle = document.getElementById('desktop-mode-toggle');
+            if (toggle) {
+                toggle.setAttribute('aria-checked', on ? 'true' : 'false');
+                toggle.classList.toggle('on', on);
+            }
+            const state = document.getElementById('desktop-mode-state');
+            if (state) {
+                state.textContent = on
+                    ? 'Đang bật: giao diện như máy tính, phóng to bằng hai ngón tay'
+                    : 'Đang tắt: giao diện điện thoại như hiện tại';
+            }
+            return on;
+        }
+        function applyDesktopMode(on) {
+            const viewport = document.getElementById('vlcm-viewport')
+                || document.querySelector('meta[name="viewport"]');
+            if (viewport) viewport.setAttribute('content', on ? VLCM_VIEWPORT_DESKTOP : VLCM_VIEWPORT_MOBILE);
+            document.documentElement.classList.toggle('vlcm-desktop-mode', !!on);
+            // Báo cho các phần đo chiều rộng (thanh kéo cột phòng thi...)
+            // tính lại theo bố cục mới, không cần tải lại trang.
+            const notifyResize = () => { try { window.dispatchEvent(new Event('resize')); } catch (e) {} };
+            if (window.requestAnimationFrame) requestAnimationFrame(notifyResize);
+            setTimeout(notifyResize, 80);
+            setTimeout(notifyResize, 350);
+        }
+        function toggleDesktopMode() {
+            const next = !isDesktopModeOn();
+            try { localStorage.setItem(VLCM_DESKTOP_MODE_KEY, next ? '1' : '0'); } catch (e) {}
+            applyDesktopMode(next);
+            syncDesktopModeToggle();
+            showToast(next
+                ? 'Đã bật chế độ máy tính: giao diện như màn hình lớn, phóng to bằng hai ngón tay nhé!'
+                : 'Đã tắt chế độ máy tính: về giao diện điện thoại như cũ.');
+        }
         function renderUserAvatar() {
             const name = (currentUser && currentUser.name) ? currentUser.name : 'Người dùng';
             const initial = name.trim().charAt(0).toUpperCase() || 'U';
@@ -121,6 +170,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                 applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
                 applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
             }
+            syncDesktopModeToggle();
             const modal = document.getElementById('modal-web-settings');
             if (modal) modal.classList.remove('hidden');
         }
