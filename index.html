@@ -41,7 +41,7 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=110">
+    <link rel="stylesheet" href="css/vlcm.css?v=112">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1795,17 +1795,20 @@
                 </div>
 
                 <!-- Thông tin thí sinh -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-left w-full mt-6 text-sm">
-                    <div><span class="text-gray-400 font-semibold">Họ tên:</span> <span class="font-bold text-gray-800" id="result-student-name">...</span></div>
-                    <div><span class="text-gray-400 font-semibold">Số báo danh:</span> <span class="font-extrabold text-navy tracking-wider" id="result-student-sbd">—</span></div>
-                    <div><span class="text-gray-400 font-semibold">Ngày thi:</span> <span class="font-bold text-gray-800" id="result-exam-date">...</span></div>
-                    <div><span class="text-gray-400 font-semibold">Tài khoản:</span> <span class="font-bold text-gray-800 break-all" id="result-student-account">...</span></div>
-                    <div><span class="text-gray-400 font-semibold">Đề thi:</span> <span class="font-bold text-gray-800" id="result-exam-title">...</span></div>
+                <div class="result-info-wrap">
+                    <div class="result-info-rows">
+                        <div class="result-info-row"><span class="result-info-label">Người dự thi <i>- Candidate name:</i></span><span class="result-info-value" id="result-student-name">...</span></div>
+                        <div class="result-info-row"><span class="result-info-label">Ngày thi <i>- Test date:</i></span><span class="result-info-value" id="result-exam-date">...</span></div>
+                        <div class="result-info-row"><span class="result-info-label">Số báo danh <i>- Candidate ID:</i></span><span class="result-info-value" id="result-student-sbd">—</span></div>
+                        <div class="result-info-row"><span class="result-info-label">Đề thi <i>- Test:</i></span><span class="result-info-value" id="result-exam-title">...</span></div>
+                        <div class="result-info-row"><span class="result-info-label">Tài khoản <i>- Account:</i></span><span class="result-info-value" id="result-student-account">...</span></div>
+                    </div>
+                    <div class="result-avatar-box" id="result-avatar-box"><span id="result-avatar-initial">V</span><img id="result-avatar-img" class="hidden" alt="Ảnh đại diện học sinh"></div>
                 </div>
 
                 <!-- Điểm tổng + điểm theo phần -->
-                <div class="w-full flex flex-col md:flex-row gap-4 mt-6">
-                    <div class="bg-vlcm-blue text-white rounded-2xl p-6 md:w-72 shrink-0 flex flex-col items-center justify-center" id="result-score-box">
+                <div class="result-main-row w-full mt-6">
+                    <div class="bg-vlcm-blue text-white rounded-2xl p-6 flex flex-col items-center justify-center" id="result-score-box">
                         <div class="text-sm font-bold" id="result-score-title">Điểm bài thi</div>
                         <div class="text-[11px] font-semibold opacity-75 tracking-widest" id="result-score-sub">OVERALL SCORE</div>
                         <div class="flex items-baseline gap-1 mt-2">
@@ -1814,39 +1817,27 @@
                         </div>
                         <div class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mt-3" id="result-exam-type-badge">Hệ số</div>
                     </div>
-                    <div class="flex-1 bg-gray-50 rounded-2xl border border-gray-100 px-5 py-4" id="result-parts-box">
+                    <div class="bg-gray-50 rounded-2xl border border-gray-100 px-5 py-4" id="result-parts-box">
                         <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1" id="result-parts-title">Số câu đúng theo phần</div>
                         <div id="result-parts-list"></div>
                     </div>
 
                 <!-- Điểm theo 3 phần TSA: Toán 40 · Khoa học 40 · Đọc hiểu 20 -->
-                <div id="result-tsa-sections" class="hidden flex-1">
-                    <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Điểm theo phần thi</div>
-                    <div id="result-tsa-sections-list" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                <div id="result-tsa-sections" class="hidden">
+                    <div class="result-sections-heading">Số câu đúng - <i>Correct answers:</i></div>
+                    <div id="result-tsa-sections-list"></div>
                 </div>
                 </div>
 
 
-                <!-- 3 chỉ số nhanh -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full mt-4">
-                    <div class="bg-white border border-gray-100 rounded-xl p-3 flex flex-col items-center shadow-sm">
-                        <i class="fa-regular fa-clock text-gray-400 mb-1"></i>
-                        <div class="text-[11px] text-gray-500 font-bold">THỜI GIAN LÀM</div>
-                        <div class="text-base font-black text-navy" id="result-time-spent">00:00</div>
-                    </div>
-                    <div class="bg-white border border-gray-100 rounded-xl p-3 flex flex-col items-center shadow-sm">
-                        <i class="fa-solid fa-bullseye text-green-500 mb-1"></i>
-                        <div class="text-[11px] text-gray-500 font-bold">ĐỘ CHÍNH XÁC</div>
-                        <div class="text-base font-black text-navy" id="result-accuracy">0%</div>
-                    </div>
-                    <div class="bg-white border border-gray-100 rounded-xl p-3 flex flex-col items-center shadow-sm">
-                        <i class="fa-solid fa-chart-simple text-blue-500 mb-1"></i>
-                        <div class="text-[11px] text-gray-500 font-bold">SỐ CÂU ĐÚNG</div>
-                        <div class="text-base font-black text-navy" id="result-correct-count">0/0</div>
+                <div class="result-paper-footer">
+                    <div class="result-footer-left">VLCM - Hệ thống học tập và luyện thi<br>TSA &bull; HSA &bull; THPT</div>
+                    <div class="result-footer-right">
+                        <div id="result-footer-date">VLCM, ngày ... tháng ... năm ...</div>
+                        <div class="result-chairman">CHỦ TỊCH HỘI ĐỒNG THI<br><i>CHAIRMAN OF THE EXAM BOARD</i></div>
+                        <div class="result-signature">VLCM</div>
                     </div>
                 </div>
-
-                <p class="text-center text-xs text-gray-400 mt-6">VLCM &mdash; Hệ thống học tập và luyện thi TSA &bull; HSA &bull; THPT</p>
             </div>
 
             <div class="flex gap-4 w-full mt-4">
@@ -2127,21 +2118,21 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=110"></script>
-    <script src="data/exams-questions.js?v=110"></script>
-    <script src="data/courses.js?v=110"></script>
-    <script src="data/library.js?v=110"></script>
-    <script src="js/core.js?v=110"></script>
-    <script src="js/auth.js?v=110"></script>
-    <script src="js/courses.js?v=110"></script>
-    <script src="js/home-community.js?v=110"></script>
-    <script src="js/settings-library.js?v=110"></script>
-    <script src="js/exam.js?v=110"></script>
-    <script src="js/history.js?v=110"></script>
-    <script src="js/realtime.js?v=110"></script>
-    <script src="js/gemini-countdown.js?v=110"></script>
-    <script src="js/mixed-combo.js?v=110"></script>
-    <script src="js/wallet.js?v=110"></script>
-    <script src="js/guard.js?v=110"></script>
+    <script src="data/exams-meta.js?v=112"></script>
+    <script src="data/exams-questions.js?v=112"></script>
+    <script src="data/courses.js?v=112"></script>
+    <script src="data/library.js?v=112"></script>
+    <script src="js/core.js?v=112"></script>
+    <script src="js/auth.js?v=112"></script>
+    <script src="js/courses.js?v=112"></script>
+    <script src="js/home-community.js?v=112"></script>
+    <script src="js/settings-library.js?v=112"></script>
+    <script src="js/exam.js?v=112"></script>
+    <script src="js/history.js?v=112"></script>
+    <script src="js/realtime.js?v=112"></script>
+    <script src="js/gemini-countdown.js?v=112"></script>
+    <script src="js/mixed-combo.js?v=112"></script>
+    <script src="js/wallet.js?v=112"></script>
+    <script src="js/guard.js?v=112"></script>
 </body>
 </html>
