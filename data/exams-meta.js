@@ -58,6 +58,47 @@ const examsMeta = [
         isVip: true,
     },
 
+    {
+        id: "tsa_dochieu_03",
+        type: "TSA",
+        category: "reading",
+        title: "VLCMA003 - Tư Duy Đọc Hiểu",
+        questionsCount: 20,
+        time: 30,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+    {
+        id: "tsa_dochieu_04",
+        type: "TSA",
+        category: "reading",
+        title: "VLCMA004 - Tư Duy Đọc Hiểu",
+        questionsCount: 20,
+        time: 30,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+    {
+        id: "tsa_dochieu_05",
+        type: "TSA",
+        category: "reading",
+        title: "VLCMA005 - Tư Duy Đọc Hiểu",
+        questionsCount: 20,
+        time: 30,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+    {
+        id: "tsa_dochieu_06",
+        type: "TSA",
+        category: "reading",
+        title: "VLCMA006 - Tư Duy Đọc Hiểu",
+        questionsCount: 20,
+        time: 30,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+
     // --- Tư duy Khoa học ---
     {
         id: "tsa_khoahoc_01",
