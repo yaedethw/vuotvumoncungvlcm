@@ -2194,12 +2194,12 @@ body.exam-passage-resizing * { cursor: col-resize !important; }
 }
 .exam-passage-scroll { padding: 20px 26px 90px; }
 .exam-questions-scroll { padding: 24px 28px 110px; }
-#exam-passage-content { font-size: 17px; line-height: 1.8; color: #1f2937; }
+#exam-passage-content { font-size: 17.5px; line-height: 1.8; color: #1f2937; }
 #exam-passage-content .reading-passage {
     background: transparent; border: none; border-radius: 0;
     padding: 0; margin: 0; max-height: none; overflow: visible; color: #1f2937;
 }
-#exam-passage-content > div { font-size: 16.5px; line-height: 1.8; }
+#exam-passage-content > div { font-size: 17.5px; line-height: 1.8; }
 #exam-passage-content img { max-width: 100%; height: auto; }
 #exam-passage-content table { max-width: 100%; }
 .exam-passage-placeholder {
@@ -2207,6 +2207,15 @@ body.exam-passage-resizing * { cursor: col-resize !important; }
     color: #1a365d; padding: 22px; text-align: center; font-weight: 600;
 }
 .exam-question-item { scroll-margin-top: 16px; }
+/* Cân bằng cỡ chữ ngữ liệu - câu hỏi ở phòng hai cột */
+.exam-layout.is-split .exam-question-item .text-lg { font-size: 17.5px; line-height: 1.75; }
+.exam-layout.is-split .exam-question-item label, .exam-layout.is-split .exam-question-item .option-text { font-size: 16.5px; line-height: 1.65; }
+@media (max-width: 640px) {
+    #exam-passage-content, #exam-passage-content > div { font-size: 16.5px; }
+    .exam-layout.is-split .exam-question-item .text-lg { font-size: 16.5px; }
+    .exam-layout.is-split .exam-question-item label, .exam-layout.is-split .exam-question-item .option-text { font-size: 15.5px; }
+}
+
 .exam-section-nav {
     flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 10px 16px; border-bottom: 1px solid #e5edf6; background: #f8fbff;
