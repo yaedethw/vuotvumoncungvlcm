@@ -3029,3 +3029,28 @@ body.theme-light .assess-chart-change { color: #b45309; }
     font-variant-numeric: tabular-nums;
 }
 #view-exam-result.result-theme-tsa #result-score-value { font-weight: 700; }
+
+/* ===== Công tắc Chế độ máy tính trên điện thoại (Cài đặt trang web) ===== */
+#modal-web-settings .desktop-mode-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    width: 100%; text-align: left; cursor: pointer;
+    background: #f8fafc; color: #1a365d;
+    border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px 18px;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+#modal-web-settings .desktop-mode-row:hover { border-color: #93c5fd; }
+#modal-web-settings .desktop-mode-row.on { border-color: #2563eb; background: #eff6ff; }
+#modal-web-settings .desktop-mode-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#modal-web-settings .desktop-mode-title { font-size: 17px; font-weight: 800; line-height: 1.35; }
+#modal-web-settings .desktop-mode-state { font-size: 14px; font-weight: 600; color: #64748b; line-height: 1.45; }
+#modal-web-settings .desktop-mode-switch {
+    flex: 0 0 auto; width: 68px; height: 38px; border-radius: 999px;
+    background: #cbd5e1; position: relative; transition: background-color .18s ease;
+}
+#modal-web-settings .desktop-mode-knob {
+    position: absolute; top: 4px; left: 4px; width: 30px; height: 30px;
+    border-radius: 50%; background: #ffffff; box-shadow: 0 2px 6px rgba(15,23,42,.35);
+    transition: transform .18s ease;
+}
+#modal-web-settings .desktop-mode-row.on .desktop-mode-switch { background: #2563eb; }
+#modal-web-settings .desktop-mode-row.on .desktop-mode-knob { transform: translateX(30px); }
