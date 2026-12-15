@@ -1913,6 +1913,22 @@ function openSubmitModal() {
                 if (resultSbd) resultSbd.innerText = currentUser.sbd || '—';
                 document.getElementById('result-student-account').innerText = currentSessionEmail || '—';
                 document.getElementById('result-exam-date').innerText = new Date().toLocaleDateString('vi-VN', {day: '2-digit', month: '2-digit', year: 'numeric'});
+                const resultAvatarImg = document.getElementById('result-avatar-img');
+                const resultAvatarInitial = document.getElementById('result-avatar-initial');
+                if (resultAvatarImg && currentUser.avatar && String(currentUser.avatar).startsWith('data:image/')) {
+                    resultAvatarImg.src = currentUser.avatar;
+                    resultAvatarImg.classList.remove('hidden');
+                    if (resultAvatarInitial) resultAvatarInitial.classList.add('hidden');
+                } else {
+                    if (resultAvatarImg) resultAvatarImg.classList.add('hidden');
+                    if (resultAvatarInitial) {
+                        resultAvatarInitial.classList.remove('hidden');
+                        resultAvatarInitial.innerText = ((currentUser.name || 'V').trim().charAt(0) || 'V').toUpperCase();
+                    }
+                }
+                const resultNow = new Date();
+                const resultFooterDate = document.getElementById('result-footer-date');
+                if (resultFooterDate) resultFooterDate.innerText = 'VLCM, ngày ' + String(resultNow.getDate()).padStart(2, '0') + ' tháng ' + String(resultNow.getMonth() + 1).padStart(2, '0') + ' năm ' + resultNow.getFullYear();
 
                 // Bảng kết quả: HSA xanh lá (tổng /150, 3 phần mỗi phần /50);
                 // TSA nền đỏ như cũ, thang 100; THPT nền xanh dương, thang điểm 10 chuẩn Bộ.
@@ -1973,6 +1989,7 @@ function openSubmitModal() {
                     const resultBannerSub = document.getElementById('result-banner-tsa-sub');
                     resultBannerSub.classList.remove('hidden', 'text-vlcm-blue', 'text-vlcm-red');
                     resultBannerSub.classList.add(resultTextClass);
+                    resultBannerSub.innerText = isThptResult ? 'VLCM · TSA • HSA • THPT' : 'TEST REPORT FORM';
                     document.getElementById('result-banner-hsa').classList.add('hidden');
                     document.getElementById('result-score-title').innerText = 'Điểm bài thi';
                     document.getElementById('result-score-sub').innerText = 'OVERALL SCORE';
@@ -1989,9 +2006,9 @@ function openSubmitModal() {
                         // TSA chia 3 phần: Toán 40 + Khoa học 40 + Đọc hiểu 20 = 100.
                         // Thi một phần thì tổng /100 là điểm phần đó quy ra thang của phần.
                         const tsaSections = [
-                            { key: 'math', vi: 'Tư Duy Toán Học', max: 40 },
-                            { key: 'science', vi: 'Tư Duy Khoa Học', max: 40 },
-                            { key: 'reading', vi: 'Tư Duy Đọc Hiểu', max: 20 },
+                            { key: 'math', vi: 'Tư duy Toán học', en: 'Mathematical thinking skills', max: 40 },
+                            { key: 'reading', vi: 'Tư duy Đọc hiểu', en: 'Reading comprehension skills', max: 20 },
+                            { key: 'science', vi: 'Tư duy Khoa học/Giải quyết vấn đề', en: 'Scientific thinking skills/Problem-solving thinking skills', max: 40 },
                         ];
                         const fmtTsaScore = v => String(Math.round(v * 100) / 100).replace('.', ',');
                         let tsaTotal = 0;
@@ -1999,17 +2016,15 @@ function openSubmitModal() {
                             const taken = examCategory === sec.key;
                             const secScore = taken && result.total > 0 ? (result.correct / result.total) * sec.max : 0;
                             if (taken) tsaTotal = secScore;
-                            return `<div class="tsa-section-box ${taken ? 'taken' : ''}">
-                                <div class="text-base font-extrabold text-gray-800">${sec.vi}</div>
-                                <div class="tsa-section-score">${taken ? fmtTsaScore(secScore) : '—'}</div>
-                                <div class="text-sm font-bold text-gray-400">/ ${sec.max} điểm</div>
-                                <div class="text-xs text-gray-400 mt-1">${taken ? `Đúng ${result.correct}/${result.total} câu` : 'Chưa thi phần này'}</div>
+                            return `<div class="tsa-section-row ${taken ? 'taken' : ''}">
+                                <div class="tsa-section-count"><span>${taken ? result.correct : '—'}</span><small>| 0 - ${sec.max}</small></div>
+                                <div class="tsa-section-name"><b>${sec.vi}</b><i>${sec.en}</i>${taken ? '' : '<em>Chưa thi phần này</em>'}</div>
                             </div>`;
                         }).join('');
                         document.getElementById('result-tsa-sections').classList.remove('hidden');
                         document.getElementById('result-parts-box').classList.add('hidden');
                         overallScore = fmtTsaScore(tsaTotal);
-                        document.getElementById('result-score-max').innerText = '/ 100';
+                        document.getElementById('result-score-max').innerText = '| 0 - 100';
                         document.getElementById('result-exam-type-badge').innerText = "Thang điểm 100 · Toán 40 · Khoa học 40 · Đọc hiểu 20";
                     }
                     document.getElementById('result-score-value').innerText = overallScore;
