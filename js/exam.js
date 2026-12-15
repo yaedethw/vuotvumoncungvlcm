@@ -781,10 +781,10 @@
             return { groups, questionGroup, stems };
         }
 
-        function showExamPassageGroup(groupIndex) {
+        function showExamPassageGroup(groupIndex, force) {
             if (!examSplitLayout) return;
             const group = examPassageGroups[groupIndex];
-            if (!group || groupIndex === examCurrentPassageGroup) return;
+            if (!group || (groupIndex === examCurrentPassageGroup && !force)) return;
             examCurrentPassageGroup = groupIndex;
             const content = document.getElementById('exam-passage-content');
             const range = document.getElementById('exam-passage-range');
@@ -801,6 +801,61 @@
             }
         }
 
+        // --- TÁCH PHẦN: mỗi ngữ liệu là một trang riêng, không cuộn liền mạch ---
+        // Chỉ hiện câu của phần hiện tại; chuyển phần bằng nút Phần trước/Phần sau
+        // hoặc bấm số câu thuộc phần khác trong menu Đáp án. Đáp án giữ nguyên vì
+        // câu hỏi chỉ ẩn/hiện, không render lại.
+        function updateExamSectionNav() {
+            const nav = document.getElementById('exam-section-nav');
+            if (!nav) return;
+            const total = examPassageGroups.length;
+            const show = examSplitLayout && total > 1;
+            nav.classList.toggle('hidden', !show);
+            if (!show) return;
+            const group = examPassageGroups[examCurrentPassageGroup];
+            const label = document.getElementById('exam-section-label');
+            if (label && group) {
+                const range = group.start === group.end
+                    ? `Câu ${group.start + 1}`
+                    : `Câu ${group.start + 1} – ${group.end + 1}`;
+                label.textContent = `Phần ${examCurrentPassageGroup + 1}/${total} · ${range}`;
+            }
+            const prev = document.getElementById('exam-section-prev');
+            const next = document.getElementById('exam-section-next');
+            if (prev) prev.disabled = examCurrentPassageGroup <= 0;
+            if (next) next.disabled = examCurrentPassageGroup >= total - 1;
+        }
+
+        function applyExamSectionVisibility() {
+            if (!examSplitLayout) return;
+            document.querySelectorAll('#exam-content-container .exam-question-item').forEach(item => {
+                const g = parseInt(item.dataset.group, 10);
+                item.classList.toggle('hidden', g !== examCurrentPassageGroup);
+            });
+            updateExamSectionNav();
+        }
+
+        function goToExamSection(groupIndex, questionIndex) {
+            if (!examSplitLayout || !examPassageGroups.length) return;
+            const target = Math.max(0, Math.min(examPassageGroups.length - 1, groupIndex));
+            examCurrentPassageGroup = target;
+            showExamPassageGroup(target, true);
+            applyExamSectionVisibility();
+            const scroll = document.getElementById('exam-questions-scroll');
+            if (questionIndex !== undefined && questionIndex !== null) {
+                const el = document.getElementById('question-' + (questionIndex + 1));
+                if (el && scroll) {
+                    requestAnimationFrame(() => fastSmoothScroll(scroll, el, 320, 24));
+                    return;
+                }
+            }
+            if (scroll) scroll.scrollTop = 0;
+        }
+
+        function stepExamSection(delta) {
+            goToExamSection(examCurrentPassageGroup + delta);
+        }
+
         // Cuộn cột câu hỏi tới nhóm nào thì cột trái tự hiện văn bản của nhóm đó.
         let examPassageSpyRaf = null;
         function initExamPassageScrollSpy() {
@@ -808,6 +863,9 @@
             if (!scroll || scroll.dataset.passageSpyBound) return;
             scroll.dataset.passageSpyBound = '1';
             scroll.addEventListener('scroll', () => {
+                // Các phần đã tách thành trang riêng: cuộn trong phần hiện tại
+                // không tự chuyển phần nữa.
+                return;
                 if (!examSplitLayout || examPassageSpyRaf) return;
                 examPassageSpyRaf = requestAnimationFrame(() => {
                     examPassageSpyRaf = null;
@@ -909,7 +967,7 @@
             examData.forEach((q, index) => {
                 const stem = stems[index];
                 let questionHTML = `
-                    <div id="question-${index + 1}" data-index="${index}" class="exam-question-item flex items-start gap-4 mb-10 scroll-mt-6">
+                    <div id="question-${index + 1}" data-index="${index}" data-group="${examSplitLayout ? examQuestionPassageGroup[index] : 0}" class="exam-question-item flex items-start gap-4 mb-10 scroll-mt-6">
                         <div class="w-10 h-10 shrink-0 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">${index + 1}</div>
                         <div class="pt-1 flex-1 text-lg text-gray-800 w-full min-w-0">
                             <div class="mb-4 leading-relaxed">${q.type === 'drag_drop' ? buildDragDropExamHTML(q, stem) : (q.type === 'fill_blank' ? fillBlankDisplayContent(q, stem) : stem)}</div>
@@ -999,7 +1057,13 @@
             const questionsScroll = document.getElementById('exam-questions-scroll');
             if (questionsScroll) questionsScroll.scrollTop = 0;
             initExamPassageScrollSpy();
-            if (examSplitLayout) showExamPassageGroup(0);
+            if (examSplitLayout) {
+                examCurrentPassageGroup = 0;
+                showExamPassageGroup(0, true);
+                applyExamSectionVisibility();
+            } else {
+                updateExamSectionNav();
+            }
             updateExamAnswerProgress();
 
             if (window.MathJax) {
@@ -1576,7 +1640,11 @@
             // Nhảy câu từ menu: menu VẪN MỞ (chỉ đóng khi bấm nút menu lần nữa
             // hoặc dấu X), cột trái đổi đúng văn bản của câu.
             const groupIndex = examQuestionPassageGroup[index - 1];
-            if (groupIndex !== undefined) showExamPassageGroup(groupIndex);
+            if (examSplitLayout && groupIndex !== undefined && groupIndex !== examCurrentPassageGroup) {
+                // Câu thuộc phần khác: chuyển sang phần đó rồi mới nhảy tới câu.
+                goToExamSection(groupIndex, index - 1);
+                return;
+            }
             fastSmoothScroll(scrollContainer, questionElement, 320, 24);
         }
 
