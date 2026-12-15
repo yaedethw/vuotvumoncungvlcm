@@ -41,7 +41,7 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=100">
+    <link rel="stylesheet" href="css/vlcm.css?v=101">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1865,9 +1865,20 @@
             </button>
         </header>
         <div id="review-split-layout" class="flex-1 flex flex-col md:flex-row overflow-hidden p-4 md:p-6 gap-6 relative">
-            <div class="flex-1 min-w-0 bg-white rounded-xl shadow-sm border border-gray-200 overflow-y-auto relative flex flex-col">
+            <section id="review-passage-panel" class="review-passage-panel hidden" aria-label="Ngữ liệu">
+                <div class="exam-panel-header"><span><i class="fa-solid fa-book-open"></i>Ngữ liệu</span><span id="review-passage-range" class="exam-passage-range"></span></div>
+                <div id="review-passage-scroll" class="review-passage-scroll"><div id="review-passage-content"></div></div>
+            </section>
+            <div id="review-main-panel" class="flex-1 min-w-0 bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden relative flex flex-col">
+                <div id="review-section-nav" class="exam-section-nav hidden">
+                    <button type="button" id="review-section-prev" class="exam-section-btn" onclick="stepReviewSection(-1)"><i class="fa-solid fa-chevron-left"></i> Phần trước</button>
+                    <span id="review-section-label" class="exam-section-label"></span>
+                    <button type="button" id="review-section-next" class="exam-section-btn" onclick="stepReviewSection(1)">Phần sau <i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="flex-1 overflow-y-auto relative">
                 <div id="review-content-container" class="p-6 md:p-8 relative z-10 flex-1">
                     <!-- JS sẽ tự động đổ danh sách câu hỏi xem lại vào đây -->
+                </div>
                 </div>
             </div>
             <div class="exam-layout-resizer" data-resizer-for="review-side-panel" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Kéo sang trái hoặc phải để chỉnh độ rộng nội dung và danh sách câu hỏi" title="Kéo sang trái/phải để chỉnh độ rộng. Nhấp 2 lần để về mặc định.">
@@ -2109,21 +2120,21 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=100"></script>
-    <script src="data/exams-questions.js?v=100"></script>
-    <script src="data/courses.js?v=100"></script>
-    <script src="data/library.js?v=100"></script>
-    <script src="js/core.js?v=100"></script>
-    <script src="js/auth.js?v=100"></script>
-    <script src="js/courses.js?v=100"></script>
-    <script src="js/home-community.js?v=100"></script>
-    <script src="js/settings-library.js?v=100"></script>
-    <script src="js/exam.js?v=100"></script>
-    <script src="js/history.js?v=100"></script>
-    <script src="js/realtime.js?v=100"></script>
-    <script src="js/gemini-countdown.js?v=100"></script>
-    <script src="js/mixed-combo.js?v=100"></script>
-    <script src="js/wallet.js?v=100"></script>
-    <script src="js/guard.js?v=100"></script>
+    <script src="data/exams-meta.js?v=101"></script>
+    <script src="data/exams-questions.js?v=101"></script>
+    <script src="data/courses.js?v=101"></script>
+    <script src="data/library.js?v=101"></script>
+    <script src="js/core.js?v=101"></script>
+    <script src="js/auth.js?v=101"></script>
+    <script src="js/courses.js?v=101"></script>
+    <script src="js/home-community.js?v=101"></script>
+    <script src="js/settings-library.js?v=101"></script>
+    <script src="js/exam.js?v=101"></script>
+    <script src="js/history.js?v=101"></script>
+    <script src="js/realtime.js?v=101"></script>
+    <script src="js/gemini-countdown.js?v=101"></script>
+    <script src="js/mixed-combo.js?v=101"></script>
+    <script src="js/wallet.js?v=101"></script>
+    <script src="js/guard.js?v=101"></script>
 </body>
 </html>
