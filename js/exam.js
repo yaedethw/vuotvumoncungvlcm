@@ -1666,6 +1666,73 @@
             return normalizeBlankAnswer(userVal) === normalizeBlankAnswer(correctVal);
         }
 
+
+        // --- CHẤM ĐIỂM TSA THEO NĂNG LỰC (tham số nội bộ, không hiển thị) ---
+        function vlcmItemWeight(q, index, total) {
+            const content = String(q.content || '');
+            const plain = content.replace(/<[^>]*>/g, ' ');
+            let w = 0;
+            const typeW = { multiple_choice: 0, true_false: 0.35, fill_blank: 0.55, drag_drop: 0.45, multiple_select: 0.65 };
+            w += typeW[q.type] || 0.2;
+            w += total > 1 ? (index / (total - 1) - 0.5) * 0.9 : 0;
+            w += Math.min(0.7, Math.max(0, (plain.length - 140) / 900));
+            const optLen = (q.options || []).join(' ').length + (q.propositions || []).join(' ').length;
+            w += Math.min(0.45, optLen / 1400);
+            if (/<img|<table/i.test(content)) w += 0.35;
+            const formulas = (content.match(/\$/g) || []).length / 2;
+            w += Math.min(0.5, formulas * 0.09);
+            if (/không đúng|không phải|sai|ngoại trừ/i.test(plain)) w += 0.18;
+            return w;
+        }
+        function vlcmSubResponses(q) {
+            const ans = userAnswers[q.id];
+            if (q.type === 'true_false' && Array.isArray(q.propositions)) {
+                return q.propositions.map((_, i) => (ans && ans[i] === q.correctAnswer[i]) ? 1 : 0);
+            }
+            if (q.type === 'drag_drop' && Array.isArray(q.correctAnswer)) {
+                return q.correctAnswer.map((c, i) => (ans && ans[i] === c) ? 1 : 0);
+            }
+            if (q.type === 'fill_blank' && String(q.correctAnswer || '').includes(';')) {
+                const parts = String(q.correctAnswer).split(';');
+                const given = String(ans || '').split(';');
+                return parts.map((c, i) => isFillBlankMatch((given[i] || '').trim(), c.trim()) ? 1 : 0);
+            }
+            if (q.type === 'multiple_choice') return [ans === q.correctAnswer ? 1 : 0];
+            if (q.type === 'fill_blank') return [isFillBlankMatch(ans, q.correctAnswer) ? 1 : 0];
+            if (q.type === 'multiple_select') return [isMultipleSelectCorrect(ans, q.correctAnswer) ? 1 : 0];
+            return [0];
+        }
+        function vlcmCalibratedSectionScore(questions, maxScore) {
+            const items = [];
+            questions.forEach((q, qi) => {
+                const base = vlcmItemWeight(q, qi, questions.length);
+                vlcmSubResponses(q).forEach((x, si, arr) => {
+                    items.push({ x, raw: base + (arr.length > 1 ? (si - (arr.length - 1) / 2) * 0.12 : 0) });
+                });
+            });
+            if (!items.length) return 0;
+            const mean = items.reduce((a, i) => a + i.raw, 0) / items.length;
+            const sd = Math.sqrt(items.reduce((a, i) => a + (i.raw - mean) ** 2, 0) / items.length) || 1;
+            items.forEach(i => { i.b = Math.max(-1.8, Math.min(1.8, ((i.raw - mean) / sd) * 1.05)); });
+            const bMean = items.reduce((a, i) => a + i.b, 0) / items.length;
+            items.forEach(i => { i.b = Math.max(-1.8, Math.min(1.8, i.b - bMean)); i.a = 1 + 0.12 * i.b; });
+            let ability = 0;
+            const priorVar = 2.25;
+            for (let iter = 0; iter < 60; iter++) {
+                let grad = -ability / priorVar, info = 1 / priorVar;
+                items.forEach(i => {
+                    const pr = 1 / (1 + Math.exp(-i.a * (ability - i.b)));
+                    grad += i.a * (i.x - pr);
+                    info += i.a * i.a * pr * (1 - pr);
+                });
+                const step = grad / info;
+                ability = Math.max(-4, Math.min(4, ability + step));
+                if (Math.abs(step) < 1e-7) break;
+            }
+            const score = maxScore / (1 + Math.exp(-ability));
+            return Math.round(Math.max(0, Math.min(maxScore, score)) * 10) / 10;
+        }
+
         // --- CHẤM ĐIỂM TỰ ĐỘNG CHUẨN THANG 10 CHO TỪNG MÔN ---
         function calculateScore() {
             let totalScore = 0;
@@ -1745,14 +1812,20 @@
                 if (isFullyCorrect) correctCount++;
             });
 
-            if (currentExamType === 'TSA' || currentExamType === 'HSA') {
-                totalScore = correctCount; 
+            let scoreScale = null;
+            if (currentExamType === 'TSA') {
+                const meta = examsMeta.find(e => e.id === currentExamId) || {};
+                scoreScale = meta.category === 'reading' ? 20 : 40;
+                totalScore = vlcmCalibratedSectionScore(examQuestionsData, scoreScale);
+            } else if (currentExamType === 'HSA') {
+                totalScore = correctCount;
             }
 
             return {
                 score: currentExamType === 'THPT' ? totalScore.toFixed(2) : totalScore,
                 correct: correctCount,
-                total: totalQuestions
+                total: totalQuestions,
+                scoreScale: scoreScale
             };
         }
 function openSubmitModal() {
@@ -1882,6 +1955,7 @@ function openSubmitModal() {
                     tsaComboId: (typeof tsaComboSession !== 'undefined' && tsaComboSession) ? tsaComboSession.id : null,
                     type: currentExamType,
                     score: result.score,
+                    scoreScale: result.scoreScale || null,
                     total: result.total,
                     correct: result.correct,
                     partStats: historyPartStats,
@@ -2020,7 +2094,7 @@ function openSubmitModal() {
                             { key: 'reading', vi: 'Tư duy Đọc hiểu', en: 'Reading comprehension skills', max: 20 },
                             { key: 'science', vi: 'Tư duy Khoa học/Giải quyết vấn đề', en: 'Scientific thinking skills/Problem-solving thinking skills', max: 40 },
                         ];
-                        const fmtTsaScore = v => String(Math.round(v * 100) / 100).replace('.', ',');
+                        const fmtTsaScore = v => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',');
                         let tsaTotal = 0;
                         const tsaComboRes = window.__tsaComboResult;
                         document.getElementById('result-tsa-sections-list').innerHTML = tsaSections.map(sec => {
@@ -2028,7 +2102,7 @@ function openSubmitModal() {
                             const taken = comboPart ? true : examCategory === sec.key;
                             const correctCount = comboPart ? comboPart.correct : result.correct;
                             const totalCount = comboPart ? comboPart.total : result.total;
-                            const secScore = taken && totalCount > 0 ? (correctCount / totalCount) * sec.max : 0;
+                            const secScore = taken ? (comboPart ? (Number(comboPart.score) || 0) : (Number(result.score) || 0)) : 0;
                             if (taken) tsaTotal += secScore;
                             return `<div class="tsa-section-row ${taken ? 'taken' : ''}">
                                 <div class="tsa-section-count"><span>${taken ? correctCount : '—'}</span><small>| 0 - ${sec.max}</small></div>

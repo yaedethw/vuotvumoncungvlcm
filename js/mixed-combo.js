@@ -915,10 +915,7 @@
             startActualExam();
         }
         function tsaComboTotalScore(results) {
-            return Math.round(results.reduce((sum, r, i) => {
-                const part = TSA_COMBO_PARTS[i];
-                return sum + (r && r.total > 0 ? (r.correct / r.total) * part.max : 0);
-            }, 0) * 100) / 100;
+            return Math.round(results.reduce((sum, r) => sum + (r ? (Number(r.score) || 0) : 0), 0) * 10) / 10;
         }
         async function saveTsaComboRecord(record) {
             if (!currentUser) return;
@@ -947,7 +944,7 @@
             if (!s || s.finished) return false;
             if (s.awaitingNext) { showTsaComboTransition(false); return true; }
             if (currentExamId !== s.examIds[s.index]) return false;
-            s.results[s.index] = { correct: result.correct, total: result.total };
+            s.results[s.index] = { correct: result.correct, total: result.total, score: result.score };
             s.answers[s.index] = JSON.parse(JSON.stringify(userAnswers || {}));
             if (s.index < TSA_COMBO_PARTS.length - 1) {
                 document.getElementById('view-active-exam').classList.add('hidden');
@@ -960,7 +957,7 @@
             const parts = TSA_COMBO_PARTS.map((p, i) => ({
                 key: p.key, label: p.label, max: p.max,
                 examId: s.examIds[i], title: tsaComboExamTitle(s.examIds[i]),
-                correct: s.results[i].correct, total: s.results[i].total
+                correct: s.results[i].correct, total: s.results[i].total, score: s.results[i].score
             }));
             const record = {
                 id: s.id, mode: s.mode, parts, totalScore: tsaComboTotalScore(s.results),

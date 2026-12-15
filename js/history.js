@@ -301,6 +301,9 @@
             if (entry && entry.historyType === 'THPT' && Number.isFinite(Number(entry.score))) {
                 return Math.max(0, Math.min(100, Number(entry.score) * 10));
             }
+            if (entry && entry.historyType === 'TSA' && Number(entry.scoreScale) > 0 && Number.isFinite(Number(entry.score))) {
+                return Math.max(0, Math.min(100, (Number(entry.score) / Number(entry.scoreScale)) * 100));
+            }
             return total > 0 ? Math.max(0, Math.min(100, (correct / total) * 100)) : null;
         }
 
@@ -310,6 +313,7 @@
             if (percent === null) return null;
             if (entry.historyType === 'THPT') return { value: percent / 10, max: 10, unit: 'điểm' };
             if (entry.historyType === 'HSA') return { value: percent / 2, max: 50, unit: 'điểm phần thi' };
+            if (entry.historyType === 'TSA' && Number(entry.scoreScale) > 0) return { value: Number(entry.score) || 0, max: Number(entry.scoreScale), unit: 'điểm phần thi' };
             return { value: percent, max: 100, unit: 'điểm' };
         }
 
@@ -999,6 +1003,8 @@
                         ? `<span class="history-score ${scoreThemeClass}">Đang chấm</span>`
                         : hist.historyType === 'THPT'
                         ? `<span class="history-score ${scoreThemeClass}">${Number(hist.score || 0).toFixed(2)}</span><span class="history-score-unit">/ 10 điểm</span>`
+                        : hist.historyType === 'TSA' && Number(hist.scoreScale) > 0
+                        ? `<span class="history-score ${scoreThemeClass}">${Number(hist.score || 0).toFixed(1).replace('.', ',')}</span><span class="history-score-unit">/ ${hist.scoreScale} điểm</span>`
                         : `<span class="history-score ${scoreThemeClass}">${correct}/${total}</span><span class="history-score-unit">câu</span>`;
                     return `
                         <div class="history-row">
