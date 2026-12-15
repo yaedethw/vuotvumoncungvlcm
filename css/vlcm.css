@@ -2207,6 +2207,25 @@ body.exam-passage-resizing * { cursor: col-resize !important; }
     color: #1a365d; padding: 22px; text-align: center; font-weight: 600;
 }
 .exam-question-item { scroll-margin-top: 16px; }
+.exam-section-nav {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px; border-bottom: 1px solid #e5edf6; background: #f8fbff;
+}
+.exam-section-nav.hidden { display: none; }
+.exam-section-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 16px; border-radius: 9999px; border: 1.5px solid #93c5fd;
+    background: #ffffff; color: #1d4ed8; font-weight: 800; font-size: 14.5px; cursor: pointer;
+    transition: background .15s, opacity .15s;
+}
+.exam-section-btn:hover:not(:disabled) { background: #eff6ff; }
+.exam-section-btn:disabled { opacity: .38; cursor: not-allowed; }
+.exam-section-label { font-weight: 800; color: #1a365d; font-size: 15px; white-space: nowrap; }
+@media (max-width: 640px) {
+    .exam-section-nav { padding: 8px 10px; }
+    .exam-section-btn { padding: 8px 12px; font-size: 13.5px; }
+    .exam-section-label { font-size: 13.5px; }
+}
 
 /* Menu điền đáp án: nút nổi + bảng trượt vào từ bên phải ở góc dưới bên phải.
    Bấm số câu menu vẫn mở; chỉ bấm nút menu lần nữa / dấu X mới trượt ra đóng. */
