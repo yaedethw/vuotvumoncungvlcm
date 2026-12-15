@@ -1934,6 +1934,7 @@ function openSubmitModal() {
                     document.getElementById('result-banner-tsa-sub').classList.add('hidden');
                     document.getElementById('result-banner-hsa').classList.remove('hidden');
                     document.getElementById('result-tsa-sections').classList.add('hidden');
+                    document.getElementById('result-parts-box').classList.remove('hidden');
                     document.getElementById('result-score-title').innerText = 'Tổng điểm';
                     document.getElementById('result-score-sub').innerText = 'TOTAL SCORE';
                     document.getElementById('result-score-max').innerText = '/ 150';
@@ -1986,6 +1987,7 @@ function openSubmitModal() {
                         document.getElementById('result-score-max').innerText = '/ 10';
                         document.getElementById('result-exam-type-badge').innerText = "Thang điểm 10 · Chuẩn cấu trúc Bộ GD&ĐT";
                         document.getElementById('result-tsa-sections').classList.add('hidden');
+                        document.getElementById('result-parts-box').classList.remove('hidden');
                     } else {
                         // TSA chia 3 phần: Toán 40 + Khoa học 40 + Đọc hiểu 20 = 100.
                         // Thi một phần thì tổng /100 là điểm phần đó quy ra thang của phần.
@@ -2008,13 +2010,15 @@ function openSubmitModal() {
                             </div>`;
                         }).join('');
                         document.getElementById('result-tsa-sections').classList.remove('hidden');
+                        document.getElementById('result-parts-box').classList.add('hidden');
                         overallScore = fmtTsaScore(tsaTotal);
                         document.getElementById('result-score-max').innerText = '/ 100';
                         document.getElementById('result-exam-type-badge').innerText = "Thang điểm 100 · Toán 40 · Khoa học 40 · Đọc hiểu 20";
                     }
                     document.getElementById('result-score-value').innerText = overallScore;
 
-                    // Số câu đúng theo từng phần (Trắc nghiệm / Đúng-Sai / Điền đáp án...)
+                    // Số câu đúng theo dạng câu: chỉ THPT (TSA hiện 3 phần thi thay thế)
+                    if (isThptResult) {
                     const partLabels = { multiple_choice: 'Trắc nghiệm', true_false: 'Đúng / Sai', fill_blank: 'Điền đáp án', drag_drop: 'Kéo thả', multiple_select: 'Chọn nhiều đáp án' };
                     const partOrder = ['multiple_choice', 'true_false', 'fill_blank', 'drag_drop', 'multiple_select'];
                     const examQuestionsData = allExamsData[currentExamId] || [];
@@ -2036,6 +2040,7 @@ function openSubmitModal() {
                             <div class="text-sm font-bold text-gray-500">/ ${p.total} câu</div>
                         </div>`;
                     }).join('');
+                    }
                 }
 
                 lastActiveViewBeforeExam = currentExamType === 'THPT' ? 'exam-school-list' : (currentExamType === 'HSA' ? 'exam-hsa-list' : 'exam-list');
