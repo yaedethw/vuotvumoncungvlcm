@@ -109,6 +109,36 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: true,
     },
+    {
+        id: "tsa_khoahoc_06",
+        type: "TSA",
+        category: "science",
+        title: "VLCMA006 - Tư Duy Khoa Học",
+        questionsCount: 40,
+        time: 60,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+    {
+        id: "tsa_khoahoc_07",
+        type: "TSA",
+        category: "science",
+        title: "VLCMA007 - Tư Duy Khoa Học",
+        questionsCount: 40,
+        time: 60,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+    {
+        id: "tsa_khoahoc_08",
+        type: "TSA",
+        category: "science",
+        title: "VLCMA008 - Tư Duy Khoa Học",
+        questionsCount: 40,
+        time: 60,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
 
     // --- Đề Tổng hợp TSA ---
     // (Đã xóa 2 đề cũ ngày 12/12/2026)
