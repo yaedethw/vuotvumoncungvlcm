@@ -66,6 +66,26 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: true,
     },
+    {
+        id: "tsa_toan_07",
+        type: "TSA",
+        category: "math",
+        title: "VLCMA007 - Tư Duy Toán Học",
+        questionsCount: 40,
+        time: 60,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+    {
+        id: "tsa_toan_08",
+        type: "TSA",
+        category: "math",
+        title: "VLCMA008 - Tư Duy Toán Học",
+        questionsCount: 40,
+        time: 60,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
 
     // --- Tư duy Đọc hiểu ---
     {

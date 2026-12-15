@@ -5376,6 +5376,1072 @@ const allExamsData = {
                     "explanation": "Quay một chữ số $180^\\circ$ trong font này: $0\\to0$, $2\\to2$, $5\\to5$, $6\\to9$, $8\\to8$, $9\\to6$, còn $1,3,4,7$ quay thành hình không phải chữ số.\n1) Số có hai chữ số đối xứng tâm khi chữ số hàng đơn vị là hình quay $180^\\circ$ của chữ số hàng chục: được $22; 55; 69; 88; 96$, gồm $5$ số.\nĐối xứng trục: theo trục dọc, ảnh gương trái-phải đổi $2\\leftrightarrow5$ và giữ nguyên $8$ (chữ số hàng chục khác $0$) nên được $25; 52; 88$; theo trục ngang, các chữ số tự đối xứng là $0;1;3;8$ nên chữ số hàng chục có $3$ cách chọn ($1;3;8$), chữ số hàng đơn vị có $4$ cách chọn, được $12$ số. Hai nhóm trùng nhau ở số $88$ nên tổng cộng có $3+12-1=14$ số.\n2) Số có ba chữ số đối xứng tâm khi chữ số hàng đơn vị là hình quay của chữ số hàng chục ($5$ cách chọn chữ số hàng chục: $2;5;6;8;9$) và chữ số hàng chục (ở giữa) tự đối xứng tâm ($4$ cách chọn: $0;2;5;8$), được $5\\cdot4=20$ số.\nKết luận: [1] là $5$; [2] là $14$; [3] là $20$."
             }
     ],
+    tsa_toan_07: [
+        {
+            "id": 9401,
+            "type": "multiple_choice",
+            "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau:<br><img src='file/vlcma-toan07-cau01.png' class='mt-4 mb-4 w-full max-w-sm mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Khi đó, hàm số $f(x)$ là hàm số nào trong bốn hàm số sau?",
+            "options": [
+                "A. $f(x)=\\dfrac{2x-1}{x-1}$.",
+                "B. $f(x)=\\dfrac{x-1}{x-2}$.",
+                "C. $f(x)=\\dfrac{x-4}{x-2}$.",
+                "D. $f(x)=\\dfrac{2x-4}{x-1}$."
+            ],
+            "correctAnswer": "C",
+            "explanation": "Bảng biến thiên cho thấy tiệm cận đứng $x=2$, tiệm cận ngang $y=1$ và hàm số đồng biến trên từng khoảng xác định.\nHàm số $f(x)=\\dfrac{x-4}{x-2}$ có tiệm cận đứng $x=2$, tiệm cận ngang $y=1$ và $f'(x)=\\dfrac{2}{(x-2)^2}>0$ nên đồng biến, đồng thời $f(x)\\to+\\infty$ khi $x\\to2^-$ và $f(x)\\to-\\infty$ khi $x\\to2^+$, khớp với bảng biến thiên.\nKết luận: chọn C."
+        },
+        {
+            "id": 9402,
+            "type": "multiple_choice",
+            "content": "Cho $a,b$ là hai số thực dương bất kỳ. Mệnh đề nào sau đây là đúng?",
+            "options": [
+                "A. $\\log\\left(a^2b\\right)=2\\log a+\\log b$.",
+                "B. $\\log\\left(a^2b\\right)=\\dfrac{1}{2}\\log a+\\log b$.",
+                "C. $\\log\\left(a^2b\\right)=2\\log a\\cdot\\log b$.",
+                "D. $\\log\\left(a^2b\\right)=\\log^2a+\\log b$."
+            ],
+            "correctAnswer": "A",
+            "explanation": "$\\log\\left(a^2b\\right)=\\log a^2+\\log b=2\\log a+\\log b$.\nKết luận: chọn A."
+        },
+        {
+            "id": 9403,
+            "type": "multiple_choice",
+            "content": "Trong hệ trục tọa độ $Oxy$, cho điểm $I(1;1)$ và đường thẳng $(\\Delta):3x+4y-17=0$. Đường tròn tâm $I$ và tiếp xúc với đường thẳng $(\\Delta)$ có bán kính là",
+            "options": [
+                "A. $5\\sqrt{2}$.",
+                "B. $50$.",
+                "C. $2$.",
+                "D. $4$."
+            ],
+            "correctAnswer": "C",
+            "explanation": "Bán kính bằng khoảng cách từ $I$ đến $(\\Delta)$: $R=\\dfrac{|3\\cdot1+4\\cdot1-17|}{\\sqrt{3^2+4^2}}=\\dfrac{10}{5}=2$.\nKết luận: chọn C."
+        },
+        {
+            "id": 9404,
+            "type": "multiple_choice",
+            "content": "Hàm số nào trong các hàm số sau liên tục tại điểm $x=1$?",
+            "options": [
+                "A. $f(x)=\\log(x-1)$.",
+                "B. $g(x)=(x-1)^{-2}$.",
+                "C. $h(x)=\\dfrac{x-1}{x}$.",
+                "D. $k(x)=\\begin{cases}x+1 & \\text{khi } x\\ge 1\\\\2x-3 & \\text{khi } x<1\\end{cases}$"
+            ],
+            "correctAnswer": "C",
+            "explanation": "$f$ và $g$ không xác định tại $x=1$ nên không liên tục tại điểm này.\nVới $k$: $\\lim\\limits_{x\\to1^-}k(x)=-1\\ne k(1)=2$ nên $k$ không liên tục tại $x=1$.\n$h(x)=\\dfrac{x-1}{x}$ xác định và liên tục tại $x=1$ (mẫu khác $0$).\nKết luận: chọn C."
+        },
+        {
+            "id": 9405,
+            "type": "true_false",
+            "content": "Cho hàm số $f(x)=6$. Các khẳng định sau là đúng hay sai?",
+            "options": [],
+            "propositions": [
+                "Đồ thị của hàm số $f(x)$ là một đường thẳng vuông góc với trục $Oy$.",
+                "Đạo hàm của hàm số $f(x)$ bằng $6$."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "false"
+            },
+            "explanation": "1) Đồ thị là đường thẳng $y=6$ nằm ngang, vuông góc với trục $Oy$. Đúng.\n2) $f$ là hàm hằng nên $f'(x)=0$, không phải $6$. Sai.\nKết luận: 1 Đúng, 2 Sai."
+        },
+        {
+            "id": 9406,
+            "type": "multiple_choice",
+            "content": "Cho dãy số $(u_n)$ được xác định bởi công thức $u_n=(-1)^{n+1}\\cdot(-a)^{2n}$, với $a$ là hằng số. Tổng hai số hạng đầu tiên trong dãy là",
+            "options": [
+                "A. $-a^2+a^4$.",
+                "B. $1+a^2$.",
+                "C. $a^2-a^4$.",
+                "D. $-1+a^2$."
+            ],
+            "correctAnswer": "C",
+            "explanation": "$u_1=(-1)^2\\cdot(-a)^2=a^2$.\n$u_2=(-1)^3\\cdot(-a)^4=-a^4$.\nTổng hai số hạng đầu là $a^2-a^4$.\nKết luận: chọn C."
+        },
+        {
+            "id": 9407,
+            "type": "multiple_choice",
+            "content": "Cân nặng (tính theo kg) của 10 em bé sơ sinh ở một trạm y tế địa phương trong một tháng được thống kê như sau:<br>$3{,}2\\quad 3{,}2\\quad 2{,}9\\quad 2{,}9\\quad 2{,}9\\quad 3{,}1\\quad 3{,}4\\quad 3\\quad 3{,}1\\quad 3{,}5$.<br>Trung vị của mẫu số liệu trên là",
+            "options": [
+                "A. $2{,}9$.",
+                "B. $3{,}12$.",
+                "C. $3$.",
+                "D. $3{,}1$."
+            ],
+            "correctAnswer": "D",
+            "explanation": "Sắp xếp tăng dần: $2{,}9;\\ 2{,}9;\\ 2{,}9;\\ 3;\\ 3{,}1;\\ 3{,}1;\\ 3{,}2;\\ 3{,}2;\\ 3{,}4;\\ 3{,}5$.\nMẫu có 10 số liệu nên trung vị là trung bình của số thứ 5 và thứ 6: $\\dfrac{3{,}1+3{,}1}{2}=3{,}1$.\nKết luận: chọn D."
+        },
+        {
+            "id": 9408,
+            "type": "multiple_choice",
+            "content": "Cho dãy số $u_n=\\dfrac{1-2n}{2-3n}$. Khẳng định nào sau đây đúng?",
+            "options": [
+                "A. $\\lim\\limits_{n\\to\\infty}u_n=\\infty$.",
+                "B. $\\lim\\limits_{n\\to\\infty}u_n=\\dfrac{2}{3}$.",
+                "C. $\\lim\\limits_{n\\to\\infty}u_n=-\\infty$.",
+                "D. $\\lim\\limits_{n\\to\\infty}u_n=\\dfrac{1}{2}$."
+            ],
+            "correctAnswer": "B",
+            "explanation": "$\\lim\\limits_{n\\to\\infty}\\dfrac{1-2n}{2-3n}=\\dfrac{-2}{-3}=\\dfrac{2}{3}$.\nKết luận: chọn B."
+        },
+        {
+            "id": 9409,
+            "type": "multiple_choice",
+            "content": "Một hình chóp có đáy là một đa giác lồi $n$ cạnh. Hình chóp có số cạnh là:",
+            "options": [
+                "A. $n$ cạnh.",
+                "B. $3n$ cạnh.",
+                "C. $2n$ cạnh.",
+                "D. $n+1$ cạnh."
+            ],
+            "correctAnswer": "C",
+            "explanation": "Đáy có $n$ cạnh và có $n$ cạnh bên nối đỉnh với $n$ đỉnh của đáy.\nTổng số cạnh là $n+n=2n$.\nKết luận: chọn C."
+        },
+        {
+            "id": 9410,
+            "type": "multiple_choice",
+            "content": "Trong không gian với hệ tọa độ $Oxyz$, cho các điểm $A(1;1;0)$, $B(1;0;3)$. Phương trình mặt phẳng trung trực của đoạn thẳng $AB$ là",
+            "options": [
+                "A. $2x+y+3z-7=0$.",
+                "B. $2x+y+3z+7=0$.",
+                "C. $y-3z+4=0$.",
+                "D. $y-3z-4=0$."
+            ],
+            "correctAnswer": "C",
+            "explanation": "Trung điểm của $AB$ là $M\\left(1;\\dfrac{1}{2};\\dfrac{3}{2}\\right)$ và mặt phẳng trung trực có vectơ pháp tuyến $\\overrightarrow{AB}=(0;-1;3)$.\nPhương trình: $-(y-\\dfrac{1}{2})+3(z-\\dfrac{3}{2})=0$, tức $-y+3z-4=0$, hay $y-3z+4=0$.\nKết luận: chọn C."
+        },
+        {
+            "id": 9411,
+            "type": "drag_drop",
+            "content": "Mẫu số liệu dưới đây cho biết số lượng thư điện tử một công ty nhận được trong 50 ngày.<br><table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;margin:8px 0'><tr><th>Số lượng</th><th>[10;12)</th><th>[12;14)</th><th>[14;16)</th><th>[16;18)</th><th>[18;20)</th></tr><tr><td>Tần số</td><td>6</td><td>7</td><td>10</td><td>15</td><td>12</td></tr></table>Kéo ô vuông thích hợp thả vào vị trí tương ứng trong các câu sau:<br>1) Giá trị trung bình của mẫu số liệu trên là [1].<br>2) Độ lệch chuẩn của mẫu số liệu trên là [2].<br>(Các kết quả làm tròn đến hàng phần trăm)",
+            "options": [],
+            "choices": [
+                "15,80",
+                "2,62",
+                "15,0",
+                "6,88"
+            ],
+            "correctAnswer": [
+                "15,80",
+                "2,62"
+            ],
+            "explanation": "Giá trị đại diện các nhóm là $11;13;15;17;19$.\nTrung bình: $\\bar{x}=\\dfrac{11\\cdot6+13\\cdot7+15\\cdot10+17\\cdot15+19\\cdot12}{50}=\\dfrac{790}{50}=15{,}80$.\nPhương sai: $\\dfrac{11^2\\cdot6+13^2\\cdot7+15^2\\cdot10+17^2\\cdot15+19^2\\cdot12}{50}-15{,}8^2=256{,}52-249{,}64=6{,}88$.\nĐộ lệch chuẩn: $\\sqrt{6{,}88}\\approx2{,}62$.\nKết luận: [1] $15{,}80$, [2] $2{,}62$."
+        },
+        {
+            "id": 9412,
+            "type": "fill_blank",
+            "content": "Điền số nguyên thích hợp vào chỗ trống:<br>Biết rằng $S(t)$ là diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=3x+2$, trục hoành và các đường thẳng $x=-1$; $x=t$ với $t<-1$. Để $S(t)=4$ thì giá trị của $t=\\dfrac{a}{b}$ với $\\dfrac{a}{b}$ là phân số tối giản, $a,b\\in\\mathbb{Z},b>0$. Giá trị của biểu thức $3b-a$ là ___.",
+            "options": [],
+            "correctAnswer": "16",
+            "explanation": "Trên $[t;-1]$ với $t<-1$, $3x+2<0$ nên $S(t)=\\int_t^{-1}-(3x+2)\\,dx=\\dfrac{3}{2}t^2+2t+\\dfrac{1}{2}$.\n$S(t)=4$ cho $3t^2+4t-7=0$, tức $(3t+7)(t-1)=0$; vì $t<-1$ nên $t=-\\dfrac{7}{3}$.\nVậy $a=-7$, $b=3$ và $3b-a=9+7=16$.\nKết luận: điền $16$."
+        },
+        {
+            "id": 9413,
+            "type": "true_false",
+            "content": "Cho hàm số $y=(x-1)(x-2)$ có đồ thị là parabol $(P)$.<br>Các khẳng định sau là đúng hay sai?",
+            "options": [],
+            "propositions": [
+                "Parabol $(P)$ cắt trục hoành tại hai điểm phân biệt.",
+                "Đỉnh của parabol có tọa độ $(1;2)$ và parabol quay bề lõm lên trên.",
+                "Giá trị nhỏ nhất của hàm số bằng $-0{,}25$."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "false",
+                "2": "true"
+            },
+            "explanation": "$y=x^2-3x+2=\\left(x-\\dfrac{3}{2}\\right)^2-\\dfrac{1}{4}$.\n1) $y=0$ khi $x=1$ hoặc $x=2$: cắt trục hoành tại hai điểm phân biệt. Đúng.\n2) Đỉnh là $\\left(\\dfrac{3}{2};-\\dfrac{1}{4}\\right)$, không phải $(1;2)$ (dù bề lõm quay lên trên). Sai.\n3) Giá trị nhỏ nhất là $-\\dfrac{1}{4}=-0{,}25$. Đúng.\nKết luận: 1 Đúng, 2 Sai, 3 Đúng."
+        },
+        {
+            "id": 9414,
+            "type": "fill_blank",
+            "content": "Điền số nguyên thích hợp vào chỗ trống:<br>Cho đường hypebol $(H):\\dfrac{x^2}{81}-\\dfrac{y^2}{16}=1$. Biết hypebol $(H)$ có hai tiêu điểm $F_1(-c;0)$, $F_2(c;0)$, $c\\in\\mathbb{R}$, $c>0$. Khi đó giá trị của biểu thức $c^2$ là ___.",
+            "options": [],
+            "correctAnswer": "97",
+            "explanation": "Với hypebol $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1$ ta có $c^2=a^2+b^2$.\nỞ đây $a^2=81$, $b^2=16$ nên $c^2=81+16=97$.\nKết luận: điền $97$."
+        },
+        {
+            "id": 9415,
+            "type": "true_false",
+            "content": "Cho hàm số $f(x)=\\dfrac{1}{2}\\sin^2x+5\\sin x+4$.<br>Các khẳng định sau là đúng hay sai?",
+            "options": [],
+            "propositions": [
+                "Hàm số $f(x)$ tuần hoàn với chu kì $2\\pi$.",
+                "Hàm số $f(x)$ là hàm số lẻ.",
+                "Hàm số $f(x)$ đồng biến trên $(0,\\pi)$."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "false",
+                "2": "false"
+            },
+            "explanation": "1) $\\sin^2x$ tuần hoàn chu kì $\\pi$, $5\\sin x$ tuần hoàn chu kì $2\\pi$ nên $f$ tuần hoàn với chu kì $2\\pi$. Đúng.\n2) $f(-x)=\\dfrac{1}{2}\\sin^2x-5\\sin x+4\\ne -f(x)$ nên $f$ không phải hàm lẻ. Sai.\n3) $f'(x)=\\sin x\\cos x+5\\cos x=\\cos x(\\sin x+5)$ đổi dấu tại $x=\\dfrac{\\pi}{2}$ nên $f$ không đồng biến trên toàn bộ $(0,\\pi)$. Sai.\nKết luận: 1 Đúng, 2 Sai, 3 Sai."
+        },
+        {
+            "id": 9416,
+            "type": "fill_blank",
+            "content": "Điền số tự nhiên thích hợp vào chỗ trống:<br>Một số được gọi là số nguyên tố kết hợp nếu số đó biểu diễn được dưới dạng $pqr+1$, trong đó $p,q$ và $r$ là ba số nguyên tố khác nhau. Số nguyên tố kết hợp lớn nhất không vượt quá 433 là ___.",
+            "options": [],
+            "correctAnswer": "431",
+            "explanation": "Cần $pqr+1\\le433$, tức $pqr\\le432$, với $p,q,r$ là ba số nguyên tố khác nhau, và $pqr$ lớn nhất có thể.\nThử các tích lớn nhất không vượt quá $432$: $431$ là số nguyên tố (không phải tích ba số nguyên tố), $432=2^4\\cdot3^3$ không có dạng tích ba số nguyên tố khác nhau.\n$430=2\\cdot5\\cdot43$ là tích của ba số nguyên tố khác nhau nên số cần tìm là $430+1=431$.\nKết luận: điền $431$."
+        },
+        {
+            "id": 9417,
+            "type": "multiple_choice",
+            "content": "Hàm số $f(x)$ có đạo hàm là $3\\cos x-4\\sin^2\\dfrac{x}{2}$. Biết rằng $f(\\pi)=-\\pi$. Tính $f(5\\pi)$.",
+            "options": [
+                "A. $5\\pi$",
+                "B. $-5\\pi$",
+                "C. $-10\\pi$",
+                "D. $-9\\pi$"
+            ],
+            "correctAnswer": "D",
+            "explanation": "$f'(x)=3\\cos x-2(1-\\cos x)=5\\cos x-2$ nên $f(x)=5\\sin x-2x+C$.\n$f(\\pi)=-2\\pi+C=-\\pi$ cho $C=\\pi$.\n$f(5\\pi)=5\\sin5\\pi-10\\pi+\\pi=-9\\pi$.\nKết luận: chọn D."
+        },
+        {
+            "id": 9418,
+            "type": "drag_drop",
+            "content": "Kéo ô vuông thích hợp thả vào vị trí tương ứng trong các câu sau:<br>1) Diện tích xung quanh của mặt tròn xoay tạo thành khi quay đường thẳng $y=x$ xung quanh trục hoành với $-1\\le x\\le1$ là $S=$ [1] (đơn vị diện tích).<br>2) Thể tích của khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi các đường $y=x$, trục hoành, $x=-1$, $x=1$ xung quanh trục hoành là $V=$ [2] (đơn vị thể tích).",
+            "options": [],
+            "choices": [
+                "$\\dfrac{2\\pi}{3}$",
+                "1",
+                "$\\dfrac{2}{3}$",
+                "$2\\sqrt{2}\\pi$"
+            ],
+            "correctAnswer": [
+                "$2\\sqrt{2}\\pi$",
+                "$\\dfrac{2\\pi}{3}$"
+            ],
+            "explanation": "1) $S=2\\pi\\int_{-1}^{1}|x|\\sqrt{1+(y')^2}\\,dx=2\\pi\\sqrt{2}\\int_{-1}^{1}|x|\\,dx=2\\pi\\sqrt{2}\\cdot1=2\\sqrt{2}\\pi$.\n2) $V=\\pi\\int_{-1}^{1}x^2\\,dx=\\pi\\left[\\dfrac{x^3}{3}\\right]_{-1}^{1}=\\dfrac{2\\pi}{3}$.\nKết luận: [1] $2\\sqrt{2}\\pi$, [2] $\\dfrac{2\\pi}{3}$."
+        },
+        {
+            "id": 9419,
+            "type": "multiple_choice",
+            "content": "Một khay đá tạo được 6 viên đá, mỗi viên đá có dạng khối chóp cụt tứ giác đều có đáy lớn bằng 3 cm, đáy nhỏ bằng $1{,}5$ cm và chiều cao 3 cm. Hỏi cần ít nhất bao nhiêu khay đá như vậy để chứa được $2{,}1$ lít nước?",
+            "options": [
+                "A. 23 khay.",
+                "B. 22 khay.",
+                "C. 7 khay.",
+                "D. 8 khay."
+            ],
+            "correctAnswer": "A",
+            "explanation": "Diện tích hai đáy của một viên đá: $B=3^2=9$ cm$^2$, $b=1{,}5^2=2{,}25$ cm$^2$.\nThể tích một viên: $V=\\dfrac{3}{3}\\left(9+2{,}25+\\sqrt{9\\cdot2{,}25}\\right)=15{,}75$ cm$^3$; một khay 6 viên chứa $94{,}5$ cm$^3=0{,}0945$ lít.\n$\\dfrac{2{,}1}{0{,}0945}\\approx22{,}22$ nên cần ít nhất 23 khay.\nKết luận: chọn A."
+        },
+        {
+            "id": 9420,
+            "type": "fill_blank",
+            "content": "Điền số nguyên thích hợp vào chỗ trống<br>Cho hàm số $y=\\dfrac{x-m}{x+1}$ có đồ thị $(C)$. Gọi $T$ là tập hợp tất cả các giá trị nguyên của $m$ thuộc khoảng $(-2024;2025)$ để đường thẳng $d$ có phương trình $y=x-1$ cắt đồ thị $(C)$ tại hai điểm phân biệt có hoành độ $x_1,x_2$. Tổng tất cả các phần tử của $T$ là ___.",
+            "options": [],
+            "correctAnswer": "-2047274",
+            "explanation": "Phương trình hoành độ giao điểm: $\\dfrac{x-m}{x+1}=x-1$ ($x\\ne-1$), tức $x-m=x^2-1$, hay $x^2-x+m-1=0$.\nCần hai nghiệm phân biệt khác $-1$: $\\Delta=1-4(m-1)=5-4m>0$ và $1+1+m-1=m+1\\ne0$, tức $m<\\dfrac{5}{4}$ và $m\\ne-1$.\n$m$ nguyên trong $(-2024;2025)$ nên $m\\in\\{-2023;-2022;\\ldots;1\\}\\setminus\\{-1\\}$.\nTổng các phần tử: $\\sum_{m=-2023}^{1}m-(-1)=-2047275+1=-2047274$.\nKết luận: điền $-2047274$."
+        },
+        {
+            "id": 9421,
+            "type": "true_false",
+            "content": "Trong không gian $Oxyz$, cho tứ diện đều $ABCD$ có $A(1;2;3)$ và $A'(5;-2;-1)$ là hình chiếu vuông góc của $A$ trên mặt phẳng $(BCD)$. Gọi $G$ là điểm thỏa mãn điều kiện $\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}+\\overrightarrow{GD}=\\overrightarrow{0}$.<br>Các khẳng định sau là đúng hay sai?",
+            "options": [],
+            "propositions": [
+                "$A'$ là trọng tâm của tam giác $BCD$.",
+                "$GA=2GA'$.",
+                "$GB=GC=GD$."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "false",
+                "2": "true"
+            },
+            "explanation": "$G$ là trọng tâm của tứ diện đều $ABCD$.\n1) Hình chiếu của đỉnh $A$ của tứ diện đều lên mặt đối diện là trọng tâm của tam giác $BCD$, nên $A'$ là trọng tâm của $BCD$. Đúng.\n2) Trọng tâm $G$ nằm trên $AA'$ với $AG=\\dfrac{3}{4}AA'$ và $GA'=\\dfrac{1}{4}AA'$, nên $GA=3GA'$, không phải $2GA'$. Sai.\n3) Do tính đối xứng của tứ diện đều, $G$ cách đều $B,C,D$. Đúng.\nKết luận: 1 Đúng, 2 Sai, 3 Đúng."
+        },
+        {
+            "id": 9422,
+            "type": "true_false",
+            "content": "Một cơ sở sản xuất kệ sách và bàn làm việc. Mỗi kệ sách cần 5 giờ chế biến gỗ và 4 giờ hoàn thiện. Mỗi bàn làm việc cần 10 giờ chế biến gỗ và 3 giờ hoàn thiện. Công nhân của cơ sở sản xuất đủ để đáp ứng mỗi tháng có tối đa 600 giờ lao động để chế biến gỗ và 240 giờ lao động để hoàn thiện. Lợi nhuận của mỗi kệ sách là 400 nghìn đồng và mỗi bàn làm việc là 750 nghìn đồng.<br>Gọi $x$ là số kệ sách và $y$ là số bàn làm việc mà cửa hàng sản xuất được mỗi tháng.<br>Các khẳng định sau là đúng hay sai?",
+            "options": [],
+            "propositions": [
+                "Bất phương trình mô tả số giờ chế biến gỗ của hai loại sản phẩm là $5x+10y\\le600$.",
+                "Bất phương trình mô tả số giờ hoàn thiện của hai loại sản phẩm là $4x+3y\\ge240$.",
+                "Hệ bất phương trình mô tả số lượng kệ sách và bàn làm việc thỏa mãn yêu cầu bài toán là $\\begin{cases}x+2y\\le120\\\\4x+3y\\le240\\\\x\\ge0,\\ y\\ge0\\end{cases}$",
+                "Lợi nhuận tối đa mỗi tháng của hàng thu được là $45{,}6$ triệu đồng."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "false",
+                "2": "true",
+                "3": "true"
+            },
+            "explanation": "1) Số giờ chế biến gỗ là $5x+10y$, tối đa 600 giờ nên $5x+10y\\le600$. Đúng.\n2) Số giờ hoàn thiện là $4x+3y$ và tối đa 240 giờ nên phải là $4x+3y\\le240$, không phải $\\ge$. Sai.\n3) Chia bất phương trình thứ nhất cho 5 được $x+2y\\le120$; cùng với $4x+3y\\le240$, $x\\ge0$, $y\\ge0$ đúng là hệ cần tìm. Đúng.\n4) Lợi nhuận $F=0{,}4x+0{,}75y$ (triệu đồng) đạt lớn nhất tại một đỉnh của miền nghiệm: $(0;60)$ cho $45$; $(60;0)$ cho $24$; giao điểm $(24;48)$ cho $0{,}4\\cdot24+0{,}75\\cdot48=45{,}6$. Vậy lợi nhuận tối đa là $45{,}6$ triệu đồng. Đúng.\nKết luận: 1 Đúng, 2 Sai, 3 Đúng, 4 Đúng."
+        },
+        {
+            "id": 9423,
+            "type": "drag_drop",
+            "content": "Kéo ô vuông thích hợp thả vào vị trí tương ứng trong các câu sau:<br>Một hộp đựng 15 chiếc bút kích thước giống nhau, chỉ khác nhau về màu sắc. Trong đó có 5 chiếc bút màu xanh, 8 chiếc bút màu đen và 2 chiếc bút màu đỏ. Chọn ngẫu nhiên 4 chiếc bút trong hộp đó.<br>1) Xác suất để trong 4 chiếc bút lấy ra có đủ 3 màu là [1].<br>2) Xác suất để trong 4 chiếc bút lấy ra có ít nhất 2 chiếc bút cùng màu là [2].<br>(Các kết quả (nếu có) làm tròn đến hàng phần trăm)",
+            "options": [],
+            "choices": [
+                "1",
+                "0,65",
+                "0,35"
+            ],
+            "correctAnswer": [
+                "0,35",
+                "1"
+            ],
+            "explanation": "Tổng số cách chọn: $C_{15}^{4}=1365$.\n1) Đủ 3 màu nghĩa là một màu có 2 chiếc, hai màu còn lại mỗi màu 1 chiếc: $C_5^2\\cdot8\\cdot2+C_8^2\\cdot5\\cdot2+C_2^2\\cdot5\\cdot8=160+280+40=480$ cách. Xác suất bằng $\\dfrac{480}{1365}\\approx0{,}35$.\n2) Lấy 4 chiếc bút từ 3 màu thì theo nguyên lí Dirichlet luôn có ít nhất 2 chiếc cùng màu, nên xác suất bằng $1$.\nKết luận: [1] $0{,}35$, [2] $1$."
+        },
+        {
+            "id": 9424,
+            "type": "true_false",
+            "content": "Một công ty sản xuất một loại bút bi để bán ra thị trường. Ngày thứ nhất công ty sản xuất được 1000 cái. Trong 10 ngày sau đó, số lượng sản xuất được trong một ngày liên tục tăng lên. Ngày thứ hai sản xuất nhiều hơn ngày thứ nhất là $a_1=10$ cái. Ngày thứ ba sản xuất nhiều hơn ngày thứ hai $a_2$ cái. Tương tự, ngày thứ mười sản xuất nhiều hơn ngày thứ chín là $a_9$ cái. Biết dãy số $a_1,a_2,\\ldots,a_n$ lập thành một cấp số nhân với công bội $q=2$.<br>Các khẳng định sau là đúng hay sai?",
+            "options": [],
+            "propositions": [
+                "Số lượng bút bi sản xuất được sau 2 ngày đầu là 2010 cái.",
+                "Số lượng bút bi nhà máy sản xuất được ở ngày thứ 5 là 1160 cái.",
+                "Tổng số bút bi sau 10 ngày sản xuất của nhà máy là 15110 cái."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "false",
+                "2": "false"
+            },
+            "explanation": "$a_k=10\\cdot2^{k-1}$; số bút ngày thứ $k$ ($k\\ge2$) là $1000+a_1+\\ldots+a_{k-1}=1000+10\\left(2^{k-1}-1\\right)$.\n1) Ngày 1: 1000, ngày 2: 1010, tổng 2010 cái. Đúng.\n2) Ngày thứ 5: $1000+10(2^4-1)=1150$ cái, không phải 1160. Sai.\n3) Tổng 10 ngày: $1000+1010+1030+1070+1150+1310+1630+2270+3550+6110=20130$ cái, không phải 15110. Sai.\nKết luận: 1 Đúng, 2 Sai, 3 Sai."
+        },
+        {
+            "id": 9425,
+            "type": "fill_blank",
+            "content": "Điền số nguyên thích hợp vào chỗ trống:<br>Mật khẩu hợp lệ của một khóa cửa điện tử được yêu cầu thỏa mãn các tính chất sau:<br>• Mật khẩu theo thứ tự gồm 2 chữ cái viết hoa không dấu, 4 chữ số và 2 kí tự đặc biệt trong nhóm ba kí tự * # !;<br>• Các chữ số và chữ cái không trùng nhau, kí tự đặc biệt có thể trùng nhau;<br>• Không dùng chữ I và O để tránh nhầm với số 1 và số 0;<br>• Theo cách đọc từ trái sang phải, chữ số đầu tiên của mỗi mật khẩu khác 0.<br>Số mật khẩu hợp lệ thỏa mãn các yêu cầu trên là ___.",
+            "options": [],
+            "correctAnswer": "22534848",
+            "explanation": "Chữ cái: còn $26-2=24$ chữ, chọn 2 chữ khác nhau có thứ tự: $24\\cdot23=552$ cách.\nChữ số: chữ số đầu có 9 cách (khác 0), ba chữ số sau lần lượt $9,8,7$ cách: $9\\cdot9\\cdot8\\cdot7=4536$ cách.\nKí tự đặc biệt: mỗi vị trí 3 cách, được trùng nhau: $3^2=9$ cách.\nTổng số mật khẩu: $552\\cdot4536\\cdot9=22534848$.\nKết luận: điền $22534848$."
+        },
+        {
+            "id": 9426,
+            "type": "true_false",
+            "content": "Cho bất phương trình $\\log_5\\left(2^{2x}-3\\cdot2^x+3\\right)>0$ (1). Đặt $t=2^x$, $t>0$.<br>Các khẳng định sau là đúng hay sai?",
+            "options": [],
+            "propositions": [
+                "Bất phương trình (1) trở thành $\\log_5\\left(t^2-3t+3\\right)>0$ (2).",
+                "Bất phương trình (1) có nghiệm khi và chỉ khi bất phương trình (2) có nghiệm.",
+                "Tập nghiệm của bất phương trình (1) là $S=\\{x\\in\\mathbb{R}\\mid0<x<1\\}$."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "true",
+                "2": "false"
+            },
+            "explanation": "1) $2^{2x}=(2^x)^2=t^2$ nên (1) trở thành $\\log_5(t^2-3t+3)>0$. Đúng.\n2) Cả hai bất phương trình đều có nghiệm (chẳng hạn $x=-1$ thỏa mãn (1) và $t=\\dfrac{1}{2}$ thỏa mãn (2)), nên khẳng định hai chiều này đúng. Đúng.\n3) $\\log_5(t^2-3t+3)>0\\Leftrightarrow t^2-3t+3>1\\Leftrightarrow t<1$ hoặc $t>2$; với $t=2^x$ được $x<0$ hoặc $x>1$, không phải $0<x<1$. Sai.\nKết luận: 1 Đúng, 2 Đúng, 3 Sai."
+        },
+        {
+            "id": 9427,
+            "type": "multiple_choice",
+            "content": "Một cửa hàng tiện lợi có hai quầy thanh toán. Trong một ngày, cửa hàng thống kê lại được thông tin sau:<br>• Quầy 1 phục vụ 65% tổng số khách, trong đó 30% là khách hàng có thẻ thành viên.<br>• Quầy 2 phục vụ 35% tổng số khách, trong đó 55% là khách hàng có thẻ thành viên.<br>Chọn ngẫu nhiên một khách hàng đã thanh toán. Biết rằng khách hàng được chọn là khách hàng có thẻ thành viên. Xác suất người này đã thanh toán tại quầy 1 là",
+            "options": [
+                "A. $\\dfrac{26}{35}$.",
+                "B. $\\dfrac{9}{35}$.",
+                "C. $\\dfrac{77}{155}$.",
+                "D. $\\dfrac{78}{155}$."
+            ],
+            "correctAnswer": "D",
+            "explanation": "Xác suất khách có thẻ và thanh toán tại quầy 1: $0{,}65\\cdot0{,}30=0{,}195$.\nXác suất khách có thẻ: $0{,}65\\cdot0{,}30+0{,}35\\cdot0{,}55=0{,}195+0{,}1925=0{,}3875$.\nXác suất cần tìm: $\\dfrac{0{,}195}{0{,}3875}=\\dfrac{78}{155}$.\nKết luận: chọn D."
+        },
+        {
+            "id": 9428,
+            "type": "true_false",
+            "content": "Một giải đấu đua xe chạy trên đường đua khép kín với chu vi là 3 km. Biết rằng, các xe đua đứng ngay trước vạch xuất phát và sau khi có hiệu lệnh bắt đầu, các xe cùng nhau vượt qua vạch xuất phát. Tại thời điểm $t_0$ (phút) khi xe A vượt qua vạch xuất phát lần thứ 3 thì thấy xe B đã qua vạch xuất phát lần thứ 3 và chạy trước xe A khoảng cách 500 m. Vận tốc trung bình của xe đua được tính bởi công thức $v=\\dfrac{S}{t}$ với $v$ là vận tốc trung bình, $S$ là quãng đường di chuyển, $t$ là thời gian xe di chuyển.<br>Các khẳng định sau là đúng hay sai?",
+            "options": [],
+            "propositions": [
+                "Tổng quãng đường xe B đã chạy được từ khi xuất phát đến thời điểm $t_0$ là $9{,}5$ km.",
+                "Tỉ lệ vận tốc của xe B so với xe A là $\\dfrac{13}{12}$.",
+                "Để xe A đuổi kịp xe B trước khi vượt qua vạch xuất phát lần thứ 5 thì sau thời điểm $t_0$, xe A cần tăng tốc độ trung bình lên ít nhất $\\dfrac{13}{11}$ lần so với ban đầu."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "false",
+                "2": "false"
+            },
+            "explanation": "Đến lần qua vạch thứ 3, xe A đã chạy $3\\cdot3=9$ km.\n1) Xe B chạy trước A $0{,}5$ km nên đã chạy $9+0{,}5=9{,}5$ km. Đúng.\n2) Trong cùng thời gian $t_0$, tỉ lệ vận tốc bằng tỉ lệ quãng đường: $\\dfrac{v_B}{v_A}=\\dfrac{9{,}5}{9}=\\dfrac{19}{18}\\ne\\dfrac{13}{12}$. Sai.\n3) Từ $t_0$, xe A còn $6$ km nữa thì qua vạch lần thứ 5. Nếu A tăng tốc lên $k$ lần và B giữ nguyên tốc độ, A đuổi kịp B đúng lúc qua vạch lần thứ 5 khi $6=0{,}5+\\dfrac{19}{3k}$, tức $k=\\dfrac{38}{33}\\approx1{,}15<\\dfrac{13}{11}$. Vậy chỉ cần tăng hơn $\\dfrac{38}{33}$ lần là đủ, không cần tới $\\dfrac{13}{11}$ lần. Sai.\nKết luận: 1 Đúng, 2 Sai, 3 Sai."
+        },
+        {
+            "id": 9429,
+            "type": "fill_blank",
+            "content": "Điền số nguyên thích hợp vào ô trống.<br>Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$ và $SO=15$. Biết rằng tồn tại duy nhất điểm $I$ thỏa mãn $\\overrightarrow{IS}+\\overrightarrow{IA}+\\overrightarrow{IB}+\\overrightarrow{IC}+\\overrightarrow{ID}=\\overrightarrow{0}$. Giá trị của biểu thức $Q=\\overrightarrow{IS}\\cdot\\overrightarrow{SO}$ bằng ___.",
+            "options": [],
+            "correctAnswer": "-180",
+            "explanation": "Vì $O$ là trung điểm của $AC$ và $BD$ nên $\\overrightarrow{IA}+\\overrightarrow{IC}=2\\overrightarrow{IO}$ và $\\overrightarrow{IB}+\\overrightarrow{ID}=2\\overrightarrow{IO}$.\nĐiều kiện cho $\\overrightarrow{IS}+4\\overrightarrow{IO}=\\overrightarrow{0}$, suy ra $I$ nằm trên đoạn $SO$ với $\\overrightarrow{IS}=\\dfrac{4}{5}\\overrightarrow{OS}$.\nDo đó $Q=\\overrightarrow{IS}\\cdot\\overrightarrow{SO}=\\dfrac{4}{5}\\overrightarrow{OS}\\cdot\\overrightarrow{SO}=-\\dfrac{4}{5}SO^2=-\\dfrac{4}{5}\\cdot225=-180$.\nKết luận: điền $-180$."
+        },
+        {
+            "id": 9430,
+            "type": "drag_drop",
+            "content": "Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành lời giải đúng của bài toán sau:<br>Đề bài: Cho hình nón có chiều cao $h$ và bán kính đáy $R$. Tìm diện tích lớn nhất của thiết diện khi cắt hình nón bởi một mặt phẳng đi qua đỉnh của hình nón.<br>Lời giải tóm tắt: Giả sử hình nón có đỉnh $S$, đường tròn đáy tâm $O$ bán kính $R$, chiều cao $SO=h$. Thiết diện khi cắt hình nón bởi một mặt phẳng đi qua đỉnh của nó luôn có dạng tam giác cân $SAB$, với $A,B$ là hai điểm nằm trên đường tròn đáy. Gọi $H$ là trung điểm của $AB$ và đặt $AH=x$, $0\\le x\\le R$.<br>Ta tính được $HO=$ [1] và $SH=\\sqrt{h^2+R^2-x^2}$.<br>Từ đó diện tích thiết diện $S=x\\sqrt{h^2+R^2-x^2}$. Ta đặt $t=x^2$, $0\\le t\\le R^2$ thì $y=S^2=t\\left(h^2+R^2-t\\right)$.<br>Sử dụng đạo hàm để khảo sát hàm số $y$ theo $t$ ta đi tới kết quả có hai trường hợp:<br>Nếu $h\\le R$ thì $S_{max}=$ [2];<br>Nếu $h>R$ thì $S_{max}=$ [3].",
+            "options": [],
+            "choices": [
+                "$h^2+R^2$",
+                "$\\sqrt{h^2+R^2}$",
+                "$\\sqrt{R^2-x^2}$",
+                "$\\dfrac{1}{2}\\left(h^2+R^2\\right)$",
+                "$Rh$"
+            ],
+            "correctAnswer": [
+                "$\\sqrt{R^2-x^2}$",
+                "$\\dfrac{1}{2}\\left(h^2+R^2\\right)$",
+                "$Rh$"
+            ],
+            "explanation": "1) Tam giác $OHA$ vuông tại $H$ nên $HO=\\sqrt{OA^2-AH^2}=\\sqrt{R^2-x^2}$.\n$y=t(h^2+R^2-t)$ là parabol theo $t$ đạt đỉnh tại $t=\\dfrac{h^2+R^2}{2}$.\n2) Nếu $h\\le R$ thì $\\dfrac{h^2+R^2}{2}\\le R^2$ nên giá trị lớn nhất đạt tại đỉnh: $S_{max}=\\dfrac{h^2+R^2}{2}$.\n3) Nếu $h>R$ thì $y$ đồng biến trên $[0;R^2]$ nên giá trị lớn nhất đạt tại $t=R^2$: $S_{max}=R\\sqrt{h^2}=Rh$.\nKết luận: [1] $\\sqrt{R^2-x^2}$, [2] $\\dfrac{1}{2}\\left(h^2+R^2\\right)$, [3] $Rh$."
+        },
+        {
+            "id": 9431,
+            "type": "true_false",
+            "content": "Cho dãy số $(u_n)$ xác định bởi $\\begin{cases}u_1=2\\\\u_{n+1}=3u_n-5,\\ \\forall n\\ge1\\end{cases}$<br>Xét tính đúng/sai của các phát biểu sau:",
+            "options": [],
+            "propositions": [
+                "1) Dãy $(u_n)$ là một cấp số cộng.",
+                "2) Đặt $v_n=u_n+\\alpha$. Dãy số $(v_n)$ là một cấp số nhân khi và chỉ khi $\\alpha=\\dfrac{5}{2}$.",
+                "3) Công thức số hạng tổng quát của $(u_n)$ là $\\dfrac{-3^{n-1}+5}{2}$."
+            ],
+            "correctAnswer": {
+                "0": "false",
+                "1": "false",
+                "2": "true"
+            },
+            "explanation": "$u_1=2$, $u_2=1$, $u_3=-2$, $u_4=-11$.\n1) Các hiệu $u_2-u_1=-1$, $u_3-u_2=-3$ khác nhau nên $(u_n)$ không phải cấp số cộng. Sai.\n2) $v_{n+1}=3u_n-5+\\alpha=3v_n-2\\alpha-5$; $(v_n)$ là cấp số nhân khi $-2\\alpha-5=0$, tức $\\alpha=-\\dfrac{5}{2}$, không phải $\\dfrac{5}{2}$. Sai.\n3) Với $\\alpha=-\\dfrac{5}{2}$, $v_n=u_n-\\dfrac{5}{2}$ là cấp số nhân công bội 3, $v_1=-\\dfrac{1}{2}$ nên $u_n=\\dfrac{5}{2}-\\dfrac{1}{2}\\cdot3^{n-1}=\\dfrac{-3^{n-1}+5}{2}$. Đúng.\nKết luận: 1 Sai, 2 Sai, 3 Đúng."
+        },
+        {
+            "id": 9432,
+            "type": "drag_drop",
+            "content": "Sử dụng công thức nhị thức Newton $(a+b)^n=\\sum\\limits_{k=0}^{n}C_n^k a^{n-k}b^k$, xét khai triển $\\left(x-\\dfrac{2}{x^2}\\right)^{12}$.<br>Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:<br>1) Số các số hạng trong khai triển chứa lũy thừa cơ số $x$ với số mũ không âm bằng [1].<br>2) Tổng hệ số của các số hạng trong khai triển bằng [2].<br>3) Số hạng không phụ thuộc vào $x$ trong khai triển bằng [3].",
+            "options": [],
+            "choices": [
+                "1",
+                "4096",
+                "5",
+                "4",
+                "7920"
+            ],
+            "correctAnswer": [
+                "5",
+                "1",
+                "7920"
+            ],
+            "explanation": "Số hạng tổng quát: $C_{12}^{k}x^{12-k}\\left(-\\dfrac{2}{x^2}\\right)^k=C_{12}^{k}(-2)^k x^{12-3k}$ với $0\\le k\\le12$.\n1) Số mũ không âm khi $12-3k\\ge0$, tức $k\\le4$: có 5 số hạng ($k=0,1,2,3,4$).\n2) Tổng hệ số bằng giá trị khai triển tại $x=1$: $(1-2)^{12}=1$.\n3) Số hạng không phụ thuộc $x$ ứng với $12-3k=0$, tức $k=4$: $C_{12}^{4}(-2)^4=495\\cdot16=7920$.\nKết luận: [1] $5$, [2] $1$, [3] $7920$."
+        },
+        {
+            "id": 9433,
+            "type": "multiple_choice",
+            "content": "Với mỗi số nguyên dương $n$, đặt $u_n=\\left(1+\\dfrac{1}{3}\\right)\\cdot\\left(1+\\dfrac{1}{3^2}\\right)\\cdot\\ldots\\cdot\\left(1+\\dfrac{1}{3^n}\\right)$.<br>Trong các khẳng định sau, có bao nhiêu khẳng định đúng?<br>(I) Tồn tại vô số số nguyên dương $n$ sao cho $u_n>1{,}53$.<br>(II) $\\ln u_n=\\ln\\left(1+\\dfrac{1}{3}\\right)+\\ln\\left(1+\\dfrac{1}{3^2}\\right)+\\ldots+\\ln\\left(1+\\dfrac{1}{3^n}\\right)$.<br>(III) Tồn tại số nguyên dương $k$ sao cho $\\ln\\left(1+\\dfrac{1}{3^k}\\right)\\ge\\dfrac{1}{3^k}$.<br>(IV) Tồn tại số nguyên dương $n$ sao cho $u_n>1{,}65$.",
+            "options": [
+                "A. 4.",
+                "B. 3.",
+                "C. 1.",
+                "D. 2."
+            ],
+            "correctAnswer": "D",
+            "explanation": "(I) Dãy $(u_n)$ tăng và $u_3=\\dfrac{4}{3}\\cdot\\dfrac{10}{9}\\cdot\\dfrac{28}{27}\\approx1{,}54>1{,}53$ nên mọi $n\\ge3$ đều thỏa mãn: có vô số $n$. Đúng.\n(II) Logarit của tích bằng tổng các logarit. Đúng.\n(III) Với $x>0$, $\\ln(1+x)<x$ nên $\\ln\\left(1+\\dfrac{1}{3^k}\\right)<\\dfrac{1}{3^k}$ với mọi $k$. Sai.\n(IV) $\\ln u_n=\\sum_{k=1}^{n}\\ln\\left(1+\\dfrac{1}{3^k}\\right)<\\sum_{k=1}^{n}\\dfrac{1}{3^k}<\\dfrac{1}{2}$ nên $u_n<e^{1/2}\\approx1{,}649<1{,}65$ với mọi $n$. Sai.\nCó 2 khẳng định đúng. Kết luận: chọn D."
+        },
+        {
+            "id": 9434,
+            "type": "fill_blank",
+            "content": "Điền số nguyên thích hợp vào ô trống.<br>Cho khối cầu $(S)$ có bán kính là 8 dm. Để làm một chiếc lu đựng nước, người ta cắt bỏ khối cầu $(S)$ bởi hai mặt phẳng song song và cùng vuông góc với một đường kính của $(S)$, đồng thời hai mặt phẳng này cùng cách tâm của $(S)$ một khoảng 4 dm. Chiếc lu chứa được nhiều nhất khoảng ___ lít nước (kết quả làm tròn đến hàng đơn vị).<br><img src='file/vlcma-toan07-cau34.png' class='mt-4 mb-4 w-full max-w-sm mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+            "options": [],
+            "correctAnswer": "1474",
+            "explanation": "Đặt trục $Ox$ dọc theo đường kính vuông góc với hai mặt phẳng cắt, gốc tại tâm cầu; phần lu ứng với $-4\\le x\\le4$ và thiết diện tại $x$ là hình tròn bán kính $\\sqrt{64-x^2}$.\nThể tích: $V=\\pi\\int_{-4}^{4}\\left(64-x^2\\right)dx=\\pi\\left[64x-\\dfrac{x^3}{3}\\right]_{-4}^{4}=\\dfrac{1408\\pi}{3}\\approx1474{,}45$ dm$^3$.\nVì $1$ dm$^3=1$ lít, chiếc lu chứa được khoảng $1474$ lít nước.\nKết luận: điền $1474$."
+        },
+        {
+            "id": 9435,
+            "type": "multiple_choice",
+            "content": "Cho hàm số $y=f(x)$ có đạo hàm $f'(x)=2x^2+8x-4$, $\\forall x\\in\\mathbb{R}$. Có bao nhiêu giá trị nguyên của tham số $m$ thuộc $(-2025;2025)$ để hàm số $h(x)=f(x)-(3m+4)x+5$ đồng biến trên khoảng $(-5;5)$?",
+            "options": [
+                "A. 1997.",
+                "B. 1998.",
+                "C. 2020.",
+                "D. 2019."
+            ],
+            "correctAnswer": "D",
+            "explanation": "$h'(x)=2x^2+8x-4-(3m+4)=2x^2+8x-8-3m$.\n$h$ đồng biến trên $(-5;5)$ khi $h'(x)\\ge0$ trên khoảng này; $h'$ là parabol đạt giá trị nhỏ nhất tại $x=-2$ với $h'(-2)=-16-3m$.\nCần $-16-3m\\ge0$, tức $m\\le-\\dfrac{16}{3}$; $m$ nguyên nên $m\\le-6$.\nKết hợp $m\\in(-2025;2025)$ được $m\\in\\{-2024;\\ldots;-6\\}$, gồm $2019$ giá trị.\nKết luận: chọn D."
+        },
+        {
+            "id": 9436,
+            "type": "fill_blank",
+            "content": "Điền số thập phân thích hợp vào ô trống và dùng dấu phẩy phân cách giữa phần nguyên và phần thập phân.<br>Cho hình chóp tam giác $S.ABC$. Trên ba trung tuyến $SM,SN,SP$ của ba mặt bên $(SBC)$, $(SAC)$, $(SAB)$ lấy ba điểm $D,E,F$ sao cho $\\dfrac{SD}{SM}=\\dfrac{1}{2}$, $\\dfrac{SE}{SN}=\\dfrac{2}{3}$, $\\dfrac{SF}{SP}=\\dfrac{3}{5}$. Mặt phẳng $(DEF)$ chia hình chóp thành hai phần, có tỉ lệ thể tích phần lớn : phần nhỏ bằng ___. (Làm tròn kết quả đến hàng phần trăm).<br>Biết nếu trên ba cạnh bên $SA,SB,SC$ của hình chóp $S.ABC$ lần lượt lấy ba điểm $A',B',C'$ thì tỉ lệ thể tích được tính bởi $\\dfrac{V_{S.A'B'C'}}{V_{S.ABC}}=\\dfrac{SA'}{SA}\\cdot\\dfrac{SB'}{SB}\\cdot\\dfrac{SC'}{SC}$.",
+            "options": [],
+            "correctAnswer": "3,63",
+            "explanation": "Đặt $S$ làm gốc, gọi vectơ vị trí của $A,B,C$ là $\\vec{a},\\vec{b},\\vec{c}$; khi đó $D=\\dfrac{\\vec{b}+\\vec{c}}{4}$, $E=\\dfrac{\\vec{c}+\\vec{a}}{3}$, $F=\\dfrac{3(\\vec{a}+\\vec{b})}{10}$.\nMặt phẳng $(DEF)$ cắt $SA,SB,SC$ lần lượt tại $A',B',C'$ với $\\dfrac{SA'}{SA}=\\dfrac{6}{7}$, $\\dfrac{SB'}{SB}=\\dfrac{6}{13}$, $\\dfrac{SC'}{SC}=\\dfrac{6}{11}$ (kiểm tra được $D$ nằm trên $B'C'$, $E$ nằm trên $C'A'$, $F$ nằm trên $A'B'$).\nPhần nhỏ là tứ diện $S.A'B'C'$ có thể tích bằng $\\dfrac{6}{7}\\cdot\\dfrac{6}{13}\\cdot\\dfrac{6}{11}=\\dfrac{216}{1001}$ thể tích hình chóp.\nTỉ lệ phần lớn : phần nhỏ $=\\dfrac{1-\\dfrac{216}{1001}}{\\dfrac{216}{1001}}=\\dfrac{785}{216}\\approx3{,}63$.\nKết luận: điền $3{,}63$."
+        },
+        {
+            "id": 9437,
+            "type": "multiple_choice",
+            "content": "Trong không gian $Oxyz$, cho điểm $M(1;1;2)$. Có bao nhiêu mặt phẳng $(P)$ đi qua $M$ và cắt các trục $Ox,Oy,Oz$ lần lượt tại các điểm $A,B,C$ khác gốc tọa độ $O$ sao cho $OA=OB=OC$?",
+            "options": [
+                "A. 8.",
+                "B. 1.",
+                "C. 4.",
+                "D. 3."
+            ],
+            "correctAnswer": "D",
+            "explanation": "Đặt $A(a;0;0)$, $B(0;b;0)$, $C(0;0;c)$ với $|a|=|b|=|c|=t>0$; phương trình $(P)$: $\\dfrac{x}{a}+\\dfrac{y}{b}+\\dfrac{z}{c}=1$.\n$M\\in(P)$ cho $\\dfrac{1}{a}+\\dfrac{1}{b}+\\dfrac{2}{c}=1$; viết $a=s_1t$, $b=s_2t$, $c=s_3t$ với $s_i=\\pm1$ thì $t=s_1+s_2+2s_3$.\nCần $t>0$: chỉ các bộ dấu $(1,1,1)$, $(1,-1,1)$, $(-1,1,1)$ thỏa mãn (cho $t=4,2,2$).\nVậy có 3 mặt phẳng. Kết luận: chọn D."
+        },
+        {
+            "id": 9438,
+            "type": "fill_blank",
+            "content": "Điền số thập phân thích hợp vào ô trống và dùng dấu phẩy phân cách giữa phần nguyên và phần thập phân.<br><img src='file/vlcma-toan07-cau38.png' class='mt-4 mb-4 w-full max-w-sm mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Trong rạp chiếu phim, màn hình $BC=3$ mét được đặt cách mặt đất một khoảng $CD=1{,}5$ mét như hình vẽ. Để người xem tại điểm $A$ có thể nhìn được màn hình ở góc lớn nhất thì độ dài $AD$ bằng ___ mét (làm tròn kết quả đến hàng phần mười).",
+            "options": [],
+            "correctAnswer": "2,6",
+            "explanation": "Đặt $AD=x>0$; góc nhìn màn hình là $\\widehat{BAC}=\\widehat{BAD}-\\widehat{CAD}$ với $\\tan\\widehat{BAD}=\\dfrac{4{,}5}{x}$, $\\tan\\widehat{CAD}=\\dfrac{1{,}5}{x}$.\n$\\tan\\widehat{BAC}=\\dfrac{\\dfrac{4{,}5}{x}-\\dfrac{1{,}5}{x}}{1+\\dfrac{4{,}5\\cdot1{,}5}{x^2}}=\\dfrac{3x}{x^2+6{,}75}$.\nGóc nhìn lớn nhất khi $\\tan\\widehat{BAC}$ lớn nhất, tức $x^2+6{,}75$ nhỏ nhất so với $x$: theo AM-GM, $\\dfrac{3x}{x^2+6{,}75}\\le\\dfrac{3}{2\\sqrt{6{,}75}}$, dấu bằng khi $x=\\sqrt{6{,}75}\\approx2{,}6$.\nKết luận: điền $2{,}6$."
+        },
+        {
+            "id": 9439,
+            "type": "multiple_choice",
+            "content": "Biết rằng một số tự nhiên $n$ có tận cùng là 3 thì $n^{20}$ có hai chữ số tận cùng là 01. Số dư của phép chia $P=3033^{2025}$ cho 50 là",
+            "options": [
+                "A. 93.",
+                "B. 32.",
+                "C. 1.",
+                "D. 43."
+            ],
+            "correctAnswer": "D",
+            "explanation": "$3033$ có tận cùng là 3 nên $3033^{20}$ có hai chữ số tận cùng là 01, tức $3033^{20}\\equiv1\\pmod{50}$.\n$2025=20\\cdot101+5$ nên $P\\equiv3033^5\\equiv33^5\\pmod{50}$.\n$33^2=1089\\equiv39$, $33^4\\equiv39^2=1521\\equiv21$, $33^5\\equiv21\\cdot33=693\\equiv43\\pmod{50}$.\nKết luận: chọn D."
+        },
+        {
+            "id": 9440,
+            "type": "true_false",
+            "content": "Có ba chiếc hộp đựng bút màu.<br>Hộp 1: Có 20 cây bút chì màu đỏ và 5 cây bút chì màu xanh.<br>Hộp 2: Có 15 cây bút chì màu đỏ và 10 cây bút chì màu xanh.<br>Hộp 3: Có 10 cây bút chì màu đỏ và 15 cây bút chì màu xanh.<br>Bạn Thanh chọn ngẫu nhiên một hộp, từ hộp đó lấy ra ngẫu nhiên một cây bút chì.<br>Xét tính đúng sai của các phát biểu sau:",
+            "options": [],
+            "propositions": [
+                "1) Xác suất để bạn Thanh chọn hộp 3 là $\\dfrac{1}{3}$.",
+                "2) Xác suất để cây bút chì bạn Thanh lấy ra có màu đỏ là $\\dfrac{3}{5}$.",
+                "3) Giả sử cây bút chì bạn Thanh lấy ra có màu đỏ. Xác suất để cây bút chì đó thuộc hộp 3 là $\\dfrac{4}{9}$."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "true",
+                "2": "false"
+            },
+            "explanation": "1) Chọn ngẫu nhiên một trong ba hộp nên xác suất chọn hộp 3 là $\\dfrac{1}{3}$. Đúng.\n2) Xác suất lấy được bút đỏ: $\\dfrac{1}{3}\\left(\\dfrac{20}{25}+\\dfrac{15}{25}+\\dfrac{10}{25}\\right)=\\dfrac{1}{3}\\cdot\\dfrac{45}{25}=\\dfrac{3}{5}$. Đúng.\n3) Theo công thức Bayes: $\\dfrac{\\dfrac{1}{3}\\cdot\\dfrac{10}{25}}{\\dfrac{3}{5}}=\\dfrac{2}{9}\\ne\\dfrac{4}{9}$. Sai.\nKết luận: 1 Đúng, 2 Đúng, 3 Sai."
+        },
+    ],
+    tsa_toan_08: [
+        {
+            "id": 9501,
+            "type": "fill_blank",
+            "content": "Điền số nguyên thích hợp vào ô trống.<br>Cho $f(x),g(x)$ là hai hàm số liên tục trên $\\mathbb{R}$ và thỏa mãn $\\int\\limits_1^5 f(x)dx=9$; $\\int\\limits_1^5 g(x)dx=5$. Giá trị của tích phân $\\int\\limits_1^5 [g(x)-f(x)]dx$ là ___.",
+            "options": [],
+            "correctAnswer": "-4",
+            "explanation": "$\\int\\limits_1^5 [g(x)-f(x)]dx=\\int\\limits_1^5 g(x)dx-\\int\\limits_1^5 f(x)dx$.\nThay số: $5-9=-4$.\nKết luận: điền $-4$."
+        },
+        {
+            "id": 9502,
+            "type": "multiple_choice",
+            "content": "Số lượng bệnh nhân đến khám tại một bệnh viện mỗi ngày trong 30 ngày được thống kê lại trong bảng sau:<br><table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;margin:8px 0'><tr><th>Số lượng bệnh nhân</th><th>700</th><th>800</th><th>900</th><th>1000</th><th>1100</th><th>1300</th><th>1500</th><th>2000</th><th>Tổng</th></tr><tr><td>Số ngày</td><td>2</td><td>3</td><td>8</td><td>7</td><td>3</td><td>3</td><td>2</td><td>2</td><td>30</td></tr></table>Mốt của mẫu số liệu trên là",
+            "options": [
+                "A. 2000.",
+                "B. 1000.",
+                "C. 1073.",
+                "D. 900."
+            ],
+            "correctAnswer": "D",
+            "explanation": "Mốt là giá trị xuất hiện nhiều nhất, tức có số ngày lớn nhất.\nSố ngày lớn nhất là $8$, ứng với $900$ bệnh nhân.\nKết luận: chọn D."
+        },
+        {
+            "id": 9503,
+            "type": "fill_blank",
+            "content": "Điền số nguyên dương thích hợp vào ô trống.<br>Cho $a,b,c$ là số thực dương và $a\\ne 1$. Biết rằng $\\log_a b=4$, $\\log_a c=2$. Giá trị của biểu thức $\\log_c b$ là ___.",
+            "options": [],
+            "correctAnswer": "2",
+            "explanation": "Theo công thức đổi cơ số: $\\log_c b=\\dfrac{\\log_a b}{\\log_a c}$.\nThay số: $\\log_c b=\\dfrac{4}{2}=2$.\nKết luận: điền $2$."
+        },
+        {
+            "id": 9504,
+            "type": "true_false",
+            "content": "Cho hàm số $y=f(x)$ liên tục trên $\\mathbb{R}$ và có bảng biến thiên như sau:<br><img src='file/vlcma-toan08-cau04.png' class='mt-4 mb-4 w-full max-w-sm mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các phát biểu sau:",
+            "options": [],
+            "propositions": [
+                "1) Hàm số $y=f(x)$ có hai điểm cực đại.",
+                "2) Giá trị cực đại của hàm số $y=f(x)$ bằng 2."
+            ],
+            "correctAnswer": {
+                "0": "false",
+                "1": "false"
+            },
+            "explanation": "1) Từ bảng biến thiên, $y'$ đổi dấu từ $+$ sang $-$ tại $x=0$ nên hàm số có một điểm cực đại là $x=0$; tại $x=2$ là điểm cực tiểu. Sai.\n2) Giá trị cực đại là $y(0)=1$, không phải $2$. Sai.\nKết luận: 1 Sai, 2 Sai."
+        },
+        {
+            "id": 9505,
+            "type": "multiple_choice",
+            "content": "Cho hàm số $f(x)$ liên tục trên đoạn $[2;5]$. Biết $\\int\\limits_3^5 f(x)dx=7$, $\\int\\limits_2^3 f(x)dx=-5$. Giá trị của tích phân $\\int\\limits_2^5 f(x)dx$ là",
+            "options": [
+                "A. 12.",
+                "B. $-12$.",
+                "C. $-2$.",
+                "D. 2."
+            ],
+            "correctAnswer": "D",
+            "explanation": "$\\int\\limits_2^5 f(x)dx=\\int\\limits_2^3 f(x)dx+\\int\\limits_3^5 f(x)dx$.\nThay số: $-5+7=2$.\nKết luận: chọn D."
+        },
+        {
+            "id": 9506,
+            "type": "fill_blank",
+            "content": "Cho $F(x)=x^4+2x-e^x+1$ là một nguyên hàm của hàm số $f(x)$. Giá trị $f(0)$ bằng ___.",
+            "options": [],
+            "correctAnswer": "1",
+            "explanation": "$f(x)=F'(x)=4x^3+2-e^x$.\nDo đó $f(0)=0+2-e^0=1$.\nKết luận: điền $1$."
+        },
+        {
+            "id": 9507,
+            "type": "true_false",
+            "content": "Cho tam giác $ABC$ có $AB=4$ mét, $\\widehat{B}=70^\\circ$ và $\\widehat{C}=30^\\circ$.<br>Xét tính đúng/sai của các phát biểu sau:",
+            "options": [],
+            "propositions": [
+                "1) $\\dfrac{BC}{\\sin A}=\\dfrac{AB}{\\sin C}$.",
+                "2) Độ dài cạnh $BC$ (làm tròn đến hàng phần chục) là $7,8$ mét."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "false"
+            },
+            "explanation": "1) Đây là định lí sin trong tam giác $ABC$. Đúng.\n2) $\\widehat{A}=180^\\circ-70^\\circ-30^\\circ=80^\\circ$ nên $BC=\\dfrac{AB\\cdot\\sin A}{\\sin C}=\\dfrac{4\\sin 80^\\circ}{\\sin 30^\\circ}=8\\sin 80^\\circ\\approx 7,88$ mét, làm tròn đến hàng phần chục được $7,9$ mét, không phải $7,8$ mét. Sai.\nKết luận: 1 Đúng, 2 Sai."
+        },
+        {
+            "id": 9508,
+            "type": "multiple_choice",
+            "content": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $O$ là giao điểm của $AC$ và $BD$, $M$ là trung điểm của cạnh $SA$. Mệnh đề nào sau đây là đúng?",
+            "options": [
+                "A. $OM\\parallel (SBC)$.",
+                "B. $OM\\parallel (SAB)$.",
+                "C. $OM\\parallel (SAD)$.",
+                "D. $OM\\parallel (SAC)$."
+            ],
+            "correctAnswer": "A",
+            "explanation": "$O$ là trung điểm của $AC$ và $M$ là trung điểm của $SA$ nên $OM$ là đường trung bình của tam giác $SAC$, do đó $OM\\parallel SC$.\n$SC\\subset (SBC)$ và $OM\\not\\subset (SBC)$ nên $OM\\parallel (SBC)$.\nKết luận: chọn A."
+        },
+        {
+            "id": 9509,
+            "type": "fill_blank",
+            "content": "Điền số nguyên dương thích hợp vào ô trống.<br>Trong không gian $Oxyz$, cho ba điểm $A(1;-1;3)$, $B(4;-4;6)$ và $C(7;-1;9)$. Gọi $G(a;b;c)$ là điểm thỏa mãn $\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\overrightarrow{0}$. Giá trị của $a^2+b^2+c^2$ bằng ___.",
+            "options": [],
+            "correctAnswer": "56",
+            "explanation": "Điều kiện $\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\overrightarrow{0}$ cho thấy $G$ là trọng tâm của tam giác $ABC$.\n$G\\left(\\dfrac{1+4+7}{3};\\dfrac{-1-4-1}{3};\\dfrac{3+6+9}{3}\\right)=(4;-2;6)$.\nVậy $a^2+b^2+c^2=4^2+(-2)^2+6^2=56$.\nKết luận: điền $56$."
+        },
+        {
+            "id": 9510,
+            "type": "drag_drop",
+            "content": "Trong tiết học thủ công, bạn Duy làm được 1 bông hoa giấy màu đỏ, 2 bông hoa giấy màu hồng và 2 bông hoa giấy màu cam (các bông hoa giống nhau, chỉ khác màu sắc).<br>Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:<br>Bạn Duy muốn chọn một bông hoa để tặng chị gái. Số cách chọn là [1].<br>Bạn Duy muốn chọn ba bông hoa khác màu để tặng mẹ. Số cách chọn là [2].",
+            "options": [],
+            "choices": [
+                "4",
+                "20",
+                "5",
+                "10"
+            ],
+            "correctAnswer": [
+                "5",
+                "4"
+            ],
+            "explanation": "Tổng số bông hoa là $1+2+2=5$ nên chọn một bông hoa có $5$ cách.\nChọn ba bông hoa khác màu tức là chọn 1 bông đỏ, 1 bông hồng, 1 bông cam: có $1\\cdot 2\\cdot 2=4$ cách.\nKết luận: [1] $5$, [2] $4$."
+        },
+        {
+            "id": 9511,
+            "type": "multiple_choice",
+            "content": "Trong tứ diện $ABCD$, các đường thẳng nối trung điểm của hai cạnh đối diện $AB$ và $CD$, $AD$ và $BC$, $AC$ và $BD$ đồng quy tại một điểm và điểm đó được gọi là trọng tâm của tứ diện $ABCD$. Trong không gian $Oxyz$, cho tứ diện $ABCD$ với $A(1;2;-3)$; $B(2;0;5)$, $C(-4;4;-1)$ và $D(3;-2;-3)$. Biết rằng trọng tâm $G$ của tứ diện $ABCD$ có tọa độ là $\\left(\\dfrac{x_A+x_B+x_C+x_D}{4};\\dfrac{y_A+y_B+y_C+y_D}{4};\\dfrac{z_A+z_B+z_C+z_D}{4}\\right)$.<br>Khoảng cách từ trọng tâm $G$ đến đỉnh nào của tứ diện là lớn nhất?",
+            "options": [
+                "A. Đỉnh A.",
+                "B. Đỉnh B.",
+                "C. Đỉnh C.",
+                "D. Đỉnh D."
+            ],
+            "correctAnswer": "B",
+            "explanation": "$G\\left(\\dfrac{1+2-4+3}{4};\\dfrac{2+0+4-2}{4};\\dfrac{-3+5-1-3}{4}\\right)=\\left(\\dfrac12;1;-\\dfrac12\\right)$.\n$GA^2=7,5$; $GB^2=33,5$; $GC^2=29,5$; $GD^2=21,5$.\nKhoảng cách lớn nhất là $GB$.\nKết luận: chọn B."
+        },
+        {
+            "id": 9512,
+            "type": "true_false",
+            "content": "Cho phương trình $4\\sin x.\\cos x=m$.<br>Xét tính đúng/sai của các phát biểu sau:",
+            "options": [],
+            "propositions": [
+                "1) Khi $m=2$ thì $x=\\dfrac{\\pi}{4}$ là một nghiệm của phương trình.",
+                "2) Nếu phương trình có một nghiệm $x=\\dfrac{\\pi}{2}$ thì $m=4$.",
+                "3) Khi $m=-2$ thì tập nghiệm của phương trình là $\\left\\{\\dfrac{-\\pi}{4}+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}$.",
+                "4) Có đúng 3 giá trị $m$ nguyên để phương trình có nghiệm."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "false",
+                "2": "true",
+                "3": "false"
+            },
+            "explanation": "Phương trình tương đương $2\\sin 2x=m$.\n1) Với $m=2$, $x=\\dfrac{\\pi}{4}$: $2\\sin\\dfrac{\\pi}{2}=2$. Đúng.\n2) Với $x=\\dfrac{\\pi}{2}$: $2\\sin\\pi=0$ nên $m=0$, không phải $4$. Sai.\n3) Với $m=-2$: $\\sin 2x=-1\\Leftrightarrow 2x=-\\dfrac{\\pi}{2}+2k\\pi\\Leftrightarrow x=-\\dfrac{\\pi}{4}+k\\pi$. Đúng.\n4) Phương trình có nghiệm khi $|m|\\le 2$, tức $m\\in\\{-2;-1;0;1;2\\}$: có 5 giá trị nguyên. Sai.\nKết luận: 1 Đúng, 2 Sai, 3 Đúng, 4 Sai."
+        },
+        {
+            "id": 9513,
+            "type": "drag_drop",
+            "content": "Trong không gian $Oxyz$, cho hình chóp cụt đều $ABCO.EFGH$ có đỉnh $S$ với $A\\in Ox$, $C\\in Oy$ và $G(2;6;5)$ như hình bên.<br><img src='file/vlcma-toan08-cau13.png' class='mt-4 mb-4 w-full max-w-sm mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:<br>Cao độ của điểm $F$ bằng [1].<br>Cao độ của điểm $S$ bằng [2].",
+            "options": [],
+            "choices": [
+                "6",
+                "8",
+                "5",
+                "10"
+            ],
+            "correctAnswer": [
+                "5",
+                "10"
+            ],
+            "explanation": "Từ hình vẽ, $A(8;0;0)$, $C(0;8;0)$ nên đáy $ABCO$ là hình vuông cạnh $8$ với tâm $(4;4;0)$.\n$EFGH$ nằm trong mặt phẳng song song với mặt phẳng đáy và $G(2;6;5)$ nên mọi điểm của $EFGH$, trong đó có $F$, đều có cao độ $5$.\nĐỉnh $S$ nằm trên đường thẳng qua tâm đáy vuông góc với đáy; $G$ là trung điểm của đoạn nối $C(0;8;0)$ với $S(4;4;z_S)$ theo tỉ lệ hình chiếu, nên $5=\\dfrac{z_S}{2}$, tức $z_S=10$.\nKết luận: [1] $5$, [2] $10$."
+        },
+        {
+            "id": 9514,
+            "type": "fill_blank",
+            "content": "Điền số nguyên dương thích hợp vào ô trống.<br>Ở khối lớp 11 của trường Trung học phổ thông X, có $26\\%$ tổng số học sinh học giỏi môn Ngữ văn, $60\\%$ tổng số học sinh học giỏi môn Toán và $12\\%$ tổng số học sinh học giỏi cả hai môn Toán và Ngữ văn. Chọn ngẫu nhiên một học sinh khối lớp 11 của trường X. Xác suất để học sinh được chọn học giỏi Ngữ văn hoặc môn Toán bằng ___%.",
+            "options": [],
+            "correctAnswer": "74",
+            "explanation": "Gọi $A$, $B$ lần lượt là biến cố học sinh học giỏi Ngữ văn, học giỏi Toán.\n$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)=26\\%+60\\%-12\\%=74\\%$.\nKết luận: điền $74$."
+        },
+        {
+            "id": 9515,
+            "type": "true_false",
+            "content": "Hằng ngày, bác Minh đều rèn luyện sức khỏe bằng cách đi bộ. Quãng đường đi bộ mỗi ngày (đơn vị: km) của bác Minh trong 30 ngày được cho bởi mẫu số liệu ghép nhóm sau:<br><table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;margin:8px 0'><tr><th>Quãng đường (km)</th><th>[2,4; 2,7)</th><th>[2,7; 3,0)</th><th>[3,0; 3,3)</th><th>[3,3; 3,6)</th><th>[3,6; 3,9)</th></tr><tr><td>Số ngày</td><td>5</td><td>8</td><td>7</td><td>6</td><td>4</td></tr></table>Xét tính đúng/sai của các phát biểu sau:",
+            "options": [],
+            "propositions": [
+                "1) Khoảng biến thiên của mẫu số liệu ghép nhóm trên là $1,5$.",
+                "2) Nhóm chứa tứ phân vị thứ nhất là $[3,0;\\ 3,3)$."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "false"
+            },
+            "explanation": "1) Khoảng biến thiên bằng $3,9-2,4=1,5$. Đúng.\n2) Cỡ mẫu $n=30$; tần số tích lũy của nhóm đầu là $5$, của hai nhóm đầu là $5+8=13$. Vị trí tứ phân vị thứ nhất (khoảng phần tử thứ $7,5$) nằm trong nhóm $[2,7;3,0)$, không phải $[3,0;3,3)$. Sai.\nKết luận: 1 Đúng, 2 Sai."
+        },
+        {
+            "id": 9516,
+            "type": "drag_drop",
+            "content": "Cho hàm số $f(x)=\\tan^2 x$.<br>Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:<br>Giá trị của $\\int\\limits_0^{\\frac{\\pi}{4}} f'(x)dx$ bằng [1].<br>Biết $\\int\\limits_0^{\\frac{\\pi}{4}} f(x)dx=a+\\dfrac{\\pi}{b}$ với $a,b$ là các số hữu tỉ và $b\\ne 0$, giá trị $a+b$ bằng [2].",
+            "options": [],
+            "choices": [
+                "-3",
+                "5",
+                "2",
+                "1"
+            ],
+            "correctAnswer": [
+                "1",
+                "-3"
+            ],
+            "explanation": "$\\int\\limits_0^{\\frac{\\pi}{4}} f'(x)dx=f\\left(\\dfrac{\\pi}{4}\\right)-f(0)=\\tan^2\\dfrac{\\pi}{4}-\\tan^2 0=1$.\n$f(x)=\\tan^2 x=\\dfrac{1}{\\cos^2 x}-1$ nên $\\int\\limits_0^{\\frac{\\pi}{4}} f(x)dx=\\left[\\tan x-x\\right]_0^{\\frac{\\pi}{4}}=1-\\dfrac{\\pi}{4}=1+\\dfrac{\\pi}{-4}$.\nVậy $a=1$, $b=-4$ và $a+b=-3$.\nKết luận: [1] $1$, [2] $-3$."
+        },
+        {
+            "id": 9517,
+            "type": "fill_blank",
+            "content": "Điền các số nguyên dương thích hợp vào các ô trống.<br>Trong mặt phẳng $Oxy$, cho điểm $A(a;0)$ thay đổi trên trục $Ox$, trong đó $a>1$. Gọi $d$ là đường thẳng đi qua $A(a;0)$ và vuông góc với trục $Ox$. Đường thẳng $d$ cắt hai đồ thị hàm số $y=\\log_4 x$, $y=\\log_{\\sqrt{2}}x$ lần lượt tại $M$ và $N$.<br>Khi $AM=3$, giá trị của $a$ bằng ___.<br>Với mọi điểm $A$, giá trị của $\\dfrac{AN}{AM}$ bằng ___.",
+            "options": [],
+            "correctAnswer": "64; 4",
+            "explanation": "$M(a;\\log_4 a)$ nên $AM=|\\log_4 a|=\\log_4 a$ (vì $a>1$). $AM=3$ cho $\\log_4 a=3$, tức $a=4^3=64$.\n$AN=|\\log_{\\sqrt{2}}a|=|2\\log_2 a|$ và $AM=\\left|\\dfrac12\\log_2 a\\right|$ nên $\\dfrac{AN}{AM}=4$ với mọi $a>1$.\nKết luận: điền $64$; $4$."
+        },
+        {
+            "id": 9518,
+            "type": "drag_drop",
+            "content": "Cho hàm số $y=f(x)$ có đồ thị hàm số $y=f'(x)$ như hình dưới đây.<br><img src='file/vlcma-toan08-cau18.png' class='mt-4 mb-4 w-full max-w-sm mx-auto rounded-lg border border-gray-200 shadow-sm'><br><b>Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:</b><br>Số điểm cực trị của hàm số $y=f(x)$ là [1].<br>Giá trị lớn nhất của hàm số $y=f(x)$ trên đoạn $[0;2]$ là $f(a)$. Giá trị của $a$ là [2].<br>Đặt $h(x)=f(x^2)$. Giá trị nhỏ nhất của hàm số $h(x)$ trên đoạn $\\left[1;\\sqrt{3}\\right]$ là $f(b)$. Giá trị của $b$ là [3].",
+            "options": [],
+            "choices": [
+                "$\\sqrt{2}$",
+                "1",
+                "2",
+                "4",
+                "3"
+            ],
+            "correctAnswer": [
+                "3",
+                "1",
+                "2"
+            ],
+            "explanation": "Từ đồ thị, $f'(x)$ đổi dấu tại $x=1$ (từ $+$ sang $-$), tại $x=2$ (từ $-$ sang $+$) và tại $x=3$ (từ $+$ sang $-$); tại $x=0$, $f'$ không đổi dấu. Vậy $f$ có $3$ điểm cực trị.\nTrên $[0;2]$, $f$ đồng biến trên $[0;1]$ và nghịch biến trên $[1;2]$ nên giá trị lớn nhất là $f(1)$, tức $a=1$.\nKhi $x\\in[1;\\sqrt{3}]$ thì $x^2\\in[1;3]$; $f$ nghịch biến trên $[1;2]$ và đồng biến trên $[2;3]$ nên $h(x)=f(x^2)$ nhỏ nhất khi $x^2=2$, giá trị nhỏ nhất là $f(2)$, tức $b=2$.\nKết luận: [1] $3$, [2] $1$, [3] $2$."
+        },
+        {
+            "id": 9519,
+            "type": "multiple_choice",
+            "content": "Cho $x,y$ là các số thực thỏa mãn $4^x=27^y=6$. Giá trị biểu thức $\\dfrac{15}{x}+\\dfrac{10}{y}$ bằng",
+            "options": [
+                "A. 15.",
+                "B. 55.",
+                "C. 25.",
+                "D. 30."
+            ],
+            "correctAnswer": "D",
+            "explanation": "$4^x=6$ nên $\\dfrac1x=\\log_6 4$; $27^y=6$ nên $\\dfrac1y=\\log_6 27$.\n$\\dfrac{15}{x}+\\dfrac{10}{y}=15\\log_6 4+10\\log_6 27=30\\log_6 2+30\\log_6 3=30\\log_6 6=30$.\nKết luận: chọn D."
+        },
+        {
+            "id": 9520,
+            "type": "true_false",
+            "content": "Xét tính đúng/sai của các phát biểu sau:",
+            "options": [],
+            "propositions": [
+                "1) Nếu hàm số $f(x)$ có giới hạn trái bằng giới hạn phải khi $x$ tiến về một giá trị $x_0$ thì hàm số $f(x)$ liên tục tại $x_0$.",
+                "2) Tồn tại hàm số xác định trên $\\mathbb{R}$ và gián đoạn tại vô số điểm.",
+                "3) Nếu hàm số $f(x)$ liên tục trên khoảng $(-\\infty;2)$ và $(2;+\\infty)$ thì $f(x)$ liên tục trên $\\mathbb{R}$.",
+                "4) Hàm phân thức có tử thức chia hết cho mẫu thức có thể liên tục trên $\\mathbb{R}$, cũng có thể gián đoạn tại hữu hạn điểm."
+            ],
+            "correctAnswer": {
+                "0": "false",
+                "1": "true",
+                "2": "false",
+                "3": "true"
+            },
+            "explanation": "1) Cần thêm điều kiện giới hạn đó bằng $f(x_0)$ (và $f$ xác định tại $x_0$). Sai.\n2) Chẳng hạn hàm Dirichlet $f(x)=1$ khi $x$ hữu tỉ, $f(x)=0$ khi $x$ vô tỉ, xác định trên $\\mathbb{R}$ và gián đoạn tại mọi điểm. Đúng.\n3) Hàm số có thể không xác định hoặc gián đoạn tại $x=2$, ví dụ $f(x)=\\dfrac{1}{x-2}$. Sai.\n4) Ví dụ $\\dfrac{x^2+1}{x^2+1}$ liên tục trên $\\mathbb{R}$, còn $\\dfrac{x^2-1}{x-1}$ gián đoạn tại $x=1$. Đúng.\nKết luận: 1 Sai, 2 Đúng, 3 Sai, 4 Đúng."
+        },
+        {
+            "id": 9521,
+            "type": "drag_drop",
+            "content": "Cho hàm số $y=f(x)=\\dfrac{x^2+2x-2}{x-1}$ có đồ thị $(C)$ và đường thẳng $(d):y=2m$ (với $m$ là tham số).<br>Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:<br>Tiệm cận xiên của đồ thị hàm số đi qua điểm $E(4;c)$. Giá trị của $c$ là [1].<br>Đồ thị hàm số $(C)$ nhận điểm $I(a;b)$ làm tâm đối xứng. Giá trị của biểu thức $a+b$ là [2].<br>Số các giá trị nguyên của $m\\in[-5;5]$ để đồ thị hàm số $(C)$ và đường thẳng $(d)$ cắt nhau tại hai điểm phân biệt là [3].",
+            "options": [],
+            "choices": [
+                "8",
+                "5",
+                "-1",
+                "10",
+                "7"
+            ],
+            "correctAnswer": [
+                "7",
+                "5",
+                "8"
+            ],
+            "explanation": "$f(x)=x+3+\\dfrac{1}{x-1}$ nên tiệm cận xiên là $y=x+3$; đi qua $E(4;c)$ cho $c=4+3=7$.\nTâm đối xứng là giao điểm của hai tiệm cận $x=1$ và $y=x+3$, tức $I(1;4)$, nên $a+b=5$.\nPhương trình hoành độ giao điểm: $x^2+(2-2m)x+2m-2=0$ ($x\\ne 1$), có biệt thức $\\Delta=4(m-1)(m-3)$. Hai điểm phân biệt khi $\\Delta>0$, tức $m<1$ hoặc $m>3$.\nCác số nguyên $m\\in[-5;5]$ thỏa mãn là $-5;-4;-3;-2;-1;0;4;5$: có $8$ giá trị.\nKết luận: [1] $7$, [2] $5$, [3] $8$."
+        },
+        {
+            "id": 9522,
+            "type": "fill_blank",
+            "content": "Điền số nguyên thích hợp vào ô trống.<br>Cho hàm số $f(x)$ liên tục trên $[0;1]$ thỏa mãn $f(x)=4+x^2.\\int\\limits_0^1 f(t)dt$. Tích phân $\\int\\limits_0^1 f(x)dx$ bằng ___.",
+            "options": [],
+            "correctAnswer": "6",
+            "explanation": "Đặt $I=\\int\\limits_0^1 f(x)dx$. Lấy tích phân hai vế của đẳng thức đã cho trên $[0;1]$:\n$I=\\int\\limits_0^1 4\\,dx+I\\int\\limits_0^1 x^2dx=4+\\dfrac{I}{3}$.\nSuy ra $\\dfrac{2I}{3}=4$, tức $I=6$.\nKết luận: điền $6$."
+        },
+        {
+            "id": 9523,
+            "type": "true_false",
+            "content": "Xét biểu thức $P=\\dfrac{e^{2x}+3e^x+11}{e^x+2}$ trong đó $x$ là số thực. Đặt $t=e^x$.<br>Xét tính đúng/sai của các phát biểu sau:",
+            "options": [],
+            "propositions": [
+                "1) $P=f(t)=\\dfrac{t^2+3t+11}{t+2}$ với $t>0$.",
+                "2) Hàm số $y=f(t)=\\dfrac{t^2+3t+11}{t+2}$ đạt cực đại tại $t=1$.",
+                "3) Tồn tại số thực $x$ để $P<5$."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "false",
+                "2": "false"
+            },
+            "explanation": "1) Thay $t=e^x>0$ vào $P$ được $P=\\dfrac{t^2+3t+11}{t+2}$. Đúng.\n2) $f'(t)=\\dfrac{t^2+4t-5}{(t+2)^2}=\\dfrac{(t-1)(t+5)}{(t+2)^2}$; $f'$ đổi dấu từ $-$ sang $+$ tại $t=1$ nên $t=1$ là điểm cực tiểu, không phải cực đại. Sai.\n3) Với $t>0$, $f$ nghịch biến trên $(0;1)$ và đồng biến trên $(1;+\\infty)$ nên $P=f(t)\\ge f(1)=5$; không tồn tại $x$ để $P<5$. Sai.\nKết luận: 1 Đúng, 2 Sai, 3 Sai."
+        },
+        {
+            "id": 9524,
+            "type": "multiple_choice",
+            "content": "Trong mặt phẳng $Oxy$, cho đường thẳng $(d):y=mx+m-1$ ($m$ là tham số) và đường tròn $(C):x^2+y^2+4x-2y-20=0$. Biết rằng $(d)$ cắt $(C)$ tại hai điểm phân biệt $A,B$ sao cho độ dài $AB$ lớn nhất. Khẳng định nào sau đây là đúng?",
+            "options": [
+                "A. $m=0$ và $AB_{\\max}=10$.",
+                "B. $m=-2$ và $AB_{\\max}=5$.",
+                "C. $m=0$ và $AB_{\\max}=5$.",
+                "D. $m=-2$ và $AB_{\\max}=10$."
+            ],
+            "correctAnswer": "D",
+            "explanation": "Đường tròn $(C)$ có tâm $I(-2;1)$, bán kính $R=5$.\nĐường thẳng $(d):y=m(x+1)-1$ luôn đi qua điểm cố định $(-1;-1)$. Độ dài dây $AB$ lớn nhất khi $AB$ là đường kính, tức $(d)$ đi qua tâm $I(-2;1)$.\nThay tọa độ $I$ vào $(d)$: $1=m(-2+1)-1$, suy ra $m=-2$ và $AB_{\\max}=2R=10$.\nKết luận: chọn D."
+        },
+        {
+            "id": 9525,
+            "type": "fill_blank",
+            "content": "Điền các số nguyên thích hợp vào các ô trống.<br>Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều với độ dài cạnh bằng 4, cạnh bên $SA$ vuông góc với mặt phẳng đáy, góc giữa $SA$ và mặt phẳng $(SBC)$ bằng $45^\\circ$. Giá trị tan của góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ bằng ___; thể tích của hình chóp $S.ABC$ bằng ___.",
+            "options": [],
+            "correctAnswer": "1; 8",
+            "explanation": "Gọi $M$ là trung điểm của $BC$ thì $AM=2\\sqrt{3}$ và $BC\\perp (SAM)$.\nKẻ $AH\\perp SM$ tại $H$ thì $AH$ là khoảng cách từ $A$ đến $(SBC)$, nên góc giữa $SA$ và $(SBC)$ là $\\widehat{ASH}=45^\\circ$.\nTrong tam giác vuông $SAM$: $\\sin 45^\\circ=\\dfrac{AH}{SA}=\\dfrac{AM}{\\sqrt{AM^2+SA^2}}$, suy ra $SA=AM=2\\sqrt{3}$.\nGóc giữa $(SBC)$ và $(ABC)$ là $\\widehat{SMA}$ với $\\tan\\widehat{SMA}=\\dfrac{SA}{AM}=1$.\nThể tích $V=\\dfrac13\\cdot SA\\cdot S_{ABC}=\\dfrac13\\cdot 2\\sqrt{3}\\cdot 4\\sqrt{3}=8$.\nKết luận: điền $1$; $8$."
+        },
+        {
+            "id": 9526,
+            "type": "drag_drop",
+            "content": "Trong không gian $Oxyz$, cho mặt cầu $(S)$ với tâm $I$, bán kính $R$ và có phương trình là $x^2+y^2+z^2+2x-4y+6z+13=0$.<br>Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:<br>Cao độ của điểm $I$ bằng [1].<br>Bán kính $R$ bằng [2].<br>Số điểm trên mặt cầu có tọa độ nguyên là [3].",
+            "options": [],
+            "choices": [
+                "6",
+                "$3\\sqrt{3}$",
+                "-3",
+                "3",
+                "1"
+            ],
+            "correctAnswer": [
+                "-3",
+                "1",
+                "6"
+            ],
+            "explanation": "Phương trình viết lại thành $(x+1)^2+(y-2)^2+(z+3)^2=1$.\nVậy tâm $I(-1;2;-3)$ có cao độ $-3$ và bán kính $R=1$.\nĐiểm nguyên trên mặt cầu thỏa mãn $(x+1)^2+(y-2)^2+(z+3)^2=1$; đúng một trong ba số hạng bằng $1$, hai số hạng còn lại bằng $0$, cho $3\\cdot 2=6$ điểm.\nKết luận: [1] $-3$, [2] $1$, [3] $6$."
+        },
+        {
+            "id": 9527,
+            "type": "multiple_choice",
+            "content": "Một loại sản phẩm được hai tổ I và II cùng sản xuất. Sản phẩm bị lỗi được gọi là phế phẩm, tỉ lệ phế phẩm của tổ I và tổ II lần lượt là $5\\%$ và $10\\%$. Trong kho hàng có để chung 50 sản phẩm của tổ I và 30 sản phẩm của tổ II. Lấy ngẫu nhiên một sản phẩm trong kho, biết rằng sản phẩm lấy ra không bị lỗi. Xác suất để sản phẩm đó do tổ I sản xuất (kết quả làm tròn đến hàng phần trăm) bằng",
+            "options": [
+                "A. 0,9.",
+                "B. 0,95.",
+                "C. 0,63.",
+                "D. 0,64."
+            ],
+            "correctAnswer": "D",
+            "explanation": "Số sản phẩm không lỗi của tổ I là $50\\cdot 95\\%=47,5$ (tính theo tỉ lệ), của tổ II là $30\\cdot 90\\%=27$.\nXác suất cần tìm bằng $\\dfrac{47,5}{47,5+27}=\\dfrac{47,5}{74,5}\\approx 0,64$.\nKết luận: chọn D."
+        },
+        {
+            "id": 9528,
+            "type": "true_false",
+            "content": "Biết $\\lim\\limits_{x\\to-\\infty}\\left(\\sqrt{4x^2+ax}+\\sqrt[3]{8x^3+2bx^2+3}\\right)=\\dfrac{7}{3}$, với $a$ và $b$ là các số nguyên dương.<br>Xét tính đúng/sai của các phát biểu sau:",
+            "options": [],
+            "propositions": [
+                "1) $\\lim\\limits_{x\\to-\\infty}\\left(\\sqrt{4x^2+ax}+2x\\right)=\\dfrac{-a}{4}$.",
+                "2) $\\lim\\limits_{x\\to-\\infty}\\left(\\sqrt[3]{8x^3+2bx^2+3}-2x\\right)=\\dfrac{b}{2}$.",
+                "3) $3a+2b=28$."
+            ],
+            "correctAnswer": {
+                "0": "true",
+                "1": "false",
+                "2": "false"
+            },
+            "explanation": "1) Nhân liên hợp: $\\sqrt{4x^2+ax}+2x=\\dfrac{ax}{\\sqrt{4x^2+ax}-2x}\\to\\dfrac{a}{-2-2}=-\\dfrac{a}{4}$ khi $x\\to-\\infty$. Đúng.\n2) $\\sqrt[3]{8x^3+2bx^2+3}-2x=\\dfrac{2bx^2+3}{\\sqrt[3]{(8x^3+2bx^2+3)^2}+2x\\sqrt[3]{8x^3+2bx^2+3}+4x^2}\\to\\dfrac{2b}{4+4+4}=\\dfrac{b}{6}$, không phải $\\dfrac{b}{2}$. Sai.\n3) Giới hạn đã cho bằng $-\\dfrac{a}{4}+\\dfrac{b}{6}=\\dfrac{7}{3}$, tức $-3a+2b=28$. Vì $a>0$ nên $3a+2b>28$. Sai.\nKết luận: 1 Đúng, 2 Sai, 3 Sai."
+        },
+        {
+            "id": 9529,
+            "type": "fill_blank",
+            "content": "Điền số tự nhiên thích hợp vào chỗ trống:<br>Cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có $AB=\\sqrt{6}$ cm, góc giữa hai mặt phẳng $(A'BC)$ và $(ABB'A')$ bằng $\\alpha$ với $\\tan\\alpha=\\dfrac{3\\sqrt{2}}{2}$. Gọi $H$ là trung điểm của $AB$. Thể tích của khối lăng trụ $ABC.A'B'C'$ bằng ___ cm$^3$.",
+            "options": [],
+            "correctAnswer": "9",
+            "explanation": "Đặt hệ trục với $H$ là gốc, $AB$ nằm trên trục hoành, $C$ trên trục tung và chiều cao lăng trụ là $h$; khi đó $A\\left(-\\dfrac{\\sqrt6}{2};0;0\\right)$, $B\\left(\\dfrac{\\sqrt6}{2};0;0\\right)$, $C\\left(0;\\dfrac{3\\sqrt2}{2};0\\right)$, $A'\\left(-\\dfrac{\\sqrt6}{2};0;h\\right)$.\nMặt phẳng $(ABB'A')$ có vectơ pháp tuyến $(0;1;0)$; mặt phẳng $(A'BC)$ có vectơ pháp tuyến $\\left(\\dfrac{3\\sqrt2}{2}h;\\dfrac{\\sqrt6}{2}h;3\\sqrt3\\right)$.\nDo đó $\\tan^2\\alpha=\\dfrac{\\frac92h^2+27}{\\frac32h^2}=3+\\dfrac{18}{h^2}$. Với $\\tan\\alpha=\\dfrac{3\\sqrt2}{2}$ ta được $h^2=12$, tức $h=2\\sqrt3$.\nThể tích $V=S_{ABC}\\cdot h=\\dfrac{3\\sqrt3}{2}\\cdot 2\\sqrt3=9$ cm$^3$.\nKết luận: điền $9$."
+        },
+        {
+            "id": 9530,
+            "type": "fill_blank",
+            "content": "Điền số tự nhiên thích hợp vào chỗ trống:<br>Biết rằng trong khai triển của $(ax+b)^n$, số hạng chứa $x^k$ có dạng $C_n^{n-k}(ax)^k b^{n-k}$ hay $C_n^{n-k}a^k b^{n-k}x^k$ với $k\\in\\mathbb{N}$, $k\\le n$. Cho khai triển biểu thức $(1+3x^7+x^{10})^{50}$ thành tổng các đơn thức.<br>Mỗi đơn thức trong khai triển có dạng $x^n$ với $n$ là số tự nhiên có dạng $n=k_1a+k_2b$ trong đó $a,b$ là hai số tự nhiên. Đối với số hạng chứa $x^{24}$, giá trị của $k_1+k_2$ bằng ___.<br>Hệ số của $x^{24}$ là ___.",
+            "options": [],
+            "correctAnswer": "3; 529200",
+            "explanation": "Chọn $k_1$ thừa số lấy $3x^7$, $k_2$ thừa số lấy $x^{10}$ và các thừa số còn lại lấy $1$; số mũ thu được là $7k_1+10k_2$.\nVới số hạng chứa $x^{24}$: $7k_1+10k_2=24$ cho nghiệm tự nhiên duy nhất $k_1=2$, $k_2=1$, nên $k_1+k_2=3$.\nHệ số của $x^{24}$ là $\\dfrac{50!}{2!\\,1!\\,47!}\\cdot 3^2=58800\\cdot 9=529200$.\nKết luận: điền $3$; $529200$."
+        },
+        {
+            "id": 9531,
+            "type": "true_false",
+            "content": "Cho hàm số $y=\\dfrac{x^2+x-2}{x+1}$ có đồ thị $(C)$.<br>Các khẳng định sau là đúng hay sai?",
+            "options": [],
+            "propositions": [
+                "1) Hàm số đồng biến trên $\\mathbb{R}\\setminus\\{-1\\}$.",
+                "2) Đường thẳng $y=m$ luôn cắt đồ thị $(C)$ tại hai điểm phân biệt với $m$ là tham số.",
+                "3) Gọi $S$ là tập hợp tất cả các giá trị của $m$ để đường thẳng $y=m$ cắt đồ thị $(C)$ tại hai điểm phân biệt $A,B$ sao cho $OA\\perp OB$. Tích các phần tử của $S$ bằng 1."
+            ],
+            "correctAnswer": {
+                "0": "false",
+                "1": "true",
+                "2": "false"
+            },
+            "explanation": "Viết lại $y=x-\\dfrac{2}{x+1}$ với $y'=1+\\dfrac{2}{(x+1)^2}>0$ trên từng khoảng xác định.\n1) Hàm số đồng biến trên mỗi khoảng $(-\\infty;-1)$ và $(-1;+\\infty)$ nhưng không đồng biến trên toàn bộ $\\mathbb{R}\\setminus\\{-1\\}$: chẳng hạn $-2<0$ mà $y(-2)=0>y(0)=-2$. Sai.\n2) Phương trình $\\dfrac{x^2+x-2}{x+1}=m$ tương đương $x^2+(1-m)x-2-m=0$ ($x\\ne-1$), có biệt thức $m^2+2m+9>0$ với mọi $m$ và $x=-1$ không là nghiệm. Đúng.\n3) Gọi $x_1,x_2$ là hoành độ của $A,B$ thì $x_1x_2=-2-m$ và $OA\\perp OB$ cho $x_1x_2+m^2=0$, tức $m^2-m-2=0$, nên $S=\\{-1;2\\}$ và tích các phần tử bằng $-2$, không phải $1$. Sai.\nKết luận: 1 Sai, 2 Đúng, 3 Sai."
+        },
+        {
+            "id": 9532,
+            "type": "fill_blank",
+            "content": "Điền số nguyên thích hợp vào mỗi chỗ trống.<br>Cho hàm số $f(x)=\\ln\\left(e^{\\frac{x}{2026}}+\\sqrt{e}\\right)$. Đặt $A=f'(1)+f'(2)+f'(3)+\\ldots+f'(2025)$. Bạn An là một học sinh có niềm đam mê và học giỏi môn Toán. Sau khi phát hiện ra mối liên hệ giữa $f'(2026-x)$ với $f'(x)$, bạn An đã tính được $A=\\dfrac{m}{n}$, trong đó $m,n\\in\\mathbb{N}^*$ và $\\dfrac{m}{n}$ là phân số tối giản.<br>Giá trị của $m$ bằng ___.<br>Giá trị của $n$ bằng ___.",
+            "options": [],
+            "correctAnswer": "2025; 4052",
+            "explanation": "$f'(x)=\\dfrac{1}{2026}\\cdot\\dfrac{e^{\\frac{x}{2026}}}{e^{\\frac{x}{2026}}+\\sqrt{e}}$.\nTa có $f'(x)+f'(2026-x)=\\dfrac{1}{2026}$ với mọi $x$.\nGhép cặp các số hạng của $A$ thành $1012$ cặp có tổng $\\dfrac{1}{2026}$ và số hạng giữa $f'(1013)=\\dfrac{1}{4052}$.\nVậy $A=1012\\cdot\\dfrac{1}{2026}+\\dfrac{1}{4052}=\\dfrac{2025}{4052}$, phân số tối giản, nên $m=2025$, $n=4052$.\nKết luận: điền $2025$; $4052$."
+        },
+        {
+            "id": 9533,
+            "type": "fill_blank",
+            "content": "Điền số tự nhiên thích hợp vào mỗi chỗ trống:<br>Cho các số tự nhiên $0,2,4,6,8$. Gọi $S$ là tập hợp các số có 5 chữ số đôi một khác nhau được lập từ các chữ số trên. Khi đó:<br>Số phần tử của $S$ là ___.<br>Tổng tất cả các chữ số hàng đơn vị của các số thuộc $S$ bằng ___.",
+            "options": [],
+            "correctAnswer": "96; 360",
+            "explanation": "Chữ số đầu tiên có $4$ cách chọn (khác $0$), bốn chữ số còn lại có $4!$ cách xếp, nên $|S|=4\\cdot 4!=96$.\nChữ số hàng đơn vị bằng $0$ trong $4\\cdot 3!=24$ số; mỗi chữ số $2,4,6,8$ đứng ở hàng đơn vị trong $3\\cdot 3!=18$ số.\nTổng các chữ số hàng đơn vị bằng $18\\cdot(2+4+6+8)=360$.\nKết luận: điền $96$; $360$."
+        },
+        {
+            "id": 9534,
+            "type": "fill_blank",
+            "content": "Điền số nguyên dương thích hợp vào chỗ trống:<br>Cho $F(x)$ là một nguyên hàm của hàm số $f(x)=\\dfrac{1}{\\cos^2 x}$. Biết $F\\left(\\dfrac{\\pi}{3}+k\\pi\\right)=k\\sqrt{3}$ với mọi $k\\in\\mathbb{Z}$. Biết giá trị của biểu thức $F(\\pi)+F(2\\pi)+F(3\\pi)$ bằng $a\\sqrt{b}$ với $a$ là các số nguyên dương và $b$ là số nguyên tố. Khi đó $a^2+b^2$ bằng ___.",
+            "options": [],
+            "correctAnswer": "18",
+            "explanation": "Trên mỗi khoảng xác định, $F(x)=\\tan x+C$ với hằng số $C$ có thể khác nhau trên từng khoảng.\nTrên khoảng chứa $\\dfrac{\\pi}{3}+k\\pi$, điều kiện $F\\left(\\dfrac{\\pi}{3}+k\\pi\\right)=k\\sqrt3$ và $\\tan\\left(\\dfrac{\\pi}{3}+k\\pi\\right)=\\sqrt3$ cho $C=(k-1)\\sqrt3$.\n$\\pi$ thuộc khoảng ứng với $k=1$ nên $F(\\pi)=\\tan\\pi+0=0$; $2\\pi$ ứng với $k=2$ nên $F(2\\pi)=\\sqrt3$; $3\\pi$ ứng với $k=3$ nên $F(3\\pi)=2\\sqrt3$.\nTổng bằng $3\\sqrt3$, tức $a=3$, $b=3$ và $a^2+b^2=9+9=18$.\nKết luận: điền $18$."
+        },
+        {
+            "id": 9535,
+            "type": "multiple_select",
+            "content": "Trong không gian $Oxyz$, cho hai điểm $A(-1;-5;-2)$, $B(2;1;4)$. Giả sử $C$ là điểm thỏa mãn điều kiện $AM^2+2BM^2\\ge 3CM^2+AC^2+2BC^2$ $(*)$ với mọi điểm $M$.<br>Những khẳng định nào sau đây là đúng?",
+            "options": [
+                "A. $AM^2+2BM^2-3CM^2=AC^2+2BC^2-2\\overrightarrow{MC}\\cdot\\left(\\overrightarrow{CA}+2\\overrightarrow{CB}\\right)$ với mọi $M$.",
+                "B. Tồn tại duy nhất điểm $C$ thỏa mãn điều kiện $(*)$.",
+                "C. Tung độ của điểm $C$ bằng $-2$.",
+                "D. Khi $M$ thay đổi, giá trị nhỏ nhất của biểu thức $AM^2+2BM^2-3CM^2$ bằng 54."
+            ],
+            "correctAnswer": [
+                "B",
+                "D"
+            ],
+            "explanation": "Khai triển theo điểm $C$: $AM^2+2BM^2-3CM^2=AC^2+2BC^2+2\\overrightarrow{MC}\\cdot\\left(\\overrightarrow{CA}+2\\overrightarrow{CB}\\right)$ với mọi $M$.\nA) Sai vì vế phải trong khẳng định A có dấu trừ trước $2\\overrightarrow{MC}\\cdot\\left(\\overrightarrow{CA}+2\\overrightarrow{CB}\\right)$.\nB) Điều kiện $(*)$ tương đương $2\\overrightarrow{MC}\\cdot\\left(\\overrightarrow{CA}+2\\overrightarrow{CB}\\right)\\ge 0$ với mọi $M$, điều này chỉ xảy ra khi $\\overrightarrow{CA}+2\\overrightarrow{CB}=\\overrightarrow{0}$, tức $C=\\dfrac{A+2B}{3}=(1;-1;2)$ là điểm duy nhất. Đúng.\nC) Tung độ của $C(1;-1;2)$ bằng $-1$, không phải $-2$. Sai.\nD) Với $C$ như trên, biểu thức $AM^2+2BM^2-3CM^2$ không đổi và bằng $AC^2+2BC^2=36+2\\cdot 9=54$; giá trị nhỏ nhất bằng $54$. Đúng.\nKết luận: chọn B và D."
+        },
+        {
+            "id": 9536,
+            "type": "fill_blank",
+            "content": "Điền số thập phân thích hợp vào chỗ trống và dùng dấu phẩy ngăn cách giữa phần nguyên và phần thập phân:<br>Bài kiểm tra môn Toán có 50 câu trắc nghiệm. Mỗi câu trắc nghiệm có 4 phương án trả lời, trong đó chỉ có một phương án trả lời đúng. Mỗi câu trả lời đúng được $0,2$ điểm, trả lời sai không bị trừ điểm. Bạn Hùng đã giải chắc chắn đúng 30 câu, 20 câu còn lại Hùng lựa chọn ngẫu nhiên đáp án. Gọi $P$ là xác suất để bạn Hùng được đúng 8 điểm. Giá trị của $1000P$ (làm tròn kết quả đến hàng phần trăm) bằng ___.",
+            "options": [],
+            "correctAnswer": "9,92",
+            "explanation": "30 câu đúng chắc chắn cho $30\\cdot 0,2=6$ điểm; để được đúng $8$ điểm, Hùng cần đúng thêm $\\dfrac{8-6}{0,2}=10$ câu trong 20 câu chọn ngẫu nhiên.\nMỗi câu chọn ngẫu nhiên đúng với xác suất $\\dfrac14$ nên $P=C_{20}^{10}\\left(\\dfrac14\\right)^{10}\\left(\\dfrac34\\right)^{10}\\approx 0,009922$.\nVậy $1000P\\approx 9,92$.\nKết luận: điền $9,92$."
+        },
+        {
+            "id": 9537,
+            "type": "drag_drop",
+            "content": "Trong không gian $Oxyz$, cho hai điểm $A(2;-2;1)$ và điểm $M(6\\cos a\\cos b;6\\cos a\\sin b;6\\sin a)$.<br>Kéo ô vuông thích hợp thả vào vị trí tương ứng trong các câu sau:<br>Độ dài đoạn thẳng $OM$ bằng [1].<br>Khoảng cách lớn nhất giữa hai điểm $A$ và $M$ bằng [2].<br>Khi độ dài $AM$ lớn nhất thì hoành độ của điểm $M$ bằng [3].",
+            "options": [],
+            "choices": [
+                "36",
+                "9",
+                "-4",
+                "6",
+                "4"
+            ],
+            "correctAnswer": [
+                "6",
+                "9",
+                "-4"
+            ],
+            "explanation": "$OM^2=36\\cos^2 a\\cos^2 b+36\\cos^2 a\\sin^2 b+36\\sin^2 a=36$ nên $OM=6$; điểm $M$ nằm trên mặt cầu tâm $O$ bán kính $6$.\n$OA=\\sqrt{2^2+(-2)^2+1^2}=3$ nên $AM\\le OA+OM=9$, lớn nhất bằng $9$ khi $M$ nằm trên tia đối của tia $OA$.\nKhi đó $M=-2\\overrightarrow{OA}=(-4;4;-2)$, hoành độ bằng $-4$.\nKết luận: [1] $6$, [2] $9$, [3] $-4$."
+        },
+        {
+            "id": 9538,
+            "type": "true_false",
+            "content": "Cho hàm số $f(x)=x^5+3x^3+1$. Gọi $X$ là tập hợp các giá trị của $x$ thỏa mãn phương trình $f\\left(\\sqrt[3]{f(x)+x}\\right)=x^3-x$ $(*)$.<br>Các khẳng định sau là đúng hay sai?",
+            "options": [],
+            "propositions": [
+                "1) Hàm số $g(x)=f(x)+x^3$ không đồng biến trên $\\mathbb{R}$.",
+                "2) Nếu $x\\in X$ và đặt $z=\\sqrt[3]{f(x)+x}$ thì $f(z)+z^3=f(x)+x^3$.",
+                "3) Tập $X$ có 5 phần tử."
+            ],
+            "correctAnswer": {
+                "0": "false",
+                "1": "true",
+                "2": "false"
+            },
+            "explanation": "1) $g(x)=x^5+4x^3+1$ có $g'(x)=5x^4+12x^2\\ge 0$ và $g'(x)=0$ chỉ tại $x=0$ nên $g$ đồng biến trên $\\mathbb{R}$. Sai.\n2) Với $z^3=f(x)+x$ và $f(z)=x^3-x$ theo $(*)$: $f(z)+z^3=(x^3-x)+(f(x)+x)=f(x)+x^3$. Đúng.\n3) Từ 2), $g(z)=g(x)$; $g$ đồng biến nên $z=x$, tức $x^3=f(x)+x=x^5+3x^3+1+x$, hay $x^5+2x^3+x+1=0$. Hàm số ở vế trái có đạo hàm $5x^4+6x^2+1>0$ nên phương trình có đúng một nghiệm; $X$ có 1 phần tử. Sai.\nKết luận: 1 Sai, 2 Đúng, 3 Sai."
+        },
+        {
+            "id": 9539,
+            "type": "true_false",
+            "content": "Một lớp học có $70\\%$ học sinh được điểm 8 giữa học kì môn Toán. Sau khi thi cuối học kì, $98\\%$ học sinh được điểm 8 giữa kì môn Toán đạt học lực loại giỏi và $60\\%$ học sinh không được điểm 8 giữa kì môn Toán cũng đạt học lực loại giỏi. Các kết quả (nếu có) làm tròn đến hàng phần mười.<br>Các khẳng định sau là đúng hay sai?",
+            "options": [],
+            "propositions": [
+                "1) Trong số các học sinh đạt học lực loại giỏi, tỉ lệ học sinh được điểm 8 giữa kì môn Toán là $98,0\\%$.",
+                "2) Trong số các học sinh đạt học lực loại giỏi, tỉ lệ học sinh không được điểm 8 môn Toán giữa kì là $79,2\\%$.",
+                "3) Tỉ lệ học sinh vừa được điểm 8 giữa kì môn Toán vừa đạt học lực loại giỏi là $68,6\\%$.",
+                "4) Trong số các học sinh không đạt học lực loại giỏi, tỉ lệ học sinh được điểm 8 giữa kì môn Toán là $2,0\\%$."
+            ],
+            "correctAnswer": {
+                "0": "false",
+                "1": "false",
+                "2": "true",
+                "3": "false"
+            },
+            "explanation": "Gọi $A$ là biến cố được điểm 8 giữa kì, $G$ là biến cố đạt học lực loại giỏi. $P(A)=0,7$, $P(G\\mid A)=0,98$, $P(G\\mid\\overline{A})=0,6$.\n$P(A\\cap G)=0,7\\cdot 0,98=0,686$ và $P(G)=0,686+0,3\\cdot 0,6=0,866$.\n1) $P(A\\mid G)=\\dfrac{0,686}{0,866}\\approx 79,2\\%$, không phải $98,0\\%$. Sai.\n2) $P(\\overline{A}\\mid G)=1-P(A\\mid G)\\approx 20,8\\%$, không phải $79,2\\%$. Sai.\n3) $P(A\\cap G)=68,6\\%$. Đúng.\n4) $P(A\\mid\\overline{G})=\\dfrac{0,7\\cdot 0,02}{1-0,866}=\\dfrac{0,014}{0,134}\\approx 10,4\\%$, không phải $2,0\\%$. Sai.\nKết luận: 1 Sai, 2 Sai, 3 Đúng, 4 Sai."
+        },
+        {
+            "id": 9540,
+            "type": "fill_blank",
+            "content": "Điền số tự nhiên thích hợp vào chỗ trống:<br><img src='file/vlcma-toan08-cau40.png' class='mt-4 mb-4 w-full max-w-sm mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Cho đường tròn tâm $O$ và dây cung $MN$ cách tâm một khoảng $25$ cm. Hình vuông lớn và hình vuông nhỏ đều có hai đỉnh nằm trên đường tròn, hai đỉnh còn lại nằm trên dây cung $MN$ như hình vẽ.<br>Hiệu độ dài của cạnh hình vuông lớn và hình vuông nhỏ bằng ___ cm.",
+            "options": [],
+            "correctAnswer": "40",
+            "explanation": "Đặt hệ trục với $MN$ là đường thẳng $y=0$ và tâm $O(0;25)$; hai hình vuông đối xứng qua trục tung như hình vẽ.\nGọi cạnh hình vuông lớn là $L$, cạnh hình vuông nhỏ là $s$ và bán kính đường tròn là $R$. Đỉnh trên của hình vuông lớn $\\left(\\dfrac{L}{2};L\\right)$ và đỉnh dưới của hình vuông nhỏ $\\left(\\dfrac{s}{2};-s\\right)$ cùng nằm trên đường tròn nên:\n$\\dfrac{L^2}{4}+(L-25)^2=R^2$ và $\\dfrac{s^2}{4}+(s+25)^2=R^2$.\nTrừ hai đẳng thức: $\\dfrac54(L^2-s^2)=50(L+s)$, suy ra $L-s=40$ cm.\nKết luận: điền $40$."
+        },
+    ],
     tsa_dochieu_01: [
         {"id": 3101, "type": "multiple_choice", "content": "<div class='reading-passage'><div class='reading-intro'>Đọc văn bản sau và trả lời các câu hỏi từ 1 đến 10:</div><div class='reading-title'>TRỊ LIỆU MIỄN DỊCH TRONG ĐIỀU TRỊ DỊ ỨNG</div><p><span class='reading-para-num'>[0]</span> Phương pháp trị liệu miễn dịch, đặc biệt là miễn dịch dị nguyên đặc hiệu (allergen specific immunotherapy - AIT) đang được đẩy mạnh nghiên cứu, ứng dụng trong điều trị dị ứng và cho thấy nhiều kết quả tích cực.</p><p><span class='reading-para-num'>[1]</span> Bệnh dị ứng đang gia tăng và trở nên phổ biến ở nhóm các nước phát triển, đang phát triển nói chung và Việt Nam nói riêng; tuy nhiên, lâu nay, hầu hết các thuốc chữa trị các bệnh dị ứng mới chỉ tập trung vào điều trị triệu chứng, chỉ có tác dụng chữa trị trong một thời gian nhất định. Các biện pháp chữa trị can thiệp dựa vào cơ chế hình thành và phát triển của bệnh hiện đang được tập trung nghiên cứu và ứng dụng, trong đó, trị liệu miễn dịch là một phương pháp được nghiên cứu sâu rộng và hứa hẹn nhiều tiềm năng trong tương lai gần.</p><p><span class='reading-para-num'>[2]</span> Dị ứng là sự phản ứng quá mức của cơ thể chúng ta trước những dị nguyên vô hại như: phấn hoa, lông chó mèo, bụi nhà... Các loại bệnh dị ứng thường gặp là hen suyễn, viêm mũi, viêm da, dị ứng thực phẩm, sốc phản vệ... Bốn nhóm nguyên nhân chính gây dị ứng là: Tiếp xúc qua da, qua hệ tiêu hóa, qua tiêm chích và qua hô hấp. Theo cơ chế phản ứng miễn dịch và sự tham gia khác nhau giữa các thành phần của hệ miễn dịch, người ta phân ra 4 loại phản ứng dị ứng khác nhau. Tuy nhiên, các bệnh dị ứng phổ biến thường gặp và trị liệu miễn dịch nhắm vào là loại 1 (phản ứng quá mẫn tức thì) và loại 4 (phản ứng quá mẫn muộn). Cơ chế miễn dịch của dị ứng về cơ bản được chia thành 2 giai đoạn: 1 - Mẫn cảm; 2 - Phản ứng dị ứng. Khi chúng ta tiếp xúc lần thứ 2 với dị nguyên sẽ gây ra phản ứng cấp tính dẫn đến các triệu chứng dị ứng như giãn mạch, co thắt phế quản, tiêu chảy, buồn nôn. Phản ứng dị ứng muộn thường xảy ra trong 4 - 6 tiếng sau khi tiếp xúc dị nguyên và thường gây ra các triệu chứng như khó thở, ho, đờm, phù nề. Nếu bệnh nhân tiếp xúc với các dị nguyên trong thời gian dài có thể gây ra phản ứng mạn tính với các triệu chứng như: xơ hóa đường hô hấp, tăng sản tế bào đờm. Trên thực tế, bệnh nhân có thể biểu hiện các bệnh cảnh khác nhau khi tiếp xúc với dị nguyên, như: mắt (viêm kết mạc dị ứng), đường hô hấp trên (viêm mũi dị ứng), đường hô hấp dưới (hen suyễn), da (viêm da cơ địa)... Đối với mỗi bệnh cảnh dị ứng, bệnh nhân có thể được chỉ định dùng thuốc kháng histamine hoặc corticosteroids dạng hít hoặc dạng bôi.</p><p><span class='reading-para-num'>[3]</span> Trong phần lớn các trường hợp, triệu chứng dị ứng sẽ được kiểm soát, tuy nhiên, có một nhóm bệnh nhân vẫn sẽ tiềm ẩn nguy cơ tái phát khi tiếp xúc lại với dị nguyên, do vẫn tồn tại những tế bào T ghi nhớ trong cơ thể. AIT có thể được áp dụng để thay đổi cách hệ miễn dịch đáp ứng với dị nguyên. Các nhà khoa học cũng phát hiện ra rằng, hệ miễn dịch của con người có thể được huấn luyện để nhận biết các dị nguyên có hại và vô hại, từ đó ghi nhớ và những lần tiếp xúc sau không gây ra phản ứng miễn dịch. Đó cũng chính là cơ chế cơ bản của trị liệu miễn dịch và dẫn tới áp dụng phương pháp AIT. Nguyên tắc của AIT là đưa vào cơ thể người bệnh một lượng dị nguyên với liều lượng tăng dần từ thấp đến cao, đến khi đạt một nồng độ nhất định hiệu quả trong việc tạo ra hiện tượng dung nạp miễn dịch của cơ thể đối với loại dị nguyên đó, AIT giúp làm giảm triệu chứng, ngăn ngừa tái phát về sau, kể cả khi tiếp xúc với dị nguyên. Hiện nay, AIT được dùng bằng đường tiêm, viên ngậm dưới lưỡi, tiêm hạch bạch huyết, miếng dán ngoài da. Điều trị miễn dịch dưới da (subcutaneous immunotherapy treatment - SCIT) và điều trị miễn dịch dưới lưỡi (sublingual immunotherapy treatment - SLIT) là hai phương pháp phổ biến nhất thường được sử dụng. Khi được chỉ định áp dụng SCIT, bệnh nhân sau khi được tiêm dị nguyên cần được theo dõi tại cơ sở y tế có khả năng xử lí khi có sốc phản vệ.</p><p><span class='reading-para-num'>[4]</span> Những dữ liệu từ các thử nghiệm lâm sàng cho thấy hiệu quả của AIT trong việc cải thiện chất lượng sống, chức năng phổi, giảm liều dùng corticosteroid, tần suất cơn kịch phát, số lần đo chức năng phổi. Mặc dù tương đối an toàn, AIT vẫn có nguy cơ gây phản ứng phản vệ cho bệnh nhân, do đó nên cân nhắc đối với từng bệnh nhân, tùy theo độ nặng của triệu chứng, liều đang sử dụng để kiểm soát triệu chứng, tác dụng phụ do thuốc và theo mong muốn của bệnh nhân. AIT nên được thực hiện bởi các chuyên gia y tế đã được huấn luyện về dị ứng, tại các cơ sở y tế có trang thiết bị đầy đủ (đối với SCIT) và bệnh nhân đã được cung cấp đầy đủ thông tin về các tác dụng phụ (đối với SLIT).</p><p><span class='reading-para-num'>[5]</span> Hiện nay, với tỉ lệ tăng dần của các bệnh lý hen suyễn, dị ứng tại Việt Nam, AIT sẽ là một phương pháp điều trị cần thiết và khả thi đối với bệnh nhân. Bên cạnh đó, chúng ta cần thực hiện khảo sát về tần suất dị nguyên, các nghiên cứu thử nghiệm lâm sàng đánh giá hiệu quả, tác dụng phụ của AIT trên bệnh nhân ở Việt Nam; cũng như nghiên cứu để sản xuất các kháng nguyên tinh sạch, đảm bảo chất lượng. (TS.BS Trịnh Hoàng Kim Tú, TS Lê Đức Dũng, Tạp chí Khoa học và Đời sống Việt Nam, Số 12 năm 2018)</p></div>Câu 1. Bài viết đề cập tới vấn đề gì?", "options": ["A. Nguyên nhân khiến số người mắc bệnh dị ứng ngày càng cao.", "B. Hiệu quả của phương pháp trị liệu mới trong điều trị bệnh dị ứng.", "C. Ứng dụng phương pháp trị liệu miễn dịch trong điều trị dị ứng.", "D. Các nghiên cứu điều trị bệnh dị ứng đạt hiệu quả cao hiện nay."], "correctAnswer": "C", "explanation": "Ngay tiêu đề và đoạn [0] đã nêu trọng tâm: phương pháp trị liệu miễn dịch, đặc biệt là miễn dịch dị nguyên đặc hiệu (AIT), đang được đẩy mạnh nghiên cứu, ứng dụng trong điều trị dị ứng.\nCác đoạn sau đều xoay quanh cơ chế, cách áp dụng, hiệu quả và hướng phát triển của AIT, không tập trung vào nguyên nhân khiến bệnh dị ứng gia tăng.\nĐáp án: C."},
         {"id": 3102, "type": "multiple_choice", "content": "Câu 2. Câu nào sau đây phản ánh KHÔNG chính xác thực trạng bệnh dị ứng?", "options": ["A. Nhóm nước đang phát triển có tỉ lệ người mắc bệnh dị ứng gia tăng theo thời gian.", "B. Dị ứng có nguyên nhân và triệu chứng khác nhau phụ thuộc vào nguồn gốc bệnh.", "C. Ở Việt Nam, việc điều trị bệnh dị ứng chủ yếu giải quyết ở mức độ giảm triệu chứng bệnh.", "D. Khu vực châu Á có tỉ lệ người bị dị ứng cao do ảnh hưởng của môi trường và khí hậu."], "correctAnswer": "D", "explanation": "Đoạn [1] nói bệnh dị ứng gia tăng ở các nước phát triển, đang phát triển và Việt Nam, đồng thời thuốc hiện nay chủ yếu điều trị triệu chứng;\nđoạn [2] cho thấy nguyên nhân và triệu chứng dị ứng rất đa dạng.\nBài viết không hề nhắc riêng khu vực châu Á hay cho rằng tỉ lệ dị ứng ở đó cao do môi trường, khí hậu.\nĐó là thông tin không chính xác/không có trong bài.\nĐáp án: D."},
