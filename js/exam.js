@@ -1913,9 +1913,6 @@ function openSubmitModal() {
                 if (resultSbd) resultSbd.innerText = currentUser.sbd || '—';
                 document.getElementById('result-student-account').innerText = currentSessionEmail || '—';
                 document.getElementById('result-exam-date').innerText = new Date().toLocaleDateString('vi-VN', {day: '2-digit', month: '2-digit', year: 'numeric'});
-                document.getElementById('result-time-spent').innerText = timeFormatted;
-                document.getElementById('result-accuracy').innerText = accuracy + '%';
-                document.getElementById('result-correct-count').innerText = `${result.correct}/${result.total}`;
 
                 // Bảng kết quả: HSA xanh lá (tổng /150, 3 phần mỗi phần /50);
                 // TSA nền đỏ như cũ, thang 100; THPT nền xanh dương, thang điểm 10 chuẩn Bộ.
