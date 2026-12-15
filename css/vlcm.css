@@ -3054,3 +3054,13 @@ body.theme-light .assess-chart-change { color: #b45309; }
 }
 #modal-web-settings .desktop-mode-row.on .desktop-mode-switch { background: #2563eb; }
 #modal-web-settings .desktop-mode-row.on .desktop-mode-knob { transform: translateX(30px); }
+
+/* Lịch sử: thanh tiến độ ngang đơn giản, không dãy chấm */
+.history-progress { margin-top: 9px; height: 8px; border-radius: 9999px; background: rgba(148,163,184,.25); overflow: hidden; max-width: 420px; }
+.history-progress-fill { display: block; height: 100%; border-radius: 9999px; }
+.history-progress-thpt { background: linear-gradient(90deg,#2563eb,#60a5fa); }
+.history-progress-hsa { background: linear-gradient(90deg,#059669,#34d399); }
+.history-progress-tsa { background: linear-gradient(90deg,#dc2626,#f87171); }
+body.theme-light .history-progress { background: #e2e8f0; }
+.history-row-title { overflow-wrap: anywhere; }
+.assess-chart-svg-wrap { overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
