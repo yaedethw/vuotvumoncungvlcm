@@ -41,7 +41,7 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=109">
+    <link rel="stylesheet" href="css/vlcm.css?v=110">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1805,7 +1805,7 @@
 
                 <!-- Điểm tổng + điểm theo phần -->
                 <div class="w-full flex flex-col md:flex-row gap-4 mt-6">
-                    <div class="bg-vlcm-blue text-white rounded-2xl p-6 md:w-60 shrink-0 flex flex-col items-center justify-center" id="result-score-box">
+                    <div class="bg-vlcm-blue text-white rounded-2xl p-6 md:w-72 shrink-0 flex flex-col items-center justify-center" id="result-score-box">
                         <div class="text-sm font-bold" id="result-score-title">Điểm bài thi</div>
                         <div class="text-[11px] font-semibold opacity-75 tracking-widest" id="result-score-sub">OVERALL SCORE</div>
                         <div class="flex items-baseline gap-1 mt-2">
@@ -1814,17 +1814,18 @@
                         </div>
                         <div class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mt-3" id="result-exam-type-badge">Hệ số</div>
                     </div>
-                    <div class="flex-1 bg-gray-50 rounded-2xl border border-gray-100 px-5 py-4">
+                    <div class="flex-1 bg-gray-50 rounded-2xl border border-gray-100 px-5 py-4" id="result-parts-box">
                         <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1" id="result-parts-title">Số câu đúng theo phần</div>
                         <div id="result-parts-list"></div>
                     </div>
-                </div>
 
                 <!-- Điểm theo 3 phần TSA: Toán 40 · Khoa học 40 · Đọc hiểu 20 -->
-                <div id="result-tsa-sections" class="hidden w-full mt-5">
-                    <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Điểm theo phần thi TSA</div>
+                <div id="result-tsa-sections" class="hidden flex-1">
+                    <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Điểm theo phần thi</div>
                     <div id="result-tsa-sections-list" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
                 </div>
+                </div>
+
 
                 <!-- 3 chỉ số nhanh -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full mt-4">
@@ -2126,21 +2127,21 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=109"></script>
-    <script src="data/exams-questions.js?v=109"></script>
-    <script src="data/courses.js?v=109"></script>
-    <script src="data/library.js?v=109"></script>
-    <script src="js/core.js?v=109"></script>
-    <script src="js/auth.js?v=109"></script>
-    <script src="js/courses.js?v=109"></script>
-    <script src="js/home-community.js?v=109"></script>
-    <script src="js/settings-library.js?v=109"></script>
-    <script src="js/exam.js?v=109"></script>
-    <script src="js/history.js?v=109"></script>
-    <script src="js/realtime.js?v=109"></script>
-    <script src="js/gemini-countdown.js?v=109"></script>
-    <script src="js/mixed-combo.js?v=109"></script>
-    <script src="js/wallet.js?v=109"></script>
-    <script src="js/guard.js?v=109"></script>
+    <script src="data/exams-meta.js?v=110"></script>
+    <script src="data/exams-questions.js?v=110"></script>
+    <script src="data/courses.js?v=110"></script>
+    <script src="data/library.js?v=110"></script>
+    <script src="js/core.js?v=110"></script>
+    <script src="js/auth.js?v=110"></script>
+    <script src="js/courses.js?v=110"></script>
+    <script src="js/home-community.js?v=110"></script>
+    <script src="js/settings-library.js?v=110"></script>
+    <script src="js/exam.js?v=110"></script>
+    <script src="js/history.js?v=110"></script>
+    <script src="js/realtime.js?v=110"></script>
+    <script src="js/gemini-countdown.js?v=110"></script>
+    <script src="js/mixed-combo.js?v=110"></script>
+    <script src="js/wallet.js?v=110"></script>
+    <script src="js/guard.js?v=110"></script>
 </body>
 </html>
