@@ -681,7 +681,11 @@
             }).join('');
 
             const points = selected.points || [];
-            const width = 720, height = 300, padL = 52, padR = 24, padT = 26, padB = 46;
+            // Khung giãn theo số bài: mỗi điểm cách nhau tối thiểu 72px
+            // để nhãn điểm/Bài/ngày không chồng nhau khi có nhiều bài;
+            // khung cuộn ngang trong .assess-chart-svg-wrap.
+            const padL = 52, padR = 24, padT = 26, padB = 46, height = 300;
+            const width = Math.max(720, padL + padR + Math.max(0, points.length - 1) * 72);
             const innerW = width - padL - padR, innerH = height - padT - padB;
             const xAt = i => points.length <= 1 ? padL + innerW / 2 : padL + (i / (points.length - 1)) * innerW;
             const yAt = percent => padT + (1 - Math.max(0, Math.min(100, percent)) / 100) * innerH;
@@ -719,12 +723,12 @@
                 <div class="assess-chart-head">
                     <div>
                         <h3>Biểu đồ điểm qua từng bài làm</h3>
-                        <p>Chọn môn để xem. Bấm vào từng điểm trên biểu đồ để xem tên đề, ngày làm và điểm của bài đó.</p>
+                        <p>Chọn môn để xem. Bấm vào từng điểm trên biểu đồ để xem tên đề, ngày làm và điểm của bài đó.${points.length > 10 ? ' Biểu đồ dài, kéo ngang để xem các bài cũ hơn.' : ''}</p>
                     </div>
                 </div>
                 <div class="assess-chart-chips">${chips}</div>
                 <div class="assess-chart-svg-wrap">
-                    <svg class="assess-chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Biểu đồ điểm ${escapeHtml(selected.label)} qua ${points.length} bài">
+                    <svg class="assess-chart-svg" style="width:${width}px;min-width:${width}px" viewBox="0 0 ${width} ${height}" role="img" aria-label="Biểu đồ điểm ${escapeHtml(selected.label)} qua ${points.length} bài">
                         ${grid}
                         ${areaPath ? `<path d="${areaPath}" fill="${color}" opacity="0.16"></path>` : ''}
                         ${points.length > 1 ? `<polyline points="${linePoints}" fill="none" stroke="${color}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></polyline>` : ''}
@@ -994,9 +998,10 @@
                     </div>`;
             } else {
                 listHTML = '<div class="history-list">' + filtered.map(hist => {
-                    const total = Number(hist.total) || 0;
-                    const correct = Number(hist.correct) || 0;
+                    const total = Math.max(0, Math.round(Number(hist.total) || 0));
+                    const correct = Math.min(total, Math.max(0, Math.round(Number(hist.correct) || 0)));
                     const accuracy = total > 0 ? ((correct / total) * 100).toFixed(1).replace(/\.0$/, '') : '0';
+                    const progressPercent = total > 0 ? Math.max(0, Math.min(100, (correct / total) * 100)) : 0;
                     const comboPending = typeof isPendingComboHistoryEntry === 'function' && isPendingComboHistoryEntry(hist, currentUser);
                     const scoreThemeClass = 'history-score-' + String(hist.historyType || 'thpt').toLowerCase();
                     const scoreDisplay = comboPending
@@ -1012,10 +1017,11 @@
                             <div class="flex-1 min-w-0">
                                 <div class="history-row-title">${escapeHtml(hist.examName || 'Bài thi')}</div>
                                 <div class="history-row-meta">
-                                    <span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(hist.date || '')}</span>
-                                    <span><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(hist.timeSpent || '')}</span>
+                                    ${hist.date ? `<span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(hist.date)}</span>` : ''}
+                                    ${hist.timeSpent ? `<span><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(hist.timeSpent)}</span>` : ''}
                                     ${comboPending ? '<span><i class="fa-solid fa-hourglass-half mr-1"></i>Đang chấm điểm, tra cứu sau 15 phút</span>' : `<span><i class="fa-solid fa-bullseye mr-1"></i>Độ chính xác ${accuracy}%</span>`}
                                 </div>
+                                ${comboPending ? '' : `<div class="history-progress" role="img" aria-label="Đúng ${correct} trên ${total} câu"><span class="history-progress-fill history-progress-${hist.historyType.toLowerCase()}" style="width:${progressPercent}%"></span></div>`}
                             </div>
                             <div class="history-row-actions flex items-center gap-4 shrink-0">
                                 <div class="text-right">
@@ -1065,5 +1071,7 @@
                     ${listHTML}
                 </div>
             `);
+            const chartWrap = container.querySelector('.assess-chart-svg-wrap');
+            if (chartWrap) chartWrap.scrollLeft = chartWrap.scrollWidth;
         }
 
