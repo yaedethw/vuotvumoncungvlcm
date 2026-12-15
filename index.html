@@ -2,7 +2,20 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta id="vlcm-viewport" name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // Chế độ máy tính trên điện thoại: áp dụng NGAY trong <head>, trước khi
+        // vẽ giao diện, để không nhấp nháy bố cục điện thoại rồi mới nhảy.
+        // Bật: viewport rộng 1280 như màn hình máy tính, trình duyệt tự thu
+        // vừa màn hình điện thoại, học sinh phóng to bằng hai ngón tay được
+        // (không khóa maximum-scale / user-scalable).
+        try {
+            if (localStorage.getItem('vlcm_desktop_mode') === '1') {
+                document.getElementById('vlcm-viewport').setAttribute('content', 'width=1280');
+                document.documentElement.classList.add('vlcm-desktop-mode');
+            }
+        } catch (e) {}
+    </script>
     <meta name="theme-color" content="#1e3a8a">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +54,7 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=115">
+    <link rel="stylesheet" href="css/vlcm.css?v=116">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1213,7 +1226,7 @@
                     <h2 class="text-lg font-black"><i class="fa-solid fa-gear text-blue-700 mr-1.5"></i>Cài đặt trang web</h2>
                     <button type="button" onclick="closeWebSettings()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
                 </div>
-                <p class="text-sm text-slate-500 mb-5">Thay ảnh đại diện, nền và font chữ. Thay xong áp dụng ngay.</p>
+                <p class="text-sm text-slate-500 mb-5">Thay ảnh đại diện, nền, font chữ và giao diện trên điện thoại. Thay xong áp dụng ngay.</p>
 
                 <h3 class="font-black mb-3">Ảnh đại diện</h3>
                 <div class="flex items-center gap-4 mb-6">
@@ -1278,6 +1291,16 @@
                         <span class="font-option-desc block text-xs mt-1">Chữ thoáng, dễ đọc khi làm bài dài.</span>
                     </button>
                 </div>
+
+                <h3 class="font-black mb-1 mt-6">Giao diện trên điện thoại</h3>
+                <p class="text-sm text-slate-500 mb-3">Bật lên thì điện thoại hiện giao diện như máy tính, kể cả lúc làm bài thi: Đọc hiểu và Khoa học hai cột ngữ liệu bên trái, câu hỏi bên phải. Dùng hai ngón tay để phóng to, thu nhỏ.</p>
+                <button type="button" id="desktop-mode-toggle" class="desktop-mode-row" role="switch" aria-checked="false" onclick="toggleDesktopMode()">
+                    <span class="desktop-mode-text">
+                        <span class="desktop-mode-title"><i class="fa-solid fa-desktop text-blue-700 mr-1.5"></i>Chế độ máy tính trên điện thoại</span>
+                        <span class="desktop-mode-state" id="desktop-mode-state">Đang tắt: giao diện điện thoại như hiện tại</span>
+                    </span>
+                    <span class="desktop-mode-switch" aria-hidden="true"><span class="desktop-mode-knob"></span></span>
+                </button>
             </div>
         </div>
 
@@ -2142,21 +2165,21 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=115"></script>
-    <script src="data/exams-questions.js?v=115"></script>
-    <script src="data/courses.js?v=115"></script>
-    <script src="data/library.js?v=115"></script>
-    <script src="js/core.js?v=115"></script>
-    <script src="js/auth.js?v=115"></script>
-    <script src="js/courses.js?v=115"></script>
-    <script src="js/home-community.js?v=115"></script>
-    <script src="js/settings-library.js?v=115"></script>
-    <script src="js/exam.js?v=115"></script>
-    <script src="js/history.js?v=115"></script>
-    <script src="js/realtime.js?v=115"></script>
-    <script src="js/gemini-countdown.js?v=115"></script>
-    <script src="js/mixed-combo.js?v=115"></script>
-    <script src="js/wallet.js?v=115"></script>
-    <script src="js/guard.js?v=115"></script>
+    <script src="data/exams-meta.js?v=116"></script>
+    <script src="data/exams-questions.js?v=116"></script>
+    <script src="data/courses.js?v=116"></script>
+    <script src="data/library.js?v=116"></script>
+    <script src="js/core.js?v=116"></script>
+    <script src="js/auth.js?v=116"></script>
+    <script src="js/courses.js?v=116"></script>
+    <script src="js/home-community.js?v=116"></script>
+    <script src="js/settings-library.js?v=116"></script>
+    <script src="js/exam.js?v=116"></script>
+    <script src="js/history.js?v=116"></script>
+    <script src="js/realtime.js?v=116"></script>
+    <script src="js/gemini-countdown.js?v=116"></script>
+    <script src="js/mixed-combo.js?v=116"></script>
+    <script src="js/wallet.js?v=116"></script>
+    <script src="js/guard.js?v=116"></script>
 </body>
 </html>
