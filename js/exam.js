@@ -1933,6 +1933,7 @@ function openSubmitModal() {
                     document.getElementById('result-banner-tsa').classList.add('hidden');
                     document.getElementById('result-banner-tsa-sub').classList.add('hidden');
                     document.getElementById('result-banner-hsa').classList.remove('hidden');
+                    document.getElementById('result-tsa-sections').classList.add('hidden');
                     document.getElementById('result-score-title').innerText = 'Tổng điểm';
                     document.getElementById('result-score-sub').innerText = 'TOTAL SCORE';
                     document.getElementById('result-score-max').innerText = '/ 150';
@@ -1984,10 +1985,32 @@ function openSubmitModal() {
                         overallScore = (parseFloat(result.score) || 0).toFixed(2);
                         document.getElementById('result-score-max').innerText = '/ 10';
                         document.getElementById('result-exam-type-badge').innerText = "Thang điểm 10 · Chuẩn cấu trúc Bộ GD&ĐT";
+                        document.getElementById('result-tsa-sections').classList.add('hidden');
                     } else {
-                        overallScore = result.total > 0 ? ((result.correct / result.total) * 100).toFixed(2) : '0.00';
+                        // TSA chia 3 phần: Toán 40 + Khoa học 40 + Đọc hiểu 20 = 100.
+                        // Thi một phần thì tổng /100 là điểm phần đó quy ra thang của phần.
+                        const tsaSections = [
+                            { key: 'math', vi: 'Tư Duy Toán Học', max: 40 },
+                            { key: 'science', vi: 'Tư Duy Khoa Học', max: 40 },
+                            { key: 'reading', vi: 'Tư Duy Đọc Hiểu', max: 20 },
+                        ];
+                        const fmtTsaScore = v => String(Math.round(v * 100) / 100).replace('.', ',');
+                        let tsaTotal = 0;
+                        document.getElementById('result-tsa-sections-list').innerHTML = tsaSections.map(sec => {
+                            const taken = examCategory === sec.key;
+                            const secScore = taken && result.total > 0 ? (result.correct / result.total) * sec.max : 0;
+                            if (taken) tsaTotal = secScore;
+                            return `<div class="tsa-section-box ${taken ? 'taken' : ''}">
+                                <div class="text-base font-extrabold text-gray-800">${sec.vi}</div>
+                                <div class="tsa-section-score">${taken ? fmtTsaScore(secScore) : '—'}</div>
+                                <div class="text-sm font-bold text-gray-400">/ ${sec.max} điểm</div>
+                                <div class="text-xs text-gray-400 mt-1">${taken ? `Đúng ${result.correct}/${result.total} câu` : 'Chưa thi phần này'}</div>
+                            </div>`;
+                        }).join('');
+                        document.getElementById('result-tsa-sections').classList.remove('hidden');
+                        overallScore = fmtTsaScore(tsaTotal);
                         document.getElementById('result-score-max').innerText = '/ 100';
-                        document.getElementById('result-exam-type-badge').innerText = "Thang điểm 100 · Barem TSA";
+                        document.getElementById('result-exam-type-badge').innerText = "Thang điểm 100 · Toán 40 · Khoa học 40 · Đọc hiểu 20";
                     }
                     document.getElementById('result-score-value').innerText = overallScore;
 
