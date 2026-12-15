@@ -2356,21 +2356,31 @@ body.exam-passage-resizing * { cursor: col-resize !important; }
 #view-exam-result.result-theme-tsa .result-review-btn { background-color: #d64545 !important; }
 #view-exam-result.result-theme-tsa .result-review-btn:hover { background-color: #c2413f !important; }
 #view-exam-result #result-score-box.bg-hsa-green { background-color: #15803d !important; color: #ffffff !important; }
-/* Bảng kết quả toàn màn hình */
-#view-exam-result { padding: 0; align-items: stretch; overflow: hidden; }
+/* Bảng kết quả toàn màn hình, bố cục cố định cân đối */
+#view-exam-result { padding: 0; align-items: stretch; overflow: hidden; background: #ffffff; }
 #view-exam-result > .absolute { display: none; }
 #view-exam-result .result-shell { max-width: none; width: 100vw; height: 100dvh; margin: 0; }
-#view-exam-result #result-paper { flex: 1 1 auto; min-height: 0; overflow-y: auto; border: none; border-radius: 0; box-shadow: none; padding-left: max(24px, calc((100vw - 1240px) / 2)); padding-right: max(24px, calc((100vw - 1240px) / 2)); display: flex; flex-direction: column; justify-content: center; }
-#view-exam-result .result-shell > .flex.gap-4 { padding: 14px max(24px, calc((100vw - 1240px) / 2)); background: #ffffff; border-top: 1px solid #f1f5f9; margin-top: 0 !important; }
-#view-exam-result #result-score-value { font-size: clamp(3.2rem, 7vw, 5.5rem); line-height: 1; }
-#view-exam-result #result-banner-tsa { font-size: clamp(1.25rem, 3vw, 1.9rem); padding-top: 14px; padding-bottom: 14px; }
-#view-exam-result .tsa-section-box { border-radius: 18px; padding: 28px 16px; display: flex; flex-direction: column; justify-content: center; min-height: 190px; text-align: center; border: 2px solid #f3f4f6; background: #ffffff; }
+#view-exam-result #result-paper { flex: 1 1 auto; min-height: 0; overflow-y: auto; border: none; border-radius: 0; box-shadow: none; padding: 28px max(24px, calc((100vw - 1100px) / 2)) 20px; display: flex; flex-direction: column; }
+#view-exam-result .result-shell > .flex.gap-4 { flex-shrink: 0; padding: 14px max(24px, calc((100vw - 1100px) / 2)); background: #ffffff; border-top: 1px solid #f1f5f9; margin-top: 0 !important; }
+#view-exam-result #result-banner-tsa { font-size: clamp(1.2rem, 2.6vw, 1.7rem); padding-top: 12px; padding-bottom: 12px; }
+/* Hàng giữa: 2 cột cân nhau, cao bằng nhau, lấp hết khoảng còn lại */
+#view-exam-result .result-main-row { flex: 1 1 auto; min-height: 320px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+#view-exam-result #result-score-box { height: 100%; }
+#view-exam-result #result-score-value { font-size: clamp(4rem, 6vw, 5rem); line-height: 1; }
+#view-exam-result #result-parts-box { height: 100%; overflow-y: auto; }
+#view-exam-result #result-tsa-sections { height: 100%; display: flex; flex-direction: column; }
+#view-exam-result #result-tsa-sections.hidden { display: none; }
+#view-exam-result #result-tsa-sections-list { flex: 1 1 auto; display: grid; grid-template-rows: repeat(3, 1fr); gap: 12px; }
+#view-exam-result .tsa-section-box { border-radius: 16px; padding: 14px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 2px solid #f3f4f6; background: #ffffff; }
 #view-exam-result .tsa-section-box.taken { border-color: #f2b8b5; background: #fff5f5; }
-#view-exam-result .tsa-section-score { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900; line-height: 1.1; color: #d64545; }
+#view-exam-result .tsa-section-score { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 900; line-height: 1.1; color: #d64545; }
 #view-exam-result .tsa-section-box:not(.taken) .tsa-section-score { color: #d1d5db; }
-@media (max-width: 640px) {
-    #view-exam-result #result-paper { justify-content: flex-start; padding: 20px 16px; }
+@media (max-width: 767px) {
+    #view-exam-result #result-paper { padding: 20px 16px 16px; }
     #view-exam-result .result-shell > .flex.gap-4 { padding: 12px 16px; }
+    #view-exam-result .result-main-row { grid-template-columns: 1fr; min-height: 0; }
+    #view-exam-result #result-score-value { font-size: 3.4rem; }
+    #view-exam-result .tsa-section-box { padding: 16px; }
 }
 
 /* Điểm trong lịch sử theo màu kỳ thi: TSA đỏ, THPT xanh dương, HSA xanh lá */
