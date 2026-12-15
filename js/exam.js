@@ -2085,10 +2085,71 @@ function openSubmitModal() {
             openReviewExam();
         }
 
+        // Xem lại bài hai cột cho Đọc hiểu/Khoa học: ngữ liệu trái, câu hỏi +
+        // đáp án + lời giải phải, tách từng phần như phòng thi.
+        let reviewSplitLayout = false;
+        let reviewPassageGroups = [];
+        let reviewQuestionGroup = [];
+        let reviewCurrentGroup = 0;
+
+        function applyReviewSection() {
+            const panel = document.getElementById('review-passage-panel');
+            const layout = document.getElementById('review-split-layout');
+            const nav = document.getElementById('review-section-nav');
+            if (panel) panel.classList.toggle('hidden', !reviewSplitLayout);
+            if (layout) layout.classList.toggle('is-split-review', reviewSplitLayout);
+            if (nav) nav.classList.toggle('hidden', !(reviewSplitLayout && reviewPassageGroups.length > 1));
+            if (!reviewSplitLayout) return;
+            const group = reviewPassageGroups[reviewCurrentGroup];
+            if (!group) return;
+            const content = document.getElementById('review-passage-content');
+            const range = document.getElementById('review-passage-range');
+            const pScroll = document.getElementById('review-passage-scroll');
+            if (content) content.innerHTML = group.html;
+            if (range) range.textContent = group.start === group.end ? `Câu ${group.start + 1}` : `Câu ${group.start + 1} – ${group.end + 1}`;
+            if (pScroll) pScroll.scrollTop = 0;
+            document.querySelectorAll('#review-content-container .review-question-item').forEach(item => {
+                item.classList.toggle('hidden', parseInt(item.dataset.group, 10) !== reviewCurrentGroup);
+            });
+            const label = document.getElementById('review-section-label');
+            if (label) label.textContent = `Phần ${reviewCurrentGroup + 1}/${reviewPassageGroups.length} · Câu ${group.start + 1} – ${group.end + 1}`;
+            const prev = document.getElementById('review-section-prev');
+            const next = document.getElementById('review-section-next');
+            if (prev) prev.disabled = reviewCurrentGroup <= 0;
+            if (next) next.disabled = reviewCurrentGroup >= reviewPassageGroups.length - 1;
+            if (window.MathJax && content) MathJax.typesetPromise([content]).catch((err) => console.log(err.message));
+        }
+
+        function goToReviewSection(groupIndex, questionIndex) {
+            if (!reviewSplitLayout || !reviewPassageGroups.length) return;
+            reviewCurrentGroup = Math.max(0, Math.min(reviewPassageGroups.length - 1, groupIndex));
+            applyReviewSection();
+            const scrollEl = document.getElementById('review-content-container')?.parentElement;
+            if (questionIndex !== undefined && questionIndex !== null) {
+                const el = document.getElementById('review-question-' + (questionIndex + 1));
+                if (el && scrollEl) { requestAnimationFrame(() => fastSmoothScroll(scrollEl, el, 320, 24)); return; }
+            }
+            if (scrollEl) scrollEl.scrollTop = 0;
+        }
+
+        function stepReviewSection(delta) { goToReviewSection(reviewCurrentGroup + delta); }
+
         function renderReviewContainer(examData) {
             const container = document.getElementById('review-content-container'); 
             container.innerHTML = ''; 
             container.classList.toggle('reading-exam', examData.some(q => String(q.content || '').includes('reading-passage')));
+            const reviewMeta = examsMeta.find(e => e.id === currentExamId);
+            reviewSplitLayout = isSplitPassageExam(reviewMeta);
+            let reviewStems = null;
+            if (reviewSplitLayout) {
+                const built = buildExamPassageGroups(examData);
+                reviewPassageGroups = built.groups;
+                reviewQuestionGroup = built.questionGroup;
+                reviewStems = built.stems;
+                reviewCurrentGroup = 0;
+            } else {
+                reviewPassageGroups = []; reviewQuestionGroup = []; reviewCurrentGroup = 0;
+            }
 
             examData.forEach((q, index) => {
                 let isFullyCorrect = checkQuestionCorrectness(q);
@@ -2096,10 +2157,10 @@ function openSubmitModal() {
                 let borderColor = isFullyCorrect ? "border-green-200 bg-green-50/30" : "border-red-200 bg-red-50/30";
                 
                 let questionHTML = `
-                    <div id="review-question-${index + 1}" class="flex items-start gap-4 mb-8 scroll-mt-6 p-6 rounded-2xl border ${borderColor}">
+                    <div id="review-question-${index + 1}" data-group="${reviewSplitLayout ? reviewQuestionGroup[index] : 0}" class="review-question-item flex items-start gap-4 mb-8 scroll-mt-6 p-6 rounded-2xl border ${borderColor}">
                         <div class="w-10 h-10 shrink-0 ${qColor} text-white rounded-full flex items-center justify-center font-bold text-lg shadow-sm">${index + 1}</div>
                         <div class="pt-1 flex-1 text-lg text-gray-800 w-full">
-                            <div class="mb-4 leading-relaxed font-medium">${q.type === 'drag_drop' ? buildDragDropReviewHTML(q) : (q.type === 'fill_blank' ? fillBlankDisplayContent(q) : q.content)}</div>
+                            <div class="mb-4 leading-relaxed font-medium">${q.type === 'drag_drop' ? buildDragDropReviewHTML(reviewSplitLayout ? {...q, content: reviewStems[index]} : q) : (q.type === 'fill_blank' ? fillBlankDisplayContent(reviewSplitLayout ? {...q, content: reviewStems[index]} : q) : (reviewSplitLayout ? reviewStems[index] : q.content))}</div>
                 `;
 
                 if (q.type === 'true_false') {
@@ -2255,11 +2316,11 @@ function openSubmitModal() {
                                 <span id="exp-btn-text-${index}">Xem lời giải chi tiết</span>
                                 <i id="exp-icon-${index}" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
                             </button>
-                            <div id="exp-box-${index}" class="hidden mt-3 p-4 bg-amber-50/60 border border-amber-200 rounded-xl text-base text-gray-800 leading-relaxed">
+                            <div id="exp-box-${index}" class="explanation-box hidden mt-3 p-5 bg-amber-50/60 border border-amber-200 rounded-xl text-gray-800">
                                 <div class="font-bold text-amber-900 mb-1.5 flex items-center gap-2 text-sm uppercase tracking-wide">
                                     <i class="fa-solid fa-pen-nib"></i> Lời giải chi tiết
                                 </div>
-                                <div class="whitespace-pre-line">${explanationText}</div>
+                                <div class="explanation-body">${explanationText}</div>
                             </div>
                         </div>
                     `;
@@ -2270,6 +2331,7 @@ function openSubmitModal() {
                 
             });
 
+            applyReviewSection();
             if (window.MathJax) {
                 MathJax.typesetPromise([container]).catch((err) => console.log(err.message));
             }
@@ -2293,6 +2355,10 @@ function toggleExplanation(index) {
         }
 
         function scrollToReviewQuestion(index) {
+            if (reviewSplitLayout) {
+                const g = reviewQuestionGroup[index - 1];
+                if (g !== undefined && g !== reviewCurrentGroup) { goToReviewSection(g, index - 1); return; }
+            }
             const questionElement = document.getElementById('review-question-' + index);
             const scrollContainer = document.getElementById('review-content-container')?.parentElement;
             fastSmoothScroll(scrollContainer, questionElement, 320, 24);
