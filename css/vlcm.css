@@ -2922,3 +2922,25 @@ body.theme-light .assess-chart-change { color: #b45309; }
     .assess-topic-bar { grid-column: 1 / -1; order: 3; }
     .assess-chart-chip { font-size: 13.5px; padding: 9px 13px; }
 }
+
+/* ===== Xem lại bài hai cột (Đọc hiểu/Khoa học): ngữ liệu trái - câu hỏi phải ===== */
+.review-passage-panel{display:flex;flex-direction:column;flex:1 1 46%;min-width:0;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.review-passage-panel.hidden{display:none}
+.review-passage-scroll{flex:1;min-height:0;overflow-y:auto;padding:20px 26px 60px;scrollbar-width:thin}
+#review-passage-content{font-size:17.5px;line-height:1.8;color:#1f2937}
+#review-passage-content>div{font-size:17.5px;line-height:1.8}
+#review-passage-content .reading-passage{background:transparent;border:none;border-radius:0;padding:0;margin:0;max-height:none;overflow:visible;color:#1f2937}
+#review-passage-content img{max-width:100%;height:auto}
+#review-passage-content table{max-width:100%}
+#review-split-layout.is-split-review #review-main-panel{flex:1 1 54%}
+#review-split-layout.is-split-review .review-question-item .text-lg{font-size:17.5px;line-height:1.75}
+@media (max-width:767px){
+  .review-passage-panel{flex:0 0 42%;max-height:42%}
+  .review-passage-scroll{padding:14px 16px 30px}
+  #review-passage-content,#review-passage-content>div{font-size:16.5px}
+  #review-split-layout.is-split-review .review-question-item .text-lg{font-size:16.5px}
+}
+/* Lời giải chi tiết: thoáng dòng, dễ đọc */
+.explanation-box{line-height:1.75;font-size:16.5px}
+.explanation-body{white-space:pre-line;line-height:1.8;letter-spacing:.1px}
+.explanation-body mjx-container{margin:2px 0}
