@@ -1789,6 +1789,12 @@ function openSubmitModal() {
         }
         async function submitExam(forceSubmit = false) {
             // Đang ở màn chuyển môn của bài thi ghép 3 môn: không nộp lại môn cũ.
+            if (typeof tsaComboAwaitingNext === 'function' && tsaComboAwaitingNext()) {
+                allowExamFullscreenExit = false;
+                hideExamFullscreenExitModal();
+                if (typeof showTsaComboTransition === 'function') showTsaComboTransition(false);
+                return;
+            }
             if (typeof comboExamAwaitingNext === 'function' && comboExamAwaitingNext()) {
                 allowExamFullscreenExit = false;
                 hideExamFullscreenExitModal();
@@ -1873,6 +1879,7 @@ function openSubmitModal() {
                     subject: submittedMeta.subject || null,
                     sbd: currentUser.sbd || null,
                     examName: document.getElementById('active-exam-title').innerText,
+                    tsaComboId: (typeof tsaComboSession !== 'undefined' && tsaComboSession) ? tsaComboSession.id : null,
                     type: currentExamType,
                     score: result.score,
                     total: result.total,
@@ -1898,6 +1905,9 @@ function openSubmitModal() {
 
                 // Bài thi ghép 3 môn: chuyển môn tiếp theo / hiện kết quả tổ hợp
                 // thay cho bảng kết quả một môn.
+                if (typeof handleTsaComboPartSubmitted === 'function' && handleTsaComboPartSubmitted(result)) {
+                    return;
+                }
                 if (typeof handleComboPartSubmitted === 'function' && handleComboPartSubmitted(result)) {
                     return;
                 }
@@ -2012,15 +2022,22 @@ function openSubmitModal() {
                         ];
                         const fmtTsaScore = v => String(Math.round(v * 100) / 100).replace('.', ',');
                         let tsaTotal = 0;
+                        const tsaComboRes = window.__tsaComboResult;
                         document.getElementById('result-tsa-sections-list').innerHTML = tsaSections.map(sec => {
-                            const taken = examCategory === sec.key;
-                            const secScore = taken && result.total > 0 ? (result.correct / result.total) * sec.max : 0;
-                            if (taken) tsaTotal = secScore;
+                            const comboPart = tsaComboRes ? tsaComboRes.parts.find(p => p.key === sec.key) : null;
+                            const taken = comboPart ? true : examCategory === sec.key;
+                            const correctCount = comboPart ? comboPart.correct : result.correct;
+                            const totalCount = comboPart ? comboPart.total : result.total;
+                            const secScore = taken && totalCount > 0 ? (correctCount / totalCount) * sec.max : 0;
+                            if (taken) tsaTotal += secScore;
                             return `<div class="tsa-section-row ${taken ? 'taken' : ''}">
-                                <div class="tsa-section-count"><span>${taken ? result.correct : '—'}</span><small>| 0 - ${sec.max}</small></div>
+                                <div class="tsa-section-count"><span>${taken ? correctCount : '—'}</span><small>| 0 - ${sec.max}</small></div>
                                 <div class="tsa-section-name"><b>${sec.vi}</b><i>${sec.en}</i>${taken ? '' : '<em>Chưa thi phần này</em>'}</div>
                             </div>`;
                         }).join('');
+                        if (tsaComboRes) {
+                            document.getElementById('result-exam-title').innerText = 'Ghép đề TSA · ' + tsaComboRes.parts.map(p => p.title).join(' + ');
+                        }
                         document.getElementById('result-tsa-sections').classList.remove('hidden');
                         document.getElementById('result-parts-box').classList.add('hidden');
                         overallScore = fmtTsaScore(tsaTotal);
@@ -2092,6 +2109,10 @@ function openSubmitModal() {
         }
 
         function openReviewExam() {
+            if (window.__tsaComboResult && typeof tsaComboReview !== 'undefined' && tsaComboReview && currentExamId === tsaComboReview.parts[2].examId && !window.__tsaComboReviewOpened) {
+                window.__tsaComboReviewOpened = true;
+                if (typeof openTsaComboReviewPart === 'function') { openTsaComboReviewPart(0); return; }
+            }
             setExamMode(false);
             exitExamFullscreen();
             document.getElementById('view-exam-result').classList.add('hidden');
@@ -2116,6 +2137,7 @@ function openSubmitModal() {
         }
 
         function openReviewFromHistory(historyId) {
+            window.__tsaComboResult = null; window.__tsaComboReviewOpened = false;
             const hist = currentUser.examHistory.find(h => h.id === historyId);
             if (!hist) return;
             currentExamId = hist.examId;

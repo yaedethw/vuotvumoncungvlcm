@@ -783,3 +783,219 @@
                 </div>
                 <p class="text-xs text-gray-500 font-semibold mt-3">Học viên chưa đủ 3 môn được xếp sau và chưa có điểm tổng. Điểm thi ghép 3 môn hiện sau 15 phút chấm điểm; điểm đề lẻ cập nhật ngay khi nộp bài.</p>`;
         }
+
+        // --- GHÉP ĐỀ TSA: bốc NGUYÊN ĐỀ mỗi phần (khác THPT bốc câu lẻ) ---
+        const TSA_COMBO_PARTS = [
+            { key: 'math', label: 'Tư duy Toán học', time: 60, max: 40 },
+            { key: 'reading', label: 'Tư duy Đọc hiểu', time: 30, max: 20 },
+            { key: 'science', label: 'Tư duy Khoa học', time: 60, max: 40 }
+        ];
+        let tsaComboMode = 'random';
+        let tsaComboPicks = { math: null, reading: null, science: null };
+        let tsaComboSession = null;
+        let tsaComboReview = null;
+
+        function tsaComboExams(category) {
+            return examsMeta.filter(e => e.type === 'TSA' && e.category === category && !e.hideFromList);
+        }
+        function tsaComboRandomPick(category, rng) {
+            const list = tsaComboExams(category);
+            if (!list.length) return null;
+            const r = typeof rng === 'function' ? rng() : Math.random();
+            return list[Math.min(list.length - 1, Math.floor(r * list.length))].id;
+        }
+        function tsaComboRollAll(rng) {
+            TSA_COMBO_PARTS.forEach(p => { tsaComboPicks[p.key] = tsaComboRandomPick(p.key, rng); });
+            return { ...tsaComboPicks };
+        }
+        function tsaComboExamTitle(id) {
+            const m = examsMeta.find(e => e.id === id);
+            return m ? m.title : '—';
+        }
+        function openTsaComboModal() {
+            if (!currentUser || !currentSessionEmail) { showToast('Bạn đăng nhập trước rồi ghép đề TSA nhé.'); return; }
+            if (typeof isVipUnlocked === 'function' && !isVipUnlocked('practice-tsa')) {
+                if (typeof openShopModal === 'function') openShopModal('practice-tsa', null, null);
+                return;
+            }
+            if (!tsaComboPicks.math) tsaComboRollAll();
+            renderTsaComboModal();
+            document.getElementById('modal-tsa-combo').classList.remove('hidden');
+        }
+        function closeTsaComboModal() { document.getElementById('modal-tsa-combo').classList.add('hidden'); }
+        function setTsaComboMode(mode) {
+            tsaComboMode = mode === 'choose' ? 'choose' : 'random';
+            if (tsaComboMode === 'random') tsaComboRollAll();
+            renderTsaComboModal();
+        }
+        function rerollTsaCombo() { tsaComboRollAll(); renderTsaComboModal(); }
+        function setTsaComboPick(category, examId) { tsaComboPicks[category] = examId; }
+        function renderTsaComboModal() {
+            const tabs = document.getElementById('tsa-combo-mode-row');
+            if (tabs) tabs.innerHTML = [
+                { key: 'random', label: '<i class="fa-solid fa-shuffle"></i> Bốc ngẫu nhiên' },
+                { key: 'choose', label: '<i class="fa-solid fa-list-check"></i> Tự chọn đề' }
+            ].map(m => `<button type="button" onclick="setTsaComboMode('${m.key}')" class="vlcm-subject-chip ${tsaComboMode === m.key ? 'active' : ''}">${m.label}</button>`).join('');
+            const body = document.getElementById('tsa-combo-body');
+            if (!body) return;
+            if (tsaComboMode === 'random') {
+                body.innerHTML = TSA_COMBO_PARTS.map((p, i) => `
+                    <div class="vlcm-feature-note" style="margin-bottom:.6rem">
+                        <b>Phần ${i + 1}/3 · ${p.label}</b> (${p.time} phút)<br>
+                        <span style="font-size:1.05rem;font-weight:800">${vlcmEsc(tsaComboExamTitle(tsaComboPicks[p.key]))}</span>
+                    </div>`).join('')
+                    + `<button type="button" onclick="rerollTsaCombo()" class="vlcm-subject-chip" style="margin-bottom:.4rem"><i class="fa-solid fa-dice"></i> Bốc lại 3 đề khác</button>`;
+            } else {
+                body.innerHTML = TSA_COMBO_PARTS.map((p, i) => `
+                    <div style="margin-bottom:.9rem">
+                        <label class="vlcm-feature-label" for="tsa-combo-select-${p.key}">Phần ${i + 1}/3 · ${p.label} (${p.time} phút)</label>
+                        <select id="tsa-combo-select-${p.key}" class="vlcm-feature-select" onchange="setTsaComboPick('${p.key}', this.value)">
+                            ${tsaComboExams(p.key).map(e => `<option value="${e.id}" ${tsaComboPicks[p.key] === e.id ? 'selected' : ''}>${vlcmEsc(e.title)} · ${e.questionsCount} câu</option>`).join('')}
+                        </select>
+                    </div>`).join('');
+                TSA_COMBO_PARTS.forEach(p => {
+                    const sel = document.getElementById('tsa-combo-select-' + p.key);
+                    if (sel) tsaComboPicks[p.key] = sel.value;
+                });
+            }
+        }
+        function startTsaCombo() {
+            if (typeof isVipUnlocked === 'function' && !isVipUnlocked('practice-tsa')) {
+                closeTsaComboModal();
+                if (typeof openShopModal === 'function') openShopModal('practice-tsa', null, null);
+                return;
+            }
+            const examIds = TSA_COMBO_PARTS.map(p => tsaComboPicks[p.key]);
+            if (examIds.some(id => !id || !examsMeta.find(e => e.id === id))) {
+                showToast('Chưa đủ đề để ghép TSA, bạn thử lại nhé.'); return;
+            }
+            tsaComboSession = {
+                id: 'tsa_combo_' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36),
+                mode: tsaComboMode, examIds, index: 0, results: [], answers: [],
+                awaitingNext: false, finished: false, startedAt: Date.now()
+            };
+            window.__tsaComboResult = null;
+            window.__tsaComboReviewOpened = false;
+            closeTsaComboModal();
+            showTsaComboTransition(true);
+        }
+        function tsaComboAwaitingNext() {
+            return !!(tsaComboSession && tsaComboSession.awaitingNext && !tsaComboSession.finished);
+        }
+        function showTsaComboTransition(isStart) {
+            const s = tsaComboSession;
+            if (!s) return;
+            const part = TSA_COMBO_PARTS[s.index];
+            const title = document.getElementById('combo-transition-title');
+            const desc = document.getElementById('combo-transition-desc');
+            const progress = document.getElementById('combo-transition-progress');
+            const btn = document.getElementById('btn-combo-next');
+            if (title) title.textContent = isStart ? 'Bài thi ghép đề TSA · 3 phần' : `Đã nộp phần ${TSA_COMBO_PARTS[s.index - 1].label}`;
+            if (desc) desc.innerHTML = `Phần <b>${s.index + 1}/3: ${part.label}</b> · ${vlcmEsc(tsaComboExamTitle(s.examIds[s.index]))} · ${part.time} phút.<br>Thứ tự thi: ${TSA_COMBO_PARTS.map((x, i) => i < s.index ? `<s>${x.label}</s>` : x.label).join(' → ')}. Nộp phần này rồi không quay lại được, điểm chỉ hiện khi xong cả 3 phần.`;
+            if (progress) progress.innerHTML = TSA_COMBO_PARTS.map((x, i) =>
+                `<span class="vlcm-combo-step ${i < s.index ? 'done' : i === s.index ? 'current' : ''}">${i < s.index ? '<i class="fa-solid fa-check"></i>' : i + 1} ${x.label}</span>`).join('');
+            if (btn) {
+                btn.innerHTML = `<i class="fa-solid fa-play"></i> Bắt đầu phần ${part.label}`;
+                btn.setAttribute('onclick', 'startTsaComboPart()');
+            }
+            document.getElementById('modal-combo-transition').classList.remove('hidden');
+        }
+        function startTsaComboPart() {
+            const s = tsaComboSession;
+            if (!s || s.finished) return;
+            document.getElementById('modal-combo-transition').classList.add('hidden');
+            s.awaitingNext = false;
+            const meta = examsMeta.find(e => e.id === s.examIds[s.index]);
+            currentExamId = s.examIds[s.index];
+            currentExamTime = (meta && meta.time) || TSA_COMBO_PARTS[s.index].time;
+            totalExamTime = currentExamTime * 60;
+            currentExamType = 'TSA';
+            userAnswers = {};
+            markedQuestions = new Set();
+            startActualExam();
+        }
+        function tsaComboTotalScore(results) {
+            return Math.round(results.reduce((sum, r, i) => {
+                const part = TSA_COMBO_PARTS[i];
+                return sum + (r && r.total > 0 ? (r.correct / r.total) * part.max : 0);
+            }, 0) * 100) / 100;
+        }
+        async function saveTsaComboRecord(record) {
+            if (!currentUser) return;
+            if (!Array.isArray(currentUser.tsaComboExams)) currentUser.tsaComboExams = [];
+            currentUser.tsaComboExams = [record, ...currentUser.tsaComboExams.filter(r => r && r.id !== record.id)].slice(0, 100);
+            try {
+                const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
+                if (currentSessionEmail) {
+                    users[currentSessionEmail] = currentUser;
+                    localStorage.setItem('yaecute_users', JSON.stringify(users));
+                }
+            } catch (e) {}
+            if (!currentSessionEmail) return;
+            try {
+                await fetch(`${FIREBASE_DB_URL}/users/${vlcmSafeKey(currentSessionEmail)}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tsaComboExams: currentUser.tsaComboExams })
+                });
+            } catch (e) { /* Mất mạng: bản ghi vẫn lưu trên máy */ }
+        }
+        // exam.js gọi sau khi nộp một phần. Trả true nếu đã xử lý chuyển phần;
+        // phần cuối trả false để exam.js hiện phiếu kết quả đủ 3 phần.
+        function handleTsaComboPartSubmitted(result) {
+            const s = tsaComboSession;
+            if (!s || s.finished) return false;
+            if (s.awaitingNext) { showTsaComboTransition(false); return true; }
+            if (currentExamId !== s.examIds[s.index]) return false;
+            s.results[s.index] = { correct: result.correct, total: result.total };
+            s.answers[s.index] = JSON.parse(JSON.stringify(userAnswers || {}));
+            if (s.index < TSA_COMBO_PARTS.length - 1) {
+                document.getElementById('view-active-exam').classList.add('hidden');
+                s.index++;
+                s.awaitingNext = true;
+                showTsaComboTransition(false);
+                return true;
+            }
+            s.finished = true;
+            const parts = TSA_COMBO_PARTS.map((p, i) => ({
+                key: p.key, label: p.label, max: p.max,
+                examId: s.examIds[i], title: tsaComboExamTitle(s.examIds[i]),
+                correct: s.results[i].correct, total: s.results[i].total
+            }));
+            const record = {
+                id: s.id, mode: s.mode, parts, totalScore: tsaComboTotalScore(s.results),
+                sbd: currentUser ? currentUser.sbd || null : null,
+                at: Date.now(),
+                date: new Date().toLocaleDateString('vi-VN') + ' ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+            };
+            saveTsaComboRecord(record);
+            window.__tsaComboResult = { record, parts, totalScore: record.totalScore };
+            tsaComboReview = { parts, answers: s.answers, index: 0 };
+            tsaComboSession = null;
+            return false;
+        }
+        function openTsaComboReviewPart(i) {
+            if (!tsaComboReview) return;
+            tsaComboReview.index = Math.max(0, Math.min(tsaComboReview.parts.length - 1, i));
+            currentExamId = tsaComboReview.parts[tsaComboReview.index].examId;
+            currentExamType = 'TSA';
+            userAnswers = JSON.parse(JSON.stringify(tsaComboReview.answers[tsaComboReview.index] || {}));
+            openReviewExam();
+            injectTsaComboReviewTabs();
+        }
+        function injectTsaComboReviewTabs() {
+            if (!tsaComboReview) return;
+            const grid = document.getElementById('review-question-grid');
+            if (!grid || !grid.parentElement) return;
+            let tabs = document.getElementById('tsa-combo-review-tabs');
+            if (!tabs) {
+                tabs = document.createElement('div');
+                tabs.id = 'tsa-combo-review-tabs';
+                tabs.style.cssText = 'display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem';
+                grid.parentElement.insertBefore(tabs, grid);
+            }
+            tabs.innerHTML = tsaComboReview.parts.map((p, i) =>
+                `<button type="button" onclick="openTsaComboReviewPart(${i})" class="vlcm-subject-chip ${i === tsaComboReview.index ? 'active' : ''}" style="padding:.45rem .8rem;font-size:.8rem">${p.label}</button>`).join('');
+            const title = document.getElementById('review-exam-title');
+            if (title) title.innerText = 'Ghép đề TSA · ' + tsaComboReview.parts[tsaComboReview.index].title;
+        }
