@@ -4131,6 +4131,1114 @@ const allExamsData = {
         {"id": 8419, "type": "drag_drop", "content": "Câu 19. Chọn kéo từ ngữ phù hợp thả mỗi chỗ trống trong nhận định sau:<br>Các nhân vật trong truyện, đặc biệt là nhân vật Minh, được miêu tả với góc nhìn [1], đặc biệt khắc hoạ sâu sắc ở phương diện [2]. Cấu trúc thời gian kể chuyện [3], kết hợp quá khứ và hiện tại. Các nhân vật vừa là các [4] với câu chuyện và số phận của mình, vừa là đại diện thế hệ [5] thời kì chống Mĩ cứu nước.", "choices": ["thanh niên", "tâm lí", "đa chiều", "lồng ghép", "tuyến tính", "cá nhân", "tương hợp", "văn nghệ sĩ"], "correctAnswer": ["đa chiều", "tâm lí", "lồng ghép", "cá nhân", "thanh niên"], "explanation": "Ô [1] và [2]: Minh được khắc hoạ nhiều mặt, sâu nhất ở phương diện tâm lí (cô đơn, mơ mộng, tưởng tượng ra mối tình), nên điền “đa chiều” và “tâm lí”.\nÔ [3]: truyện lồng câu chuyện Minh kể về quá khứ trong hiện tại đêm mưa rừng [1], rồi nối tới sáu tháng sau [2] và năm 1975 [3], nên cấu trúc thời gian là “lồng ghép”, kết hợp quá khứ và hiện tại.\nÔ [4]: mỗi nhân vật là một cá nhân với câu chuyện và số phận riêng.\nÔ [5]: họ đại diện cho thế hệ thanh niên thời kì chống Mĩ cứu nước.\nThứ tự điền: đa chiều; tâm lí; lồng ghép; cá nhân; thanh niên."},
         {"id": 8420, "type": "multiple_choice", "content": "Câu 20. Dòng nào nêu đúng về ý nghĩa của biểu tượng “sao sáng lấp lánh” trong tác phẩm?", "options": ["A. Sự mong manh và tạm bợ của cuộc sống", "B. Nỗi cô đơn, xa cách giữa con người trong chiến tranh", "C. Tính vĩnh cửu của tình bạn trong chiến đấu", "D. Niềm hi vọng và ước mơ về tình yêu và hòa bình"], "correctAnswer": "D", "explanation": "Biểu tượng sao sáng lấp lánh gắn với đôi mắt cô gái trong mối tình tưởng tượng của Minh [1], những vì sao trên bầu trời đêm mưa rừng [2] và niềm tin lá thư đã đến tay cô gái có đôi mắt như vì sao sáng lấp lánh sau ngày giải phóng [3].\nHình ảnh ấy nâng đỡ khát khao yêu thương của người lính trẻ và còn sáng lên trong hoà bình, nên biểu tượng cho niềm hi vọng và ước mơ về tình yêu và hòa bình.\nB là chủ đề của truyện nhưng không phải ý nghĩa của biểu tượng; A và C không có căn cứ trực tiếp.\nĐáp án D."},
     ],
+    tsa_dochieu_07: [
+        {
+                "id": 8501,
+                "type": "multiple_choice",
+                "content": "<div class='reading-passage'><div class='reading-intro'>Đọc văn bản sau và trả lời các câu hỏi từ 1 đến 10:</div><div class='reading-title'>Cơ nhân tạo giúp vải \"cử động\"</div><p><span class='reading-para-num'>[1]</span> Trong vài năm trở lại đây, lĩnh vực nghiên cứu robot mềm (soft robots) đã trở thành một chủ đề hấp dẫn nhiều nhà khoa học trên khắp thế giới. Khác với robot “cứng” truyền thống, robot mềm sẽ sử dụng những sợi cơ nhân tạo làm từ vật liệu mềm và dẻo - được lập trình để co giãn, chuyển động mềm mại dưới tác động của tác nhân kích thích - nhằm trở thành các thiết bị mang được trên người và ứng dụng trong y học.</p><p><span class='reading-para-num'>[2]</span> Dù việc phát triển các vật liệu như vậy đã có nhiều tiến bộ, song các nghiên cứu trước đây đều có những điểm hạn chế nhất định. Chẳng hạn, “những sợi cơ nhân tạo được điều khiển bằng nhiệt thì có tốc độ phản ứng rất chậm; sợi dùng hóa chất lại tạo ra lực rất yếu. Những sợi dùng cơ chế hoạt động khác như nước lại có kích thước rất to và khó có thể đan, dệt thành vải để thực sự ứng dụng trong cuộc sống”, TS. Nhỏ cho biết. Thực tế này đã khiến cho nhóm của anh nhận ra, muốn khắc phục được các nhược điểm của những sợi cơ nhân tạo trước đây thì phải làm ra được sợi “giống cơ của con người nhất”. Trong hình dung của nhóm nghiên cứu, sợi cơ ấy sẽ có kích thước thật nhỏ và được dẫn động bằng nước để có tốc độ phản ứng nhanh và điều khiển dễ dàng. Từ ý tưởng đó, sợi cơ nhân tạo mới do nhóm TS. Nhỏ phát triển có cấu trúc gồm hai lớp: lớp bên trong là một ống silicone nhỏ cỡ micromet để chứa chất lỏng, và lớp bên ngoài là một lò xo y tế xoắn dài để giữ cho ống bên trong không nở rộng theo chiều ngang. Với cách thiết kế như vậy, các sợi cơ của nhóm sẽ có thể được lập trình để co giãn tùy theo mục đích khi điều chỉnh áp suất thủy lực vào sợi cơ.</p><p><span class='reading-para-num'>[3]</span> Trái với tưởng tượng của nhiều người, “phương pháp gia công này thực ra rất đơn giản”, TS. Nhỏ cho hay. “Tuy nhiên, cách kết hợp hai vật liệu trên là một cách rất mới, đó có thể là lý do mà nhiều nghiên cứu trước đây chưa nghĩ đến. Phương pháp này có thể dùng để sản xuất ra hàng loạt sợi cơ được điều khiển bằng thủy lực có chiều dài ít nhất vài mét và đường kính chỉ 0,5 milimet – có thể được xem là kích thước nhỏ nhất trên thế giới hiện nay”. Không chỉ vậy, một điểm khác biệt nữa là sợi cơ này có tốc độ phản ứng (thay đổi hình dạng) rất nhanh và có thể được lập trình để điều khiển lực tạo ra ngay từ khi bắt đầu chế tạo thông qua việc thay đổi tỷ lệ co giãn của ống silicone bên trong. “Công nghệ này cũng giúp cho miếng vải khi được đan, dệt bằng sợi cơ có thể co giãn đa hướng và cũng có thể chuyển từ hình dạng 2D thành bất cứ hình dạng 3D nào mong muốn”, anh nói thêm.</p><p><span class='reading-para-num'>[4]</span> Nhóm của TS. Nhỏ đã sử dụng sợi cơ nhân tạo để thử nghiệm sản xuất ra các mẫu vải thông minh theo hai phương pháp: cách thứ nhất là sử dụng các kỹ thuật truyền thống để bện, đan, dệt sợi cơ thành vải thông minh; và cách thứ hai là gắn trực tiếp sợi cơ vào các loại vải thông thường để tạo ra chuyển động mong muốn. Một trong những ứng dụng là những bộ quần áo thông minh có thể giúp cho người tàn tật phục hồi chức năng, “chẳng hạn như khi mang bộ đồ đó vào thì có thể đứng lên đi được hoặc có thể giúp tăng tuần hoàn máu cho người bệnh”, TS. Nhỏ cho biết. “Sản phẩm cũng có thể nâng cao sức mạnh cho người mặc, giúp cho một người bình thường chỉ có thể mang vác được khoảng 20kg nay có thể mang được vật nặng 50kg”. Trong một thí nghiệm gần đây, nhóm của TS. Nhỏ đã tạo ra một robot mềm làm từ sợi cơ nhân tạo có thể nâng các vật thể có trọng lượng gấp 346 lần so với trọng lượng của nó.</p><p><span class='reading-para-num'>[5]</span> Không chỉ vậy, công nghệ này còn có thể dùng để tạo ra các thiết bị mô phỏng cảm giác trong môi trường ảo, “giúp cho một người ở xa có thể cảm nhận được như mình đang chạm vào người thân ở phía bên kia màn hình hoặc bác sĩ phẫu thuật có thể điều khiển từ xa robot mổ mà cảm giác được như đang chạm trực tiếp vào bệnh nhân”, TS. Nhỏ kỳ vọng. Và thực tế là hai năm trước, nhóm nghiên cứu của anh đã tạo ra được chiếc găng tay thông minh có chức năng như vậy nhờ vào việc sử dụng sợi cơ nhân tạo.</p><p><span class='reading-para-num'>[6]</span> Sợi cơ này còn là một tiền đề để tạo ra những thiết bị y tế có thể cứu sống hàng ngàn người, chẳng hạn như một trái tim nhân tạo. Nhóm của TS. Nhỏ đã nhận được tài trợ của Quỹ tim mạch quốc gia Úc để nghiên cứu và phát triển một thiết bị vải y tế thông minh giúp cho trái tim của những người bị suy tim có thể bơm máu mà không bị đào thải trong quãng thời gian chờ đợi được ghép tạng.</p><p><span class='reading-para-num'>[7]</span> Nhóm nghiên cứu của anh đang phối hợp chặt chẽ với các bệnh viện ở Sydney, Úc để có các tư vấn về mặt lâm sàng. Bên cạnh đó, nhóm vẫn tiếp tục các nghiên cứu để nâng cao hiệu quả của sợi cơ nhân tạo. “Hiện nay, sợi cơ của chúng tôi đang có kích thước khoảng 0,5 milimet. Dù kích thước này đã đủ để làm vải thông minh rồi nhưng mục tiêu mà chúng tôi mong muốn là có thể giảm được kích thước xuống khoảng nhỏ hơn 0,1 milimet để tương đương với kích thước sợi cơ thực sự của con người”.</p><p>Nguồn: Theo Mỹ Hạnh, Cơ nhân tạo giúp vải \"cử động\", Tạp chí Khoa học phát triển, đăng ngày 19/08/2022.</p></div>Câu 1. Theo tác giả, kế thừa những đặc điểm của \"robot cứng\" truyền thống, \"robot mềm\" đã trở thành hướng nghiên cứu mũi nhọn thuộc lĩnh vực y tế trong vài năm gần đây. Đúng hay sai?",
+                "options": [
+                        "A. Đúng",
+                        "B. Sai"
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [1] nói robot mềm “khác với robot cứng truyền thống”, không phải kế thừa đặc điểm của robot cứng.\nĐoạn [1] cũng chỉ nói robot mềm nhằm trở thành thiết bị mang được trên người và ứng dụng trong y học, không khẳng định đây là hướng nghiên cứu mũi nhọn thuộc riêng lĩnh vực y tế.\nKết luận: Sai – chọn B."
+        },
+        {
+                "id": 8502,
+                "type": "drag_drop",
+                "content": "Câu 2. Kéo thả đáp án vào ô trống phù hợp để hoàn thành nhận định sau:<br>Các vật liệu nhân tạo trong robot hiện nay cần được [1] do còn tồn tại nhiều nhược điểm. Chẳng hạn như, trong may mặc, chúng ta không thể sử dụng sợi nhân tạo điều khiển bằng [2], hay loại sợi sử dụng [3] lại không đạt được yêu cầu về lực.",
+                "choices": [
+                        "hoá chất",
+                        "cải thiện",
+                        "loại bỏ",
+                        "nhiệt",
+                        "nước"
+                ],
+                "correctAnswer": [
+                        "cải thiện",
+                        "nước",
+                        "hoá chất"
+                ],
+                "explanation": "Chỗ trống 1: đoạn [2] nêu các nghiên cứu trước đều có hạn chế, nhóm nghiên cứu muốn khắc phục nhược điểm, nên điền “cải thiện”.\nChỗ trống 2: đoạn [2] nói sợi dùng nước có kích thước rất to, khó đan dệt thành vải, nên trong may mặc không thể sử dụng sợi điều khiển bằng “nước”.\nChỗ trống 3: đoạn [2] nói sợi dùng hóa chất tạo ra lực rất yếu, nên điền “hoá chất”.\nKết luận: cải thiện – nước – hoá chất."
+        },
+        {
+                "id": 8503,
+                "type": "drag_drop",
+                "content": "Câu 3. Kéo thả đáp án vào ô trống phù hợp để hoàn thành nhận định sau:<br>Theo nghiên cứu của nhóm TS. Nhỏ, bằng việc thiết kế hai lớp để tạo sợi và sử dụng cơ chế điều khiển [1], ống silicone nhân tạo mới có thể lập trình để co giãn mềm mại [2].",
+                "choices": [
+                        "theo chiều dọc",
+                        "thuỷ lực",
+                        "đa chiều",
+                        "lò xo",
+                        "theo chiều ngang"
+                ],
+                "correctAnswer": [
+                        "thuỷ lực",
+                        "đa chiều"
+                ],
+                "explanation": "Chỗ trống 1: đoạn [2] nói sợi cơ được lập trình co giãn khi điều chỉnh áp suất thủy lực, đoạn [3] gọi là sợi cơ điều khiển bằng thủy lực, nên điền “thuỷ lực”.\nChỗ trống 2: đoạn [3] nói vải đan dệt bằng sợi cơ có thể co giãn đa hướng, chuyển từ 2D thành 3D, nên điền “đa chiều”.\nKết luận: thuỷ lực – đa chiều."
+        },
+        {
+                "id": 8504,
+                "type": "fill_blank",
+                "content": "Câu 4. Tìm một cụm từ không quá hai tiếng trong văn bản điền vào chỗ trống:<br>Theo đoạn [3], nhờ tiếp cận điểm khó nhất trong nghiên cứu theo một hướng đi lạ, nhóm của TS. Nhỏ đã tạo ra được sợi cơ với nhiều điểm vượt trội, có thể sản xuất ___ mà gia công lại không khó.",
+                "correctAnswer": "hàng loạt",
+                "explanation": "Đoạn [3] nói phương pháp gia công “thực ra rất đơn giản” và có thể dùng để “sản xuất ra hàng loạt sợi cơ”.\nCụm từ hai tiếng lấy nguyên văn là “hàng loạt”.\nKết luận: hàng loạt."
+        },
+        {
+                "id": 8505,
+                "type": "multiple_select",
+                "content": "Câu 5. Theo đoạn [3], những nhận định nào sau đây là ĐÚNG về sợi cơ nhân tạo mới?",
+                "options": [
+                        "A. Cách chế tạo ống silicone quyết định lực tạo ra mạnh hay yếu.",
+                        "B. Cách đan, dệt sợi ảnh hưởng đến chất lượng của miếng vải.",
+                        "C. Độ phản ứng của sợi phụ thuộc vào đường kính ống silicone.",
+                        "D. Độ co giãn của ống silicone chi phối tốc độ phản ứng được lập trình."
+                ],
+                "correctAnswer": [
+                        "A"
+                ],
+                "explanation": "Ý A đúng: đoạn [3] nói sợi có thể được lập trình để điều khiển lực tạo ra ngay từ khi bắt đầu chế tạo thông qua thay đổi tỷ lệ co giãn của ống silicone bên trong.\nÝ B sai: đoạn [3] chỉ nói vải đan dệt bằng sợi cơ co giãn đa hướng, không nói cách đan dệt ảnh hưởng đến chất lượng vải.\nÝ C sai: đoạn [3] nêu đường kính 0,5 milimet và tốc độ phản ứng rất nhanh, nhưng không nói tốc độ phụ thuộc vào đường kính.\nÝ D sai: tỷ lệ co giãn của ống silicone dùng để điều khiển lực tạo ra, không phải chi phối tốc độ phản ứng.\nKết luận: chỉ chọn A."
+        },
+        {
+                "id": 8506,
+                "type": "fill_blank",
+                "content": "Câu 6. Tìm một cụm từ không quá hai tiếng trong văn bản điền vào chỗ trống.<br>Ngoài phương pháp đưa sợi cơ nhân tạo vào vải thông thường, nhóm nghiên cứu còn có thể kết hợp với phương pháp dệt may ___ để sản xuất ra mẫu vải thông minh.",
+                "correctAnswer": "truyền thống",
+                "explanation": "Đoạn [4] nêu hai phương pháp: dùng các kỹ thuật truyền thống để bện, đan, dệt sợi cơ thành vải thông minh; và gắn trực tiếp sợi cơ vào vải thông thường.\nPhương pháp còn lại ngoài gắn vào vải thường là dệt may “truyền thống”.\nKết luận: truyền thống."
+        },
+        {
+                "id": 8507,
+                "type": "drag_drop",
+                "content": "Câu 7. Kéo thả đáp án vào ô trống phù hợp để hoàn thành nhận định sau:<br>Trong y tế, quần áo được làm từ vải thông minh có khả năng [1] những bệnh nhân tàn tật, cũng như hỗ trợ con người [2] các vật có trọng lượng lớn.",
+                "choices": [
+                        "cầm nắm",
+                        "trợ năng",
+                        "chữa trị",
+                        "di chuyển"
+                ],
+                "correctAnswer": [
+                        "trợ năng",
+                        "cầm nắm"
+                ],
+                "explanation": "Chỗ trống 1: đoạn [4] nói quần áo thông minh giúp người tàn tật phục hồi chức năng, đứng lên đi được, tăng tuần hoàn máu, tức có khả năng “trợ năng”.\nChỗ trống 2: đoạn [4] nói sản phẩm nâng cao sức mạnh, người thường mang vác khoảng 20kg nay mang được vật 50kg, nên hỗ trợ con người “cầm nắm” các vật nặng.\nKết luận: trợ năng – cầm nắm."
+        },
+        {
+                "id": 8508,
+                "type": "fill_blank",
+                "content": "Câu 8. Tìm một cụm từ không quá hai tiếng trong văn bản điền vào chỗ trống.<br>Theo đoạn [5], công nghệ sợi cơ nhân tạo thông minh cho phép các bác sĩ có thể phẫu thuật từ xa dựa vào ___ do găng tay thông minh mang lại.",
+                "correctAnswer": "cảm giác",
+                "explanation": "Đoạn [5] nói công nghệ dùng để tạo thiết bị mô phỏng cảm giác trong môi trường ảo, bác sĩ điều khiển từ xa robot mổ mà cảm giác như chạm trực tiếp vào bệnh nhân.\nCụm từ hai tiếng là “cảm giác”.\nKết luận: cảm giác."
+        },
+        {
+                "id": 8509,
+                "type": "multiple_choice",
+                "content": "Câu 9. Theo đoạn [6] và [7], điều gì sau đây đúng về sợi cơ của nhóm TS. Nhỏ trong ứng dụng y tế?",
+                "options": [
+                        "A. Được nhiều quốc gia hỗ trợ tài chính để nghiên cứu phát triển",
+                        "B. Đã phát triển thành công loại vải đặc biệt hỗ trợ chữa trị bệnh tim",
+                        "C. Có kích thước nhỏ bằng kích thước sợi cơ trong cơ thể người",
+                        "D. Đặt nền móng cho việc phát triển các thiết bị y tế thông minh"
+                ],
+                "correctAnswer": "D",
+                "explanation": "Đoạn [6] gọi sợi cơ là “một tiền đề để tạo ra những thiết bị y tế” như trái tim nhân tạo, đúng với ý đặt nền móng ở phương án D.\nPhương án A sai vì đoạn [6] chỉ nhắc tài trợ của Quỹ tim mạch quốc gia Úc.\nPhương án B sai vì thiết bị vải y tế cho người suy tim mới đang được nghiên cứu, phát triển.\nPhương án C sai vì đoạn [7] nói sợi hiện khoảng 0,5 milimet, mục tiêu giảm xuống nhỏ hơn 0,1 milimet mới tương đương sợi cơ người.\nKết luận: chọn D."
+        },
+        {
+                "id": 8510,
+                "type": "multiple_choice",
+                "content": "Câu 10. Mục đích chính của bài viết này là gì?",
+                "options": [
+                        "A. Giới thiệu ứng dụng của sợi cơ nhân tạo hiện đại trong đa ngành.",
+                        "B. Phân biệt tính chất và ứng dụng của sợi cơ nhân tạo truyền thống và hiện đại.",
+                        "C. Phân tích đặc điểm và ứng dụng của sợi cơ nhân tạo thông minh.",
+                        "D. Chỉ ra hướng phát triển của sợi cơ nhân tạo thông minh trong y học."
+                ],
+                "correctAnswer": "C",
+                "explanation": "Đoạn [2] và [3] phân tích cấu trúc hai lớp, cơ chế thủy lực, kích thước, tốc độ phản ứng và khả năng lập trình lực của sợi cơ mới.\nĐoạn [4] đến [7] trình bày ứng dụng vào vải thông minh, quần áo trợ năng, găng tay mô phỏng cảm giác và thiết bị y tế.\nBài viết vì thế vừa phân tích đặc điểm vừa nêu ứng dụng, không chỉ giới thiệu ứng dụng đa ngành hay chỉ hướng phát triển trong y học.\nKết luận: chọn C."
+        },
+        {
+                "id": 8511,
+                "type": "multiple_choice",
+                "content": "<div class='reading-passage'><div class='reading-intro'>Đọc văn bản sau và trả lời các câu hỏi từ 11 đến 20:</div><div class='reading-title'>NẾP NHÀ</div><p><span class='reading-para-num'>[1]</span> Mùa xuân ở Hà Nội bao giờ cũng đẹp. Với tôi đã nhiều năm không được sống ở Hà Nội vào mùa xuân lại càng thấy đẹp. Một chút lạnh trong hơi gió tạt qua mặt. Một chút mưa bụi bay lây rây như có như không. Trời hơi tối, mặt đường hơi sẫm nhưng mặt người và quần áo rét họ mặc cứ sáng bừng lên những màu sắc tươi tắn. Đã có mùi son phấn và nước hoa bất chợt thoảng qua ở một góc phố, trong một đám đông. Nói nhỏ đi, cười nhỏ hơn, ít nghe những câu chửi tục, những tiếng đệm tục. Giàu hơn trước nhiều, sang hơn trước nhiều, cứ cho là bề ngoài thì cũng vẫn rất đáng mừng. Chỉ có nhà bà cô tôi là ít thay đổi, hầu như không thay đổi. Vẫn mấy chiếc xe máy đã cũ và cũng còn nhiều xe đạp, loại xe đạp cà tàng từ những năm nào. Trời nắng các em đi xe máy, trời mưa đi xe đạp, đỡ phải rửa xe. Ăn mặc của bà cụ, của các em cũng chả có gì sang hơn, như trước đây, ngày trước với Hà Nội đã là sang, bây giờ là quá thường. Bây giờ con gái Hà Nội mặc quần chẽn đen, gót xẻ, có dải buộc dưới bàn chân, mặc măng tô lửng, hoặc đi bít tất đen dài, quần cộc, áo vét trùm qua mông. Đàn ông cũng diện lắm, áo vét tông các kiểu, thắt cà vạt đủ màu, giầy đen, cứ như họ từ các đại sảnh bước ra. Không phải đâu, chỉ là quần áo thường ngày thôi, cũng giống như trước kia họ mặc áo bông xanh, quần ka ki vàng và đi dép nhựa. Chưa bao giờ tôi thấy người Hà Nội ăn mặc sang trọng như bây giờ. Chưa bao giờ tôi thấy phố xá chói lòa những tủ kính, những bảng hiệu và ánh sáng như bây giờ. Vậy mà một nhà giàu của Hà Nội có dư điều kiện để thay đổi lại không chịu thay đổi. Một đại gia đình gồm hai con trai, hai con dâu, một gái, một rể và những đứa con của họ vẫn sống chung dưới một mái nhà, ăn chung một bếp ăn. Thiên hạ thì chia ra, bà cụ lại gom vào. Vẫn rất êm thấm mới lạ chứ! Nếp nhà đã thắng được tự do của cá nhân sao? Phải nói thêm, cái nếp nhà này cũng ít ai theo kịp. Người con dâu cả vốn là con gái Hàng Bồ, đỗ đại học, là một cô gái kiêu hãnh, tự tin, không dễ nhân nhượng. Ai cũng nghĩ hai người đàn bà, một già một trẻ, cùng sắc sảo sẽ rất khó chấp nhận nhau. Vậy mà họ ăn ở với nhau đã mười lăm năm chả có điều tiếng gì. Người chị của cô con dâu đến nói với bà cô tôi: \"Bác chịu được tính nó thì con cũng phục thật đấy\". Bà cải chính: \"Đúng là tôi có phần phải chịu nó nhưng nó cũng có phần phải chịu tôi, mỗi bên chịu một nửa\". Bà bảo, con dâu là vàng trời cho, mình không có công đẻ ra nó, cũng không nuôi nó ăn học ngày nào, bỗng dưng nó về nhận mình là mẹ, sinh con đẻ cái cho dòng họ, cáng đáng mọi việc từ trẻ đến già, không lễ sống nó thì thôi còn hoạnh họe nỗi gì.</p><p><span class='reading-para-num'>[2]</span> Bà chiều quý và tôn trọng các con dâu thật lòng nên cả hai nàng dâu đều tâm sự với mẹ chồng: \"Con ở với mẹ còn thoải mái hơn ở nhà với mẹ con\". Con rể và con gái được nhận nhà ở một khu tập thể, nhà chật, lại xa, con còn nhỏ. Nhưng anh con rể không muốn nhờ vả mẹ vợ, tự mình cũng thấy không tiện mà người ngoài nhìn vào càng không tiện. Bà biết thế nên bảo con rể: \"Trong cái nhà của tôi có một phòng dành cho vợ anh. Của vợ anh tức là của anh. Cũng như mọi thứ của anh tức là của vợ anh. Chẳng lẽ anh bảo không phải\". Năm ngoái khu phố có yêu cầu bà cụ báo cáo về nếp sống gia đình cho hàng phố học tập. Bà từ chối, khi tôi lại thăm, bà nói riêng: \"Cái chuyện ấy ai cũng biết cả, chỉ khó học thôi\". Tôi cười: \"Lại khó đến thế sao?\". Bà cụ nói: \"Trong nhà này, ba đời nay, không một ai biết tới câu mày, câu tao. Anh có học được không?\". À, thế thì khó thật. Theo bà cụ, thời bây giờ có được vài trăm cây vàng không phải là khó, cũng không phải là lâu, nhưng có được một gia đình hạnh phúc phải mất vài đời người, phải được giáo dục vài đời. Hạnh phúc không bao giờ là món quà tặng bất ngờ, không thể đi tìm, mà cũng không nên cầu xin. Nó là cách sống, một quan niệm sống, là nếp nhà, ở trong tay mình, nhưng nhận được ra nó, có ý thức vun trồng nó, lại hoàn toàn không dễ.</p><p>Chú thích: Nếp - lối, cách sống đã trở thành thói quen, khó thay đổi.</p><p>(Trích Nếp nhà, Nguyễn Khải, Hà Nội trong mắt tôi, Tập truyện ngắn, NXB Văn hóa - Thông tin, 2014, tr.7-10)</p></div>Câu 11. Văn bản đề cập đến điều gì?",
+                "options": [
+                        "A. Cuộc sống của người Hà Nội khi mùa xuân về.",
+                        "B. Vẻ đẹp trong tâm hồn của nhân vật “bà cô tôi”.",
+                        "C. Cách sống có phần \"lạc điệu\" của một gia đình Hà Nội.",
+                        "D. Quan niệm về hạnh phúc của “bà cô tôi”."
+                ],
+                "correctAnswer": "C",
+                "explanation": "Đoạn [1] đối lập Hà Nội ngày càng giàu, sang, ăn mặc và phố xá thay đổi với nhà bà cô “ít thay đổi, hầu như không thay đổi”, đại gia đình vẫn sống chung một mái nhà, ăn chung một bếp.\nĐoạn [2] tiếp tục lí giải nếp sống ấy qua quan hệ mẹ chồng - nàng dâu, con rể và quan niệm hạnh phúc.\nTrọng tâm toàn văn bản là cách sống khác nhịp chung của gia đình bà cô, các phương án B và D chỉ là một khía cạnh.\nKết luận: chọn C."
+        },
+        {
+                "id": 8512,
+                "type": "multiple_choice",
+                "content": "Câu 12. Trong đoạn [1], tác giả KHÔNG nhắc đến điều gì?",
+                "options": [
+                        "A. Thời tiết của Hà Nội khi mùa xuân về.",
+                        "B. Sự thay đổi trong lối sống của người Hà Nội.",
+                        "C. Sự “không chịu thay đổi” trong “một nhà giàu của Hà Nội”.",
+                        "D. Cách sinh hoạt của gia đình “bà cô tôi” khi xuân về."
+                ],
+                "correctAnswer": "D",
+                "explanation": "Đoạn [1] nhắc thời tiết xuân Hà Nội: chút lạnh, mưa bụi, trời hơi tối.\nĐoạn [1] nhắc người Hà Nội giàu hơn, sang hơn, ăn mặc và phố xá thay đổi.\nĐoạn [1] cũng nói rõ một nhà giàu Hà Nội có dư điều kiện lại không chịu thay đổi.\nSinh hoạt gia đình bà cô được kể như nếp sống thường xuyên, không gắn riêng với khi xuân về.\nKết luận: chọn D."
+        },
+        {
+                "id": 8513,
+                "type": "true_false",
+                "content": "Câu 13. Theo đoạn [2], các thông tin sau là đúng hay sai?",
+                "options": [],
+                "propositions": [
+                        "1. “Bà cô tôi” từ chối báo cáo về nếp sống gia đình cho hàng phố học tập vì bà cho rằng mọi người không hiểu và không thể học theo lối sống của gia đình bà.",
+                        "2. Trong gia đình “bà cô tôi”, mọi người đều xưng hô với nhau đúng chuẩn mực.",
+                        "3. Người kể chuyện đồng tình với quan điểm của “bà cô tôi” về việc học theo nếp sống của gia đình bà."
+                ],
+                "correctAnswer": {
+                        "0": "false",
+                        "1": "true",
+                        "2": "true"
+                },
+                "explanation": "Nhận định 1 sai: đoạn [2] bà nói “Cái chuyện ấy ai cũng biết cả, chỉ khó học thôi”, tức mọi người biết nhưng khó học, không phải không hiểu.\nNhận định 2 đúng: đoạn [2] bà nói ba đời nay trong nhà không một ai biết tới câu mày, câu tao.\nNhận định 3 đúng: nghe bà hỏi “Anh có học được không?”, người kể đáp trong lòng “À, thế thì khó thật”.\nKết luận: Sai – Đúng – Đúng."
+        },
+        {
+                "id": 8514,
+                "type": "drag_drop",
+                "content": "Câu 14. Từ thông tin của văn bản, hãy hoàn thành các nhận định sau bằng cách kéo thả các từ/cụm từ vào đúng vị trí:<br>- [1] của gia đình “bà cô tôi” hầu như không có sự thay đổi so với trước đây.<br>- [2] đã giải thích lí do vì sao con dâu trong gia đình đáng được chiều quý, tôn trọng.<br>- [3] không phải ai cũng hiểu được hạnh phúc là gì và có ý thức vun trồng, dựng xây nó.",
+                "choices": [
+                        "Theo tác giả",
+                        "Theo bà cô",
+                        "Lối sống",
+                        "Nhân vật bà cô",
+                        "Kinh tế"
+                ],
+                "correctAnswer": [
+                        "Lối sống",
+                        "Nhân vật bà cô",
+                        "Theo tác giả"
+                ],
+                "explanation": "Chỗ trống 1: đoạn [1] nói nhà bà cô ít thay đổi, vẫn xe cũ, ăn mặc không sang hơn, đại gia đình sống chung ăn chung, nên điền “Lối sống”.\nChỗ trống 2: đoạn [1] bà cô giải thích con dâu là vàng trời cho, về nhận mình là mẹ, sinh con cho dòng họ, cáng đáng mọi việc, nên điền “Nhân vật bà cô”.\nChỗ trống 3: cuối đoạn [2] người kể khái quát hạnh phúc là nếp nhà nhưng nhận ra và có ý thức vun trồng nó không dễ, nên điền “Theo tác giả”.\nKết luận: Lối sống – Nhân vật bà cô – Theo tác giả."
+        },
+        {
+                "id": 8515,
+                "type": "true_false",
+                "content": "Câu 15. Sau đây là những nhận định về nội dung văn bản. Mỗi nhận định đúng hay sai?",
+                "options": [],
+                "propositions": [
+                        "1. Gia đình “bà cô tôi” không chạy theo cách sống của người Hà Nội ở mỗi thời kì.",
+                        "2. “Bà cô tôi” luôn kiên định với những giá trị mà mình đã lựa chọn.",
+                        "3. “Bà cô tôi” luôn muốn tạo ra sự khác biệt với mọi người.",
+                        "4. Quan điểm của “bà cô tôi” về lối sống của gia đình mình khiến người khác khó bác bỏ được."
+                ],
+                "correctAnswer": {
+                        "0": "true",
+                        "1": "true",
+                        "2": "false",
+                        "3": "true"
+                },
+                "explanation": "Nhận định 1 đúng: đoạn [1] Hà Nội thay đổi sang trọng hơn còn nhà bà cô hầu như không thay đổi.\nNhận định 2 đúng: bà giữ nếp nhà, gom con cháu sống chung, giữ cách xưng hô và quan niệm hạnh phúc qua nhiều đời như đoạn [1] và [2].\nNhận định 3 sai: bà giữ nếp nhà vì giá trị gia đình, văn bản không nói bà muốn tạo sự khác biệt với mọi người.\nNhận định 4 đúng: lập luận của bà về con dâu, về phòng dành cho vợ con rể và về hạnh phúc đều chặt chẽ, người kể phải thừa nhận “khó thật” ở đoạn [2].\nKết luận: Đúng – Đúng – Sai – Đúng."
+        },
+        {
+                "id": 8516,
+                "type": "multiple_choice",
+                "content": "Câu 16. Từ “cải chính” trong câu Bà cải chính: \"Đúng là tôi có phần phải chịu nó nhưng nó cũng có phần phải chịu tôi, mỗi bên chịu một nửa.\" cho thấy điều gì ở “bà cô tôi” trước quan điểm của người chị của cô con dâu?",
+                "options": [
+                        "A. Bà hoàn toàn phủ nhận quan điểm của người chị.",
+                        "B. Bà hoàn toàn đồng tình với quan điểm của người chị.",
+                        "C. Bà cho rằng quan điểm của người chị không hoàn toàn đúng.",
+                        "D. Bà đưa ra một quan điểm khác với quan điểm của người chị."
+                ],
+                "correctAnswer": "C",
+                "explanation": "Người chị ở đoạn [1] cho rằng bà phải chịu tính con dâu.\nBà thừa nhận “tôi có phần phải chịu nó” nhưng bổ sung “nó cũng có phần phải chịu tôi, mỗi bên chịu một nửa”.\nBà không phủ nhận hoàn toàn cũng không đồng tình hoàn toàn, mà sửa lại cho đúng một nửa.\nKết luận: chọn C."
+        },
+        {
+                "id": 8517,
+                "type": "drag_drop",
+                "content": "Câu 17. Kéo từ ngữ phù hợp thả vào chỗ trống để hoàn thành nhận định về nhân vật bà cô.<br>Nhân vật bà cô trong cảm nhận của người kể chuyện là người phụ nữ [1], không chạy theo vẻ hào nhoáng bên ngoài. Trong ứng xử gia đình, bà giữ hoà khí vì luôn [2] lẽ đời khi cân nhắc lợi – hại. Khi bàn về quan hệ mẹ chồng – nàng dâu, bà lập luận chặt chẽ nên những nhận định của bà thường rất [3].",
+                "choices": [
+                        "thấu hiểu",
+                        "sâu sắc",
+                        "khắt khe",
+                        "cảm tính",
+                        "kiên định",
+                        "bao dung"
+                ],
+                "correctAnswer": [
+                        "kiên định",
+                        "thấu hiểu",
+                        "sâu sắc"
+                ],
+                "explanation": "Chỗ trống 1: đoạn [1] bà giữ nếp nhà, không thay đổi theo vẻ sang trọng bên ngoài của Hà Nội, nên điền “kiên định”.\nChỗ trống 2: đoạn [1] và [2] bà hiểu con dâu, con rể, cân nhắc mỗi bên chịu một nửa để giữ hòa khí, nên điền “thấu hiểu”.\nChỗ trống 3: nhận định con dâu là vàng trời cho và hạnh phúc là nếp nhà ở đoạn [1], [2] cho thấy lập luận “sâu sắc”.\nKết luận: kiên định – thấu hiểu – sâu sắc."
+        },
+        {
+                "id": 8518,
+                "type": "multiple_choice",
+                "content": "Câu 18. Cụm từ nào trong câu: “Bà bảo, con dâu là vàng trời cho, mình không có công đẻ ra nó, cũng không nuôi nó ăn học ngày nào, bỗng dưng nó về nhận mình là mẹ, sinh con đẻ cái cho dòng họ, cáng đáng mọi việc từ trẻ đến già, không lễ sống nó thì thôi còn hoạnh họe nỗi gì.” biểu đạt rõ nhất kết luận mang tính bác bỏ của “bà cô tôi” với người khác về \"con dâu\"?",
+                "options": [
+                        "A. mình không có công đẻ ra nó",
+                        "B. (mình) cũng không nuôi nó ăn học ngày nào",
+                        "C. (nó) sinh con đẻ cái cho dòng họ",
+                        "D. (mình) không lễ sống nó thì thôi còn hoạnh họe nỗi gì"
+                ],
+                "correctAnswer": "D",
+                "explanation": "Các cụm ở A, B, C trong đoạn [1] là lí do bà đưa ra để quý trọng con dâu.\nCụm D là câu kết luận mang tính bác bỏ: không lễ sống con dâu thì thôi, còn hoạnh họe nỗi gì.\nKết luận: chọn D."
+        },
+        {
+                "id": 8519,
+                "type": "multiple_choice",
+                "content": "Câu 19. Nhận định nào cho thấy sự hòa thuận giữa mẹ chồng - nàng dâu là do nếp nhà?",
+                "options": [
+                        "A. Hai nàng dâu nói ở với mẹ còn thoải mái hơn ở nhà mẹ đẻ.",
+                        "B. Con dâu cả đỗ đại học, tính kiêu hãnh, tự tin, khó nhân nhượng.",
+                        "C. Bà coi con dâu là vàng, mỗi bên chủ động chịu một nửa.",
+                        "D. Thiên hạ thì chia ra, còn bà gom các con về một nhà."
+                ],
+                "correctAnswer": "C",
+                "explanation": "Đoạn [1] bà nói mỗi bên chịu một nửa và coi con dâu là vàng trời cho, phải lễ sống con dâu.\nĐó là cách ứng xử thành nếp khiến hai người đàn bà sắc sảo ăn ở mười lăm năm không điều tiếng.\nPhương án A là kết quả của hòa thuận, B là tính cách con dâu, D nói việc sống chung nói chung.\nKết luận: chọn C."
+        },
+        {
+                "id": 8520,
+                "type": "multiple_choice",
+                "content": "Câu 20. Qua văn bản, tác giả chủ yếu thể hiện thái độ gì?",
+                "options": [
+                        "A. Ca ngợi lối sống ngày càng văn minh của người Hà Nội.",
+                        "B. Ngưỡng mộ lối sống của mọi người trong nhà \"bà cô tôi\".",
+                        "C. Ca ngợi trí tuệ và bản lĩnh của nhân vật “bà cô tôi”.",
+                        "D. Tâm đắc với những câu nói và việc làm của \"bà cô tôi\"."
+                ],
+                "correctAnswer": "D",
+                "explanation": "Người kể liên tục ghi lại lời bà cô ở đoạn [1] và [2]: mỗi bên chịu một nửa, con dâu là vàng trời cho, phòng của vợ anh tức là của anh, ba đời không ai biết câu mày câu tao.\nTrước lời bà, người kể cười hỏi rồi thừa nhận “À, thế thì khó thật”, cho thấy sự tâm đắc với câu nói và việc làm của bà.\nVăn bản không chủ yếu ca ngợi lối sống văn minh của Hà Nội nói chung.\nKết luận: chọn D."
+        }
+],
+    tsa_dochieu_08: [
+        {
+                "id": 8601,
+                "type": "multiple_choice",
+                "content": "<div class='reading-passage'><div class='reading-intro'>Đọc văn bản sau và trả lời các câu hỏi từ 1 đến 10:</div><div class='reading-title'>ASEAN VÀ BẪY ĐỊA CHÍNH TRỊ</div><p><span class='reading-para-num'>[1]</span> Mặc dù chưa có sự thống nhất khái niệm về địa - chính trị, song có thể khái quát: địa - chính trị là cuộc đấu tranh giành quyền kiểm soát các “thực thể địa lí”[1] với quy mô toàn cầu và việc sử dụng các thực thể địa lí đó vì lợi ích chính trị. Khái niệm “bẫy địa - chính trị” là thuật ngữ phát triển từ khái niệm địa - chính trị và thiên về yếu tố nguy cơ của địa - chính trị, do các quốc gia tạo ra có chủ đích (chủ yếu là các nước lớn) trong các vấn đề chính trị quốc tế. Một số trường hợp bẫy địa - chính trị hiện nay trên thế giới có thể kể đến chiến tranh giữa Nga - Ucraina, khủng hoảng Thổ Nhĩ Kỳ - Hy Lạp, căng thẳng chính trị hai bờ eo biển Đài Loan (Trung Quốc). Gần với khái niệm “bẫy địa - chính trị” là khái niệm về nguy cơ hay rủi ro địa - chính trị. Đó là những nguy cơ tiềm ẩn về chính trị, kinh tế, quân sự và xã hội có thể xuất hiện khi một quốc gia tham gia vào các hoạt động, hợp tác quốc tế. Trong những năm gần đây, tiến trình toàn cầu hóa góp phần làm trầm trọng thêm những rủi ro này thông qua gia tăng tính liên kết của các nền kinh tế - xã hội trên thế giới. Một mặt, rủi ro có khả năng gây ra sự bất ổn về kinh tế và chính trị, từ đó có thể dẫn đến bạo lực và xung đột; mặt khác, có thể thúc đẩy đổi mới và sáng tạo khi các quốc gia nỗ lực giảm thiểu rủi ro. Rủi ro địa - chính trị thường khó dự đoán vì nó phụ thuộc vào cách thức mà các quốc gia phản ứng.</p><p><span class='reading-para-num'>[2]</span> Nhìn tổng thể, nguy cơ về rủi ro địa - chính trị ngày càng hiện hữu ở khu vực Đông Nam Á khi cạnh tranh địa - chính trị ngày càng gia tăng giữa các nước lớn. Đông Nam Á nói chung là một trong những khu vực nhạy cảm về địa - chính trị. Việc các nước lớn gia tăng sức mạnh mềm (thay vì sức mạnh quân sự) và tiến hành lôi kéo gia nhập các liên minh kinh tế, chính trị, an ninh sẽ tạo sức ép đối với các quốc gia trong khu vực và nguy cơ các nước trở thành đối tượng của “chiến tranh ủy nhiệm”[2] là điều hoàn toàn có thể xảy ra. Chính vì vậy, việc tránh nguy cơ “bẫy địa - chính trị” là vấn đề quan trọng nhằm duy trì không gian sinh tồn và phát triển đối với các quốc gia Đông Nam Á. Từ kinh nghiệm lịch sử, các nước Đông Nam Á luôn phải đề phòng trước sự can dự hoặc cạnh tranh của các cường quốc bên ngoài. Khi ASEAN được thành lập vào năm 1967, khu vực này đã phải đối mặt với một loạt thách thức rất khác so với hiện nay. Khoảng cách địa lí gần gũi với Trung Quốc đã khiến Đông Nam Á trở thành mục tiêu tự nhiên cho những nỗ lực của nước này nhằm mở rộng lợi ích địa - chính trị của mình, bao gồm cả việc khẳng định các yêu sách lãnh thổ với việc gia tăng sức mạnh quân sự ở Biển Đông và bảo vệ Sáng kiến “Vành đai, Con đường” (BRI). Trong khi đó, Mỹ tiếp tục duy trì hệ thống đồng minh theo mô hình “trục và nan hoa” ở châu Á - Thái Bình Dương, mà hiện tại là “trục và nan hoa +” (còn gọi là \"mạng lưới đồng minh và đối tác\").</p><p><span class='reading-para-num'>[3]</span> Không chỉ vậy, ASEAN đang phải đối mặt với nguy cơ về sự thiếu đoàn kết nội bộ. Nếu không có sự cải tổ, các quốc gia thành viên của khối có thể trở thành tâm điểm trong bối cảnh cạnh tranh chiến lược của các nước lớn. Kịch bản “Chiến tranh lạnh mới” giả định rằng, khi mối quan hệ giữa Trung Quốc và Mỹ xấu đi, cuộc xung đột kéo dài giữa Trung Quốc và Mỹ có thể tạo ra một thế giới bị phân cực tương tự như Chiến tranh lạnh. Một thế giới như vậy sẽ khiến nhiều quốc gia nằm giữa các phạm vi ảnh hưởng và có thể dẫn đến các xung đột ủy nhiệm.</p><p><span class='reading-para-num'>[4]</span> Điều đáng lo ngại nhất của các quốc gia Đông Nam Á hiện nay đối với cục diện địa - chính trị khu vực theo như đánh giá của Thủ tướng Malaysia năm 2019, đó là về xung đột quân sự có thể phát sinh từ những nỗ lực của Mỹ nhằm triển khai sức mạnh hải quân ở Biển Đông nhằm đối phó với sự hiện diện ngày càng gia tăng của Trung Quốc. Đông Nam Á coi Trung Quốc là một thách thức, nhưng không phải là mối đe dọa hiện hữu như Mỹ nhìn nhận về Trung Quốc. Những nỗ lực của Mỹ nhằm kiềm chế Trung Quốc có nguy cơ lôi kéo thế giới vào chiến tranh. Theo đó, việc gây áp lực buộc các nước Đông Nam Á lựa chọn giữa Mỹ và Trung Quốc có thể tạo nguy cơ làm suy giảm vai trò của Mỹ tại khu vực, bởi phần lớn các quốc gia Đông Nam Á coi cạnh tranh nước lớn là nhân tố gây bất ổn đối với cục diện chính trị khu vực.</p><p><span class='reading-para-num'>[5]</span> Vậy, ASEAN và các quốc gia thành viên, trong đó có Việt Nam, làm thế nào để tránh nguy cơ rơi vào “bẫy địa - chính trị”? Mục tiêu của các quốc gia ASEAN cần duy trì đó là thúc đẩy một khu vực vì sự hợp tác chứ không phải là khu vực của cạnh tranh giữa các nước lớn. ASEAN cần vận dụng kinh nghiệm trong việc ứng phó với các nước lớn, phải cùng nhau hành động để bảo đảm khu vực sẽ được hưởng lợi từ cả Mỹ và Trung Quốc. Điều này sẽ làm giảm nguy cơ các nước trong khu vực đối diện với “bẫy địa - chính trị”. Ngoài ra, ASEAN cần nỗ lực duy trì chính sách cân bằng hoặc chính sách phòng ngừa rủi ro, đồng thời thực hiện phương châm “không chọn bên” trong bối cảnh cạnh tranh giữa các nước lớn. Do vậy, bên cạnh việc không ngừng củng cố vai trò trung tâm của mình, các nước ASEAN không chỉ tập trung vào Mỹ và Trung Quốc, mà còn cả các quốc gia tầm trung.</p><p>Chú thích:<br>[1] \"Thực thể địa lí\": là các đối tượng địa lí thuộc chủ quyền của một quốc gia, như lãnh thổ đất liền, vùng biển, hải đảo...<br>[2] \"Chiến tranh uỷ nhiệm\": là việc các quốc gia (thường là các cường quốc) tiến hành các cuộc xung đột vũ trang trên lãnh thổ của một quốc gia khác thay vì sử dụng vũ lực trực tiếp trên lãnh thổ của nhau.</p><p>(Theo Nguy cơ “bẫy địa - chính trị” ở khu vực Đông Nam Á và hàm ý đối với Việt Nam, Dương Văn Huy, 23/11/2023, Tạp chí Cộng Sản, https://www.tapchicongsan.org.vn)</p></div>Câu 1. Điểm chung của các trường hợp bẫy địa - chính trị được nhắc tới trong đoạn [1] là gì?",
+                "options": [
+                        "A. Chúng đều là các cuộc xung đột mang tính cục bộ về mặt địa lí.",
+                        "B. Chúng đều do các nước lớn gây lên để bắt nạt các nước yếu thế.",
+                        "C. Chúng đều là các ví dụ tiêu biểu về bẫy địa - chính trị trong quá khứ.",
+                        "D. Chúng đều có mục đích tranh giành ảnh hưởng và lợi ích chính trị."
+                ],
+                "correctAnswer": "D",
+                "explanation": "Đoạn [1] định nghĩa địa - chính trị là cuộc đấu tranh giành quyền kiểm soát các thực thể địa lí và sử dụng chúng vì lợi ích chính trị.\nChiến tranh Nga - Ucraina, khủng hoảng Thổ Nhĩ Kỳ - Hy Lạp, căng thẳng hai bờ eo biển Đài Loan đều được nêu làm trường hợp bẫy địa - chính trị hiện nay.\nĐiểm chung là tranh giành ảnh hưởng và lợi ích chính trị, không phải chỉ cục bộ hay thuộc quá khứ.\nKết luận: chọn D."
+        },
+        {
+                "id": 8602,
+                "type": "fill_blank",
+                "content": "Câu 2. Điền một từ không quá hai tiếng từ đoạn [1] vào mỗi chỗ trống (nhập các từ theo thứ tự, cách nhau bằng dấu chấm phẩy):<br>Rủi ro địa - chính trị đặt các quốc gia trước nguy cơ ___ về kinh tế, chính trị và an ninh, nhưng cũng có thể mở ra những cơ hội đổi mới và ___ trong quá trình tìm cách thích ứng.",
+                "correctAnswer": "bất ổn; sáng tạo",
+                "explanation": "Chỗ trống 1: đoạn [1] nói rủi ro có khả năng gây ra sự bất ổn về kinh tế và chính trị, nên điền “bất ổn”.\nChỗ trống 2: đoạn [1] nói mặt khác rủi ro có thể thúc đẩy đổi mới và sáng tạo khi các quốc gia nỗ lực giảm thiểu rủi ro, nên điền “sáng tạo”.\nKết luận: bất ổn; sáng tạo."
+        },
+        {
+                "id": 8603,
+                "type": "true_false",
+                "content": "Câu 3. Từ thông tin trong văn bản, các nhận định sau đúng hay sai?",
+                "options": [],
+                "propositions": [
+                        "1. Bẫy địa - chính trị là cuộc chơi của riêng các nước lớn nhằm đạt được các lợi ích về kinh tế, chính trị.",
+                        "2. Các rủi ro, nguy cơ địa - chính trị là một phần không thể tránh khỏi của quá trình hội nhập, trao đổi quốc tế.",
+                        "3. Hầu hết các quốc gia đều chọn cách đổi mới, hiện đại hoá nền kinh tế, quốc phòng để đối phó với các rủi ro địa - chính trị."
+                ],
+                "correctAnswer": {
+                        "0": "false",
+                        "1": "true",
+                        "2": "false"
+                },
+                "explanation": "Nhận định 1 sai: đoạn [1] nói bẫy do các quốc gia tạo ra có chủ đích, chủ yếu là các nước lớn, không phải cuộc chơi của riêng nước lớn và thiên về vấn đề chính trị quốc tế.\nNhận định 2 đúng: đoạn [1] nói nguy cơ có thể xuất hiện khi một quốc gia tham gia hoạt động, hợp tác quốc tế, toàn cầu hóa làm trầm trọng thêm rủi ro.\nNhận định 3 sai: đoạn [1] chỉ nói rủi ro có thể thúc đẩy đổi mới và sáng tạo, không nói hầu hết quốc gia đều hiện đại hoá kinh tế, quốc phòng.\nKết luận: Sai – Đúng – Sai."
+        },
+        {
+                "id": 8604,
+                "type": "drag_drop",
+                "content": "Câu 4. Dựa vào đoạn [2], kéo thả các từ vào ô trống phù hợp:<br>Việc các cường quốc tăng cường [1] đang khiến tình hình địa - chính trị tại khu vực Đông Nam Á trở thành một nguy cơ [2].",
+                "choices": [
+                        "bao vây",
+                        "hiện hữu",
+                        "vũ lực",
+                        "ảnh hưởng",
+                        "tiềm tàng"
+                ],
+                "correctAnswer": [
+                        "ảnh hưởng",
+                        "hiện hữu"
+                ],
+                "explanation": "Chỗ trống 1: đoạn [2] nói nước lớn gia tăng sức mạnh mềm, lôi kéo gia nhập liên minh, Trung Quốc mở rộng lợi ích địa - chính trị, Mỹ duy trì mạng lưới đồng minh, tức tăng cường “ảnh hưởng”.\nChỗ trống 2: câu đầu đoạn [2] nói nguy cơ rủi ro địa - chính trị ngày càng “hiện hữu” ở Đông Nam Á.\nKết luận: ảnh hưởng – hiện hữu."
+        },
+        {
+                "id": 8605,
+                "type": "true_false",
+                "content": "Câu 5. Các nhận định sau đúng hay sai?",
+                "options": [],
+                "propositions": [
+                        "1. Dù ưu tiên sức mạnh mềm, việc lôi kéo liên minh vẫn gia tăng sức ép lên các nước ASEAN.",
+                        "2. Nguy cơ chiến tranh ủy nhiệm chỉ nảy sinh khi có can thiệp quân sự trực tiếp của cường quốc.",
+                        "3. Sự khác biệt thách thức năm 1967 đến nay cho thấy cạnh tranh cường quốc đã chấm dứt sau khi ASEAN ra đời.",
+                        "4. Mỹ duy trì “trục và nan hoa +” góp phần làm cạnh tranh nước lớn gia tăng ở Đông Nam Á."
+                ],
+                "correctAnswer": {
+                        "0": "true",
+                        "1": "false",
+                        "2": "false",
+                        "3": "true"
+                },
+                "explanation": "Nhận định 1 đúng: đoạn [2] nói nước lớn gia tăng sức mạnh mềm thay vì quân sự và lôi kéo liên minh sẽ tạo sức ép đối với các quốc gia trong khu vực.\nNhận định 2 sai: đoạn [2] nguy cơ chiến tranh ủy nhiệm nảy sinh ngay từ sức mạnh mềm và lôi kéo liên minh; chú thích [2] cũng nói ủy nhiệm là xung đột trên lãnh thổ nước khác thay vì dùng vũ lực trực tiếp với nhau.\nNhận định 3 sai: đoạn [2] nói thách thức khi ASEAN thành lập năm 1967 rất khác hiện nay, nhưng cạnh tranh địa - chính trị hiện nay càng gia tăng.\nNhận định 4 đúng: đoạn [2] nêu Mỹ duy trì trục và nan hoa + trong bối cảnh cạnh tranh nước lớn gia tăng ở Đông Nam Á.\nKết luận: Đúng – Sai – Sai – Đúng."
+        },
+        {
+                "id": 8606,
+                "type": "multiple_choice",
+                "content": "Câu 6. Điều gì sau đây được dự báo sẽ xảy ra theo kịch bản \"Chiến tranh lạnh mới\"?",
+                "options": [
+                        "A. Trung Quốc và Mỹ đối đầu vũ trang trực tiếp, kéo theo các quốc gia thân cận vào vòng xoáy chiến tranh.",
+                        "B. Các quốc gia nhỏ sẽ thành lập các liên minh mới để chống lại sự ảnh hưởng của các nước lớn.",
+                        "C. Các quốc gia lớn sẽ tạo nên một thế giới đa cực, khiến các quốc gia nhỏ không biết nên chọn phe nào.",
+                        "D. Các quốc gia nhỏ chịu áp lực phải chọn phe và đối diện với nguy cơ chiến tranh uỷ nhiệm."
+                ],
+                "correctAnswer": "D",
+                "explanation": "Đoạn [3] giả định quan hệ Trung Quốc - Mỹ xấu đi, xung đột kéo dài tạo thế giới bị phân cực như Chiến tranh lạnh.\nNhiều quốc gia nằm giữa các phạm vi ảnh hưởng và có thể dẫn đến xung đột ủy nhiệm, tức chịu áp lực chọn phe.\nĐoạn [3] không nói đối đầu vũ trang trực tiếp hay thế giới đa cực.\nKết luận: chọn D."
+        },
+        {
+                "id": 8607,
+                "type": "fill_blank",
+                "content": "Câu 7. Điền một từ không quá hai tiếng trong đoạn [4] vào mỗi chỗ trống (nhập các từ theo thứ tự, cách nhau bằng dấu chấm phẩy):<br>Việc Mỹ tăng cường sức mạnh ___ để đối trọng với Trung Quốc tại ___ đang đặt các quốc gia Đông Nam Á vào tình thế địa - chính trị nhạy cảm, làm bùng phát nguy cơ xung đột quân sự.",
+                "correctAnswer": "hải quân; Biển Đông",
+                "explanation": "Chỗ trống 1: đoạn [4] nói xung đột quân sự có thể phát sinh từ nỗ lực của Mỹ triển khai sức mạnh hải quân, nên điền “hải quân”.\nChỗ trống 2: đoạn [4] nói sức mạnh hải quân ấy triển khai ở Biển Đông để đối phó sự hiện diện của Trung Quốc, nên điền “Biển Đông”.\nKết luận: hải quân; Biển Đông."
+        },
+        {
+                "id": 8608,
+                "type": "drag_drop",
+                "content": "Câu 8. Dựa vào thông tin trong đoạn [4], kéo từ ngữ phù hợp vào mỗi ô trống để hoàn thành nhận định sau:<br>Khác với quan điểm của [1], các nước Đông Nam Á coi mối quan hệ của khu vực với [2] là một mối quan hệ [3].",
+                "choices": [
+                        "Trung Quốc",
+                        "một mất một còn",
+                        "có thể kiểm soát",
+                        "Mỹ",
+                        "Malaysia"
+                ],
+                "correctAnswer": [
+                        "Mỹ",
+                        "Trung Quốc",
+                        "có thể kiểm soát"
+                ],
+                "explanation": "Đoạn [4] nói Đông Nam Á coi Trung Quốc là một thách thức, nhưng không phải mối đe dọa hiện hữu như Mỹ nhìn nhận về Trung Quốc.\nVì chỉ là thách thức chứ không phải đe dọa hiện hữu, quan hệ với Trung Quốc được xem là “có thể kiểm soát”, không phải một mất một còn.\nKết luận: Mỹ – Trung Quốc – có thể kiểm soát."
+        },
+        {
+                "id": 8609,
+                "type": "multiple_select",
+                "content": "Câu 9. Đâu là các giải pháp được gợi ý ở đoạn [5]?",
+                "options": [
+                        "A. Tăng cường hợp tác với các quốc gia tầm trung thay vì phụ thuộc vào các cường quốc.",
+                        "B. Đa phương hoá hợp tác thay vì lựa chọn gia nhập các liên minh về quân sự, an ninh.",
+                        "C. Tăng cường vị thế khu vực là nơi thu hút đầu tư, hợp tác, giao lưu kinh tế và văn hoá.",
+                        "D. Sáng tạo và linh hoạt trong cách ứng phó của từng các quốc gia trước các thách thức."
+                ],
+                "correctAnswer": [
+                        "A",
+                        "B"
+                ],
+                "explanation": "Ý A đúng: đoạn [5] nói các nước ASEAN không chỉ tập trung vào Mỹ và Trung Quốc mà còn cả các quốc gia tầm trung.\nÝ B đúng: đoạn [5] khuyên duy trì cân bằng, phòng ngừa rủi ro và phương châm không chọn bên, thúc đẩy khu vực vì hợp tác chứ không phải cạnh tranh, tức đa phương hoá thay vì ngả vào một liên minh.\nÝ C sai: đoạn [5] nói củng cố vai trò trung tâm và khu vực vì hợp tác, không nhắc thu hút đầu tư, giao lưu kinh tế văn hoá.\nÝ D sai: đoạn [5] nhấn mạnh cùng nhau hành động của ASEAN, không gợi ý sáng tạo linh hoạt riêng từng quốc gia.\nKết luận: chọn A và B."
+        },
+        {
+                "id": 8610,
+                "type": "drag_drop",
+                "content": "Câu 10. Kéo thả các đoạn với ý chính tương ứng:<br>- [1]: Các nguy cơ rủi ro địa - chính trị của khu vực Đông Nam Á từ góc độ lịch sử, địa lí và hiện tại.<br>- [2]: Sự đối đầu giữa hai siêu cường làm gia tăng bất ổn an ninh, chính trị trong khu vực Đông Nam Á.<br>- [3]: Hợp tác một cách bình đẳng và cân bằng là bí quyết để không trở thành nạn nhân bẫy địa - chính trị.",
+                "choices": [
+                        "Đoạn [5]",
+                        "Đoạn [4]",
+                        "Đoạn [3]",
+                        "Đoạn [1]",
+                        "Đoạn [2]"
+                ],
+                "correctAnswer": [
+                        "Đoạn [2]",
+                        "Đoạn [3]",
+                        "Đoạn [5]"
+                ],
+                "explanation": "Ý thứ nhất ứng với đoạn [2]: nguy cơ hiện hữu ở Đông Nam Á, kinh nghiệm lịch sử, vị trí gần Trung Quốc và cạnh tranh hiện tại của Mỹ - Trung Quốc.\nÝ thứ hai ứng với đoạn [3]: kịch bản Chiến tranh lạnh mới khi quan hệ Trung Quốc - Mỹ xấu đi, thế giới phân cực, xung đột ủy nhiệm.\nÝ thứ ba ứng với đoạn [5]: thúc đẩy khu vực vì hợp tác, cân bằng, không chọn bên, củng cố vai trò trung tâm.\nKết luận: Đoạn [2] – Đoạn [3] – Đoạn [5]."
+        },
+        {
+                "id": 8611,
+                "type": "multiple_choice",
+                "content": "<div class='reading-passage'><div class='reading-intro'>Đọc văn bản sau và trả lời các câu hỏi từ 11 đến 20:</div><div class='reading-title'>BỐN NGÀN DẶM DƯỚI THÁI BÌNH DƯƠNG</div><p><span class='reading-para-num'>[1]</span> […] Thuyền trưởng Nemo quay về phía tôi và nói.<br>- Thưa giáo sư, ngài hãy nhìn xem biển có phải là một sinh vật không? Biển lúc thì giận dữ, khi thì dịu hiền. Ban đêm biển cũng ngủ như chúng ta và giờ đây đang tỉnh dậy, khoan khoái sau một giấc ngủ ngon!<br>Nemo chẳng chào hỏi gì. Hình như con người bí hiểm này đang tiếp tục một câu chuyện bị bỏ dở. Ông ta nói.<br>- Giáo sư nhìn xem. đại dương tỉnh giấc dưới ánh nắng dịu hiền. Nó bắt đầu cuộc sống ban ngày. Thật kì thú khi quan sát những biểu hiện đầy sức sống của cơ thể nó!<br>Biển có tim, có mạch máu, và tôi hoàn toàn đồng ý với nhà bác học Mori, người đã phát hiện ra rằng nước ở đại dương cũng tuần hoàn, hệt như sự tuần hoàn của máu trong cơ thể sống.</p><p><span class='reading-para-num'>[2]</span> Nemo chẳng đợi trả lời, và tôi cũng thấy nếu ngắt lời ông ta bằng nhiều câu “vâng”, “tất nhiên”, “rất đúng” trống rỗng thì thật là thừa. Ông ta như tự nói với mình và sau mỗi câu lại im lặng hồi lâu.<br>- Đúng, nước ở đại dương tuần hoàn không ngừng. Sự tuần hoàn đó sở dĩ có là do nhiệt độ thay đổi, do muối và các vi sinh vật trong nước biển.<br>Nhiệt độ thay đổi làm thay đổi tỉ trọng của nước, do đó tạo nên những luồng nước chảy ngược nhau. Nước biển bốc hơi rất ít ở hai cực, nhưng bốc hơi rất nhiều ở vùng xích đạo. Hiện tượng này tạo ra sự giao lưu thường xuyên qua các vùng biển đó. Ngoài ra, tôi còn phát hiện được sự tuần hoàn theo chiều thẳng đứng từ mặt biển xuống dưới sâu và ngược lại. Hiện tượng đó đúng là sự hô hấp của biển! Trong các vùng biển ấm, nước đại dương bị đốt nóng ở lớp trên chảy đến các vùng biển lạnh, nhờ bị lạnh đi nên đậm đặc hơn, nặng hơn và chìm xuống dưới. Sau đó càng gần vùng xích đạo nó càng bị hun nóng và nổi dần lên trên, rồi lại chảy về vùng biển lạnh. Đến hai cực, giáo sư sẽ thấy rõ kết quả của hiện tượng này và sẽ đánh giá được sự nhìn xa của thiên nhiên, vì nhờ quy luật này mà nước biển chỉ đóng băng ở lớp trên!</p><p><span class='reading-para-num'>[3]</span> Khi Nemo nói đến câu cuối cùng, tôi nghĩ bụng.<br>“Chẳng lẽ con người liều lĩnh này lại định cho tàu chạy tới hai cực?”<br>Nemo im lặng và chăm chú nhìn biển cả, môi trường mà ông ta đang cố sức nghiên cứu cặn kẽ. Một lát sau, ông ta nói.<br>- Biển chứa một lượng muối đáng kể. Nếu như có thể tập trung tất cả muối bị hoà tan trong đại dương lại thì nó sẽ chất thành một khối bằng bốn triệu rưỡi dặm khối. Và nếu trải đều trên mặt đất thì nó sẽ tạo thành một lớp dày hơn mười mét. Nhưng ngài chớ tưởng rằng muối chứa trong nước biển là do sự trái tính của thiên nhiên. Không phải đâu! Muối làm giảm sự bốc hơi của nước biển và giúp các miền khí hậu ôn hoà tránh được mưa nhiều. Vai trò làm cân đối hoạt động của thiên nhiên trên Trái đất thật quan trọng, thật vinh quang!</p><p><span class='reading-para-num'>[4]</span> Nemo im lặng. Ông ta đứng thẳng lên, đi mấy bước trên boong rồi lại bước về phía tôi.<br>- Còn hàng tỉ sinh vật có trong mỗi giọt nước cũng có vai trò không kém quan trọng.<br>Chúng hấp thụ muối biển và chất vôi hoà tan trong nước. Khi chết đi, chúng lại trả lại cho nước những chất khoáng khác nhau, một phần dưới dạng xương dưới đáy biển. Thế là có một sự tuần hoàn mãi mãi, một cuộc sống vĩnh cửu! Cuộc sống ở biển khẩn trương hơn, thuận lợi hơn, vô cùng vô tận hơn trên đất liền. Nó nằm ngay trong mỗi giọt nước của biển cả, trong môi trường rất nguy hại cho tính mạng con người nhưng rất có lợi cho hàng tỉ sinh vật khác, cho cả tôi nữa!</p><p><span class='reading-para-num'>[5]</span> Nói những lời đó, con người Nemo khác lạ hẳn đi và gây cho tôi một ấn tượng mạnh mẽ. Ông ta nói tiếp.<br>Và cuộc sống thật sự là ở đây, chỉ ở đây thôi! Tôi tin là có khả năng xây dựng những thành phố ngầm, những toà nhà ngầm dưới biển cứ mỗi sáng lại nói lên mặt nước để dự trữ không khí trong lành giống như tàu Nautilus. Những thành phố độc lập, những thành phố tự do. Và nếu một tên bạo chúa nào đó....<br>Thuyền trưởng Nemo ngắt câu nói bằng một cử chỉ đe doạ. Rồi ông ta hỏi tôi, dường như muốn xua đuổi những ý nghĩ đen tối.<br>- Giáo sư có biết đại dương sâu bao nhiêu không?<br>- Thưa thuyền trưởng, tôi có biết những kết quả đo đạc. - Kết quả cụ thể ra sao? Khi có dịp, tôi có thể kiểm tra lại.<br>- Nếu tôi không lầm thì độ sâu trung bình ở phía bắc Đại Tây Dương là tám ngàn hai trăm mét, còn ở Địa Trung Hải là hai ngàn năm trăm mét. Những cuộc đo đạc có kết quả nhất đã được tiến hành ở phía nam Đại Tây Dương Kết quả. một vạn hai ngàn mét, một vạn bốn ngàn chín trăm linh một mét, một vạn năm ngàn một trăm bốn chín mét. Tóm lại, nếu đáy đại dương được san bằng thì độ sâu trung bình là khoảng bảy ki lô mét.<br>- Tốt lắm! - Nemo trả lời. - Tôi hi vọng sẽ cung cấp cho ngài những số liệu chính xác hơn. Về độ sâu trung bình ở vùng biển này của Thái Bình Dương, tôi có thể thông báo rằng nó không quá bốn ngàn mét.[…]</p><p>(Nguồn. Trích Chương 18, Hai vạn dặm dưới đáy biển, Jules Verne, Đỗ Ca Sơn dịch, NXB Kim Đồng, 2020, trang 159-163)</p></div>Câu 11. Ý chính của bài viết là gì?",
+                "options": [
+                        "A. Tình yêu mãnh liệt của thuyền trưởng Nemo đối với đại dương.",
+                        "B. Đại dương như là một sinh vật đầy sức sống, có cảm xúc và nhiều bí ẩn.",
+                        "C. Hiểu biết sâu sắc về biển cả của thuyền trưởng Nemo.",
+                        "D. Bí ẩn của đại dương, tình yêu và khát vọng chinh phục."
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [1] Nemo ví biển như sinh vật biết giận dữ, dịu hiền, ngủ và tỉnh dậy, có tim, có mạch máu.\nĐoạn [2] đến [4] biển tuần hoàn, hô hấp, muối và hàng tỉ sinh vật tạo cuộc sống vĩnh cửu.\nĐoạn [5] tiếp tục mở ra thành phố ngầm và độ sâu bí ẩn của đại dương.\nTrọng tâm là đại dương như sinh vật đầy sức sống, cảm xúc và bí ẩn.\nKết luận: chọn B."
+        },
+        {
+                "id": 8612,
+                "type": "multiple_choice",
+                "content": "Câu 12. Theo đoạn [1], nhận định nào KHÔNG được nhắc đến khi thuyền trưởng Nemo ví biển như là một sinh vật?.",
+                "options": [
+                        "A. Biển có cảm xúc và hoạt động như con người.",
+                        "B. Biển có tim, có mạch máu.",
+                        "C. Biển là một phần của môi trường tự nhiên.",
+                        "D. Biển cũng có cuộc sống ngày và đêm."
+                ],
+                "correctAnswer": "C",
+                "explanation": "Đoạn [1] biển lúc giận dữ, khi dịu hiền, ban đêm ngủ, ban ngày tỉnh dậy, đúng với A và D.\nĐoạn [1] nói thẳng biển có tim, có mạch máu, đúng với B.\nĐoạn [1] không nói biển là một phần của môi trường tự nhiên.\nKết luận: chọn C."
+        },
+        {
+                "id": 8613,
+                "type": "multiple_choice",
+                "content": "Câu 13. Theo Nemo, hiện tượng hô hấp của biển là sự tuần hoàn theo chiều thẳng đứng từ mặt biển xuống dưới sâu và ngược lại do có một lượng muối đáng kể trong đại dương. Đúng hay sai?",
+                "options": [
+                        "A. Đúng",
+                        "B. Sai"
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [2] gọi tuần hoàn theo chiều thẳng đứng là sự hô hấp của biển.\nNhưng đoạn [2] giải thích hiện tượng ấy bằng nhiệt độ thay đổi làm thay đổi tỉ trọng của nước, nước ấm chảy tới vùng lạnh, nặng hơn chìm xuống rồi lại nổi lên.\nLượng muối đáng kể được bàn ở đoạn [3] với vai trò giảm bốc hơi, cân đối khí hậu, không phải nguyên nhân trực tiếp của hô hấp như nhận định nêu.\nKết luận: Sai – chọn B."
+        },
+        {
+                "id": 8614,
+                "type": "drag_drop",
+                "content": "Câu 14. Từ thông tin của đoạn [2], [3], [4], hãy hoàn thành câu sau bằng cách kéo thả các từ vào đúng vị trí.<br>[1] hấp thụ muối biển và chất vôi hoà tan trong nước.<br>[2] làm thay đổi tỉ trọng của nước.<br>[3] làm cân đối hoạt động của thiên nhiên trên Trái đất.",
+                "choices": [
+                        "Lượng nước bốc hơi",
+                        "Nhiệt độ thay đổi",
+                        "Tầng địa chất",
+                        "Nhiệt độ",
+                        "Muối hòa tan",
+                        "Sinh vật trú ngụ"
+                ],
+                "correctAnswer": [
+                        "Sinh vật trú ngụ",
+                        "Nhiệt độ thay đổi",
+                        "Muối hòa tan"
+                ],
+                "explanation": "Chỗ trống 1: đoạn [4] nói hàng tỉ sinh vật trong mỗi giọt nước hấp thụ muối biển và chất vôi hoà tan, nên điền “Sinh vật trú ngụ”.\nChỗ trống 2: đoạn [2] nói nhiệt độ thay đổi làm thay đổi tỉ trọng của nước, nên điền “Nhiệt độ thay đổi”.\nChỗ trống 3: đoạn [3] nói muối làm giảm bốc hơi, giúp khí hậu ôn hoà, vai trò làm cân đối hoạt động của thiên nhiên, nên điền “Muối hòa tan”.\nKết luận: Sinh vật trú ngụ – Nhiệt độ thay đổi – Muối hòa tan."
+        },
+        {
+                "id": 8615,
+                "type": "true_false",
+                "content": "Câu 15. Các nhận định sau đúng hay sai? Hãy lựa chọn đáp án cho từng nhận định.",
+                "options": [],
+                "propositions": [
+                        "1. Người phát hiện ra “nước đại dương tuần hoàn” là nhà bác học Mori.",
+                        "2. Thuyền trưởng Nemo cho tàu chạy đến 2 cực của Trái đất.",
+                        "3. Nếu tập trung muối của đại dương có thể tạo thành một lớp dày hơn bảy mét trên mặt đất.",
+                        "4. Trong mỗi giọt nước đều có hàng tỉ sinh vật."
+                ],
+                "correctAnswer": {
+                        "0": "true",
+                        "1": "false",
+                        "2": "true",
+                        "3": "true"
+                },
+                "explanation": "Nhận định 1 đúng: đoạn [1] Nemo đồng ý với nhà bác học Mori, người đã phát hiện nước đại dương cũng tuần hoàn.\nNhận định 2 sai: đoạn [3] giáo sư chỉ nghĩ bụng chẳng lẽ Nemo định cho tàu chạy tới hai cực, văn bản không nói tàu đã chạy đến hai cực.\nNhận định 3 đúng: đoạn [3] muối trải đều tạo lớp dày hơn mười mét, tức dày hơn bảy mét.\nNhận định 4 đúng: đoạn [4] nói hàng tỉ sinh vật có trong mỗi giọt nước.\nKết luận: Đúng – Sai – Đúng – Đúng."
+        },
+        {
+                "id": 8616,
+                "type": "fill_blank",
+                "content": "Câu 16. Hãy tìm một cụm từ không quá hai tiếng trong văn bản để hoàn thành nhận định sau.<br>Khát khao cháy bỏng của thuyền trưởng Nemo là ___ những thành phố độc lập, tự do dưới biển với những kiến trúc ngầm vươn lên từ đáy biển mỗi buổi sáng.",
+                "correctAnswer": "xây dựng",
+                "explanation": "Đoạn [5] Nemo nói tin là có khả năng xây dựng những thành phố ngầm, những toà nhà ngầm dưới biển, những thành phố độc lập, tự do.\nCụm từ hai tiếng lấy nguyên văn là “xây dựng”.\nKết luận: xây dựng."
+        },
+        {
+                "id": 8617,
+                "type": "multiple_choice",
+                "content": "Câu 17. Theo thông tin của đoạn [4] và [5], khi nói về biển, vì sao nhân vật Nemo lại gây ấn tượng mạnh mẽ cho giáo sư?",
+                "options": [
+                        "A. Vì giáo sư khâm phục sự hiểu biết sâu sắc về sinh vật trong nước của thuyền trưởng Nemo.",
+                        "B. Vì giáo sư cảm nhận sự uyên bác và triết lý nhân sinh của Nemo về thế giới biển.",
+                        "C. Vì thông điệp mạnh mẽ về sự tuần hoàn mãi mãi và cuộc sống vĩnh cửu dưới nước.",
+                        "D. Vì giáo sư nhận ra biển cả là ngôi nhà an toàn nhất đối với thuyền trưởng Nemo."
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [4] Nemo nói về tuần hoàn mãi mãi, cuộc sống vĩnh cửu trong mỗi giọt nước.\nĐầu đoạn [5] giáo sư nhận xét con người Nemo khác lạ hẳn đi và gây ấn tượng mạnh mẽ, rồi Nemo nói cuộc sống thật sự chỉ ở biển, mơ thành phố ngầm độc lập tự do và nhắc tên bạo chúa.\nẤn tượng ấy đến từ sự uyên bác gắn với triết lý nhân sinh về thế giới biển, không chỉ riêng sinh vật hay thông điệp tuần hoàn.\nKết luận: chọn B."
+        },
+        {
+                "id": 8618,
+                "type": "multiple_choice",
+                "content": "Câu 18. Ở đoạn [5], theo Nemo, “nếu đáy đại dương được san bằng thì độ sâu trung bình là khoảng bảy ki lô mét”. Đúng hay sai?",
+                "options": [
+                        "A. Đúng",
+                        "B. Sai"
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [5] câu về đáy đại dương san bằng, độ sâu trung bình khoảng bảy ki lô mét là lời của giáo sư khi trả lời Nemo.\nNemo chỉ nói độ sâu trung bình vùng biển Thái Bình Dương này không quá bốn ngàn mét.\nGán câu nói cho Nemo là sai.\nKết luận: Sai – chọn B."
+        },
+        {
+                "id": 8619,
+                "type": "drag_drop",
+                "content": "Câu 19. Từ thông tin của đoạn [5], hãy hoàn thành câu sau bằng cách kéo thả các từ vào đúng vị trí.<br>Theo nhân vật giáo sư, độ sâu trung bình của biển ở phía bắc Đại Tây Dương là [1] và ở Địa Trung Hải là [2].<br>Các đo đạc ở phía nam Đại Tây Dương cho kết quả là 12000 m, 14901 m và [3].",
+                "choices": [
+                        "14140 m",
+                        "8200 m",
+                        "8300 m",
+                        "15149 m",
+                        "2500 m"
+                ],
+                "correctAnswer": [
+                        "8200 m",
+                        "2500 m",
+                        "15149 m"
+                ],
+                "explanation": "Đoạn [5] giáo sư nói độ sâu trung bình phía bắc Đại Tây Dương là tám ngàn hai trăm mét, tức 8200 m.\nĐoạn [5] giáo sư nói ở Địa Trung Hải là hai ngàn năm trăm mét, tức 2500 m.\nĐoạn [5] các đo đạc phía nam Đại Tây Dương là một vạn hai ngàn, một vạn bốn ngàn chín trăm linh một và một vạn năm ngàn một trăm bốn chín mét, tức 12000 m, 14901 m và 15149 m.\nKết luận: 8200 m – 2500 m – 15149 m."
+        },
+        {
+                "id": 8620,
+                "type": "multiple_choice",
+                "content": "Câu 20. Hãy khái quát giá trị của cuốn tiểu thuyết qua thông tin của đoạn văn.<br>Sức hấp dẫn của tác phẩm “Hai vạn dặm dưới đáy biển” nói về khát vọng của con người với biển cả bí ẩn và rộng lớn; giá trị ____ sâu sắc của cuốn tiểu thuyết vĩ đại này với hiện tại và tương lai.",
+                "options": [
+                        "A. nhân đạo.",
+                        "B. nhân văn.",
+                        "C. nhân bản.",
+                        "D. nhân nghĩa."
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [1] đến [5] vừa mở ra biển cả như sinh vật sống đầy bí ẩn, vừa gửi khát vọng về cuộc sống tự do dưới biển của Nemo.\nGiá trị khái quát cho hiện tại và tương lai được diễn đạt đúng cụm “giá trị nhân văn sâu sắc”.\nKết luận: chọn B."
+        }
+],
+    tsa_dochieu_09: [
+        {
+                "id": 8701,
+                "type": "multiple_choice",
+                "content": "<div class='reading-passage'><div class='reading-intro'>Đọc văn bản sau và trả lời các câu hỏi từ 1 đến 10:</div><div class='reading-title'>CÔNG NGHỆ METAVERSE</div><p><span class='reading-para-num'>[1]</span> Metaverse là một vũ trụ kỹ thuật số kết hợp các khía cạnh của truyền thông xã hội, trò chơi trực tuyến, thực tế tăng cường (AR), thực tế ảo (VR), internet và tiền điện tử, cho phép người dùng sử dụng công nghệ VR để tương tác nhằm gây dựng một nền tảng xã hội đặc biệt. Vũ trụ ảo Metaverse không chỉ tái hiện sinh động những trải nghiệm đời thực trong môi trường số mà còn tích hợp cả hai môi trường lại. Người dùng sẽ khám phá thêm nhiều về không gian đa chiều của thế giới kỹ thuật số ảo. Với Metaverse, chúng ta có thể hiện thực hóa mọi thứ, từ gặp gỡ với bạn bè, gia đình, làm việc, học hỏi, vui chơi, mua sắm, sáng tạo cũng như những trải nghiệm hoàn toàn mới khác hẳn máy tính hoặc điện thoại di động.</p><p><span class='reading-para-num'>[2]</span> Du lịch và khám phá những địa điểm mới là nhu cầu lớn của con người. Tuy nhiên, không phải ai cũng có đủ thời gian và tài chính để đi tới những nơi xa lạ. Metaverse sẽ giúp họ thực hiện ước mơ đó một cách dễ dàng hơn. Các công ty lớn trong ngành du lịch đang cùng làm việc để tạo những địa điểm ảo trong Metaverse, mô phỏng những địa điểm du lịch thực sự. Mọi người sẽ có thể ngồi một chỗ và khám phá những danh lam thắng cảnh mà họ muốn đến. Nhưng trong tương lai việc khám phá Trái đất của con người sẽ không còn hấp dẫn như trước nữa, mục tiêu nhắm tới tiếp theo là vũ trụ. Tuy nhiên, việc phát triển tên lửa cũng như các cơ sở hạ tầng để phục vụ cho việc khám phá vũ trụ hiện nay rất tốn kém và mọi thứ mới chỉ đang trong giai đoạn thử nghiệm. Metaverse có thể được sử dụng để ghi nhận trải nghiệm vũ trụ dựa trên các lần thử nghiệm với mức chi phí rẻ hơn rất nhiều.</p><p><span class='reading-para-num'>[3]</span> Người ta có thể dùng Metaverse xem các phòng trưng bày nghệ thuật mà họ không đến trực tiếp được. Họ xem các bức vẽ bằng công nghệ này, trải nghiệm các tác phẩm ở nhiều góc độ khác nhau và có thể thử tự mình tạo ra một hoặc nhiều tác phẩm “ảo” thông qua ứng dụng. Một số loại hình nghệ thuật trở nên dễ tiếp cận hơn với sự trợ giúp của Metaverse, vì bất kỳ ai có thiết bị được kết nối internet đều có thể thử một cái gì đó mới. Trên thực tế, các nghệ sĩ kỹ thuật số đã có một lượng lớn người theo dõi trên mạng xã hội và Metaverse có thể mở rộng phạm vi tiếp cận này nhiều hơn.</p><p><span class='reading-para-num'>[4]</span> Giới y học cũng có nhiều lợi thế khi ứng dụng sớm công nghệ này. Các bác sĩ nội trú tại đại học y khoa UCon đang sử dụng kính VR Oculus để tập luyện cho các ca phẫu thuật xương khớp và làm quen với những lỗi sai thường gặp trước khi trực tiếp tham gia các ca mổ. Kính VR giống như giấy hướng dẫn đặt trước mặt. Quân đội một số quốc gia cũng đã áp dụng kính VR trong việc điều trị các căn bệnh tâm thần, di chứng xảy ra do chiến tranh hoặc các vấn đề tâm lý. Còn tại Trường Y khoa Miller của Đại học Miami, các giảng viên tại Trung tâm Mô phỏng Giáo dục Y tế sử dụng AR, VR và thực tế hỗn hợp (MR) để đào tạo những người sơ cứu khẩn cấp cho bệnh nhân chấn thương. Metaverse có tiềm năng lớn cho việc chăm sóc sức khỏe.</p><p><span class='reading-para-num'>[5]</span> Metaverse có thể chuyển đổi ngành giáo dục và mang lại nhiều lợi ích cho học sinh cũng như giáo viên. Metaverse có thể tạo ra một không gian ảo cho học sinh, nơi học sinh có thể viết ghi chú, học tập và giao tiếp với các bạn học khác; minh họa tốt hơn trong việc giảng dạy của giáo viên; Tài nguyên học tập tốt hơn với hình ảnh 3D. Game hóa (Gamification) – một “đặc trưng” của Metaverse sẽ giúp việc học tập trở nên hấp dẫn hơn. Metaverse cũng cho phép học sinh phát triển kiến thức sâu và thông thạo các môn học bằng việc tham gia vào trải nghiệm tương tác. Metaverse có thể mang đến một chương trình giảng dạy với trải nghiệm tương tác giống như trong thế giới thực. Metaverse cũng cho phép giáo viên tạo phòng, mở các lớp học trực tuyến để học sinh và giao lưu với nhau đồng thời thúc đẩy giao tiếp giữa giáo viên và học sinh.</p><p><span class='reading-para-num'>[6]</span> Sử dụng Metaverse, một nhân viên có thể tham dự văn phòng kỹ thuật số thay vì chỉ chú tâm vào màn hình. Công nghệ này cho phép tạo ra một nơi làm việc toàn diện và dễ tiếp cận. Với Metaverse, họ có thể tham dự các cuộc họp ở bất cứ đâu mà vẫn có thể cảm nhận đang ngồi ngay bên cạnh những đồng nghiệp của mình. Trong xu hướng làm việc tại nhà đang phát triển, những lập trình viên hay các nhà thiết kế có thể tạo ra những văn phòng ảo với đa dạng các cảnh quan, nội thất và bán cho các công ty. Các nghệ sĩ có thể tạo ra những sân khấu, buổi biểu diễn hoành tráng trên nền tảng vũ trụ ảo và thu hút hàng triệu khán giả mua vé theo dõi. Những nhà sáng tạo nội dung hoàn toàn có thể tiếp tục phát triển sự nghiệp của mình một cách đầy triển vọng. Bên cạnh việc hỗ trợ truyền thông, mạng xã hội, Metaverse và nền tảng của nó cũng sẽ mang đến những ứng dụng nhằm kết nối kinh tế, danh tính kỹ thuật số, quản trị phi tập trung... Đó chính là những tiềm năng mà Metaverse sẽ mang lại trong tương lai.</p><p><span class='reading-para-num'>[7]</span> Với ý nghĩa vượt lên trên vũ trụ hiện tại, Metaverse sẽ thay đổi cách người dùng tương tác với thế giới, từ đó tạo ra một thế giới hoàn toàn mới, mang lại nhiều cơ hội cho mọi người. Tương lai của Metaverse dường như khá chắc chắn khi hầu hết các công ty công nghệ lớn đều đã và đang đầu tư rất nhiều vào nó. Được sử dụng hợp lý, Metaverse có thể giúp con người lại gần nhau hơn bao giờ hết, mang lại cho nhân loại những cơ hội mới để kết nối bất kể sự khác biệt về ngôn ngữ hoặc vị trí.</p><p>(Trích lược theo P.A.T (NASATI), theo Value creation in the metaverse - The real business of the virtual world, McKinsey, 6/2022)</p></div>Câu 1. Mục đích chính của bài viết này là gì?",
+                "options": [
+                        "A. Giới thiệu khái quát về Metaverse.",
+                        "B. Đề cập đến ý nghĩa kinh tế mà Metaverse mang lại cho con người.",
+                        "C. Giới thiệu các ứng dụng tiềm năng của công nghệ Metaverse.",
+                        "D. Ý nghĩa của Metaverse trong lĩnh vực giải trí."
+                ],
+                "correctAnswer": "C",
+                "explanation": "Đoạn [1] giới thiệu khái niệm, nhưng phần lớn bài viết đi vào ứng dụng: du lịch ở đoạn [2], nghệ thuật ở đoạn [3], y học ở đoạn [4], giáo dục ở đoạn [5], làm việc và kinh tế ở đoạn [6].\nĐoạn [7] kết lại bằng tiềm năng thay đổi cách tương tác trong tương lai.\nPhương án A quá chung, B và D chỉ là một mảng nhỏ.\nKết luận: C."
+        },
+        {
+                "id": 8702,
+                "type": "multiple_choice",
+                "content": "Câu 2. Cụm từ “tích hợp cả hai môi trường” trong đoạn [1] có nghĩa là Metaverse có thể tích hợp cả môi trường tự nhiên và môi trường xã hội. Đúng hay sai?",
+                "options": [
+                        "A. Đúng.",
+                        "B. Sai."
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [1] nói Metaverse “không chỉ tái hiện sinh động những trải nghiệm đời thực trong môi trường số mà còn tích hợp cả hai môi trường lại”.\n“Hai môi trường” ở đây là môi trường đời thực và môi trường số, không phải môi trường tự nhiên và môi trường xã hội.\nKết luận: B. Sai."
+        },
+        {
+                "id": 8703,
+                "type": "fill_blank",
+                "content": "Câu 3. Điền một cụm từ không quá hai tiếng từ đoạn [2] để hoàn thành nhận định sau:<br>Từ cuối năm 2021 đến nay, hàng loạt các tổ chức lớn trong ngành ngân hàng, thời trang, giải trí đều đã công bố các kế hoạch đầy tham vọng với metaverse. Dự đoán những năm tiếp theo, metaverse sẽ bùng nổ hơn, khi làn sóng gia nhập ___ ảo lan rộng tới cả các doanh nghiệp nhỏ.",
+                "correctAnswer": "vũ trụ",
+                "explanation": "Chỗ trống đứng trước “ảo” nên cần cụm tạo thành “___ ảo”.\nĐoạn [1] gọi Metaverse là “vũ trụ ảo”, đoạn [2] cũng nói mục tiêu tiếp theo là “vũ trụ” và Metaverse ghi nhận “trải nghiệm vũ trụ”.\nĐiền “vũ trụ” được “gia nhập vũ trụ ảo”, đúng hai tiếng.\nKết luận: vũ trụ."
+        },
+        {
+                "id": 8704,
+                "type": "multiple_choice",
+                "content": "Câu 4. Theo đoạn [3] nhận định nào sau đây KHÔNG đúng:",
+                "options": [
+                        "A. Với Metaverse, người xem có thể khám phá các phòng trưng bày nghệ thuật yêu thích mà không cần đến trực tiếp.",
+                        "B. Với Metaverse, người dùng có thể tự tạo ra một hoặc nhiều tác phẩm để trưng bày trong phòng nghệ thuật.",
+                        "C. Với sự trợ giúp của Metaverse một số loại hình nghệ thuật trở nên dễ tiếp cận hơn.",
+                        "D. Với Metaverse người xem có thể trải nghiệm các tác phẩm ở nhiều góc độ khác nhau."
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [3] khẳng định xem phòng trưng bày mà không đến trực tiếp được (A đúng), một số loại hình nghệ thuật dễ tiếp cận hơn (C đúng) và trải nghiệm tác phẩm ở nhiều góc độ (D đúng).\nVề sáng tạo, đoạn [3] chỉ nói người dùng “thử tự mình tạo ra một hoặc nhiều tác phẩm ‘ảo’ thông qua ứng dụng”, không nói đem trưng bày trong phòng nghệ thuật.\nKết luận: B."
+        },
+        {
+                "id": 8705,
+                "type": "drag_drop",
+                "content": "Câu 5. Kéo thả cụm từ phù hợp vào mỗi ô trống để hoàn thành nhận định sau:<br>Với Metaverse, người dùng còn có thể [1] như trong thế giới thực. Metaverse còn có các công cụ trực quan như bảng, [2] 3D dễ dàng chỉnh sửa và [3] ý tưởng sơ khai, do đó tính ứng dụng của Metaverse trong giáo dục rất cao.",
+                "choices": [
+                        "tương tác gần",
+                        "thảo luận",
+                        "phác thảo",
+                        "tương tác vật lí",
+                        "mô hình"
+                ],
+                "correctAnswer": [
+                        "thảo luận",
+                        "mô hình",
+                        "phác thảo"
+                ],
+                "explanation": "Chỗ trống 1: đoạn [5] nói học sinh có thể giao tiếp, giao lưu với nhau và chương trình giảng dạy có trải nghiệm tương tác giống thế giới thực, nên “thảo luận như trong thế giới thực” phù hợp nhất.\nChỗ trống 2: đoạn [5] nhắc tài nguyên học tập với hình ảnh 3D, nên điền “mô hình” để được “mô hình 3D”.\nChỗ trống 3: công cụ trực quan giúp “phác thảo ý tưởng sơ khai”.\nKết luận: thảo luận – mô hình – phác thảo."
+        },
+        {
+                "id": 8706,
+                "type": "multiple_choice",
+                "content": "Câu 6. Đọc đoạn [4] và cho biết thông tin nào KHÔNG đúng:",
+                "options": [
+                        "A. Giới y học có nhiều lợi thế khi ứng dụng sớm công nghệ Metaverse.",
+                        "B. Quân đội một số quốc gia đã áp dụng kính VR trong việc điều trị các vấn đề tâm lý.",
+                        "C. Các bác sĩ nội trú tại đại học y khoa UCon đã sử dụng kính VR Oculus để phẫu thuật xương khớp.",
+                        "D. Metaverse có tiềm năng lớn cho việc cải thiện và chăm sóc sức khỏe."
+                ],
+                "correctAnswer": "C",
+                "explanation": "Đoạn [4] mở đầu “Giới y học cũng có nhiều lợi thế khi ứng dụng sớm công nghệ này” (A đúng), quân đội dùng kính VR điều trị vấn đề tâm lý (B đúng) và Metaverse có tiềm năng lớn cho chăm sóc sức khỏe (D đúng).\nBác sĩ nội trú ở UCon chỉ dùng kính VR Oculus “để tập luyện cho các ca phẫu thuật xương khớp” và làm quen lỗi sai trước khi trực tiếp tham gia ca mổ, không phải dùng kính để phẫu thuật.\nKết luận: C."
+        },
+        {
+                "id": 8707,
+                "type": "multiple_select",
+                "content": "Câu 7. Đọc đoạn [5] của bài, chọn hai đáp án đúng cho câu hỏi sau:<br><i>Metaverse mang lại những lợi ích gì cho giáo dục?</i>",
+                "options": [
+                        "A. Thúc đẩy giao tiếp giữa giáo viên và học sinh.",
+                        "B. Metaverse tạo ra những tựa game không giới hạn để học sinh giải trí.",
+                        "C. Metaverse giúp học sinh phát triển kiến thức sâu và thông thạo các môn học thông qua việc trải nghiệm tương tác.",
+                        "D. Thúc đẩy việc kết nối giữa nhà trường và phụ huynh tốt hơn."
+                ],
+                "correctAnswer": [
+                        "A",
+                        "C"
+                ],
+                "explanation": "Đoạn [5] nói Metaverse cho phép giáo viên mở lớp trực tuyến, học sinh giao lưu và “thúc đẩy giao tiếp giữa giáo viên và học sinh” nên A đúng.\nĐoạn [5] cũng nói học sinh “phát triển kiến thức sâu và thông thạo các môn học” nhờ trải nghiệm tương tác nên C đúng.\nGame hóa ở đoạn [5] nhằm giúp học tập hấp dẫn hơn, không phải tạo game giải trí không giới hạn (B sai); văn bản không nhắc kết nối nhà trường – phụ huynh (D sai).\nKết luận: A và C."
+        },
+        {
+                "id": 8708,
+                "type": "fill_blank",
+                "content": "Câu 8. Tìm một cụm từ không quá hai tiếng trong đoạn [6] điền vào chỗ trống:<br>Theo đánh giá của chuyên trang công nghệ Information.com, doanh thu từ các lĩnh vực như trò chơi, thương mại điện tử và quảng cáo thông qua ___ Metaverse của Facebook có thể đạt gần 82 tỷ USD vào năm 2025.",
+                "correctAnswer": "nền tảng",
+                "explanation": "Chỗ trống đứng trước “Metaverse” nên cần cụm tạo thành “___ Metaverse”.\nĐoạn [6] dùng “nền tảng vũ trụ ảo” và “Metaverse và nền tảng của nó”.\nĐiền “nền tảng” được “thông qua nền tảng Metaverse”, đúng hai tiếng.\nKết luận: nền tảng."
+        },
+        {
+                "id": 8709,
+                "type": "drag_drop",
+                "content": "Câu 9. Kéo thả các từ phù hợp vào mỗi chỗ trống:<br>Nhà tương lai học Marr đánh giá: “Metaverse cũng sẽ trở nên [1] hơn và dễ tiếp cận hơn thông qua các [2] như tai nghe và kính thông minh, đồng thời các doanh nghiệp sẽ cần xem xét cách mà họ có thể [3] những cơ hội này để tạo ra [4] phong phú và hiệu quả”.",
+                "choices": [
+                        "thí nghiệm",
+                        "trải nghiệm",
+                        "nhỏ gọn",
+                        "di động",
+                        "thiết bị",
+                        "tận dụng",
+                        "ứng dụng"
+                ],
+                "correctAnswer": [
+                        "di động",
+                        "thiết bị",
+                        "tận dụng",
+                        "trải nghiệm"
+                ],
+                "explanation": "Chỗ trống 1 và 2 đi cùng nhau: Metaverse trở nên “di động hơn” và dễ tiếp cận hơn thông qua các “thiết bị” như tai nghe, kính thông minh.\nChỗ trống 3: doanh nghiệp xem xét cách “tận dụng những cơ hội này”.\nChỗ trống 4: mục đích là tạo ra “trải nghiệm phong phú và hiệu quả”, hợp với đoạn [1] nhấn mạnh những trải nghiệm trong môi trường số.\nKết luận: di động – thiết bị – tận dụng – trải nghiệm."
+        },
+        {
+                "id": 8710,
+                "type": "multiple_choice",
+                "content": "Câu 10. Theo đoạn [7] Metaverse mang lại rất nhiều lợi ích và đang làm thay đổi thói quen, cách tương tác của chúng ta với thế giới vì vậy sử dụng tối đa các ứng dụng Metaverse càng giúp con người lại gần nhau hơn. Đúng hay sai?",
+                "options": [
+                        "A. Đúng.",
+                        "B. Sai."
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [7] nói Metaverse “sẽ thay đổi” cách tương tác và tạo ra thế giới mới trong tương lai, không khẳng định nó đang làm thay đổi thói quen ở hiện tại.\nĐoạn [7] cũng đặt điều kiện “Được sử dụng hợp lý” thì Metaverse mới giúp con người lại gần nhau hơn, không phải cứ “sử dụng tối đa” là càng gần nhau.\nNhận định đã đổi điều kiện và thời gian của văn bản.\nKết luận: B. Sai."
+        },
+        {
+                "id": 8711,
+                "type": "multiple_choice",
+                "content": "<div class='reading-passage'><div class='reading-intro'>Đọc văn bản sau và trả lời các câu hỏi từ 11 đến 20:</div><div class='reading-title'>ĐÔI NÉT VỀ LOÀI MÈO</div><p><span class='reading-para-num'>[0]</span> Mèo là loài vật vô cùng quen thuộc với con người, theo ước tính, đến năm 2021, trên thế giới có khoảng 220 triệu con mèo nhà và 480 triệu con mèo hoang; tuy nhiên, đây cũng là loài vật ẩn chứa nhiều bí ẩn mà con người chưa biết tới.</p><p><span class='reading-para-num'>[1]</span> Có nhiều bằng chứng khác nhau về sự xuất hiện của mèo nhà ở Hy Lạp, Tây La Mã hay một cảng biển Baltic ở miền bắc nước Đức. Loài mèo có nhiều đặc điểm tự nhiên phù hợp với việc thuần hóa làm vật nuôi: kích thước nhỏ, bản chất xã hội, ngôn ngữ cơ thể rõ ràng, thích vui chơi và trí thông minh tương đối cao, vậy nên, chúng có khả năng sống sót khi trở lại môi trường hoang dã và thường có sự giao phối với mèo hoang, hay lai tạo với các giống khác nhau. Sự phát triển của các giống mèo bắt đầu vào giữa thế kỷ XIX, và một phân tích về bộ gen của chúng cho thấy có sự thay đổi đáng kể trong quá trình thuần hóa.</p><p><span class='reading-para-num'>[2]</span> Nhờ sở hữu màng trong suốt ở mắt nên loài mèo có thể nhìn thấy ở mức độ ánh sáng bằng 1/6 mức độ ánh sáng cần thiết cho tầm nhìn của con người. Mèo nhà có đồng tử dạng khe (ti hí), cho phép nó tập trung ánh sáng chói mà không bị hội chứng “quang sai màu” (hiện tượng thấu kính không hội tụ được tất cả các màu vào cùng một điểm); khi ánh sáng yếu, đồng tử của mèo mở rộng để che phần lớn bề mặt lộ ra của mắt. Thính giác của mèo nhà nhạy bén nhất trong dải tần từ 500 Hz đến 32 kHz, chúng có thể phát hiện dải tần số cực rộng từ 55 Hz đến 79 kHz, có thể nghe được khoảng 10,5 quãng 8, nhờ tai ngoài lớn và có thể di động được. Loa tai giúp khuếch đại âm thanh nên mèo có thể phát hiện siêu âm do con mồi là loài gặm nhấm tạo nên, hay nhận thức không gian để xác định vị trí của chủ nhân dựa trên việc nghe thấy giọng nói được phát ra. Bên cạnh đó, mèo có bề mặt niêm mạc lớn (rộng khoảng 5,8 cm², gấp đôi so với của con người) nên chúng có thể cảm nhận được một số mùi hương mà con người không thể cảm nhận nhưng chúng có tương đối ít nụ vị giác so với con người (trên dưới 470 so với hơn 9.000 trên lưỡi người). Mèo nhà và mèo hoang có chung một đột biến gen thụ thể vị giác nên không có khả năng cảm nhận vị ngọt, thay vào đó, vị giác của chúng phản ứng tốt với axit, axit amin như protein và vị đắng. Chúng thích thức ăn có nhiệt độ khoảng 38°C, tương tự như nhiệt độ của thịt tươi và thường từ chối thức ăn được làm lạnh hoặc để trong tủ lạnh.</p><p><span class='reading-para-num'>[3]</span> Để hỗ trợ điều hướng và cảm giác, mèo có hàng tá râu có thể di chuyển trên cơ thể, đặc biệt là trên khuôn mặt của chúng. Chúng cung cấp thông tin về độ rộng của các khoảng trống và vị trí của các vật thể trong bóng tối bằng cách chạm trực tiếp vào các vật thể và cảm nhận các luồng không khí; chúng cũng kích hoạt phản xạ chớp mắt để bảo vệ mắt. Chúng thiết lập lãnh thổ với kích thước khác nhau, thường trong khoảng từ 7 đến 28ha. Thời gian hoạt động của mèo khá linh hoạt và đa dạng, chúng bảo tồn năng lượng bằng cách ngủ, thường là 12-16 giờ, trung bình là 13-14 giờ. Một số con mèo có thể ngủ tới 20 giờ. Thuật ngữ “mèo ngủ trưa” để chỉ một giấc ngủ ngắn để cập đến xu hướng ngủ (rất nhẹ) của mèo trong một khoảng thời gian ngắn.</p><p><span class='reading-para-num'>[4]</span> Một trong những lý do đặc biệt trong mối quan hệ thân thiết giữa mèo và con người là khả năng phân biệt giọng nói của chủ nhân và người lạ. Charlotte De Mouzon và các đồng nghiệp thuộc Đại học Paris Nanterre, Pháp đã điều tra cách 16 con mèo phản ứng với giọng nói được ghi âm từ chủ nhân của chúng và một người lạ khi nói các cụm từ bằng giọng điệu dành cho mèo và dành cho người. Sau 3 lần thí nghiệm với các điều kiện khác nhau, các nhà khoa học đã chỉ ra rằng mèo có khả năng phân biệt giọng nói của chủ nhân và người lạ, phân biệt khi chủ của mình đang nói chuyện với giọng hướng về chúng so với giọng hướng về người khác... Từ việc phát hiện sự thay đổi trong biểu hiện, hành vi các nhà khoa học cũng chỉ ra khía cạnh mới về mối quan hệ giữa mèo và người thông qua giọng nói: mối quan hệ một đối một rất quan trọng để mèo và người hình thành mối quan hệ bền chặt.</p><p>(Theo TS Võ Văn Sự, trích Đôi nét về loài mèo, đăng trên https://vjst.vn/vn/tin-tuc/ ngày 27/12/2022)</p></div>Câu 11. Theo số liệu được thống kê vào năm 2021, trên thế giới, ước tính có khoảng 480 triệu con mèo. Đúng hay sai?",
+                "options": [
+                        "A. Đúng.",
+                        "B. Sai."
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [0] nêu hai con số riêng: khoảng 220 triệu con mèo nhà và 480 triệu con mèo hoang.\n480 triệu chỉ là số mèo hoang, không phải tổng số mèo trên thế giới.\nNhận định đã bỏ mất chữ “hoang” nên sai.\nKết luận: B. Sai."
+        },
+        {
+                "id": 8712,
+                "type": "multiple_choice",
+                "content": "Câu 12. Theo thông tin trong văn bản, điều gì khiến loài mèo phù hợp trong quá trình thuần hóa làm vật nuôi?",
+                "options": [
+                        "A. Chúng có kích thước nhỏ, dễ dàng sống trong những thành phố đông dân.",
+                        "B. Loài vật có kích thước nhỏ, khả năng thích nghi cao trong môi trường sống.",
+                        "C. Chúng hiếu động và có cách thể hiện cảm xúc tốt khiến con người yêu quý.",
+                        "D. Loài vật có khả năng giao phối nhiều lần trong năm, lai tạo các giống hiếm."
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [1] liệt kê đặc điểm phù hợp thuần hóa: kích thước nhỏ, bản chất xã hội, ngôn ngữ cơ thể rõ ràng, thích vui chơi, trí thông minh tương đối cao, và chúng có khả năng sống sót khi trở lại môi trường hoang dã.\nPhương án B gói đúng hai ý kích thước nhỏ và khả năng thích nghi cao.\nA thêm “thành phố đông dân”, C nói thể hiện cảm xúc khiến người yêu quý, D nói giao phối nhiều lần và lai tạo giống hiếm đều không có trong đoạn [1].\nKết luận: B."
+        },
+        {
+                "id": 8713,
+                "type": "fill_blank",
+                "content": "Câu 13. Điền từ thích hợp (không quá hai tiếng) để hoàn thành câu sau:<br>“Trong quá trình nghiên cứu về đặc điểm cơ thể loài mèo, các nhà khoa học phát hiện ra rằng ___ của chúng có khả năng thay đổi với các điều kiện ánh sáng khác nhau: khép lại khi tập trung ánh sáng chói hoặc giãn nở khi thiếu sáng.”",
+                "correctAnswer": "đồng tử",
+                "explanation": "Đoạn [2] nói mèo nhà có “đồng tử dạng khe (ti hí)” để tập trung ánh sáng chói.\nCũng ở đoạn [2], khi ánh sáng yếu thì “đồng tử của mèo mở rộng”.\nBộ phận khép lại lúc chói, giãn nở lúc thiếu sáng chính là đồng tử.\nKết luận: đồng tử."
+        },
+        {
+                "id": 8714,
+                "type": "drag_drop",
+                "content": "Câu 14. Hoàn thành câu sau bằng cách kéo thả các từ vào đúng vị trí.<br>“Khi tìm hiểu các đặc điểm sinh học, các nhà nghiên cứu thấy rằng mèo có những khả năng vượt trội trong cơ thể nhỏ bé: chúng có thể nhìn thấy ở mức độ ánh sáng [1] so với con người, phát hiện dải tần số từ [2] và bề mặt niêm mạc tới [3] để phát hiện được các mùi hương khác nhau.”",
+                "choices": [
+                        "58 cm²",
+                        "500 Hz",
+                        "1/6",
+                        "5,8 cm²",
+                        "55 Hz"
+                ],
+                "correctAnswer": [
+                        "1/6",
+                        "55 Hz",
+                        "5,8 cm²"
+                ],
+                "explanation": "Chỗ trống 1: đoạn [2] nói mèo nhìn thấy ở mức ánh sáng bằng 1/6 mức cần thiết cho con người.\nChỗ trống 2: đoạn [2] nói mèo phát hiện dải tần số cực rộng từ 55 Hz đến 79 kHz; 500 Hz chỉ là đầu dải nhạy bén nhất.\nChỗ trống 3: đoạn [2] nói bề mặt niêm mạc rộng khoảng 5,8 cm², gấp đôi con người.\nKết luận: 1/6 – 55 Hz – 5,8 cm²."
+        },
+        {
+                "id": 8715,
+                "type": "multiple_choice",
+                "content": "Câu 15. “Theo bài viết, mèo có xu hướng ăn những món có vị đắng, vị chua ở nhiệt độ khoảng 38°C do đặc điểm về đột biến gen thụ thể vị giác”. Đúng hay sai?",
+                "options": [
+                        "A. Đúng.",
+                        "B. Sai."
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [2] nói đột biến gen thụ thể vị giác khiến mèo không cảm nhận được vị ngọt, thay vào đó vị giác phản ứng tốt với axit, axit amin và vị đắng.\nSở thích thức ăn khoảng 38°C ở đoạn [2] được giải thích là tương tự nhiệt độ thịt tươi, không phải do đột biến gen thụ thể vị giác.\nNhận định gán cả nhiệt độ thức ăn cho đột biến gen nên sai.\nKết luận: B. Sai."
+        },
+        {
+                "id": 8716,
+                "type": "multiple_choice",
+                "content": "Câu 16. Theo thông tin trong văn bản, đâu là cách để loài mèo phát hiện và cảm nhận không gian xung quanh chúng?",
+                "options": [
+                        "A. Thiết lập khoảng cách lãnh thổ rộng lớn để tạo sự an toàn cho mình.",
+                        "B. Sử dụng râu trên mặt để đo khoảng cách vật thể và tốc độ không khí.",
+                        "C. Dùng hệ thống râu trên cơ thể để phát hiện đồ vật và khoảng trống.",
+                        "D. Đo lường tốc độ không khí bằng cách chạm vào đồ vật xung quanh."
+                ],
+                "correctAnswer": "C",
+                "explanation": "Đoạn [3] nói mèo có hàng tá râu di chuyển trên cơ thể, đặc biệt trên khuôn mặt, cung cấp thông tin về độ rộng khoảng trống và vị trí vật thể trong bóng tối bằng cách chạm trực tiếp và cảm nhận luồng không khí.\nPhương án C nói đúng hệ thống râu trên cơ thể để phát hiện đồ vật và khoảng trống.\nB và D đổi “cảm nhận luồng không khí” thành đo tốc độ không khí; A là chuyện lãnh thổ, không phải cách cảm nhận không gian.\nKết luận: C."
+        },
+        {
+                "id": 8717,
+                "type": "multiple_choice",
+                "content": "Câu 17. Câu nào sau đây nêu đúng về đặc điểm hoạt động của loài mèo được nêu trong văn bản?",
+                "options": [
+                        "A. Mèo có giấc ngủ dài hơn bình thường, khoảng 12 - 16 giờ mỗi ngày.",
+                        "B. Chúng có nhiều giấc ngủ ngắn, tổng thời gian có thể lên tới 20 giờ.",
+                        "C. Mèo hoạt động vào ban ngày và ngủ vào ban đêm khoảng 12 giờ.",
+                        "D. Chúng có giấc ngủ linh hoạt nhưng đa số kéo dài khoảng 16 giờ."
+                ],
+                "correctAnswer": "A",
+                "explanation": "Đoạn [3] nói mèo bảo tồn năng lượng bằng cách ngủ, thường là 12-16 giờ, trung bình 13-14 giờ.\nPhương án A khớp con số này.\nB sai vì đoạn [3] chỉ nói một số con có thể ngủ tới 20 giờ và “mèo ngủ trưa” là giấc ngắn, không nói tổng nhiều giấc ngắn lên tới 20 giờ; C thêm hoạt động ban ngày ngủ ban đêm; D nói đa số khoảng 16 giờ, trái trung bình 13-14 giờ ở đoạn [3].\nKết luận: A."
+        },
+        {
+                "id": 8718,
+                "type": "multiple_choice",
+                "content": "Câu 18. Theo bài viết, hoạt động chớp mắt của mèo để thực hiện chức năng gì?",
+                "options": [
+                        "A. Tăng cường khả năng nhìn trong những điều kiện ánh sáng khác nhau.",
+                        "B. Chống lại các ánh sáng chói, các màu sắc gây hại cho mắt khi tiếp xúc.",
+                        "C. Phản xạ ánh sáng để di chuyển nhanh hơn qua khoảng không gian hẹp.",
+                        "D. Bảo vệ mắt trước những nguy cơ bị tổn thương trong không gian tối."
+                ],
+                "correctAnswer": "D",
+                "explanation": "Đoạn [3] nói râu cung cấp thông tin về khoảng trống và vị trí vật thể trong bóng tối, đồng thời “kích hoạt phản xạ chớp mắt để bảo vệ mắt”.\nChức năng của chớp mắt là bảo vệ mắt, đúng phương án D.\nA và B thuộc về đồng tử ở đoạn [2]; C không có trong văn bản.\nKết luận: D."
+        },
+        {
+                "id": 8719,
+                "type": "multiple_choice",
+                "content": "Câu 19. Theo đoạn [4], những khám phá nào về mối quan hệ giữa mèo và con người được nhóm nghiên cứu của Đại học Paris Nanterre đưa ra?",
+                "options": [
+                        "A. Mèo nhà có mối quan hệ phụ thuộc vì con người cung cấp thức ăn cho chúng.",
+                        "B. Mèo không thể phân biệt giọng nói của chủ nhân và người lạ qua thiết bị âm thanh.",
+                        "C. Để hình thành mối quan hệ bền chặt giữa mèo và chủ nhân nên là một đối một.",
+                        "D. Chỉ có mèo nhà mới có khả năng phân biệt giọng nói và phản ứng lại với chúng."
+                ],
+                "correctAnswer": "C",
+                "explanation": "Đoạn [4] kết luận mối quan hệ một đối một rất quan trọng để mèo và người hình thành mối quan hệ bền chặt, đúng phương án C.\nA không được nhắc; B ngược với kết quả mèo phân biệt được giọng chủ và người lạ ở đoạn [4]; D thêm chữ “chỉ có mèo nhà” mà đoạn [4] không khẳng định.\nKết luận: C."
+        },
+        {
+                "id": 8720,
+                "type": "multiple_choice",
+                "content": "Câu 20. Đâu là kết quả nghiên cứu của Đại học Paris Nanterre, Pháp, về khả năng phân biệt âm thanh của loài mèo?",
+                "options": [
+                        "A. Chủ nhân nói chuyện với giọng hướng về người lạ khiến mèo khó chịu.",
+                        "B. Mèo chỉ phản ứng khi chủ nhân nói chuyện với giọng hướng về chúng.",
+                        "C. Mèo không thể phân biệt giọng nói giữa chủ nhân và nhiều người lạ.",
+                        "D. Chủ nhân và người lạ khi giả giọng khiến mèo không phân biệt được."
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [4] nói mèo phân biệt được giọng chủ nhân và người lạ, và phân biệt khi chủ nói với giọng hướng về chúng so với giọng hướng về người khác, thể hiện qua thay đổi biểu hiện, hành vi.\nTrong bốn phương án, B gần nhất với kết quả này.\nA thêm cảm xúc khó chịu, C và D phủ nhận khả năng phân biệt mà đoạn [4] đã khẳng định.\nKết luận: B."
+        }
+],
+    tsa_dochieu_10: [
+        {
+                "id": 8801,
+                "type": "fill_blank",
+                "content": "<div class='reading-passage'><div class='reading-intro'>Đọc văn bản sau và trả lời các câu hỏi từ 1 đến 10:</div><div class='reading-title'>ERYTHROMER - TƯƠNG LAI CỦA “MÁU NHÂN TẠO”</div><p><span class='reading-para-num'>[1]</span> Cách đây hơn một thế kỉ tại New York (Mỹ), có một bác sĩ phụ khoa rất nổi tiếng là Theodore Gaillard Thomas. Ông đã truyền sữa vào cơ thể để thay thế máu cho những bệnh nhân mất máu nặng. Vào thời kì của ông, mất máu nghiêm trọng đồng nghĩa với án tử hình. Truyền máu cũng đã được thực hiện, nhưng nó giống như một trò chơi may rủi. Việc bất đồng nhóm máu khiến những bệnh nhân nhận được máu không phù hợp thường bị dị ứng, một số thậm chí bị tử vong do sốc tan máu, hoặc do hệ thống miễn dịch của chính người nhận tấn công lại các tế bào máu được truyền. Các bác sĩ tại Mỹ lúc đó cần tìm kiếm thứ gì đó ít rủi ro hơn để ổn định tình trạng của bệnh nhân bị xuất huyết nặng.</p><p><span class='reading-para-num'>[2]</span> Năm 1875, Theodore Gaillard Thomas đã tiêm 175 ml sữa bò vào một người phụ nữ bị xuất huyết tử cung nghiêm trọng sau ca phẫu thuật cắt bỏ buồng trứng bị ung thư. Lúc đầu, ông viết: “Bệnh nhân kêu rằng, đầu cô ấy như muốn nổ tung, cô ấy bị sốt cao ngay sau đó và tim đập nhanh bất thường, nhưng đã hồi phục trong một tuần”. Sau đó, Theodore Gaillard Thomas đã thực hiện 7 lần truyền sữa riêng biệt, đồng thời công bố kết quả thử nghiệm trên một số tạp chí y khoa và dự đoán về một “tương lai tươi sáng và hữu ích”. Nhưng hi vọng này đã không xảy ra.</p><p><span class='reading-para-num'>[3]</span> Ngày nay, dung dịch muối đẳng trương được dùng như một biện pháp tạm thời ít nguy hiểm hơn nhiều cho tình trạng mất máu khẩn cấp, mặc dù không hoàn hảo. Máu người hiến tặng có thời hạn sử dụng chỉ 42 ngày. Ngay cả ở các nước phát triển có hệ thống hiến máu được tổ chức tốt thì việc cung cấp máu người cũng không đủ. Trong khi đó, sốc giảm thể tích do mất máu nghiêm trọng có thể giết chết khoảng 20.000 người ở Mỹ và 2 triệu người trên toàn cầu mỗi năm. Do đó, nhu cầu về chất thay thế máu vẫn rất lớn.</p><p><span class='reading-para-num'>[4]</span> Lí do khiến việc điều chế máu nhân tạo trở nên khó khăn vì nó là hỗn hợp phức tạp của các phân tử và tế bào tự do. Hơn một nửa thành phần của máu là huyết tương, chất lỏng màu vàng được tạo thành từ nước, protein và muối. Phần còn lại bao gồm tế bào tiểu cầu (cần thiết cho quá trình đông máu khi bị thương), tế bào bạch cầu (để chống nhiễm trùng) và tế bào hồng cầu (chiếm số lượng nhiều nhất, không chỉ tạo cho máu màu đỏ tươi mà còn vận chuyển hemoglobin cung cấp oxy). Mỗi tế bào hồng cầu lại chứa khoảng 260 triệu phân tử hemoglobin. Tuy nhiên, hemoglobin là một phân tử “hai mặt”. Nó rất độc hại với mô và mạch máu, bởi vì bản thân oxy có trong hemoglobin là một tác nhân oxy hóa, có thể gây phá hủy ở vị trí không mong muốn. Hemoglobin nếu không được bao bọc sẽ gây ra tăng huyết áp, tăng trao đổi chất và tim đập nhanh. Trong những trường hợp nghiêm trọng, nó sẽ gây ra nhồi máu cơ tim và suy thận cấp.</p><p><span class='reading-para-num'>[5]</span> Erythromer là loại máu nhân tạo có khả năng mô phỏng một số chức năng của tế bào hồng cầu, có kích thước bằng 1/50 tế bào hồng cầu bình thường của người và có thể được bảo quản dưới dạng bột đông khô ở nhiệt độ phòng. Máu bột đông khô được đóng gói trong túi nhựa và có thể dễ dàng mang theo trong xe cứu thương hoặc túi đựng trong 1 năm, khi cần chỉ cần pha với nước vô trùng là có máu để sẵn sàng truyền. Erythromer bao bọc hemoglobin đã được tinh chế trong một “vỏ” hạt nano lipid mềm, được thiết kế để mô phỏng các tế bào hồng cầu người và tối ưu hóa cho tất cả các nhóm máu. Lớp phủ nano này của Erythromer tạo ra sự “im lặng miễn dịch” nên nó có thể được truyền cho bất kì ai, với bất kể nhóm máu nào.</p><p><span class='reading-para-num'>[6]</span> Năm 2023, Bộ Quốc phòng Mỹ đã chi 46,4 triệu USD cho dự án nghiên cứu và phát triển Erythromer. Dự án này kéo dài 4 năm và được điều hành dưới sự quản lí của Trường Y khoa thuộc Đại học Maryland (Mỹ), đồng thời có sự kết hợp với hơn 10 trường đại học và công ty công nghệ sinh học khác.</p><p><span class='reading-para-num'>[7]</span> Mặc dù Erythromer vẫn đang trong giai đoạn đầu thử nghiệm, tuy nhiên, dữ liệu tiền lâm sàng mới nhất đã chứng minh khả năng cung cấp oxy hiệu quả ở những con chuột được thay thế 70% thể tích máu bằng Erythromer. Một thử nghiệm khác trên thỏ cũng được ghi nhận khi một nửa thể tích máu bị loại bỏ và truyền dịch chứa Erythromer đã giúp hồi sức cho chúng giống như máu thật. Mặc dù Erythromer chỉ có thể tồn tại vài ngày sau khi được pha loãng nhưng nó vẫn có tiềm năng rất lớn vì được lưu trữ dưới dạng bột, cho phép thời hạn sử dụng lên đến một năm. Công nghệ này giúp chúng ta nghĩ đến viễn cảnh là luôn có sẵn “máu” cho mọi người. Điều này sẽ giúp giảm số ca tử vong do truyền máu trong trường hợp thiên tai và chiến tranh.</p><p>(Erythromer - tương lai của ‘máu nhân tạo’, Đặng Xuân Thắng, Tạp chí Khoa học và công nghệ Việt Nam, số 9, 2024)</p></div>Câu 1. Tìm từ ngữ không quá hai tiếng trong đoạn [1] điền vào mỗi chỗ trống sau (nhập các từ theo thứ tự, cách nhau bằng dấu chấm phẩy):<br>Sữa từng được sử dụng như một chất ___ cho máu để truyền vào cơ thể người bị xuất huyết nghiêm trọng cách đây hơn một trăm năm. Bên cạnh việc truyền sữa trong các ca mất máu nặng, phương pháp truyền máu cũng đã được thực hiện nhưng có tính ___ rất cao.",
+                "correctAnswer": "thay thế; may rủi",
+                "explanation": "Chỗ trống 1: đoạn [1] nói bác sĩ truyền sữa vào cơ thể “để thay thế máu” cho bệnh nhân mất máu nặng, nên điền “thay thế”.\nChỗ trống 2: đoạn [1] ví truyền máu thời đó giống “một trò chơi may rủi” vì bất đồng nhóm máu gây dị ứng, thậm chí tử vong, nên tính “may rủi” rất cao.\nKết luận: thay thế; may rủi."
+        },
+        {
+                "id": 8802,
+                "type": "multiple_choice",
+                "content": "Câu 2. Ý nào dưới đây KHÔNG phản ánh đúng về việc ổn định tình trạng của bệnh nhân bị xuất huyết nặng được đề cập trong đoạn [1]?",
+                "options": [
+                        "A. Việc truyền máu có khả năng cao gây nguy hiểm cho bệnh nhân mất máu nghiêm trọng.",
+                        "B. Việc ổn định cho bệnh nhân mất máu nặng không qua phương pháp truyền máu được quan tâm.",
+                        "C. Việc tìm kiếm chất thay thế cho máu người trong điều trị xuất huyết nặng là một nhu cầu cấp thiết.",
+                        "D. Việc ổn định tình trạng cho bệnh nhân bị xuất huyết nặng là điều bất khả thi vào lúc bấy giờ."
+                ],
+                "correctAnswer": "D",
+                "explanation": "Đoạn [1] cho thấy truyền máu thời đó rất nguy hiểm do bất đồng nhóm máu (A đúng), nên các bác sĩ cần tìm thứ ít rủi ro hơn để ổn định bệnh nhân xuất huyết nặng (B và C đúng).\nĐoạn [1] không nói việc ổn định là bất khả thi; ngược lại, truyền sữa và truyền máu đều đã được thực hiện để cứu bệnh nhân.\nKết luận: D."
+        },
+        {
+                "id": 8803,
+                "type": "true_false",
+                "content": "Câu 3. Dựa vào đoạn [2], xét tính đúng sai cho mỗi nhận định dưới đây về các thử nghiệm truyền sữa thay thế máu của bác sĩ Theodore Gaillard Thomas:",
+                "options": [],
+                "propositions": [
+                        "1. Sau ca phẫu thuật cắt bỏ buồng trứng, nữ bệnh nhân của bác sĩ Theodore Gaillard Thomas được truyền sữa bò bổ sung cho 175 ml máu đã mất.",
+                        "2. Bác sĩ Theodore Gaillard Thomas tự tin về tính hiệu quả của việc tiêm, truyền sữa thay thế máu sau 8 cuộc thử nghiệm riêng biệt."
+                ],
+                "correctAnswer": {
+                        "0": "false",
+                        "1": "true"
+                },
+                "explanation": "Ý 1 sai: đoạn [2] nói bác sĩ tiêm 175 ml sữa bò vào bệnh nhân xuất huyết sau phẫu thuật; 175 ml là lượng sữa, không phải lượng máu đã mất được bổ sung.\nÝ 2 đúng: đoạn [2] kể lần đầu năm 1875 rồi sau đó thực hiện thêm 7 lần truyền sữa riêng biệt, tổng cộng 8 lần, và ông dự đoán “tương lai tươi sáng và hữu ích” cho phương pháp này.\nKết luận: Sai – Đúng."
+        },
+        {
+                "id": 8804,
+                "type": "multiple_select",
+                "content": "Câu 4. Theo đoạn [3], việc điều trị mất máu khẩn cấp hiện nay tồn tại những nhược điểm nào dẫn đến việc nhu cầu về chất thay thế máu vẫn rất lớn?",
+                "options": [
+                        "A. Dung dịch muối đẳng trương được sử dụng nhưng rủi ro vẫn rất cao.",
+                        "B. Thời gian lưu trữ và sử dụng máu người hiến tặng là tương đối ngắn.",
+                        "C. Lượng máu người hiến tặng thường thiếu hụt so với nhu cầu thực tế.",
+                        "D. Mỗi năm có tới hàng triệu người trên thế giới chết vì sốc do truyền máu."
+                ],
+                "correctAnswer": [
+                        "B",
+                        "C"
+                ],
+                "explanation": "Đoạn [3] nói máu người hiến tặng chỉ dùng được 42 ngày nên thời gian lưu trữ ngắn (B đúng).\nĐoạn [3] cũng nói ngay cả nước phát triển tổ chức hiến máu tốt vẫn cung cấp không đủ (C đúng).\nA sai vì dung dịch muối đẳng trương được gọi là ít nguy hiểm hơn nhiều; D sai vì đoạn [3] nói sốc giảm thể tích do mất máu giết 2 triệu người mỗi năm, không phải sốc do truyền máu.\nKết luận: B và C."
+        },
+        {
+                "id": 8805,
+                "type": "drag_drop",
+                "content": "Câu 5. Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:<br>Hemoglobin là một [1] có trong tế bào hồng cầu. Một mặt nó có chức năng cung cấp oxy. Nhưng mặt khác, nó lại [2] tới mô và mạch máu thông qua cơ chế oxy hóa. Không chỉ vậy, hemoglobin còn có nguy cơ gây ra một loạt [3] sức khỏe không mong muốn như tăng huyết áp, tim đập nhanh, thậm chí là nhồi máu cơ tim, suy thận cấp.",
+                "choices": [
+                        "vấn đề",
+                        "di chuyển",
+                        "gây hại",
+                        "hỗn hợp",
+                        "thành phần"
+                ],
+                "correctAnswer": [
+                        "thành phần",
+                        "gây hại",
+                        "vấn đề"
+                ],
+                "explanation": "Chỗ trống 1: đoạn [4] xếp hemoglobin trong thành phần của máu và của tế bào hồng cầu, nên điền “thành phần”.\nChỗ trống 2: đoạn [4] nói hemoglobin rất độc hại với mô và mạch máu vì oxy trong nó là tác nhân oxy hóa, nên nó “gây hại” tới mô và mạch máu.\nChỗ trống 3: tăng huyết áp, tim đập nhanh, nhồi máu cơ tim, suy thận cấp là một loạt “vấn đề” sức khỏe.\nKết luận: thành phần – gây hại – vấn đề."
+        },
+        {
+                "id": 8806,
+                "type": "multiple_choice",
+                "content": "Câu 6. Thông tin trong đoạn [4] phân biệt các loại tế bào có trong thành phần của máu ở đặc điểm gì?",
+                "options": [
+                        "A. Màu sắc và cấu trúc phân tử phức tạp của chúng.",
+                        "B. Nguy cơ gây hại tới mô và mạch máu của các tế bào.",
+                        "C. Chức năng, vai trò của chúng đối với cơ thể người.",
+                        "D. Lượng phân tử hemoglobin có chứa trong mỗi loại."
+                ],
+                "correctAnswer": "C",
+                "explanation": "Đoạn [4] giới thiệu tiểu cầu cần cho đông máu, bạch cầu để chống nhiễm trùng, hồng cầu vận chuyển hemoglobin cung cấp oxy.\nCác loại tế bào được phân biệt bằng chức năng, vai trò của chúng.\nMàu sắc chỉ nhắc ở huyết tương và hồng cầu; nguy cơ gây hại và lượng hemoglobin chỉ nói về hemoglobin trong hồng cầu ở đoạn [4].\nKết luận: C."
+        },
+        {
+                "id": 8807,
+                "type": "fill_blank",
+                "content": "Câu 7. Tìm từ ngữ gồm hai tiếng trong đoạn [5] điền vào mỗi chỗ trống sau (nhập các từ theo thứ tự, cách nhau bằng dấu chấm phẩy):<br>Việc sử dụng Erythromer thay thế cho máu đang cho thấy những dấu hiệu tích cực. Ở dạng bột đông khô, chúng được đóng gói trong túi nhựa để đem theo bất cứ đâu và dễ dàng ___ ở nhiệt độ phòng. Thời hạn sử dụng cũng được kéo dài lên tới ___. Và quan trọng hơn cả, với lớp phủ nano, Erythromer có khả năng phù hợp với mọi ___.",
+                "correctAnswer": "bảo quản; một năm; nhóm máu",
+                "explanation": "Chỗ trống 1: đoạn [5] nói Erythromer “có thể được bảo quản dưới dạng bột đông khô ở nhiệt độ phòng”, nên điền “bảo quản”.\nChỗ trống 2: đoạn [5] nói máu bột đông khô mang theo được trong 1 năm, tức thời hạn lên tới “một năm”.\nChỗ trống 3: đoạn [5] nói lớp phủ nano tạo “im lặng miễn dịch” nên truyền được cho bất kì ai, bất kể “nhóm máu” nào.\nKết luận: bảo quản; một năm; nhóm máu."
+        },
+        {
+                "id": 8808,
+                "type": "multiple_choice",
+                "content": "Câu 8. Ý chính của đoạn [5] là gì?",
+                "options": [
+                        "A. Khả năng tối ưu hóa của Erythromer khiến nó thích ứng với tất cả các nhóm máu.",
+                        "B. Tính ưu việt của Erythromer giúp nó có tiềm năng to lớn trở thành chất thay thế máu.",
+                        "C. Erythromer là loại máu nhân tạo có tính khả thi cao nhất nhờ lớp phủ nano đặc biệt.",
+                        "D. Khả năng mô phỏng của Erythromer giúp nó thực hiện các chức năng của tế bào hồng cầu."
+                ],
+                "correctAnswer": "B",
+                "explanation": "Đoạn [5] nêu nhiều ưu điểm cùng lúc: mô phỏng chức năng hồng cầu, kích thước rất nhỏ, bảo quản dạng bột đông khô ở nhiệt độ phòng, mang theo dễ dàng, dùng trong 1 năm và truyền được cho mọi nhóm máu.\nÝ chính bao quát là tính ưu việt khiến Erythromer có tiềm năng lớn thành chất thay thế máu, đúng phương án B.\nA và D chỉ là một ưu điểm; C thêm “khả thi cao nhất” mà đoạn [5] không so sánh.\nKết luận: B."
+        },
+        {
+                "id": 8809,
+                "type": "multiple_choice",
+                "content": "Câu 9. Việc đưa ra các thử nghiệm trên chuột và thỏ ở đoạn [7] có tác dụng gì?",
+                "options": [
+                        "A. Khẳng định hiệu quả của Erythromer và mở ra viễn cảnh thay thế hoàn toàn cho máu ở động vật.",
+                        "B. Cho thấy tính khả thi và mức độ sẵn sàng rất cao của Erythromer trong việc áp dụng thay thế máu người.",
+                        "C. Bày tỏ sự băn khoăn về tác dụng thực sự của Erythromer đối với con người có đạt được như với động vật.",
+                        "D. Chứng minh các thử nghiệm ban đầu với Erythromer là có hiệu quả và mở ra hi vọng trong tương lai."
+                ],
+                "correctAnswer": "D",
+                "explanation": "Đoạn [7] nói Erythromer vẫn ở giai đoạn đầu thử nghiệm, nhưng dữ liệu tiền lâm sàng cho thấy cung cấp oxy hiệu quả ở chuột thay 70% thể tích máu và hồi sức cho thỏ giống máu thật.\nCác thử nghiệm này chứng minh bước đầu có hiệu quả và mở ra hi vọng, đúng phương án D.\nA nói thay thế hoàn toàn máu động vật, B nói sẵn sàng rất cao cho người đều quá mức so với đoạn [7]; C trái với giọng lạc quan của đoạn.\nKết luận: D."
+        },
+        {
+                "id": 8810,
+                "type": "true_false",
+                "content": "Câu 10. Xét tính đúng sai của các khẳng định sau về Erythromer:",
+                "options": [],
+                "propositions": [
+                        "1. Erythromer là chất thay thế máu người hoàn hảo nhất từng được biết đến.",
+                        "2. Dù chưa đi vào thực tiễn, Erythromer được kì vọng sẽ cứu sống nhiều người, đặc biệt trong những hoàn cảnh khắc nghiệt.",
+                        "3. Sau sữa bò, Erythromer là một cải tiến vượt bậc của y học hiện đại nhằm giúp truyền máu người một cách an toàn."
+                ],
+                "correctAnswer": {
+                        "0": "false",
+                        "1": "true",
+                        "2": "true"
+                },
+                "explanation": "Ý 1 sai: đoạn [7] nói Erythromer vẫn ở giai đoạn đầu thử nghiệm và chỉ tồn tại vài ngày sau khi pha loãng, nên không thể gọi là hoàn hảo nhất.\nÝ 2 đúng: đoạn [7] kì vọng luôn có sẵn “máu” cho mọi người, giảm tử vong trong thiên tai và chiến tranh.\nÝ 3 đúng: so với truyền sữa ở đoạn [1]-[2], Erythromer ở đoạn [5] mô phỏng hồng cầu, có lớp phủ nano tạo “im lặng miễn dịch” cho mọi nhóm máu, là bước cải tiến vượt bậc hướng tới truyền máu an toàn.\nKết luận: Sai – Đúng – Đúng."
+        },
+        {
+                "id": 8811,
+                "type": "multiple_choice",
+                "content": "<div class='reading-passage'><div class='reading-intro'>Đọc văn bản sau và trả lời các câu hỏi từ 11 đến 20:</div><div class='reading-title'>TRIỆU VIEW GIÁ BAO NHIÊU?</div><p><span class='reading-para-num'>[1]</span> Tôi là Jackie, nhà sáng lập kênh Giật Gân, một kênh Youtube hút view như Oklahoma hút gió. [...] Thế giới mạng là một sân chơi khốc liệt mà bạn phải nắm con át chủ bài trong tay mới tồn tại được. Mỗi lần tôi vốc nước tát vào mặt mình cho tỉnh ngủ tôi đều tự kỉ ám thị rằng tôi sẽ không thua trong cuộc chơi này, tôi chỉ có một con đường duy nhất là chiến thắng. [...] Một lần, tôi xem video của một thằng Tây. Thằng chả quả quyết bạo lực là bản chất của con người, bạo lực là thứ thuốc phiện và cũng là thứ gì đó quyến rũ như hoa hồng. [...] Bạo lực nói rộng theo thằng chả là từ nơi góc khuất nhất của tâm hồn, con người có chiều hướng bị thu hút bởi những gì mà họ không dám làm, không dám nghĩ, không dám thể hiện nhưng luôn mang ẩn ức. [...]<br>Từ đó tôi bắt đầu kiếm ra tiền và ra rất nhiều tiền. Cũng chẳng dễ chút nào, trước tiên phải cần một cái mũi thính để đánh hơi. Máy quay lúc nào cũng chực sẵn bên tôi vì bất cứ lúc nào cũng có thể xảy ra một cái gì đó giật gân. [...] Tôi học cách sáng tạo trong lời ăn tiếng nói để phát ra những câu cợt nhả, giễu nhại một cách tinh tế và trí tuệ để không có đường cho người ta chửi là đồ bất lương mất nhân tính nhưng người ta vẫn cảm nhận được điều gì đó. Vâng, chỉ là cảm thôi ai bắt tội bắt tình được chứ. Đấy là sức hút dẫn đến thành công cho tôi. Cái thích mà mơ hồ khó nói mới khiến người ta dai dẳng và người ta theo dõi tôi.</p><p><span class='reading-para-num'>[2]</span> Hôm nay lại là một ngày bùng nổ nữa của loạt video mới. [...] Tối nay là đêm kỉ niệm 12 năm ngày cưới của chúng tôi và chào mừng sự kiện “hai vạch” của nàng. [...]<br>Nàng nói, ánh mắt sắc lẹm: “Lại có vụ mới, lại giật gân, lại cơ hội ngàn năm có một, lại... lại... lại... nữa chứ gì?”.<br>“Cái này đảm bảo phải triệu view. Có một...”.<br>“Thôi!”, nàng hét lên. [...] “Cuộc sống chúng ta bây giờ không còn nằm trong tay mình nữa mà nằm trong tay ai đó ngoài kia, ai đó sắp nhảy lầu, ai đó chửi cha mắng mẹ, ai đó ăn cá sống, uống tiết lợn, em không biết nữa, đại loại là ai đó làm điều gì đó điên khùng. Em sợ lắm anh à. Em nhớ cái cảm giác bình yên mỗi lần mình làm xong một video review sách hay là như lúc mình làm video về những chuyện tử tế quá. Chẳng phải hồi đó anh nói mình chỉ làm mấy cái thứ này vì túng quẫn, có đủ vốn rồi mình bỏ hả anh?”.<br>“Thì bây giờ đã đủ đâu”.<br>“Bao nhiêu là đủ hả anh? Anh nói em nghe đi.”, nàng nhìn tôi như đang tuyệt vọng. “Chẳng bao giờ là đủ cả. Tiền nó có bao giờ cho mình cảm giác đủ đâu chứ. Cứ thế này mình sẽ thành vô cảm mất thôi!”.<br>“Vứt mẹ mấy cái cảm xúc với tình cảm của em đi!”. Tôi đứng phắt dậy. Nàng đã đi quá giới hạn chịu đựng của tôi rồi. [...]<br>“Rồi... anh không biết là mình mất... những gì đâu.”. Em nói, cổ họng dường như nghẹn ứ.<br>“Mất những gì ư? Mất nhiều lắm chứ!”. Tôi cười khẩy. “Mất cái phòng trọ mười hai mét vuông muỗi như đám chay hát bội, mất những đêm thức trắng để code mà một giọt cà phê cũng không có, mất cái cảm giác hụt hẫng mỗi khi nhìn số dư trong tài khoản với cái cảnh ngồi cộng xem làm bao năm nữa thì đủ cái nhà, mất sự coi thường thậm chí là khinh của người đời... Mất nhiều lắm, em muốn nghe nữa không?”.<br>Nàng lại ngồi bịch xuống ghế. Tôi tiếp.<br>“À, còn mất con Sirius cũ rích cũ rang để thay cho em con SH 300i”, tôi chỉ tay vào chiếc SH mới mua vừa nhận biển số hơn một tuần. “Chẳng phải em đã lác mắt khi con Hoa lên SH đó sao, em cũng không quên là mình đã thấy xấu hổ đấy chứ?”.[...]<br>Tôi chưa bao giờ thấy mình mất kiểm soát đến thế, nàng cứ khóc và tôi cứ nói.<br>“Mất bao nhiêu thứ để đổi cho em cuộc sống như bà hoàng, em còn muốn gì nữa hả?”.<br>“Em không muốn gì cả, em không cần”.<br>[...] Nàng dắt xe ra cửa. Phải thế chứ. Rút cuộc thì tôi là người chiến thắng. Nàng phải biết là tôi đang vì ai mà làm việc chứ. Nhưng chiếc xe nổ máy khi tôi vừa soạn đồ nghề xong và chiếc xe lao đi.</p><p><span class='reading-para-num'>[3]</span> Tôi dắt con phân khối lớn ra nổ máy chạy. [...] Phía trước là một đám đông, có cả xe cảnh sát và đang vọng đến là xe cứu thương. Đám đông nhốn nháo, con đường lại quá hẹp, kiểu này thì không thể quát lên để người ta nhường đường cho mình qua được. “Chết tiệt!”, tôi nghĩ. Sau một giây mất kiểm soát, tôi thấy chuyện chẳng chết tiệt chút nào.<br>Tất cả chỉ là ở cách nhìn, cái “chết tiệt” này cũng thú vị đấy chứ. Sau vài giây giới thiệu, tôi len vào giữa đám đông bắt đầu phát trực tiếp lên kênh. [...] Xung quanh tôi có vài đứa nữa cũng đang quay hay phát trực tiếp gì đấy. Tôi bắt đầu lia máy vào trọng tâm. Chỗ này bị khuất đèn đường nên rất tối. Tôi không thể thấy nạn nhân, có đến 5, 6 người đang vây quanh và xe cứu thương cũng vừa đến. Có một cái vũng lớn đọng trên mặt đường. Một vũng máu. Vũng máu loang ra tạo thành một đường uốn lượn như suối, khi có ánh sáng từ điện thoại chiếu vào, vũng máu ánh lên rồi tắt rồi lại ánh lên. [...] Cách vũng máu chừng 2m là cái xe to đùng đoàng, một màu đen nằm trùi trũi giữa bóng đêm. Có ai đó đang dùng flash, nguồn sáng mạnh, nó quét qua vũng máu rồi chiếu thẳng vào chiếc xe.<br>43-H2<br>Tôi đọc được trên biển số xe.<br>01091<br>43-H2 01091<br>Một con SH300i...</p><p><span class='reading-para-num'>[4]</span> Tôi là Jackie, nhà sáng lập kênh Giật Gân, một kênh Youtube hút view như Oklahoma hút gió. Và đây là video cuối cùng của tôi.</p><p>(Theo Lệ Hằng, Tạp chí Văn nghệ Thành phố Hồ Chí Minh và Hội Nhà văn Thành phố Hồ Chí Minh, https://vanchuongthanhphohochiminh.vn)</p></div>Câu 11. Công việc của người kể chuyện trong văn bản trên là gì?",
+                "options": [
+                        "A. Một phóng viên chuyên đưa tin nóng tại hiện trường.",
+                        "B. Một kĩ sư công nghệ thông tin đang khởi nghiệp.",
+                        "C. Một nhà sáng tạo nội dung trên mạng xã hội.",
+                        "D. Một người chứng kiến tai nạn trên đường phố."
+                ],
+                "correctAnswer": "C",
+                "explanation": "Đoạn [1] và đoạn [4] đều giới thiệu người kể là Jackie, nhà sáng lập kênh Giật Gân trên Youtube.\nAnh ta kiếm tiền bằng video giật gân, phát trực tiếp lên kênh ở đoạn [3].\nĐó là nhà sáng tạo nội dung trên mạng xã hội, không phải phóng viên hay kĩ sư khởi nghiệp; chứng kiến tai nạn chỉ là một tình huống trong truyện.\nKết luận: C."
+        },
+        {
+                "id": 8812,
+                "type": "fill_blank",
+                "content": "Câu 12. Dựa vào đoạn [1], tìm và điền một từ thích hợp không quá hai tiếng để hoàn thành câu nêu chiến lược truyền thông của nhân vật “tôi”:<br>“Sau khi xem video của một “thằng Tây”, nhân vật “tôi” phát hiện ra rằng người xem bị thu hút bởi thứ mà họ không dám làm - đó chính là ___.”",
+                "correctAnswer": "bạo lực",
+                "explanation": "Đoạn [1] kể video của “thằng Tây” quả quyết “bạo lực là bản chất của con người”, là thứ quyến rũ như hoa hồng.\nCũng ở đoạn [1], con người bị thu hút bởi những gì họ không dám làm, không dám nghĩ, không dám thể hiện.\nThứ đó chính là bạo lực.\nKết luận: bạo lực."
+        },
+        {
+                "id": 8813,
+                "type": "multiple_select",
+                "content": "Câu 13. Theo đoạn [1], nhân vật “tôi” đã sử dụng những kĩ thuật nào để tạo sức hút cho kênh Youtube của mình?",
+                "options": [
+                        "A. Sáng tạo những lối nói giễu cợt, hài hước một cách khéo léo.",
+                        "B. Đặt tiêu đề bài đăng mơ hồ khó nói, giật gân và “Tây hoá”.",
+                        "C. Quay và phát thông tin trực tiếp về những sự kiện giật gân.",
+                        "D. Đầu tư máy chủ chất lượng cao, đảm bảo truyền phát nhanh."
+                ],
+                "correctAnswer": [
+                        "A",
+                        "C"
+                ],
+                "explanation": "Đoạn [1] nói nhân vật học cách sáng tạo lời ăn tiếng nói, phát ra câu cợt nhả, giễu nhại tinh tế và trí tuệ, đúng phương án A.\nĐoạn [1] cũng nói máy quay lúc nào cũng chực sẵn bên anh ta vì bất cứ lúc nào cũng có thể xảy ra chuyện giật gân, tức kĩ thuật quay và đưa tin trực tiếp sự kiện giật gân ở phương án C.\nB sai vì “mơ hồ khó nói” ở đoạn [1] là cái thích của người xem, không phải cách đặt tiêu đề; D không được nhắc.\nKết luận: A và C."
+        },
+        {
+                "id": 8814,
+                "type": "drag_drop",
+                "content": "Câu 14. Kéo thả từ ngữ phù hợp vào mỗi chỗ trống để hoàn thành nhận định về nhân vật người phụ nữ (“nàng”) trong tác phẩm:<br>Người vợ nhận ra hai vợ chồng đã trở thành “[1]” của thế giới ảo. Họ đã [2] khả năng làm chủ bản thân, thời gian riêng tư và đang dần trở thành những người [3]. Những lời nói của người vợ bộc lộ cảm xúc [4] và sự [5] của một con người chân chính.",
+                "choices": [
+                        "tín đồ",
+                        "đánh mất",
+                        "vô cảm",
+                        "phát triển",
+                        "nô lệ",
+                        "giàu có",
+                        "thức tỉnh",
+                        "tuyệt vọng"
+                ],
+                "correctAnswer": [
+                        "nô lệ",
+                        "đánh mất",
+                        "vô cảm",
+                        "tuyệt vọng",
+                        "thức tỉnh"
+                ],
+                "explanation": "Chỗ trống 1: đoạn [2] người vợ nói cuộc sống không còn nằm trong tay mình mà nằm trong tay ai đó ngoài kia, tức hai vợ chồng thành “nô lệ” của thế giới ảo.\nChỗ trống 2: họ đã “đánh mất” khả năng làm chủ bản thân và thời gian riêng tư.\nChỗ trống 3: đoạn [2] người vợ sợ “mình sẽ thành vô cảm mất thôi”.\nChỗ trống 4 và 5: nàng nhìn chồng như đang “tuyệt vọng”, và lời nói của nàng là sự “thức tỉnh” của một con người chân chính.\nKết luận: nô lệ – đánh mất – vô cảm – tuyệt vọng – thức tỉnh."
+        },
+        {
+                "id": 8815,
+                "type": "drag_drop",
+                "content": "Câu 15. Kéo thả các từ ngữ chỉ thái độ, tình cảm của nhân vật “tôi” trong mỗi tình huống sau vào chỗ trống phù hợp:<br>- Khi kể về quá trình sáng lập kênh Youtube: [1]<br>- Khi nghe người vợ khuyên dừng công việc: [2]<br>- Khi bắt đầu quay cảnh tai nạn xe máy: [3]<br>- Khi thông báo về video cuối cùng: [4]",
+                "choices": [
+                        "chán nản, miễn cưỡng",
+                        "đau đớn, ân hận",
+                        "kiêu hãnh, tự hào",
+                        "hiếu kì, thích thú",
+                        "bực dọc, mỉa mai",
+                        "tổn thương, ngờ vực"
+                ],
+                "correctAnswer": [
+                        "kiêu hãnh, tự hào",
+                        "bực dọc, mỉa mai",
+                        "hiếu kì, thích thú",
+                        "đau đớn, ân hận"
+                ],
+                "explanation": "Tình huống 1: đoạn [1] nhân vật tự hào kênh hút view, chỉ có một con đường chiến thắng, sức hút dẫn đến thành công, nên là “kiêu hãnh, tự hào”.\nTình huống 2: đoạn [2] khi vợ khuyên dừng, anh ta quát “Vứt mẹ mấy cái cảm xúc...”, cười khẩy kể những thứ đã mất, nên là “bực dọc, mỉa mai”.\nTình huống 3: đoạn [3] thấy tai nạn là “thú vị”, len vào phát trực tiếp, nên là “hiếu kì, thích thú”.\nTình huống 4: đoạn [3]-[4] nhận ra nạn nhân là vợ qua biển số SH300i rồi tuyên bố video cuối cùng, nên là “đau đớn, ân hận”.\nKết luận: kiêu hãnh, tự hào – bực dọc, mỉa mai – hiếu kì, thích thú – đau đớn, ân hận."
+        },
+        {
+                "id": 8816,
+                "type": "multiple_select",
+                "content": "Câu 16. Theo đoạn [3], phản ứng của nhân vật “tôi” khi chứng kiến vụ tai nạn cho thấy những đặc điểm nào của nhân vật này?",
+                "options": [
+                        "A. Có thái độ vô cảm, thờ ơ trước nỗi đau và sự sống còn của người khác.",
+                        "B. Thể hiện kĩ năng săn tin và đưa tin chuyên nghiệp, trách nhiệm với nghề.",
+                        "C. Kiểm soát tâm lí tốt để đảm bảo khách quan khi ghi hình vụ tai nạn.",
+                        "D. Ưu tiên hiệu ứng mạng xã hội hơn là phản ứng nhân văn với sự việc."
+                ],
+                "correctAnswer": [
+                        "A",
+                        "D"
+                ],
+                "explanation": "Đoạn [3] nhân vật thấy đám đông, xe cứu thương và vũng máu nhưng nghĩ cái “chết tiệt” này cũng thú vị, rồi len vào phát trực tiếp lên kênh thay vì giúp đỡ.\nPhản ứng đó cho thấy vô cảm, thờ ơ trước nỗi đau của người khác (A) và ưu tiên hiệu ứng mạng xã hội hơn phản ứng nhân văn (D).\nB sai ở “trách nhiệm với nghề”, C sai vì đoạn [3] nói anh ta mất kiểm soát.\nKết luận: A và D."
+        },
+        {
+                "id": 8817,
+                "type": "fill_blank",
+                "content": "Câu 17. Điền một từ không quá ba tiếng phù hợp vào câu nêu thông tin về cú sốc của nhân vật “tôi”.<br>Theo đoạn [3], khi ___ từ ánh đèn flash rọi vào biển số của chiếc xe, nhân vật “tôi” nhận ra nạn nhân chính là vợ của mình.",
+                "correctAnswer": "đọc được",
+                "explanation": "Đoạn [3] kể nguồn sáng flash quét qua vũng máu rồi chiếu thẳng vào chiếc xe.\nNgay sau đó nhân vật nói “Tôi đọc được trên biển số xe. 01091. 43-H2 01091. Một con SH300i...”, trùng chiếc SH mới mua cho vợ ở đoạn [2].\nĐiền “đọc được” hợp với hành động đọc biển số nhờ ánh flash.\nKết luận: đọc được."
+        },
+        {
+                "id": 8818,
+                "type": "true_false",
+                "content": "Câu 18. Mỗi nhận định dưới đây về thông điệp của truyện đúng hay sai?",
+                "options": [],
+                "propositions": [
+                        "1. Cảnh báo thế giới mạng khốc liệt có thể khiến con người tha hoá.",
+                        "2. Khuyến khích giới trẻ suy nghĩ táo bạo, chiếm lĩnh công nghệ.",
+                        "3. Nhắc nhở chúng ta cần làm chủ công nghệ và cân bằng cuộc sống.",
+                        "4. Phê phán những kẻ sản xuất nội dung “rác” để câu view trên mạng.",
+                        "5. Khẳng định mạng xã hội là sân chơi cho người trẻ thỏa sức sáng tạo."
+                ],
+                "correctAnswer": {
+                        "0": "true",
+                        "1": "false",
+                        "2": "true",
+                        "3": "true",
+                        "4": "false"
+                },
+                "explanation": "Ý 1 đúng: đoạn [1] gọi thế giới mạng là sân chơi khốc liệt, đoạn [2]-[3] nhân vật dần vô cảm, mất kiểm soát vì view.\nÝ 2 sai: truyện không khuyến khích chiếm lĩnh công nghệ bằng mọi giá.\nÝ 3 đúng: lời người vợ ở đoạn [2] nhắc phải làm chủ cuộc sống, giữ cảm xúc và sự bình yên.\nÝ 4 đúng: kênh Giật Gân khai thác bạo lực, tai nạn để câu view bị phơi bày và phê phán qua kết cục ở đoạn [3]-[4].\nÝ 5 sai: mạng xã hội trong truyện là nơi nô lệ hóa con người, không phải sân chơi sáng tạo tự do.\nKết luận: Đúng – Sai – Đúng – Đúng – Sai."
+        },
+        {
+                "id": 8819,
+                "type": "drag_drop",
+                "content": "Câu 19. Kéo mỗi cụm từ phù hợp vào chỗ trống để hoàn chỉnh đoạn phân tích sau:<br>Câu chuyện được kể ở [1], cho phép người kể trực tiếp thể hiện diễn biến và xung đột cảm xúc bên trong [2]. Những cảm xúc ấy bị chi phối mạnh mẽ bởi áp lực của [3]. Diễn biến sự kiện trong truyện dồn nén, căng thẳng; nhịp kể gấp gáp; ngôn ngữ miêu tả giàu hình ảnh - đó là những kĩ thuật biểu đạt mô phỏng phong cách đưa tin của [4].",
+                "choices": [
+                        "ngôi thứ nhất",
+                        "cộng đồng mạng",
+                        "truyền thông giật gân",
+                        "độc giả hiện đại",
+                        "thế giới nội tâm",
+                        "ngôi thứ ba"
+                ],
+                "correctAnswer": [
+                        "ngôi thứ nhất",
+                        "thế giới nội tâm",
+                        "cộng đồng mạng",
+                        "truyền thông giật gân"
+                ],
+                "explanation": "Chỗ trống 1: người kể xưng “tôi” từ đoạn [1] đến đoạn [4], nên kể ở “ngôi thứ nhất”.\nChỗ trống 2: ngôi kể này cho phép bộc lộ trực tiếp diễn biến, xung đột cảm xúc bên trong “thế giới nội tâm” của nhân vật.\nChỗ trống 3: cảm xúc của nhân vật bị chi phối bởi áp lực view và “cộng đồng mạng”, như đoạn [2] cuộc sống nằm trong tay ai đó ngoài kia.\nChỗ trống 4: nhịp kể gấp gáp, dồn nén mô phỏng phong cách đưa tin của “truyền thông giật gân”, đúng tên kênh Giật Gân ở đoạn [1].\nKết luận: ngôi thứ nhất – thế giới nội tâm – cộng đồng mạng – truyền thông giật gân."
+        },
+        {
+                "id": 8820,
+                "type": "multiple_choice",
+                "content": "Câu 20. Dòng nào dưới đây nêu KHÔNG ĐÚNG tác dụng của kết thúc truyện?",
+                "options": [
+                        "A. Đẩy nhân vật chính đạt đến cao trào cảm xúc để rồi thức tỉnh.",
+                        "B. Làm rõ vòng luẩn quẩn, bế tắc về nhận thức của nhân vật chính.",
+                        "C. Mang kịch tính, bất ngờ, tác động mạnh đến cảm xúc người đọc.",
+                        "D. Làm nổi bật thông điệp khẩn thiết về việc giữ gìn giá trị nhân văn."
+                ],
+                "correctAnswer": "B",
+                "explanation": "Kết thúc ở đoạn [3]-[4]: nhân vật phát trực tiếp tai nạn rồi đọc được biển số 43-H2 01091 của chiếc SH300i, nhận ra nạn nhân là vợ và tuyên bố đây là video cuối cùng.\nKết thúc ấy đẩy cảm xúc lên cao trào rồi thức tỉnh (A đúng), gây kịch tính bất ngờ (C đúng) và làm nổi bật thông điệp nhân văn (D đúng).\nNó không làm rõ vòng luẩn quẩn bế tắc, mà phá vỡ vòng chạy theo view của nhân vật.\nKết luận: B."
+        }
+],
 };
 // --- DANH SÁCH KHÓA HỌC (KHÓA HỌC CỦA TÔI) ---
 // Thêm khóa học bằng cách thêm một dòng vào mảng dưới đây, ví dụ:
