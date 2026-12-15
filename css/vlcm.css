@@ -3018,3 +3018,14 @@ body.theme-light .assess-chart-change { color: #b45309; }
     #view-exam-result .tsa-section-row { gap: 12px; }
     #view-exam-result .tsa-section-count { flex-basis: 42%; }
 }
+
+/* Số điểm phiếu kết quả: font Montserrat sang trọng như phiếu mẫu */
+#view-exam-result #result-score-value,
+#view-exam-result .tsa-section-score,
+#view-exam-result .result-section-score {
+    font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+}
+#view-exam-result.result-theme-tsa #result-score-value { font-weight: 700; }
