@@ -39,7 +39,7 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=97">
+    <link rel="stylesheet" href="css/vlcm.css?v=98">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1600,6 +1600,11 @@
                     <span><i class="fa-solid fa-list-check"></i> Câu hỏi</span>
                     <span id="exam-questions-hint" class="exam-questions-hint"></span>
                 </div>
+                <div id="exam-section-nav" class="exam-section-nav hidden">
+                    <button type="button" id="exam-section-prev" class="exam-section-btn" onclick="stepExamSection(-1)"><i class="fa-solid fa-chevron-left"></i> Phần trước</button>
+                    <span id="exam-section-label" class="exam-section-label"></span>
+                    <button type="button" id="exam-section-next" class="exam-section-btn" onclick="stepExamSection(1)">Phần sau <i class="fa-solid fa-chevron-right"></i></button>
+                </div>
                 <div id="exam-questions-scroll" class="exam-questions-scroll custom-scrollbar">
                     <div class="watermark-bg" id="watermark-container"></div>
                     <div id="exam-content-container" class="relative z-10">
@@ -2102,21 +2107,21 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=97"></script>
-    <script src="data/exams-questions.js?v=97"></script>
-    <script src="data/courses.js?v=97"></script>
-    <script src="data/library.js?v=97"></script>
-    <script src="js/core.js?v=97"></script>
-    <script src="js/auth.js?v=97"></script>
-    <script src="js/courses.js?v=97"></script>
-    <script src="js/home-community.js?v=97"></script>
-    <script src="js/settings-library.js?v=97"></script>
-    <script src="js/exam.js?v=97"></script>
-    <script src="js/history.js?v=97"></script>
-    <script src="js/realtime.js?v=97"></script>
-    <script src="js/gemini-countdown.js?v=97"></script>
-    <script src="js/mixed-combo.js?v=97"></script>
-    <script src="js/wallet.js?v=97"></script>
-    <script src="js/guard.js?v=97"></script>
+    <script src="data/exams-meta.js?v=98"></script>
+    <script src="data/exams-questions.js?v=98"></script>
+    <script src="data/courses.js?v=98"></script>
+    <script src="data/library.js?v=98"></script>
+    <script src="js/core.js?v=98"></script>
+    <script src="js/auth.js?v=98"></script>
+    <script src="js/courses.js?v=98"></script>
+    <script src="js/home-community.js?v=98"></script>
+    <script src="js/settings-library.js?v=98"></script>
+    <script src="js/exam.js?v=98"></script>
+    <script src="js/history.js?v=98"></script>
+    <script src="js/realtime.js?v=98"></script>
+    <script src="js/gemini-countdown.js?v=98"></script>
+    <script src="js/mixed-combo.js?v=98"></script>
+    <script src="js/wallet.js?v=98"></script>
+    <script src="js/guard.js?v=98"></script>
 </body>
 </html>
