@@ -25,6 +25,27 @@ const examsMeta = [
         isVip: true,
     },
 
+    {
+        id: "tsa_vlcma001",
+        type: "TSA",
+        category: "math",
+        title: "VLCMA001",
+        questionsCount: 40,
+        time: 60,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+    {
+        id: "tsa_vlcmbt001",
+        type: "TSA",
+        category: "math",
+        title: "VLCMBT001",
+        questionsCount: 40,
+        time: 60,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+
     // --- Tư duy Đọc hiểu ---
     {
         id: "tsa_dochieu_01",
