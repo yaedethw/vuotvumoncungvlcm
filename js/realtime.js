@@ -5,7 +5,9 @@
         let rtQuestionAnswered = false;
         let rtQuestionFinished = false;
         let rtQuestionDeadline = 0;
-        const RT_QUESTION_TIME_OPTIONS = [15, 30, 60, 90];
+        const RT_QUESTION_TIME_OPTIONS = [10, 15, 20, 30, 60, 90];
+        const RT_HEALTH_OPTIONS = [100, 200, 300, 500];
+        const RT_DAMAGE_CORRECT = 20, RT_DAMAGE_FAST_BONUS = 10, RT_DAMAGE_WRONG_PENALTY = 10, RT_DAMAGE_WRONG_SHOT = 10;
         const RT_SUBJECT_LABELS = {
             all: 'Tất cả môn',
             math: 'Toán học',
@@ -23,7 +25,8 @@
             let questionCount = parseInt(source.questionCount, 10);
             if (!Number.isFinite(questionCount)) questionCount = 5;
             questionCount = Math.min(100, Math.max(1, questionCount));
-            return { subject: subject, questionTime: questionTime, questionCount: questionCount };
+            const health = RT_HEALTH_OPTIONS.includes(Number(source.health)) ? Number(source.health) : 200;
+            return { subject: subject, questionTime: questionTime, questionCount: questionCount, health: health };
         }
         function rtExamSubject(exam) {
             const id = String((exam && exam.id) || '').toLowerCase();
@@ -76,7 +79,7 @@
         }
         function rtSettingsSummary(settings) {
             const normalized = normalizeRtSettings(settings);
-            return RT_SUBJECT_LABELS[normalized.subject] + ' · ' + normalized.questionCount + ' câu · ' + formatRtDuration(normalized.questionTime) + '/câu · chờ hết giờ mới chuyển câu';
+            return RT_SUBJECT_LABELS[normalized.subject] + ' · ' + normalized.questionCount + ' câu · ' + formatRtDuration(normalized.questionTime) + '/câu · máu mỗi đội ' + normalized.health + ' · chờ hết giờ mới chuyển câu';
         }
         function syncRtSettingsUI() {
             document.querySelectorAll('[data-rt-time]').forEach(btn => {
@@ -84,6 +87,9 @@
             });
             const subjectSelect = document.getElementById('rt-subject');
             if (subjectSelect) subjectSelect.value = rtSettings.subject;
+            document.querySelectorAll('[data-rt-health]').forEach(btn => {
+                btn.classList.toggle('active', Number(btn.dataset.rtHealth) === rtSettings.health);
+            });
             const poolSize = rtQuestionPool(rtSettings.subject).length;
             const maxQuestions = Math.min(100, poolSize);
             const countInput = document.getElementById('rt-question-count');
@@ -110,6 +116,11 @@
             persistRtSettings();
             syncRtSettingsUI();
         }
+        function setRtHealth(health) {
+            rtSettings = normalizeRtSettings({ ...rtSettings, health: health });
+            persistRtSettings();
+            syncRtSettingsUI();
+        }
         function setRtQuestionTime(seconds) {
             rtSettings = normalizeRtSettings({ ...rtSettings, questionTime: seconds });
             persistRtSettings();
@@ -126,13 +137,72 @@
                 if (showError) showToast('Số câu hỏi phải là số nguyên từ 1 đến ' + maxQuestions + ' cho môn ' + RT_SUBJECT_LABELS[normalizeRtSettings({ subject: subject }).subject] + '.');
                 return null;
             }
-            rtSettings = normalizeRtSettings({ subject: subject, questionTime: rtSettings.questionTime, questionCount: questionCount });
+            rtSettings = normalizeRtSettings({ subject: subject, questionTime: rtSettings.questionTime, questionCount: questionCount, health: rtSettings.health });
             persistRtSettings();
             syncRtSettingsUI();
             return { ...rtSettings };
         }
 
+
+        // --- PHÁO CHIẾN 2 ĐỘI: máu tính xác định từ đáp án đã ghi, mọi máy ra cùng kết quả ---
+        let rtBattlePlayers = {};       // bản mới nhất từ Firebase (hoặc bot)
+        let rtSeenAnswerKeys = new Set();
+        function rtTeamOf(player) { return player && player.team === 'B' ? 'B' : 'A'; }
+        function rtOtherTeam(team) { return team === 'A' ? 'B' : 'A'; }
+        function rtMyTeam(playersObj) {
+            if (rtMode === 'bot') return 'A';
+            const me = rtRoom && playersObj ? playersObj[rtRoom.myKey] : null;
+            return rtTeamOf(me || (rtRoom && rtRoom.myTeam ? { team: rtRoom.myTeam } : null));
+        }
+        // Đúng: bắn địch 20 máu, trả lời nhanh (còn >= 2/3 giờ) +10, còn >= 1/3 giờ +5.
+        // Sai: đội mình trừ 10 máu phạt + bị địch bắn thêm 10 máu (tổng -20). Không trả lời: 0.
+        function rtAnswerEffect(correct, remainingMs, durationMs) {
+            if (correct) {
+                const frac = durationMs > 0 ? Math.max(0, Math.min(1, remainingMs / durationMs)) : 0;
+                const bonus = frac >= 2 / 3 ? RT_DAMAGE_FAST_BONUS : (frac >= 1 / 3 ? 5 : 0);
+                return { damage: RT_DAMAGE_CORRECT + bonus, penalty: 0, shot: 0 };
+            }
+            return { damage: 0, penalty: RT_DAMAGE_WRONG_PENALTY, shot: RT_DAMAGE_WRONG_SHOT };
+        }
+        function rtComputeBattle(playersObj, settings) {
+            const maxHealth = normalizeRtSettings(settings).health;
+            const health = { A: maxHealth, B: maxHealth };
+            const stats = {};
+            Object.entries(playersObj || {}).forEach(([key, player]) => {
+                const team = rtTeamOf(player);
+                let correct = 0, wrong = 0, dealt = 0;
+                Object.values(player.answers || {}).forEach(ans => {
+                    if (!ans) return;
+                    if (ans.correct) {
+                        correct++;
+                        const dmg = Number(ans.damage) || 0;
+                        dealt += dmg;
+                        health[rtOtherTeam(team)] -= dmg;
+                    } else {
+                        wrong++;
+                        health[team] -= (Number(ans.penalty) || 0) + (Number(ans.shot) || 0);
+                    }
+                });
+                stats[key] = { team: team, correct: correct, wrong: wrong, dealt: dealt };
+            });
+            health.A = Math.max(0, health.A);
+            health.B = Math.max(0, health.B);
+            const knockout = health.A <= 0 || health.B <= 0;
+            const winner = health.A === health.B ? null : (health.A > health.B ? 'A' : 'B');
+            return { maxHealth: maxHealth, health: health, stats: stats, knockout: knockout, winner: winner };
+        }
+        function rtTeamCounts(playersObj) {
+            const counts = { A: 0, B: 0 };
+            Object.values(playersObj || {}).forEach(p => { counts[rtTeamOf(p)]++; });
+            return counts;
+        }
+        function rtAutoTeam(playersObj) {
+            const counts = rtTeamCounts(playersObj);
+            return counts.A <= counts.B ? 'A' : 'B';
+        }
+
         const RT_EXAM_CONTENT_HTML = `
+                <div id="rt-battlefield" class="rt-battlefield"></div>
                 <div class="flex justify-between items-center mb-3">
                     <span id="rt-question-progress" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 bg-orange-100 text-orange-700 rounded-full">Câu 1/5</span>
                     <span id="rt-question-timer" class="text-sm font-black text-custom-red font-mono">15s</span>
@@ -235,7 +305,7 @@
             const room = {
                 name: name, password: password, host: myKey, hostName: rtMyName(),
                 seed: seed, settings: settings, status: 'waiting', createdAt: Date.now(), startedAt: null,
-                players: { [myKey]: { name: rtMyName(), avatar: rtMyAvatar() || null, score: 0, answered: 0, finished: false, joinedAt: Date.now() } }
+                players: { [myKey]: { name: rtMyName(), avatar: rtMyAvatar() || null, team: 'A', answers: {}, score: 0, answered: 0, finished: false, joinedAt: Date.now() } }
             };
             try {
                 const res = await fetch(rtRoomUrl(code), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(room) });
@@ -260,7 +330,7 @@
             if (room.status !== 'waiting') { showToast('Phòng này đã bắt đầu hoặc đã kết thúc.'); return; }
             if ((room.password || '') !== (password || '')) { showToast('Sai mật khẩu phòng.'); return; }
             const myKey = rtMyKey();
-            const player = { name: rtMyName(), avatar: rtMyAvatar() || null, score: 0, answered: 0, finished: false, joinedAt: Date.now() };
+            const player = { name: rtMyName(), avatar: rtMyAvatar() || null, team: rtAutoTeam(room.players || {}), answers: {}, score: 0, answered: 0, finished: false, joinedAt: Date.now() };
             try {
                 const res = await fetch(rtRoomUrl(code + '/players/' + myKey), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(player) });
                 if (!res.ok) { showToast('Không vào được phòng, bạn cần thêm nhánh rooms vào Rules Firebase.'); return; }
@@ -303,45 +373,148 @@
             startRtRoomPolling();
         }
 
+        function rtCannonHTML(player, key, side) {
+            const isMe = rtMode === 'bot' ? !!player.isMe : (rtRoom && key === rtRoom.myKey);
+            return `<div class="rt-cannon-wrap ${side}" data-rt-cannon="${escapeHtml(key)}">
+                <div class="rt-cannon-name">${escapeHtml(player.name || '?')}${isMe ? ' (Bạn)' : ''}</div>
+                <div class="rt-cannon-row">${rtAvatarHTML(player, isMe, 'w-9 h-9 text-sm')}<span class="rt-cannon" aria-hidden="true"><span class="rt-cannon-barrel"></span><span class="rt-cannon-wheel"></span></span></div>
+            </div>`;
+        }
+        function renderRtBattlefield(playersObj) {
+            const box = document.getElementById('rt-battlefield');
+            if (!box) return;
+            const settings = normalizeRtSettings(rtRoom && rtRoom.settings ? rtRoom.settings : rtSettings);
+            const battle = rtComputeBattle(playersObj, settings);
+            const myTeam = rtMyTeam(playersObj);
+            const enemyTeam = rtOtherTeam(myTeam);
+            const entries = Object.entries(playersObj || {});
+            const mine = entries.filter(([, pl]) => rtTeamOf(pl) === myTeam);
+            const theirs = entries.filter(([, pl]) => rtTeamOf(pl) === enemyTeam);
+            const hpBar = (team, cls) => {
+                const hp = battle.health[team];
+                const pct = Math.max(0, Math.min(100, (hp / battle.maxHealth) * 100));
+                return `<div class="rt-hp ${cls}"><div class="rt-hp-fill" style="width:${pct}%"></div><span class="rt-hp-text">${hp} / ${battle.maxHealth} máu</span></div>`;
+            };
+            box.innerHTML = `
+                <div class="rt-battle-head">
+                    <div class="rt-battle-side-label mine">🛡️ Đội của bạn</div>
+                    <div class="rt-battle-vs">⚔️ PHÁO CHIẾN</div>
+                    <div class="rt-battle-side-label enemy">Đội địch 💀</div>
+                </div>
+                <div class="rt-battle-hps">${hpBar(myTeam, 'mine')}${hpBar(enemyTeam, 'enemy')}</div>
+                <div class="rt-battle-arena" id="rt-battle-arena">
+                    <div class="rt-wall mine">${mine.map(([k, pl]) => rtCannonHTML(pl, k, 'mine')).join('') || '<div class="rt-wall-empty">Chưa có ai</div>'}</div>
+                    <div class="rt-battle-mid">💥</div>
+                    <div class="rt-wall enemy">${theirs.map(([k, pl]) => rtCannonHTML(pl, k, 'enemy')).join('') || '<div class="rt-wall-empty">Chưa có ai</div>'}</div>
+                </div>
+                <p class="rt-battle-rules">Đúng: pháo bắn địch <b>−20 máu</b> (nhanh tay tới <b>−30</b>) · Sai: đội mình <b>−10 máu phạt</b> và bị địch bắn <b>−10 máu</b> · Không trả lời: chỉ bị bắn khi địch trả lời đúng.</p>`;
+        }
+        function animateRtShot(fromKey, fromTeam, amount, isPenaltyShot) {
+            const arena = document.getElementById('rt-battle-arena');
+            if (!arena) return;
+            const myTeam = rtMyTeam(rtBattlePlayers);
+            const fromLeft = fromTeam === myTeam;
+            const shot = document.createElement('div');
+            shot.className = 'rt-projectile ' + (fromLeft ? 'shoot-right' : 'shoot-left');
+            shot.textContent = '💣';
+            arena.appendChild(shot);
+            setTimeout(() => {
+                shot.remove();
+                const boom = document.createElement('div');
+                boom.className = 'rt-explosion ' + (fromLeft ? 'at-right' : 'at-left');
+                boom.innerHTML = '💥<span class="rt-damage-float">−' + amount + ' máu</span>';
+                arena.appendChild(boom);
+                setTimeout(() => boom.remove(), 1100);
+            }, 650);
+            const cannon = arena.querySelector('[data-rt-cannon="' + CSS.escape(String(fromKey)) + '"] .rt-cannon');
+            if (cannon) { cannon.classList.add('firing'); setTimeout(() => cannon.classList.remove('firing'), 500); }
+        }
+        // So đáp án mới với lần poll trước để bắn pháo đúng một lần, không đếm trùng.
+        function rtSyncBattle(playersObj, animate) {
+            const prevSeen = rtSeenAnswerKeys;
+            const nextSeen = new Set(prevSeen);
+            const fresh = [];
+            Object.entries(playersObj || {}).forEach(([key, player]) => {
+                Object.entries(player.answers || {}).forEach(([qKey, ans]) => {
+                    const id = key + ':' + qKey;
+                    if (!prevSeen.has(id)) { fresh.push({ key: key, player: player, ans: ans }); nextSeen.add(id); }
+                });
+            });
+            rtBattlePlayers = playersObj || {};
+            rtSeenAnswerKeys = nextSeen;
+            renderRtBattlefield(rtBattlePlayers);
+            if (animate) {
+                fresh.forEach(({ key, player, ans }) => {
+                    const team = rtTeamOf(player);
+                    if (ans.correct) animateRtShot(key, team, Number(ans.damage) || 0, false);
+                    else animateRtShot(key, rtOtherTeam(team), (Number(ans.penalty) || 0) + (Number(ans.shot) || 0), true);
+                });
+            }
+            return rtComputeBattle(rtBattlePlayers, rtRoom && rtRoom.settings ? rtRoom.settings : rtSettings);
+        }
+        async function switchRtTeam() {
+            if (!rtRoom) return;
+            const room = await rtFetchRoom(rtRoom.code);
+            if (!room || room.status !== 'waiting') return;
+            const me = room.players && room.players[rtRoom.myKey];
+            if (!me) return;
+            const next = rtOtherTeam(rtTeamOf(me));
+            await fetch(rtRoomUrl(rtRoom.code + '/players/' + rtRoom.myKey), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ team: next }) }).catch(() => {});
+            rtRoom.myTeam = next;
+            const fresh = await rtFetchRoom(rtRoom.code);
+            if (fresh) renderRtRoomPlayers(fresh.players || {});
+        }
+
         function renderRtRoomPlayers(playersObj) {
             const list = document.getElementById('rt-room-players');
             const countEl = document.getElementById('rt-room-count');
             const players = Object.entries(playersObj || {}).map(([key, p]) => ({ key: key, ...p }));
             if (countEl) countEl.textContent = players.length;
-            if (!list) return;
-            if (players.length === 0) { list.innerHTML = '<li class="text-sm" style="color:#94a3b8;">Chưa có ai trong phòng.</li>'; return; }
-            list.innerHTML = players.map(p => `
-                <li class="flex items-center justify-between p-3 rounded-xl border border-white/10" style="background-color:#0e1d38;">
-                    <span class="flex items-center gap-2.5 text-sm font-bold text-white truncate">
-                        ${rtAvatarHTML(p, rtRoom && p.key === rtRoom.myKey, 'w-9 h-9 text-sm')}
-                        <span class="truncate">${escapeHtml(p.name)}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''}</span>
-                        ${rtRoom && p.key === rtRoom.hostKey ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-amber-900 shrink-0">CHỦ PHÒNG</span>' : ''}
-                    </span>
-                    <span class="text-xs font-bold shrink-0" style="color:#94a3b8;">${p.finished ? 'Đã xong' : 'Đang chờ'}</span>
-                </li>`).join('');
+            const counts = rtTeamCounts(playersObj);
+            if (list) {
+                const column = (team, title, cls) => `
+                    <div class="rt-team-col ${cls}">
+                        <h4>${title} (${counts[team]})</h4>
+                        ${players.filter(p => rtTeamOf(p) === team).map(p => `
+                        <div class="rt-team-player">
+                            ${rtAvatarHTML(p, rtRoom && p.key === rtRoom.myKey, 'w-9 h-9 text-sm')}
+                            <span class="truncate">${escapeHtml(p.name)}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''}</span>
+                            ${rtRoom && p.key === rtRoom.hostKey ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-amber-900 shrink-0">CHỦ PHÒNG</span>' : ''}
+                        </div>`).join('') || '<p class="rt-team-empty">Chưa có ai, chờ người vào đội này...</p>'}
+                    </div>`;
+                list.innerHTML = `<div class="rt-teams">${column('A', '🛡️ Đội Xanh', 'team-a')}<div class="rt-teams-vs">VS</div>${column('B', '💀 Đội Đỏ', 'team-b')}</div>
+                    <button type="button" onclick="switchRtTeam()" class="rt-switch-team">🔁 Đổi đội của tôi</button>
+                    <p class="rt-team-note">Bao nhiêu người cũng chơi được. Trận chỉ bắt đầu khi mỗi đội có ít nhất 1 người.</p>`;
+            }
             const startBtn = document.getElementById('btn-rt-host-start');
             if (startBtn && rtRoom && rtRoom.isHost) {
-                startBtn.disabled = players.length < 2;
-                startBtn.classList.toggle('opacity-50', players.length < 2);
-                startBtn.textContent = players.length < 2 ? 'Chờ thêm ít nhất 1 người chơi...' : 'Bắt đầu thi đấu';
+                const ready = counts.A >= 1 && counts.B >= 1;
+                startBtn.disabled = !ready;
+                startBtn.classList.toggle('opacity-50', !ready);
+                startBtn.textContent = ready ? '⚔️ Bắt đầu pháo chiến' : 'Chờ mỗi đội có ít nhất 1 người...';
             }
         }
 
         function renderRtRoomLeaderboard(playersObj) {
-            const players = Object.entries(playersObj || {}).map(([key, p]) => ({ key: key, ...p }));
-            const sorted = players.sort((a, b) => (b.score - a.score) || ((b.answered || 0) - (a.answered || 0)));
             const ul = document.getElementById('rt-live-leaderboard');
             if (!ul) return;
-            if (sorted.length === 0) { ul.innerHTML = '<li class="text-center text-sm py-4" style="color:#94a3b8;">Chưa có người chơi.</li>'; return; }
-            ul.innerHTML = sorted.map((p, idx) => `
-                <li class="rt-lb-row ${rtRoom && p.key === rtRoom.myKey ? 'me' : ''}">
+            const battle = rtComputeBattle(playersObj, rtRoom && rtRoom.settings ? rtRoom.settings : rtSettings);
+            const myTeam = rtMyTeam(playersObj);
+            const players = Object.entries(playersObj || {}).map(([key, p]) => ({ key: key, ...p }));
+            if (players.length === 0) { ul.innerHTML = '<li class="text-center text-sm py-4" style="color:#94a3b8;">Chưa có người chơi.</li>'; return; }
+            const teamLine = (team, label) => `<li class="rt-lb-team ${team === myTeam ? 'mine' : 'enemy'}"><span>${label}</span><b>${battle.health[team]} máu</b></li>`;
+            const sorted = players.sort((a, b) => ((battle.stats[b.key] || {}).correct || 0) - ((battle.stats[a.key] || {}).correct || 0));
+            ul.innerHTML = teamLine(myTeam, '🛡️ Đội của bạn') + teamLine(rtOtherTeam(myTeam), '💀 Đội địch') + sorted.map(p => {
+                const st = battle.stats[p.key] || { correct: 0, wrong: 0 };
+                return `<li class="rt-lb-row ${rtRoom && p.key === rtRoom.myKey ? 'me' : ''}">
                     <div class="flex items-center gap-2.5 truncate">
-                        <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-yellow-400 text-yellow-900' : 'bg-gray-200 text-gray-700'} text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
                         ${rtAvatarHTML(p, rtRoom && p.key === rtRoom.myKey, 'w-8 h-8 text-xs')}
-                        <span class="text-sm rt-lb-name truncate">${escapeHtml(p.name)}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''}</span>
+                        <span class="text-sm rt-lb-name truncate">${escapeHtml(p.name)}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''} <small>${rtTeamOf(p) === myTeam ? '🛡️' : '💀'}</small></span>
                     </div>
-                    <span class="text-sm font-black text-red-400 shrink-0">${p.score} đ · ${p.answered || 0}/${rtQuestions.length || normalizeRtSettings(rtRoom && rtRoom.settings).questionCount}</span>
-                </li>`).join('');
+                    <span class="text-sm font-black shrink-0" style="color:#4ade80;">✔ ${st.correct}</span>
+                    <span class="text-sm font-black shrink-0" style="color:#f87171;">✘ ${st.wrong}</span>
+                </li>`;
+            }).join('');
         }
 
         function startRtRoomPolling() {
@@ -368,13 +541,15 @@
                 if (roomSettingsEl) roomSettingsEl.textContent = 'Cài đặt: ' + rtSettingsSummary(rtRoom.settings);
                 renderRtRoomPlayers(room.players || {});
             } else if (room.status === 'playing') {
-                renderRtRoomLeaderboard(room.players || {});
                 if (!rtRoom.started) beginRtRoomDuel(room);
+                const battle = rtSyncBattle(room.players || {}, true);
+                renderRtRoomLeaderboard(room.players || {});
                 const players = Object.values(room.players || {});
-                if (players.length > 0 && players.every(p => p.finished)) {
+                if (battle.knockout || (players.length > 0 && players.every(p => p.finished))) {
                     await fetch(rtRoomUrl(rtRoom.code), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'finished' }) });
                 }
             } else if (room.status === 'finished') {
+                rtSyncBattle(room.players || {}, true);
                 renderRtRoomLeaderboard(room.players || {});
                 if (!rtRoom.showedResults) { rtRoom.showedResults = true; showRtRoomResults(room.players || {}); }
             }
@@ -391,6 +566,8 @@
             const elapsedMs = rtRoom.startedAt ? Math.max(0, Date.now() - rtRoom.startedAt) : 0;
             rtCurrentIndex = Math.min(rtQuestions.length, Math.floor(elapsedMs / (rtSettings.questionTime * 1000)));
             rtMode = 'room';
+            rtSeenAnswerKeys = new Set();
+            rtBattlePlayers = room.players || {};
             rtPlayers = [{ name: rtMyName(), avatar: rtMyAvatar(), score: 0, isMe: true }];
             document.getElementById('rt-exam-waiting').classList.add('hidden');
             document.getElementById('rt-exam-content').classList.remove('hidden');
@@ -398,13 +575,17 @@
             setRtStatus('playing');
             renderRtRoomLeaderboard(room.players || {});
             loadRealtimeQuestion();
+            rtSyncBattle(room.players || {}, false);
         }
 
         async function hostStartRtRoom() {
             if (!rtRoom || !rtRoom.isHost) return;
             const room = await rtFetchRoom(rtRoom.code);
-            const count = room && room.players ? Object.keys(room.players).length : 0;
-            if (count < 2) { showToast('Cần ít nhất 2 người trong phòng mới bắt đầu được.'); return; }
+            const counts = rtTeamCounts(room && room.players ? room.players : {});
+            if (counts.A < 1 || counts.B < 1) { showToast('Mỗi đội cần ít nhất 1 người mới bắt đầu pháo chiến được.'); return; }
+            for (const k of Object.keys(room.players || {})) {
+                await fetch(rtRoomUrl(rtRoom.code + '/players/' + k), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers: {}, score: 0, answered: 0, finished: false }) });
+            }
             await fetch(rtRoomUrl(rtRoom.code), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'playing', startedAt: Date.now() }) });
             const fresh = await rtFetchRoom(rtRoom.code);
             if (fresh && fresh.status === 'playing') beginRtRoomDuel(fresh);
@@ -421,18 +602,29 @@
         function showRtRoomResults(playersObj) {
             clearInterval(rtTimerInterval);
             setRtStatus('finished');
-            const players = Object.entries(playersObj || {}).map(([key, p]) => ({ key: key, ...p })).sort((a, b) => b.score - a.score);
-            const me = rtRoom ? players.find(p => p.key === rtRoom.myKey) : null;
-            const rank = me ? players.indexOf(me) + 1 : '-';
+            const battle = rtComputeBattle(playersObj, rtRoom && rtRoom.settings ? rtRoom.settings : rtSettings);
+            const myTeam = rtMyTeam(playersObj);
+            const enemyTeam = rtOtherTeam(myTeam);
+            const iWon = battle.winner === myTeam;
+            const draw = battle.winner === null;
+            const players = Object.entries(playersObj || {}).map(([key, p]) => ({ key: key, ...p }));
+            const contrib = team => players.filter(p => rtTeamOf(p) === team).map(p => {
+                const st = battle.stats[p.key] || { correct: 0, wrong: 0, dealt: 0 };
+                return `<div class="rt-result-player">${rtAvatarHTML(p, rtRoom && p.key === rtRoom.myKey, 'w-8 h-8 text-xs')}<span class="truncate">${escapeHtml(p.name)}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''}</span><b style="color:#4ade80;">✔ ${st.correct}</b><b style="color:#f87171;">✘ ${st.wrong}</b></div>`;
+            }).join('') || '<p class="rt-team-empty">Không có người chơi</p>';
             document.getElementById('rt-exam-content').innerHTML = `
-                <div class="flex-1 flex flex-col items-center justify-center text-center py-8">
-                    <i class="fa-solid fa-trophy text-5xl text-yellow-400 mb-4"></i>
-                    <h3 class="text-2xl font-black text-white mb-2">Kết thúc trận đấu!</h3>
-                    <p class="text-sm mb-1" style="color:#94a3b8;">Bạn đứng hạng <b class="text-white">${rank}/${players.length}</b> với <b class="text-white">${me ? me.score : 0} điểm</b>.</p>
-                    <p class="text-sm mb-6" style="color:#94a3b8;">Xem thứ hạng chung cuộc ở Bảng xếp hạng bên phải.</p>
-                    <div class="flex flex-wrap gap-3 justify-center">
-                        ${rtRoom && rtRoom.isHost ? '<button onclick="replayRtRoom()" class="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow">Chơi lại (đề mới)</button>' : ''}
-                        <button onclick="leaveRtRoom(false)" class="px-6 py-2.5 rounded-xl border border-white/15 text-slate-200 font-bold">Về sảnh chờ</button>
+                <div class="flex-1 flex flex-col items-center justify-center text-center py-6">
+                    <div style="font-size:56px;">${draw ? '🤝' : (iWon ? '🏆' : '💀')}</div>
+                    <h3 class="text-3xl font-black text-white mb-2">${draw ? 'Hòa! Hai đội bằng máu nhau' : (iWon ? 'Đội của bạn thắng pháo chiến!' : 'Đội địch thắng trận này')}</h3>
+                    <p class="text-base mb-5" style="color:#cbd5e1;">🛡️ Đội của bạn còn <b class="text-white">${battle.health[myTeam]} máu</b> · 💀 Đội địch còn <b class="text-white">${battle.health[enemyTeam]} máu</b>${battle.knockout ? ' · Một thành đã bị bắn sập!' : ''}</p>
+                    <div class="rt-result-teams">
+                        <div class="rt-team-col team-a"><h4>🛡️ Đội của bạn</h4>${contrib(myTeam)}</div>
+                        <div class="rt-team-col team-b"><h4>💀 Đội địch</h4>${contrib(enemyTeam)}</div>
+                    </div>
+                    <div class="flex flex-wrap gap-3 justify-center mt-6">
+                        ${rtMode === 'bot' ? '<button onclick="resetRealtimeView()" class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow">Đấu trận mới</button>' : ''}
+                        ${rtRoom && rtRoom.isHost ? '<button onclick="replayRtRoom()" class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow">Chơi lại (đề mới)</button>' : ''}
+                        ${rtMode === 'room' ? '<button onclick="leaveRtRoom(false)" class="px-6 py-3 rounded-xl border border-white/15 text-slate-200 font-bold">Về sảnh chờ</button>' : ''}
                     </div>
                 </div>`;
         }
@@ -443,8 +635,9 @@
             if (!room) return;
             await fetch(rtRoomUrl(rtRoom.code), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'waiting', seed: hashSeed(rtRoom.code + Date.now()), startedAt: null }) });
             for (const k of Object.keys(room.players || {})) {
-                await fetch(rtRoomUrl(rtRoom.code + '/players/' + k), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ score: 0, answered: 0, finished: false }) });
+                await fetch(rtRoomUrl(rtRoom.code + '/players/' + k), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers: {}, score: 0, answered: 0, finished: false }) });
             }
+            rtSeenAnswerKeys = new Set();
             rtRoom.started = false;
             rtRoom.showedResults = false;
             rtCurrentIndex = 0;
@@ -561,11 +754,13 @@
             rtCurrentIndex = 0;
 
             rtPlayers = [
-                { name: currentUser ? currentUser.name : "Bạn", avatar: rtMyAvatar(), score: 0, isMe: true },
-                { name: "Nguyễn Minh Tuấn (HUST)", score: 0, isMe: false },
-                { name: "Lê Hoàng Nam (Chuyên KHTN)", score: 0, isMe: false },
-                { name: "Phạm Bảo Ngọc (12A1)", score: 0, isMe: false }
+                { key: 'me', name: currentUser ? currentUser.name : "Bạn", avatar: rtMyAvatar(), team: 'A', answers: {}, score: 0, isMe: true },
+                { key: 'bot1', name: "Phạm Bảo Ngọc (12A1)", team: 'A', answers: {}, score: 0, isMe: false },
+                { key: 'bot2', name: "Nguyễn Minh Tuấn (HUST)", team: 'B', answers: {}, score: 0, isMe: false },
+                { key: 'bot3', name: "Lê Hoàng Nam (Chuyên KHTN)", team: 'B', answers: {}, score: 0, isMe: false }
             ];
+            rtSeenAnswerKeys = new Set();
+            rtBattlePlayers = Object.fromEntries(rtPlayers.map(p => [p.key, p]));
 
             setRtStatus('playing');
             document.getElementById('rt-exam-waiting').classList.add('hidden');
@@ -573,24 +768,11 @@
 
             renderRealtimeLeaderboard();
             loadRealtimeQuestion();
+            rtSyncBattle(rtBattlePlayers, false);
         }
 
         function renderRealtimeLeaderboard() {
-            const sorted = [...rtPlayers].sort((a, b) => b.score - a.score);
-            const ul = document.getElementById('rt-live-leaderboard');
-            ul.innerHTML = '';
-            sorted.forEach((p, idx) => {
-                ul.innerHTML += `
-                    <li class="rt-lb-row ${p.isMe ? 'me' : ''}">
-                        <div class="flex items-center gap-2.5 truncate">
-                            <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-yellow-400 text-yellow-900' : 'bg-gray-200 text-gray-700'} text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
-                            ${rtAvatarHTML(p, p.isMe, 'w-8 h-8 text-xs')}
-                            <span class="text-sm rt-lb-name truncate">${escapeHtml(p.name)}${p.isMe ? ' (Bạn)' : ''}</span>
-                        </div>
-                        <span class="text-sm font-black text-red-400 shrink-0">${p.score} đ</span>
-                    </li>
-                `;
-            });
+            renderRtRoomLeaderboard(Object.fromEntries(rtPlayers.map(p => [p.key || p.name, p])));
         }
 
         function loadRealtimeQuestion() {
@@ -609,15 +791,7 @@
                     `;
                     return;
                 }
-                document.getElementById('rt-exam-content').innerHTML = `
-                    <div class="flex-1 flex flex-col items-center justify-center text-center py-8">
-                        <i class="fa-solid fa-trophy text-5xl text-yellow-400 mb-4"></i>
-                        <h3 class="text-2xl font-black text-white mb-2">Kết thúc trận đấu!</h3>
-                        <p class="text-gray-500 mb-6">Xem thứ hạng chung cuộc của bạn ở Bảng xếp hạng bên phải.</p>
-                        <button onclick="resetRealtimeView()" class="px-6 py-2.5 bg-custom-red text-white font-bold rounded-xl shadow">Đấu trận mới</button>
-                    </div>
-                `;
-                setRtStatus('finished');
+                showRtRoomResults(Object.fromEntries(rtPlayers.map(p => [p.key || p.name, p])));
                 return;
             }
 
@@ -673,6 +847,22 @@
             const isCorrect = selectedChar === q.correctAnswer;
             const me = rtPlayers.find(p => p.isMe);
             if (me && isCorrect) me.score += 100;
+            const effect = rtAnswerEffect(isCorrect, rtQuestionDeadline - Date.now(), rtSettings.questionTime * 1000);
+            const answerRecord = { choice: selectedChar, correct: isCorrect, damage: effect.damage, penalty: effect.penalty, shot: effect.shot, at: Date.now() };
+            if (rtMode === 'room' && rtRoom) {
+                const myStored = rtBattlePlayers[rtRoom.myKey] || { name: rtMyName(), avatar: rtMyAvatar(), team: rtMyTeam(rtBattlePlayers), answers: {} };
+                myStored.answers = { ...(myStored.answers || {}), ['q' + rtCurrentIndex]: answerRecord };
+                rtBattlePlayers = { ...rtBattlePlayers, [rtRoom.myKey]: myStored };
+                rtSyncBattle(rtBattlePlayers, true);
+                renderRtRoomLeaderboard(rtBattlePlayers);
+                fetch(rtRoomUrl(rtRoom.code + '/players/' + rtRoom.myKey + '/answers/q' + rtCurrentIndex), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(answerRecord) }).catch(() => {});
+                syncRtMyProgress(false);
+            } else if (me) {
+                me.answers = { ...(me.answers || {}), ['q' + rtCurrentIndex]: answerRecord };
+                rtBattlePlayers = Object.fromEntries(rtPlayers.map(p => [p.key || p.name, p]));
+                rtSyncBattle(rtBattlePlayers, true);
+                renderRealtimeLeaderboard();
+            }
 
             document.querySelectorAll('[data-rt-answer]').forEach(btn => {
                 btn.disabled = true;
@@ -683,11 +873,11 @@
             const statusEl = document.getElementById('rt-answer-status');
             if (statusEl) {
                 statusEl.textContent = isCorrect
-                    ? 'Chính xác! +100 điểm. Đang chờ hết thời gian của câu này để chuyển câu tiếp theo...'
-                    : 'Chưa đúng. Đáp án đúng là ' + q.correctAnswer + '. Đang chờ hết thời gian của câu này để chuyển câu tiếp theo...';
+                    ? 'Chính xác! Pháo của bạn bắn địch −' + effect.damage + ' máu. Đang chờ hết giờ của câu này...'
+                    : 'Chưa đúng, đáp án là ' + q.correctAnswer + '. Đội mình −10 máu phạt và bị địch bắn −10 máu. Đang chờ hết giờ...';
                 statusEl.style.color = isCorrect ? '#4ade80' : '#f87171';
             }
-            if (isCorrect) showToast('Chính xác! +100 điểm');
+            showToast(isCorrect ? '💥 Bắn trúng! Địch −' + effect.damage + ' máu' : '💀 Sai rồi! Đội mình −20 máu');
             // Không dừng đồng hồ và không chuyển câu ở đây: finishRealtimeQuestion()
             // chỉ được gọi khi đồng hồ của câu hiện tại chạy hết.
         }
@@ -710,17 +900,29 @@
                 }
             }
 
+            const finishedIndex = rtCurrentIndex;
             rtCurrentIndex++;
             if (rtMode === 'room') {
                 syncRtMyProgress(rtCurrentIndex >= rtQuestions.length);
             } else {
-                // Bot chỉ cập nhật điểm khi câu hỏi kết thúc, giống người chơi phải chờ hết giờ.
+                // Bot trả lời khi câu kết thúc: 55% đúng, 25% sai, 20% không trả lời.
                 rtPlayers.forEach(p => {
-                    if (!p.isMe && Math.random() > 0.35) p.score += 100;
+                    if (p.isMe) return;
+                    const roll = Math.random();
+                    if (roll < 0.2) return;
+                    const botCorrect = roll < 0.75;
+                    const botEffect = rtAnswerEffect(botCorrect, rtSettings.questionTime * 1000 * Math.random(), rtSettings.questionTime * 1000);
+                    p.answers = { ...(p.answers || {}), ['q' + finishedIndex]: { choice: botCorrect ? 'A' : 'B', correct: botCorrect, damage: botEffect.damage, penalty: botEffect.penalty, shot: botEffect.shot, at: Date.now() } };
+                    if (botCorrect) p.score += 100;
                 });
+                rtBattlePlayers = Object.fromEntries(rtPlayers.map(p => [p.key || p.name, p]));
+                const battle = rtSyncBattle(rtBattlePlayers, true);
                 renderRealtimeLeaderboard();
+                if (battle.knockout) { showRtRoomResults(rtBattlePlayers); return; }
             }
             loadRealtimeQuestion();
+            if (rtMode === 'room') renderRtBattlefield(rtBattlePlayers);
+            else rtSyncBattle(rtBattlePlayers, false);
         }
 
         function resetRealtimeView() {
