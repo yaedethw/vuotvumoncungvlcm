@@ -54,7 +54,7 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=118">
+    <link rel="stylesheet" href="css/vlcm.css?v=119">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -901,7 +901,7 @@
                     <div class="mb-6 flex flex-wrap justify-between items-center shrink-0 gap-4">
                         <div>
                             <h1 class="text-2xl font-extrabold text-navy">Phòng Thực Chiến 🔴</h1>
-                            <p class="text-gray-500 text-sm mt-1">Thi đấu tốc độ trực tiếp cùng các học viên khác.</p>
+                            <p class="text-gray-500 text-sm mt-1">Pháo chiến 2 đội: trả lời đúng để pháo bắn sập thành địch, đội còn nhiều máu hơn sẽ thắng.</p>
                         </div>
                         <div class="flex gap-3 items-center">
                             <span id="room-status" class="px-4 py-2 bg-yellow-100 text-yellow-700 font-bold rounded-lg text-sm flex items-center gap-2">
@@ -926,7 +926,7 @@
                                             <i class="fa-solid fa-stopwatch text-3xl text-red-400"></i>
                                         </div>
                                         <h2 class="text-2xl font-bold text-white">Đấu Trường Tốc Độ!</h2>
-                                        <p class="text-sm mt-1 max-w-lg mx-auto" style="color: #94a3b8;">Chọn môn, thời gian và số câu, tạo phòng rồi rủ bạn bè vào solo — đề giống nhau cho mọi người trong phòng.</p>
+                                        <p class="text-sm mt-1 max-w-lg mx-auto" style="color: #94a3b8;">Chọn môn, thời gian, số câu và máu mỗi đội, tạo phòng rồi rủ bạn bè chia 2 đội pháo chiến — hai đội nhận cùng một câu hỏi.</p>
                                     </div>
                                     <div class="rt-room-card rounded-2xl p-5 mb-5">
                                         <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
@@ -934,7 +934,7 @@
                                                 <h3 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-gear text-amber-400"></i> Cài đặt trận đấu</h3>
                                                 <p class="text-xs mt-1" style="color: #94a3b8;">Áp dụng khi bạn tạo phòng mới hoặc đấu nhanh với Bot. Nếu vào phòng của bạn bè, trận đấu dùng cài đặt của chủ phòng.</p>
                                             </div>
-                                            <span class="text-xs font-extrabold px-3 py-1.5 rounded-full bg-red-500/15 text-red-300 border border-red-400/25">Trả lời xong vẫn chờ hết giờ</span>
+                                            <span class="text-xs font-extrabold px-3 py-1.5 rounded-full bg-red-500/15 text-red-300 border border-red-400/25">Đúng bắn địch · Sai mất máu</span>
                                         </div>
                                         <div class="grid grid-cols-1 xl:grid-cols-[230px_1fr_190px] gap-5">
                                             <div>
@@ -952,8 +952,10 @@
                                             </div>
                                             <div>
                                                 <p class="text-sm font-bold text-slate-200 mb-2">Thời gian cho mỗi câu</p>
-                                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Thời gian cho mỗi câu">
+                                                <div class="grid grid-cols-3 gap-2" role="group" aria-label="Thời gian cho mỗi câu">
+                                                    <button type="button" class="rt-time-option" data-rt-time="10" onclick="setRtQuestionTime(10)">10 giây</button>
                                                     <button type="button" class="rt-time-option active" data-rt-time="15" onclick="setRtQuestionTime(15)">15 giây</button>
+                                                    <button type="button" class="rt-time-option" data-rt-time="20" onclick="setRtQuestionTime(20)">20 giây</button>
                                                     <button type="button" class="rt-time-option" data-rt-time="30" onclick="setRtQuestionTime(30)">30 giây</button>
                                                     <button type="button" class="rt-time-option" data-rt-time="60" onclick="setRtQuestionTime(60)">1 phút</button>
                                                     <button type="button" class="rt-time-option" data-rt-time="90" onclick="setRtQuestionTime(90)">1 phút 30 giây</button>
@@ -965,7 +967,17 @@
                                                 <p id="rt-question-count-note" class="text-xs mt-1.5" style="color: #94a3b8;">Nhập từ 1 đến 100 câu.</p>
                                             </div>
                                         </div>
-                                        <p class="text-xs mt-4 flex items-start gap-2" style="color: #94a3b8;"><i class="fa-solid fa-hourglass-half text-amber-400 mt-0.5"></i><span>Sau khi chọn đáp án, đáp án sẽ bị khóa và hệ thống chỉ chuyển sang câu tiếp theo khi đồng hồ của câu hiện tại chạy hết.</span></p>
+                                        <div class="mt-5">
+                                            <p class="text-sm font-bold text-slate-200 mb-2">Máu mỗi đội</p>
+                                            <div class="grid grid-cols-4 gap-2" role="group" aria-label="Máu mỗi đội">
+                                                <button type="button" class="rt-time-option" data-rt-health="100" onclick="setRtHealth(100)">100 máu</button>
+                                                <button type="button" class="rt-time-option active" data-rt-health="200" onclick="setRtHealth(200)">200 máu</button>
+                                                <button type="button" class="rt-time-option" data-rt-health="300" onclick="setRtHealth(300)">300 máu</button>
+                                                <button type="button" class="rt-time-option" data-rt-health="500" onclick="setRtHealth(500)">500 máu</button>
+                                            </div>
+                                            <p class="text-xs mt-2" style="color: #94a3b8;">Đúng: bắn địch −20 máu, nhanh tay tới −30. Sai: đội mình −10 máu phạt và bị địch bắn −10 máu. Không trả lời: chỉ bị bắn khi địch đúng. Hết câu hoặc một thành sập máu thì đội còn nhiều máu hơn thắng.</p>
+                                        </div>
+                                        <p class="text-xs mt-4 flex items-start gap-2" style="color: #94a3b8;"><i class="fa-solid fa-hourglass-half text-amber-400 mt-0.5"></i><span>Mỗi khoảng thời gian trên, một câu hỏi mới xuất hiện giống nhau cho cả hai đội. Chọn đáp án xong pháo bắn ngay, nhưng câu tiếp theo chỉ hiện khi đồng hồ chạy hết.</span></p>
                                     </div>
                                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                                         <div class="rt-room-card rounded-2xl p-5">
@@ -1008,9 +1020,9 @@
                                     <p id="rt-room-name-big" class="font-bold text-slate-200 mt-2"></p>
                                     <p id="rt-room-settings" class="text-sm font-bold mt-2 px-4 py-2 rounded-full border border-white/10" style="color:#fcd34d;background-color:#0e1d38;"></p>
                                     <p class="text-sm mt-3" style="color: #94a3b8;">Gửi mã phòng (và mật khẩu nếu có) cho bạn bè để họ vào phòng.</p>
-                                    <div class="w-full max-w-md mt-6 text-left">
-                                        <h3 class="font-bold text-white mb-2">Người chơi trong phòng (<span id="rt-room-count">0</span>)</h3>
-                                        <ul id="rt-room-players" class="space-y-2"></ul>
+                                    <div class="w-full max-w-2xl mt-6 text-left">
+                                        <h3 class="font-bold text-white mb-2">Hai đội pháo chiến (<span id="rt-room-count">0</span> người)</h3>
+                                        <div id="rt-room-players"></div>
                                     </div>
                                     <div class="mt-6 flex flex-wrap gap-3 justify-center">
                                         <button id="btn-rt-host-start" type="button" onclick="hostStartRtRoom()" class="hidden px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-sm">Bắt đầu thi đấu</button>
@@ -1022,13 +1034,14 @@
                             </div>
 
                             <div id="rt-exam-content" class="hidden flex-1 flex flex-col">
+                                <div id="rt-battlefield" class="rt-battlefield"></div>
                                 <div class="flex justify-between items-center mb-3">
                                     <span id="rt-question-progress" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 bg-orange-100 text-orange-700 rounded-full">Câu 1/5</span>
                                     <span id="rt-question-timer" class="text-sm font-black text-custom-red font-mono">15s</span>
                                 </div>
                                 <div class="rt-timebar-track mb-4"><div id="rt-question-timebar" class="rt-timebar"></div></div>
                                 <div id="rt-live-question-text" class="text-lg font-bold text-navy mb-4 leading-relaxed"></div>
-                                <p id="rt-answer-status" class="text-sm font-bold mb-4" style="color:#94a3b8;">Chọn một đáp án. Trả lời xong vẫn phải chờ hết thời gian của câu này.</p>
+                                <p id="rt-answer-status" class="text-sm font-bold mb-4" style="color:#94a3b8;">Chọn một đáp án để pháo của bạn khai hỏa!</p>
                                 <div id="rt-live-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-auto"></div>
                             </div>
                         </div>
@@ -2165,21 +2178,21 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=118"></script>
-    <script src="data/exams-questions.js?v=118"></script>
-    <script src="data/courses.js?v=118"></script>
-    <script src="data/library.js?v=118"></script>
-    <script src="js/core.js?v=118"></script>
-    <script src="js/auth.js?v=118"></script>
-    <script src="js/courses.js?v=118"></script>
-    <script src="js/home-community.js?v=118"></script>
-    <script src="js/settings-library.js?v=118"></script>
-    <script src="js/exam.js?v=118"></script>
-    <script src="js/history.js?v=118"></script>
-    <script src="js/realtime.js?v=118"></script>
-    <script src="js/gemini-countdown.js?v=118"></script>
-    <script src="js/mixed-combo.js?v=118"></script>
-    <script src="js/wallet.js?v=118"></script>
-    <script src="js/guard.js?v=118"></script>
+    <script src="data/exams-meta.js?v=119"></script>
+    <script src="data/exams-questions.js?v=119"></script>
+    <script src="data/courses.js?v=119"></script>
+    <script src="data/library.js?v=119"></script>
+    <script src="js/core.js?v=119"></script>
+    <script src="js/auth.js?v=119"></script>
+    <script src="js/courses.js?v=119"></script>
+    <script src="js/home-community.js?v=119"></script>
+    <script src="js/settings-library.js?v=119"></script>
+    <script src="js/exam.js?v=119"></script>
+    <script src="js/history.js?v=119"></script>
+    <script src="js/realtime.js?v=119"></script>
+    <script src="js/gemini-countdown.js?v=119"></script>
+    <script src="js/mixed-combo.js?v=119"></script>
+    <script src="js/wallet.js?v=119"></script>
+    <script src="js/guard.js?v=119"></script>
 </body>
 </html>
