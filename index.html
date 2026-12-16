@@ -54,7 +54,7 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=120">
+    <link rel="stylesheet" href="css/vlcm.css?v=121">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -975,7 +975,7 @@
                                                 <button type="button" class="rt-time-option" data-rt-health="300" onclick="setRtHealth(300)">300 máu</button>
                                                 <button type="button" class="rt-time-option" data-rt-health="500" onclick="setRtHealth(500)">500 máu</button>
                                             </div>
-                                            <p class="text-xs mt-2" style="color: #94a3b8;">Đúng: bắn địch −20 máu, nhanh tay tới −30. Sai: đội mình −10 máu phạt và bị địch bắn −10 máu. Không trả lời: chỉ bị bắn khi địch đúng. Hết câu hoặc một thành sập máu thì đội còn nhiều máu hơn thắng.</p>
+                                            <p class="text-xs mt-2" style="color: #94a3b8;">Đúng: bắn địch −20 máu, nhanh tay tới −30. Sai: đội mình −10 máu phạt và bị địch bắn −10 máu. Không trả lời: chỉ bị bắn khi địch đúng. Thoát trận giữa chừng là đầu hàng, đội mất 1 người. Hết câu hoặc một thành sập máu thì đội còn nhiều máu hơn thắng.</p>
                                         </div>
                                         <p class="text-xs mt-4 flex items-start gap-2" style="color: #94a3b8;"><i class="fa-solid fa-hourglass-half text-amber-400 mt-0.5"></i><span>Mỗi khoảng thời gian trên, một câu hỏi mới xuất hiện giống nhau cho cả hai đội. Chọn đáp án xong pháo bắn ngay, nhưng câu tiếp theo chỉ hiện khi đồng hồ chạy hết.</span></p>
                                     </div>
@@ -1040,6 +1040,7 @@
                                         <span id="rt-question-progress" class="rt-progress-chip">⚔️ Câu 1/5</span>
                                         <span id="rt-streak" class="rt-streak-chip hidden"></span>
                                         <span id="rt-question-timer" class="rt-timer-badge">15s</span>
+                                        <button type="button" class="rt-surrender-btn" onclick="requestRtSurrender()">🏳️ Đầu hàng</button>
                                     </div>
                                     <div class="rt-timebar-track"><div id="rt-question-timebar" class="rt-timebar"></div></div>
                                     <div id="rt-live-question-text" class="rt-question-text"></div>
@@ -1779,6 +1780,27 @@
             </div>
         </div>
     </div>
+
+<!-- ================= MODAL ĐẦU HÀNG PHÒNG THỰC CHIẾN ================= -->
+    <div id="modal-rt-surrender" class="hidden fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4" role="alertdialog" aria-modal="true" aria-labelledby="rt-surrender-title">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 border border-gray-100 animate-view">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 bg-slate-100 text-slate-600 rounded-full flex items-center justify-center text-3xl mb-4">🏳️</div>
+                <h3 id="rt-surrender-title" class="text-xl font-extrabold text-navy mb-2">Thoát ra là đầu hàng</h3>
+                <p id="rt-surrender-desc" class="text-sm text-gray-500 leading-relaxed mb-6">
+                    Trận đấu đang diễn ra. Nếu bạn thoát ra, bạn sẽ <b>đầu hàng</b> và đội của bạn <b>mất 1 người</b>, pháo của bạn rời khỏi thành. Muốn ở lại, hãy bấm “Tiếp tục chiến đấu” để quay lại toàn màn hình.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="continueRtBattle()" class="flex-1 py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition-colors text-sm cursor-pointer">
+                    Tiếp tục chiến đấu
+                </button>
+                <button type="button" onclick="confirmRtSurrender()" class="flex-1 py-3 px-4 bg-slate-600 hover:bg-slate-700 text-white font-bold rounded-xl shadow-md transition-colors text-sm cursor-pointer">
+                    🏳️ Đầu hàng
+                </button>
+            </div>
+        </div>
+    </div>
 <!-- ================= 4.5 MODAL XÁC NHẬN NỘP BÀI ================= -->
     <div id="modal-submit-confirm" onclick="if(event.target === this) closeSubmitModal()" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 border border-gray-100 animate-view">
@@ -2181,21 +2203,21 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=120"></script>
-    <script src="data/exams-questions.js?v=120"></script>
-    <script src="data/courses.js?v=120"></script>
-    <script src="data/library.js?v=120"></script>
-    <script src="js/core.js?v=120"></script>
-    <script src="js/auth.js?v=120"></script>
-    <script src="js/courses.js?v=120"></script>
-    <script src="js/home-community.js?v=120"></script>
-    <script src="js/settings-library.js?v=120"></script>
-    <script src="js/exam.js?v=120"></script>
-    <script src="js/history.js?v=120"></script>
-    <script src="js/realtime.js?v=120"></script>
-    <script src="js/gemini-countdown.js?v=120"></script>
-    <script src="js/mixed-combo.js?v=120"></script>
-    <script src="js/wallet.js?v=120"></script>
-    <script src="js/guard.js?v=120"></script>
+    <script src="data/exams-meta.js?v=121"></script>
+    <script src="data/exams-questions.js?v=121"></script>
+    <script src="data/courses.js?v=121"></script>
+    <script src="data/library.js?v=121"></script>
+    <script src="js/core.js?v=121"></script>
+    <script src="js/auth.js?v=121"></script>
+    <script src="js/courses.js?v=121"></script>
+    <script src="js/home-community.js?v=121"></script>
+    <script src="js/settings-library.js?v=121"></script>
+    <script src="js/exam.js?v=121"></script>
+    <script src="js/history.js?v=121"></script>
+    <script src="js/realtime.js?v=121"></script>
+    <script src="js/gemini-countdown.js?v=121"></script>
+    <script src="js/mixed-combo.js?v=121"></script>
+    <script src="js/wallet.js?v=121"></script>
+    <script src="js/guard.js?v=121"></script>
 </body>
 </html>
