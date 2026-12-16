@@ -243,12 +243,23 @@
                 return !!document.fullscreenElement;
             } catch (e) { return false; }
         }
+        let rtBattleHomeParent = null;
+        let rtBattleHomeNext = null;
         function enterRtBattleMode() {
             rtBattleActive = true;
             rtBattleOver = false;
             rtSurrendered = false;
             rtAllowBattleFullscreenExit = false;
             document.body.classList.add('rt-battle-active');
+            // Đưa khung trận đấu ra thẳng <body>: view cha có animation trượt
+            // (transform giữ lại) khiến position:fixed bị neo vào view thay vì
+            // màn hình, làm sân đấu bị cắt và phải cuộn. Ra body là hết.
+            const content = document.getElementById('rt-exam-content');
+            if (content && content.parentElement !== document.body) {
+                rtBattleHomeParent = content.parentElement;
+                rtBattleHomeNext = content.nextSibling;
+                document.body.appendChild(content);
+            }
             const gemini = document.getElementById('gemini-chat-panel');
             if (gemini) gemini.classList.remove('active');
             enterRtBattleFullscreen();
@@ -257,6 +268,16 @@
             rtBattleActive = false;
             rtAllowBattleFullscreenExit = true;
             document.body.classList.remove('rt-battle-active');
+            const content = document.getElementById('rt-exam-content');
+            if (content && rtBattleHomeParent && content.parentElement === document.body) {
+                if (rtBattleHomeNext && rtBattleHomeNext.parentElement === rtBattleHomeParent) {
+                    rtBattleHomeParent.insertBefore(content, rtBattleHomeNext);
+                } else {
+                    rtBattleHomeParent.appendChild(content);
+                }
+            }
+            rtBattleHomeParent = null;
+            rtBattleHomeNext = null;
             hideRtSurrenderModal();
             try {
                 if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
