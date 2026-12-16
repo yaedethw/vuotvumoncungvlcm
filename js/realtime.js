@@ -203,14 +203,17 @@
 
         const RT_EXAM_CONTENT_HTML = `
                 <div id="rt-battlefield" class="rt-battlefield"></div>
-                <div class="flex justify-between items-center mb-3">
-                    <span id="rt-question-progress" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 bg-orange-100 text-orange-700 rounded-full">Câu 1/5</span>
-                    <span id="rt-question-timer" class="text-sm font-black text-custom-red font-mono">15s</span>
+                <div class="rt-question-panel">
+                    <div class="rt-question-top">
+                        <span id="rt-question-progress" class="rt-progress-chip">⚔️ Câu 1/5</span>
+                        <span id="rt-streak" class="rt-streak-chip hidden"></span>
+                        <span id="rt-question-timer" class="rt-timer-badge">15s</span>
+                    </div>
+                    <div class="rt-timebar-track"><div id="rt-question-timebar" class="rt-timebar"></div></div>
+                    <div id="rt-live-question-text" class="rt-question-text"></div>
+                    <p id="rt-answer-status" class="rt-answer-status">Chọn một đáp án để pháo của bạn khai hỏa!</p>
+                    <div id="rt-live-options" class="rt-options-grid"></div>
                 </div>
-                <div class="rt-timebar-track mb-4"><div id="rt-question-timebar" class="rt-timebar"></div></div>
-                <div id="rt-live-question-text" class="text-lg font-bold text-navy mb-4 leading-relaxed"></div>
-                <p id="rt-answer-status" class="text-sm font-bold mb-4" style="color:#94a3b8;">Chọn một đáp án. Trả lời xong vẫn phải chờ hết thời gian của câu này.</p>
-                <div id="rt-live-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-auto"></div>
             `;
 
         function rtRoomUrl(path) { return `${FIREBASE_DB_URL}/rooms${path ? '/' + path : ''}.json`; }
@@ -373,11 +376,111 @@
             startRtRoomPolling();
         }
 
-        function rtCannonHTML(player, key, side) {
+        // ===== SÂN ĐẤU GAME: lâu đài, pháo, đạn bay (chỉ trình bày, luật giữ nguyên) =====
+        let rtBattleSignature = '';
+        let rtMyStreak = 0;
+        function rtCastleState(hp, maxHealth) {
+            if (hp <= 0) return 'dead';
+            const pct = maxHealth > 0 ? hp / maxHealth : 1;
+            if (pct <= 0.3) return 'low';
+            if (pct <= 0.65) return 'mid';
+            return 'high';
+        }
+        function rtCastleSVG(side) {
+            const roof = side === 'mine' ? '#2563eb' : '#dc2626';
+            const roofDark = side === 'mine' ? '#1e40af' : '#991b1b';
+            const banner = side === 'mine' ? '#3b82f6' : '#ef4444';
+            const stone = '#a8b6c8', stoneDark = '#7d8ea6', stoneLight = '#c3d0e0';
+            const battlements = (x, y, w) => {
+                let out = '';
+                for (let i = 0; i < Math.floor(w / 18); i++) out += `<rect x="${x + i * 18}" y="${y}" width="11" height="14" rx="2" fill="${stoneDark}"/>`;
+                return out;
+            };
+            const bricks = (x, y, w, rows) => {
+                let out = '';
+                for (let r = 0; r < rows; r++) {
+                    out += `<line x1="${x}" y1="${y + r * 22}" x2="${x + w}" y2="${y + r * 22}" stroke="${stoneDark}" stroke-width="2" opacity=".45"/>`;
+                    for (let c = 0; c < Math.floor(w / 34); c++) out += `<line x1="${x + c * 34 + (r % 2) * 17}" y1="${y + r * 22}" x2="${x + c * 34 + (r % 2) * 17}" y2="${y + r * 22 + 22}" stroke="${stoneDark}" stroke-width="2" opacity=".35"/>`;
+                }
+                return out;
+            };
+            const window_ = (x, y) => `<path d="M${x} ${y + 26} v-14 a9 9 0 0 1 18 0 v14 z" fill="#1e293b"/><path d="M${x + 3} ${y + 23} v-11 a6 6 0 0 1 12 0 v11 z" fill="#fbbf24" opacity=".9"/>`;
+            return `<svg class="rt-castle-svg" viewBox="0 0 300 350" aria-hidden="true" focusable="false">
+                <ellipse cx="150" cy="338" rx="138" ry="12" fill="rgba(0,0,0,.28)"/>
+                <rect x="58" y="150" width="184" height="188" rx="6" fill="${stone}"/>
+                ${bricks(58, 172, 184, 7)}
+                <rect x="58" y="150" width="184" height="16" fill="${stoneLight}"/>
+                ${battlements(58, 136, 184)}
+                <rect x="14" y="104" width="58" height="234" rx="6" fill="${stoneDark}"/>
+                ${bricks(14, 126, 58, 9)}
+                <rect x="228" y="104" width="58" height="234" rx="6" fill="${stoneDark}"/>
+                ${bricks(228, 126, 58, 9)}
+                <polygon points="6,108 43,44 80,108" fill="${roof}"/>
+                <polygon points="43,44 80,108 43,108" fill="${roofDark}"/>
+                <polygon points="220,108 257,44 294,108" fill="${roof}"/>
+                <polygon points="257,44 294,108 257,108" fill="${roofDark}"/>
+                <rect x="112" y="86" width="76" height="252" rx="6" fill="${stoneLight}"/>
+                ${bricks(112, 108, 76, 10)}
+                <polygon points="102,90 150,18 198,90" fill="${roof}"/>
+                <polygon points="150,18 198,90 150,90" fill="${roofDark}"/>
+                <rect x="147" y="2" width="5" height="34" rx="2" fill="#78350f"/>
+                <path class="rt-flag" d="M152 4 q26 7 44 0 q-8 10 0 20 q-18 -7 -44 0 z" fill="${banner}"/>
+                ${window_(34, 132)}${window_(248, 132)}${window_(141, 108)}${window_(82, 196)}${window_(200, 196)}
+                <path d="M150 176 l34 12 v30 c0 26 -15 42 -34 52 c-19 -10 -34 -26 -34 -52 v-30 z" fill="${roof}" stroke="#fbbf24" stroke-width="5"/>
+                <text x="150" y="232" text-anchor="middle" font-size="34" font-weight="900" fill="#ffffff">⚔</text>
+                <path d="M116 338 v-52 a34 34 0 0 1 68 0 v52 z" fill="#292524"/>
+                <path d="M124 338 v-48 a26 26 0 0 1 52 0 v48 z" fill="#44403c"/>
+                <line x1="150" y1="264" x2="150" y2="338" stroke="#292524" stroke-width="5"/>
+                <circle cx="140" cy="306" r="4" fill="#fbbf24"/><circle cx="160" cy="306" r="4" fill="#fbbf24"/>
+                <rect x="44" y="248" width="212" height="12" rx="5" fill="${stoneDark}"/>
+                <g class="rt-cracks" stroke="#334155" stroke-width="3" fill="none" stroke-linecap="round">
+                    <path d="M92 166 l14 22 l-10 18 l16 24"/><path d="M214 158 l-12 26 l14 16 l-8 26"/>
+                    <path d="M132 96 l10 20 l-8 16"/><path d="M40 210 l12 18 l-8 20"/>
+                </g>
+                <g class="rt-flames">
+                    <path class="rt-flame f1" d="M84 176 q10 -34 22 0 q-11 12 -22 0" fill="#f97316"/>
+                    <path class="rt-flame f2" d="M196 150 q12 -40 26 0 q-13 14 -26 0" fill="#ef4444"/>
+                    <path class="rt-flame f3" d="M140 92 q9 -30 20 0 q-10 11 -20 0" fill="#fbbf24"/>
+                </g>
+                <g class="rt-smoke">
+                    <circle class="rt-smoke-puff s1" cx="96" cy="140" r="13" fill="rgba(71,85,105,.75)"/>
+                    <circle class="rt-smoke-puff s2" cx="212" cy="118" r="16" fill="rgba(71,85,105,.65)"/>
+                    <circle class="rt-smoke-puff s3" cx="152" cy="66" r="11" fill="rgba(71,85,105,.7)"/>
+                </g>
+                <g class="rt-rubble">
+                    <polygon points="30,338 78,306 118,338" fill="#64748b"/>
+                    <polygon points="168,338 224,300 276,338" fill="#475569"/>
+                    <polygon points="104,338 150,314 198,338" fill="#94a3b8"/>
+                </g>
+            </svg>`;
+        }
+        function rtCannonSVG() {
+            return `<svg class="rt-cannon-svg" viewBox="0 0 96 62" aria-hidden="true" focusable="false">
+                <polygon points="30,34 84,10 90,22 38,46" fill="#334155"/>
+                <polygon points="30,34 84,10 87,16 34,40" fill="#64748b"/>
+                <rect x="80" y="6" width="13" height="19" rx="4" transform="rotate(24 86 15)" fill="#1e293b"/>
+                <circle cx="30" cy="40" r="10" fill="#1e293b"/>
+                <polygon points="24,42 58,42 66,56 18,56" fill="#92400e"/>
+                <polygon points="24,42 58,42 60,48 22,48" fill="#b45309"/>
+                <circle cx="30" cy="54" r="11" fill="#451a03" stroke="#d97706" stroke-width="4"/>
+                <circle cx="62" cy="54" r="9" fill="#451a03" stroke="#d97706" stroke-width="4"/>
+                <circle cx="30" cy="54" r="3" fill="#fbbf24"/><circle cx="62" cy="54" r="3" fill="#fbbf24"/>
+            </svg>`;
+        }
+        function rtCannonHTML(player, key, side, index, count) {
             const isMe = rtMode === 'bot' ? !!player.isMe : (rtRoom && key === rtRoom.myKey);
-            return `<div class="rt-cannon-wrap ${side}" data-rt-cannon="${escapeHtml(key)}">
-                <div class="rt-cannon-name">${escapeHtml(player.name || '?')}${isMe ? ' (Bạn)' : ''}</div>
-                <div class="rt-cannon-row">${rtAvatarHTML(player, isMe, 'w-9 h-9 text-sm')}<span class="rt-cannon" aria-hidden="true"><span class="rt-cannon-barrel"></span><span class="rt-cannon-wheel"></span></span></div>
+            // Vị trí tính theo % của lâu đài để pháo luôn bám thành ở mọi cỡ màn hình.
+            const cols = count <= 1 ? 1 : (count <= 4 ? 2 : 3);
+            const rows = Math.max(1, Math.ceil(count / cols));
+            const col = index % cols, row = Math.floor(index / cols);
+            const xs = cols === 1 ? [50] : (cols === 2 ? [27, 73] : [13, 50, 87]);
+            const x = xs[col];
+            const spacing = rows > 3 ? 20 : 26;
+            const y = 74 - row * spacing;
+            const sizeCls = count <= 2 ? 'size-lg' : (count <= 6 ? 'size-md' : (count <= 12 ? 'size-sm' : 'size-xs'));
+            return `<div class="rt-cannon-wrap ${side} ${sizeCls}${isMe ? ' is-me' : ''}" data-rt-cannon="${escapeHtml(key)}" data-side="${side}" style="left:${x}%;top:${y}%">
+                <div class="rt-cannon-name">${escapeHtml(player.name || '?')}${isMe ? ' ⭐' : ''}</div>
+                <div class="rt-cannon-unit">${rtAvatarHTML(player, isMe, 'rt-cannon-avatar')}<span class="rt-cannon" aria-hidden="true">${rtCannonSVG()}</span></div>
             </div>`;
         }
         function renderRtBattlefield(playersObj) {
@@ -390,44 +493,136 @@
             const entries = Object.entries(playersObj || {});
             const mine = entries.filter(([, pl]) => rtTeamOf(pl) === myTeam);
             const theirs = entries.filter(([, pl]) => rtTeamOf(pl) === enemyTeam);
-            const hpBar = (team, cls) => {
+            const signature = JSON.stringify([myTeam, battle.health, battle.maxHealth,
+                entries.map(([k, pl]) => [k, pl.name, rtTeamOf(pl), pl.avatar || ''])]);
+            if (signature === rtBattleSignature && box.querySelector('#rt-battle-arena')) return;
+            rtBattleSignature = signature;
+            const hpBar = (team, cls, label) => {
                 const hp = battle.health[team];
                 const pct = Math.max(0, Math.min(100, (hp / battle.maxHealth) * 100));
-                return `<div class="rt-hp ${cls}"><div class="rt-hp-fill" style="width:${pct}%"></div><span class="rt-hp-text">${hp} / ${battle.maxHealth} máu</span></div>`;
+                const low = pct <= 30 ? ' low' : '';
+                return `<div class="rt-hud-side ${cls}">
+                    <div class="rt-hud-label">${label}</div>
+                    <div class="rt-hp ${cls}${low}"><span class="rt-hp-heart">❤️</span><div class="rt-hp-track"><div class="rt-hp-fill" style="width:${pct}%"></div></div><span class="rt-hp-text">${hp}<small>/${battle.maxHealth}</small></span></div>
+                </div>`;
+            };
+            const castle = (team, cls, list) => {
+                const state = rtCastleState(battle.health[team], battle.maxHealth);
+                return `<div class="rt-castle ${cls} state-${state}" data-castle="${cls}">
+                    ${rtCastleSVG(cls)}
+                    ${list.map(([k, pl], i) => rtCannonHTML(pl, k, cls, i, list.length)).join('')}
+                    ${state === 'dead' ? '<div class="rt-castle-dead">💀 THÀNH SẬP!</div>' : (state === 'low' ? '<div class="rt-castle-warn">🔥 Sắp sập!</div>' : '')}
+                </div>`;
             };
             box.innerHTML = `
-                <div class="rt-battle-head">
-                    <div class="rt-battle-side-label mine">🛡️ Đội của bạn</div>
-                    <div class="rt-battle-vs">⚔️ PHÁO CHIẾN</div>
-                    <div class="rt-battle-side-label enemy">Đội địch 💀</div>
+                <div class="rt-hud">
+                    ${hpBar(myTeam, 'mine', '🛡️ Đội của bạn')}
+                    <div class="rt-vs-badge">VS</div>
+                    ${hpBar(enemyTeam, 'enemy', 'Đội địch 💀')}
                 </div>
-                <div class="rt-battle-hps">${hpBar(myTeam, 'mine')}${hpBar(enemyTeam, 'enemy')}</div>
                 <div class="rt-battle-arena" id="rt-battle-arena">
-                    <div class="rt-wall mine">${mine.map(([k, pl]) => rtCannonHTML(pl, k, 'mine')).join('') || '<div class="rt-wall-empty">Chưa có ai</div>'}</div>
-                    <div class="rt-battle-mid">💥</div>
-                    <div class="rt-wall enemy">${theirs.map(([k, pl]) => rtCannonHTML(pl, k, 'enemy')).join('') || '<div class="rt-wall-empty">Chưa có ai</div>'}</div>
+                    <div class="rt-sun"></div>
+                    <div class="rt-cloud c1"></div><div class="rt-cloud c2"></div><div class="rt-cloud c3"></div>
+                    <div class="rt-birds">🕊️&nbsp;&nbsp;🕊️</div>
+                    <svg class="rt-hills" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M0 150 Q180 60 380 128 T760 108 T1200 140 V220 H0 Z" fill="#4d7c5f" opacity=".55"/>
+                        <path d="M0 182 Q240 104 500 162 T1200 172 V220 H0 Z" fill="#3f6b4c" opacity=".8"/>
+                    </svg>
+                    <div class="rt-ground"><span class="rt-grass g1">🌿</span><span class="rt-grass g2">🌱</span><span class="rt-grass g3">🌿</span><span class="rt-crater cr1"></span><span class="rt-crater cr2"></span><span class="rt-crater cr3"></span></div>
+                    ${castle(myTeam, 'mine', mine)}
+                    ${castle(enemyTeam, 'enemy', theirs)}
+                    <div class="rt-arena-title">⚔️ PHÁO CHIẾN ⚔️</div>
                 </div>
                 <p class="rt-battle-rules">Đúng: pháo bắn địch <b>−20 máu</b> (nhanh tay tới <b>−30</b>) · Sai: đội mình <b>−10 máu phạt</b> và bị địch bắn <b>−10 máu</b> · Không trả lời: chỉ bị bắn khi địch trả lời đúng.</p>`;
         }
         function animateRtShot(fromKey, fromTeam, amount, isPenaltyShot) {
             const arena = document.getElementById('rt-battle-arena');
-            if (!arena) return;
+            if (!arena || !amount) return;
             const myTeam = rtMyTeam(rtBattlePlayers);
             const fromLeft = fromTeam === myTeam;
-            const shot = document.createElement('div');
-            shot.className = 'rt-projectile ' + (fromLeft ? 'shoot-right' : 'shoot-left');
-            shot.textContent = '💣';
-            arena.appendChild(shot);
-            setTimeout(() => {
-                shot.remove();
+            const shooterSide = fromLeft ? 'mine' : 'enemy';
+            const targetSide = fromLeft ? 'enemy' : 'mine';
+            let shooter = null;
+            if (!isPenaltyShot) shooter = arena.querySelector('[data-rt-cannon="' + CSS.escape(String(fromKey)) + '"]');
+            if (!shooter) shooter = arena.querySelector('.rt-cannon-wrap[data-side="' + shooterSide + '"]');
+            const targetCastle = arena.querySelector('[data-castle="' + targetSide + '"]');
+            const arenaRect = arena.getBoundingClientRect();
+            const centerOf = el => {
+                if (!el) return null;
+                const r = el.getBoundingClientRect();
+                return { x: r.left - arenaRect.left + r.width / 2, y: r.top - arenaRect.top + r.height / 2, w: r.width, h: r.height };
+            };
+            const sC = centerOf(shooter) || { x: arenaRect.width * (fromLeft ? 0.15 : 0.85), y: arenaRect.height * 0.45, w: 60, h: 40 };
+            const tC = centerOf(targetCastle) || { x: arenaRect.width * (fromLeft ? 0.85 : 0.15), y: arenaRect.height * 0.5, w: 160, h: 200 };
+            const start = { x: sC.x + (fromLeft ? sC.w * 0.42 : -sC.w * 0.42), y: sC.y - sC.h * 0.18 };
+            const end = { x: tC.x + (fromLeft ? -tC.w * 0.18 : tC.w * 0.18), y: tC.y - tC.h * 0.12 };
+            if (shooter) {
+                shooter.classList.remove('firing'); void shooter.offsetWidth;
+                shooter.classList.add('firing');
+                setTimeout(() => shooter.classList.remove('firing'), 560);
+            }
+            const flash = document.createElement('div');
+            flash.className = 'rt-muzzle-flash';
+            flash.style.left = start.x + 'px'; flash.style.top = start.y + 'px';
+            arena.appendChild(flash);
+            setTimeout(() => flash.remove(), 320);
+            const ball = document.createElement('div');
+            ball.className = 'rt-cannonball';
+            arena.appendChild(ball);
+            const dist = Math.abs(end.x - start.x);
+            const arcH = Math.max(70, Math.min(210, dist * 0.38));
+            const duration = 780;
+            const t0 = performance.now();
+            let lastTrail = 0;
+            const step = now => {
+                const t = Math.min(1, (now - t0) / duration);
+                const x = start.x + (end.x - start.x) * t;
+                const y = start.y + (end.y - start.y) * t - arcH * 4 * t * (1 - t);
+                ball.style.left = x + 'px'; ball.style.top = y + 'px';
+                ball.style.transform = 'translate(-50%,-50%) rotate(' + (t * 540) + 'deg)';
+                if (now - lastTrail > 55 && t < 0.96) {
+                    lastTrail = now;
+                    const dot = document.createElement('div');
+                    dot.className = 'rt-trail-dot';
+                    dot.style.left = x + 'px'; dot.style.top = y + 'px';
+                    arena.appendChild(dot);
+                    setTimeout(() => dot.remove(), 420);
+                }
+                if (t < 1) { requestAnimationFrame(step); return; }
+                ball.remove();
                 const boom = document.createElement('div');
-                boom.className = 'rt-explosion ' + (fromLeft ? 'at-right' : 'at-left');
-                boom.innerHTML = '💥<span class="rt-damage-float">−' + amount + ' máu</span>';
+                boom.className = 'rt-explosion';
+                boom.style.left = end.x + 'px'; boom.style.top = end.y + 'px';
+                let particles = '';
+                for (let i = 0; i < 14; i++) {
+                    const ang = (i / 14) * 360 + Math.random() * 24;
+                    const d = 44 + Math.random() * 52;
+                    particles += `<span class="rt-particle" style="--dx:${Math.cos(ang * Math.PI / 180) * d}px;--dy:${Math.sin(ang * Math.PI / 180) * d - 18}px"></span>`;
+                }
+                boom.innerHTML = '<span class="rt-boom-core">💥</span>' + particles +
+                    '<span class="rt-smoke-ring"></span>' +
+                    '<span class="rt-damage-float">−' + amount + ' ❤️</span>' +
+                    (isPenaltyShot ? '<span class="rt-penalty-float">Sai! Phạt + bị bắn</span>' : '');
                 arena.appendChild(boom);
-                setTimeout(() => boom.remove(), 1100);
-            }, 650);
-            const cannon = arena.querySelector('[data-rt-cannon="' + CSS.escape(String(fromKey)) + '"] .rt-cannon');
-            if (cannon) { cannon.classList.add('firing'); setTimeout(() => cannon.classList.remove('firing'), 500); }
+                setTimeout(() => boom.remove(), 1250);
+                arena.classList.remove('rt-shake'); void arena.offsetWidth;
+                arena.classList.add('rt-shake');
+                setTimeout(() => arena.classList.remove('rt-shake'), 520);
+                if (targetCastle) {
+                    targetCastle.classList.remove('hit'); void targetCastle.offsetWidth;
+                    targetCastle.classList.add('hit');
+                    setTimeout(() => targetCastle.classList.remove('hit'), 650);
+                }
+            };
+            requestAnimationFrame(step);
+        }
+        function rtRenderStreak() {
+            const el = document.getElementById('rt-streak');
+            if (!el) return;
+            if (rtMyStreak >= 2) {
+                el.textContent = '🔥 Chuỗi đúng x' + rtMyStreak;
+                el.classList.remove('hidden');
+            } else el.classList.add('hidden');
         }
         // So đáp án mới với lần poll trước để bắn pháo đúng một lần, không đếm trùng.
         function rtSyncBattle(playersObj, animate) {
@@ -482,7 +677,7 @@
                             ${rtRoom && p.key === rtRoom.hostKey ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-amber-900 shrink-0">CHỦ PHÒNG</span>' : ''}
                         </div>`).join('') || '<p class="rt-team-empty">Chưa có ai, chờ người vào đội này...</p>'}
                     </div>`;
-                list.innerHTML = `<div class="rt-teams">${column('A', '🛡️ Đội Xanh', 'team-a')}<div class="rt-teams-vs">VS</div>${column('B', '💀 Đội Đỏ', 'team-b')}</div>
+                list.innerHTML = `<div class="rt-wait-arena"><div class="rt-wait-castle mine">${rtCastleSVG('mine')}</div><div class="rt-wait-vs">⚔️ VS ⚔️</div><div class="rt-wait-castle enemy">${rtCastleSVG('enemy')}</div></div><div class="rt-teams">${column('A', '🛡️ Đội Xanh', 'team-a')}<div class="rt-teams-vs">VS</div>${column('B', '💀 Đội Đỏ', 'team-b')}</div>
                     <button type="button" onclick="switchRtTeam()" class="rt-switch-team">🔁 Đổi đội của tôi</button>
                     <p class="rt-team-note">Bao nhiêu người cũng chơi được. Trận chỉ bắt đầu khi mỗi đội có ít nhất 1 người.</p>`;
             }
@@ -566,6 +761,7 @@
             const elapsedMs = rtRoom.startedAt ? Math.max(0, Date.now() - rtRoom.startedAt) : 0;
             rtCurrentIndex = Math.min(rtQuestions.length, Math.floor(elapsedMs / (rtSettings.questionTime * 1000)));
             rtMode = 'room';
+            rtBattleSignature = ''; rtMyStreak = 0;
             rtSeenAnswerKeys = new Set();
             rtBattlePlayers = room.players || {};
             rtPlayers = [{ name: rtMyName(), avatar: rtMyAvatar(), score: 0, isMe: true }];
@@ -612,19 +808,31 @@
                 const st = battle.stats[p.key] || { correct: 0, wrong: 0, dealt: 0 };
                 return `<div class="rt-result-player">${rtAvatarHTML(p, rtRoom && p.key === rtRoom.myKey, 'w-8 h-8 text-xs')}<span class="truncate">${escapeHtml(p.name)}${rtRoom && p.key === rtRoom.myKey ? ' (Bạn)' : ''}</span><b style="color:#4ade80;">✔ ${st.correct}</b><b style="color:#f87171;">✘ ${st.wrong}</b></div>`;
             }).join('') || '<p class="rt-team-empty">Không có người chơi</p>';
+            const myState = rtCastleState(battle.health[myTeam], battle.maxHealth);
+            const enState = rtCastleState(battle.health[enemyTeam], battle.maxHealth);
+            let confetti = '';
+            if (iWon) {
+                const colors = ['#fbbf24', '#38bdf8', '#f87171', '#4ade80', '#c084fc'];
+                for (let i = 0; i < 42; i++) confetti += `<span class="rt-confetti" style="left:${Math.random() * 100}%;background:${colors[i % colors.length]};animation-delay:${(Math.random() * 0.9).toFixed(2)}s;transform:rotate(${Math.random() * 360}deg)"></span>`;
+            }
             document.getElementById('rt-exam-content').innerHTML = `
-                <div class="flex-1 flex flex-col items-center justify-center text-center py-6">
-                    <div style="font-size:56px;">${draw ? '🤝' : (iWon ? '🏆' : '💀')}</div>
-                    <h3 class="text-3xl font-black text-white mb-2">${draw ? 'Hòa! Hai đội bằng máu nhau' : (iWon ? 'Đội của bạn thắng pháo chiến!' : 'Đội địch thắng trận này')}</h3>
-                    <p class="text-base mb-5" style="color:#cbd5e1;">🛡️ Đội của bạn còn <b class="text-white">${battle.health[myTeam]} máu</b> · 💀 Đội địch còn <b class="text-white">${battle.health[enemyTeam]} máu</b>${battle.knockout ? ' · Một thành đã bị bắn sập!' : ''}</p>
+                <div class="rt-result-scene ${draw ? 'draw' : (iWon ? 'won' : 'lost')}">
+                    ${confetti}
+                    <div class="rt-result-castles">
+                        <div class="rt-result-castle mine state-${myState} ${battle.winner === myTeam ? 'celebrate' : ''}">${rtCastleSVG('mine')}<div class="rt-result-castle-label">🛡️ Đội của bạn<br><b>${battle.health[myTeam]} ❤️</b></div></div>
+                        <div class="rt-result-trophy">${draw ? '🤝' : (iWon ? '🏆' : '💀')}</div>
+                        <div class="rt-result-castle enemy state-${enState} ${battle.winner === enemyTeam ? 'celebrate' : ''}">${rtCastleSVG('enemy')}<div class="rt-result-castle-label">Đội địch 💀<br><b>${battle.health[enemyTeam]} ❤️</b></div></div>
+                    </div>
+                    <h3 class="rt-result-title">${draw ? 'Hòa! Hai đội bằng máu nhau' : (iWon ? '🎉 Đội của bạn thắng pháo chiến!' : 'Đội địch thắng trận này')}</h3>
+                    <p class="rt-result-sub">${battle.knockout ? 'Một thành đã bị bắn sập! ' : ''}Đội của bạn còn <b>${battle.health[myTeam]} máu</b> · Đội địch còn <b>${battle.health[enemyTeam]} máu</b></p>
                     <div class="rt-result-teams">
                         <div class="rt-team-col team-a"><h4>🛡️ Đội của bạn</h4>${contrib(myTeam)}</div>
                         <div class="rt-team-col team-b"><h4>💀 Đội địch</h4>${contrib(enemyTeam)}</div>
                     </div>
                     <div class="flex flex-wrap gap-3 justify-center mt-6">
-                        ${rtMode === 'bot' ? '<button onclick="resetRealtimeView()" class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow">Đấu trận mới</button>' : ''}
-                        ${rtRoom && rtRoom.isHost ? '<button onclick="replayRtRoom()" class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow">Chơi lại (đề mới)</button>' : ''}
-                        ${rtMode === 'room' ? '<button onclick="leaveRtRoom(false)" class="px-6 py-3 rounded-xl border border-white/15 text-slate-200 font-bold">Về sảnh chờ</button>' : ''}
+                        ${rtMode === 'bot' ? '<button onclick="resetRealtimeView()" class="rt-game-btn primary">⚔️ Đấu trận mới</button>' : ''}
+                        ${rtRoom && rtRoom.isHost ? '<button onclick="replayRtRoom()" class="rt-game-btn primary">⚔️ Chơi lại (đề mới)</button>' : ''}
+                        ${rtMode === 'room' ? '<button onclick="leaveRtRoom(false)" class="rt-game-btn">Về sảnh chờ</button>' : ''}
                     </div>
                 </div>`;
         }
@@ -760,6 +968,7 @@
                 { key: 'bot3', name: "Lê Hoàng Nam (Chuyên KHTN)", team: 'B', answers: {}, score: 0, isMe: false }
             ];
             rtSeenAnswerKeys = new Set();
+            rtBattleSignature = ''; rtMyStreak = 0;
             rtBattlePlayers = Object.fromEntries(rtPlayers.map(p => [p.key, p]));
 
             setRtStatus('playing');
@@ -798,7 +1007,8 @@
             const q = rtQuestions[rtCurrentIndex];
             rtQuestionAnswered = false;
             rtQuestionFinished = false;
-            document.getElementById('rt-question-progress').innerText = `Câu ${rtCurrentIndex + 1}/${rtQuestions.length}`;
+            document.getElementById('rt-question-progress').innerText = `⚔️ Câu ${rtCurrentIndex + 1}/${rtQuestions.length}`;
+            rtRenderStreak();
             document.getElementById('rt-live-question-text').innerHTML = q.content;
             const statusEl = document.getElementById('rt-answer-status');
             if (statusEl) {
@@ -812,7 +1022,7 @@
                 const char = String.fromCharCode(65 + idx);
                 optContainer.innerHTML += `
                     <button type="button" data-rt-answer="${char}" onclick="answerRealtimeQuestion('${char}')" class="rt-option">
-                        ${opt}
+                        <span class="rt-option-letter">${char}</span><span class="rt-option-text">${opt}</span>
                     </button>
                 `;
             });
@@ -830,7 +1040,8 @@
                 const remainingMs = rtQuestionDeadline - Date.now();
                 const timerEl = document.getElementById('rt-question-timer');
                 const timebarEl = document.getElementById('rt-question-timebar');
-                if (timerEl) timerEl.innerText = formatRtClock(remainingMs / 1000);
+                if (timerEl) { timerEl.innerText = '⏱️ ' + formatRtClock(remainingMs / 1000); timerEl.classList.toggle('urgent', remainingMs <= 5000 && remainingMs > 0); }
+                if (timebarEl) timebarEl.classList.toggle('urgent', remainingMs <= 5000 && remainingMs > 0);
                 if (timebarEl) timebarEl.style.width = Math.max(0, Math.min(100, (remainingMs / durationMs) * 100)) + '%';
                 if (remainingMs <= 0) finishRealtimeQuestion();
             };
@@ -845,6 +1056,8 @@
 
             rtQuestionAnswered = true;
             const isCorrect = selectedChar === q.correctAnswer;
+            rtMyStreak = isCorrect ? rtMyStreak + 1 : 0;
+            rtRenderStreak();
             const me = rtPlayers.find(p => p.isMe);
             if (me && isCorrect) me.score += 100;
             const effect = rtAnswerEffect(isCorrect, rtQuestionDeadline - Date.now(), rtSettings.questionTime * 1000);
@@ -888,6 +1101,7 @@
             clearInterval(rtTimerInterval);
 
             if (!rtQuestionAnswered) {
+                rtMyStreak = 0; rtRenderStreak();
                 const q = rtQuestions[rtCurrentIndex];
                 document.querySelectorAll('[data-rt-answer]').forEach(btn => {
                     btn.disabled = true;
