@@ -3064,3 +3064,74 @@ body.theme-light .assess-chart-change { color: #b45309; }
 body.theme-light .history-progress { background: #e2e8f0; }
 .history-row-title { overflow-wrap: anywhere; }
 .assess-chart-svg-wrap { overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+
+/* ===== Phòng Thực Chiến: pháo chiến 2 đội ===== */
+#view-realtime-exam .rt-battlefield { background: linear-gradient(180deg, #10264a, #0b1a33); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 14px 16px; margin-bottom: 16px; color: #f1f5f9; }
+#view-realtime-exam .rt-battle-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 900; font-size: 16px; }
+#view-realtime-exam .rt-battle-side-label.mine { color: #93c5fd; }
+#view-realtime-exam .rt-battle-side-label.enemy { color: #fca5a5; text-align: right; }
+#view-realtime-exam .rt-battle-vs { color: #fbbf24; letter-spacing: .04em; white-space: nowrap; }
+#view-realtime-exam .rt-battle-hps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 12px; }
+#view-realtime-exam .rt-hp { position: relative; height: 26px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; border: 1px solid rgba(255,255,255,.2); }
+#view-realtime-exam .rt-hp-fill { height: 100%; transition: width .6s ease; }
+#view-realtime-exam .rt-hp.mine .rt-hp-fill { background: linear-gradient(90deg, #2563eb, #38bdf8); }
+#view-realtime-exam .rt-hp.enemy .rt-hp-fill { background: linear-gradient(90deg, #f97316, #dc2626); margin-left: auto; }
+#view-realtime-exam .rt-hp-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+#view-realtime-exam .rt-battle-arena { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; min-height: 92px; }
+#view-realtime-exam .rt-wall { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; padding: 12px; border-radius: 14px; }
+#view-realtime-exam .rt-wall.mine { background: repeating-linear-gradient(0deg, rgba(37,99,235,.28) 0 14px, rgba(30,58,138,.28) 14px 16px); border: 2px solid #3b82f6; border-bottom-width: 8px; }
+#view-realtime-exam .rt-wall.enemy { background: repeating-linear-gradient(0deg, rgba(220,38,38,.26) 0 14px, rgba(127,29,29,.26) 14px 16px); border: 2px solid #ef4444; border-bottom-width: 8px; justify-content: flex-end; }
+#view-realtime-exam .rt-wall-empty, #view-realtime-exam .rt-team-empty { color: #94a3b8; font-size: 14px; font-weight: 700; }
+#view-realtime-exam .rt-battle-mid { align-self: center; font-size: 26px; }
+#view-realtime-exam .rt-cannon-wrap { text-align: center; max-width: 104px; }
+#view-realtime-exam .rt-cannon-name { font-size: 12.5px; font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+#view-realtime-exam .rt-cannon-row { display: flex; align-items: center; gap: 5px; justify-content: center; }
+#view-realtime-exam .rt-wall.enemy .rt-cannon-row { flex-direction: row-reverse; }
+#view-realtime-exam .rt-cannon { position: relative; display: inline-block; width: 42px; height: 30px; }
+#view-realtime-exam .rt-cannon-barrel { position: absolute; top: 4px; left: 12px; width: 30px; height: 11px; border-radius: 6px; background: linear-gradient(180deg, #64748b, #1e293b); transform: rotate(-14deg); transform-origin: left center; border: 1px solid #94a3b8; }
+#view-realtime-exam .rt-wall.enemy .rt-cannon-barrel { left: auto; right: 12px; transform: rotate(14deg); transform-origin: right center; }
+#view-realtime-exam .rt-cannon-wheel { position: absolute; bottom: 0; left: 8px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle, #fbbf24 0 4px, #78350f 5px 9px, #451a03 10px); border: 2px solid #92400e; }
+#view-realtime-exam .rt-wall.enemy .rt-cannon-wheel { left: auto; right: 8px; }
+#view-realtime-exam .rt-cannon.firing { animation: rt-recoil .45s ease; }
+@keyframes rt-recoil { 0% { transform: translateX(0); } 30% { transform: translateX(-6px) rotate(-4deg); } 100% { transform: translateX(0); } }
+#view-realtime-exam .rt-projectile { position: absolute; top: 34%; font-size: 26px; z-index: 5; pointer-events: none; }
+#view-realtime-exam .rt-projectile.shoot-right { left: 16%; animation: rt-fly-right .65s ease-in forwards; }
+#view-realtime-exam .rt-projectile.shoot-left { right: 16%; animation: rt-fly-left .65s ease-in forwards; }
+@keyframes rt-fly-right { 0% { left: 16%; top: 40%; } 55% { top: 4%; } 100% { left: 86%; top: 38%; } }
+@keyframes rt-fly-left { 0% { right: 16%; top: 40%; } 55% { top: 4%; } 100% { right: 86%; top: 38%; } }
+#view-realtime-exam .rt-explosion { position: absolute; top: 22%; font-size: 44px; z-index: 6; pointer-events: none; animation: rt-boom 1.1s ease forwards; text-align: center; }
+#view-realtime-exam .rt-explosion.at-right { right: 7%; }
+#view-realtime-exam .rt-explosion.at-left { left: 7%; }
+#view-realtime-exam .rt-damage-float { display: block; font-size: 17px; font-weight: 900; color: #fca5a5; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+@keyframes rt-boom { 0% { transform: scale(.5); opacity: 0; } 25% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1) translateY(-16px); opacity: 0; } }
+#view-realtime-exam .rt-battle-rules { margin-top: 10px; font-size: 13.5px; line-height: 1.55; color: #cbd5e1; text-align: center; }
+#view-realtime-exam .rt-teams, #view-realtime-exam .rt-result-teams { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: start; width: 100%; }
+#view-realtime-exam .rt-result-teams { grid-template-columns: 1fr 1fr; max-width: 640px; text-align: left; }
+#view-realtime-exam .rt-teams-vs { align-self: center; font-weight: 900; color: #fbbf24; font-size: 18px; }
+#view-realtime-exam .rt-team-col { border-radius: 16px; padding: 14px; border: 2px solid; background: #0e1d38; }
+#view-realtime-exam .rt-team-col.team-a { border-color: #3b82f6; }
+#view-realtime-exam .rt-team-col.team-b { border-color: #ef4444; }
+#view-realtime-exam .rt-team-col h4 { font-weight: 900; font-size: 16px; color: #fff; margin-bottom: 10px; }
+#view-realtime-exam .rt-team-player, #view-realtime-exam .rt-result-player { display: flex; align-items: center; gap: 9px; padding: 8px; border-radius: 12px; background: rgba(255,255,255,.06); margin-bottom: 8px; font-weight: 800; font-size: 14.5px; color: #f1f5f9; }
+#view-realtime-exam .rt-result-player span { flex: 1; }
+#view-realtime-exam .rt-switch-team { margin-top: 14px; width: 100%; padding: 13px; border-radius: 14px; background: linear-gradient(90deg, #2563eb, #dc2626); color: #fff; font-weight: 900; font-size: 15.5px; }
+#view-realtime-exam .rt-team-note { margin-top: 9px; text-align: center; color: #94a3b8; font-size: 13.5px; font-weight: 700; }
+#view-realtime-exam .rt-lb-team { display: flex; justify-content: space-between; padding: 11px 13px; border-radius: 12px; font-weight: 900; font-size: 15px; color: #fff; }
+#view-realtime-exam .rt-lb-team.mine { background: linear-gradient(90deg, #1d4ed8, #0369a1); }
+#view-realtime-exam .rt-lb-team.enemy { background: linear-gradient(90deg, #b91c1c, #9a3412); }
+body.theme-light #view-realtime-exam .rt-battlefield { background: linear-gradient(180deg, #eff6ff, #fff7ed); border-color: #bfdbfe; color: #1a365d; }
+body.theme-light #view-realtime-exam .rt-battle-rules { color: #475569; }
+body.theme-light #view-realtime-exam .rt-cannon-name { color: #1a365d; }
+body.theme-light #view-realtime-exam .rt-team-col { background: #ffffff; }
+body.theme-light #view-realtime-exam .rt-team-col h4 { color: #1a365d; }
+body.theme-light #view-realtime-exam .rt-team-player, body.theme-light #view-realtime-exam .rt-result-player { background: #f1f5f9; color: #1a365d; }
+@media (max-width: 640px) {
+  #view-realtime-exam .rt-battle-head { font-size: 13.5px; }
+  #view-realtime-exam .rt-battle-vs { display: none; }
+  #view-realtime-exam .rt-wall { padding: 8px; gap: 6px; }
+  #view-realtime-exam .rt-cannon-wrap { max-width: 72px; }
+  #view-realtime-exam .rt-cannon { width: 32px; transform: scale(.82); }
+  #view-realtime-exam .rt-teams { grid-template-columns: 1fr; }
+  #view-realtime-exam .rt-teams-vs { text-align: center; }
+  #view-realtime-exam .rt-result-teams { grid-template-columns: 1fr; }
+}
