@@ -54,7 +54,7 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=119">
+    <link rel="stylesheet" href="css/vlcm.css?v=120">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1035,14 +1035,17 @@
 
                             <div id="rt-exam-content" class="hidden flex-1 flex flex-col">
                                 <div id="rt-battlefield" class="rt-battlefield"></div>
-                                <div class="flex justify-between items-center mb-3">
-                                    <span id="rt-question-progress" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 bg-orange-100 text-orange-700 rounded-full">Câu 1/5</span>
-                                    <span id="rt-question-timer" class="text-sm font-black text-custom-red font-mono">15s</span>
+                                <div class="rt-question-panel">
+                                    <div class="rt-question-top">
+                                        <span id="rt-question-progress" class="rt-progress-chip">⚔️ Câu 1/5</span>
+                                        <span id="rt-streak" class="rt-streak-chip hidden"></span>
+                                        <span id="rt-question-timer" class="rt-timer-badge">15s</span>
+                                    </div>
+                                    <div class="rt-timebar-track"><div id="rt-question-timebar" class="rt-timebar"></div></div>
+                                    <div id="rt-live-question-text" class="rt-question-text"></div>
+                                    <p id="rt-answer-status" class="rt-answer-status">Chọn một đáp án để pháo của bạn khai hỏa!</p>
+                                    <div id="rt-live-options" class="rt-options-grid"></div>
                                 </div>
-                                <div class="rt-timebar-track mb-4"><div id="rt-question-timebar" class="rt-timebar"></div></div>
-                                <div id="rt-live-question-text" class="text-lg font-bold text-navy mb-4 leading-relaxed"></div>
-                                <p id="rt-answer-status" class="text-sm font-bold mb-4" style="color:#94a3b8;">Chọn một đáp án để pháo của bạn khai hỏa!</p>
-                                <div id="rt-live-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-auto"></div>
                             </div>
                         </div>
 
@@ -2178,21 +2181,21 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=119"></script>
-    <script src="data/exams-questions.js?v=119"></script>
-    <script src="data/courses.js?v=119"></script>
-    <script src="data/library.js?v=119"></script>
-    <script src="js/core.js?v=119"></script>
-    <script src="js/auth.js?v=119"></script>
-    <script src="js/courses.js?v=119"></script>
-    <script src="js/home-community.js?v=119"></script>
-    <script src="js/settings-library.js?v=119"></script>
-    <script src="js/exam.js?v=119"></script>
-    <script src="js/history.js?v=119"></script>
-    <script src="js/realtime.js?v=119"></script>
-    <script src="js/gemini-countdown.js?v=119"></script>
-    <script src="js/mixed-combo.js?v=119"></script>
-    <script src="js/wallet.js?v=119"></script>
-    <script src="js/guard.js?v=119"></script>
+    <script src="data/exams-meta.js?v=120"></script>
+    <script src="data/exams-questions.js?v=120"></script>
+    <script src="data/courses.js?v=120"></script>
+    <script src="data/library.js?v=120"></script>
+    <script src="js/core.js?v=120"></script>
+    <script src="js/auth.js?v=120"></script>
+    <script src="js/courses.js?v=120"></script>
+    <script src="js/home-community.js?v=120"></script>
+    <script src="js/settings-library.js?v=120"></script>
+    <script src="js/exam.js?v=120"></script>
+    <script src="js/history.js?v=120"></script>
+    <script src="js/realtime.js?v=120"></script>
+    <script src="js/gemini-countdown.js?v=120"></script>
+    <script src="js/mixed-combo.js?v=120"></script>
+    <script src="js/wallet.js?v=120"></script>
+    <script src="js/guard.js?v=120"></script>
 </body>
 </html>
