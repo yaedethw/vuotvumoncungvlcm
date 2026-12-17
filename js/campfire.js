@@ -60,7 +60,10 @@
 
     function seatPos(i) {
         // 12 chỗ ngồi vòng quanh lửa, hàng sau cao hơn hàng trước
-        var angle = (i / SEATS) * Math.PI * 2 - Math.PI / 2;
+        // Rải chỗ ngồi quanh vòng để vài người đầu tiên không dồn một góc
+        var ORDER = [0, 6, 3, 9, 1, 7, 4, 10, 2, 8, 5, 11];
+        var slot = ORDER[i % SEATS];
+        var angle = (slot / SEATS) * Math.PI * 2 - Math.PI / 2;
         var rx = 42, ry = 30;
         return {
             left: 50 + Math.cos(angle) * rx,
@@ -130,17 +133,23 @@
     async function poll() {
         if (!state.open || document.hidden) return;
         try {
-            var fetchJson = window.vlcmFetchJsonCached || function (u) {
-                return fetch(u).then(function (r) { return r.json(); }).then(function (d) { return { data: d }; });
+            // Không dùng bộ nhớ đệm ETag cho lửa trại: truy vấn tin nhắn
+            // qua ETag có thể trả dữ liệu cũ khiến đầu kia không thấy tin mới.
+            var fetchJson = function (u) {
+                var sep = u.indexOf('?') === -1 ? '?' : '&';
+                return fetch(u + sep + '_=' + Date.now(), { cache: 'no-store' })
+                    .then(function (r) { return r.json(); })
+                    .then(function (d) { return { data: d }; });
             };
             var pres = await fetchJson(db('presence'));
             state.presence = (pres.data && !pres.data.error) ? pres.data : {};
             ensureSelfPresent();
             var msgs = await fetchJson(FIREBASE_DB_URL + '/campfire/messages.json?orderBy=%22ts%22&limitToLast=60');
-            var list = msgs.data ? Object.keys(msgs.data).map(function (k) { return Object.assign({ _id: k }, msgs.data[k]); }) : [];
+            var list = (msgs.data && !msgs.data.error) ? Object.keys(msgs.data).map(function (k) { return Object.assign({ _id: k }, msgs.data[k]); }) : [];
             list.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
-            var isNew = list.length && (!state.messages.length ||
-                list[list.length - 1].ts !== state.messages[state.messages.length - 1].ts);
+            var isNew = list.length !== state.messages.length ||
+                (list.length && state.messages.length &&
+                 list[list.length - 1]._id !== state.messages[state.messages.length - 1]._id);
             state.messages = list;
             list.slice(-8).forEach(function (m) {
                 if (m.key) state.bubbles[m.key] = { text: m.text, ts: m.ts };
