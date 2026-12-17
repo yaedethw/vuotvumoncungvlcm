@@ -63,6 +63,18 @@
                 ".write": "auth != null && ($key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth.token.email === 'trhuyvan270809@gmail.com')"
             }
         },
+        "campfire": {
+            ".read": "auth != null",
+            "presence": {
+                "$key": { ".write": "auth != null" }
+            },
+            "messages": {
+                "$id": {
+                    ".write": "!data.exists() && auth != null && newData.hasChildren(['name', 'text', 'ts']) && newData.child('text').isString() && newData.child('text').val().length <= 300"
+                }
+            },
+            "fire": { ".write": "auth != null" }
+        },
         "questionReports": {
             ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'",
             "$id": {

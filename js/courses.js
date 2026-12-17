@@ -744,8 +744,9 @@
                 backdrop.classList.add('hidden');
             }
 
-            const views = ['view-home', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-documents', 'view-settings', 'view-history'];
+            const views = ['view-home', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-campfire', 'view-documents', 'view-settings', 'view-history'];
             
+            if (viewName !== 'campfire' && typeof closeCampfire === 'function') closeCampfire();
             views.forEach(v => {
                 let el = document.getElementById(v);
                 if(el) { 
@@ -801,6 +802,11 @@
                 targetView.classList.add('flex');
                 document.getElementById('nav-realtime-exam').classList.add('active');
                 showRtLobbyInit();
+            } else if (viewName === 'campfire') {
+                targetView = document.getElementById('view-campfire');
+                targetView.classList.add('block');
+                document.getElementById('nav-campfire').classList.add('active');
+                if (typeof openCampfire === 'function') openCampfire();
             } else if (viewName === 'documents') {
                 targetView = document.getElementById('view-documents');
                 targetView.classList.add('block');
