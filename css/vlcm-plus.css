@@ -384,3 +384,14 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
 /* Ong bay qua mép panel không bị form trắng che mất nửa thân */
 #view-auth .vlcm-auth-hero { overflow: visible !important; z-index: 30; }
 #view-auth .auth-right { position: relative; z-index: 1; }
+
+/* Ô đồng ý điều khoản + xác minh Cloudflare ở form đăng ký */
+.vlcm-terms-row {
+    display: flex; align-items: flex-start; gap: 9px; margin: 2px 0 14px;
+    font-size: 13.5px; line-height: 1.55; color: #334155; cursor: pointer; text-align: left;
+}
+.vlcm-terms-row input { width: 17px; height: 17px; margin-top: 2px; accent-color: #2563eb; flex-shrink: 0; }
+.vlcm-terms-row a { color: #2563eb; font-weight: 700; text-decoration: none; }
+.vlcm-terms-row a:hover { text-decoration: underline; }
+.vlcm-turnstile { display: flex; justify-content: center; margin: 0 0 14px; }
+.vlcm-turnstile:empty { display: none; }

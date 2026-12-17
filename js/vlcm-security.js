@@ -291,3 +291,29 @@ const FIREBASE_WEB_API_KEY = 'AIzaSyDfJqNENDtEAq3ywPuG3QTScplZrqAiLSA';
         }
     };
 })();
+
+    /* ===== Cloudflare Turnstile (xác minh chống robot khi đăng ký) =====
+       Dán Site Key (khóa công khai) lấy từ Cloudflare vào đây để bật.
+       Secret Key tuyệt đối không dán vào web. */
+    var TURNSTILE_SITE_KEY = '0x4AAAAAAG0bvL2K1DnI7tBd';
+    var turnstileToken = '';
+    window.vlcmTurnstileEnabled = function () { return !!TURNSTILE_SITE_KEY; };
+    window.vlcmTurnstileToken = function () { return turnstileToken; };
+    function renderTurnstile() {
+        var box = document.getElementById('vlcm-turnstile');
+        if (!box || !TURNSTILE_SITE_KEY || !window.turnstile) return;
+        window.turnstile.render(box, {
+            sitekey: TURNSTILE_SITE_KEY,
+            theme: 'light',
+            callback: function (token) { turnstileToken = token; },
+            'expired-callback': function () { turnstileToken = ''; },
+            'error-callback': function () { turnstileToken = ''; }
+        });
+    }
+    if (TURNSTILE_SITE_KEY) {
+        var tsScript = document.createElement('script');
+        tsScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        tsScript.async = true;
+        tsScript.onload = renderTurnstile;
+        document.head.appendChild(tsScript);
+    }

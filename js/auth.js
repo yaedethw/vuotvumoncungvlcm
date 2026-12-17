@@ -231,6 +231,16 @@
         
         async function performRegister(event) {
             event.preventDefault();
+            const termsBox = document.getElementById('reg-terms');
+            if (termsBox && !termsBox.checked) {
+                showToast('Bạn cần đồng ý với Điều khoản dịch vụ của VLCM trước khi đăng ký.', 'error');
+                return;
+            }
+            if (window.vlcmTurnstileEnabled && window.vlcmTurnstileEnabled() &&
+                !(window.vlcmTurnstileToken && window.vlcmTurnstileToken())) {
+                showToast('Bạn chờ ô xác minh chống robot chạy xong rồi bấm Đăng ký nhé.', 'error');
+                return;
+            }
             setAuthLoading('btn-register-submit', true, 'Đang đăng ký...', 'Đăng ký');
             const email = document.getElementById('reg-email').value.trim();
             const safeKey = email.replace(/[.#$\[\]]/g, '_');
