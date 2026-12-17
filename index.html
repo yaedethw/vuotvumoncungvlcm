@@ -54,10 +54,10 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=146">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=146">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=146">
-    <link rel="stylesheet" href="css/campfire.css?v=146">
+    <link rel="stylesheet" href="css/vlcm.css?v=148">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=148">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=148">
+    <link rel="stylesheet" href="css/campfire.css?v=148">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -516,11 +516,8 @@
                         </div>
                     </div>
 
-                    <a href="javascript:void(0)" onclick="switchView('realtime-exam')" id="nav-realtime-exam" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
-                        <i class="fa-solid fa-bolt w-5 text-center text-orange-400"></i> Phòng Thực Chiến
-                    </a>
                     <a href="javascript:void(0)" onclick="switchView('campfire')" id="nav-campfire" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-1">
-                        <i class="fa-solid fa-fire w-5 text-center text-red-500"></i> Lửa Trại Tâm Sự
+                        <i class="fa-solid fa-fire w-5 text-center text-red-500"></i> Lửa Trại &amp; Thực Chiến
                     </a>
                     <a href="javascript:void(0)" onclick="switchView('documents')" id="nav-documents" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
                         <i class="fa-solid fa-folder-open w-5 text-center text-gray-400"></i> Tài liệu học tập
@@ -1056,6 +1053,10 @@
                     <div class="mb-5">
                         <h2 class="text-2xl font-black text-navy">🔥 Lửa Trại Tâm Sự</h2>
                         <p class="text-sm text-gray-500 mt-1">Học mệt rồi thì ghé lửa trại ngồi nghỉ, trò chuyện và tâm sự cùng bạn bè. <span id="cf-count" class="font-bold text-orange-600"></span></p>
+                        <div class="flex gap-2 mt-4">
+                            <button class="px-5 py-2.5 rounded-full font-black text-sm text-white shadow" style="background:linear-gradient(135deg,#f59e0b,#dc2626)">🔥 Lửa Trại Tâm Sự</button>
+                            <button onclick="switchView('realtime-exam')" class="px-5 py-2.5 rounded-full font-black text-sm bg-white text-navy border-2 border-orange-300 hover:border-orange-500 transition">⚡ Phòng Thực Chiến</button>
+                        </div>
                     </div>
                     <div class="cf-wrap">
                         <div class="cf-scene">
@@ -2263,26 +2264,26 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=146"></script>
+    <script src="data/exams-meta.js?v=148"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=146"></script>
-    <script src="data/courses.js?v=146"></script>
-    <script src="data/library.js?v=146"></script>
-    <script src="js/core.js?v=146"></script>
-    <script src="js/vlcm-security.js?v=146"></script>
-    <script src="js/auth.js?v=146"></script>
-    <script src="js/courses.js?v=146"></script>
-    <script src="js/home-community.js?v=146"></script>
-    <script src="js/settings-library.js?v=146"></script>
-    <script src="js/exam.js?v=146"></script>
-    <script src="js/history.js?v=146"></script>
-    <script src="js/realtime.js?v=146"></script>
-    <script src="js/gemini-countdown.js?v=146"></script>
-    <script src="js/mixed-combo.js?v=146"></script>
-    <script src="js/wallet.js?v=146"></script>
-    <script src="js/guard.js?v=146"></script>
-    <script src="js/vlcm-plus.js?v=146"></script>
-    <script src="js/graph-plotter.js?v=146"></script>
-    <script src="js/campfire.js?v=146"></script>
+    <script src="js/exam-data-loader.js?v=148"></script>
+    <script src="data/courses.js?v=148"></script>
+    <script src="data/library.js?v=148"></script>
+    <script src="js/core.js?v=148"></script>
+    <script src="js/vlcm-security.js?v=148"></script>
+    <script src="js/auth.js?v=148"></script>
+    <script src="js/courses.js?v=148"></script>
+    <script src="js/home-community.js?v=148"></script>
+    <script src="js/settings-library.js?v=148"></script>
+    <script src="js/exam.js?v=148"></script>
+    <script src="js/history.js?v=148"></script>
+    <script src="js/realtime.js?v=148"></script>
+    <script src="js/gemini-countdown.js?v=148"></script>
+    <script src="js/mixed-combo.js?v=148"></script>
+    <script src="js/wallet.js?v=148"></script>
+    <script src="js/guard.js?v=148"></script>
+    <script src="js/vlcm-plus.js?v=148"></script>
+    <script src="js/graph-plotter.js?v=148"></script>
+    <script src="js/campfire.js?v=148"></script>
 </body>
 </html>

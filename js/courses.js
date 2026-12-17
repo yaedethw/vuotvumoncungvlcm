@@ -800,7 +800,7 @@
             } else if (viewName === 'realtime-exam') {
                 targetView = document.getElementById('view-realtime-exam');
                 targetView.classList.add('flex');
-                document.getElementById('nav-realtime-exam').classList.add('active');
+                document.getElementById('nav-campfire').classList.add('active');
                 showRtLobbyInit();
             } else if (viewName === 'campfire') {
                 targetView = document.getElementById('view-campfire');

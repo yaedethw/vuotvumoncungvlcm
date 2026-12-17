@@ -134,7 +134,8 @@
                 return fetch(u).then(function (r) { return r.json(); }).then(function (d) { return { data: d }; });
             };
             var pres = await fetchJson(db('presence'));
-            state.presence = pres.data || {};
+            state.presence = (pres.data && !pres.data.error) ? pres.data : {};
+            ensureSelfPresent();
             var msgs = await fetchJson(FIREBASE_DB_URL + '/campfire/messages.json?orderBy=%22ts%22&limitToLast=60');
             var list = msgs.data ? Object.keys(msgs.data).map(function (k) { return Object.assign({ _id: k }, msgs.data[k]); }) : [];
             list.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
@@ -176,6 +177,15 @@
         return Math.floor(Math.random() * SEATS);
     }
 
+    // Luôn hiện nhân vật của chính mình ngay cả khi Firebase chưa cho ghi
+    function ensureSelfPresent() {
+        if (!state.me) return;
+        state.presence[state.me] = {
+            name: myName(), color: state.color,
+            seat: state.seat >= 0 ? state.seat : 0, ts: Date.now()
+        };
+    }
+
     window.openCampfire = async function () {
         state.me = myKey();
         var savedColor = null;
@@ -190,10 +200,13 @@
         state.open = true;
         try {
             var res = await fetch(db('presence'));
-            state.presence = (await res.json()) || {};
+            var presData = await res.json();
+            state.presence = (presData && !presData.error) ? presData : {};
         } catch (e) { state.presence = {}; }
         var mine = state.presence[state.me];
         state.seat = mine && typeof mine.seat === 'number' ? mine.seat : pickSeat(state.presence);
+        ensureSelfPresent();
+        renderScene();
         await heartbeat();
         await poll();
         renderChat();
