@@ -14,6 +14,9 @@
     var LS_WRONG_MASTERED = 'vlcm_wrong_mastered';
     var LS_REVIEW_SCHEDULE = 'vlcm_review_schedule';
     var LS_REMINDER = 'vlcm_study_reminder';
+    // Mốc thời gian học sinh bấm "Xóa tất cả câu sai": câu sai trước mốc
+    // này (kể cả trong lịch sử làm bài) không hiện lại trong sổ nữa.
+    var LS_WRONG_CLEARED = 'vlcm_wrong_cleared_at';
     // Ôn lặp lại ngắt quãng: sai -> mai ôn lại, đúng thì giãn dần
     // 1 -> 3 -> 7 -> 14 -> 30 ngày, qua mốc 7 ngày coi như đã thuộc.
     var REVIEW_INTERVALS = [1, 3, 7, 14, 30];
@@ -178,8 +181,10 @@
     // Gộp câu sai từ: (a) làm đề mẫu khi chưa đăng nhập (lưu trên máy),
     // (b) lịch sử làm bài của tài khoản đang đăng nhập.
     function collectWrongAnswers() {
+        var clearedAt = Number(lsGet(LS_WRONG_CLEARED, 0)) || 0;
         var map = new Map();
         lsGet(LS_WRONG_LOCAL, []).slice().reverse().forEach(function (item) {
+            if (clearedAt && (item.at || 0) <= clearedAt) return;
             var q = getQuestions(item.examId).find(function (x) { return String(x.id) === String(item.qid); });
             if (!q) return;
             map.set(item.key, {
@@ -191,6 +196,7 @@
         var history = (user && Array.isArray(user.examHistory)) ? user.examHistory : [];
         history.slice().reverse().forEach(function (entry) {
             if (!entry || !entry.examId || !entry.savedAnswers) return;
+            if (clearedAt && (Number(entry.id) || 0) <= clearedAt) return;
             getQuestions(entry.examId).forEach(function (q) {
                 var answer = entry.savedAnswers[q.id];
                 if (!isAnswered(answer) || isCorrect(q, answer)) return;
@@ -540,7 +546,11 @@
                 '</div>';
             }).join('');
         }
-        body.innerHTML = '<div class="vlp-toolbar"><div class="vlp-chips">' + tabs + '</div></div>' + listHtml +
+        body.innerHTML = '<div class="vlp-toolbar"><div class="vlp-chips">' + tabs + '</div>' +
+            (all.length
+                ? '<button type="button" class="vlp-btn vlp-btn-danger" data-action="delete-all-wrong">🗑 Xóa tất cả câu sai</button>'
+                : '') +
+            '</div>' + listHtml +
             '<div id="vlp-question-reports"></div>';
         renderQuestionReportsForAdmin();
         typeset(body);
@@ -709,6 +719,33 @@
         } catch (e) {}
     }
 
+    // ---------- Hộp công cụ nổi: bấm tỏa ra Gia sư AI + Vẽ đồ thị ----------
+    window.toggleVlcmTools = function (event) {
+        if (event) event.stopPropagation();
+        var menu = document.getElementById('vlcm-tools-menu');
+        var icon = document.getElementById('vlcm-tools-fab-icon');
+        if (!menu) return;
+        var open = menu.classList.toggle('open');
+        menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (icon) icon.className = 'fa-solid ' + (open ? 'fa-xmark' : 'fa-toolbox') + ' sparkle-icon';
+    };
+    window.vlcmToolChoose = function (tool) {
+        var menu = document.getElementById('vlcm-tools-menu');
+        var icon = document.getElementById('vlcm-tools-fab-icon');
+        if (menu) { menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); }
+        if (icon) icon.className = 'fa-solid fa-toolbox sparkle-icon';
+        if (tool === 'ai' && typeof toggleGeminiChat === 'function') toggleGeminiChat();
+        if (tool === 'graph' && typeof openGraphPlotter === 'function') openGraphPlotter();
+    };
+    document.addEventListener('click', function (event) {
+        var menu = document.getElementById('vlcm-tools-menu');
+        if (!menu || !menu.classList.contains('open')) return;
+        if (menu.contains(event.target)) return;
+        var fab = document.getElementById('vlcm-tools-fab');
+        if (fab && fab.contains(event.target)) return;
+        window.vlcmToolChoose('');
+    });
+
     // ---------- 3. Gia sư AI: nhắc API key nhẹ nhàng ----------
     var aiNoticeDismissed = false;
     window.vlcmShowAiKeyNotice = function () {
@@ -792,6 +829,14 @@
         else if (action === 'toggle-mastered') {
             var key = target.getAttribute('data-key');
             setMastered(key, !masteredSet().has(key));
+            renderWrongNotebook();
+        }
+        else if (action === 'delete-all-wrong') {
+            if (!window.confirm('Xóa tất cả câu sai khỏi sổ?\n\nLịch sử làm bài và điểm số của bạn vẫn giữ nguyên, chỉ sổ câu sai được làm trống. Các câu sai từ nay về sau vẫn được gom lại như thường.')) return;
+            lsSet(LS_WRONG_CLEARED, Date.now());
+            lsSet(LS_WRONG_LOCAL, []);
+            lsSet(LS_WRONG_MASTERED, []);
+            lsSet(LS_REVIEW_SCHEDULE, {});
             renderWrongNotebook();
         }
         else if (action === 'delete-wrong') {

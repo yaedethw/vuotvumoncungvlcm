@@ -239,3 +239,32 @@ button.auth-stat-chip:hover { border-color: #2563eb; transform: translateY(-1px)
     #view-auth .auth-stat-chips { margin-top: 14px; }
     .vlp-guest-btn { margin-top: 14px; padding: 11px 16px; }
 }
+
+/* Hộp công cụ nổi: bấm nút hộp đồ nghề, tỏa ra Gia sư AI + Vẽ đồ thị */
+.vlcm-tools-menu {
+    position: fixed; bottom: 102px; right: 30px; z-index: 100;
+    display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+    opacity: 0; pointer-events: none; transform: translateY(14px) scale(.94);
+    transform-origin: bottom right;
+    transition: opacity .22s ease, transform .22s cubic-bezier(.4, 0, .2, 1);
+}
+.vlcm-tools-menu.open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+.vlcm-tools-item {
+    display: flex; align-items: center; gap: 10px; cursor: pointer;
+    background: #fff; color: #0f2145; border: 1px solid #dbeafe;
+    border-radius: 999px; padding: 8px 18px 8px 8px;
+    font: inherit; font-size: 14.5px; font-weight: 800;
+    box-shadow: 0 10px 26px rgba(30, 58, 138, .22);
+}
+.vlcm-tools-item:hover { background: #eff6ff; }
+.vlcm-tools-icon {
+    width: 40px; height: 40px; border-radius: 50%; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.vlcm-tools-icon-ai { background: linear-gradient(145deg, #38bdf8, #1d4ed8); }
+.vlcm-tools-icon-graph { background: linear-gradient(145deg, #34d399, #047857); }
+body.exam-in-progress .vlcm-tools-menu,
+body.rt-battle-active .vlcm-tools-menu { display: none !important; }
+@media (max-width: 640px) {
+    .vlcm-tools-menu { right: 18px; bottom: 92px; }
+}

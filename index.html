@@ -54,9 +54,9 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=129">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=129">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=129">
+    <link rel="stylesheet" href="css/vlcm.css?v=131">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=131">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=131">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -293,13 +293,6 @@
                         <p class="text-center text-sm text-gray-500 mt-6">Đã có tài khoản? <a href="javascript:void(0)" onclick="switchAuth('login')" class="font-bold" style="color: #1e3a8a;">Đăng nhập ngay</a></p>
                     </form>
 
-                    <button type="button" class="vlp-guest-btn" onclick="openGuestPreview('ALL')">
-                        <i class="fa-solid fa-eye mr-1.5"></i> Xem đề mẫu — không cần đăng nhập
-                    </button>
-                    <p class="vlp-guest-note">Làm thử vài câu đầu của mỗi đề TSA · HSA · THPT, chấm ngay tại chỗ.</p>
-                    <button type="button" class="vlp-guest-btn" onclick="openGraphPlotter()">
-                        <i class="fa-solid fa-chart-line mr-1.5"></i> Vẽ đồ thị hàm số — miễn phí
-                    </button>
                     <p class="vlp-guest-note"><a href="gioi-thieu" style="color:#1e3a8a;font-weight:700;">Giới thiệu VLCM, bảng giá gói học →</a> · <a href="dieu-khoan" style="color:#1e3a8a;font-weight:700;">Điều khoản &amp; hoàn tiền</a></p>
                     </div>
                 </div>
@@ -552,13 +545,6 @@
                     </a>
                     <a href="javascript:void(0)" onclick="switchView('history')" id="nav-history" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
                         <i class="fa-solid fa-clock-rotate-left w-5 text-center text-gray-400"></i> Lịch sử làm bài
-                    </a>
-                    <a href="javascript:void(0)" onclick="openWrongNotebook()" id="nav-wrong-notebook" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
-                        <i class="fa-solid fa-book-open w-5 text-center text-red-400"></i> Sổ câu sai
-                        <span id="wrong-notebook-badge" class="hidden ml-auto text-[10px] font-bold bg-red-500 text-white px-2 py-0.5 rounded-full"></span>
-                    </a>
-                    <a href="javascript:void(0)" onclick="openGraphPlotter()" id="nav-graph" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
-                        <i class="fa-solid fa-chart-line w-5 text-center text-blue-500"></i> Vẽ đồ thị hàm số
                     </a>
                     <a href="javascript:void(0)" onclick="openMoneyHub('shop')" id="nav-money" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
                         <i class="fa-solid fa-wallet w-5 text-center text-emerald-500"></i> Ví &amp; Khóa học
@@ -1150,6 +1136,16 @@
                         <h1 class="text-2xl font-extrabold text-navy">Đánh giá lực học &amp; Lịch sử làm bài</h1>
                         <p class="text-gray-500 mt-1">Bấm vào một trong hai phần bên dưới: xem biểu đồ tiến bộ và chuyên đề cần cải thiện, hoặc xem lại từng bài đã làm.</p>
                     </div>
+                    <button type="button" onclick="openWrongNotebook()" class="w-full text-left mb-6 bg-white rounded-2xl shadow-sm border border-red-100 hover:border-red-300 hover:shadow transition p-5 flex items-center gap-4">
+                        <span class="w-12 h-12 shrink-0 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center text-xl"><i class="fa-solid fa-book-open"></i></span>
+                        <span class="flex-1 min-w-0">
+                            <span class="block font-extrabold text-navy text-lg">Sổ câu sai
+                                <span id="wrong-notebook-badge" class="hidden align-middle ml-1 text-[11px] font-bold bg-red-500 text-white px-2 py-0.5 rounded-full"></span>
+                            </span>
+                            <span class="block text-sm text-gray-500 mt-0.5">Các câu bạn làm sai được gom vào đây để ôn lại theo lịch 1 → 3 → 7 ngày đến khi thuộc hẳn.</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-gray-300"></i>
+                    </button>
                     <div id="exam-history-container">
                         <div class="text-center text-gray-400 font-medium py-10 mt-10">Đang tải dữ liệu...</div>
                     </div>
@@ -2017,8 +2013,18 @@
     </div>
 
     <!-- ================= TRỢ LÝ GEMINI ================= -->
-    <div class="gemini-fab" onclick="toggleGeminiChat()" title="Mở Trợ lý AI Gemini">
-        <i class="fa-solid fa-wand-magic-sparkles sparkle-icon"></i>
+    <div id="vlcm-tools-menu" class="vlcm-tools-menu" aria-hidden="true">
+        <button type="button" class="vlcm-tools-item" onclick="vlcmToolChoose('ai')">
+            <span class="vlcm-tools-icon vlcm-tools-icon-ai"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <span>Gia sư AI</span>
+        </button>
+        <button type="button" class="vlcm-tools-item" onclick="vlcmToolChoose('graph')">
+            <span class="vlcm-tools-icon vlcm-tools-icon-graph"><i class="fa-solid fa-chart-line"></i></span>
+            <span>Vẽ đồ thị hàm số</span>
+        </button>
+    </div>
+    <div class="gemini-fab" id="vlcm-tools-fab" onclick="toggleVlcmTools(event)" title="Công cụ học tập: Gia sư AI và Vẽ đồ thị" role="button" aria-label="Mở công cụ học tập">
+        <i class="fa-solid fa-toolbox sparkle-icon" id="vlcm-tools-fab-icon"></i>
     </div>
 
     <div id="gemini-chat-panel" class="gemini-chat-panel border border-blue-100" onpaste="handleGeminiPaste(event)" ondragover="event.preventDefault()" ondrop="handleGeminiDrop(event)">
@@ -2224,25 +2230,25 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=129"></script>
+    <script src="data/exams-meta.js?v=131"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=129"></script>
-    <script src="data/courses.js?v=129"></script>
-    <script src="data/library.js?v=129"></script>
-    <script src="js/core.js?v=129"></script>
-    <script src="js/vlcm-security.js?v=129"></script>
-    <script src="js/auth.js?v=129"></script>
-    <script src="js/courses.js?v=129"></script>
-    <script src="js/home-community.js?v=129"></script>
-    <script src="js/settings-library.js?v=129"></script>
-    <script src="js/exam.js?v=129"></script>
-    <script src="js/history.js?v=129"></script>
-    <script src="js/realtime.js?v=129"></script>
-    <script src="js/gemini-countdown.js?v=129"></script>
-    <script src="js/mixed-combo.js?v=129"></script>
-    <script src="js/wallet.js?v=129"></script>
-    <script src="js/guard.js?v=129"></script>
-    <script src="js/vlcm-plus.js?v=129"></script>
-    <script src="js/graph-plotter.js?v=129"></script>
+    <script src="js/exam-data-loader.js?v=131"></script>
+    <script src="data/courses.js?v=131"></script>
+    <script src="data/library.js?v=131"></script>
+    <script src="js/core.js?v=131"></script>
+    <script src="js/vlcm-security.js?v=131"></script>
+    <script src="js/auth.js?v=131"></script>
+    <script src="js/courses.js?v=131"></script>
+    <script src="js/home-community.js?v=131"></script>
+    <script src="js/settings-library.js?v=131"></script>
+    <script src="js/exam.js?v=131"></script>
+    <script src="js/history.js?v=131"></script>
+    <script src="js/realtime.js?v=131"></script>
+    <script src="js/gemini-countdown.js?v=131"></script>
+    <script src="js/mixed-combo.js?v=131"></script>
+    <script src="js/wallet.js?v=131"></script>
+    <script src="js/guard.js?v=131"></script>
+    <script src="js/vlcm-plus.js?v=131"></script>
+    <script src="js/graph-plotter.js?v=131"></script>
 </body>
 </html>
