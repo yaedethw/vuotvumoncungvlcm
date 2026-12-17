@@ -401,7 +401,10 @@
         } else {
             html += '<button type="button" class="vlp-btn" data-action="reveal">Hiện đáp án</button>';
         }
-        html += '<div class="vlp-feedback hidden" aria-live="polite"></div></article>';
+        html += '<div class="vlp-feedback hidden" aria-live="polite"></div>' +
+            '<button type="button" class="vlp-report-btn" onclick="vlcmReportQuestion(\'' +
+                esc(item.examId || state.examId || '') + '\', ' + esc(q.id) + ', ' + (item.index + 1) +
+                ')">⚑ Báo lỗi câu này</button></article>';
         return html;
     }
     async function renderPreviewExam(examId) {
@@ -518,7 +521,7 @@
                 var questions = getQuestions(item.examId);
                 var index = questions.findIndex(function (q) { return String(q.id) === String(item.question.id); });
                 return '<div class="vlp-wrong-item" data-key="' + esc(item.key) + '">' +
-                    renderQuestion({ q: item.question, index: index >= 0 ? index : i, examTitle: item.examTitle }, 'wrong') +
+                    renderQuestion({ q: item.question, index: index >= 0 ? index : i, examTitle: item.examTitle, examId: item.examId }, 'wrong') +
                     '<div class="vlp-wrong-meta">' +
                         '<span>Bạn đã chọn: <strong>' + esc(formatAnswer(item.yourAnswer)) + '</strong></span>' +
                         '<span>Đáp án đúng: <strong>' + esc(formatAnswer(item.question.correctAnswer)) + '</strong></span>' +
@@ -537,7 +540,9 @@
                 '</div>';
             }).join('');
         }
-        body.innerHTML = '<div class="vlp-toolbar"><div class="vlp-chips">' + tabs + '</div></div>' + listHtml;
+        body.innerHTML = '<div class="vlp-toolbar"><div class="vlp-chips">' + tabs + '</div></div>' + listHtml +
+            '<div id="vlp-question-reports"></div>';
+        renderQuestionReportsForAdmin();
         typeset(body);
         updateWrongBadge();
     }
@@ -591,6 +596,58 @@
             '<div class="vlp-streak-note">' + (days.has(today)
                 ? 'Hôm nay bạn đã học rồi, giữ lửa nhé! 🔥'
                 : 'Hôm nay chưa làm bài — làm 1 đề mẫu cũng tính chuỗi.') + '</div>';
+    }
+
+    // ---------- báo lỗi câu hỏi ----------
+    window.vlcmReportQuestion = async function (examId, questionId, questionNumber) {
+        var reason = window.prompt(
+            'Câu ' + questionNumber + ' có lỗi gì vậy bạn? (sai đáp án, thiếu lời giải, lỗi hiển thị...)',
+            '');
+        if (reason === null) return;
+        reason = String(reason || '').trim().slice(0, 500) || 'Học sinh báo câu này có lỗi (không ghi chi tiết).';
+        var email = (typeof currentSessionEmail !== 'undefined' && currentSessionEmail) || 'khach';
+        try {
+            if (typeof FIREBASE_DB_URL === 'undefined' || FIREBASE_DB_URL.includes('DAN_LINK')) throw new Error('no-db');
+            var res = await fetch(FIREBASE_DB_URL + '/questionReports.json', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    examId: String(examId || ''), questionId: questionId,
+                    questionNumber: questionNumber, reason: reason,
+                    email: email, createdAt: Date.now(), status: 'new'
+                })
+            });
+            if (!res.ok) throw new Error('report-' + res.status);
+            toast('Đã gửi báo lỗi cho cô. Cảm ơn bạn nhiều! 💙');
+        } catch (e) {
+            toast('Chưa gửi được báo lỗi, bạn kiểm tra mạng rồi thử lại nhé.', 'error');
+        }
+    };
+    async function renderQuestionReportsForAdmin() {
+        var host = document.getElementById('vlp-question-reports');
+        if (!host) return;
+        var email = String((typeof currentSessionEmail !== 'undefined' && currentSessionEmail) || '').toLowerCase();
+        if (email !== 'trhuyvan270809@gmail.com') { host.innerHTML = ''; return; }
+        try {
+            var result = await vlcmFetchJsonCached(FIREBASE_DB_URL + '/questionReports.json');
+            var reports = Object.entries(result.data || {})
+                .map(function (entry) { return Object.assign({ id: entry[0] }, entry[1]); })
+                .sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); })
+                .slice(0, 30);
+            if (!reports.length) {
+                host.innerHTML = '<div class="vlp-empty">Chưa có học sinh nào báo lỗi câu hỏi.</div>';
+                return;
+            }
+            host.innerHTML = '<h3 class="vlp-reports-title">⚑ Báo lỗi câu hỏi (' + reports.length + ' mới nhất)</h3>' +
+                reports.map(function (r) {
+                    return '<div class="vlp-report-item"><strong>' + esc(r.examId) + ' · Câu ' +
+                        esc(r.questionNumber || r.questionId) + '</strong> — ' + esc(r.reason) +
+                        '<br><small>' + esc(r.email || '') + ' · ' +
+                        new Date(r.createdAt || Date.now()).toLocaleString('vi-VN') + '</small></div>';
+                }).join('');
+        } catch (e) {
+            host.innerHTML = '<div class="vlp-empty">Chưa tải được danh sách báo lỗi.</div>';
+        }
     }
 
     // ---------- nhắc học mỗi ngày ----------
@@ -820,7 +877,7 @@
         renderStreakWeek();
         updateWrongBadge();
         maybeNotifyDueReviews(false);
-        if (window.location.hash === '#de-mau') {
+        if (window.location && window.location.hash === '#de-mau') {
             setTimeout(function () { window.openGuestPreview('ALL'); }, 350);
         }
         // Đăng nhập/đăng xuất không tải lại trang: theo dõi đổi tài khoản

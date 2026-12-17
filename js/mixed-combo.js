@@ -71,9 +71,10 @@
             return fetchAllUsers();
         }
         async function fetchAllUsers() {
-            const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
-            if (!res.ok) throw new Error('users fetch failed');
-            return (await res.json()) || {};
+            // ETag: danh sách học sinh không đổi thì không tải lại toàn bộ
+            // hồ sơ (nhánh nặng nhất của Database) mỗi lần tra cứu/cấp SBD.
+            const { data } = await vlcmFetchJsonCached(`${FIREBASE_DB_URL}/users.json`);
+            return data || {};
         }
         // Cấp SBD: ưu tiên bộ đếm /sbdCounter với ETag (chống trùng khi nhiều máy
         // đăng ký cùng lúc). Nếu Firebase chưa mở quyền cho nhánh đó thì quét

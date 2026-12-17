@@ -78,9 +78,7 @@
             if (!strip) return;
             if (Date.now() - homeAnnouncementLoadedAt < 60000 && strip.innerHTML) return;
             try {
-                const res = await fetch(`${FIREBASE_DB_URL}/communityPosts.json`);
-                if (!res.ok) throw new Error('announcement load failed');
-                const data = await res.json();
+                const { data } = await vlcmFetchJsonCached(`${FIREBASE_DB_URL}/communityPosts.json`);
                 const announcements = Object.values(data || {})
                     .filter(post => post && post.type === 'announcement')
                     .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -144,7 +142,7 @@
                 syncCommunityComposer();
                 loadCommunityPosts();
                 loadCommunityStories();
-                if (!communityRefreshTimer) communityRefreshTimer = setInterval(() => { if (homeTab === 'community') { loadCommunityPosts(true); loadCommunityStories(true); } }, 20000);
+                if (!communityRefreshTimer) communityRefreshTimer = setInterval(() => { if (homeTab === 'community' && !document.hidden) { loadCommunityPosts(true); loadCommunityStories(true); } }, 60000);
             }
         }
         function syncCommunityComposer() {
@@ -159,9 +157,8 @@
         async function loadCommunityPosts(silent) {
             const feed = document.getElementById('community-feed');
             try {
-                const res = await fetch(`${FIREBASE_DB_URL}/communityPosts.json`);
-                if (!res.ok) throw new Error('community load failed');
-                const data = await res.json();
+                const { data, changed } = await vlcmFetchJsonCached(`${FIREBASE_DB_URL}/communityPosts.json`);
+                if (!changed && communityPosts.length) return;
                 communityPosts = Object.entries(data || {}).map(([id, post]) => ({ id, ...post }))
                     .sort((a, b) => ((b.type === 'announcement') - (a.type === 'announcement')) || ((b.createdAt || 0) - (a.createdAt || 0)));
                 renderCommunity();
@@ -172,9 +169,8 @@
         }
         async function loadCommunityStories(silent) {
             try {
-                const res = await fetch(`${FIREBASE_DB_URL}/communityStories.json`);
-                if (!res.ok) throw new Error('stories load failed');
-                const data = await res.json();
+                const { data, changed } = await vlcmFetchJsonCached(`${FIREBASE_DB_URL}/communityStories.json`);
+                if (!changed && communityStories.length) { renderCommunityStories(); return; }
                 const now = Date.now();
                 const all = Object.entries(data || {}).map(([id, story]) => ({ id, ...story }));
                 // Story quá 12 giờ: ẩn ngay và dọn khỏi Firebase

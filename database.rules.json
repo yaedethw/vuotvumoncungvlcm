@@ -62,6 +62,13 @@
             "$key": {
                 ".write": "auth != null && ($key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth.token.email === 'trhuyvan270809@gmail.com')"
             }
+        },
+        "questionReports": {
+            ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'",
+            "$id": {
+                ".write": "!data.exists() && newData.hasChildren(['examId', 'questionId', 'reason', 'createdAt']) && newData.child('reason').isString() && newData.child('reason').val().length <= 500",
+                ".validate": "newData.hasChildren(['examId', 'questionId', 'reason', 'createdAt'])"
+            }
         }
     }
 }

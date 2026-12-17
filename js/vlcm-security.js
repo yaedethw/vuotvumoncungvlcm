@@ -132,6 +132,23 @@ const FIREBASE_WEB_API_KEY = 'AIzaSyDfJqNENDtEAq3ywPuG3QTScplZrqAiLSA';
         }
     };
 
+    // Tải JSON từ Realtime Database kèm ETag: lần sau dữ liệu chưa đổi
+    // thì máy chủ trả 304 và web dùng bản đã có, không tải lại toàn bộ.
+    // Trả { data, changed }.
+    var etagCache = {};
+    window.vlcmFetchJsonCached = async function (url) {
+        var cached = etagCache[url];
+        var headers = { 'X-Firebase-ETag': 'true' };
+        if (cached && cached.etag) headers['if-none-match'] = cached.etag;
+        var res = await fetch(url, { headers: headers });
+        if (res.status === 304 && cached) return { data: cached.data, changed: false };
+        if (!res.ok) throw new Error('fetch-' + res.status);
+        var data = await res.json();
+        var etag = res.headers.get('ETag');
+        if (etag) etagCache[url] = { etag: etag, data: data };
+        return { data: data, changed: true };
+    };
+
     // ---------- Firebase Authentication (giai đoạn 2) ----------
     window.vlcmFirebaseAuthEnabled = function () {
         return typeof FIREBASE_WEB_API_KEY === 'string' && FIREBASE_WEB_API_KEY.trim() !== '';

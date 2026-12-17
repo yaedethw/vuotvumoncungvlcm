@@ -216,3 +216,26 @@ button.auth-stat-chip:hover { border-color: #2563eb; transform: translateY(-1px)
 .vlp-reminder p { margin: 0 0 8px; }
 .vlp-reminder-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .vlp-reminder .vlp-btn { padding: 6px 12px; font-size: 13px; }
+
+/* Nút báo lỗi câu hỏi + danh sách báo lỗi cho cô giáo */
+.vlp-report-btn {
+    margin-top: 10px; background: none; border: none; cursor: pointer;
+    font-size: 12.5px; font-weight: 700; color: #94a3b8; padding: 2px 0;
+}
+.vlp-report-btn:hover { color: #dc2626; }
+.vlp-reports-title { margin: 22px 0 10px; font-size: 16px; font-weight: 900; color: #1e3a8a; }
+.vlp-report-item {
+    background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 8px; font-size: 14px;
+}
+.vlp-report-item small { color: #9a3412; }
+
+/* Thẻ đăng nhập gọn hơn trên màn hình thấp: nút đề mẫu hiện ngay,
+   không phải cuộn xuống mới thấy. */
+@media (max-height: 820px) {
+    #view-auth .auth-right { padding-top: 20px !important; padding-bottom: 20px !important; }
+    #view-auth .auth-input { padding-top: 10px !important; padding-bottom: 10px !important; }
+    #view-auth .auth-btn { padding-top: 12px !important; padding-bottom: 12px !important; }
+    #view-auth .auth-stat-chips { margin-top: 14px; }
+    .vlp-guest-btn { margin-top: 14px; padding: 11px 16px; }
+}

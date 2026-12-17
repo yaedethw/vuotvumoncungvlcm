@@ -1,10 +1,11 @@
 // Service Worker cho app VLCM: lưu sẵn vỏ app (trang chính, dữ liệu đề,
 // tài liệu PDF, icon) để mở nhanh và dùng được khi mạng chập chờn.
 // Chỉ cache file của chính web mình; Firebase, CDN... để mạng xử lý.
-const CACHE_NAME = 'vlcm-v127';
+const CACHE_NAME = 'vlcm-v128';
 const APP_SHELL = [
     'index.html',
     'gioi-thieu.html',
+    'dieu-khoan.html',
     'css/vlcm.css',
     'css/vlcm-plus.css',
     'data/exams-meta.js',

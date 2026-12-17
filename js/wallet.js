@@ -222,9 +222,7 @@
             if (kind === 'content') return copyVlcmWalletText(vlcmTopupDraft.content, 'nội dung chuyển khoản');
         }
         async function fetchVlcmTopupRequests() {
-            const res = await fetch(FIREBASE_DB_URL + '/topupRequests.json');
-            if (!res.ok) throw new Error('topup-list-' + res.status);
-            const data = await res.json();
+            const { data } = await vlcmFetchJsonCached(FIREBASE_DB_URL + '/topupRequests.json');
             if (!data || typeof data !== 'object') return [];
             return Object.entries(data)
                 .filter(([, item]) => item && typeof item === 'object')

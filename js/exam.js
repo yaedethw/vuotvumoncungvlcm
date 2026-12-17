@@ -345,9 +345,7 @@
             if (!(typeof isVlcmWalletAdmin === 'function' && isVlcmWalletAdmin())) { box.innerHTML = ''; return []; }
             box.innerHTML = '<div class="wallet-empty">Đang tải lịch sử mua...</div>';
             try {
-                const res = await fetch(FIREBASE_DB_URL + '/users.json');
-                if (!res.ok) throw new Error('users-' + res.status);
-                const users = await res.json();
+                const { data: users } = await vlcmFetchJsonCached(FIREBASE_DB_URL + '/users.json');
                 const purchases = [];
                 Object.values(users || {}).forEach(user => {
                     if (!user || !Array.isArray(user.walletHistory)) return;
@@ -1052,6 +1050,7 @@
                     questionHTML += `</div>`;
                 }
 
+                questionHTML += `<div class="mt-3"><button type="button" class="text-xs font-bold text-gray-400 hover:text-red-600" onclick="vlcmReportQuestion('${currentExamId}', ${q.id}, ${index + 1})">⚑ Báo lỗi câu này</button></div>`;
                 questionHTML += `</div></div>`;
                 container.innerHTML += questionHTML;
             });
@@ -2476,6 +2475,7 @@ function openSubmitModal() {
                     `;
                 }
 
+                questionHTML += `<div class="mt-3"><button type="button" class="text-xs font-bold text-gray-400 hover:text-red-600" onclick="vlcmReportQuestion('${currentExamId}', ${q.id}, ${index + 1})">⚑ Báo lỗi câu này</button></div>`;
                 questionHTML += `</div></div>`;
                 container.innerHTML += questionHTML;
                 
