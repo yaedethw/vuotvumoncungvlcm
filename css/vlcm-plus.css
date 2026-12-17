@@ -309,7 +309,7 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
 .vlcm-bee-wrap {
     position: absolute; right: -58px; top: 54px; width: 190px; height: 150px;
     z-index: 20; pointer-events: none;
-    animation: vlcmBeeFlight 7s ease-in-out infinite;
+    animation: vlcmBeeFlight 5.5s ease-in-out infinite;
 }
 .vlcm-bee-trail { position: absolute; left: -96px; bottom: -34px; width: 220px; opacity: .8; }
 .vlcm-bee {
@@ -329,9 +329,9 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
 }
 @keyframes vlcmBeeFlight {
     0%, 100% { transform: translate(0, 0); }
-    25%      { transform: translate(-34px, 26px); }
-    50%      { transform: translate(-8px, 58px); }
-    75%      { transform: translate(16px, 24px); }
+    25%      { transform: translate(-52px, 34px); }
+    50%      { transform: translate(-14px, 84px); }
+    75%      { transform: translate(24px, 34px); }
 }
 
 /* Form phải: nền trắng sạch, nút gradient xanh như mẫu */
@@ -352,7 +352,4 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
     .vlcm-bee { width: 104px; }
     .vlcm-bee-trail { display: none; }
     .vlcm-auth-stats { max-width: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .vlcm-bee-wrap, .vlcm-bee, .bee-wing { animation: none; }
 }
