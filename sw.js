@@ -1,7 +1,7 @@
 // Service Worker cho app VLCM: lưu sẵn vỏ app (trang chính, dữ liệu đề,
 // tài liệu PDF, icon) để mở nhanh và dùng được khi mạng chập chờn.
 // Chỉ cache file của chính web mình; Firebase, CDN... để mạng xử lý.
-const CACHE_NAME = 'vlcm-v126';
+const CACHE_NAME = 'vlcm-v127';
 const APP_SHELL = [
     'index.html',
     'gioi-thieu.html',
@@ -53,6 +53,22 @@ self.addEventListener('fetch', (event) => {
     if (event.request.method !== 'GET') return;
     const url = new URL(event.request.url);
     if (url.origin !== self.location.origin) return; // Firebase/CDN: để mạng xử lý
+    // Điều hướng sang trang mới (VD: gioi-thieu) ưu tiên lấy bản mới từ
+    // mạng, chỉ dùng cache khi mất mạng — tránh trình duyệt kẹt cache cũ
+    // rồi báo ERR_FAILED với trang chưa từng mở.
+    if (event.request.mode === 'navigate') {
+        event.respondWith(
+            fetch(event.request).then((res) => {
+                if (res && res.ok) {
+                    const copy = res.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                }
+                return res;
+            }).catch(() => caches.match(event.request)
+                .then((cached) => cached || caches.match('index.html')))
+        );
+        return;
+    }
     event.respondWith(
         caches.match(event.request).then((cached) => {
             const network = fetch(event.request).then((res) => {
