@@ -54,7 +54,8 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=122">
+    <link rel="stylesheet" href="css/vlcm.css?v=123">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=123">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -171,7 +172,7 @@
                     <span class="auth-float" style="left:11%;bottom:16%;font-size:22px;animation-delay:2s;">∫ dx</span>
                     <span class="auth-float" style="right:7%;bottom:24%;font-size:28px;animation-delay:0.6s;">H₂O</span>
                     <span class="auth-float" style="left:44%;top:5%;font-size:20px;animation-delay:1.7s;">★</span>
-                    <h1 id="auth-welcome-title" class="text-4xl md:text-5xl font-black tracking-wide" style="color: #1e3a8a;">CHÀO MỪNG QUAY LẠI</h1>
+                    <h1 id="auth-welcome-title" class="text-4xl md:text-5xl font-black tracking-wide" style="color: #1e3a8a;">CHÀO MỪNG ĐẾN VỚI VLCM</h1>
                     <p class="text-gray-600 mt-3 text-sm md:text-base">Hệ thống học tập và luyện thi trực tuyến<br>VLCM</p>
                     </svg>
                     <svg viewBox="0 0 440 280" class="w-full max-w-lg mt-6" fill="none" role="img" aria-label="Minh họa học tập VLCM: mũ tốt nghiệp và dụng cụ thí nghiệm">
@@ -231,9 +232,9 @@
                         <div class="flex items-center gap-3 text-sm font-semibold text-gray-700"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: #dbeafe;"><i class="fa-solid fa-users text-sm" style="color: #1e3a8a;"></i></span> Cộng đồng học viên VLCM</div>
                     </div>
                     <div class="auth-stat-chips">
-                        <span class="auth-stat-chip"><i class="fa-solid fa-brain"></i> TSA · HSA · THPT</span>
-                        <span class="auth-stat-chip"><i class="fa-solid fa-bolt"></i> Phòng Thực Chiến</span>
-                        <span class="auth-stat-chip"><i class="fa-solid fa-circle-play"></i> Story 12 giờ</span>
+                        <button type="button" class="auth-stat-chip" onclick="openGuestPreview('ALL')" title="Xem đề mẫu không cần đăng nhập"><i class="fa-solid fa-brain"></i> TSA · HSA · THPT · Xem đề mẫu</button>
+                        <button type="button" class="auth-stat-chip" onclick="showToast('Đăng nhập để vào Phòng Thực Chiến thi đấu trực tiếp nhé!')" title="Phòng Thực Chiến"><i class="fa-solid fa-bolt"></i> Phòng Thực Chiến</button>
+                        <button type="button" class="auth-stat-chip" onclick="showToast('Đăng nhập để xem Story 12 giờ của cộng đồng VLCM nhé!')" title="Story 12 giờ"><i class="fa-solid fa-circle-play"></i> Story 12 giờ</button>
                     </div>
                 </div>
                 <!-- PHẢI: FORM ĐĂNG NHẬP / ĐĂNG KÝ -->
@@ -248,13 +249,13 @@
                             Email hoặc mật khẩu không chính xác!
                         </div>
                         <div class="mb-4">
-                            <label class="block text-sm font-bold text-gray-800 mb-2">Tên tài khoản</label>
-                            <div class="auth-input-wrap"><i class="fa-regular fa-envelope"></i><input id="login-email" type="email" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="Email của bạn"></div>
+                            <label class="block text-sm font-bold text-gray-800 mb-2" for="login-email">Email</label>
+                            <div class="auth-input-wrap"><i class="fa-regular fa-envelope"></i><input id="login-email" type="email" autocomplete="email" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="Email của bạn"></div>
                         </div>
                         <div class="mb-3">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Mật khẩu</label>
                             <div class="relative">
-                                <div class="auth-input-wrap"><i class="fa-solid fa-lock"></i><input id="login-password" type="password" required class="auth-input w-full px-4 pr-11 py-3.5 rounded-lg text-base" placeholder="Mật khẩu của bạn" onkeyup="checkCapsLock(event, 'login-caps')"></div>
+                                <div class="auth-input-wrap"><i class="fa-solid fa-lock"></i><input id="login-password" type="password" autocomplete="current-password" required class="auth-input w-full px-4 pr-11 py-3.5 rounded-lg text-base" placeholder="Mật khẩu của bạn" onkeyup="checkCapsLock(event, 'login-caps')"></div>
                                 <p id="login-caps" class="auth-caps"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Bạn đang bật Caps Lock!</p>
                                 <button type="button" onclick="toggleAuthPassword('login-password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center" title="Hiện / ẩn mật khẩu"><i class="fa-regular fa-eye text-gray-400"></i></button>
                             </div>
@@ -275,12 +276,12 @@
                         </div>
                         <div class="mb-4">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Email</label>
-                            <div class="auth-input-wrap"><i class="fa-regular fa-envelope"></i><input id="reg-email" type="email" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="email@gmail.com"></div>
+                            <div class="auth-input-wrap"><i class="fa-regular fa-envelope"></i><input id="reg-email" type="email" autocomplete="email" required class="auth-input w-full px-4 py-3.5 rounded-lg text-base" placeholder="email@gmail.com"></div>
                         </div>
                         <div class="mb-5">
                             <label class="block text-sm font-bold text-gray-800 mb-2">Mật khẩu</label>
                             <div class="relative">
-                                <div class="auth-input-wrap"><i class="fa-solid fa-lock"></i><input id="reg-password" type="password" required class="auth-input w-full px-4 pr-11 py-3.5 rounded-lg text-base" placeholder="Tạo mật khẩu" onkeyup="checkCapsLock(event, 'reg-caps')" oninput="updatePasswordStrength(this.value)"></div>
+                                <div class="auth-input-wrap"><i class="fa-solid fa-lock"></i><input id="reg-password" type="password" autocomplete="new-password" required class="auth-input w-full px-4 pr-11 py-3.5 rounded-lg text-base" placeholder="Tạo mật khẩu" onkeyup="checkCapsLock(event, 'reg-caps')" oninput="updatePasswordStrength(this.value)"></div>
                                 <p id="reg-caps" class="auth-caps"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Bạn đang bật Caps Lock!</p>
                                 <div class="auth-strength"><div id="reg-strength-fill" class="auth-strength-fill"></div></div>
                                 <p id="reg-strength-text" class="text-xs font-bold text-gray-500 mt-2">Mật khẩu từ 6 ký tự, thêm số và chữ hoa sẽ mạnh hơn.</p>
@@ -290,6 +291,11 @@
                         <button id="btn-register-submit" type="submit" class="auth-btn w-full py-4 text-base text-white font-bold rounded-lg shadow-lg transition-all">Đăng ký</button>
                         <p class="text-center text-sm text-gray-500 mt-6">Đã có tài khoản? <a href="javascript:void(0)" onclick="switchAuth('login')" class="font-bold" style="color: #1e3a8a;">Đăng nhập ngay</a></p>
                     </form>
+
+                    <button type="button" class="vlp-guest-btn" onclick="openGuestPreview('ALL')">
+                        <i class="fa-solid fa-eye mr-1.5"></i> Xem đề mẫu — không cần đăng nhập
+                    </button>
+                    <p class="vlp-guest-note">Làm thử vài câu đầu của mỗi đề TSA · HSA · THPT, chấm ngay tại chỗ.</p>
                     </div>
                 </div>
             </div>
@@ -542,6 +548,10 @@
                     <a href="javascript:void(0)" onclick="switchView('history')" id="nav-history" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
                         <i class="fa-solid fa-clock-rotate-left w-5 text-center text-gray-400"></i> Lịch sử làm bài
                     </a>
+                    <a href="javascript:void(0)" onclick="openWrongNotebook()" id="nav-wrong-notebook" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
+                        <i class="fa-solid fa-book-open w-5 text-center text-red-400"></i> Sổ câu sai
+                        <span id="wrong-notebook-badge" class="hidden ml-auto text-[10px] font-bold bg-red-500 text-white px-2 py-0.5 rounded-full"></span>
+                    </a>
                     <a href="javascript:void(0)" onclick="openMoneyHub('shop')" id="nav-money" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
                         <i class="fa-solid fa-wallet w-5 text-center text-emerald-500"></i> Ví &amp; Khóa học
                         <span id="shop-status-badge" class="hidden ml-auto text-[10px] font-bold bg-amber-400 text-amber-900 px-2 py-0.5 rounded-full"></span>
@@ -549,7 +559,7 @@
                 </nav>
 
                 <!-- KHỐI CHUỖI HỌC TẬP (STREAK) -->
-                <div class="mt-4 mb-2 bg-gradient-to-br from-orange-50 to-red-50 border border-orange-100 rounded-xl p-4 flex items-center gap-3 shadow-sm relative group cursor-default">
+                <div class="mt-4 mb-2 bg-gradient-to-br from-orange-50 to-red-50 border border-orange-100 rounded-xl p-4 flex flex-wrap items-center gap-3 shadow-sm relative group cursor-default">
                     <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm text-orange-500 text-lg shrink-0">
                         <i class="fa-solid fa-fire-flame-curved" id="streak-icon"></i>
                     </div>
@@ -557,6 +567,7 @@
                         <div class="text-[10px] font-extrabold text-orange-800 uppercase tracking-widest">Chuỗi học tập</div>
                         <div class="text-lg font-black text-orange-600 leading-none mt-1"><span id="streak-days-count">0</span> ngày</div>
                     </div>
+                    <div id="vlcm-streak-week" class="w-full"></div>
                     
                     <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-gray-800 text-white text-xs p-2.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none text-center z-50 shadow-lg">
                         Hoàn thành ít nhất 1 bài thi mỗi ngày để duy trì ngọn lửa! 🔥
@@ -2029,7 +2040,8 @@
 
         <!-- Khung nhập API Key (ẩn/hiện khi bấm biểu tượng chìa khóa) -->
         <div id="gemini-key-box" class="hidden p-3 bg-blue-50 border-b border-blue-100 text-xs shrink-0">
-            <div class="font-bold text-navy mb-1.5">Nhập Gemini API Key (lưu an toàn trên máy bạn):</div>
+            <div class="font-bold text-navy mb-1.5">Cài đặt nâng cao — Gemini API Key của riêng bạn:</div>
+            <div class="mb-1.5 text-[11px] text-gray-500">Key chỉ lưu trên máy này để gọi Gemini, VLCM không nhận được key của bạn. Xóa trắng rồi bấm Lưu là gỡ key khỏi máy.</div>
             <div class="flex gap-1.5">
                 <input id="gemini-api-key-input" type="password" placeholder="Dán key dạng AIzaSy..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-blue-200 bg-white focus:outline-none focus:border-blue-500 text-xs">
                 <button type="button" onclick="saveGeminiApiKey()" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition">Lưu</button>
@@ -2203,21 +2215,22 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=122"></script>
-    <script src="data/exams-questions.js?v=122"></script>
-    <script src="data/courses.js?v=122"></script>
-    <script src="data/library.js?v=122"></script>
-    <script src="js/core.js?v=122"></script>
-    <script src="js/auth.js?v=122"></script>
-    <script src="js/courses.js?v=122"></script>
-    <script src="js/home-community.js?v=122"></script>
-    <script src="js/settings-library.js?v=122"></script>
-    <script src="js/exam.js?v=122"></script>
-    <script src="js/history.js?v=122"></script>
-    <script src="js/realtime.js?v=122"></script>
-    <script src="js/gemini-countdown.js?v=122"></script>
-    <script src="js/mixed-combo.js?v=122"></script>
-    <script src="js/wallet.js?v=122"></script>
-    <script src="js/guard.js?v=122"></script>
+    <script src="data/exams-meta.js?v=123"></script>
+    <script src="data/exams-questions.js?v=123"></script>
+    <script src="data/courses.js?v=123"></script>
+    <script src="data/library.js?v=123"></script>
+    <script src="js/core.js?v=123"></script>
+    <script src="js/auth.js?v=123"></script>
+    <script src="js/courses.js?v=123"></script>
+    <script src="js/home-community.js?v=123"></script>
+    <script src="js/settings-library.js?v=123"></script>
+    <script src="js/exam.js?v=123"></script>
+    <script src="js/history.js?v=123"></script>
+    <script src="js/realtime.js?v=123"></script>
+    <script src="js/gemini-countdown.js?v=123"></script>
+    <script src="js/mixed-combo.js?v=123"></script>
+    <script src="js/wallet.js?v=123"></script>
+    <script src="js/guard.js?v=123"></script>
+    <script src="js/vlcm-plus.js?v=123"></script>
 </body>
 </html>
