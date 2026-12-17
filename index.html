@@ -54,9 +54,9 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=134">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=134">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=134">
+    <link rel="stylesheet" href="css/vlcm.css?v=135">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=135">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=135">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -166,77 +166,49 @@
         <div class="auth-watermark"></div>
         <div class="relative z-10 min-h-screen flex">
             <div class="w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden">
-                <!-- TRÁI: CHÀO MỪNG + MINH HỌA -->
-                <div class="auth-enter-left auth-left flex flex-col items-center justify-center text-center px-6 py-12 md:px-12 md:py-16">
+                <!-- TRÁI: GIỚI THIỆU + CHÚ ONG CHĂM CHỈ -->
+                <div class="auth-enter-left auth-left vlcm-auth-hero">
                     <span class="auth-float" style="left:7%;top:9%;font-size:30px;">π</span>
-                    <span class="auth-float" style="right:9%;top:14%;font-size:24px;animation-delay:1.2s;">√x</span>
-                    <span class="auth-float" style="left:11%;bottom:16%;font-size:22px;animation-delay:2s;">∫ dx</span>
-                    <span class="auth-float" style="right:7%;bottom:24%;font-size:28px;animation-delay:0.6s;">H₂O</span>
-                    <span class="auth-float" style="left:44%;top:5%;font-size:20px;animation-delay:1.7s;">★</span>
-                    <h1 id="auth-welcome-title" class="text-4xl md:text-5xl font-black tracking-wide" style="color: #1e3a8a;">CHÀO MỪNG ĐẾN VỚI VLCM</h1>
-                    <p class="text-gray-600 mt-3 text-sm md:text-base">Hệ thống học tập và luyện thi trực tuyến<br>VLCM</p>
-                    </svg>
-                    <svg viewBox="0 0 440 280" class="w-full max-w-lg mt-6" fill="none" role="img" aria-label="Minh họa học tập VLCM: mũ tốt nghiệp và dụng cụ thí nghiệm">
-                        <defs>
-                            <linearGradient id="authBlueGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#2563eb"/>
-                                <stop offset="100%" stop-color="#1e3a8a"/>
-                            </linearGradient>
-                        </defs>
-                        <ellipse cx="220" cy="256" rx="190" ry="13" fill="#dbeafe"/>
-                        <!-- sách + mũ tốt nghiệp -->
-                        <rect x="58" y="236" width="86" height="14" rx="3" fill="#93c5fd"/>
-                        <rect x="64" y="222" width="74" height="14" rx="3" fill="#2563eb"/>
-                        <polygon points="48,196 132,196 90,220" fill="#1e3a8a"/>
-                        <path d="M72 210 h36 v14 a18 10 0 0 1 -36 0 z" fill="#172554"/>
-                        <line x1="126" y1="198" x2="126" y2="224" stroke="#172554" stroke-width="2"/>
-                        <circle cx="126" cy="228" r="4" fill="#f59e0b"/>
-                        <!-- bình tam giác (dụng cụ thí nghiệm) -->
-                        <rect x="344" y="192" width="14" height="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-                        <polygon points="344,208 358,208 374,248 328,248" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
-                        <polygon points="336,232 366,232 370,246 332,246" fill="#60a5fa"/>
-                        <circle cx="350" cy="238" r="2.5" fill="#ffffff" opacity="0.7"/>
-                        <circle cx="356" cy="242" r="2" fill="#ffffff" opacity="0.7"/>
-                        <circle cx="344" cy="240" r="1.5" fill="#ffffff" opacity="0.7"/>
-                        <!-- giá ống nghiệm -->
-                        <rect x="384" y="206" width="52" height="5" rx="2" fill="#1e40af"/>
-                        <rect x="388" y="210" width="12" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-                        <rect x="404" y="210" width="12" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-                        <rect x="420" y="210" width="12" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-                        <rect x="389" y="228" width="10" height="14" rx="5" fill="#60a5fa"/>
-                        <rect x="405" y="228" width="10" height="14" rx="5" fill="#f59e0b"/>
-                        <rect x="421" y="228" width="10" height="14" rx="5" fill="#38bdf8"/>
-                        <!-- thước kẻ -->
-                        <g transform="rotate(-2 225 261)">
-                            <rect x="150" y="256" width="150" height="10" rx="2" fill="#f59e0b"/>
-                            <line x1="170" y1="256" x2="170" y2="262" stroke="#92400e" stroke-width="1.5"/>
-                            <line x1="190" y1="256" x2="190" y2="262" stroke="#92400e" stroke-width="1.5"/>
-                            <line x1="210" y1="256" x2="210" y2="262" stroke="#92400e" stroke-width="1.5"/>
-                            <line x1="230" y1="256" x2="230" y2="262" stroke="#92400e" stroke-width="1.5"/>
-                            <line x1="250" y1="256" x2="250" y2="262" stroke="#92400e" stroke-width="1.5"/>
-                            <line x1="270" y1="256" x2="270" y2="262" stroke="#92400e" stroke-width="1.5"/>
-                        </g>
-                        <!-- trang trí bay -->
-                        <rect x="120" y="52" width="12" height="12" rx="2" fill="#93c5fd" transform="rotate(15 126 58)"/>
-                        <rect x="330" y="52" width="12" height="12" rx="2" fill="#93c5fd" transform="rotate(-12 336 58)"/>
-                        <circle cx="140" cy="100" r="4" fill="#93c5fd"/>
-                        <circle cx="318" cy="110" r="4" fill="#93c5fd"/>
-                        <polyline points="30,80 40,70 50,80 60,70" stroke="#2563eb" stroke-width="2" fill="none"/>
-                        <polyline points="382,86 392,76 402,86 412,76" stroke="#2563eb" stroke-width="2" fill="none"/>
-                        <text x="30" y="220" font-family="Arial, sans-serif" font-size="20" font-weight="900" fill="#93c5fd">+</text>
-                        <text x="408" y="170" font-family="Arial, sans-serif" font-size="20" font-weight="900" fill="#93c5fd">×</text>
-                    </svg>
-                    <p class="text-sm text-gray-500 mt-6">Học tập &bull; Luyện thi TSA - HSA - THPT &bull; Thi đấu trực tiếp</p>
-                    <div class="mt-8 space-y-3 text-left w-full max-w-sm">
-                        <div class="flex items-center gap-3 text-sm font-semibold text-gray-700"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: #dbeafe;"><i class="fa-solid fa-check text-sm" style="color: #1e3a8a;"></i></span> Luyện thi TSA - HSA - THPT</div>
-                        <div class="flex items-center gap-3 text-sm font-semibold text-gray-700"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: #dbeafe;"><i class="fa-solid fa-bolt text-sm" style="color: #1e3a8a;"></i></span> Thi đấu trực tiếp cùng bạn bè</div>
-                        <div class="flex items-center gap-3 text-sm font-semibold text-gray-700"><span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: #dbeafe;"><i class="fa-solid fa-users text-sm" style="color: #1e3a8a;"></i></span> Cộng đồng học viên VLCM</div>
+                    <span class="auth-float" style="right:12%;top:16%;font-size:24px;animation-delay:1.2s;">√x</span>
+                    <span class="auth-float" style="left:11%;bottom:14%;font-size:22px;animation-delay:2s;">∫ dx</span>
+                    <span class="auth-float" style="right:8%;bottom:26%;font-size:28px;animation-delay:0.6s;">H₂O</span>
+                    <p class="vlcm-auth-eyebrow">NỀN TẢNG LUYỆN THI TSA · HSA · THPT</p>
+                    <h1 class="vlcm-auth-headline">Hãy vượt lên<br>chính mình</h1>
+                    <p id="auth-welcome-title" class="vlcm-auth-welcome">CHÀO MỪNG ĐẾN VỚI VLCM</p>
+                    <p class="vlcm-auth-sub">Hệ thống đề thi chuẩn, luyện tập thông minh và theo dõi tiến độ mỗi ngày với <strong>VLCM</strong> — chăm chỉ như chú ong, mỗi ngày tiến một chút.</p>
+                    <div class="vlcm-auth-stats">
+                        <div class="vlcm-auth-stat"><i class="fa-solid fa-file-lines"></i><strong>60+</strong><span>Đề thi thử TSA · HSA · THPT</span></div>
+                        <div class="vlcm-auth-stat"><i class="fa-solid fa-book-open"></i><strong>2.030+</strong><span>Câu hỏi có đáp án và lời giải</span></div>
+                        <div class="vlcm-auth-stat"><i class="fa-solid fa-bolt"></i><strong>Thi đấu</strong><span>Phòng Thực Chiến trực tiếp cùng bạn bè</span></div>
                     </div>
-                    <div class="auth-stat-chips">
-                        <button type="button" class="auth-stat-chip" onclick="openGuestPreview('ALL')" title="Xem đề mẫu không cần đăng nhập"><i class="fa-solid fa-brain"></i> TSA · HSA · THPT · Xem đề mẫu</button>
-                        <button type="button" class="auth-stat-chip" onclick="showToast('Đăng nhập để vào Phòng Thực Chiến thi đấu trực tiếp nhé!')" title="Phòng Thực Chiến"><i class="fa-solid fa-bolt"></i> Phòng Thực Chiến</button>
-                        <button type="button" class="auth-stat-chip" onclick="showToast('Đăng nhập để xem Story 12 giờ của cộng đồng VLCM nhé!')" title="Story 12 giờ"><i class="fa-solid fa-circle-play"></i> Story 12 giờ</button>
-                    </div>
+
+                        <!-- Chú ong chăm chỉ bay được: cánh vỗ, thân nhún, bay vòng quanh -->
+                        <div class="vlcm-bee-wrap" aria-hidden="true">
+                            <svg class="vlcm-bee-trail" viewBox="0 0 220 120" fill="none">
+                                <path d="M6 96 C 60 20, 130 118, 214 34" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 12"/>
+                            </svg>
+                            <svg class="vlcm-bee" viewBox="0 0 140 120" role="img" aria-label="Chú ong chăm chỉ VLCM">
+                                <ellipse class="bee-wing bee-wing-back" cx="58" cy="30" rx="26" ry="13" fill="rgba(219,234,254,.85)" stroke="#bfdbfe" stroke-width="2"/>
+                                <ellipse class="bee-wing bee-wing-front" cx="82" cy="26" rx="28" ry="14" fill="rgba(255,255,255,.92)" stroke="#bfdbfe" stroke-width="2"/>
+                                <path d="M38 78 q-16 4 -20 14 q12 2 22 -6z" fill="#1f2937"/>
+                                <ellipse cx="72" cy="72" rx="42" ry="34" fill="#fbbf24"/>
+                                <path d="M52 44 q-8 28 0 56 l14 0 q-8 -28 0 -56z" fill="#1f2937"/>
+                                <path d="M82 40 q-7 32 0 64 l13 -2 q-6 -30 0 -60z" fill="#1f2937"/>
+                                <circle cx="104" cy="58" r="24" fill="#fcd34d"/>
+                                <path d="M96 36 q-4 -14 -14 -18" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                <path d="M112 36 q2 -15 12 -20" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                <circle cx="80" cy="17" r="6" fill="#1f2937"/>
+                                <circle cx="126" cy="14" r="6" fill="#1f2937"/>
+                                <circle cx="112" cy="54" r="4.5" fill="#1f2937"/>
+                                <circle cx="113.5" cy="52.5" r="1.6" fill="#ffffff"/>
+                                <path d="M104 68 q8 7 17 2" stroke="#92400e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                                <circle cx="96" cy="66" r="6" fill="#fda4af" opacity=".75"/>
+                                <path d="M66 104 q-4 9 -12 11" stroke="#1f2937" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                <path d="M92 105 q1 9 -5 14" stroke="#1f2937" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                <rect x="86" y="78" width="30" height="22" rx="3" fill="#2563eb" transform="rotate(-8 101 89)"/>
+                                <rect x="89" y="81" width="24" height="4" rx="2" fill="#dbeafe" transform="rotate(-8 101 89)"/>
+                            </svg>
+                        </div>
                 </div>
                 <!-- PHẢI: FORM ĐĂNG NHẬP / ĐĂNG KÝ -->
                 <div class="auth-enter-right auth-right px-6 py-12 md:px-14 md:py-16 flex flex-col justify-center md:border-l md:border-blue-100">
@@ -2230,25 +2202,25 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=134"></script>
+    <script src="data/exams-meta.js?v=135"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=134"></script>
-    <script src="data/courses.js?v=134"></script>
-    <script src="data/library.js?v=134"></script>
-    <script src="js/core.js?v=134"></script>
-    <script src="js/vlcm-security.js?v=134"></script>
-    <script src="js/auth.js?v=134"></script>
-    <script src="js/courses.js?v=134"></script>
-    <script src="js/home-community.js?v=134"></script>
-    <script src="js/settings-library.js?v=134"></script>
-    <script src="js/exam.js?v=134"></script>
-    <script src="js/history.js?v=134"></script>
-    <script src="js/realtime.js?v=134"></script>
-    <script src="js/gemini-countdown.js?v=134"></script>
-    <script src="js/mixed-combo.js?v=134"></script>
-    <script src="js/wallet.js?v=134"></script>
-    <script src="js/guard.js?v=134"></script>
-    <script src="js/vlcm-plus.js?v=134"></script>
-    <script src="js/graph-plotter.js?v=134"></script>
+    <script src="js/exam-data-loader.js?v=135"></script>
+    <script src="data/courses.js?v=135"></script>
+    <script src="data/library.js?v=135"></script>
+    <script src="js/core.js?v=135"></script>
+    <script src="js/vlcm-security.js?v=135"></script>
+    <script src="js/auth.js?v=135"></script>
+    <script src="js/courses.js?v=135"></script>
+    <script src="js/home-community.js?v=135"></script>
+    <script src="js/settings-library.js?v=135"></script>
+    <script src="js/exam.js?v=135"></script>
+    <script src="js/history.js?v=135"></script>
+    <script src="js/realtime.js?v=135"></script>
+    <script src="js/gemini-countdown.js?v=135"></script>
+    <script src="js/mixed-combo.js?v=135"></script>
+    <script src="js/wallet.js?v=135"></script>
+    <script src="js/guard.js?v=135"></script>
+    <script src="js/vlcm-plus.js?v=135"></script>
+    <script src="js/graph-plotter.js?v=135"></script>
 </body>
 </html>

@@ -268,3 +268,91 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
 @media (max-width: 640px) {
     .vlcm-tools-menu { right: 18px; bottom: 92px; }
 }
+
+/* ===== Màn đăng nhập: panel xanh + chú ong chăm chỉ bay ===== */
+#view-auth { background: #ffffff !important; }
+#view-auth .auth-watermark { display: none; }
+#view-auth .vlcm-auth-hero {
+    position: relative; overflow: visible; text-align: left;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 56px clamp(28px, 5vw, 72px);
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 88% 8%, rgba(125, 211, 252, .55), transparent 42%),
+        radial-gradient(circle at 6% 96%, rgba(37, 99, 235, .65), transparent 48%),
+        linear-gradient(150deg, #38bdf8 0%, #2563eb 46%, #1e3a8a 100%) !important;
+}
+#view-auth .vlcm-auth-hero .auth-float { color: rgba(255, 255, 255, .35); }
+.vlcm-auth-eyebrow {
+    font-size: 13px; font-weight: 900; letter-spacing: .18em;
+    color: #bfdbfe; margin: 0 0 18px;
+}
+.vlcm-auth-headline {
+    font-size: clamp(44px, 5.2vw, 72px); line-height: 1.08; font-weight: 900;
+    margin: 0; letter-spacing: -.01em; text-shadow: 0 6px 28px rgba(15, 23, 42, .28);
+}
+.vlcm-auth-welcome {
+    margin: 20px 0 0; font-size: 14px; font-weight: 900; letter-spacing: .14em; color: #fde68a;
+}
+.vlcm-auth-sub { margin: 12px 0 0; font-size: 16.5px; line-height: 1.65; color: #dbeafe; max-width: 480px; }
+.vlcm-auth-stats { margin-top: 34px; display: flex; flex-direction: column; gap: 12px; max-width: 430px; }
+.vlcm-auth-stat {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 16px; padding: 14px 18px; backdrop-filter: blur(4px);
+}
+.vlcm-auth-stat i { font-size: 19px; color: #fde68a; width: 24px; text-align: center; }
+.vlcm-auth-stat strong { font-size: 21px; font-weight: 900; white-space: nowrap; }
+.vlcm-auth-stat span { font-size: 13.5px; color: #dbeafe; line-height: 1.45; }
+
+/* Chú ong: bay vòng quanh mép panel, cánh vỗ liên tục */
+.vlcm-bee-wrap {
+    position: absolute; right: -58px; top: 54px; width: 190px; height: 150px;
+    z-index: 20; pointer-events: none;
+    animation: vlcmBeeFlight 7s ease-in-out infinite;
+}
+.vlcm-bee-trail { position: absolute; left: -96px; bottom: -34px; width: 220px; opacity: .8; }
+.vlcm-bee {
+    position: absolute; right: 0; top: 0; width: 150px;
+    filter: drop-shadow(0 14px 18px rgba(15, 23, 42, .30));
+    animation: vlcmBeeBob 1.6s ease-in-out infinite;
+}
+.bee-wing { transform-origin: 70px 40px; animation: vlcmBeeWing .16s ease-in-out infinite alternate; }
+.bee-wing-back { animation-delay: .08s; }
+@keyframes vlcmBeeWing {
+    from { transform: rotate(-14deg) scaleY(.72); }
+    to   { transform: rotate(16deg) scaleY(1.08); }
+}
+@keyframes vlcmBeeBob {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-13px) rotate(4deg); }
+}
+@keyframes vlcmBeeFlight {
+    0%, 100% { transform: translate(0, 0); }
+    25%      { transform: translate(-34px, 26px); }
+    50%      { transform: translate(-8px, 58px); }
+    75%      { transform: translate(16px, 24px); }
+}
+
+/* Form phải: nền trắng sạch, nút gradient xanh như mẫu */
+#view-auth .auth-right { background: #ffffff !important; border-left: none !important; }
+#view-auth #auth-form-panel { border: none; box-shadow: none; padding: 12px 8px; }
+#view-auth .auth-btn {
+    background: linear-gradient(90deg, #2563eb, #38bdf8) !important;
+    border-radius: 14px !important; box-shadow: 0 14px 30px rgba(37, 99, 235, .35);
+}
+#view-auth .auth-btn:hover { background: linear-gradient(90deg, #1d4ed8, #0ea5e9) !important; }
+#view-auth .auth-input { background: #ffffff; border: 1.5px solid #dbe3ef; border-radius: 12px; }
+#view-auth .auth-input:focus { border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, .14); }
+
+@media (max-width: 767px) {
+    #view-auth .vlcm-auth-hero { padding: 40px 24px 34px; overflow: hidden; }
+    .vlcm-auth-headline { font-size: 40px; }
+    .vlcm-bee-wrap { right: 2px; top: 18px; width: 130px; height: 110px; }
+    .vlcm-bee { width: 104px; }
+    .vlcm-bee-trail { display: none; }
+    .vlcm-auth-stats { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .vlcm-bee-wrap, .vlcm-bee, .bee-wing { animation: none; }
+}
