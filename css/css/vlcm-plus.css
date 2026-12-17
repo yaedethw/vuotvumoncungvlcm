@@ -1,0 +1,207 @@
+/* VLCM PLUS — xem đề mẫu, sổ câu sai, chuỗi học tập, nhắc API key AI.
+   Tiền tố vlp- để không đụng class cũ. Tông xanh #1e3a8a như web chính. */
+
+body.vlp-locked { overflow: hidden; }
+
+.vlp-overlay {
+    position: fixed; inset: 0; z-index: 110; /* trên nút Gia sư AI (100) */
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 20px 14px; overflow-y: auto;
+}
+.vlp-overlay.hidden { display: none; }
+.vlp-panel {
+    background: #f8fafc; width: 100%; max-width: 920px;
+    border-radius: 22px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    overflow: hidden; margin: auto 0;
+}
+.vlp-head {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 20px 22px 16px; color: #fff;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+}
+.vlp-head-text { flex: 1; min-width: 0; }
+.vlp-head h3 { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.25; }
+.vlp-head p { margin: 5px 0 0; font-size: 13px; line-height: 1.55; color: #dbeafe; }
+.vlp-close {
+    flex-shrink: 0; width: 36px; height: 36px; border-radius: 999px; border: 0;
+    background: rgba(255, 255, 255, 0.16); color: #fff; cursor: pointer; font-size: 15px;
+}
+.vlp-close:hover { background: rgba(255, 255, 255, 0.3); }
+.vlp-body { padding: 18px 22px 24px; max-height: calc(100vh - 190px); overflow-y: auto; }
+
+.vlp-toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    justify-content: space-between; margin-bottom: 16px;
+}
+.vlp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.vlp-chip {
+    border: 1.5px solid #bfdbfe; background: #fff; color: #1e3a8a;
+    font-weight: 800; font-size: 13px; padding: 8px 15px;
+    border-radius: 999px; cursor: pointer; transition: all 0.15s ease;
+}
+.vlp-chip:hover { border-color: #2563eb; }
+.vlp-chip.active { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
+.vlp-search {
+    flex: 1; min-width: 210px; max-width: 360px;
+    border: 1.5px solid #dbeafe; border-radius: 999px;
+    padding: 9px 16px; font-size: 13.5px; background: #fff; outline: none;
+}
+.vlp-search:focus { border-color: #2563eb; }
+
+.vlp-exam-grid {
+    display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+}
+.vlp-exam-card {
+    text-align: left; background: #fff; border: 1.5px solid #e2e8f0;
+    border-radius: 16px; padding: 15px 16px; cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px;
+    transition: all 0.15s ease; font-family: inherit;
+}
+.vlp-exam-card:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(30, 58, 138, 0.12); }
+.vlp-exam-top { display: flex; flex-wrap: wrap; gap: 6px; }
+.vlp-badge {
+    display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 900;
+    letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px;
+    background: #dbeafe; color: #1e3a8a;
+}
+.vlp-badge-tsa { background: #ede9fe; color: #5b21b6; }
+.vlp-badge-hsa { background: #d1fae5; color: #065f46; }
+.vlp-badge-thpt { background: #dbeafe; color: #1e40af; }
+.vlp-badge-vip { background: #fef3c7; color: #92400e; }
+.vlp-badge-free { background: #dcfce7; color: #166534; }
+.vlp-exam-title { font-size: 14.5px; font-weight: 800; color: #0f172a; line-height: 1.45; }
+.vlp-exam-meta { font-size: 12.5px; color: #64748b; font-weight: 600; }
+
+.vlp-back {
+    border: 0; background: none; color: #1e3a8a; font-weight: 800;
+    font-size: 13.5px; cursor: pointer; padding: 0 0 10px; font-family: inherit;
+}
+.vlp-score {
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    font-weight: 800; font-size: 13.5px; border-radius: 12px;
+    padding: 11px 15px; margin-bottom: 14px;
+}
+.vlp-question {
+    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px;
+    padding: 17px 18px; margin-bottom: 14px;
+}
+.vlp-question-head {
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #2563eb; margin-bottom: 8px;
+}
+.vlp-question-content { font-size: 15px; line-height: 1.65; color: #1e293b; overflow-wrap: anywhere; }
+.vlp-question-content img { max-width: 100%; height: auto; border-radius: 10px; }
+.vlp-propositions { margin: 10px 0 0; padding-left: 22px; line-height: 1.65; font-size: 14.5px; color: #334155; }
+.vlp-options { display: grid; gap: 9px; margin-top: 14px; }
+@media (min-width: 720px) { .vlp-options { grid-template-columns: 1fr 1fr; } }
+.vlp-option {
+    text-align: left; background: #f8fafc; border: 1.5px solid #e2e8f0;
+    border-radius: 12px; padding: 11px 14px; font-size: 14px; line-height: 1.55;
+    color: #1e293b; cursor: pointer; font-family: inherit; transition: all 0.13s ease;
+    overflow-wrap: anywhere;
+}
+.vlp-option:hover { border-color: #93c5fd; background: #eff6ff; }
+.vlp-option.selected { border-color: #2563eb; background: #dbeafe; font-weight: 700; }
+.vlp-option.correct { border-color: #16a34a; background: #dcfce7; font-weight: 800; }
+.vlp-option.wrong { border-color: #dc2626; background: #fee2e2; font-weight: 800; }
+.vlp-fill-row { display: flex; gap: 9px; margin-top: 14px; flex-wrap: wrap; }
+.vlp-fill-input {
+    flex: 1; min-width: 180px; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 10px 14px; font-size: 14.5px; outline: none; font-family: inherit;
+}
+.vlp-fill-input:focus { border-color: #2563eb; }
+.vlp-feedback {
+    margin-top: 14px; border-radius: 12px; padding: 12px 15px;
+    font-size: 14px; line-height: 1.6;
+}
+.vlp-feedback.hidden { display: none; }
+.vlp-feedback.is-correct { background: #f0fdf4; border: 1px solid #86efac; color: #14532d; }
+.vlp-feedback.is-wrong { background: #fef2f2; border: 1px solid #fca5a5; color: #7f1d1d; }
+.vlp-explanation { margin-top: 8px; font-size: 13.5px; line-height: 1.65; }
+
+.vlp-btn {
+    border: 1.5px solid #bfdbfe; background: #fff; color: #1e3a8a;
+    font-weight: 800; font-size: 13.5px; padding: 9px 17px;
+    border-radius: 999px; cursor: pointer; font-family: inherit;
+    transition: all 0.15s ease; margin-top: 12px;
+}
+.vlp-btn:hover { border-color: #2563eb; }
+.vlp-btn:disabled { opacity: 0.55; cursor: default; }
+.vlp-btn-primary { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
+.vlp-btn-primary:hover { background: #2563eb; }
+.vlp-btn-danger { border-color: #fecaca; color: #b91c1c; }
+.vlp-btn-danger:hover { border-color: #dc2626; }
+.vlp-cta {
+    text-align: center; background: #fff; border: 1.5px dashed #93c5fd;
+    border-radius: 16px; padding: 20px; margin-top: 4px;
+}
+.vlp-cta p { margin: 0; font-size: 14.5px; font-weight: 700; color: #1e3a8a; }
+.vlp-empty {
+    text-align: center; background: #fff; border: 1.5px dashed #cbd5e1;
+    border-radius: 16px; padding: 30px 22px; color: #475569;
+    font-size: 14.5px; line-height: 1.65;
+}
+.vlp-empty-actions { margin-top: 6px; }
+
+.vlp-wrong-item { margin-bottom: 16px; }
+.vlp-wrong-item .vlp-question { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.vlp-wrong-meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+    background: #fff7ed; border: 1.5px solid #e2e8f0; border-top: 0;
+    padding: 11px 18px; font-size: 13.5px; color: #7c2d12;
+}
+.vlp-wrong-actions {
+    display: flex; flex-wrap: wrap; gap: 9px;
+    background: #fff; border: 1.5px solid #e2e8f0; border-top: 0;
+    border-radius: 0 0 16px 16px; padding: 0 18px 15px;
+}
+.vlp-wrong-actions .vlp-btn { margin-top: 12px; }
+
+/* Chuỗi học tập theo tuần (trong thanh bên) */
+.vlp-week { display: flex; gap: 5px; margin-top: 11px; }
+.vlp-day {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 9.5px; font-weight: 800; color: #9a3412;
+}
+.vlp-day-dot {
+    width: 21px; height: 21px; border-radius: 999px;
+    border: 1.5px solid #fed7aa; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: #fff;
+}
+.vlp-day.done .vlp-day-dot { background: #ea580c; border-color: #ea580c; }
+.vlp-day.today .vlp-day-dot { box-shadow: 0 0 0 2.5px #fdba74; }
+.vlp-streak-note { margin-top: 8px; font-size: 11px; font-weight: 700; color: #9a3412; line-height: 1.45; }
+
+/* Nút xem đề mẫu trên màn hình đăng nhập */
+.vlp-guest-btn {
+    width: 100%; margin-top: 14px; padding: 13px 18px;
+    border: 2px dashed #93c5fd; border-radius: 12px; background: #eff6ff;
+    color: #1e3a8a; font-weight: 900; font-size: 14.5px; cursor: pointer;
+    font-family: inherit; transition: all 0.15s ease;
+}
+.vlp-guest-btn:hover { background: #dbeafe; border-color: #2563eb; }
+.vlp-guest-note { text-align: center; font-size: 12px; color: #64748b; margin-top: 8px; }
+button.auth-stat-chip { cursor: pointer; font-family: inherit; }
+button.auth-stat-chip:hover { border-color: #2563eb; transform: translateY(-1px); }
+
+/* Nhắc API key trong khung Gia sư AI */
+.vlp-ai-notice {
+    margin: 12px 14px 0; padding: 12px 14px; border-radius: 14px;
+    background: #fffbeb; border: 1px solid #fde68a; color: #78350f;
+    font-size: 12.5px; line-height: 1.6; flex-shrink: 0;
+}
+.vlp-ai-notice p { margin: 0; }
+.vlp-ai-notice-actions { display: flex; gap: 8px; }
+.vlp-ai-notice .vlp-btn { margin-top: 10px; padding: 7px 14px; font-size: 12.5px; }
+
+@media (max-width: 640px) {
+    .vlp-overlay { padding: 0; }
+    .vlp-panel { border-radius: 0; min-height: 100dvh; margin: 0; }
+    .vlp-body { max-height: none; padding: 15px 14px 22px; }
+    .vlp-head { padding: 16px; }
+    .vlp-search { max-width: none; }
+}
