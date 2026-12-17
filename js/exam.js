@@ -1897,12 +1897,22 @@ function openSubmitModal() {
                 const accuracy = result.total > 0 ? ((result.correct / result.total) * 100).toFixed(1) : 0;
 
                 // --- TĂNG CHUỖI HỌC TẬP ---
-                const todayStr = new Date().toISOString().split('T')[0]; 
+                // Tính theo ngày địa phương của học sinh (toISOString là giờ
+                // UTC, học lúc 0h-7h sáng ở Việt Nam sẽ bị lệch sang hôm trước).
+                // Chỉ nối chuỗi khi hôm qua cũng học; nghỉ cách ngày thì
+                // bắt đầu lại từ 1 thay vì cộng dồn vô hạn.
+                const nowLocal = new Date();
+                const pad2 = (n) => String(n).padStart(2, '0');
+                const todayStr = `${nowLocal.getFullYear()}-${pad2(nowLocal.getMonth() + 1)}-${pad2(nowLocal.getDate())}`;
                 if (currentUser.lastExamDate !== todayStr) {
-                    currentUser.streak = (currentUser.streak || 0) + 1;
+                    const yesterday = new Date(nowLocal.getFullYear(), nowLocal.getMonth(), nowLocal.getDate() - 1);
+                    const yesterdayStr = `${yesterday.getFullYear()}-${pad2(yesterday.getMonth() + 1)}-${pad2(yesterday.getDate())}`;
+                    currentUser.streak = currentUser.lastExamDate === yesterdayStr
+                        ? (currentUser.streak || 0) + 1
+                        : 1;
                     currentUser.lastExamDate = todayStr;
                     showToast(`🔥 Tuyệt vời! Bạn đã đạt chuỗi ${currentUser.streak} ngày!`);
-                    renderStreakUI(); 
+                    renderStreakUI();
                     }
 
                 // --- LƯU LỊCH SỬ LÀM BÀI ---

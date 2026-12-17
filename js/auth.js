@@ -20,7 +20,8 @@
                     formLogin.classList.replace('hidden', 'block');
                     formRegister.classList.replace('block', 'hidden');
                     if (title) title.textContent = 'ĐĂNG NHẬP';
-                    if (welcome) welcome.textContent = 'CHÀO MỪNG QUAY LẠI';
+                    if (welcome) welcome.textContent = localStorage.getItem('vlcm_remember_email')
+                        ? 'CHÀO MỪNG QUAY LẠI' : 'CHÀO MỪNG ĐẾN VỚI VLCM';
                 } else {
                     formRegister.classList.replace('hidden', 'block');
                     formLogin.classList.replace('block', 'hidden');

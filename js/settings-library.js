@@ -156,11 +156,13 @@
             today.setHours(0, 0, 0, 0); 
 
             if (currentUser.lastExamDate) {
-                const lastDate = new Date(currentUser.lastExamDate);
+                // lastExamDate dạng YYYY-MM-DD theo ngày địa phương: tách số
+                // rồi dựng ngày local, tránh new Date(chuỗi) hiểu theo UTC.
+                const parts = String(currentUser.lastExamDate).split('-').map(Number);
+                const lastDate = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
                 lastDate.setHours(0, 0, 0, 0);
-                
-                const diffTime = Math.abs(today - lastDate);
-                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                const diffDays = Math.round((today - lastDate) / (1000 * 60 * 60 * 24));
 
                 if (diffDays > 1 && currentUser.streak > 0) {
                     currentUser.streak = 0;

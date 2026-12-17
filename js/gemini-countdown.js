@@ -53,7 +53,9 @@
             const panel = document.getElementById('gemini-chat-panel');
             panel.classList.toggle('active');
             if (panel.classList.contains('active')) {
-                if (!getGeminiApiKey()) toggleGeminiKeyBox(true);
+                // Chưa có key thì chỉ nhắc nhẹ trong khung chat, để học sinh
+                // thấy các gợi ý hỏi bài trước thay vì bị chặn ngay khi mở.
+                if (!getGeminiApiKey() && typeof vlcmShowAiKeyNotice === 'function') vlcmShowAiKeyNotice();
                 document.getElementById('gemini-input').focus();
             }
         }
@@ -212,8 +214,9 @@
 
             const API_KEY = getGeminiApiKey();
             if (!API_KEY) {
-                toggleGeminiKeyBox(true);
-                showToast('Vui lòng nhập Gemini API Key trước!');
+                if (typeof vlcmShowAiKeyNotice === 'function') vlcmShowAiKeyNotice();
+                else toggleGeminiKeyBox(true);
+                showToast('Gia sư AI cần Gemini API key miễn phí của bạn để trả lời nhé!');
                 return;
             }
 
