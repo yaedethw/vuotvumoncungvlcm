@@ -380,3 +380,7 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
     .vlcm-auth-wave { width: 44px; }
     .vlcm-auth-wave-layer { width: 44px; background-size: 44px 160px; }
 }
+
+/* Ong bay qua mép panel không bị form trắng che mất nửa thân */
+#view-auth .vlcm-auth-hero { overflow: visible !important; z-index: 30; }
+#view-auth .auth-right { position: relative; z-index: 1; }
