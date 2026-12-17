@@ -820,6 +820,9 @@
         renderStreakWeek();
         updateWrongBadge();
         maybeNotifyDueReviews(false);
+        if (window.location.hash === '#de-mau') {
+            setTimeout(function () { window.openGuestPreview('ALL'); }, 350);
+        }
         // Đăng nhập/đăng xuất không tải lại trang: theo dõi đổi tài khoản
         // để vẽ lại chuỗi học + số câu sai của đúng người. Câu hỏi tải nền
         // xong cũng cập nhật lại số câu đến hạn.
