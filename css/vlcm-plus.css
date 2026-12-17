@@ -353,3 +353,30 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
     .vlcm-bee-trail { display: none; }
     .vlcm-auth-stats { max-width: none; }
 }
+
+/* Đường viền gợn sóng nước giữa panel xanh và form trắng */
+.vlcm-auth-wave {
+    position: absolute; top: 0; right: -2px; height: 100%; width: 74px;
+    overflow: hidden; pointer-events: none; z-index: 5;
+}
+.vlcm-auth-wave-layer {
+    position: absolute; top: -160px; right: 0; width: 74px; height: calc(100% + 320px);
+    background-repeat: repeat-y; background-size: 74px 160px;
+    animation: vlcmWaveFlow 5s linear infinite;
+}
+.vlcm-auth-wave-layer.wave-front {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='74' height='160' viewBox='0 0 74 160'%3E%3Cpath d='M74 0 L38 0 C 66 26, 10 54, 38 80 C 66 106, 10 134, 38 160 L74 160 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+}
+.vlcm-auth-wave-layer.wave-back {
+    right: 16px; opacity: .38;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='74' height='160' viewBox='0 0 74 160'%3E%3Cpath d='M74 0 L38 0 C 66 26, 10 54, 38 80 C 66 106, 10 134, 38 160 L74 160 Z' fill='%23bae6fd'/%3E%3C/svg%3E");
+    animation-duration: 8.5s; animation-direction: reverse;
+}
+@keyframes vlcmWaveFlow {
+    from { transform: translateY(0); }
+    to   { transform: translateY(160px); }
+}
+@media (max-width: 767px) {
+    .vlcm-auth-wave { width: 44px; }
+    .vlcm-auth-wave-layer { width: 44px; background-size: 44px 160px; }
+}
