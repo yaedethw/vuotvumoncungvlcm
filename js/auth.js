@@ -123,6 +123,25 @@
             const email = (isResend ? fpEmail : (emailInput.value || '').trim());
             const errId = isResend ? 'fp-error-2' : 'fp-error-1';
             if (!email || !email.includes('@')) { fpShowError(errId, 'Bạn nhập đúng email đã đăng ký nhé.'); return; }
+            // Đã bật Firebase Auth: Firebase tự gửi email đặt lại mật khẩu,
+            // không dùng mã EmailJS nữa để hai nơi không lệch mật khẩu.
+            if (typeof vlcmFirebaseAuthEnabled === 'function' && vlcmFirebaseAuthEnabled()) {
+                try {
+                    await vlcmAuthSendPasswordReset(email);
+                    fpEmail = email;
+                    document.getElementById('fp-step-1').classList.add('hidden');
+                    document.getElementById('fp-step-2').classList.add('hidden');
+                    document.getElementById('fp-step-3').classList.add('hidden');
+                    const doneStep = document.getElementById('fp-step-done');
+                    doneStep.classList.remove('hidden');
+                    const doneText = doneStep.querySelector('p');
+                    if (doneText) doneText.textContent = 'Đã gửi email đặt lại mật khẩu!';
+                    showToast('Bạn mở email ' + email + ' và bấm link trong đó để đặt mật khẩu mới nhé!');
+                } catch (e) {
+                    fpShowError(errId, 'Chưa gửi được email đặt lại mật khẩu, bạn kiểm tra lại email rồi thử lại nhé.');
+                }
+                return;
+            }
             if (!EMAILJS_CONFIGURED) {
                 fpShowError(errId, 'Chức năng gửi mã đang chờ cô cài đặt, bạn nhắn cho cô để được cấp lại mật khẩu nhé.');
                 return;
@@ -171,7 +190,9 @@
             if (np !== cp) { fpShowError('fp-error-3', 'Hai ô mật khẩu chưa giống nhau.'); return; }
             const user = await fpFindUser(fpEmail);
             if (!user) { fpShowError('fp-error-3', 'Không tìm thấy tài khoản, bạn thử lại từ đầu nhé.'); return; }
-            user.password = np;
+            const hashedReset = await vlcmHashPassword(np);
+            delete user.password;
+            Object.assign(user, hashedReset);
             const safeKey = fpSafeKey(fpEmail);
             const existingUsers = JSON.parse(localStorage.getItem('yaecute_users')) || {};
             const localBeforeReset = existingUsers[fpEmail] || {};
@@ -188,7 +209,7 @@
                     await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
                         method: 'PATCH',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ password: np })
+                        body: JSON.stringify(Object.assign({ password: null }, hashedReset))
                     });
                 } catch (e) { console.error('Lỗi lưu mật khẩu mới:', e); }
             }
@@ -241,12 +262,28 @@
                 return;
             }
 
+            const rawPassword = document.getElementById('reg-password').value;
+            if (typeof vlcmFirebaseAuthEnabled === 'function' && vlcmFirebaseAuthEnabled()) {
+                try {
+                    await vlcmAuthSignUp(email, rawPassword);
+                } catch (e) {
+                    setAuthLoading('btn-register-submit', false, '', 'Đăng ký');
+                    alert(String(e.code || '').includes('EMAIL_EXISTS')
+                        ? 'Email này đã được đăng ký!'
+                        : 'Chưa tạo được tài khoản, bạn kiểm tra mạng rồi đăng ký lại nhé.');
+                    return;
+                }
+            }
+            const hashedRegister = await vlcmHashPassword(rawPassword);
             let newSbd = '';
             try { newSbd = formatSbd(await allocateSbdNumber()); } catch (e) {}
             const newUser = {
                 sbd: newSbd,
                 name: document.getElementById('reg-name').value.trim(),
-                password: document.getElementById('reg-password').value,
+                // Chỉ lưu bản băm mật khẩu, không bao giờ lưu chữ thường.
+                // Đã bật Firebase Auth thì Firebase giữ mật khẩu, hồ sơ
+                // trên Database không cần bản băm nữa.
+                ...(vlcmFirebaseAuthEnabled() ? {} : hashedRegister),
                 documents: [], dob: '', phone: '', school: '', className: '', examHistory: [],
                 avatar: '', theme: normalizeAppTheme(localStorage.getItem('vlcm_theme')), font: normalizeAppFont(localStorage.getItem('vlcm_font')),
                 streak: 0,
@@ -342,12 +379,8 @@
             const safeKey = email.replace(/[.#$\[\]]/g, '_');
             const existingUsers = JSON.parse(localStorage.getItem('yaecute_users')) || {};
 
-            if (email === 'admin@gmail.com' && !existingUsers['admin@gmail.com']) {
-                existingUsers['admin@gmail.com'] = { 
-                    name: 'Admin VLCM', password: '123', documents: [], dob: '2008-01-01', phone: '0987654321', school: 'HUST', className: '12A1', examHistory: [], streak: 1, lastExamDate: null
-                };
-                localStorage.setItem('yaecute_users', JSON.stringify(existingUsers));
-            }
+            // Không còn tài khoản admin viết sẵn trong code: cô giáo đăng
+            // nhập bằng tài khoản thật của mình như mọi học sinh.
 
             // 1. Thử tải tài khoản từ Firebase về trước
             let userData = null;
@@ -369,7 +402,7 @@
                         if (typeof mergeExamHistories === 'function') {
                             userData.examHistory = mergeExamHistories(...localHistories, cloudUser.examHistory);
                         }
-                        existingUsers[email] = userData;
+                        existingUsers[email] = vlcmMergeLocalSecrets(userData, userData);
                         try { localStorage.setItem('yaecute_users', JSON.stringify(existingUsers)); } catch (e) {}
                     }
                 } catch (e) {
@@ -384,7 +417,7 @@
                     // Không PUT cả tài khoản: nếu lần tải cloud vừa lỗi,
                     // bản máy cũ/rỗng có thể xóa lịch sử thật trên cloud.
                     // Lịch sử được đồng bộ riêng bằng cơ chế đọc-gộp-ghi.
-                    const { examHistory, ...profileToSync } = userData;
+                    const { examHistory, password: _legacyPassword, ...profileToSync } = userData;
                     fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
                         method: 'PATCH',
                         headers: { 'Content-Type': 'application/json' },
@@ -393,7 +426,15 @@
                 }
             }
 
-            if (userData && userData.password === password) {
+            const authResult = userData
+                ? await vlcmAuthenticate(email, password, userData)
+                : { ok: false, legacy: false };
+            if (userData && authResult.ok) {
+                if (authResult.legacy) {
+                    // Hồ sơ cũ còn mật khẩu chữ thường: chuyển sang bản băm
+                    // và xóa chữ thường khỏi Firebase + máy này.
+                    vlcmUpgradePasswordHash(email, password);
+                }
                 document.getElementById('login-error').classList.add('hidden');
                 try {
                     const rememberBox = document.getElementById('auth-remember');
@@ -401,7 +442,8 @@
                     else localStorage.removeItem('vlcm_remember_email');
                 } catch (e) {}
                 currentSessionEmail = email;
-                currentUser = userData;
+                // Phiên đăng nhập không giữ mật khẩu/bản băm trong bộ nhớ.
+                currentUser = vlcmStripSecrets(userData);
                 if (!currentUser.examHistory) currentUser.examHistory = [];
                 currentUser.balance = Math.max(0, Math.round(Number(currentUser.balance) || 0));
                 if (!Array.isArray(currentUser.walletHistory)) currentUser.walletHistory = [];
@@ -417,6 +459,7 @@
                 ensureCurrentUserSbd();
                 syncScoresFromHistory();
                 loadMixedExamsForUser().then(() => { if (typeof filterTHPT === 'function') filterTHPT('math'); });
+                if (typeof syncPublicScore === 'function') syncPublicScore();
 
                 document.getElementById('display-user-name').textContent = currentUser.name;
                 applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
@@ -434,6 +477,7 @@
                 void appView.offsetWidth;
                 appView.style.opacity = '1';
                 renderExamLists();
+                if (typeof preloadExamQuestionsWhenIdle === 'function') preloadExamQuestionsWhenIdle();
                 // Đợi màn chính hiện rõ rồi mới trượt màn trang chủ vào,
                 // không thì hiệu ứng trượt bị màn mờ che mất.
                 setTimeout(() => {
@@ -457,6 +501,7 @@
             // tài khoản đăng nhập tiếp theo chỉ thấy quyền của chính nó.
             currentSessionEmail = null;
             currentUser = null;
+            if (typeof vlcmClearAuthTokens === 'function') vlcmClearAuthTokens();
             if (typeof closeMoneyHub === 'function') closeMoneyHub();
             if (typeof updateShopBadge === 'function') updateShopBadge();
             if (typeof renderVlcmWalletBalance === 'function') renderVlcmWalletBalance();

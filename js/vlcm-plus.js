@@ -12,6 +12,11 @@
     var LS_GUEST_DAYS = 'vlcm_guest_study_days';
     var LS_WRONG_LOCAL = 'vlcm_wrong_local';
     var LS_WRONG_MASTERED = 'vlcm_wrong_mastered';
+    var LS_REVIEW_SCHEDULE = 'vlcm_review_schedule';
+    var LS_REMINDER = 'vlcm_study_reminder';
+    // Ôn lặp lại ngắt quãng: sai -> mai ôn lại, đúng thì giãn dần
+    // 1 -> 3 -> 7 -> 14 -> 30 ngày, qua mốc 7 ngày coi như đã thuộc.
+    var REVIEW_INTERVALS = [1, 3, 7, 14, 30];
 
     var state = {
         mode: null,            // 'preview-list' | 'preview-exam' | 'wrong'
@@ -19,7 +24,7 @@
         search: '',
         examId: null,
         answered: {},          // qid -> true/false (đề mẫu đang xem)
-        wrongTab: 'all',       // all | todo | mastered
+        wrongTab: 'due',       // due | todo | mastered | all
         lastSeenEmail: null
     };
 
@@ -200,13 +205,50 @@
         });
         return Array.from(map.values()).sort(function (a, b) { return b.at - a.at; });
     }
+    function reviewSchedule() { return lsGet(LS_REVIEW_SCHEDULE, {}); }
+    function saveReviewSchedule(schedule) { lsSet(LS_REVIEW_SCHEDULE, schedule); }
+    // Câu chưa có lịch (sai từ trước khi có tính năng này) coi như đến hạn ngay.
+    function isDue(item, schedule, todayStr) {
+        var entry = (schedule || reviewSchedule())[item.key];
+        if (!entry || !entry.due) return true;
+        return entry.due <= (todayStr || localDateStr());
+    }
+    function dueWrongAnswers() {
+        var mastered = masteredSet();
+        var schedule = reviewSchedule();
+        var today = localDateStr();
+        return collectWrongAnswers().filter(function (item) {
+            return !mastered.has(item.key) && isDue(item, schedule, today);
+        });
+    }
+    function updateReviewSchedule(key, correct) {
+        var schedule = reviewSchedule();
+        var entry = schedule[key] || { stage: 0, due: localDateStr(), reviews: 0 };
+        entry.reviews = (entry.reviews || 0) + 1;
+        entry.lastReviewed = localDateStr();
+        if (correct) {
+            entry.stage = Math.min((entry.stage || 0) + 1, REVIEW_INTERVALS.length - 1);
+            entry.due = shiftDateStr(localDateStr(), REVIEW_INTERVALS[entry.stage]);
+            // Đúng ở mốc giãn 7 ngày trở lên: coi như đã thuộc hẳn.
+            if (REVIEW_INTERVALS[entry.stage] >= 7) setMastered(key, true);
+        } else {
+            entry.stage = 0;
+            entry.due = shiftDateStr(localDateStr(), REVIEW_INTERVALS[0]);
+            setMastered(key, false);
+        }
+        schedule[key] = entry;
+        saveReviewSchedule(schedule);
+        return entry;
+    }
     function updateWrongBadge() {
         var badge = document.getElementById('wrong-notebook-badge');
         if (!badge) return;
-        var mastered = masteredSet();
-        var todo = collectWrongAnswers().filter(function (item) { return !mastered.has(item.key); }).length;
-        badge.textContent = todo > 99 ? '99+' : String(todo);
-        badge.classList.toggle('hidden', todo === 0);
+        // Số trên menu là số câu ĐẾN HẠN ôn hôm nay, không phải tổng câu sai,
+        // để học sinh không bị ngợp.
+        var due = dueWrongAnswers().length;
+        badge.textContent = due > 99 ? '99+' : String(due);
+        badge.classList.toggle('hidden', due === 0);
+        renderStudyReminder(due);
     }
 
     // ---------- modal dùng chung ----------
@@ -265,7 +307,7 @@
         return getExamsMeta().filter(function (meta) {
             if (state.filter !== 'ALL' && meta.type !== state.filter) return false;
             if (keyword && String(meta.title || '').toLowerCase().indexOf(keyword) === -1) return false;
-            return getQuestions(meta.id).length > 0;
+            return true; // câu hỏi chỉ tải khi học sinh bấm mở đề
         });
     }
     function renderPreviewList() {
@@ -362,9 +404,16 @@
         html += '<div class="vlp-feedback hidden" aria-live="polite"></div></article>';
         return html;
     }
-    function renderPreviewExam(examId) {
+    async function renderPreviewExam(examId) {
         var meta = getExamsMeta().find(function (e) { return e.id === examId; });
         if (!meta) return;
+        if (!getQuestions(examId).length && typeof ensureExamQuestions === 'function') {
+            openOverlay(meta.title || 'Đề mẫu', 'Đang tải câu hỏi của đề này...');
+            document.getElementById('vlp-body').innerHTML =
+                '<div class="vlp-empty">Đang tải đề, bạn chờ một chút nhé...</div>';
+            await ensureExamQuestions(examId);
+            if (state.mode !== 'preview-list' && state.mode !== null && state.examId && state.examId !== examId) return;
+        }
         state.mode = 'preview-exam';
         state.examId = examId;
         state.answered = {};
@@ -417,11 +466,9 @@
         var correct = isCorrect(question, answer);
         showFeedback(article, question, answer, correct);
         recordGuestStudyDay();
-        if (correct) {
-            setMastered(wrongKey(examId, question.id), true);
-        } else {
-            recordLocalWrong(examId, examTitle, question, answer);
-        }
+        if (!correct) recordLocalWrong(examId, examTitle, question, answer);
+        updateReviewSchedule(wrongKey(examId, question.id), correct);
+        updateWrongBadge();
         return correct;
     }
 
@@ -429,21 +476,27 @@
     function renderWrongNotebook() {
         state.mode = 'wrong';
         var mastered = masteredSet();
+        var schedule = reviewSchedule();
         var all = collectWrongAnswers();
         var todo = all.filter(function (item) { return !mastered.has(item.key); });
+        var due = todo.filter(function (item) { return isDue(item, schedule); });
         var done = all.filter(function (item) { return mastered.has(item.key); });
-        var shown = state.wrongTab === 'todo' ? todo : state.wrongTab === 'mastered' ? done : all;
+        var shown = state.wrongTab === 'due' ? due
+            : state.wrongTab === 'todo' ? todo
+            : state.wrongTab === 'mastered' ? done : all;
         var user = getCurrentUser();
         var body = openOverlay(
             'Sổ câu sai',
             all.length
-                ? 'Còn ' + todo.length + ' câu chưa thuộc · Đã thuộc ' + done.length + ' câu. Làm lại đúng là câu tự chuyển sang “Đã thuộc”.'
+                ? 'Hôm nay đến hạn ôn ' + due.length + ' câu · Còn ' + todo.length + ' câu chưa thuộc · Đã thuộc ' + done.length +
+                  ' câu. Ôn đúng thì câu được giãn lịch 1 → 3 → 7 ngày, đúng ở mốc 7 ngày là thuộc hẳn.'
                 : 'Nơi gom các câu bạn làm sai để ôn lại đến khi thuộc.'
         );
         var tabs = [
-            ['all', 'Tất cả (' + all.length + ')'],
+            ['due', 'Đến hạn ôn (' + due.length + ')'],
             ['todo', 'Chưa thuộc (' + todo.length + ')'],
-            ['mastered', 'Đã thuộc (' + done.length + ')']
+            ['mastered', 'Đã thuộc (' + done.length + ')'],
+            ['all', 'Tất cả (' + all.length + ')']
         ].map(function (tab) {
             return '<button type="button" class="vlp-chip' + (state.wrongTab === tab[0] ? ' active' : '') +
                 '" data-action="wrong-tab" data-tab="' + tab[0] + '">' + tab[1] + '</button>';
@@ -451,7 +504,9 @@
         var listHtml;
         if (!shown.length) {
             listHtml = '<div class="vlp-empty">' +
-                (all.length
+                (state.wrongTab === 'due' && all.length
+                    ? 'Hôm nay không còn câu nào đến hạn ôn. Giỏi lắm, mai quay lại nhé! 🎉'
+                    : all.length
                     ? 'Mục này đang trống.'
                     : 'Chưa có câu sai nào. Làm một đề (hoặc xem đề mẫu) rồi các câu sai sẽ tự gom vào đây.' +
                       (user ? '' : ' Đăng nhập để sổ câu sai theo cả lịch sử làm bài của bạn.')) +
@@ -467,7 +522,10 @@
                     '<div class="vlp-wrong-meta">' +
                         '<span>Bạn đã chọn: <strong>' + esc(formatAnswer(item.yourAnswer)) + '</strong></span>' +
                         '<span>Đáp án đúng: <strong>' + esc(formatAnswer(item.question.correctAnswer)) + '</strong></span>' +
-                        (isMastered ? '<span class="vlp-badge vlp-badge-free">Đã thuộc</span>' : '') +
+                        (isMastered ? '<span class="vlp-badge vlp-badge-free">Đã thuộc</span>'
+                            : schedule[item.key] && schedule[item.key].due
+                                ? '<span>Ôn lại: <strong>' + esc(schedule[item.key].due.split('-').reverse().join('/')) + '</strong></span>'
+                                : '<span>Đến hạn ôn hôm nay</span>') +
                     '</div>' +
                     '<div class="vlp-wrong-actions">' +
                         '<button type="button" class="vlp-btn" data-action="toggle-mastered" data-key="' + esc(item.key) + '">' +
@@ -483,8 +541,21 @@
         typeset(body);
         updateWrongBadge();
     }
-    window.openWrongNotebook = function () {
-        state.wrongTab = 'todo';
+    window.openWrongNotebook = async function () {
+        state.wrongTab = 'due';
+        if (typeof ensureAllExamQuestions === 'function') {
+            var user = getCurrentUser();
+            var historyIds = (user && Array.isArray(user.examHistory) ? user.examHistory : [])
+                .map(function (entry) { return entry && entry.examId; }).filter(Boolean);
+            var localIds = lsGet(LS_WRONG_LOCAL, []).map(function (item) { return item.examId; });
+            var ids = Array.from(new Set(historyIds.concat(localIds)));
+            if (ids.length) {
+                openOverlay('Sổ câu sai', 'Đang gom các câu bạn đã làm sai...');
+                document.getElementById('vlp-body').innerHTML =
+                    '<div class="vlp-empty">Đang tải sổ câu sai, bạn chờ một chút nhé...</div>';
+                await ensureAllExamQuestions(ids);
+            }
+        }
         renderWrongNotebook();
     };
 
@@ -520,6 +591,65 @@
             '<div class="vlp-streak-note">' + (days.has(today)
                 ? 'Hôm nay bạn đã học rồi, giữ lửa nhé! 🔥'
                 : 'Hôm nay chưa làm bài — làm 1 đề mẫu cũng tính chuỗi.') + '</div>';
+    }
+
+    // ---------- nhắc học mỗi ngày ----------
+    function renderStudyReminder(dueCount) {
+        var host = document.getElementById('vlcm-study-reminder');
+        if (!host) return;
+        var studiedToday = activityDaySet().has(localDateStr());
+        var due = typeof dueCount === 'number' ? dueCount : dueWrongAnswers().length;
+        if (!due && studiedToday) { host.innerHTML = ''; return; }
+        var canNotify = 'Notification' in window && Notification.permission === 'default';
+        host.innerHTML =
+            '<div class="vlp-reminder">' +
+                '<p>' + (due
+                    ? '📚 Hôm nay có <strong>' + due + ' câu</strong> đến hạn ôn lại.'
+                    : '🔥 Hôm nay bạn chưa học. Làm 1 đề mẫu cũng giữ được chuỗi!') + '</p>' +
+                '<div class="vlp-reminder-actions">' +
+                    (due
+                        ? '<button type="button" class="vlp-btn vlp-btn-primary" onclick="openWrongNotebook()">Ôn ngay</button>'
+                        : '<button type="button" class="vlp-btn vlp-btn-primary" onclick="openGuestPreview(\'ALL\')">Làm đề mẫu</button>') +
+                    (canNotify
+                        ? '<button type="button" class="vlp-btn" onclick="vlcmEnableStudyReminder()">Bật nhắc học</button>'
+                        : '') +
+                '</div>' +
+            '</div>';
+    }
+    window.vlcmEnableStudyReminder = async function () {
+        if (!('Notification' in window)) {
+            toast('Trình duyệt này chưa hỗ trợ thông báo, bạn ghé web mỗi ngày nhé!');
+            return;
+        }
+        var permission = await Notification.requestPermission();
+        lsSet(LS_REMINDER, { enabled: permission === 'granted', at: Date.now() });
+        if (permission === 'granted') {
+            toast('Đã bật nhắc học! Mở web là mình nhắc câu đến hạn ôn.');
+            maybeNotifyDueReviews(true);
+        } else {
+            toast('Chưa bật được thông báo, mình vẫn nhắc ngay trong web nhé.');
+        }
+        renderStudyReminder();
+    };
+    // Thông báo chỉ hiện khi học sinh mở web (web tĩnh không có máy chủ
+    // đẩy thông báo lúc đóng trang) — mỗi ngày nhắc tối đa một lần.
+    function maybeNotifyDueReviews(force) {
+        try {
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+            var reminder = lsGet(LS_REMINDER, {});
+            if (!force && reminder.lastNotified === localDateStr()) return;
+            var due = dueWrongAnswers().length;
+            var studiedToday = activityDaySet().has(localDateStr());
+            if (!due && studiedToday) return;
+            new Notification('VLCM — đến giờ ôn bài rồi!', {
+                body: due
+                    ? 'Hôm nay có ' + due + ' câu đến hạn ôn lại trong Sổ câu sai.'
+                    : 'Hôm nay bạn chưa học, làm một đề mẫu để giữ chuỗi nhé!',
+                icon: 'icon-192.png'
+            });
+            reminder.lastNotified = localDateStr();
+            lsSet(LS_REMINDER, reminder);
+        } catch (e) {}
     }
 
     // ---------- 3. Gia sư AI: nhắc API key nhẹ nhàng ----------
@@ -689,12 +819,17 @@
         }
         renderStreakWeek();
         updateWrongBadge();
+        maybeNotifyDueReviews(false);
         // Đăng nhập/đăng xuất không tải lại trang: theo dõi đổi tài khoản
-        // để vẽ lại chuỗi học + số câu sai của đúng người.
+        // để vẽ lại chuỗi học + số câu sai của đúng người. Câu hỏi tải nền
+        // xong cũng cập nhật lại số câu đến hạn.
+        var lastLoadedCount = -1;
         setInterval(function () {
             var email = (typeof currentSessionEmail !== 'undefined' && currentSessionEmail) || null;
-            if (email !== state.lastSeenEmail) {
+            var loaded = typeof examQuestionsLoadedCount === 'function' ? examQuestionsLoadedCount() : 0;
+            if (email !== state.lastSeenEmail || loaded !== lastLoadedCount) {
                 state.lastSeenEmail = email;
+                lastLoadedCount = loaded;
                 renderStreakWeek();
                 updateWrongBadge();
             }
@@ -711,6 +846,9 @@
         isCorrect: isCorrect,
         formatAnswer: formatAnswer,
         collectWrongAnswers: collectWrongAnswers,
-        sampleQuestions: sampleQuestions
+        sampleQuestions: sampleQuestions,
+        updateReviewSchedule: updateReviewSchedule,
+        dueWrongAnswers: dueWrongAnswers,
+        REVIEW_INTERVALS: REVIEW_INTERVALS
     };
 })();

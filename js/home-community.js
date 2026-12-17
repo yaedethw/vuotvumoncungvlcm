@@ -97,7 +97,7 @@
         }
 
         // --- TRAO ĐỔI / CỘNG ĐỒNG VLCM ---
-        const COMMUNITY_ADMIN_EMAILS = ['trhuyvan270809@gmail.com', 'admin@gmail.com'];
+        const COMMUNITY_ADMIN_EMAILS = ['trhuyvan270809@gmail.com'];
         let communityPosts = [];
         let communityStories = [];
         let communityPendingImage = '';

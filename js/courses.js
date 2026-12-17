@@ -828,6 +828,11 @@
                 targetView.classList.add('block');
                 document.getElementById('nav-history').classList.add('active');
                 renderExamHistory();
+                // Đánh giá lực học cần câu hỏi của các đề đã làm: tải đủ
+                // (thường đã tải nền sau đăng nhập) rồi vẽ lại cho chính xác.
+                if (typeof ensureAllExamQuestions === 'function') {
+                    ensureAllExamQuestions().then(() => renderExamHistory());
+                }
             }
 
             // ✅ Chuẩn

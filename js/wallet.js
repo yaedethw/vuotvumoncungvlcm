@@ -36,7 +36,7 @@
         function isVlcmWalletAdmin() {
             if (typeof isCommunityAdmin === 'function') return isCommunityAdmin();
             const email = String(currentSessionEmail || (currentUser && currentUser.email) || '').toLowerCase();
-            return ['trhuyvan270809@gmail.com', 'admin@gmail.com'].includes(email) ||
+            return ['trhuyvan270809@gmail.com'].includes(email) ||
                 !!(currentUser && (currentUser.isAdmin || currentUser.role === 'admin'));
         }
         function makeVlcmTopupCode(now) {
@@ -81,7 +81,7 @@
             if (!currentUser || !currentSessionEmail) return;
             try {
                 const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
-                users[currentSessionEmail] = currentUser;
+                users[currentSessionEmail] = vlcmMergeLocalSecrets(users[currentSessionEmail], currentUser);
                 localStorage.setItem('yaecute_users', JSON.stringify(users));
             } catch (e) {}
         }

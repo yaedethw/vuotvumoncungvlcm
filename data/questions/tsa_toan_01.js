@@ -1,0 +1,550 @@
+// Câu hỏi của đề tsa_toan_01 — tách riêng để web chỉ tải khi học sinh mở đề này.
+(window.allExamsData = window.allExamsData || {})["tsa_toan_01"] = [
+ {
+  "id": 1,
+  "type": "multiple_choice",
+  "content": "Phương trình lượng giác $2\\sin x=1$ có tập nghiệm là",
+  "options": [
+   "A. $\\left\\{\\frac{\\pi}{6}+k2\\pi\\mid k\\in\\mathbb{Z}\\right\\}$.",
+   "B. $\\left\\{\\frac{\\pi}{6}+k2\\pi\\mid k\\in\\mathbb{Z}\\right\\}\\cup\\left\\{\\frac{5\\pi}{6}+k2\\pi\\mid k\\in\\mathbb{Z}\\right\\}$.",
+   "C. $\\left\\{\\frac{\\pi}{6}+k\\pi\\mid k\\in\\mathbb{Z}\\right\\}$.",
+   "D. $\\left\\{\\frac{\\pi}{6}+k\\pi\\mid k\\in\\mathbb{Z}\\right\\}\\cup\\left\\{\\frac{5\\pi}{6}+k\\pi\\mid k\\in\\mathbb{Z}\\right\\}$."
+  ],
+  "correctAnswer": "B",
+  "explanation": "$2\\sin x=1\\iff \\sin x=\\dfrac12=\\sin\\dfrac{\\pi}{6}$, nên $x=\\dfrac{\\pi}{6}+k2\\pi$ hoặc $x=\\pi-\\dfrac{\\pi}{6}+k2\\pi=\\dfrac{5\\pi}{6}+k2\\pi$ ($k\\in\\mathbb{Z}$).\nChọn B."
+ },
+ {
+  "id": 2,
+  "type": "drag_drop",
+  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau:<br><img src='https://i.postimg.cc/BvhyP9Zw/2.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>1) Hàm số đã cho đồng biến trên khoảng [1].<br>2) Hàm số đã cho nghịch biến trên khoảng [2].",
+  "choices": [
+   "$(-\\infty;-1)$",
+   "$(1;+\\infty)$",
+   "$(-3;1)$",
+   "$(0;1)$"
+  ],
+  "correctAnswer": [
+   "$(1;+\\infty)$",
+   "$(0;1)$"
+  ],
+  "explanation": "Đọc bảng biến thiên: hàm số đồng biến trên khoảng mà mũi tên đi lên và nghịch biến trên khoảng mà mũi tên đi xuống.\nÔ 1: $(1;+\\infty)$.\nÔ 2: $(0;1)$."
+ },
+ {
+  "id": 3,
+  "type": "true_false",
+  "content": "Cho hình chóp $S.ABCD$ có đáy là hình vuông $ABCD$, cạnh bên $SA$ vuông góc với mặt phẳng đáy.<br><img src='https://i.postimg.cc/KjTsW1PT/3.png' class='mt-4 mb-4 w-full max-w-xs mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng sai của các khẳng định sau:",
+  "options": [],
+  "propositions": [
+   "a) $BC\\perp SA$.",
+   "b) $SC\\perp SA$.",
+   "c) $SC\\perp SB$.",
+   "d) $BC\\perp SB$."
+  ],
+  "correctAnswer": {
+   "0": "true",
+   "1": "false",
+   "2": "false",
+   "3": "true"
+  },
+  "explanation": "a) Đúng: $SA\\perp(ABCD)$ nên $SA\\perp BC$.\nb) Sai: tam giác $SAC$ vuông tại $A$ nên $SC$ là cạnh huyền, không vuông góc với $SA$.\nc) Sai: đặt $A$ tại gốc tọa độ, $AB,AD$ trên hai trục và $SA$ trên trục còn lại thì $\\overrightarrow{SB}\\cdot\\overrightarrow{SC}>0$, nên $SC$ không vuông góc $SB$.\nd) Đúng: $BC\\perp AB$ (hình vuông) và $BC\\perp SA$ nên $BC\\perp(SAB)$, suy ra $BC\\perp SB$."
+ },
+ {
+  "id": 4,
+  "type": "true_false",
+  "content": "Cho $a, b$ là hai số dương khác $1$. Xét tính đúng sai của các khẳng định sau:",
+  "options": [],
+  "propositions": [
+   "a) $a^{\\log_a b}=ab$.",
+   "b) $\\log_a b=\\frac{1}{\\log_b a}$."
+  ],
+  "correctAnswer": {
+   "0": "false",
+   "1": "true"
+  },
+  "explanation": "a) Sai: theo định nghĩa lôgarit, $a^{\\log_a b}=b$, không phải $ab$.\nb) Đúng: $\\log_a b=\\dfrac{\\ln b}{\\ln a}$ và $\\log_b a=\\dfrac{\\ln a}{\\ln b}$ nên $\\log_a b=\\dfrac{1}{\\log_b a}$."
+ },
+ {
+  "id": 5,
+  "type": "true_false",
+  "content": "Từ xa xưa, các nhà triết học cho rằng vật chất được tạo thành từ 5 nguyên tố cơ bản tương ứng với 5 khối đa diện lồi đều của Plato:<br><img src='https://i.postimg.cc/hPFYd0ns/5.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng sai của các khẳng định sau:",
+  "options": [],
+  "propositions": [
+   "a) Khối bát diện đều có số đỉnh là $8$.",
+   "b) Khối lập phương có số mặt là $6$.",
+   "c) Khối hai mươi mặt đều có số cạnh là $20$."
+  ],
+  "correctAnswer": {
+   "0": "false",
+   "1": "true",
+   "2": "false"
+  },
+  "explanation": "a) Sai: khối bát diện đều có $8$ mặt nhưng chỉ có $6$ đỉnh.\nb) Đúng: khối lập phương có $6$ mặt.\nc) Sai: khối hai mươi mặt đều có $20$ mặt và $30$ cạnh (theo Euler: $20+12-2=30$), không phải $20$ cạnh."
+ },
+ {
+  "id": 6,
+  "type": "multiple_choice",
+  "content": "Tập xác định của hàm số $y=\\sqrt{-x^2+2x+15}+\\sqrt{-16+x^2}$ là",
+  "options": [
+   "A. $D=[4;5]$.",
+   "B. $D=[-3;4]$.",
+   "C. $D=(-\\infty;-4]\\cup[-3;+\\infty)$.",
+   "D. $D=[-4;5]$."
+  ],
+  "correctAnswer": "A",
+  "explanation": "Điều kiện: $-x^2+2x+15\\ge 0\\iff -3\\le x\\le 5$ và $x^2-16\\ge 0\\iff x\\le -4$ hoặc $x\\ge 4$.\nGiao hai điều kiện được $4\\le x\\le 5$, tức $D=[4;5]$.\nChọn A."
+ },
+ {
+  "id": 7,
+  "type": "multiple_choice",
+  "content": "Minh có $5$ vé đi xem bóng đá và muốn mời thêm các bạn đi xem cùng. Tuy nhiên, Minh có tới $10$ người bạn cũng thích xem bóng đá. Minh có bao nhiêu cách mời $4$ bạn đi xem cùng mình?",
+  "options": [
+   "A. $C_{10}^4$.",
+   "B. $A_{10}^4$.",
+   "C. $C_{10}^5$.",
+   "D. $A_{10}^5$."
+  ],
+  "correctAnswer": "A",
+  "explanation": "Minh đã có $1$ vé cho mình, cần chọn $4$ bạn trong $10$ người bạn, thứ tự không quan trọng nên số cách là $C_{10}^4$.\nChọn A."
+ },
+ {
+  "id": 8,
+  "type": "fill_blank",
+  "content": "Đạo hàm của hàm số $f(x)=\\log_5(2x+1)^3$ tại $x=1$ bằng $\\frac{a}{\\ln b}$ với $a, b$ là các số nguyên dương. Giá trị của $a+b$ bằng ________.",
+  "options": [],
+  "correctAnswer": "7",
+  "explanation": "$f(x)=\\log_5(2x+1)^3=\\dfrac{3\\ln(2x+1)}{\\ln 5}$ nên $f'(x)=\\dfrac{3}{\\ln 5}\\cdot\\dfrac{2}{2x+1}=\\dfrac{6}{(2x+1)\\ln 5}$.\nTại $x=1$: $f'(1)=\\dfrac{2}{\\ln 5}$, vậy $a=2$, $b=5$ và $a+b=7$."
+ },
+ {
+  "id": 9,
+  "type": "true_false",
+  "content": "Cho $\\lim u_n=-\\infty$ và $\\lim v_n=L$ với $L>0$. Xét tính đúng sai của các khẳng định sau:",
+  "options": [],
+  "propositions": [
+   "a) $\\lim(u_n v_n)=-\\infty$.",
+   "b) $\\lim\\frac{v_n}{u_n}=0$.",
+   "c) $\\lim\\frac{u_n}{v_n}=+\\infty$."
+  ],
+  "correctAnswer": {
+   "0": "true",
+   "1": "true",
+   "2": "false"
+  },
+  "explanation": "a) Đúng: $u_n\\to-\\infty$ và $v_n\\to L>0$ nên $u_nv_n\\to-\\infty$.\nb) Đúng: tử số tiến tới $L$ còn mẫu số tiến tới $-\\infty$ nên $\\dfrac{v_n}{u_n}\\to 0$.\nc) Sai: $\\dfrac{u_n}{v_n}\\to-\\infty$ (tử âm vô cùng, mẫu dương), không phải $+\\infty$."
+ },
+ {
+  "id": 10,
+  "type": "multiple_choice",
+  "content": "Cho hàm số $y=f(x)$ liên tục trên $[a;b]$ và $f(x)\\le 0, \\forall x\\in[a;b]$. Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$, trục $Ox$ và hai đường thẳng $x=a, x=b$ ($a&lt;b$) được tính bằng công thức nào sau đây?",
+  "options": [
+   "A. $S=\\int_a^b f(x)\\,dx$.",
+   "B. $S=-\\int_a^b f(x)\\,dx$.",
+   "C. $S=\\pi\\int_a^b f(x)\\,dx$.",
+   "D. $S=\\pi\\int_a^b [f(x)]^2\\,dx$."
+  ],
+  "correctAnswer": "B",
+  "explanation": "Diện tích hình phẳng là $S=\\int_a^b |f(x)|\\,dx$.\nVì $f(x)\\le 0$ trên $[a;b]$ nên $|f(x)|=-f(x)$ và $S=-\\int_a^b f(x)\\,dx$.\nChọn B."
+ },
+ {
+  "id": 11,
+  "type": "multiple_choice",
+  "content": "Giáo viên chủ nhiệm lớp 12A khảo sát thời gian sử dụng điện thoại một ngày của học sinh trong lớp:<br><table class='w-full text-center border-collapse border border-gray-300 mt-2 text-sm'><tr><th class='border border-gray-300 p-2'>Thời gian (phút)</th><td class='border border-gray-300 p-2'>[30;60)</td><td class='border border-gray-300 p-2'>[60;90)</td><td class='border border-gray-300 p-2'>[90;120)</td><td class='border border-gray-300 p-2'>[120;150)</td></tr><tr><th class='border border-gray-300 p-2'>Số học sinh</th><td class='border border-gray-300 p-2'>12</td><td class='border border-gray-300 p-2'>8</td><td class='border border-gray-300 p-2'>10</td><td class='border border-gray-300 p-2'>15</td></tr></table><br>Làm tròn kết quả đến hàng phần trăm, độ lệch chuẩn của mẫu số liệu ghép nhóm trên là",
+  "options": [
+   "A. $100,32$.",
+   "B. $10,06$.",
+   "C. $1291,56$.",
+   "D. $35,94$."
+  ],
+  "correctAnswer": "D",
+  "explanation": "Giá trị đại diện các nhóm là $45;75;105;135$ với tần số $12;8;10;15$ (tổng $45$ học sinh).\nSố trung bình $\\bar{x}=\\dfrac{12\\cdot45+8\\cdot75+10\\cdot105+15\\cdot135}{45}\\approx 93{,}67$.\nPhương sai $s^2=\\dfrac{1}{45}\\sum n_i(x_i-\\bar{x})^2\\approx 1291{,}56$ nên độ lệch chuẩn $s=\\sqrt{1291{,}56}\\approx 35{,}94$.\nChọn D."
+ },
+ {
+  "id": 12,
+  "type": "multiple_choice",
+  "content": "Họ tất cả các nguyên hàm của hàm số $f(x)=\\frac{1}{x+2}$ là",
+  "options": [
+   "A. $F(x)=\\frac{1}{2}\\ln(x+2)+C$.",
+   "B. $F(x)=\\frac{1}{(x+2)^2}+C$.",
+   "C. $F(x)=\\ln|x+2|+C$.",
+   "D. $F(x)=-\\frac{1}{(x+2)^2}+C$."
+  ],
+  "correctAnswer": "C",
+  "explanation": "$\\int\\dfrac{1}{x+2}\\,dx=\\ln|x+2|+C$ (đạo hàm của $\\ln|x+2|$ là $\\dfrac{1}{x+2}$).\nChọn C."
+ },
+ {
+  "id": 13,
+  "type": "drag_drop",
+  "content": "Trong không gian $Oxyz$, cho hai điểm $A(1;2;-4)$, $B(3;0;0)$.<br>1) Tọa độ của điểm $M$ thỏa mãn điều kiện $\\overrightarrow{AM}=\\frac{1}{2}\\overrightarrow{AB}$ là [1].<br>2) Tọa độ của điểm $N$ thỏa mãn điều kiện $\\overrightarrow{NA}=2\\overrightarrow{AB}$ là [2].",
+  "choices": [
+   "$(2;1;-2)$",
+   "$(4;2;-4)$",
+   "$(-1;4;8)$",
+   "$(-3;6;-12)$"
+  ],
+  "correctAnswer": [
+   "$(2;1;-2)$",
+   "$(-3;6;-12)$"
+  ],
+  "explanation": "$\\overrightarrow{AB}=(2;-2;4)$.\nÔ 1: $\\overrightarrow{AM}=\\dfrac12\\overrightarrow{AB}=(1;-1;2)$ nên $M=A+(1;-1;2)=(2;1;-2)$.\nÔ 2: $\\overrightarrow{NA}=2\\overrightarrow{AB}=(4;-4;8)$ nên $N=A-(4;-4;8)=(-3;6;-12)$."
+ },
+ {
+  "id": 14,
+  "type": "multiple_choice",
+  "content": "Cho mặt cầu $(S)$ có tâm $I$ và bán kính $R=7$. Đường thẳng $d$ cắt mặt cầu tại hai điểm $A, B$ thỏa mãn $AB=6$. Khoảng cách từ tâm $I$ đến đường thẳng $d$ bằng",
+  "options": [
+   "A. $\\sqrt{31}$.",
+   "B. $2\\sqrt{10}$.",
+   "C. $\\sqrt{13}$.",
+   "D. $\\sqrt{58}$."
+  ],
+  "correctAnswer": "B",
+  "explanation": "Gọi $H$ là trung điểm của $AB$ thì $IH\\perp d$ và $AH=\\dfrac{AB}{2}=3$.\nTam giác $IHA$ vuông tại $H$ nên khoảng cách cần tìm là $IH=\\sqrt{IA^2-AH^2}=\\sqrt{7^2-3^2}=\\sqrt{40}=2\\sqrt{10}$.\nChọn B."
+ },
+ {
+  "id": 15,
+  "type": "drag_drop",
+  "content": "Trong một câu lạc bộ thiếu nhi có $40$ thành viên: có $14$ thành viên thích đá bóng, $13$ thành viên thích bơi lội, và $5$ thành viên vừa thích đá bóng vừa thích bơi lội. Chọn ngẫu nhiên một thành viên từ câu lạc bộ.<br>1) Xác suất thành viên đó thích đá bóng là [1].<br>2) Xác suất thành viên đó thích đá bóng hoặc thích bơi lội là [2].",
+  "choices": [
+   "$\\frac{11}{20}$",
+   "$\\frac{7}{20}$",
+   "$\\frac{27}{40}$",
+   "$\\frac{19}{40}$"
+  ],
+  "correctAnswer": [
+   "$\\frac{7}{20}$",
+   "$\\frac{11}{20}$"
+  ],
+  "explanation": "Ô 1: xác suất thích đá bóng là $\\dfrac{14}{40}=\\dfrac{7}{20}$.\nÔ 2: số thành viên thích đá bóng hoặc bơi lội là $14+13-5=22$ nên xác suất là $\\dfrac{22}{40}=\\dfrac{11}{20}$."
+ },
+ {
+  "id": 16,
+  "type": "multiple_choice",
+  "content": "Biết bán kính bánh xe BMW 520i là $23\\text{ cm}$. Giữa bánh xe có logo của hãng. Giả sử tại vị trí $A$ logo bánh xe đang như hình vẽ:<br><img src='https://i.postimg.cc/rwMYhFKP/16a.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Bánh xe lăn đến vị trí $B$ cách $A$ một khoảng $80,57\\text{ m}$ thì tại $B$ logo bánh xe ở vị trí nào trong các hình ảnh dưới đây?<br><img src='https://i.postimg.cc/ydgfJDrG/16b.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'>",
+  "options": [
+   "A. Hình A.",
+   "B. Hình B.",
+   "C. Hình C.",
+   "D. Hình D."
+  ],
+  "correctAnswer": "D",
+  "explanation": "Chu vi bánh xe là $2\\pi\\cdot 23\\text{ cm}=46\\pi\\text{ cm}\\approx 1{,}445\\text{ m}$.\nSố vòng bánh xe quay khi lăn $80{,}57\\text{ m}$ là $\\dfrac{80{,}57}{1{,}445}\\approx 55{,}75$ vòng, tức $55$ vòng nguyên cộng thêm $\\dfrac34$ vòng.\nVậy tại $B$ logo đã quay thêm $\\dfrac34$ vòng ($270^\\circ$) theo chiều lăn so với vị trí ở $A$, ứng với hình D.\nChọn D."
+ },
+ {
+  "id": 17,
+  "type": "fill_blank",
+  "content": "Giới hạn $L=\\lim\\frac{1+3+5+\\dots+(2n-1)}{n^2+1}$ bằng ________.",
+  "options": [],
+  "correctAnswer": "1",
+  "explanation": "Tổng $n$ số lẻ đầu tiên $1+3+5+\\dots+(2n-1)=n^2$.\nDo đó $L=\\lim\\dfrac{n^2}{n^2+1}=\\lim\\dfrac{1}{1+\\frac{1}{n^2}}=1$."
+ },
+ {
+  "id": 18,
+  "type": "multiple_choice",
+  "content": "Trong không gian $Oxyz$, cho điểm $M(2;3;-4)$. Phương trình của mặt phẳng $(P)$ chứa trục $Oz$ và đi qua điểm $M$ là",
+  "options": [
+   "A. $3x-2y=0$.",
+   "B. $4y+3z=0$.",
+   "C. $3x+2y+3z=0$.",
+   "D. $4x-3y+1=0$."
+  ],
+  "correctAnswer": "A",
+  "explanation": "Mặt phẳng chứa trục $Oz$ có dạng $ax+by=0$ (không có số hạng chứa $z$ và hệ số tự do bằng $0$).\nNó đi qua $M(2;3;-4)$ nên $2a+3b=0$; chọn $a=3$, $b=-2$ được $3x-2y=0$.\nChọn A."
+ },
+ {
+  "id": 19,
+  "type": "true_false",
+  "content": "Vận tốc (đơn vị: km/h) của $20$ ô tô khi đi qua một trạm kiểm tra tốc độ được thống kê theo thứ tự không giảm:<br>$42; 43; 43; 46; 46; 47; 48; 50; 50; 52; 54; 54; 55; 55; 56; 57; 58; 60; 62; 62$.<br>Xét tính đúng sai của các khẳng định sau:",
+  "options": [],
+  "propositions": [
+   "a) Khoảng biến thiên của mẫu số liệu là $20$.",
+   "b) Khoảng tứ phân vị của mẫu số liệu là $53$.",
+   "c) Độ lệch chuẩn của mẫu số liệu (làm tròn đến hàng phần trăm) là $6,12$."
+  ],
+  "correctAnswer": {
+   "0": "true",
+   "1": "false",
+   "2": "true"
+  },
+  "explanation": "a) Đúng: khoảng biến thiên $=62-42=20$.\nb) Sai: trung vị là $\\dfrac{52+54}{2}=53$; tứ phân vị thứ nhất $Q_1=46{,}5$, thứ ba $Q_3=56{,}5$ nên khoảng tứ phân vị là $Q_3-Q_1=10$, không phải $53$ (đó là trung vị).\nc) Đúng: số trung bình $\\bar{x}=52$, phương sai $s^2=\\dfrac{1}{20}\\sum (x_i-52)^2=37{,}5$ nên $s=\\sqrt{37{,}5}\\approx 6{,}12$."
+ },
+ {
+  "id": 20,
+  "type": "fill_blank",
+  "content": "Bác An gửi tiết kiệm ngân hàng theo hình thức góp hàng quý, với lãi suất $0,55\\%$/quý. Lần đầu tiên bác An gửi $2$ triệu đồng; cứ sau mỗi quý bác An gửi nhiều hơn số tiền đã gửi quý trước là $200$ nghìn đồng. Giả sử lãi suất không đổi trong suốt thời gian gửi. Sau $1$ năm bác An nhận được tổng số tiền là ________ đồng (làm tròn đến hàng đơn vị).",
+  "options": [],
+  "correctAnswer": "9321637",
+  "explanation": "Trong $1$ năm có $4$ lần gửi: $2\\,000\\,000$; $2\\,200\\,000$; $2\\,400\\,000$; $2\\,600\\,000$ đồng, hưởng lãi lần lượt $4;3;2;1$ quý với lãi suất $0{,}55\\%$/quý.\nTổng số tiền nhận được là $2\\,000\\,000\\cdot1{,}0055^4+2\\,200\\,000\\cdot1{,}0055^3+2\\,400\\,000\\cdot1{,}0055^2+2\\,600\\,000\\cdot1{,}0055\\approx 9\\,321\\,636{,}95$, làm tròn thành $9\\,321\\,637$ đồng."
+ },
+ {
+  "id": 21,
+  "type": "fill_blank",
+  "content": "Cho tập hợp $A=\\{1;2;3;\\dots;42\\}$. Số cách chọn ra hai phần tử của $A$ sao cho tích của chúng chia hết cho $4$ bằng ________.",
+  "options": [],
+  "correctAnswer": "420",
+  "explanation": "Trong $\\{1;2;\\dots;42\\}$ có $10$ số chia hết cho $4$, $11$ số đồng dư $2\\pmod 4$ và $21$ số lẻ.\nTích hai số chia hết cho $4$ khi có ít nhất một số chia hết cho $4$, hoặc cả hai số đều đồng dư $2\\pmod 4$.\nSố cách là $\\left[C_{42}^{2}-C_{32}^{2}\\right]+C_{11}^{2}=365+55=420$."
+ },
+ {
+  "id": 22,
+  "type": "multiple_choice",
+  "content": "Gọi $S$ là tập hợp tất cả các giá trị nguyên của $m$ thuộc đoạn $[-2025;2025]$ để hàm số $y=\\ln(x^2-2x-m+1)$ có tập xác định là $\\mathbb{R}$. Số phần tử của tập hợp $S$ là",
+  "options": [
+   "A. $2026$.",
+   "B. $2025$.",
+   "C. $2024$.",
+   "D. $2023$."
+  ],
+  "correctAnswer": "B",
+  "explanation": "Hàm số xác định trên $\\mathbb{R}$ khi $x^2-2x-m+1=(x-1)^2-m>0$ với mọi $x$, tức $-m>0$ hay $m<0$.\nCác số nguyên $m\\in[-2025;2025]$ thỏa mãn là $-2025,-2024,\\dots,-1$, gồm $2025$ số.\nChọn B."
+ },
+ {
+  "id": 23,
+  "type": "true_false",
+  "content": "Cho phương trình $25^x-m\\cdot 5^{x+1}+7m^2-7=0$. Đặt $5^x=t$ ($t>0$). Gọi $S$ là tập hợp tất cả các giá trị nguyên của tham số $m$ để phương trình đã cho có hai nghiệm phân biệt. Xét tính đúng sai của các khẳng định sau:",
+  "options": [],
+  "propositions": [
+   "a) Phương trình đã cho tương đương $t^2-5mt+7m^2-7=0$ (*).",
+   "b) Với mỗi nghiệm $t$ dương của phương trình (*) cho ta một nghiệm $x$ của phương trình ban đầu.",
+   "c) Tổng tất cả các phần tử của $S$ bằng $0$."
+  ],
+  "correctAnswer": {
+   "0": "true",
+   "1": "true",
+   "2": "false"
+  },
+  "explanation": "a) Đúng: $25^x=t^2$ và $m\\cdot5^{x+1}=5mt$ nên phương trình thành $t^2-5mt+7m^2-7=0$.\nb) Đúng: mỗi $t>0$ cho đúng một $x=\\log_5 t$.\nc) Sai: cần hai nghiệm $t$ dương phân biệt, tức $\\Delta=28-3m^2>0$, tổng hai nghiệm $5m>0$ và tích $7m^2-7>0$;\nvới $m$ nguyên được $m\\in\\{2;3\\}$, tổng bằng $5\\ne0$."
+ },
+ {
+  "id": 24,
+  "type": "fill_blank",
+  "content": "Biết đồ thị hàm số $y=f(x)=ax^4+bx^2+c$ có hai điểm cực trị là $A(0;-3)$ và $B(1;-5)$. Khi đó, giá trị $f(2)$ bằng ________.",
+  "options": [],
+  "correctAnswer": "13",
+  "explanation": "Từ $A(0;-3)$ thuộc đồ thị được $c=-3$.\nTừ $B(1;-5)$ được $a+b-3=-5$, tức $a+b=-2$.\nVì $B$ là điểm cực trị nên $f'(1)=4a+2b=0$.\nGiải ra $a=2$, $b=-4$, do đó $f(2)=2\\cdot2^4-4\\cdot2^2-3=13$."
+ },
+ {
+  "id": 25,
+  "type": "true_false",
+  "content": "Xét tính đúng sai của các khẳng định sau:",
+  "options": [],
+  "propositions": [
+   "a) Diện tích của hình phẳng được giới hạn bởi đường cong $y=3x^2+1$, trục hoành và hai đường thẳng $x=0, x=2$ là $10$ (đơn vị diện tích).",
+   "b) Cho hình phẳng $D$ giới hạn bởi đường cong $y=\\sqrt{x^2+1}$, trục hoành và các đường thẳng $x=0, x=1$. Khối tròn xoay được tạo thành khi quay $D$ quanh $Ox$ có thể tích là $V=\\frac{4}{3}$ (đơn vị thể tích)."
+  ],
+  "correctAnswer": {
+   "0": "true",
+   "1": "false"
+  },
+  "explanation": "a) Đúng: diện tích bằng $\\int_0^2(3x^2+1)\\,dx=\\left[x^3+x\\right]_0^2=10$.\nb) Sai: thể tích khối tròn xoay là $V=\\pi\\int_0^1(x^2+1)\\,dx=\\pi\\left(\\dfrac13+1\\right)=\\dfrac{4\\pi}{3}\\ne\\dfrac43$."
+ },
+ {
+  "id": 26,
+  "type": "true_false",
+  "content": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $B(2;-1)$, phương trình đường thẳng chứa đường cao $AH: x+2y+10=0$, phương trình đường thẳng chứa trung tuyến $CM: 3x-2y+5=0$. Xét tính đúng sai của các khẳng định sau:",
+  "options": [],
+  "propositions": [
+   "a) Phương trình đường thẳng $BC: 2x-y-5=0$.",
+   "b) Tọa độ của điểm $C$ là $(-15;-25)$.",
+   "c) Tọa độ của điểm $A$ là $\\left(-7;-\\frac{3}{2}\\right)$."
+  ],
+  "correctAnswer": {
+   "0": "true",
+   "1": "false",
+   "2": "true"
+  },
+  "explanation": "a) Đúng: $BC\\perp AH$ nên $BC$ có vectơ chỉ phương $(1;2)$; qua $B(2;-1)$ được $2x-y-5=0$.\nb) Sai: $C$ là giao của $BC$ với $CM:3x-2y+5=0$, giải được $C(15;25)$, không phải $(-15;-25)$.\nc) Đúng: đặt $A$ thuộc $AH$ và trung điểm $M$ của $AB$ thuộc $CM$, giải được $A\\left(-7;-\\dfrac32\\right)$."
+ },
+ {
+  "id": 27,
+  "type": "true_false",
+  "content": "Một chiếc hộp kín chứa $2$ quả bóng đỏ và $18$ quả bóng vàng có cùng kích thước. Ba bạn Nhi, Phương, Quân lần lượt chọn ngẫu nhiên một quả bóng từ hộp và không hoàn trả lại. Người nào lấy được quả bóng đỏ trước là người thắng cuộc. Xét tính đúng sai của các khẳng định sau:",
+  "options": [],
+  "propositions": [
+   "a) Trong một lần chơi, người chơi đầu tiên có xác suất thắng lớn nhất.",
+   "b) Trong một lần chơi, xác suất thắng của người chơi thứ hai là $0,09$."
+  ],
+  "correctAnswer": {
+   "0": "true",
+   "1": "false"
+  },
+  "explanation": "Xác suất thắng của người thứ nhất là $\\dfrac{2}{20}=0,1$; của người thứ hai là $\\dfrac{18}{20}\\cdot\\dfrac{2}{19}=\\dfrac{9}{95}\\approx0,0947$;\ncủa người thứ ba là $\\dfrac{18}{20}\\cdot\\dfrac{17}{19}\\cdot\\dfrac{2}{18}\\approx0,0895$.\nVậy a) Đúng: người đầu tiên có xác suất thắng lớn nhất.\nb) Sai: xác suất của người thứ hai xấp xỉ $0,0947$, không bằng $0,09$."
+ },
+ {
+  "id": 28,
+  "type": "fill_blank",
+  "content": "Khoa Công nghệ thông tin sử dụng hệ thang điểm gồm $8$ bậc ($A, B^+, B, C^+, C, D^+, D, F$). Theo nguyên lí Dirichlet, để chắc chắn có một thang điểm có ít nhất $10$ sinh viên cùng đạt trong một học phần thì cần tối thiểu ________ sinh viên đăng ký vào lớp học phần đó.",
+  "options": [],
+  "correctAnswer": "73",
+  "explanation": "Có $8$ bậc điểm.\nTrường hợp xấu nhất mỗi bậc có $9$ sinh viên, tổng cộng $8\\cdot9=72$ sinh viên mà chưa bậc nào có $10$ người.\nThêm $1$ sinh viên nữa thì chắc chắn có một bậc đạt ít nhất $10$ người, nên cần tối thiểu $73$ sinh viên."
+ },
+ {
+  "id": 29,
+  "type": "multiple_choice",
+  "content": "Cho $a$ là số tự nhiên sao cho $B=a^4\\cdot(a+1)^5$ có đúng $60$ ước là số nguyên. Tổng các ước là số nguyên tố của $B$ bằng",
+  "options": [
+   "A. $18$.",
+   "B. $9$.",
+   "C. $10$.",
+   "D. $5$."
+  ],
+  "correctAnswer": "D",
+  "explanation": "$B>0$ có $60$ ước nguyên nên có $30$ ước dương.\nViết thừa số nguyên tố của $a$ với số mũ $e_i$ và của $a+1$ với số mũ $f_j$ thì $30=\\prod(4e_i+1)\\prod(5f_j+1)$.\nTích thứ hai đồng dư $1\\pmod5$, là ước của $30$ và lớn hơn $1$ nên bằng $6$; suy ra $a+1$ là số nguyên tố.\nKhi đó tích thứ nhất bằng $5$ nên $a$ cũng là số nguyên tố.\nHai số nguyên tố liên tiếp là $2$ và $3$, vậy tổng các ước nguyên tố của $B$ là $2+3=5$.\nChọn D."
+ },
+ {
+  "id": 30,
+  "type": "true_false",
+  "content": "Chi phí để sản xuất $x$ cuốn sách được cho bởi $C(x)=0,0001x^2-0,2x+10000$ (đơn vị: vạn đồng). Mỗi cuốn sách khi phát hành có thêm chi phí là $5000$ đồng. Gọi $T(x)$ là tổng chi phí và $M(x)=\\frac{T(x)}{x}$ là chi phí trung bình để sản xuất và phát hành $x$ cuốn sách (biết $1$ vạn đồng $= 10\\,000$ đồng). Mỗi phát biểu sau đây là đúng hay sai?",
+  "options": [],
+  "propositions": [
+   "a) Sản xuất $1000$ cuốn sách sẽ tiết kiệm chi phí sản xuất nhất.",
+   "b) $M(x)=\\frac{0,0001x^2+4,8x+10000}{x}$ (vạn đồng).",
+   "c) Chi phí trung bình để sản xuất và phát hành $x$ cuốn sách đạt giá trị nhỏ nhất là $23$ nghìn đồng/cuốn sách."
+  ],
+  "correctAnswer": {
+   "0": "true",
+   "1": "false",
+   "2": "true"
+  },
+  "explanation": "Chi phí phát hành thêm mỗi cuốn là $5000$ đồng $=0,5$ vạn đồng, nên tổng chi phí $T(x)=0,0001x^2+0,3x+10000$ (vạn đồng).\na) Đúng: $C'(x)=0,0002x-0,2=0$ tại $x=1000$ và $C$ đạt nhỏ nhất tại đó.\nb) Sai: $M(x)=\\dfrac{T(x)}{x}=\\dfrac{0,0001x^2+0,3x+10000}{x}$, không phải hệ số $4,8$.\nc) Đúng: $M(x)=0,0001x+0,3+\\dfrac{10000}{x}$ đạt nhỏ nhất khi $0,0001x=\\dfrac{10000}{x}$, tức $x=10000$;\ngiá trị nhỏ nhất là $2,3$ vạn đồng $=23$ nghìn đồng/cuốn."
+ },
+ {
+  "id": 31,
+  "type": "multiple_choice",
+  "content": "Cửa hàng bánh của chị Mai bán bánh Trung thu theo cách: bán cho người đầu tiên $\\frac{1}{2}$ số bánh và tặng thêm $2$ chiếc, bán cho người thứ hai $\\frac{1}{2}$ số bánh còn lại và tặng thêm $2$ chiếc. Tiếp tục như vậy, sau khi bán cho người thứ bảy thì cửa hàng chỉ còn $1$ chiếc bánh. Số bánh mà cửa hàng chị Mai đã bán trong Tết Trung thu năm nay là bao nhiêu?",
+  "options": [
+   "A. $507$.",
+   "B. $508$.",
+   "C. $636$.",
+   "D. $635$."
+  ],
+  "correctAnswer": "D",
+  "explanation": "Tính ngược từ cuối: sau người thứ bảy còn $1$ chiếc.\nNếu trước một lần bán có $r$ chiếc thì sau lần bán còn $\\dfrac r2-2$ chiếc, nên số bánh trước lần bán bằng $2(\\text{số còn lại}+2)$.\nTính ngược được số bánh ban đầu là $636$ chiếc.\nSố bánh đã bán là $636-1=635$ chiếc.\nChọn D."
+ },
+ {
+  "id": 32,
+  "type": "drag_drop",
+  "content": "Cho khai triển $(1+x+x^2+x^3)^5=a_0+a_1x+a_2x^2+\\dots+a_{15}x^{15}$.<br>1) Giá trị của $S=a_0+a_1+\\dots+a_{15}$ bằng [1].<br>2) Giá trị của $a_{10}$ bằng [2].",
+  "choices": [
+   "$1024$",
+   "$100$",
+   "$101$",
+   "$128$"
+  ],
+  "correctAnswer": [
+   "$1024$",
+   "$101$"
+  ],
+  "explanation": "Ô 1: thay $x=1$ được $S=(1+1+1+1)^5=4^5=1024$.\nÔ 2: vì $1+x+x^2+x^3=\\dfrac{1-x^4}{1-x}$ nên $a_{10}=C_{14}^{4}-5C_{10}^{4}+10C_{6}^{4}=1001-1050+150=101$."
+ },
+ {
+  "id": 33,
+  "type": "true_false",
+  "content": "Với mỗi số nguyên dương $n$, đặt $u_n=\\frac{n}{\\sqrt{4n^4+1}}+\\frac{n}{\\sqrt{4n^4+2}}+\\dots+\\frac{n}{\\sqrt{4n^4+n}}$. Mỗi phát biểu sau đây là đúng hay sai?",
+  "options": [],
+  "propositions": [
+   "a) $\\lim_{n\\to+\\infty}\\frac{n}{\\sqrt{4n^4+1}}=0$.",
+   "b) $\\lim_{n\\to+\\infty}u_n=0$.",
+   "c) Tồn tại vô số số nguyên dương $n$ để $u_n>\\frac{10^{90}}{2\\cdot 10^{90}+1}$."
+  ],
+  "correctAnswer": {
+   "0": "true",
+   "1": "false",
+   "2": "true"
+  },
+  "explanation": "a) Đúng: $\\dfrac{n}{\\sqrt{4n^4+1}}\\sim\\dfrac{1}{2n}\\to0$.\nb) Sai: mỗi số hạng của $u_n$ nằm giữa $\\dfrac{n}{\\sqrt{4n^4+n}}$ và $\\dfrac{n}{\\sqrt{4n^4+1}}$, nên $\\dfrac{n^2}{\\sqrt{4n^4+n}}\\le u_n\\le\\dfrac{n^2}{\\sqrt{4n^4+1}}$;\nhai đầu cùng tiến tới $\\dfrac12$, vậy $\\lim u_n=\\dfrac12\\ne0$.\nc) Đúng: $\\dfrac{10^{90}}{2\\cdot10^{90}+1}<\\dfrac12$ và $u_n\\to\\dfrac12$ nên $u_n$ vượt ngưỡng này với mọi $n$ đủ lớn, tức có vô số $n$ như vậy."
+ },
+ {
+  "id": 34,
+  "type": "multiple_choice",
+  "content": "Cho hàm số $y=f(x)$ là hàm đa thức bậc bốn, có đồ thị $y=f'(x)$ như hình vẽ dưới đây.<br><img src='https://i.postimg.cc/dQCHwTC5/34.png' class='mt-4 mb-4 w-full max-w-xs mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Phương trình $f(x)=0$ có $4$ nghiệm thực phân biệt khi và chỉ khi",
+  "options": [
+   "A. $f(0)<0$.",
+   "B. $f(0)<0&lt;f(n)$.",
+   "C. $f(0)>0$.",
+   "D. $f(0)<0&lt;f(m)$."
+  ],
+  "correctAnswer": "D",
+  "explanation": "Từ đồ thị $y=f'(x)$, dấu của $f'$ cho biết các khoảng đồng biến, nghịch biến và các điểm cực trị của $f$.\nĐể đồ thị $y=f(x)$ cắt trục hoành tại $4$ điểm phân biệt, giá trị cực trị tại $x=0$ phải âm và giá trị cực trị tại $x=m$ phải dương (điều kiện ở cực trị còn lại tự động thỏa mãn theo hình vẽ).\nVậy điều kiện cần và đủ là $f(0)<0&lt;f(m)$.\nChọn D."
+ },
+ {
+  "id": 35,
+  "type": "drag_drop",
+  "content": "Hình bên là bản mô phỏng một đường trượt ván bằng bê tông, phần đường cong là đồ thị hàm bậc ba $y=f(x)=ax^3+bx^2+cx+d$ nhận điểm $O$ làm tâm đối xứng và nối liền tiếp tuyến ngang với hai đầu (chiều cao $3\\text{ m}$, chiều ngang $4\\text{ m}$).<br><img src='https://i.postimg.cc/jdQMJ0Zh/35.png' class='mt-4 mb-4 w-full max-w-sm mx-auto rounded-lg border border-gray-200 shadow-sm'><br>1) Giá trị $2f(-2)$ bằng [1].<br>2) Giá trị $8f'(0)$ bằng [2].<br>3) Giá trị của $4a-5c$ bằng [3].",
+  "choices": [
+   "$-3$",
+   "$-9$",
+   "$6$",
+   "$3$"
+  ],
+  "correctAnswer": [
+   "$3$",
+   "$-9$",
+   "$6$"
+  ],
+  "explanation": "Đường cong nhận $O$ làm tâm đối xứng, rộng $4\\text{ m}$ và cao $3\\text{ m}$ nên hai đầu là $\\left(-2;\\dfrac32\\right)$ và $\\left(2;-\\dfrac32\\right)$, đồng thời $f$ là hàm lẻ: $f(x)=ax^3+cx$.\nTiếp tuyến ngang ở hai đầu cho $f'(-2)=12a+c=0$, còn $f(-2)=-8a-2c=\\dfrac32$; giải được $a=\\dfrac{3}{32}$, $c=-\\dfrac98$.\nÔ 1: $2f(-2)=3$.\nÔ 2: $8f'(0)=8c=-9$.\nÔ 3: $4a-5c=\\dfrac38+\\dfrac{45}{8}=6$."
+ },
+ {
+  "id": 36,
+  "type": "multiple_choice",
+  "content": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang vuông tại $A$ và $D$ với $AB=AD=2CD=2a$. Hình chiếu vuông góc của $S$ trên mặt phẳng $(ABCD)$ là trung điểm $M$ của $AD$ (như hình vẽ).<br><img src='https://i.postimg.cc/CKd7tZYD/36.png' class='mt-4 mb-4 w-full max-w-xs mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Biết khoảng cách từ $D$ đến $(SBC)$ bằng $\\frac{a\\sqrt{15}}{5}$. Số đo của góc nhị diện $[S,BC,A]$ là",
+  "options": [
+   "A. $30^\\circ$.",
+   "B. $90^\\circ$.",
+   "C. $60^\\circ$.",
+   "D. $45^\\circ$."
+  ],
+  "correctAnswer": "C",
+  "explanation": "Gọi $\\varphi$ là góc nhị diện $[S,BC,A]$.\nĐường thẳng $BC$ đi qua $B$ và $C$; khoảng cách từ $D$ tới $BC$ trong mặt phẳng đáy bằng $\\dfrac{2a}{\\sqrt5}$ (đặt hệ trục với $A(0;0)$, $B(2a;0)$, $C(a;2a)$, $D(0;2a)$ thì $BC:2x+y-4a=0$).\nKhoảng cách từ $D$ tới mặt phẳng $(SBC)$ bằng khoảng cách từ $D$ tới $BC$ nhân với $\\sin\\varphi$, nên $\\dfrac{a\\sqrt{15}}{5}=\\dfrac{2a}{\\sqrt5}\\sin\\varphi$, suy ra $\\sin\\varphi=\\dfrac{\\sqrt3}{2}$ và $\\varphi=60^\\circ$.\nChọn C."
+ },
+ {
+  "id": 37,
+  "type": "true_false",
+  "content": "Trong không gian $Oxyz$, cho điểm $A(1;2;-3)$ và đường thẳng $d:\\frac{x-2}{1}=\\frac{y+1}{-2}=\\frac{z}{3}$. Gọi $(P)$ là mặt phẳng chứa đường thẳng $d$ sao cho khoảng cách từ điểm $A$ đến $(P)$ là lớn nhất. Gọi $H, K$ lần lượt là chân đường vuông góc kẻ từ $A$ xuống $d$ và $(P)$. Mỗi phát biểu sau đây là đúng hay sai?",
+  "options": [],
+  "propositions": [
+   "a) Tọa độ điểm $H$ là $\\left(\\frac{6}{7};\\frac{9}{7};\\frac{24}{7}\\right)$.",
+   "b) $AH\\le AK$.",
+   "c) Khoảng cách từ $A$ đến đường thẳng $d$ là $\\frac{\\sqrt{35}}{7}$.",
+   "d) Phương trình mặt phẳng $(P)$ là $x+5y+3z+3=0$."
+  ],
+  "correctAnswer": {
+   "0": "false",
+   "1": "true",
+   "2": "true",
+   "3": "true"
+  },
+  "explanation": "Đường thẳng $d$ qua $(2;-1;0)$ có vectơ chỉ phương $(1;-2;3)$.\nHình chiếu của $A(1;2;-3)$ lên $d$ ứng với tham số $t=-\\dfrac87$, cho $H\\left(\\dfrac67;\\dfrac97;-\\dfrac{24}{7}\\right)$ và $AH=\\dfrac{\\sqrt{35}}{7}$.\nMặt phẳng $(P)$ chứa $d$ và cách $A$ xa nhất là mặt phẳng qua $d$ vuông góc với $AH$, có vectơ pháp tuyến cùng phương với $\\overrightarrow{AH}$ tỉ lệ $(1;5;3)$, phương trình $x+5y+3z+3=0$;\nkhi đó chân đường vuông góc $K$ trùng $H$ nên $AK=AH$.\nVậy a) Sai (tọa độ $z$ của $H$ là $-\\dfrac{24}{7}$), b) Đúng vì $AH=AK$, c) Đúng, d) Đúng."
+ },
+ {
+  "id": 38,
+  "type": "multiple_choice",
+  "content": "Trong không gian $Oxyz$, cho điểm $K(1;1;-2)$ và mặt cầu $(S): (x-1)^2+(y-1)^2+(z+1)^2=100$. Cho hai điểm $A, B$ thay đổi trên mặt cầu $(S)$ nhưng luôn thỏa mãn điều kiện $AB=16$. Giá trị nhỏ nhất của biểu thức $KA^2-KB^2$ là",
+  "options": [
+   "A. $0$.",
+   "B. $-256$.",
+   "C. $-32\\sqrt{17}$.",
+   "D. $-32$."
+  ],
+  "correctAnswer": "D",
+  "explanation": "Mặt cầu có tâm $I(1;1;-1)$, bán kính $10$.\nĐặt $\\vec a=\\overrightarrow{IA}$, $\\vec b=\\overrightarrow{IB}$ và $\\vec k=\\overrightarrow{IK}=(0;0;-1)$.\nKhi đó $KA^2-KB^2=-2(\\vec a-\\vec b)\\cdot\\vec k$.\nVì $|\\vec a-\\vec b|=AB=16$ và $|\\vec k|=1$ nên $(\\vec a-\\vec b)\\cdot\\vec k\\le16$, đẳng thức đạt được khi $\\vec a-\\vec b$ cùng hướng $\\vec k$ (vẫn chọn được $A,B$ trên mặt cầu với $AB=16$).\nVậy giá trị nhỏ nhất là $-32$.\nChọn D."
+ },
+ {
+  "id": 39,
+  "type": "fill_blank",
+  "content": "Trong một cuộc thi nấu ăn, xác suất làm xong bánh đúng thời gian quy định của Mai, Nga, Phương lần lượt là $x, y$ và $0,18$ ($x&lt;y$). Biết xác suất để ít nhất một người làm xong bánh đúng giờ là $0,7991$ và xác suất để cả ba đều làm xong đúng giờ là $0,0351$. Xác suất để có đúng hai người làm xong bánh đúng thời gian là ________. <i>(Dùng dấu phẩy phân cách phần thập phân).</i>",
+  "options": [],
+  "correctAnswer": "0,2607",
+  "explanation": "Ba sự kiện độc lập.\nCả ba cùng xong đúng giờ cho $x\\cdot y\\cdot0,18=0,0351$, nên $xy=0,195$.\nÍt nhất một người xong đúng giờ cho $1-(1-x)(1-y)(1-0,18)=0,7991$, nên $(1-x)(1-y)=0,245$, từ đó $x+y=0,95$ (và $\\{x;y\\}=\\{0,3;0,65\\}$).\nXác suất đúng hai người xong đúng giờ là $xy\\cdot0,82+0,18(x+y-2xy)=0,1599+0,1008=0,2607$."
+ },
+ {
+  "id": 40,
+  "type": "multiple_choice",
+  "content": "Trong một buổi tập sút penalty của một câu lạc bộ có $85\\%$ cầu thủ lựa chọn sút bóng về phía bên trái của khung thành. Nếu đá về bên trái thì xác suất ghi bàn là $0,7$, còn nếu không đá về bên trái thì xác suất ghi bàn là $0,6$. Chọn ngẫu nhiên một cầu thủ, biết rằng cầu thủ này ghi bàn. Xác suất để cầu thủ đó đá bóng về phía bên trái khung thành là",
+  "options": [
+   "A. $\\frac{119}{200}$.",
+   "B. $\\frac{51}{100}$.",
+   "C. $\\frac{34}{41}$.",
+   "D. $\\frac{119}{137}$."
+  ],
+  "correctAnswer": "D",
+  "explanation": "Theo công thức Bayes, xác suất cầu thủ đã sút về bên trái biết rằng ghi bàn là $\\dfrac{0,85\\cdot0,7}{0,85\\cdot0,7+0,15\\cdot0,6}=\\dfrac{0,595}{0,685}=\\dfrac{119}{137}$.\nChọn D."
+ }
+];

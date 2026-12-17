@@ -42,6 +42,34 @@
             Object.values(usersObj || {}).forEach(u => { if (u) max = Math.max(max, parseSbdNumber(u.sbd)); });
             return max + 1;
         }
+        async function syncPublicScore() {
+            if (!currentUser || !currentSessionEmail) return;
+            try {
+                await fetch(`${FIREBASE_DB_URL}/publicScores/${vlcmSafeKey(currentSessionEmail)}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: currentUser.name || '',
+                        sbd: currentUser.sbd || '',
+                        comboExams: Array.isArray(currentUser.comboExams) ? currentUser.comboExams : [],
+                        updatedAt: Date.now()
+                    })
+                });
+            } catch (e) { /* mất mạng: lần đăng nhập/nộp bài sau đồng bộ lại */ }
+        }
+        async function fetchRankingUsers() {
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/publicScores.json`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && Object.keys(data).length) return data;
+                }
+            } catch (e) {}
+            // Giai đoạn chuyển đổi: nhánh publicScores còn trống thì đọc
+            // /users như trước; sau khi khóa luật Firebase, nhánh này tự
+            // đầy dần mỗi lần học sinh đăng nhập hoặc nộp bài tổ hợp.
+            return fetchAllUsers();
+        }
         async function fetchAllUsers() {
             const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
             if (!res.ok) throw new Error('users fetch failed');
@@ -90,7 +118,7 @@
             try {
                 const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
                 if (currentSessionEmail) {
-                    users[currentSessionEmail] = currentUser;
+                    users[currentSessionEmail] = vlcmMergeLocalSecrets(users[currentSessionEmail], currentUser);
                     localStorage.setItem('yaecute_users', JSON.stringify(users));
                 }
                 if (currentUser && currentUser.sbd) localStorage.setItem('vlcm_sbd', currentUser.sbd);
@@ -323,6 +351,11 @@
                 }
             } catch (e) {}
             mixedExamDefs = defs.filter(d => d && d.id && MIXED_SUBJECTS[d.subject]);
+            // Đề ghép dựng lại từ câu của đề nguồn: tải các đề nguồn trước.
+            if (typeof ensureAllExamQuestions === 'function' && mixedExamDefs.length) {
+                const sourceIds = [...new Set(mixedExamDefs.flatMap(d => d.sourceExamIds || []))];
+                await ensureAllExamQuestions(sourceIds);
+            }
             mixedExamDefs.forEach(materializeMixedExam);
             saveMixedDefsLocally();
         }
@@ -337,10 +370,15 @@
             const missing = combo.subjects.filter(subject => !comboSubjectAvailable(subject));
             return { available: missing.length === 0, missing };
         }
-        function openMixedExamModal() {
+        async function openMixedExamModal() {
             if (!currentUser || !currentSessionEmail) { showToast('Bạn đăng nhập trước rồi ghép đề nhé.'); return; }
             document.getElementById('modal-mixed-exam').classList.remove('hidden');
             renderMixedModal();
+            // Ghép đề cần câu hỏi của các đề nguồn: tải đủ rồi vẽ lại số câu.
+            if (typeof ensureAllExamQuestions === 'function') {
+                await ensureAllExamQuestions();
+                renderMixedModal();
+            }
         }
         function closeMixedExamModal() { document.getElementById('modal-mixed-exam').classList.add('hidden'); }
         function setMixedCombo(code) {
@@ -437,6 +475,7 @@
         }
         async function createMixedExam() {
             if (!currentUser || !currentSessionEmail) { showToast('Bạn đăng nhập trước rồi ghép đề nhé.'); return; }
+            if (typeof ensureAllExamQuestions === 'function') await ensureAllExamQuestions();
             const combo = COMBO_DEFINITIONS.find(c => c.code === mixedSelectedCombo) || COMBO_DEFINITIONS[0];
             const av = comboAvailability(combo);
             if (!av.available) { showToast(`Tổ hợp ${combo.code} chưa đủ đề môn ${av.missing.map(m => COMBO_SUBJECT_LABELS[m]).join(', ')}.`); return; }
@@ -515,7 +554,7 @@
             try {
                 const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
                 if (currentSessionEmail) {
-                    users[currentSessionEmail] = currentUser;
+                    users[currentSessionEmail] = vlcmMergeLocalSecrets(users[currentSessionEmail], currentUser);
                     localStorage.setItem('yaecute_users', JSON.stringify(users));
                 }
                 localStorage.setItem('vlcm_combo_exams_' + vlcmSafeKey(currentSessionEmail || 'guest'), JSON.stringify(currentUser.comboExams));
@@ -529,6 +568,7 @@
                     body: JSON.stringify({ comboExams: currentUser.comboExams, scores: currentUser.scores || [], sbd: currentUser.sbd || null })
                 });
             } catch (e) { /* Mất mạng: kết quả vẫn lưu trên máy */ }
+            syncPublicScore();
         }
         function showComboResult(record) {
             const body = document.getElementById('combo-result-body');
@@ -654,7 +694,7 @@
             const ranking = document.getElementById('combo-ranking');
             if (ranking) ranking.innerHTML = '<div class="text-center text-gray-500 font-semibold py-8"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Đang tải điểm của lớp...</div>';
             if (force || !comboUsersCache) {
-                try { comboUsersCache = await fetchAllUsers(); }
+                try { comboUsersCache = await fetchRankingUsers(); }
                 catch (e) { comboUsersCache = {}; }
             }
             renderComboRanking();
@@ -670,7 +710,7 @@
                 return;
             }
             result.innerHTML = '<div class="text-center text-gray-500 font-semibold py-6"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Đang tra cứu ' + vlcmEsc(sbd) + '...</div>';
-            try { comboUsersCache = await fetchAllUsers(); } catch (e) { /* dùng cache cũ nếu mất mạng */ }
+            try { comboUsersCache = await fetchRankingUsers(); } catch (e) { /* dùng cache cũ nếu mất mạng */ }
             const found = findUserBySbd(comboUsersCache || {}, sbd);
             if (!found) {
                 result.innerHTML = `<div class="vlcm-feature-note" style="margin-top:0">Không tìm thấy học viên có số báo danh <b>${vlcmEsc(sbd)}</b>. Bạn kiểm tra lại số báo danh rồi tra cứu nhé.</div>`;
@@ -924,7 +964,7 @@
             try {
                 const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
                 if (currentSessionEmail) {
-                    users[currentSessionEmail] = currentUser;
+                    users[currentSessionEmail] = vlcmMergeLocalSecrets(users[currentSessionEmail], currentUser);
                     localStorage.setItem('yaecute_users', JSON.stringify(users));
                 }
             } catch (e) {}

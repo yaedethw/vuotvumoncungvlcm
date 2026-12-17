@@ -1,0 +1,67 @@
+{
+    "rules": {
+        ".read": false,
+        ".write": false,
+        "classInfo": {
+            ".read": "auth != null",
+            ".write": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'"
+        },
+        "communityPosts": {
+            ".read": "auth != null",
+            ".write": "auth != null"
+        },
+        "communityStories": {
+            ".read": "auth != null",
+            ".write": "auth != null"
+        },
+        "coursePrices": {
+            ".read": "auth != null",
+            ".write": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'"
+        },
+        "libraryDocs": {
+            ".read": "auth != null",
+            ".write": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'"
+        },
+        "liveRooms": {
+            ".read": "auth != null",
+            ".write": "auth != null"
+        },
+        "mixedExams": {
+            "$key": {
+                ".read": "auth != null && ($key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth.token.email === 'trhuyvan270809@gmail.com')",
+                ".write": "auth != null && ($key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth.token.email === 'trhuyvan270809@gmail.com')"
+            }
+        },
+        "rooms": {
+            ".read": "auth != null",
+            ".write": "auth != null"
+        },
+        "sbdCounter": {
+            ".read": "auth != null",
+            ".write": "auth != null"
+        },
+        "topupRequests": {
+            "$id": {
+                ".read": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (data.exists() && data.child('email').val() === auth.token.email) || (!data.exists() && newData.child('email').val() === auth.token.email))",
+                ".write": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (!data.exists() && newData.child('email').val() === auth.token.email))"
+            },
+            ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'"
+        },
+        "users": {
+            "$key": {
+                ".read": "auth != null && ($key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth.token.email === 'trhuyvan270809@gmail.com')",
+                ".validate": "!newData.hasChild('password')",
+                ".write": "auth != null && ($key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth.token.email === 'trhuyvan270809@gmail.com')"
+            },
+            ".indexOn": [
+                "sbd"
+            ]
+        },
+        "publicScores": {
+            ".read": "auth != null",
+            "$key": {
+                ".write": "auth != null && ($key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth.token.email === 'trhuyvan270809@gmail.com')"
+            }
+        }
+    }
+}

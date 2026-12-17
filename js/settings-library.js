@@ -171,7 +171,7 @@
             }
 
             let users = JSON.parse(localStorage.getItem('yaecute_users'));
-            users[currentSessionEmail] = currentUser;
+            users[currentSessionEmail] = vlcmMergeLocalSecrets(users[currentSessionEmail], currentUser);
             localStorage.setItem('yaecute_users', JSON.stringify(users));
 
 

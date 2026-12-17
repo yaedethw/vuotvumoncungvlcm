@@ -182,7 +182,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             if (!currentUser || !currentSessionEmail) return;
             try {
                 const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
-                users[currentSessionEmail] = currentUser;
+                users[currentSessionEmail] = vlcmMergeLocalSecrets(users[currentSessionEmail], currentUser);
                 localStorage.setItem('yaecute_users', JSON.stringify(users));
             } catch (e) {}
             if (!FIREBASE_DB_URL.includes('DAN_LINK')) {
@@ -225,7 +225,31 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             const currentPassword = currentInput ? currentInput.value : '';
             const newPassword = newInput ? newInput.value : '';
             const confirmPassword = confirmInput ? confirmInput.value : '';
-            if (!currentUser.password || currentPassword !== currentUser.password) {
+            // currentUser không giữ mật khẩu: lấy bản băm đã lưu trên máy
+            // (hoặc hồ sơ cũ) để kiểm tra mật khẩu hiện tại.
+            let storedAccount = null;
+            try {
+                const storedUsers = JSON.parse(localStorage.getItem('yaecute_users') || '{}') || {};
+                storedAccount = storedUsers[currentSessionEmail] || null;
+            } catch (e) {}
+            if (!storedAccount && typeof FIREBASE_DB_URL !== 'undefined' && !FIREBASE_DB_URL.includes('DAN_LINK')) {
+                try {
+                    const safeKey = currentSessionEmail.replace(/[.#$\[\]]/g, '_');
+                    const res = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(safeKey)}.json`);
+                    if (res.ok) storedAccount = await res.json();
+                } catch (e) {}
+            }
+            const verifiedCurrent = storedAccount
+                ? await vlcmVerifyPassword(storedAccount, currentPassword)
+                : { ok: false };
+            // Đã bật Firebase Auth thì mật khẩu hiện tại đúng là đăng nhập
+            // lại được bằng chính mật khẩu đó.
+            let authVerified = false;
+            if (!verifiedCurrent.ok && typeof vlcmFirebaseAuthEnabled === 'function' && vlcmFirebaseAuthEnabled()) {
+                try { await vlcmAuthSignIn(currentSessionEmail, currentPassword); authVerified = true; }
+                catch (e) {}
+            }
+            if (!verifiedCurrent.ok && !authVerified) {
                 showToast('Mật khẩu hiện tại chưa đúng, bạn kiểm tra lại nhé.');
                 if (currentInput) currentInput.focus();
                 return;
@@ -250,19 +274,28 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                 button.classList.add('opacity-60', 'cursor-not-allowed');
             }
             try {
+                // Đã bật Firebase Auth: đổi mật khẩu ngay trên Firebase Auth
+                // trước, hồ sơ Database chỉ xóa bản băm cũ.
+                if (vlcmFirebaseAuthEnabled()) await vlcmAuthChangePassword(newPassword);
+                const hashedNew = await vlcmHashPassword(newPassword);
                 if (!FIREBASE_DB_URL.includes('DAN_LINK')) {
                     const safeKey = currentSessionEmail.replace(/[.#$\[\]]/g, '_');
                     const response = await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
                         method: 'PATCH',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ password: newPassword })
+                        body: JSON.stringify(Object.assign(
+                            { password: null },
+                            vlcmFirebaseAuthEnabled() ? { passwordHash: null, passwordSalt: null, passwordAlgo: null } : hashedNew
+                        ))
                     });
                     if (!response.ok) throw new Error('firebase');
                 }
-                currentUser.password = newPassword;
                 try {
                     const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
-                    users[currentSessionEmail] = currentUser;
+                    users[currentSessionEmail] = Object.assign(
+                        vlcmStripSecrets(currentUser),
+                        vlcmFirebaseAuthEnabled() ? {} : hashedNew
+                    );
                     localStorage.setItem('yaecute_users', JSON.stringify(users));
                 } catch (e) {}
                 if (currentInput) currentInput.value = '';
@@ -472,7 +505,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             }
 
             const users = JSON.parse(localStorage.getItem('yaecute_users')) || {};
-            users[currentSessionEmail] = currentUser;
+            users[currentSessionEmail] = vlcmMergeLocalSecrets(users[currentSessionEmail], currentUser);
             localStorage.setItem('yaecute_users', JSON.stringify(users));
 
             document.querySelectorAll(`[data-star-exam="${examId}"]`).forEach(btn => {

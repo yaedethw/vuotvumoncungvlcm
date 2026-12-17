@@ -54,8 +54,8 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=123">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=123">
+    <link rel="stylesheet" href="css/vlcm.css?v=124">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=124">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -568,6 +568,7 @@
                         <div class="text-lg font-black text-orange-600 leading-none mt-1"><span id="streak-days-count">0</span> ngày</div>
                     </div>
                     <div id="vlcm-streak-week" class="w-full"></div>
+                    <div id="vlcm-study-reminder" class="w-full"></div>
                     
                     <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-gray-800 text-white text-xs p-2.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none text-center z-50 shadow-lg">
                         Hoàn thành ít nhất 1 bài thi mỗi ngày để duy trì ngọn lửa! 🔥
@@ -2215,22 +2216,24 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=123"></script>
-    <script src="data/exams-questions.js?v=123"></script>
-    <script src="data/courses.js?v=123"></script>
-    <script src="data/library.js?v=123"></script>
-    <script src="js/core.js?v=123"></script>
-    <script src="js/auth.js?v=123"></script>
-    <script src="js/courses.js?v=123"></script>
-    <script src="js/home-community.js?v=123"></script>
-    <script src="js/settings-library.js?v=123"></script>
-    <script src="js/exam.js?v=123"></script>
-    <script src="js/history.js?v=123"></script>
-    <script src="js/realtime.js?v=123"></script>
-    <script src="js/gemini-countdown.js?v=123"></script>
-    <script src="js/mixed-combo.js?v=123"></script>
-    <script src="js/wallet.js?v=123"></script>
-    <script src="js/guard.js?v=123"></script>
-    <script src="js/vlcm-plus.js?v=123"></script>
+    <script src="data/exams-meta.js?v=124"></script>
+    <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
+    <script src="js/exam-data-loader.js?v=124"></script>
+    <script src="data/courses.js?v=124"></script>
+    <script src="data/library.js?v=124"></script>
+    <script src="js/core.js?v=124"></script>
+    <script src="js/vlcm-security.js?v=124"></script>
+    <script src="js/auth.js?v=124"></script>
+    <script src="js/courses.js?v=124"></script>
+    <script src="js/home-community.js?v=124"></script>
+    <script src="js/settings-library.js?v=124"></script>
+    <script src="js/exam.js?v=124"></script>
+    <script src="js/history.js?v=124"></script>
+    <script src="js/realtime.js?v=124"></script>
+    <script src="js/gemini-countdown.js?v=124"></script>
+    <script src="js/mixed-combo.js?v=124"></script>
+    <script src="js/wallet.js?v=124"></script>
+    <script src="js/guard.js?v=124"></script>
+    <script src="js/vlcm-plus.js?v=124"></script>
 </body>
 </html>

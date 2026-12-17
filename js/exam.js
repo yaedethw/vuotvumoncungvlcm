@@ -1,9 +1,11 @@
         // --- PHÒNG THI SOLO ---
-        function openConfirmModal(examId) {
+        async function openConfirmModal(examId) {
             const examInfo = examsMeta.find(e => e.id === examId);
             if(!examInfo) return alert("Không tìm thấy dữ liệu đề thi!");
             // Đề trả phí: chưa mua gói phòng luyện thì mở cửa hàng thay vì vào thi
             if (examInfo.isVip && !isVipUnlocked('practice-' + String(examInfo.type || '').toLowerCase())) { openShopModal('practice-' + String(examInfo.type || '').toLowerCase(), null, examId); return; }
+            // Chỉ tải câu hỏi của đúng đề này (~36 KB) thay vì cả kho đề.
+            if (typeof ensureExamQuestions === 'function') await ensureExamQuestions(examId);
 
             const actualCount = (allExamsData[examId] && allExamsData[examId].length > 0) ? allExamsData[examId].length : examInfo.questionsCount;
 
@@ -147,7 +149,7 @@
             if (merged.includes('all')) currentUser.isVip = true;
             cacheAccountScopes(merged);
             try {
-                users[currentSessionEmail] = currentUser;
+                users[currentSessionEmail] = vlcmMergeLocalSecrets(users[currentSessionEmail], currentUser);
                 localStorage.setItem('yaecute_users', JSON.stringify(users));
             } catch (e) {}
             clearLegacy();
@@ -412,7 +414,7 @@
                 cacheAccountScopes(scopes);
                 if (currentSessionEmail) {
                     const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
-                    users[currentSessionEmail] = currentUser;
+                    users[currentSessionEmail] = vlcmMergeLocalSecrets(users[currentSessionEmail], currentUser);
                     localStorage.setItem('yaecute_users', JSON.stringify(users));
                 }
             } catch (e) {}
@@ -1276,7 +1278,7 @@
         // bật lên thì vào thi không phóng toàn màn hình, không hiện bảng Esc.
         // Học sinh không thấy công tắc này; kể cả tự sửa localStorage cũng
         // không áp dụng vì code kiểm tra đúng email giáo viên trước khi dùng.
-        const EXAM_FULLSCREEN_RECORDING_ADMIN_EMAILS = ['trhuyvan270809@gmail.com', 'admin@gmail.com'];
+        const EXAM_FULLSCREEN_RECORDING_ADMIN_EMAILS = ['trhuyvan270809@gmail.com'];
         function examFullscreenRecordingAdminEmail() {
             const email = String((typeof currentSessionEmail !== 'undefined' && currentSessionEmail) || (typeof currentUser !== 'undefined' && currentUser && currentUser.email) || '').trim().toLowerCase();
             return EXAM_FULLSCREEN_RECORDING_ADMIN_EMAILS.includes(email) ? email : '';
@@ -1408,7 +1410,9 @@
             }
         });
 
-        function startActualExam() {
+        async function startActualExam() {
+            // Chốt an toàn: câu hỏi của đề phải có mặt trước khi dựng bài thi.
+            if (typeof ensureExamQuestions === 'function') await ensureExamQuestions(currentExamId);
             document.getElementById('modal-confirm').classList.add('hidden');
             setExamMode(true);
             enterExamFullscreen();

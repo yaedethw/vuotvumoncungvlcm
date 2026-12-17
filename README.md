@@ -19,9 +19,11 @@ lên GitHub là web cập nhật.
 | `js/realtime.js` | Phòng Thực Chiến (thi đấu trực tiếp) |
 | `js/gemini-countdown.js` | Gia sư AI Gemini + đếm ngược |
 | `js/mixed-combo.js`, `js/wallet.js`, `js/guard.js` | Ghép đề tổ hợp, ví/khóa học, chống gian lận |
-| `js/vlcm-plus.js` | Xem đề mẫu không cần đăng nhập, sổ câu sai, chuỗi học tập theo tuần |
+| `js/vlcm-plus.js` | Xem đề mẫu không cần đăng nhập, sổ câu sai + ôn lặp lại, chuỗi học tập, nhắc học |
+| `js/vlcm-security.js` | Bảo mật tài khoản: băm mật khẩu, Firebase Authentication |
+| `js/exam-data-loader.js` | Tải câu hỏi theo từng đề khi cần |
 | `data/exams-meta.js` | Danh sách đề (tên, loại TSA/HSA/THPT, VIP hay miễn phí) |
-| `data/exams-questions.js` | Câu hỏi của từng đề |
+| `data/questions/<mã-đề>.js` | Câu hỏi tách theo từng đề, chỉ tải đề học sinh mở |
 | `data/courses.js`, `data/library.js` | Dữ liệu khóa học và tài liệu |
 | `file/` | Ảnh câu hỏi, PDF đề |
 | `manifest.json`, `sw.js` | PWA: cài như app, cache để mở nhanh/dùng khi mạng yếu |
@@ -31,10 +33,10 @@ lên GitHub là web cập nhật.
 - Mỗi lần sửa file JS/CSS, tăng số phiên bản `?v=...` trong `index.html`
   và `CACHE_NAME` trong `sw.js` (ví dụ `v123` → `v124`) để học sinh
   không bị kẹt bản cache cũ.
-- Các file `exam.js`, `vlcm.css` ở thư mục gốc và `js/exams-meta.js`,
-  `js/exams-questions.js` **không được `index.html` nạp** (bản đang chạy
-  nằm trong `js/` và `data/`). Sửa nhầm vào các file này web sẽ không đổi.
-  Nên xóa chúng khi rảnh để khỏi rối.
+- Các file trùng cũ (`exam.js`, `vlcm.css` ở gốc, `js/exams-meta.js`,
+  `js/exams-questions.js`, `data/exam.js`, `data/exams-questions.js`)
+  không còn được web nạp — hãy xóa khỏi GitHub để khỏi sửa nhầm.
+  Câu hỏi nay nằm ở `data/questions/`, sửa đề nào mở file của đề đó.
 - Đề VIP (`isVip: true` trong `data/exams-meta.js`): khách chưa đăng nhập
   chỉ xem thử 3 câu đầu ở mục "Xem đề mẫu"; đề miễn phí xem thử 5 câu.
 - API key Gemini của học sinh chỉ lưu trong `localStorage` trên máy của
@@ -51,3 +53,16 @@ lên GitHub là web cập nhật.
 4. **Đăng nhập/Gia sư AI thân thiện hơn** — nhãn Email khớp ô nhập, khách
    mới được chào "Chào mừng đến với VLCM", mở Gia sư AI không còn bị chặn
    ngay bởi khung nhập API key.
+
+## Cập nhật v124 (12/2026) — bảo mật, tốc độ, ôn lặp lại
+
+- **Bảo mật:** bỏ tài khoản admin viết sẵn trong code; mật khẩu lưu bản
+  băm PBKDF2 thay vì chữ thường, tài khoản cũ tự chuyển đổi khi đăng
+  nhập; sẵn sàng Firebase Authentication + `database.rules.json` khóa
+  dữ liệu theo từng học sinh. Cô làm theo `HUONG-DAN-BAO-MAT.md`.
+- **Tốc độ:** câu hỏi tách theo đề trong `data/questions/`, trang đăng
+  nhập không còn nạp 1,9 MB câu hỏi; xem đề mẫu chỉ tải đúng đề đã bấm,
+  đăng nhập xong web tải nền lúc rảnh.
+- **Ôn lặp lại ngắt quãng:** câu sai vào lịch ôn 1 → 3 → 7 → 14 → 30
+  ngày, sổ câu sai có tab "Đến hạn ôn", số trên menu là số câu đến hạn
+  hôm nay, thanh bên có thẻ nhắc học + nút bật thông báo nhắc học.

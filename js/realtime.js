@@ -951,6 +951,7 @@
         }
 
         async function hostStartRtRoom() {
+            if (typeof ensureAllExamQuestions === 'function') await ensureAllExamQuestions();
             if (!rtRoom || !rtRoom.isHost) return;
             const room = await rtFetchRoom(rtRoom.code);
             const counts = rtTeamCounts(room && room.players ? room.players : {});
@@ -1129,7 +1130,8 @@
         let rtTimerInterval = null;
         let rtPlayers = [];
 
-        function startRealtimeExam() {
+        async function startRealtimeExam() {
+            if (typeof ensureAllExamQuestions === 'function') await ensureAllExamQuestions();
             const settings = saveRtSettingsFromLobby(true);
             if (!settings) return;
             rtMode = 'bot';
