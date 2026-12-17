@@ -147,6 +147,16 @@
             var msgs = await fetchJson(FIREBASE_DB_URL + '/campfire/messages.json?orderBy=%22ts%22&limitToLast=60');
             var list = (msgs.data && !msgs.data.error) ? Object.keys(msgs.data).map(function (k) { return Object.assign({ _id: k }, msgs.data[k]); }) : [];
             list.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+            // Tin nhắn tự xóa sau 15 phút: ẩn khỏi màn hình và dọn khỏi Firebase
+            var cutoff = Date.now() - 15 * 60 * 1000;
+            var expired = list.filter(function (m) { return (m.ts || 0) < cutoff; });
+            list = list.filter(function (m) { return (m.ts || 0) >= cutoff; });
+            if (expired.length && Date.now() - (state.lastCleanup || 0) > 60000) {
+                state.lastCleanup = Date.now();
+                expired.slice(0, 20).forEach(function (m) {
+                    if (m._id) fetch(db('messages/' + encodeURIComponent(m._id)), { method: 'DELETE' }).catch(function () {});
+                });
+            }
             var isNew = list.length !== state.messages.length ||
                 (list.length && state.messages.length &&
                  list[list.length - 1]._id !== state.messages[state.messages.length - 1]._id);

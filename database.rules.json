@@ -71,7 +71,7 @@
             "messages": {
                 ".indexOn": ["ts"],
                 "$id": {
-                    ".write": "(auth != null && auth.token.email === 'trhuyvan270809@gmail.com') || (!data.exists() && auth != null && newData.hasChildren(['name', 'text', 'ts']) && newData.child('text').isString() && newData.child('text').val().length <= 300)"
+                    ".write": "(auth != null && auth.token.email === 'trhuyvan270809@gmail.com') || (!newData.exists() && auth != null && data.exists() && data.child('ts').val() < now - 900000) || (!data.exists() && auth != null && newData.hasChildren(['name', 'text', 'ts']) && newData.child('text').isString() && newData.child('text').val().length <= 300)"
                 }
             },
             "fire": { ".write": "auth != null" }
