@@ -11,11 +11,24 @@
     var state = {
         open: false, me: null, seat: -1, color: COLORS[0],
         presence: {}, messages: [], pollTimer: null, beatTimer: null,
-        lastFireTs: 0, bubbles: {}
+        lastFireTs: 0, bubbles: {}, lastSendTs: 0
     };
 
     function db(path) { return FIREBASE_DB_URL + '/campfire/' + path + '.json'; }
-    function safeKey(email) { return String(email || '').replace(/[.#$\[\]]/g, '_'); }
+    function safeKey(email) {
+        // Mã băm một chiều: không lộ email học sinh qua presence/messages
+        var str = String(email || '').toLowerCase(), h1 = 5381, h2 = 52711;
+        for (var i = 0; i < str.length; i++) {
+            h1 = ((h1 * 33) ^ str.charCodeAt(i)) >>> 0;
+            h2 = ((h2 * 31) ^ str.charCodeAt(i)) >>> 0;
+        }
+        return 'u' + h1.toString(36) + h2.toString(36);
+    }
+    function safeColor(c) { return COLORS.indexOf(c) >= 0 ? c : COLORS[0]; }
+    function isAdmin() {
+        var u = (typeof currentUser !== 'undefined' && currentUser) || {};
+        return !!(u.isAdmin || u.role === 'admin');
+    }
     function esc(s) {
         return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -73,7 +86,7 @@
             return '<div class="cf-person' + (pos.back ? ' cf-back' : '') + (p.key === state.me ? ' cf-me' : '') +
                 '" style="left:' + pos.left + '%;top:' + pos.top + '%">' +
                 (showBubble ? '<div class="cf-bubble">' + esc(bubble.text) + '</div>' : '') +
-                character(p.color || COLORS[0], pos.left > 50) +
+                character(safeColor(p.color), pos.left > 50) +
                 '<div class="cf-name">' + esc(p.name || 'Bạn') + (p.key === state.me ? ' (bạn)' : '') + '</div>' +
                 '</div>';
         }).join('');
@@ -88,9 +101,11 @@
             var time = new Date(m.ts || Date.now());
             var hh = String(time.getHours()).padStart(2, '0') + ':' + String(time.getMinutes()).padStart(2, '0');
             return '<div class="cf-msg' + (mine ? ' cf-msg-me' : '') + '">' +
-                '<span class="cf-msg-name" style="color:' + esc(m.color || '#f59e0b') + '">' + esc(m.name || 'Bạn') + '</span>' +
+                '<span class="cf-msg-name" style="color:' + safeColor(m.color) + '">' + esc(m.name || 'Bạn') + '</span>' +
                 '<span class="cf-msg-text">' + esc(m.text) + '</span>' +
-                '<span class="cf-msg-time">' + hh + '</span></div>';
+                '<span class="cf-msg-time">' + hh + '</span>' +
+                (isAdmin() && m._id ? '<button type="button" class="cf-msg-del" title="Xóa tin nhắn" onclick="campfireDelete(\'' + esc(m._id) + '\')">✕</button>' : '') +
+                '</div>';
         }).join('') || '<p class="cf-chat-empty">Chưa có ai nói gì. Bạn mở lời trước nhé, lửa đang ấm lắm 🔥</p>';
         if (nearBottom) box.scrollTop = box.scrollHeight;
     }
@@ -113,7 +128,7 @@
     }
 
     async function poll() {
-        if (!state.open) return;
+        if (!state.open || document.hidden) return;
         try {
             var fetchJson = window.vlcmFetchJsonCached || function (u) {
                 return fetch(u).then(function (r) { return r.json(); }).then(function (d) { return { data: d }; });
@@ -121,7 +136,7 @@
             var pres = await fetchJson(db('presence'));
             state.presence = pres.data || {};
             var msgs = await fetchJson(FIREBASE_DB_URL + '/campfire/messages.json?orderBy=%22ts%22&limitToLast=60');
-            var list = msgs.data ? Object.keys(msgs.data).map(function (k) { return msgs.data[k]; }) : [];
+            var list = msgs.data ? Object.keys(msgs.data).map(function (k) { return Object.assign({ _id: k }, msgs.data[k]); }) : [];
             list.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
             var isNew = list.length && (!state.messages.length ||
                 list[list.length - 1].ts !== state.messages[state.messages.length - 1].ts);
@@ -141,7 +156,7 @@
     }
 
     async function heartbeat() {
-        if (!state.open) return;
+        if (!state.open || document.hidden) return;
         try {
             await fetch(db('presence/' + encodeURIComponent(state.me)), {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' },
@@ -203,6 +218,8 @@
         var input = document.getElementById('cf-input');
         var text = (input.value || '').trim().slice(0, 300);
         if (!text) return;
+        if (Date.now() - state.lastSendTs < 1200) return; // chống spam
+        state.lastSendTs = Date.now();
         input.value = '';
         var msg = { key: state.me, name: myName(), color: state.color, text: text, ts: Date.now() };
         state.messages.push(msg);
@@ -250,5 +267,16 @@
         heartbeat().then(poll);
     };
 
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && state.open) { heartbeat().then(poll); }
+    });
+    window.campfireDelete = async function (id) {
+        if (!isAdmin() || !id) return;
+        if (!window.confirm('Xóa tin nhắn này khỏi lửa trại?')) return;
+        state.messages = state.messages.filter(function (m) { return m._id !== id; });
+        renderChat();
+        try { await fetch(db('messages/' + encodeURIComponent(id)), { method: 'DELETE' }); } catch (e) {}
+        poll();
+    };
     window.addEventListener('beforeunload', function () { window.closeCampfire(); });
 })();

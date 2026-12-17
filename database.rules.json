@@ -69,8 +69,9 @@
                 "$key": { ".write": "auth != null" }
             },
             "messages": {
+                ".indexOn": ["ts"],
                 "$id": {
-                    ".write": "!data.exists() && auth != null && newData.hasChildren(['name', 'text', 'ts']) && newData.child('text').isString() && newData.child('text').val().length <= 300"
+                    ".write": "(auth != null && auth.token.email === 'trhuyvan270809@gmail.com') || (!data.exists() && auth != null && newData.hasChildren(['name', 'text', 'ts']) && newData.child('text').isString() && newData.child('text').val().length <= 300)"
                 }
             },
             "fire": { ".write": "auth != null" }

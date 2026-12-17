@@ -132,3 +132,6 @@
 #cf-colors { display: flex; gap: 5px; margin-left: auto; }
 .cf-color { width: 20px; height: 20px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
 .cf-color.active { border-color: #fff; transform: scale(1.18); }
+
+.cf-msg-del { background: none; border: none; color: #64748b; cursor: pointer; font-size: 11px; padding: 0 2px; }
+.cf-msg-del:hover { color: #f87171; }
