@@ -349,6 +349,36 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: true,
     },
+    {
+        id: "vlcmh004",
+        type: "HSA",
+        category: "math",
+        title: "VLCMH004 - Định lượng",
+        questionsCount: 50,
+        time: 75,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+    {
+        id: "vlcmh005",
+        type: "HSA",
+        category: "math",
+        title: "VLCMH005 - Định lượng",
+        questionsCount: 50,
+        time: 75,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+    {
+        id: "vlcmh006",
+        type: "HSA",
+        category: "math",
+        title: "VLCMH006 - Định lượng",
+        questionsCount: 50,
+        time: 75,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
 
     // --- Tư duy Định tính (Ngữ văn) ---
     // (Đã xóa toàn bộ đề cũ, chờ thay mới)
