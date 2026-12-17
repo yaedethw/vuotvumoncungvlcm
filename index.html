@@ -54,8 +54,9 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=128">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=128">
+    <link rel="stylesheet" href="css/vlcm.css?v=129">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=129">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=129">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -296,6 +297,9 @@
                         <i class="fa-solid fa-eye mr-1.5"></i> Xem đề mẫu — không cần đăng nhập
                     </button>
                     <p class="vlp-guest-note">Làm thử vài câu đầu của mỗi đề TSA · HSA · THPT, chấm ngay tại chỗ.</p>
+                    <button type="button" class="vlp-guest-btn" onclick="openGraphPlotter()">
+                        <i class="fa-solid fa-chart-line mr-1.5"></i> Vẽ đồ thị hàm số — miễn phí
+                    </button>
                     <p class="vlp-guest-note"><a href="gioi-thieu" style="color:#1e3a8a;font-weight:700;">Giới thiệu VLCM, bảng giá gói học →</a> · <a href="dieu-khoan" style="color:#1e3a8a;font-weight:700;">Điều khoản &amp; hoàn tiền</a></p>
                     </div>
                 </div>
@@ -552,6 +556,9 @@
                     <a href="javascript:void(0)" onclick="openWrongNotebook()" id="nav-wrong-notebook" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
                         <i class="fa-solid fa-book-open w-5 text-center text-red-400"></i> Sổ câu sai
                         <span id="wrong-notebook-badge" class="hidden ml-auto text-[10px] font-bold bg-red-500 text-white px-2 py-0.5 rounded-full"></span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openGraphPlotter()" id="nav-graph" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
+                        <i class="fa-solid fa-chart-line w-5 text-center text-blue-500"></i> Vẽ đồ thị hàm số
                     </a>
                     <a href="javascript:void(0)" onclick="openMoneyHub('shop')" id="nav-money" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
                         <i class="fa-solid fa-wallet w-5 text-center text-emerald-500"></i> Ví &amp; Khóa học
@@ -2217,24 +2224,25 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=128"></script>
+    <script src="data/exams-meta.js?v=129"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=128"></script>
-    <script src="data/courses.js?v=128"></script>
-    <script src="data/library.js?v=128"></script>
-    <script src="js/core.js?v=128"></script>
-    <script src="js/vlcm-security.js?v=128"></script>
-    <script src="js/auth.js?v=128"></script>
-    <script src="js/courses.js?v=128"></script>
-    <script src="js/home-community.js?v=128"></script>
-    <script src="js/settings-library.js?v=128"></script>
-    <script src="js/exam.js?v=128"></script>
-    <script src="js/history.js?v=128"></script>
-    <script src="js/realtime.js?v=128"></script>
-    <script src="js/gemini-countdown.js?v=128"></script>
-    <script src="js/mixed-combo.js?v=128"></script>
-    <script src="js/wallet.js?v=128"></script>
-    <script src="js/guard.js?v=128"></script>
-    <script src="js/vlcm-plus.js?v=128"></script>
+    <script src="js/exam-data-loader.js?v=129"></script>
+    <script src="data/courses.js?v=129"></script>
+    <script src="data/library.js?v=129"></script>
+    <script src="js/core.js?v=129"></script>
+    <script src="js/vlcm-security.js?v=129"></script>
+    <script src="js/auth.js?v=129"></script>
+    <script src="js/courses.js?v=129"></script>
+    <script src="js/home-community.js?v=129"></script>
+    <script src="js/settings-library.js?v=129"></script>
+    <script src="js/exam.js?v=129"></script>
+    <script src="js/history.js?v=129"></script>
+    <script src="js/realtime.js?v=129"></script>
+    <script src="js/gemini-countdown.js?v=129"></script>
+    <script src="js/mixed-combo.js?v=129"></script>
+    <script src="js/wallet.js?v=129"></script>
+    <script src="js/guard.js?v=129"></script>
+    <script src="js/vlcm-plus.js?v=129"></script>
+    <script src="js/graph-plotter.js?v=129"></script>
 </body>
 </html>
