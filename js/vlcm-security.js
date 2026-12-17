@@ -21,7 +21,7 @@
 
 // Dán Web API Key của dự án Firebase vào giữa hai dấu nháy khi đã bật
 // Authentication > Sign-in method > Email/Password. Để trống = giai đoạn 1.
-const FIREBASE_WEB_API_KEY = '';
+const FIREBASE_WEB_API_KEY = 'AIzaSyDfJqNENDtEAq3ywPuG3QTScplZrqAiLSA';
 
 (function () {
     'use strict';
