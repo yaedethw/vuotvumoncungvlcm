@@ -87,3 +87,53 @@ chữ thường.
   nghệ xem trước. Muốn chống hẳn cần máy chủ chấm bài riêng.
 - Sao lưu Realtime Database định kỳ: **Realtime Database → Data → ⋮ →
   Export JSON**, lưu file ở nơi riêng tư (file chứa dữ liệu học sinh).
+
+## Cập nhật v153 — khóa thật chắc (đọc trước khi dán luật)
+
+Bản v153 sửa 3 chỗ sẽ gãy nếu dán luật khóa chặt ngay bằng code cũ:
+
+1. Đăng nhập chuyển sang Firebase Auth trước, rồi mới tải hồ sơ — học
+   sinh đổi máy vẫn vào được khi Database chỉ cho đọc hồ sơ của mình.
+2. Đăng ký không còn bị chặn khi máy chưa đăng nhập không đọc được hồ
+   sơ để kiểm tra trùng; nếu email đã có hồ sơ cũ chưa chuyển đổi, web
+   không ghi đè hồ sơ đó.
+3. Học sinh chỉ tải yêu cầu nạp tiền của chính mình; cô giáo vẫn tải
+   toàn bộ để duyệt và xem lịch sử mua.
+
+Luật `database.rules.json` kèm v153 khóa thêm: học sinh không tự tăng
+số dư ví, không tự đặt quyền admin, không xóa bài/bình luận/story của
+người khác, không thả tim thay người khác. Nhánh `leaderboard` và
+`vipCodes` không còn trong luật (code không dùng nữa) nên mặc định bị
+chặn hoàn toàn.
+
+### Thứ tự làm an toàn
+
+1. Upload v153 trước, tự đăng nhập thử bằng tài khoản cô giáo và một
+   tài khoản học sinh thường (đăng nhập, xem ví, cộng đồng, lửa trại).
+2. Realtime Database → Data → ⋮ → Export JSON để sao lưu (file chứa dữ
+   liệu học sinh, cất riêng tư).
+3. Kiểm tra `sbdCounter` không nhỏ hơn SBD lớn nhất đã cấp, và
+   `publicScores` đã có dữ liệu.
+4. Authentication → Users: đếm số tài khoản Auth so với số học sinh
+   trong nhánh `users`. Học sinh nào chưa từng đăng nhập lại từ khi bật
+   Auth thì chưa có tài khoản Auth — nếu khóa ngay, các em đó vẫn đăng
+   nhập được bằng mật khẩu cũ? Không: sau khi khóa, web không đọc được
+   hồ sơ cũ để kiểm tra mật khẩu nữa, các em sẽ phải nhắn cô hỗ trợ
+   (cô tạo tài khoản Auth cho em trong Authentication → Add user bằng
+   đúng email, rồi em dùng "Quên mật khẩu" để đặt mật khẩu mới).
+   Vì vậy khóa dần an toàn hơn: chờ thêm ít ngày cho học sinh đăng
+   nhập lại, hoặc khóa ngay và chấp nhận hỗ trợ tay số ít còn lại.
+5. Dán toàn bộ `database.rules.json` vào Rules → Publish. Kiểm tra lại
+   như bước 1, cộng thêm: học sinh gửi yêu cầu nạp, cô duyệt thử một
+   yêu cầu nhỏ, học sinh mua thử gói rẻ nhất bằng số dư sẵn có.
+6. Nếu lỗi: dán lại bộ luật cũ (bản mở) → Publish để mở lại ngay, rồi
+   báo lại tính năng bị lỗi. Dữ liệu không mất khi đổi luật.
+
+### Giới hạn còn lại (cần máy chủ riêng mới hết hẳn)
+
+Web tĩnh không có máy chủ chấm bài/thanh toán riêng, nên học sinh rành
+kỹ thuật vẫn có thể tự ghi quyền mở khóa khóa học (`vipScopes`) cho
+chính mình qua API dù không tự tăng được số dư, và đáp án vẫn nằm trong
+file câu hỏi phía trình duyệt. Muốn khóa hẳn hai điểm này cần thêm
+Cloud Functions/máy chủ xử lý mua khóa và chấm bài. Bật thêm Firebase
+App Check (reCAPTCHA) sẽ chặn được phần lớn truy cập ngoài web của cô.

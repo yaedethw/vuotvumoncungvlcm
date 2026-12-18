@@ -54,10 +54,10 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=152">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=152">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=152">
-    <link rel="stylesheet" href="css/campfire.css?v=152">
+    <link rel="stylesheet" href="css/vlcm.css?v=154">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=154">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=154">
+    <link rel="stylesheet" href="css/campfire.css?v=154">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1895,19 +1895,20 @@
                 <p class="text-center font-bold tracking-[0.3em] text-vlcm-blue text-xs mt-2" id="result-banner-tsa-sub">VLCM &middot; TSA &bull; HSA &bull; THPT</p>
 
                 <!-- Tiêu đề kết quả HSA (chỉ hiện khi làm đề HSA) -->
-                <div id="result-banner-hsa" class="hidden mt-5">
-                    <div class="flex items-start justify-between gap-4">
+                <div id="result-banner-hsa" class="hidden">
+                    <div class="hsa-cert-banner">
+                        <div class="hsa-cert-banner-main">HỘI ĐỒNG THI ĐÁNH GIÁ NĂNG LỰC VLCM<br>VIỆN ĐÀO TẠO SỐ VÀ KHẢO THÍ</div>
+                        <div class="hsa-cert-banner-logo">H<b>S</b>A</div>
+                    </div>
+                    <div class="flex items-start justify-between gap-4 mt-5">
                         <div>
-                            <div class="text-2xl font-black text-gray-800 leading-tight">KẾT QUẢ</div>
-                            <div class="text-sm font-bold text-gray-800">BÀI THI ĐÁNH GIÁ NĂNG LỰC</div>
-                            <div class="text-xs italic text-gray-500 mt-0.5">Học sinh Trung học phổ thông</div>
+                            <div class="font-bold text-gray-900 leading-snug" style="font-size:17px">CHỨNG NHẬN KẾT QUẢ THI<br>BÀI THI ĐÁNH GIÁ NĂNG LỰC<br><span style="font-size:14px">HỌC SINH TRUNG HỌC PHỔ THÔNG</span></div>
                         </div>
                         <div class="text-right shrink-0">
-                            <div class="text-sm font-bold text-hsa-green">SCORE REPORT</div>
-                            <div class="text-[11px] text-gray-500">Highschool Student Assessment</div>
+                            <div class="font-bold text-gray-900" style="font-size:15px">SCORE REPORT</div>
+                            <div class="italic text-gray-700" style="font-size:13px">Highschool Student Assessment</div>
                         </div>
                     </div>
-                    <div class="h-1 bg-hsa-green rounded-full mt-3"></div>
                 </div>
 
                 <!-- Thông tin thí sinh -->
@@ -1951,7 +1952,7 @@
                     <div class="result-footer-right">
                         <div id="result-footer-date">VLCM, ngày ... tháng ... năm ...</div>
                         <div class="result-chairman">CHỦ TỊCH HỘI ĐỒNG THI<br><i>CHAIRMAN OF THE EXAM BOARD</i></div>
-                        <div class="result-signature">VLCM</div>
+                        <div class="result-signature">Đã ký</div>
                     </div>
                 </div>
             </div>
@@ -2264,26 +2265,26 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=152"></script>
+    <script src="data/exams-meta.js?v=154"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=152"></script>
-    <script src="data/courses.js?v=152"></script>
-    <script src="data/library.js?v=152"></script>
-    <script src="js/core.js?v=152"></script>
-    <script src="js/vlcm-security.js?v=152"></script>
-    <script src="js/auth.js?v=152"></script>
-    <script src="js/courses.js?v=152"></script>
-    <script src="js/home-community.js?v=152"></script>
-    <script src="js/settings-library.js?v=152"></script>
-    <script src="js/exam.js?v=152"></script>
-    <script src="js/history.js?v=152"></script>
-    <script src="js/realtime.js?v=152"></script>
-    <script src="js/gemini-countdown.js?v=152"></script>
-    <script src="js/mixed-combo.js?v=152"></script>
-    <script src="js/wallet.js?v=152"></script>
-    <script src="js/guard.js?v=152"></script>
-    <script src="js/vlcm-plus.js?v=152"></script>
-    <script src="js/graph-plotter.js?v=152"></script>
-    <script src="js/campfire.js?v=152"></script>
+    <script src="js/exam-data-loader.js?v=154"></script>
+    <script src="data/courses.js?v=154"></script>
+    <script src="data/library.js?v=154"></script>
+    <script src="js/core.js?v=154"></script>
+    <script src="js/vlcm-security.js?v=154"></script>
+    <script src="js/auth.js?v=154"></script>
+    <script src="js/courses.js?v=154"></script>
+    <script src="js/home-community.js?v=154"></script>
+    <script src="js/settings-library.js?v=154"></script>
+    <script src="js/exam.js?v=154"></script>
+    <script src="js/history.js?v=154"></script>
+    <script src="js/realtime.js?v=154"></script>
+    <script src="js/gemini-countdown.js?v=154"></script>
+    <script src="js/mixed-combo.js?v=154"></script>
+    <script src="js/wallet.js?v=154"></script>
+    <script src="js/guard.js?v=154"></script>
+    <script src="js/vlcm-plus.js?v=154"></script>
+    <script src="js/graph-plotter.js?v=154"></script>
+    <script src="js/campfire.js?v=154"></script>
 </body>
 </html>

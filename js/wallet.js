@@ -222,7 +222,21 @@
             if (kind === 'content') return copyVlcmWalletText(vlcmTopupDraft.content, 'nội dung chuyển khoản');
         }
         async function fetchVlcmTopupRequests() {
-            const { data } = await vlcmFetchJsonCached(FIREBASE_DB_URL + '/topupRequests.json');
+            // Học sinh chỉ tải yêu cầu nạp của chính mình (luật Database
+            // khóa theo email); cô giáo mới tải toàn bộ để duyệt.
+            let url = FIREBASE_DB_URL + '/topupRequests.json';
+            if (!isVlcmWalletAdmin() && currentSessionEmail) {
+                url += '?orderBy=%22email%22&equalTo=' +
+                    encodeURIComponent(JSON.stringify(currentSessionEmail));
+            }
+            let data;
+            try {
+                ({ data } = await vlcmFetchJsonCached(url));
+            } catch (e) {
+                // Giai đoạn chưa khóa luật/chưa có chỉ mục: thử cách cũ.
+                if (url === FIREBASE_DB_URL + '/topupRequests.json') throw e;
+                ({ data } = await vlcmFetchJsonCached(FIREBASE_DB_URL + '/topupRequests.json'));
+            }
             if (!data || typeof data !== 'object') return [];
             return Object.entries(data)
                 .filter(([, item]) => item && typeof item === 'object')

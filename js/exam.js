@@ -2054,19 +2054,17 @@ function openSubmitModal() {
                     document.getElementById('result-parts-title').innerText = 'Điểm theo phần thi HSA';
                     const hsaSections = [
                         { key: 'math', vi: 'Toán học và Xử lý số liệu', en: 'Math &amp; Data Analysis', note: 'Bắt buộc - Compulsory' },
-                        { key: 'language', vi: 'Ngôn ngữ - Văn học', en: 'Language - Literature', note: 'Bắt buộc - Compulsory' },
-                        { key: 'science', vi: 'Khoa học hoặc Tiếng Anh', en: 'Science or English', note: 'Tự chọn - Selective' },
+                        { key: 'language', vi: 'Ngôn ngữ và Văn học', en: 'Linguistics &amp; Literature', note: 'Bắt buộc - Compulsory' },
+                        { key: 'science', vi: 'Khoa học hoặc Tiếng Anh', en: 'Science or English', note: 'Tự chọn - Elective*' },
                     ];
-                    document.getElementById('result-parts-list').innerHTML = '<div class="grid grid-cols-3 gap-2">' + hsaSections.map(s => {
+                    document.getElementById('result-parts-list').innerHTML = '<div class="grid grid-cols-3 gap-1.5">' + hsaSections.map((s, i) => {
                         const taken = examCategory === s.key;
-                        const scoreTxt = taken ? result.correct : '—';
-                        return `<div class="rounded-xl border-2 p-3 text-center ${taken ? 'border-hsa-green bg-hsa-green-light' : 'border-gray-100 bg-white'}">
-                            <div class="text-xs font-bold text-gray-800 leading-tight">${s.vi}</div>
-                            <div class="text-[10px] text-gray-400 leading-tight mt-0.5">${s.en}</div>
-                            <div class="text-2xl font-black mt-1.5 ${taken ? 'text-hsa-green' : 'text-gray-300'}">${scoreTxt}</div>
-                            <div class="text-[11px] font-bold text-gray-400">| 0 - 50</div>
-                            <div class="text-[10px] text-gray-400 mt-1">${s.note}</div>
-                        </div>`;
+                        const scoreTxt = taken ? result.correct + ' / 50' : '— / 50';
+                        return `<div><div class="hsa-sec-box ${taken ? 'taken' : 'not-taken'}">
+                            <div class="hsa-sec-name">Phần ${i + 1} — Section ${i + 1}<br>${s.vi}</div>
+                            <div class="hsa-sec-en">${s.en}</div>
+                            <div class="hsa-sec-score">${scoreTxt}</div>
+                        </div><div class="hsa-sec-note">${s.note}</div></div>`;
                     }).join('') + '</div>';
                 } else {
                     // Kết quả: THPT nền xanh dương, TSA nền đỏ như cũ.

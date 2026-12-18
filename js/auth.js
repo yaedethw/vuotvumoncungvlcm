@@ -252,6 +252,7 @@
             if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
                 try {
                     const res = await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`);
+                    window.__vlcmCloudCheckDenied = (res.status === 401 || res.status === 403);
                     if (!res.ok) throw new Error('cloud-check-' + res.status);
                     cloudUser = await res.json();
                     if (cloudUser && cloudUser.error) throw new Error('cloud-check-error');
@@ -261,7 +262,11 @@
                 }
             }
 
-            if (cloudCheckFailed && !existingUsers[email]) {
+            // Khi Database đã khóa luật, máy chưa đăng nhập không đọc được
+            // hồ sơ để kiểm tra trùng — đó là bình thường, không chặn đăng
+            // ký. Firebase Auth ở bước dưới sẽ báo EMAIL_EXISTS nếu email
+            // đã có tài khoản. Chỉ chặn khi lỗi mạng thật (không phải 401/403).
+            if (cloudCheckFailed && !existingUsers[email] && !window.__vlcmCloudCheckDenied) {
                 setAuthLoading('btn-register-submit', false, '', 'Đăng ký');
                 alert("Chưa kiểm tra được tài khoản trên hệ thống, bạn kiểm tra mạng rồi đăng ký lại nhé.");
                 return;
@@ -283,6 +288,22 @@
                         : 'Chưa tạo được tài khoản, bạn kiểm tra mạng rồi đăng ký lại nhé.');
                     return;
                 }
+            }
+            // Đã tạo được tài khoản Auth nhưng hồ sơ cũ vẫn còn trên
+            // Database (tài khoản chưa chuyển đổi): không ghi đè hồ sơ của
+            // người khác, báo cô giáo xử lý để tránh chiếm tài khoản.
+            if (typeof vlcmFirebaseAuthEnabled === 'function' && vlcmFirebaseAuthEnabled() &&
+                !FIREBASE_DB_URL.includes("DAN_LINK")) {
+                try {
+                    const profRes = await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`);
+                    const prof = profRes.ok ? await profRes.json() : null;
+                    if (prof && !prof.error) {
+                        if (typeof vlcmClearAuthTokens === 'function') vlcmClearAuthTokens();
+                        setAuthLoading('btn-register-submit', false, '', 'Đăng ký');
+                        alert("Email này đã có tài khoản trên VLCM. Bạn bấm Đăng nhập bằng mật khẩu cũ, hoặc nhắn cô giáo để được hỗ trợ nhé.");
+                        return;
+                    }
+                } catch (e) { /* không đọc được thì vẫn tạo hồ sơ mới như thường */ }
             }
             const hashedRegister = await vlcmHashPassword(rawPassword);
             let newSbd = '';
@@ -392,11 +413,22 @@
             // Không còn tài khoản admin viết sẵn trong code: cô giáo đăng
             // nhập bằng tài khoản thật của mình như mọi học sinh.
 
-            // 1. Thử tải tài khoản từ Firebase về trước
+            // 1. Đăng nhập Firebase Auth TRƯỚC để có mã xác thực, rồi mới
+            // tải hồ sơ. Khi Database đã khóa luật (mỗi học sinh chỉ đọc
+            // hồ sơ của mình), đọc hồ sơ trước khi đăng nhập sẽ bị chặn
+            // và học sinh đổi máy sẽ không vào được dù đúng mật khẩu.
+            let authFirstOk = false;
+            if (typeof vlcmFirebaseAuthEnabled === 'function' && vlcmFirebaseAuthEnabled() &&
+                typeof vlcmAuthSignIn === 'function') {
+                try { await vlcmAuthSignIn(email, password); authFirstOk = true; }
+                catch (e) { authFirstOk = false; }
+            }
             let userData = null;
+            let cloudDenied = false;
             if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
                 try {
                     const res = await fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`);
+                    if (res.status === 401 || res.status === 403) cloudDenied = true;
                     const cloudUser = res.ok ? await res.json() : null;
                     if (cloudUser && !cloudUser.error) {
                         // Không để bản Firebase cũ ghi đè lịch sử chỉ có
@@ -423,7 +455,9 @@
             // 2. Nếu chưa có trên Firebase (tài khoản cũ tạo trên máy tính) thì lấy từ máy và tự đồng bộ lên Firebase
             if (!userData && existingUsers[email]) {
                 userData = existingUsers[email];
-                if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                // Chưa xác thực xong mà Database đã khóa thì không ghi gì
+                // lên hồ sơ cả (tránh ghi trước khi kiểm tra mật khẩu).
+                if (!cloudDenied && !FIREBASE_DB_URL.includes("DAN_LINK")) {
                     // Không PUT cả tài khoản: nếu lần tải cloud vừa lỗi,
                     // bản máy cũ/rỗng có thể xóa lịch sử thật trên cloud.
                     // Lịch sử được đồng bộ riêng bằng cơ chế đọc-gộp-ghi.
@@ -436,9 +470,35 @@
                 }
             }
 
-            const authResult = userData
-                ? await vlcmAuthenticate(email, password, userData)
-                : { ok: false, legacy: false };
+            // Auth đúng nhưng hồ sơ trống (mới tạo Auth, hồ sơ bị xóa):
+            // dựng hồ sơ tối thiểu để học sinh vẫn vào được, SBD cấp sau.
+            if (authFirstOk && !userData) {
+                userData = Object.assign({
+                    name: email.split('@')[0], sbd: '', documents: [], dob: '',
+                    phone: '', school: '', className: '', examHistory: [],
+                    avatar: '', streak: 0, balance: 0, walletHistory: [],
+                    lastExamDate: null
+                }, existingUsers[email] || {});
+                if (!FIREBASE_DB_URL.includes("DAN_LINK")) {
+                    const { password: _p, passwordHash: _h, passwordSalt: _s, passwordAlgo: _a, ...toSave } = userData;
+                    fetch(`${FIREBASE_DB_URL}/users/${safeKey}.json`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(toSave)
+                    }).catch(() => {});
+                }
+            }
+            // Database đã khóa mà Auth không qua được: không cho vào chỉ
+            // bằng bản hồ sơ lưu trên máy (mật khẩu cũ có thể đã bị đổi).
+            // Học sinh cũ chưa chuyển đổi vẫn vào được ở giai đoạn chưa
+            // khóa, vì lúc đó đọc hồ sơ không bị chặn (cloudDenied=false).
+            const authResult = authFirstOk
+                ? { ok: true, legacy: false, viaAuth: true }
+                : (cloudDenied && typeof vlcmFirebaseAuthEnabled === 'function' && vlcmFirebaseAuthEnabled())
+                    ? { ok: false, legacy: false }
+                    : userData
+                        ? await vlcmAuthenticate(email, password, userData)
+                        : { ok: false, legacy: false };
             if (userData && authResult.ok) {
                 if (authResult.legacy) {
                     // Hồ sơ cũ còn mật khẩu chữ thường: chuyển sang bản băm

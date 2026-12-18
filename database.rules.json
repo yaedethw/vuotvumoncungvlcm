@@ -8,11 +8,30 @@
         },
         "communityPosts": {
             ".read": "auth != null",
-            ".write": "auth != null"
+            "$id": {
+                ".write": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (!data.exists() && newData.child('authorKey').val() === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_')) || (data.exists() && !newData.exists() && data.child('authorKey').val() === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_')))",
+                "likes": {
+                    "$liker": {
+                        ".write": "auth != null && $liker === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_')"
+                    }
+                },
+                "comments": {
+                    "$cid": {
+                        ".write": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (!data.exists() && newData.child('authorKey').val() === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_')) || (data.exists() && !newData.exists() && data.child('authorKey').val() === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_')))"
+                    }
+                }
+            }
         },
         "communityStories": {
             ".read": "auth != null",
-            ".write": "auth != null"
+            "$id": {
+                ".write": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (!data.exists() && newData.child('authorKey').val() === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_')) || (data.exists() && !newData.exists() && (data.child('authorKey').val() === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || (data.hasChild('expiresAt') && data.child('expiresAt').val() < now))))",
+                "likes": {
+                    "$liker": {
+                        ".write": "auth != null && $liker === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_')"
+                    }
+                }
+            }
         },
         "coursePrices": {
             ".read": "auth != null",
@@ -45,17 +64,21 @@
                 ".read": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (data.exists() && data.child('email').val() === auth.token.email) || (!data.exists() && newData.child('email').val() === auth.token.email))",
                 ".write": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (!data.exists() && newData.child('email').val() === auth.token.email))"
             },
-            ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'"
+            ".read": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (query.orderByChild === 'email' && query.equalTo === auth.token.email))",
+            ".indexOn": [
+                "email"
+            ]
         },
         "users": {
             "$key": {
                 ".read": "auth != null && ($key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth.token.email === 'trhuyvan270809@gmail.com')",
-                ".validate": "!newData.hasChild('password')",
+                ".validate": "auth != null && (auth.token.email === 'trhuyvan270809@gmail.com' || (!newData.hasChild('password') && (!newData.hasChild('balance') || (newData.child('balance').isNumber() && newData.child('balance').val() >= 0 && newData.child('balance').val() <= (data.hasChild('balance') ? data.child('balance').val() : 0))) && (!newData.hasChild('isAdmin') || newData.child('isAdmin').val() === (data.hasChild('isAdmin') ? data.child('isAdmin').val() : false)) && (!newData.hasChild('role') || newData.child('role').val() === (data.hasChild('role') ? data.child('role').val() : newData.child('role').val()) && (data.hasChild('role') || newData.child('role').val() !== 'admin'))))",
                 ".write": "auth != null && ($key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth.token.email === 'trhuyvan270809@gmail.com')"
             },
             ".indexOn": [
                 "sbd"
-            ]
+            ],
+            ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'"
         },
         "publicScores": {
             ".read": "auth != null",
@@ -66,15 +89,21 @@
         "campfire": {
             ".read": "auth != null",
             "presence": {
-                "$key": { ".write": "auth != null" }
+                "$key": {
+                    ".write": "auth != null"
+                }
             },
             "messages": {
-                ".indexOn": ["ts"],
+                ".indexOn": [
+                    "ts"
+                ],
                 "$id": {
                     ".write": "(auth != null && auth.token.email === 'trhuyvan270809@gmail.com') || (!newData.exists() && auth != null && data.exists() && data.child('ts').val() < now - 900000) || (!data.exists() && auth != null && newData.hasChildren(['name', 'text', 'ts']) && newData.child('text').isString() && newData.child('text').val().length <= 300)"
                 }
             },
-            "fire": { ".write": "auth != null" }
+            "fire": {
+                ".write": "auth != null"
+            }
         },
         "questionReports": {
             ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'",
