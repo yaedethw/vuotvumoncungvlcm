@@ -546,7 +546,9 @@
             currentExamType = 'THPT';
             userAnswers = {};
             markedQuestions = new Set();
-            startActualExam();
+            // Ghép đề: khởi động 10 câu toán ngẫu nhiên trước môn đầu tiên (nếu là Toán)
+            if (session.index === 0 && subject === 'math' && typeof startTsaWarmup === 'function') startTsaWarmup();
+            else startActualExam();
         }
         async function saveComboExamRecord(record) {
             if (!currentUser) return;

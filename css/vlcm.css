@@ -3562,3 +3562,46 @@ body.rt-battle-active .rt-question-panel .rt-option { height: 100%; }
   #view-active-exam.hsa-official .exam-header-timer { font-size: 20px; }
   .hsa-strip-btn { min-width: 36px; height: 36px; font-size: 15px; }
 }
+
+/* Sảnh thi TSA kiểu chính thức + khởi động */
+#modal-confirm .tsa-lobby-card { border-radius: 2px; box-shadow: 0 10px 34px rgba(0,0,0,.14); padding: 30px 34px 24px; max-height: 92vh; overflow-y: auto; font-family: Arial, sans-serif; color: #222; }
+.tsa-lobby-brand { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 22px; }
+.tsa-lobby-logo { color: #d40000; font-size: 40px; font-weight: 900; letter-spacing: 1px; line-height: 1; }
+.tsa-lobby-brand-text { font-size: 12.5px; font-weight: 700; line-height: 1.35; color: #111; }
+.tsa-lobby-h { font-size: 17px; font-weight: 700; margin: 18px 0 12px; }
+.tsa-info-grid { display: grid; grid-template-columns: 130px 1fr; row-gap: 9px; font-size: 15px; }
+.tsa-info-grid span { color: #666; }
+.tsa-part-row { display: flex; align-items: center; gap: 14px; border: 1px solid #d8dce2; padding: 14px 16px; margin-bottom: 12px; }
+.tsa-part-info { flex: 1; min-width: 0; }
+.tsa-part-name { color: #0b7ea4; font-weight: 700; font-size: 16px; margin-bottom: 5px; }
+.tsa-part-meta { font-size: 14px; color: #333; line-height: 1.55; }
+.tsa-st-open { color: #0a8a3c; font-weight: 700; }
+.tsa-st-wait { color: #7fb3c8; font-weight: 700; }
+.tsa-st-done { color: #888; font-weight: 700; }
+.tsa-continue-btn { border: 1.5px solid #0b7ea4; color: #0b7ea4; background: #fff; font-weight: 700; font-size: 15px; padding: 9px 20px; border-radius: 3px; opacity: .45; cursor: not-allowed; white-space: nowrap; }
+.tsa-continue-btn.is-open { background: #d40000; border-color: #d40000; color: #fff; opacity: 1; cursor: pointer; }
+.tsa-continue-btn.is-open:hover { background: #b00000; }
+.tsa-lobby-back { color: #d40000; font-weight: 700; font-size: 15px; margin-top: 14px; background: none; border: 0; cursor: pointer; padding: 0; }
+.tsa-lobby-back:hover { text-decoration: underline; }
+#tsa-lobby-recording-slot #exam-fullscreen-recording-wrap { margin: 6px 0 0; padding: 10px 12px; }
+.tsa-warmup-note { font-size: 15px; color: #444; margin-bottom: 14px; }
+.tsa-warmup-progress { height: 9px; background: #f3d9de; border-radius: 99px; overflow: hidden; }
+.tsa-warmup-progress > div { height: 100%; background: #d40000; transition: width .3s; }
+.tsa-warmup-count { font-size: 14px; color: #555; margin: 7px 0 16px; }
+.tsa-warmup-q { font-size: 16.5px; line-height: 1.65; margin-bottom: 14px; }
+.tsa-warmup-opts { display: grid; gap: 10px; }
+.tsa-warmup-opt { text-align: left; border: 1.5px solid #d8dce2; background: #fff; padding: 12px 15px; font-size: 16px; border-radius: 6px; cursor: pointer; }
+.tsa-warmup-opt:hover:not(:disabled) { border-color: #d40000; background: #fff5f6; }
+.tsa-warmup-opt.is-correct { border-color: #0a8a3c; background: #e8f7ee; font-weight: 700; }
+.tsa-warmup-opt.is-wrong { border-color: #d40000; background: #fdecec; }
+.tsa-warmup-feedback { min-height: 24px; margin-top: 12px; font-size: 15.5px; font-weight: 700; }
+.tsa-warmup-wrong { color: #d40000; }
+.tsa-warmup-done { font-size: 16.5px; font-weight: 700; color: #0a8a3c; margin: 8px 0 4px; }
+.tsa-warmup-actions { display: flex; align-items: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.tsa-warmup-skip { border: 1.5px solid #999; color: #555; background: #fff; font-weight: 700; font-size: 15px; padding: 9px 18px; border-radius: 3px; cursor: pointer; }
+@media (max-width: 640px) {
+  #modal-confirm .tsa-lobby-card { padding: 22px 18px 18px; }
+  .tsa-info-grid { grid-template-columns: 105px 1fr; font-size: 14px; }
+  .tsa-part-row { padding: 12px; }
+  .tsa-continue-btn { padding: 8px 13px; font-size: 14px; }
+}

@@ -31,13 +31,167 @@
             // HSA: bỏ màn xác nhận thông tin, vào thẳng giao diện thi HSA
             // (màn hình chờ 120 giây). TSA/THPT giữ màn xác nhận như cũ.
             if (examInfo.type === 'HSA') { startActualExam(); return; }
+            // Đề ghép Toán: khởi động 10 câu ngẫu nhiên trước khi vào thi
+            if (examInfo.isMixed && (examInfo.category === 'math' || examInfo.subject === 'math')) { startTsaWarmup(); return; }
+            if (examInfo.type === 'TSA') renderTsaLobby(examInfo);
+            else showConfirmCard('old');
             playLogoBounce(() => {
                 document.getElementById('modal-confirm').classList.remove('hidden');
             });
         }
 
+
+        // ================= SẢNH THI TSA + KHỞI ĐỘNG =================
+        function showConfirmCard(which) {
+            const old = document.getElementById('confirm-card-old');
+            const lobby = document.getElementById('tsa-lobby-card');
+            const warm = document.getElementById('tsa-warmup-card');
+            if (old) old.classList.toggle('hidden', which !== 'old');
+            if (lobby) lobby.classList.toggle('hidden', which !== 'lobby');
+            if (warm) warm.classList.toggle('hidden', which !== 'warmup');
+            // Ô tắt toàn màn hình (giáo viên) đi theo thẻ đang hiện
+            const wrap = document.getElementById('exam-fullscreen-recording-wrap');
+            const slot = document.getElementById('tsa-lobby-recording-slot');
+            if (wrap && slot) {
+                if (which === 'lobby') slot.appendChild(wrap);
+                else if (old) { const btn = old.querySelector('button[onclick="startActualExam()"]'); if (btn) old.insertBefore(wrap, btn.previousElementSibling); }
+            }
+        }
+        function tsaEsc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+        function tsaExamNumber(examInfo) {
+            const m = String(examInfo.title || '').match(/(\d+)\s*-/) || String(examInfo.id || '').match(/(\d+)$/);
+            return m ? String(parseInt(m[1], 10)).padStart(2, '0') : '01';
+        }
+        function renderTsaLobby(examInfo) {
+            showConfirmCard('lobby');
+            const num = tsaExamNumber(examInfo);
+            const parts = [
+                { key: 'math', name: 'TSA - Phần Tư duy Toán học', code: 'TOAN_' + num, after: '' },
+                { key: 'reading', name: 'TSA - Phần Tư duy Đọc hiểu', code: 'DOC_HIEU_' + num, after: 'sau khi hoàn thành phần Toán học' },
+                { key: 'science', name: 'TSA - Phần Tư duy Khoa học', code: 'KHOA_HOC_' + num, after: 'sau khi hoàn thành phần Đọc hiểu' }
+            ];
+            const activeIdx = Math.max(0, parts.findIndex(p => p.key === examInfo.category));
+            const rows = parts.map((p, i) => {
+                const state = i < activeIdx ? 'done' : (i === activeIdx ? 'open' : 'wait');
+                const openText = state === 'open' ? 'Đang mở' : (state === 'done' ? 'Đã mở' : p.after);
+                const status = state === 'open' ? '<span class="tsa-st-open">Chưa thi</span>'
+                    : (state === 'done' ? '<span class="tsa-st-done">Đã hoàn thành</span>' : '<span class="tsa-st-wait">Chờ mở</span>');
+                const btn = state === 'open'
+                    ? `<button type="button" class="tsa-continue-btn is-open" onclick="tsaLobbyContinue()">Tiếp tục</button>`
+                    : `<button type="button" class="tsa-continue-btn" disabled>Tiếp tục</button>`;
+                return `<div class="tsa-part-row">
+                    <div class="tsa-part-info">
+                        <div class="tsa-part-name">${i + 1}. ${p.name}</div>
+                        <div class="tsa-part-meta">Giờ mở kíp: ${openText}</div>
+                        <div class="tsa-part-meta">Mã dự thi: ${p.code} &nbsp; Trạng thái: ${status}</div>
+                    </div>${btn}</div>`;
+            }).join('');
+            const dob = (currentUser && (currentUser.dob || currentUser.birthday)) || 'Chưa cập nhật';
+            document.getElementById('tsa-lobby-body').innerHTML = `
+                <div class="tsa-lobby-brand"><span class="tsa-lobby-logo">TSA</span>
+                    <span class="tsa-lobby-brand-text">ĐẠI HỌC BÁCH KHOA HÀ NỘI<br>BÀI THI ĐÁNH GIÁ TƯ DUY</span></div>
+                <h3 class="tsa-lobby-h">Thông tin bài thi</h3>
+                <div class="tsa-info-grid">
+                    <span>Họ tên</span><b>${tsaEsc(currentUser ? currentUser.name : '')}</b>
+                    <span>Ngày sinh</span><b>${tsaEsc(dob)}</b>
+                    <span>Kíp thi</span><b>${tsaEsc(examInfo.title)}</b>
+                    <span>Thời gian</span><b>${examInfo.time} phút</b>
+                    <span>Mã định danh</span><b>Thi_${num}</b>
+                </div>
+                <h3 class="tsa-lobby-h">Danh sách bài thi tiếp theo</h3>
+                ${rows}`;
+            if (typeof refreshExamFullscreenRecordingToggle === 'function') refreshExamFullscreenRecordingToggle();
+        }
+        function tsaLobbyContinue() {
+            // Đề lẻ giữ nguyên: vào thi luôn. Khởi động chỉ ở phần ghép đề.
+            startActualExam();
+        }
+        // --- Khởi động: 10 câu toán ngẫu nhiên từ đề TSA Toán KHÁC ---
+        let tsaWarmup = null;
+        async function startTsaWarmup() {
+            try {
+                const others = examsMeta.filter(e => e.type === 'THPT' && (e.category === 'math' || e.subject === 'math') && !e.isMixed && e.id !== currentExamId);
+                const picked = others.sort(() => Math.random() - 0.5).slice(0, 3);
+                await Promise.all(picked.map(e => ensureExamQuestions(e.id)));
+                let pool = [];
+                picked.forEach(e => { (allExamsData[e.id] || []).forEach(q => {
+                    if (q && q.type === 'multiple_choice' && Array.isArray(q.options) && q.options.length >= 2 && /^[A-D]$/.test(String(q.correctAnswer || ''))) pool.push(q);
+                }); });
+                pool = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+                if (!pool.length) throw new Error('no warmup questions');
+                tsaWarmup = { questions: pool, idx: 0, answered: 0, correct: 0, locked: false };
+                document.getElementById('modal-confirm').classList.remove('hidden');
+                showConfirmCard('warmup');
+                renderTsaWarmup();
+            } catch (e) { startActualExam(); }
+        }
+        function renderTsaWarmup() {
+            const w = tsaWarmup; if (!w) return;
+            const total = w.questions.length;
+            const done = w.idx >= total;
+            let html = `<div class="tsa-lobby-brand"><span class="tsa-lobby-logo">VLCM</span>
+                    <span class="tsa-lobby-brand-text">THI GHÉP ĐỀ<br>KHỞI ĐỘNG TRƯỚC KHI VÀO THI</span></div>
+                <h3 class="tsa-lobby-h">Phần khởi động</h3>
+                <p class="tsa-warmup-note">${total} câu toán ngẫu nhiên để làm nóng trước khi vào thi. Phần này không tính điểm, không tính giờ.</p>
+                <div class="tsa-warmup-progress"><div style="width:${Math.round(w.answered / total * 100)}%"></div></div>
+                <div class="tsa-warmup-count">Đã làm ${w.answered}/${total} câu · Đúng ${w.correct} câu</div>`;
+            if (!done) {
+                const q = w.questions[w.idx];
+                html += `<div class="tsa-warmup-q"><b>Câu ${w.idx + 1}.</b> ${q.content || ''}</div>
+                    <div class="tsa-warmup-opts">` + q.options.map((op, i) =>
+                        `<button type="button" class="tsa-warmup-opt" id="tsa-warm-opt-${i}" onclick="answerTsaWarmup(${i})">${op}</button>`).join('') + `</div>
+                    <div id="tsa-warmup-feedback" class="tsa-warmup-feedback"></div>`;
+            } else {
+                html += `<p class="tsa-warmup-done">Khởi động xong! Bạn đúng ${w.correct}/${total} câu. Chúc bạn làm bài thật tốt.</p>`;
+            }
+            html += `<div class="tsa-warmup-actions">
+                ${done ? '' : '<button type="button" class="tsa-warmup-skip" onclick="finishTsaWarmup()">Bỏ qua khởi động</button>'}
+                <span style="flex:1"></span>
+                ${!done && w.locked ? '<button type="button" class="tsa-continue-btn is-open" onclick="nextTsaWarmup()">Câu tiếp theo</button>' : ''}
+                <button type="button" class="tsa-continue-btn is-open" onclick="finishTsaWarmup()">Vào thi thật</button>
+            </div>`;
+            document.getElementById('tsa-warmup-body').innerHTML = html;
+            if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([document.getElementById('tsa-warmup-body')]).catch(() => {});
+        }
+        function answerTsaWarmup(i) {
+            const w = tsaWarmup; if (!w || w.locked) return;
+            w.locked = true; w.answered++;
+            const q = w.questions[w.idx];
+            const correctIdx = 'ABCD'.indexOf(String(q.correctAnswer));
+            const ok = i === correctIdx;
+            if (ok) w.correct++;
+            q.options.forEach((_, j) => {
+                const b = document.getElementById('tsa-warm-opt-' + j);
+                if (!b) return;
+                b.disabled = true;
+                if (j === correctIdx) b.classList.add('is-correct');
+                else if (j === i) b.classList.add('is-wrong');
+            });
+            const fb = document.getElementById('tsa-warmup-feedback');
+            if (fb) fb.innerHTML = ok ? '<span class="tsa-st-open">Đúng rồi!</span>'
+                : `<span class="tsa-warmup-wrong">Chưa đúng. Đáp án đúng là ${q.correctAnswer}.</span>`;
+            // Cập nhật tiến độ + nút câu tiếp theo mà không vẽ lại câu hỏi
+            const bar = document.querySelector('.tsa-warmup-progress > div');
+            if (bar) bar.style.width = Math.round(w.answered / w.questions.length * 100) + '%';
+            const cnt = document.querySelector('.tsa-warmup-count');
+            if (cnt) cnt.textContent = `Đã làm ${w.answered}/${w.questions.length} câu · Đúng ${w.correct} câu`;
+            const actions = document.querySelector('.tsa-warmup-actions');
+            if (actions && w.idx < w.questions.length - 1 && !actions.querySelector('.tsa-warm-next')) {
+                const nb = document.createElement('button');
+                nb.type = 'button'; nb.className = 'tsa-continue-btn is-open tsa-warm-next';
+                nb.textContent = 'Câu tiếp theo'; nb.onclick = nextTsaWarmup;
+                actions.insertBefore(nb, actions.lastElementChild);
+            } else if (actions && w.idx >= w.questions.length - 1) {
+                const sk = actions.querySelector('.tsa-warmup-skip'); if (sk) sk.remove();
+            }
+        }
+        function nextTsaWarmup() { if (tsaWarmup) { tsaWarmup.idx++; tsaWarmup.locked = false; renderTsaWarmup(); } }
+        function finishTsaWarmup() { tsaWarmup = null; startActualExam(); }
+
         function closeConfirmModal() {
             document.getElementById('modal-confirm').classList.add('hidden');
+            tsaWarmup = null;
+            showConfirmCard('old');
         }
 
         // ================= MUA KHÓA HỌC BẰNG SỐ DƯ VÍ =================
