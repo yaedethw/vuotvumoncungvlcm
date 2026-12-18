@@ -28,6 +28,9 @@
             userAnswers = {};
             markedQuestions = new Set();
             
+            // HSA: bỏ màn xác nhận thông tin, vào thẳng giao diện thi HSA
+            // (màn hình chờ 120 giây). TSA/THPT giữ màn xác nhận như cũ.
+            if (examInfo.type === 'HSA') { startActualExam(); return; }
             playLogoBounce(() => {
                 document.getElementById('modal-confirm').classList.remove('hidden');
             });
@@ -1458,11 +1461,13 @@
             const icons = document.getElementById('hsa-section-icons');
             const strip = document.getElementById('hsa-question-strip');
             const avatar = document.getElementById('hsa-exam-avatar');
+            const pill = document.getElementById('hsa-section-pill');
             const logo = document.getElementById('exam-header-logo');
             if (!isHsa) {
                 if (icons) icons.classList.add('hidden');
                 if (strip) strip.classList.add('hidden');
                 if (avatar) avatar.classList.add('hidden');
+                if (pill) pill.classList.add('hidden');
                 if (logo) logo.classList.remove('hidden');
                 hideHsaOverlays();
                 return;
@@ -1486,6 +1491,11 @@
                     if (img) img.classList.add('hidden');
                     if (ini) { ini.classList.remove('hidden'); ini.textContent = ((currentUser && currentUser.name) || 'V').trim().charAt(0).toUpperCase(); }
                 }
+            }
+            if (pill) {
+                const pillNames = ['TOÁN HỌC VÀ XỬ LÝ SỐ LIỆU (TƯ DUY ĐỊNH LƯỢNG)', 'NGÔN NGỮ - VĂN HỌC (TƯ DUY ĐỊNH TÍNH)', 'KHOA HỌC HOẶC TIẾNG ANH (TỰ CHỌN)'];
+                pill.textContent = pillNames[active];
+                pill.classList.remove('hidden');
             }
             if (strip) {
                 strip.classList.remove('hidden');
@@ -1615,8 +1625,9 @@
                     watermark.innerHTML += `<span class="watermark-text">${currentUser.name} - ${currentSessionEmail}</span>`;
                 }
 
-                document.getElementById('countdown-timer').innerText =
-                    String(Math.floor(currentExamTime / 60)).padStart(2, '0') + ':' + String(currentExamTime % 60).padStart(2, '0') + ':00';
+                document.getElementById('countdown-timer').innerText = currentExamType === 'HSA'
+                    ? String(currentExamTime).padStart(2, '0') + ':00'
+                    : String(Math.floor(currentExamTime / 60)).padStart(2, '0') + ':' + String(currentExamTime % 60).padStart(2, '0') + ':00';
                 setupHsaOfficialUI(examQuestionsData);
                 renderExamContainer(examQuestionsData);
 
@@ -1627,8 +1638,9 @@
                     let h = Math.floor(timer / 3600);
                     let m = Math.floor((timer % 3600) / 60);
                     let s = timer % 60;
-                    document.getElementById('countdown-timer').innerText = 
-                        `${h < 10 ? '0'+h : h}:${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+                    document.getElementById('countdown-timer').innerText = currentExamType === 'HSA'
+                        ? `${String(h * 60 + m).padStart(2, '0')}:${s < 10 ? '0'+s : s}`
+                        : `${h < 10 ? '0'+h : h}:${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
                     if (--timer < 0) {
                         clearInterval(soloTimerInterval);
                         alert("Hết giờ làm bài!");
@@ -2106,7 +2118,9 @@ function openSubmitModal() {
                 
                 let timeRemainingStr = document.getElementById('countdown-timer').innerText;
                 let parts = timeRemainingStr.split(':');
-                let secondsRemaining = (+parts[0]) * 3600 + (+parts[1]) * 60 + (+parts[2]);
+                let secondsRemaining = parts.length >= 3
+                    ? (+parts[0]) * 3600 + (+parts[1]) * 60 + (+parts[2])
+                    : (+parts[0]) * 60 + (+parts[1] || 0);
                 let timeSpent = Math.max(0, totalExamTime - secondsRemaining);
                 
                 let m = Math.floor(timeSpent / 60);
@@ -2276,7 +2290,7 @@ function openSubmitModal() {
                         { key: 'science', vi: 'Khoa học hoặc Tiếng Anh', en: 'Science or English', note: 'Tự chọn - Elective*' },
                     ];
                     document.getElementById('result-parts-list').innerHTML = '<div class="grid grid-cols-3 gap-1.5">' + hsaSections.map((s, i) => {
-                        const taken = examCategory === s.key;
+                        const taken = examCategory === s.key || (s.key === 'science' && examCategory === 'english');
                         const scoreTxt = taken ? result.correct + ' / 50' : '— / 50';
                         return `<div><div class="hsa-sec-box ${taken ? 'taken' : 'not-taken'}">
                             <div class="hsa-sec-name">Phần ${i + 1} — Section ${i + 1}<br>${s.vi}</div>

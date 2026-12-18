@@ -3518,3 +3518,47 @@ body.rt-battle-active .rt-question-panel .rt-option { height: 100%; }
 .hsa-detail-table td:first-child { text-align: left; }
 .hsa-detail-table .hsa-detail-total td { font-weight: 700; }
 .hsa-detail-note { text-align: center; font-size: 13.5px; line-height: 1.65; margin-top: 14px; }
+
+/* v156: khớp mẫu thi chính thức hơn + điện thoại */
+#hsa-question-strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.hsa-strip-btn { flex: 0 0 auto; }
+#hsa-section-pill { width: fit-content; max-width: calc(100% - 16px); margin: 4px auto 0; background: #3b82c4; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .02em; padding: 3px 16px; text-align: center; }
+#hsa-section-pill.hidden { display: none; }
+.hsa-wait-arrows { display: flex; justify-content: space-between; max-width: 720px; margin: 10px auto 4px; padding: 0 6px; }
+.hsa-chevron { width: 34px; height: 34px; border: 2px solid #0a6b2d; background: #e8f5e9; position: relative; flex: 0 0 auto; }
+.hsa-chevron::after { content: ''; position: absolute; left: 9px; top: 7px; border-left: 14px solid #58a05c; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+#hsa-combo-back { display: block; margin: 14px auto 0; background: transparent; border: 0; color: #555; font-size: 14px; text-decoration: underline; cursor: pointer; }
+.hsa-option.hsa-opt-selected { background: #e8f5e9 !important; box-shadow: none !important; }
+@media (max-width: 640px) {
+  #view-active-exam.hsa-official #active-exam-title { font-size: 11px; }
+  .hsa-sec-icon { width: 20px; height: 20px; }
+  #view-active-exam.hsa-official .exam-header-timer { font-size: 15px; }
+  .hsa-combo-paper, .hsa-wait-paper { padding: 20px 14px 28px; }
+  .hsa-combo-diamonds { padding: 6px 4px 16px; }
+  .hsa-diamond { width: 18px; height: 18px; }
+  .hsa-chevron { width: 24px; height: 24px; }
+  .hsa-chevron::after { left: 6px; top: 5px; border-left-width: 10px; border-top-width: 6px; border-bottom-width: 6px; }
+  .hsa-wait-logo span { width: 72px; height: 72px; font-size: 44px; }
+  .hsa-wait-parts { font-size: 14.5px; }
+  .hsa-detail-table { font-size: 12px; }
+  .hsa-detail-table th, .hsa-detail-table td { padding: 6px 5px; }
+  #view-active-exam.hsa-official .exam-questions-scroll { padding: 12px 12px 90px; }
+}
+
+/* HSA: phóng to thanh trên + dải số câu cho dễ nhìn, dễ bấm */
+#view-active-exam.hsa-official > header { height: 60px; padding: 0 16px; }
+#view-active-exam.hsa-official #active-exam-title { font-size: 19px; }
+.hsa-sec-icon { width: 38px; height: 38px; font-size: 17px; border-width: 2px; }
+#view-active-exam.hsa-official .exam-header-timer { font-size: 24px; }
+#hsa-exam-avatar { width: 42px; height: 50px; font-size: 19px; }
+#hsa-question-strip { gap: 5px; padding: 9px 12px; flex-wrap: wrap; overflow-x: visible; }
+.hsa-strip-btn { min-width: 40px; height: 38px; padding: 0 6px; font-size: 16px; font-weight: 700; border-width: 1.5px; border-radius: 7px; }
+#view-active-exam.hsa-official .hsa-q-label { font-size: 15px; padding: 4px 11px; }
+#view-active-exam.hsa-official .exam-question-item .text-lg { font-size: 18px; line-height: 1.65; }
+@media (max-width: 640px) {
+  #view-active-exam.hsa-official > header { height: 54px; }
+  #view-active-exam.hsa-official #active-exam-title { font-size: 15px; }
+  .hsa-sec-icon { width: 32px; height: 32px; font-size: 15px; }
+  #view-active-exam.hsa-official .exam-header-timer { font-size: 20px; }
+  .hsa-strip-btn { min-width: 36px; height: 36px; font-size: 15px; }
+}

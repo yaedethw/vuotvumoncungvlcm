@@ -54,10 +54,10 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=155">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=155">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=155">
-    <link rel="stylesheet" href="css/campfire.css?v=155">
+    <link rel="stylesheet" href="css/vlcm.css?v=157">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=157">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=157">
+    <link rel="stylesheet" href="css/campfire.css?v=157">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1679,6 +1679,7 @@
             <div id="hsa-exam-avatar" class="hidden" title="Thí sinh"><span id="hsa-exam-avatar-initial">V</span><img id="hsa-exam-avatar-img" class="hidden" alt="Ảnh thí sinh"></div>
         </header>
         <div id="hsa-question-strip" class="hidden" aria-label="Danh sách câu hỏi HSA"></div>
+        <div id="hsa-section-pill" class="hidden"></div>
         <div id="hsa-wait-overlay" class="hidden">
             <div class="hsa-wait-paper">
                 <p class="hsa-wait-intro">Bài thi bao gồm các phần:</p>
@@ -1686,7 +1687,7 @@
                 NGÔN NGỮ - VĂN HỌC (TƯ DUY ĐỊNH TÍNH)<br>
                 KHOA HỌC hoặc TIẾNG ANH</p>
                 <p class="hsa-wait-warn">Bạn phải làm tuần tự các phần thi ở trên và không thể quay lại phần thi đã làm trước đó.</p>
-                <div class="hsa-wait-arrows">▶▶▶</div>
+                <div class="hsa-wait-arrows"><span class="hsa-chevron"></span><span class="hsa-chevron"></span><span class="hsa-chevron"></span><span class="hsa-chevron"></span><span class="hsa-chevron"></span><span class="hsa-chevron"></span><span class="hsa-chevron"></span><span class="hsa-chevron"></span><span class="hsa-chevron"></span></div>
                 <p class="hsa-wait-section" id="hsa-wait-section-name">PHẦN 1: TOÁN HỌC VÀ XỬ LÝ SỐ LIỆU</p>
                 <p class="hsa-wait-meta" id="hsa-wait-meta">Thời gian hoàn thành phần thi thứ nhất: 75 phút<br>Tổng điểm phần thi tư duy định lượng: 50 điểm</p>
                 <div class="hsa-wait-logo"><span class="hsa-logo-h">H</span><span class="hsa-logo-s">S</span><span class="hsa-logo-a">A</span></div>
@@ -1702,6 +1703,7 @@
                 <p class="hsa-combo-note">Kích chọn một trong các phần thi sau đây<br><i>(Phần thi được chọn có nền màu hồng, phần thi không được chọn có nền màu xanh)</i></p>
                 <div id="hsa-combo-list"></div>
                 <button type="button" id="hsa-combo-start" onclick="confirmHsaCombo()">Bắt đầu phần thi tự chọn</button>
+                <button type="button" id="hsa-combo-back" onclick="cancelHsaWait()">Quay lại</button>
             </div>
         </div>
         <div id="exam-split-layout" class="exam-layout">
@@ -2295,26 +2297,26 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=155"></script>
+    <script src="data/exams-meta.js?v=157"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=155"></script>
-    <script src="data/courses.js?v=155"></script>
-    <script src="data/library.js?v=155"></script>
-    <script src="js/core.js?v=155"></script>
-    <script src="js/vlcm-security.js?v=155"></script>
-    <script src="js/auth.js?v=155"></script>
-    <script src="js/courses.js?v=155"></script>
-    <script src="js/home-community.js?v=155"></script>
-    <script src="js/settings-library.js?v=155"></script>
-    <script src="js/exam.js?v=155"></script>
-    <script src="js/history.js?v=155"></script>
-    <script src="js/realtime.js?v=155"></script>
-    <script src="js/gemini-countdown.js?v=155"></script>
-    <script src="js/mixed-combo.js?v=155"></script>
-    <script src="js/wallet.js?v=155"></script>
-    <script src="js/guard.js?v=155"></script>
-    <script src="js/vlcm-plus.js?v=155"></script>
-    <script src="js/graph-plotter.js?v=155"></script>
-    <script src="js/campfire.js?v=155"></script>
+    <script src="js/exam-data-loader.js?v=157"></script>
+    <script src="data/courses.js?v=157"></script>
+    <script src="data/library.js?v=157"></script>
+    <script src="js/core.js?v=157"></script>
+    <script src="js/vlcm-security.js?v=157"></script>
+    <script src="js/auth.js?v=157"></script>
+    <script src="js/courses.js?v=157"></script>
+    <script src="js/home-community.js?v=157"></script>
+    <script src="js/settings-library.js?v=157"></script>
+    <script src="js/exam.js?v=157"></script>
+    <script src="js/history.js?v=157"></script>
+    <script src="js/realtime.js?v=157"></script>
+    <script src="js/gemini-countdown.js?v=157"></script>
+    <script src="js/mixed-combo.js?v=157"></script>
+    <script src="js/wallet.js?v=157"></script>
+    <script src="js/guard.js?v=157"></script>
+    <script src="js/vlcm-plus.js?v=157"></script>
+    <script src="js/graph-plotter.js?v=157"></script>
+    <script src="js/campfire.js?v=157"></script>
 </body>
 </html>
