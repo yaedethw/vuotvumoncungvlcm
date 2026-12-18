@@ -3842,3 +3842,21 @@ body:has(#view-active-exam:not(.hidden)) #gemini-chat-panel { display: none !imp
 @media (max-width: 900px) {
   #view-active-exam.tsa-lab.tsa-split .exam-passage-panel { flex: 0 1 var(--exam-passage-pct, 48%); }
 }
+
+/* Toán: thanh kéo chỉnh độ rộng ô câu hỏi/sidebar + ô số to dễ bấm */
+#view-active-exam.tsa-lab { grid-template-columns: minmax(0,1fr) var(--tsa-side-w, 400px); }
+#tsa-side-resizer { display:none; }
+#view-active-exam.tsa-lab:not(.tsa-split) #tsa-side-resizer {
+  display:flex; align-items:center; justify-content:center;
+  grid-column:2; grid-row:2 / 4; width:20px; margin-left:-20px; z-index:40;
+  cursor:col-resize; touch-action:none; user-select:none;
+}
+#tsa-side-resizer span { width:20px; height:52px; border-radius:999px; background:#fff; border:1px solid #cbd5e1; box-shadow:0 4px 14px rgba(15,23,42,.18); color:#64748b; display:flex; align-items:center; justify-content:center; font-size:11px; }
+#tsa-side-resizer:hover span { color:#2563eb; border-color:#93c5fd; }
+.tsa-lab-grid { grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.tsa-lab-grid-btn { font-size: 17px; min-height: 46px; }
+.tsa-lab-legend-dot { width: 34px !important; height: 34px !important; font-size: 15px !important; }
+@media (max-width: 900px) {
+  #view-active-exam.tsa-lab:not(.tsa-split) #tsa-side-resizer { display:none; }
+  .tsa-lab-grid { grid-template-columns: repeat(7, 1fr); }
+}

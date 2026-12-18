@@ -1776,6 +1776,27 @@
             const view = document.getElementById('view-active-exam');
             return !!(view && view.classList.contains('tsa-lab'));
         }
+        function initTsaSideResizer() {
+            const rz = document.getElementById('tsa-side-resizer');
+            const view = document.getElementById('view-active-exam');
+            if (!rz || !view || rz.dataset.bound) return;
+            rz.dataset.bound = '1';
+            const saved = parseFloat(localStorage.getItem('vlcm_tsa_side_w') || '');
+            if (Number.isFinite(saved)) view.style.setProperty('--tsa-side-w', Math.min(560, Math.max(300, saved)) + 'px');
+            rz.addEventListener('pointerdown', e => {
+                e.preventDefault();
+                try { rz.setPointerCapture(e.pointerId); } catch (err) {}
+                const move = ev => {
+                    const w = Math.min(560, Math.max(300, window.innerWidth - ev.clientX));
+                    view.style.setProperty('--tsa-side-w', w + 'px');
+                    try { localStorage.setItem('vlcm_tsa_side_w', String(w)); } catch (err) {}
+                };
+                const up = () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); };
+                document.addEventListener('pointermove', move);
+                document.addEventListener('pointerup', up);
+            });
+            rz.addEventListener('dblclick', () => { view.style.removeProperty('--tsa-side-w'); try { localStorage.removeItem('vlcm_tsa_side_w'); } catch (err) {} });
+        }
         function setupTsaLabUI(examQuestionsData) {
             const view = document.getElementById('view-active-exam');
             const isTsa = currentExamType === 'TSA';
@@ -1787,6 +1808,7 @@
             toggleTsaDrawer(false);
             const brand = document.getElementById('tsa-lab-brand');
             const code = document.getElementById('tsa-lab-code');
+            initTsaSideResizer();
             const sidebar = document.getElementById('tsa-lab-sidebar');
             const footer = document.getElementById('tsa-lab-footer');
             if (!isTsa) {
