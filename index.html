@@ -54,10 +54,10 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=177">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=177">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=177">
-    <link rel="stylesheet" href="css/campfire.css?v=177">
+    <link rel="stylesheet" href="css/vlcm.css?v=178">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=178">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=178">
+    <link rel="stylesheet" href="css/campfire.css?v=178">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -2208,21 +2208,15 @@
     </div>
 
 
-    <!-- GHÉP ĐỀ TSA: BỐC NGUYÊN ĐỀ MỖI PHẦN -->
-    <div id="modal-tsa-combo" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 p-3" onclick="if(event.target===this) closeTsaComboModal()" role="dialog" aria-modal="true" aria-label="Ghép đề TSA">
-        <div class="vlcm-feature-modal vlcm-feature-modal-wide">
-            <div class="vlcm-feature-head">
-                <div>
-                    <h3><i class="fa-solid fa-shuffle"></i> Ghép đề TSA 3 phần</h3>
-                    <p>Bốc nguyên một đề Toán, một đề Đọc hiểu, một đề Khoa học rồi thi lần lượt như thi thật. Điểm tổng thang 100.</p>
-                </div>
-                <button type="button" class="vlcm-feature-close" onclick="closeTsaComboModal()" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="vlcm-feature-body">
-                <div id="tsa-combo-mode-row" class="flex flex-wrap gap-2 mb-4"></div>
-                <div id="tsa-combo-body"></div>
-                <button type="button" onclick="startTsaCombo()" class="vlcm-feature-primary"><i class="fa-solid fa-play"></i> Bắt đầu thi ghép đề TSA</button>
-            </div>
+    <!-- GHÉP ĐỀ TSA: TRANG TOÀN MÀN HÌNH, BỐC NGUYÊN ĐỀ MỖI PHẦN -->
+    <div id="modal-tsa-combo" class="hidden tsa-combo-page" role="dialog" aria-modal="true" aria-label="Ghép đề TSA">
+        <div class="tsa-combo-page-inner">
+            <button type="button" class="tsa-combo-back" onclick="closeTsaComboModal()"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
+            <h2 class="tsa-combo-title"><i class="fa-solid fa-shuffle"></i> Ghép đề TSA 3 phần</h2>
+            <p class="tsa-combo-desc">Bốc ngẫu nhiên một đề Toán, một đề Đọc hiểu, một đề Khoa học rồi thi lần lượt như thi thật. Điểm tổng thang 100.</p>
+            <div id="tsa-combo-mode-row" class="flex flex-wrap gap-2 mb-4"></div>
+            <div id="tsa-combo-body"></div>
+            <button type="button" onclick="startTsaCombo()" class="vlcm-feature-primary tsa-combo-start"><i class="fa-solid fa-play"></i> Bắt đầu thi ghép đề TSA</button>
         </div>
     </div>
 
@@ -2298,26 +2292,26 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=177"></script>
+    <script src="data/exams-meta.js?v=178"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=177"></script>
-    <script src="data/courses.js?v=177"></script>
-    <script src="data/library.js?v=177"></script>
-    <script src="js/core.js?v=177"></script>
-    <script src="js/vlcm-security.js?v=177"></script>
-    <script src="js/auth.js?v=177"></script>
-    <script src="js/courses.js?v=177"></script>
-    <script src="js/home-community.js?v=177"></script>
-    <script src="js/settings-library.js?v=177"></script>
-    <script src="js/exam.js?v=177"></script>
-    <script src="js/history.js?v=177"></script>
-    <script src="js/realtime.js?v=177"></script>
-    <script src="js/gemini-countdown.js?v=177"></script>
-    <script src="js/mixed-combo.js?v=177"></script>
-    <script src="js/wallet.js?v=177"></script>
-    <script src="js/guard.js?v=177"></script>
-    <script src="js/vlcm-plus.js?v=177"></script>
-    <script src="js/graph-plotter.js?v=177"></script>
-    <script src="js/campfire.js?v=177"></script>
+    <script src="js/exam-data-loader.js?v=178"></script>
+    <script src="data/courses.js?v=178"></script>
+    <script src="data/library.js?v=178"></script>
+    <script src="js/core.js?v=178"></script>
+    <script src="js/vlcm-security.js?v=178"></script>
+    <script src="js/auth.js?v=178"></script>
+    <script src="js/courses.js?v=178"></script>
+    <script src="js/home-community.js?v=178"></script>
+    <script src="js/settings-library.js?v=178"></script>
+    <script src="js/exam.js?v=178"></script>
+    <script src="js/history.js?v=178"></script>
+    <script src="js/realtime.js?v=178"></script>
+    <script src="js/gemini-countdown.js?v=178"></script>
+    <script src="js/mixed-combo.js?v=178"></script>
+    <script src="js/wallet.js?v=178"></script>
+    <script src="js/guard.js?v=178"></script>
+    <script src="js/vlcm-plus.js?v=178"></script>
+    <script src="js/graph-plotter.js?v=178"></script>
+    <script src="js/campfire.js?v=178"></script>
 </body>
 </html>

@@ -861,7 +861,9 @@
             }
             if (!tsaComboPicks.math) tsaComboRollAll();
             renderTsaComboModal();
-            document.getElementById('modal-tsa-combo').classList.remove('hidden');
+            const page = document.getElementById('modal-tsa-combo');
+            page.classList.remove('hidden');
+            page.scrollTop = 0;
         }
         function closeTsaComboModal() { document.getElementById('modal-tsa-combo').classList.add('hidden'); }
         function setTsaComboMode(mode) {
