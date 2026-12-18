@@ -371,32 +371,33 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             applyAppFont(savedFont);
         });
 
-        // --- TỰ ĐỘNG TẮT MÀN HÌNH INTRO PHƯỢNG HOÀNG SAU 2.5 GIÂY ---
-        // --- TỰ ĐỘNG TẮT MÀN HÌNH INTRO VLCM SAU 2.8 GIÂY ---
+        // Intro đầu trang đã bỏ: đăng nhập hiện ngay, 2 bên trượt nhẹ vào.
         function skipIntro() {
-            const intro = document.getElementById('vlcm-intro');
-            if (intro && !intro.classList.contains('fade-out')) {
-                intro.classList.add('fade-out');
-                // Intro vừa mở ra thì 2 bên màn đăng nhập trượt nhẹ vào
-                const authView = document.getElementById('view-auth');
-                if (authView) authView.classList.add('auth-show');
-                setTimeout(() => intro.remove(), 600);
-            }
+            const authView = document.getElementById('view-auth');
+            if (authView) authView.classList.add('auth-show');
         }
+        window.addEventListener('DOMContentLoaded', skipIntro);
 
-        window.addEventListener('DOMContentLoaded', () => {
-            setTimeout(skipIntro, 2800);
-        });
-
-        // --- HÀM CHẠY HIỆU ỨNG LOGO GHÉP MẢNH ---
+        // --- INTRO LOGO LẮP RÁP + BÚT QUỆT KHI BẮT ĐẦU THI (~2,4 giây, bấm bỏ qua) ---
+        let examIntroFinish = null;
         function playLogoBounce(callback) {
             const overlay = document.getElementById('logo-bounce-overlay');
-            overlay.classList.add('active');
-            setTimeout(() => {
+            if (!overlay) { if (typeof callback === 'function') callback(); return; }
+            if (examIntroFinish) { const f = examIntroFinish; examIntroFinish = null; f(); }
+            let done = false;
+            const finish = () => {
+                if (done) return; done = true;
+                examIntroFinish = null;
                 overlay.classList.remove('active');
                 if (typeof callback === 'function') callback();
-            }, 2700);
+            };
+            examIntroFinish = finish;
+            overlay.classList.remove('active');
+            void overlay.offsetWidth; // restart animation mỗi lần thi
+            overlay.classList.add('active');
+            setTimeout(finish, 2200);
         }
+        function skipExamIntro() { if (examIntroFinish) examIntroFinish(); }
 
         // --- ĐÓNG / MỞ SIDEBAR TRÊN ĐIỆN THOẠI ---
         // --- ĐÓNG / MỞ SIDEBAR TRÊN CẢ MÁY TÍNH VÀ ĐIỆN THOẠI ---

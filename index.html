@@ -54,68 +54,22 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=174">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=174">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=174">
-    <link rel="stylesheet" href="css/campfire.css?v=174">
+    <link rel="stylesheet" href="css/vlcm.css?v=176">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=176">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=176">
+    <link rel="stylesheet" href="css/campfire.css?v=176">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
-    <!-- ================= 0. MÀN HÌNH INTRO VLCM ================= -->
-    <div id="vlcm-intro" onclick="skipIntro()" title="Nhấn để bỏ qua">
-        <div class="vlcm-stage">
-            <!-- Các vệt cong chuyển động xoay quanh logo -->
-            <svg class="vlcm-swoosh-svg" viewBox="0 0 160 160">
+    <!-- ================= 0.5 HIỆU ỨNG LOGO GHÉP MẢNH KHI BẤM BẮT ĐẦU THI ================= -->
+    <div id="logo-bounce-overlay" onclick="skipExamIntro()" title="Nhấn để bỏ qua">
+        <div class="assemble-card">
+            <div class="assemble-stage">
+            <svg class="vlcm-swoosh-svg assemble-orbit" viewBox="0 0 160 160">
                 <circle class="vlcm-arc-1" cx="80" cy="80" r="64" />
                 <circle class="vlcm-arc-2" cx="80" cy="80" r="56" />
             </svg>
-
-            <!-- Logo VLCM sắc nét (SVG dựng lại chuẩn từ vlcm.png, không bị viền nền trắng) -->
-            <div class="vlcm-logo-wrap">
-                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_4px_10px_rgba(29,78,216,0.18)]">
-                    <defs>
-                        <linearGradient id="vlcmHexRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#38bdf8" />
-                            <stop offset="50%" stop-color="#60a5fa" />
-                            <stop offset="100%" stop-color="#2563eb" />
-                        </linearGradient>
-                        <radialGradient id="vlcmHexGlow" cx="50%" cy="50%" r="55%">
-                            <stop offset="0%" stop-color="#ffffff" />
-                            <stop offset="55%" stop-color="#bae6fd" />
-                            <stop offset="100%" stop-color="#38bdf8" />
-                        </radialGradient>
-                        <radialGradient id="vlcmNodeGrad" cx="35%" cy="30%" r="65%">
-                            <stop offset="0%" stop-color="#60a5fa" />
-                            <stop offset="55%" stop-color="#1d4ed8" />
-                            <stop offset="100%" stop-color="#1e3a8a" />
-                        </radialGradient>
-                    </defs>
-
-                    <!-- 3 khối lục giác phát sáng xanh da trời -->
-                    <polygon points="108,46 97,65 75,65 64,46 75,27 97,27" fill="url(#vlcmHexGlow)" stroke="url(#vlcmHexRim)" stroke-width="3" stroke-linejoin="round" />
-                    <polygon points="174,102 160,126.2 132,126.2 118,102 132,77.8 160,77.8" fill="url(#vlcmHexGlow)" stroke="url(#vlcmHexRim)" stroke-width="3.5" stroke-linejoin="round" />
-                    <polygon points="104,134 86,165.2 50,165.2 32,134 50,102.8 86,102.8" fill="url(#vlcmHexGlow)" stroke="url(#vlcmHexRim)" stroke-width="4" stroke-linejoin="round" />
-
-                    <!-- 3 cạnh tam giác nối các nút -->
-                    <line x1="86" y1="46" x2="146" y2="102" stroke="#1e40af" stroke-width="8" stroke-linecap="round" />
-                    <line x1="146" y1="102" x2="68" y2="134" stroke="#1e40af" stroke-width="8.5" stroke-linecap="round" />
-                    <line x1="68" y1="134" x2="86" y2="46" stroke="#1e40af" stroke-width="8" stroke-linecap="round" />
-
-                    <!-- 3 nút tròn xanh đậm -->
-                    <circle cx="86" cy="46" r="9" fill="url(#vlcmNodeGrad)" stroke="#1e3a8a" stroke-width="2" />
-                    <circle cx="146" cy="102" r="12" fill="url(#vlcmNodeGrad)" stroke="#1e3a8a" stroke-width="2.2" />
-                    <circle cx="68" cy="134" r="16" fill="url(#vlcmNodeGrad)" stroke="#1e3a8a" stroke-width="2.5" />
-                </svg>
-            </div>
-        </div>
-
-        <div class="vlcm-brand-text">VLCM - SCIENCE AND TECHNOLOGY</div>
-    </div>
-
-    <!-- ================= 0.5 HIỆU ỨNG LOGO GHÉP MẢNH KHI BẤM BẮT ĐẦU THI ================= -->
-    <div id="logo-bounce-overlay">
-        <div class="assemble-card">
-            <svg class="assemble-logo" viewBox="0 0 200 232" aria-label="VLCM Logo">
+            <svg class="assemble-logo" viewBox="0 0 200 200" aria-label="VLCM Logo">
                 <defs>
                     <linearGradient id="asmHexRim" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#38bdf8" />
@@ -149,17 +103,12 @@
                 <circle class="asm-node" style="--d:0.74s" cx="146" cy="102" r="12" fill="url(#asmNodeGrad)" stroke="#1e3a8a" stroke-width="2.2" />
                 <circle class="asm-node" style="--d:0.86s" cx="68" cy="134" r="16" fill="url(#asmNodeGrad)" stroke="#1e3a8a" stroke-width="2.5" />
 
-                <!-- 4 chữ V L C M bay vào từ 4 hướng rồi ghép thành chữ VLCM -->
-                <text class="asm-piece" style="--fx:-55px; --fy:-55px; --fr:-20deg; --d:0.99s" x="55" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">V</text>
-                <text class="asm-piece" style="--fx:-60px; --fy:55px; --fr:15deg; --d:1.11s" x="85" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">L</text>
-                <text class="asm-piece" style="--fx:60px; --fy:55px; --fr:-15deg; --d:1.22s" x="115" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">C</text>
-                <text class="asm-piece" style="--fx:55px; --fy:-55px; --fr:20deg; --d:1.34s" x="145" y="200" text-anchor="middle" font-size="32" font-weight="800" fill="#1e3a8a">M</text>
-
-                <!-- Dòng chữ phụ hiện cuối -->
-                <text class="asm-sub" style="--d:1.57s" x="100" y="221" text-anchor="middle" font-size="10" letter-spacing="2.5" fill="#1e3a8a">SCIENCE AND TECHNOLOGY</text>
             </svg>
+            </div>
+            <div class="brush-word" aria-label="VLCM"><span class="brush-letter" style="--d:1.05s">V</span><span class="brush-letter" style="--d:1.22s">L</span><span class="brush-letter" style="--d:1.39s">C</span><span class="brush-letter" style="--d:1.56s">M</span><span class="brush-tip"></span></div>
+            <div class="brush-swoosh"></div>
+            <div class="assemble-sub">SCIENCE AND TECHNOLOGY</div>
         </div>
-        <p class="asm-load-text mt-6 text-navy font-extrabold text-sm tracking-widest uppercase">Đang tải dữ liệu phòng thi...</p>
     </div>
 
     <!-- ================= 1. GIAO DIỆN ĐĂNG NHẬP / ĐĂNG KÝ ================= -->
@@ -2348,26 +2297,26 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=174"></script>
+    <script src="data/exams-meta.js?v=176"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=174"></script>
-    <script src="data/courses.js?v=174"></script>
-    <script src="data/library.js?v=174"></script>
-    <script src="js/core.js?v=174"></script>
-    <script src="js/vlcm-security.js?v=174"></script>
-    <script src="js/auth.js?v=174"></script>
-    <script src="js/courses.js?v=174"></script>
-    <script src="js/home-community.js?v=174"></script>
-    <script src="js/settings-library.js?v=174"></script>
-    <script src="js/exam.js?v=174"></script>
-    <script src="js/history.js?v=174"></script>
-    <script src="js/realtime.js?v=174"></script>
-    <script src="js/gemini-countdown.js?v=174"></script>
-    <script src="js/mixed-combo.js?v=174"></script>
-    <script src="js/wallet.js?v=174"></script>
-    <script src="js/guard.js?v=174"></script>
-    <script src="js/vlcm-plus.js?v=174"></script>
-    <script src="js/graph-plotter.js?v=174"></script>
-    <script src="js/campfire.js?v=174"></script>
+    <script src="js/exam-data-loader.js?v=176"></script>
+    <script src="data/courses.js?v=176"></script>
+    <script src="data/library.js?v=176"></script>
+    <script src="js/core.js?v=176"></script>
+    <script src="js/vlcm-security.js?v=176"></script>
+    <script src="js/auth.js?v=176"></script>
+    <script src="js/courses.js?v=176"></script>
+    <script src="js/home-community.js?v=176"></script>
+    <script src="js/settings-library.js?v=176"></script>
+    <script src="js/exam.js?v=176"></script>
+    <script src="js/history.js?v=176"></script>
+    <script src="js/realtime.js?v=176"></script>
+    <script src="js/gemini-countdown.js?v=176"></script>
+    <script src="js/mixed-combo.js?v=176"></script>
+    <script src="js/wallet.js?v=176"></script>
+    <script src="js/guard.js?v=176"></script>
+    <script src="js/vlcm-plus.js?v=176"></script>
+    <script src="js/graph-plotter.js?v=176"></script>
+    <script src="js/campfire.js?v=176"></script>
 </body>
 </html>

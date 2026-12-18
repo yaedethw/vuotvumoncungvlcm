@@ -28,15 +28,20 @@
             userAnswers = {};
             markedQuestions = new Set();
             
+            // Bấm "Bắt đầu thi" ở thẻ đề: chạy intro logo trước
+            window.__vlcmIntroAt = Date.now();
+            playLogoBounce(() => {
+                if (examInfo.type === 'HSA') { startActualExam(); return; }
+                showConfirmCard('old');
+                document.getElementById('modal-confirm').classList.remove('hidden');
+            });
+            return;
             // HSA: bỏ màn xác nhận thông tin, vào thẳng giao diện thi HSA
-            // (màn hình chờ 120 giây). TSA/THPT giữ màn xác nhận như cũ.
             if (examInfo.type === 'HSA') { startActualExam(); return; }
             // Đề lẻ giữ nguyên giao diện xác nhận cũ. Sảnh thi + khởi động
             // chỉ dành cho ghép đề TSA 3 phần (showTsaComboTransition).
             showConfirmCard('old');
-            playLogoBounce(() => {
-                document.getElementById('modal-confirm').classList.remove('hidden');
-            });
+            document.getElementById('modal-confirm').classList.remove('hidden');
         }
 
 
@@ -185,17 +190,17 @@
             if (startBtn) { startBtn.disabled = true; startBtn.textContent = 'Đang tải đề thi...'; }
             if (guideBtn) guideBtn.disabled = true;
             if (loading) loading.classList.remove('hidden');
-            const DURATION = 3000, TICK = 50;
+            const DURATION = 1800, TICK = 50;
             let elapsed = 0;
             tsaConfirmLoadingTimer = setInterval(() => {
                 elapsed += TICK;
-                // Chạy từ từ, chậm dần về cuối như thi thật
                 const ratio = Math.min(1, elapsed / DURATION);
                 const shown = Math.round((1 - Math.pow(1 - ratio, 1.6)) * 100);
                 if (fill) fill.style.width = shown + '%';
                 if (pct) pct.textContent = shown + '%';
                 if (ratio >= 1) {
                     cancelTsaConfirmLoading();
+                    // Sau loading: intro logo chạy ở startActualExam rồi mới vào câu hỏi.
                     if (typeof startTsaComboPart === 'function') startTsaComboPart();
                 }
             }, TICK);
@@ -1998,11 +2003,11 @@
             if (hsaWaitTimer) { clearInterval(hsaWaitTimer); hsaWaitTimer = null; }
             const wait = document.getElementById('hsa-wait-overlay');
             if (wait) wait.classList.add('hidden');
-            if (hsaExamTimerStarter) {
-                const starter = hsaExamTimerStarter;
-                hsaExamTimerStarter = null;
-                starter();
-            }
+            if (!hsaExamTimerStarter) return;
+            const starter = hsaExamTimerStarter;
+            hsaExamTimerStarter = null;
+            // Intro logo trước khi vào câu hỏi; đồng hồ chỉ chạy sau intro.
+            playLogoBounce(starter);
         }
         function cancelHsaWait() {
             hideHsaOverlays();
@@ -2022,9 +2027,13 @@
             if (typeof ensureExamQuestions === 'function') await ensureExamQuestions(currentExamId);
             document.getElementById('modal-confirm').classList.add('hidden');
             setExamMode(true);
-            enterExamFullscreen();
-            
-            playLogoBounce(() => {
+            enterExamFullscreen(); // fullscreen ngay trong cử chỉ bấm, trước intro
+
+            const introJustPlayed = window.__vlcmIntroAt && (Date.now() - window.__vlcmIntroAt < 90000);
+            const runExamIntro = (currentExamType === 'HSA' || introJustPlayed)
+                ? (cb) => cb() // HSA sau màn chờ; đề lẻ intro đã chạy lúc bấm thẻ đề
+                : playLogoBounce;
+            runExamIntro(() => {
                 document.getElementById('app-container').classList.add('hidden');
                 document.getElementById('view-active-exam').classList.remove('hidden');
                 

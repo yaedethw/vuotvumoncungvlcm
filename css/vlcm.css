@@ -3875,3 +3875,58 @@ body:has(#view-active-exam:not(.hidden)) #gemini-chat-panel { display: none !imp
 @media (max-width: 900px) {
   #tsa-lobby-card { width: calc(100vw - 24px); max-width: calc(100vw - 24px) !important; padding: 26px 20px 20px !important; }
 }
+
+/* ===== Intro bắt đầu thi: nền kem, logo lắp ráp, chữ VLCM bút quệt ===== */
+#logo-bounce-overlay {
+  background: #fbf7eb; backdrop-filter: none; cursor: pointer;
+  transition: opacity .35s ease;
+}
+#logo-bounce-overlay .assemble-card { text-align: center; padding: 0; }
+.assemble-stage { position: relative; width: 210px; height: 210px; margin: 0 auto; }
+.assemble-stage .assemble-logo { width: 190px; margin: 10px auto; position: relative; z-index: 2; }
+.assemble-orbit { inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); z-index: 1; }
+#logo-bounce-overlay:not(.active) .assemble-orbit { opacity: 0; }
+#logo-bounce-overlay.active .assemble-orbit { animation: vlcmOrbitSpin 1.5s cubic-bezier(.2,.85,.35,1) .15s both; }
+#logo-bounce-overlay.active .vlcm-arc-1 { animation: vlcmArcSweep1 1.4s ease-out .2s both; }
+#logo-bounce-overlay.active .vlcm-arc-2 { animation: vlcmArcSweep2 1.4s ease-out .25s both; }
+.brush-word {
+  position: relative; display: inline-block; margin-top: 6px;
+  font-size: 64px; font-weight: 900; font-style: italic; letter-spacing: 2px;
+  color: #1d42a6; line-height: 1.1; font-family: Arial, Helvetica, sans-serif;
+}
+.brush-letter { display: inline-block; }
+#logo-bounce-overlay.active .brush-letter {
+  animation: brushReveal .34s ease-out var(--d, 1s) both;
+}
+@keyframes brushReveal {
+  0% { clip-path: polygon(0 100%, 0 100%, -30% 0, -30% 0); opacity: .4; transform: translateY(3px) skewX(-6deg); }
+  100% { clip-path: polygon(0 100%, 130% 100%, 100% 0, -30% 0); opacity: 1; transform: translateY(0) skewX(0); }
+}
+.brush-tip {
+  position: absolute; top: 46%; left: 0; width: 16px; height: 10px; opacity: 0;
+  background: radial-gradient(ellipse at 30% 50%, #3b82f6, #1d42a6 70%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; transform: rotate(-18deg);
+  pointer-events: none;
+}
+#logo-bounce-overlay.active .brush-tip { animation: brushTipMove .95s ease-in-out 1.05s both; }
+@keyframes brushTipMove {
+  0% { left: -2%; top: 58%; opacity: 0; }
+  12% { opacity: 1; }
+  30% { left: 24%; top: 34%; }
+  55% { left: 50%; top: 56%; }
+  78% { left: 76%; top: 34%; }
+  94% { left: 99%; top: 52%; opacity: 1; }
+  100% { left: 103%; top: 54%; opacity: 0; }
+}
+.brush-swoosh {
+  width: 230px; height: 7px; margin: 2px auto 0; border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #1d42a6 18%, #2563eb 55%, transparent);
+  transform: scaleX(0); transform-origin: left center;
+}
+#logo-bounce-overlay.active .brush-swoosh { animation: brushSwoosh .45s ease-out 1.92s both; }
+@keyframes brushSwoosh { to { transform: scaleX(1); } }
+.assemble-sub {
+  margin-top: 12px; font-size: 13px; font-weight: 700; letter-spacing: .42em;
+  text-indent: .42em; color: #1d42a6; text-transform: uppercase;
+}
+#logo-bounce-overlay.active .assemble-sub { animation: asmFadeUp .5s ease-out 2.0s both; }
