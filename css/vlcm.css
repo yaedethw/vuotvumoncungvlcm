@@ -3860,3 +3860,18 @@ body:has(#view-active-exam:not(.hidden)) #gemini-chat-panel { display: none !imp
   #view-active-exam.tsa-lab:not(.tsa-split) #tsa-side-resizer { display:none; }
   .tsa-lab-grid { grid-template-columns: repeat(7, 1fr); }
 }
+
+/* Sảnh thi TSA to 2/3 màn hình như thi thật */
+#tsa-lobby-card { max-width: min(66vw, 1100px) !important; width: 66vw; padding: 44px 54px 34px !important; }
+#tsa-lobby-card .tsa-lobby-logo { font-size: 54px !important; }
+#tsa-lobby-card .tsa-lobby-brand-text { font-size: 17px !important; }
+#tsa-lobby-card .tsa-lobby-h { font-size: 23px !important; margin: 26px 0 16px !important; }
+#tsa-lobby-card .tsa-info-grid { font-size: 18.5px !important; row-gap: 13px !important; }
+#tsa-lobby-card .tsa-part-row, #tsa-lobby-card .warmup-row { padding: 20px 22px !important; margin-bottom: 16px !important; }
+#tsa-lobby-card .tsa-part-name, #tsa-lobby-card .warmup-row-name { font-size: 20px !important; }
+#tsa-lobby-card .tsa-part-meta { font-size: 16.5px !important; margin-top: 5px !important; }
+#tsa-lobby-card .tsa-continue-btn, #tsa-lobby-card .warmup-row-btn { font-size: 18px !important; padding: 15px 34px !important; }
+#tsa-lobby-card .tsa-lobby-back { font-size: 17px !important; }
+@media (max-width: 900px) {
+  #tsa-lobby-card { width: calc(100vw - 24px); max-width: calc(100vw - 24px) !important; padding: 26px 20px 20px !important; }
+}
