@@ -1780,6 +1780,11 @@
             const view = document.getElementById('view-active-exam');
             const isTsa = currentExamType === 'TSA';
             if (view) view.classList.toggle('tsa-lab', isTsa);
+            // Đọc hiểu/Khoa học: 2 cột ngữ liệu - câu hỏi + menu trượt (drawer)
+            const meta = (typeof examsMeta !== 'undefined') ? examsMeta.find(e => e.id === currentExamId) : null;
+            const isSplit = isTsa && meta && (meta.category === 'reading' || meta.category === 'science');
+            if (view) view.classList.toggle('tsa-split', !!isSplit);
+            toggleTsaDrawer(false);
             const brand = document.getElementById('tsa-lab-brand');
             const code = document.getElementById('tsa-lab-code');
             const sidebar = document.getElementById('tsa-lab-sidebar');
@@ -1821,13 +1826,22 @@
             const items = document.querySelectorAll('#exam-content-container .exam-question-item');
             if (!items.length) return;
             tsaLabIndex = Math.max(0, Math.min(items.length - 1, index));
-            items.forEach((item, i) => item.classList.toggle('hidden', i !== tsaLabIndex));
+            const splitMode = document.getElementById('view-active-exam')?.classList.contains('tsa-split');
+            if (splitMode) {
+                // Hiện nhiều câu nối tiếp, cuộn tới câu hiện tại trong cột phải
+                items.forEach(item => item.classList.remove('hidden'));
+                toggleTsaDrawer(false);
+            } else {
+                items.forEach((item, i) => item.classList.toggle('hidden', i !== tsaLabIndex));
+            }
             if (examSplitLayout) {
                 const g = examQuestionPassageGroup[tsaLabIndex];
                 if (g !== undefined) showExamPassageGroup(g, true);
             }
             const scroll = document.getElementById('exam-questions-scroll');
-            if (scroll) scroll.scrollTop = 0;
+            if (splitMode && items[tsaLabIndex]) {
+                items[tsaLabIndex].scrollIntoView({ block: 'start', behavior: 'smooth' });
+            } else if (scroll) scroll.scrollTop = 0;
             tsaLabQSeconds = 0;
             renderTsaLabQTime();
             const prev = document.getElementById('tsa-lab-prev');
@@ -1837,6 +1851,10 @@
             updateTsaLabStatus();
         }
         function stepTsaQuestion(delta) { showTsaQuestion(tsaLabIndex + delta); }
+        function toggleTsaDrawer(open) {
+            const view = document.getElementById('view-active-exam');
+            if (view) view.classList.toggle('tsa-drawer-open', !!open);
+        }
         function renderTsaLabQTime() {
             const el = document.getElementById('tsa-lab-qtime');
             if (el) el.textContent = Math.floor(tsaLabQSeconds / 60) + ':' + String(tsaLabQSeconds % 60).padStart(2, '0');
@@ -1852,7 +1870,10 @@
                 if (main && side) {
                     const parts = main.innerText.split(':').map(Number);
                     const total = parts.length >= 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : (parts[0] || 0) * 60 + (parts[1] || 0);
-                    side.textContent = String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+                    const mmss = String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+                    side.textContent = mmss;
+                    const foot = document.getElementById('tsa-lab-footer-countdown');
+                    if (foot) foot.textContent = mmss;
                 }
             }, 1000);
         }

@@ -54,10 +54,10 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=169">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=169">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=169">
-    <link rel="stylesheet" href="css/campfire.css?v=169">
+    <link rel="stylesheet" href="css/vlcm.css?v=170">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=170">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=170">
+    <link rel="stylesheet" href="css/campfire.css?v=170">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1758,8 +1758,9 @@
                 </div>
             </section>
         </div>
+        <div id="tsa-drawer-overlay" onclick="toggleTsaDrawer(false)"></div>
         <aside id="tsa-lab-sidebar" class="hidden" aria-label="Thông tin thí sinh">
-            <h2 class="tsa-lab-side-title">Thông tin thí sinh</h2>
+            <div class="tsa-lab-side-head"><h2 class="tsa-lab-side-title">Thông tin thí sinh</h2><button type="button" id="tsa-drawer-close" onclick="toggleTsaDrawer(false)" aria-label="Đóng menu"><i class="fa-solid fa-xmark"></i></button></div>
             <div class="tsa-lab-student"><span>Họ tên</span><b id="tsa-lab-student-name">...</b></div>
             <div class="tsa-lab-timer-row">
                 <div class="tsa-lab-timer-box"><span>Thời gian còn lại</span><b id="tsa-lab-countdown">00:00</b></div>
@@ -1783,6 +1784,11 @@
             <button type="button" id="tsa-lab-next" onclick="stepTsaQuestion(1)">Câu tiếp <i class="fa-solid fa-chevron-right"></i></button>
             <span class="tsa-lab-qtime-label">Thời gian làm câu hiện tại</span>
             <span id="tsa-lab-qtime">0:00</span>
+            <span class="tsa-lab-footer-right">
+                <span class="tsa-lab-remaining-label">Thời gian còn lại</span>
+                <b id="tsa-lab-footer-countdown">00:00</b>
+                <button type="button" id="tsa-menu-open" onclick="toggleTsaDrawer(true)"><i class="fa-solid fa-bars"></i> Mở Menu / Nộp bài</button>
+            </span>
         </div>
         <!-- Menu điền đáp án góc dưới bên phải: bật/tắt được, dùng cho mọi phòng luyện -->
         <div id="exam-answer-menu" class="exam-answer-menu">
@@ -2341,26 +2347,26 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=169"></script>
+    <script src="data/exams-meta.js?v=170"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=169"></script>
-    <script src="data/courses.js?v=169"></script>
-    <script src="data/library.js?v=169"></script>
-    <script src="js/core.js?v=169"></script>
-    <script src="js/vlcm-security.js?v=169"></script>
-    <script src="js/auth.js?v=169"></script>
-    <script src="js/courses.js?v=169"></script>
-    <script src="js/home-community.js?v=169"></script>
-    <script src="js/settings-library.js?v=169"></script>
-    <script src="js/exam.js?v=169"></script>
-    <script src="js/history.js?v=169"></script>
-    <script src="js/realtime.js?v=169"></script>
-    <script src="js/gemini-countdown.js?v=169"></script>
-    <script src="js/mixed-combo.js?v=169"></script>
-    <script src="js/wallet.js?v=169"></script>
-    <script src="js/guard.js?v=169"></script>
-    <script src="js/vlcm-plus.js?v=169"></script>
-    <script src="js/graph-plotter.js?v=169"></script>
-    <script src="js/campfire.js?v=169"></script>
+    <script src="js/exam-data-loader.js?v=170"></script>
+    <script src="data/courses.js?v=170"></script>
+    <script src="data/library.js?v=170"></script>
+    <script src="js/core.js?v=170"></script>
+    <script src="js/vlcm-security.js?v=170"></script>
+    <script src="js/auth.js?v=170"></script>
+    <script src="js/courses.js?v=170"></script>
+    <script src="js/home-community.js?v=170"></script>
+    <script src="js/settings-library.js?v=170"></script>
+    <script src="js/exam.js?v=170"></script>
+    <script src="js/history.js?v=170"></script>
+    <script src="js/realtime.js?v=170"></script>
+    <script src="js/gemini-countdown.js?v=170"></script>
+    <script src="js/mixed-combo.js?v=170"></script>
+    <script src="js/wallet.js?v=170"></script>
+    <script src="js/guard.js?v=170"></script>
+    <script src="js/vlcm-plus.js?v=170"></script>
+    <script src="js/graph-plotter.js?v=170"></script>
+    <script src="js/campfire.js?v=170"></script>
 </body>
 </html>
