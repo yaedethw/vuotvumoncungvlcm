@@ -45,9 +45,11 @@
             const old = document.getElementById('confirm-card-old');
             const lobby = document.getElementById('tsa-lobby-card');
             const warm = document.getElementById('tsa-warmup-card');
+            const confirmCard = document.getElementById('tsa-confirm-card');
             if (old) old.classList.toggle('hidden', which !== 'old');
             if (lobby) lobby.classList.toggle('hidden', which !== 'lobby');
             if (warm) warm.classList.toggle('hidden', which !== 'warmup');
+            if (confirmCard) confirmCard.classList.toggle('hidden', which !== 'confirm');
             // Ô tắt toàn màn hình (giáo viên) đi theo thẻ đang hiện
             const wrap = document.getElementById('exam-fullscreen-recording-wrap');
             const slot = document.getElementById('tsa-lobby-recording-slot');
@@ -113,8 +115,90 @@
             if (typeof refreshExamFullscreenRecordingToggle === 'function') refreshExamFullscreenRecordingToggle();
         }
         function tsaLobbyContinue() {
-            // Tiếp tục = vào thi thật. Khởi động là hàng riêng phía trên.
-            if (typeof startTsaComboPart === 'function') startTsaComboPart();
+            // Tiếp tục -> thẻ xác nhận thông tin, bấm Bắt đầu thi mới loading vào thi.
+            // Khởi động là hàng riêng phía trên, giữ nguyên.
+            renderTsaConfirmCard();
+        }
+        // --- Thẻ xác nhận + loading trước từng phần ghép đề TSA ---
+        let tsaConfirmLoadingTimer = null;
+        function cancelTsaConfirmLoading() {
+            if (tsaConfirmLoadingTimer) { clearInterval(tsaConfirmLoadingTimer); tsaConfirmLoadingTimer = null; }
+        }
+        function tsaComboCurrentMeta() {
+            const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
+            if (!sess || sess.finished) return null;
+            return examsMeta.find(e => e.id === sess.examIds[sess.index]) || null;
+        }
+        function renderTsaConfirmCard() {
+            cancelTsaConfirmLoading();
+            const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
+            const meta = tsaComboCurrentMeta();
+            if (!sess || !meta) { if (typeof startTsaComboPart === 'function') startTsaComboPart(); return; }
+            const fallbackTime = { math: 60, reading: 30, science: 60 };
+            const minutes = meta.time || fallbackTime[meta.category] || 60;
+            document.getElementById('tsa-confirm-body').innerHTML = `
+                <div class="tsa-confirm-brand">
+                    <span class="tsa-confirm-mark"></span><span class="tsa-confirm-logo">VLCM</span>
+                    <span class="tsa-confirm-brand-text"><span class="tsa-confirm-brand-red">Kì Thi Đánh Giá Tư Duy</span><br>Phòng Luyện Đề ĐGTD VLCM</span>
+                </div>
+                <h3 class="tsa-confirm-title">Xác nhận thông tin dự thi</h3>
+                <div class="tsa-confirm-grid">
+                    <span>Họ tên</span><b>${tsaEsc(currentUser ? currentUser.name : '')}</b>
+                    <span>Kíp thi</span><b>${tsaEsc(meta.title)}</b>
+                    <span>Thời gian làm bài</span><b>${minutes} phút</b>
+                </div>
+                <p class="tsa-confirm-note">Lưu ý: Bằng việc nhấn nút "Bắt đầu thi" hệ thống sẽ bắt đầu tính giờ cho bài thi của bạn</p>
+                <div id="tsa-confirm-guide" class="tsa-confirm-guide hidden">
+                    Bài thi ghép gồm 3 phần làm tuần tự: Tư duy Toán học → Tư duy Đọc hiểu → Tư duy Khoa học.
+                    Nộp xong một phần sẽ không quay lại được nữa. Điểm chỉ hiện khi hoàn thành cả 3 phần.
+                </div>
+                <div id="tsa-confirm-loading" class="tsa-confirm-loading hidden">
+                    <div class="tsa-confirm-loading-text">Đang tải đề thi... <span id="tsa-confirm-loading-pct">0%</span></div>
+                    <div class="tsa-confirm-loading-bar"><div id="tsa-confirm-loading-fill"></div></div>
+                </div>
+                <button type="button" id="tsa-confirm-start" class="tsa-confirm-start" onclick="startTsaConfirmLoading()">Bắt đầu thi</button>
+                <div class="tsa-confirm-links">
+                    <button type="button" class="tsa-confirm-link" onclick="tsaConfirmBack()">Quay lại</button>
+                    <button type="button" id="tsa-confirm-guide-btn" class="tsa-confirm-link" onclick="toggleTsaConfirmGuide()">Hướng dẫn</button>
+                </div>`;
+            showConfirmCard('confirm');
+        }
+        function toggleTsaConfirmGuide() {
+            const g = document.getElementById('tsa-confirm-guide');
+            if (g) g.classList.toggle('hidden');
+        }
+        function tsaConfirmBack() {
+            // Quay về màn sảnh thi, không hủy session; đang loading thì hủy timer.
+            cancelTsaConfirmLoading();
+            const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
+            const meta = tsaComboCurrentMeta();
+            if (sess && meta) renderTsaLobby(meta, sess.index, sess.examIds);
+            else showConfirmCard('lobby');
+        }
+        function startTsaConfirmLoading() {
+            if (tsaConfirmLoadingTimer) return; // chống bấm đúp
+            const startBtn = document.getElementById('tsa-confirm-start');
+            const guideBtn = document.getElementById('tsa-confirm-guide-btn');
+            const loading = document.getElementById('tsa-confirm-loading');
+            const fill = document.getElementById('tsa-confirm-loading-fill');
+            const pct = document.getElementById('tsa-confirm-loading-pct');
+            if (startBtn) { startBtn.disabled = true; startBtn.textContent = 'Đang tải đề thi...'; }
+            if (guideBtn) guideBtn.disabled = true;
+            if (loading) loading.classList.remove('hidden');
+            const DURATION = 3000, TICK = 50;
+            let elapsed = 0;
+            tsaConfirmLoadingTimer = setInterval(() => {
+                elapsed += TICK;
+                // Chạy từ từ, chậm dần về cuối như thi thật
+                const ratio = Math.min(1, elapsed / DURATION);
+                const shown = Math.round((1 - Math.pow(1 - ratio, 1.6)) * 100);
+                if (fill) fill.style.width = shown + '%';
+                if (pct) pct.textContent = shown + '%';
+                if (ratio >= 1) {
+                    cancelTsaConfirmLoading();
+                    if (typeof startTsaComboPart === 'function') startTsaComboPart();
+                }
+            }, TICK);
         }
         // --- Khởi động: 10 câu toán ngẫu nhiên từ đề TSA Toán KHÁC ---
         let tsaWarmup = null;
@@ -201,6 +285,7 @@
 
         function closeConfirmModal() {
             document.getElementById('modal-confirm').classList.add('hidden');
+            cancelTsaConfirmLoading();
             tsaWarmup = null;
             showConfirmCard('old');
         }
@@ -1676,6 +1761,137 @@
             btn.classList.toggle('answered', state === 'complete');
             btn.classList.toggle('partial', state === 'partial');
         }
+
+        // ================= GIAO DIỆN LÀM BÀI TSA (kiểu LABSTUDY) =================
+        let tsaLabIndex = 0;
+        let tsaLabQSeconds = 0;
+        let tsaLabTimer = null;
+        function tsaLabCode(examId) {
+            let h = 0;
+            const str = String(examId || '');
+            for (let i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) >>> 0;
+            return 'TSA_' + h.toString(36).toUpperCase().padStart(5, '0').slice(-5);
+        }
+        function isTsaLabMode() {
+            const view = document.getElementById('view-active-exam');
+            return !!(view && view.classList.contains('tsa-lab'));
+        }
+        function setupTsaLabUI(examQuestionsData) {
+            const view = document.getElementById('view-active-exam');
+            const isTsa = currentExamType === 'TSA';
+            if (view) view.classList.toggle('tsa-lab', isTsa);
+            const brand = document.getElementById('tsa-lab-brand');
+            const code = document.getElementById('tsa-lab-code');
+            const sidebar = document.getElementById('tsa-lab-sidebar');
+            const footer = document.getElementById('tsa-lab-footer');
+            if (!isTsa) {
+                [brand, code, sidebar, footer].forEach(el => el && el.classList.add('hidden'));
+                stopTsaLabTimer();
+                return;
+            }
+            if (brand) brand.classList.remove('hidden');
+            if (code) { code.textContent = tsaLabCode(currentExamId); code.classList.remove('hidden'); }
+            if (sidebar) sidebar.classList.remove('hidden');
+            if (footer) footer.classList.remove('hidden');
+            const nameEl = document.getElementById('tsa-lab-student-name');
+            if (nameEl) nameEl.textContent = (currentUser && currentUser.name) || '';
+            const grid = document.getElementById('tsa-lab-grid');
+            if (grid) {
+                grid.innerHTML = (examQuestionsData || []).map((q, i) =>
+                    `<button type="button" id="tsa-lab-btn-${q.id}" class="tsa-lab-grid-btn" onclick="showTsaQuestion(${i})" title="Câu ${i + 1}">${i + 1}</button>`).join('');
+            }
+            // Nút đánh dấu (bookmark) góc phải mỗi thẻ câu hỏi
+            document.querySelectorAll('#exam-content-container .exam-question-item').forEach((item, i) => {
+                const q = (examQuestionsData || [])[i];
+                if (!q || item.querySelector('.tsa-lab-bookmark')) return;
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'tsa-lab-bookmark';
+                b.id = 'tsa-lab-bookmark-' + q.id;
+                b.title = 'Đánh dấu làm sau';
+                b.innerHTML = '<i class="fa-regular fa-bookmark"></i>';
+                b.onclick = (ev) => toggleMarkedQuestion(ev, q.id, i + 1);
+                item.appendChild(b);
+            });
+            tsaLabIndex = 0;
+            showTsaQuestion(0);
+            startTsaLabTimer();
+        }
+        function showTsaQuestion(index) {
+            const items = document.querySelectorAll('#exam-content-container .exam-question-item');
+            if (!items.length) return;
+            tsaLabIndex = Math.max(0, Math.min(items.length - 1, index));
+            items.forEach((item, i) => item.classList.toggle('hidden', i !== tsaLabIndex));
+            if (examSplitLayout) {
+                const g = examQuestionPassageGroup[tsaLabIndex];
+                if (g !== undefined) showExamPassageGroup(g, true);
+            }
+            const scroll = document.getElementById('exam-questions-scroll');
+            if (scroll) scroll.scrollTop = 0;
+            tsaLabQSeconds = 0;
+            renderTsaLabQTime();
+            const prev = document.getElementById('tsa-lab-prev');
+            const next = document.getElementById('tsa-lab-next');
+            if (prev) prev.disabled = tsaLabIndex <= 0;
+            if (next) next.disabled = tsaLabIndex >= items.length - 1;
+            updateTsaLabStatus();
+        }
+        function stepTsaQuestion(delta) { showTsaQuestion(tsaLabIndex + delta); }
+        function renderTsaLabQTime() {
+            const el = document.getElementById('tsa-lab-qtime');
+            if (el) el.textContent = Math.floor(tsaLabQSeconds / 60) + ':' + String(tsaLabQSeconds % 60).padStart(2, '0');
+        }
+        function startTsaLabTimer() {
+            stopTsaLabTimer();
+            tsaLabTimer = setInterval(() => {
+                tsaLabQSeconds++;
+                renderTsaLabQTime();
+                // Đồng bộ đồng hồ sidebar (mm:ss) từ đồng hồ chính
+                const main = document.getElementById('countdown-timer');
+                const side = document.getElementById('tsa-lab-countdown');
+                if (main && side) {
+                    const parts = main.innerText.split(':').map(Number);
+                    const total = parts.length >= 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : (parts[0] || 0) * 60 + (parts[1] || 0);
+                    side.textContent = String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+                }
+            }, 1000);
+        }
+        function stopTsaLabTimer() {
+            if (tsaLabTimer) { clearInterval(tsaLabTimer); tsaLabTimer = null; }
+        }
+        function updateTsaLabStatus() {
+            if (!isTsaLabMode()) return;
+            const examData = (typeof allExamsData !== 'undefined' && allExamsData[currentExamId]) || [];
+            let done = 0, complete = 0;
+            examData.forEach((q, i) => {
+                const state = getQuestionAnswerState(q);
+                if (state === 'complete') { complete++; done++; }
+                else if (state === 'partial') done++;
+                const btn = document.getElementById('tsa-lab-btn-' + q.id);
+                if (btn) {
+                    btn.classList.toggle('is-done', state !== 'unanswered');
+                    btn.classList.toggle('is-current', i === tsaLabIndex);
+                    btn.classList.toggle('is-marked', markedQuestions.has(q.id));
+                }
+                const bm = document.getElementById('tsa-lab-bookmark-' + q.id);
+                if (bm) {
+                    const marked = markedQuestions.has(q.id);
+                    bm.classList.toggle('is-marked', marked);
+                    bm.innerHTML = `<i class="fa-${marked ? 'solid' : 'regular'} fa-bookmark"></i>`;
+                }
+            });
+            const total = examData.length;
+            const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setText('tsa-lab-count-unanswered', total - done);
+            setText('tsa-lab-count-done', done);
+            setText('tsa-lab-count-marked', markedQuestions.size);
+            setText('tsa-lab-done-count', complete + '/' + total);
+            const pct = total ? Math.round(complete / total * 100) : 0;
+            setText('tsa-lab-progress-pct', pct + '%');
+            const fill = document.getElementById('tsa-lab-progress-fill');
+            if (fill) fill.style.width = pct + '%';
+        }
+
         function hideHsaOverlays() {
             const combo = document.getElementById('hsa-combo-overlay');
             const wait = document.getElementById('hsa-wait-overlay');
@@ -1795,6 +2011,7 @@
                     : String(Math.floor(currentExamTime / 60)).padStart(2, '0') + ':' + String(currentExamTime % 60).padStart(2, '0') + ':00';
                 setupHsaOfficialUI(examQuestionsData);
                 renderExamContainer(examQuestionsData);
+                setupTsaLabUI(examQuestionsData);
 
                 const beginExamTimer = () => {
                 let timer = currentExamTime * 60;
@@ -1949,6 +2166,7 @@
             btn.title = `Câu ${questionNumber}: ${stateLabel}${isMarked ? ', đã đánh dấu làm sau' : ''}. Nhấp 2 lần để ${isMarked ? 'bỏ đánh dấu' : 'đánh dấu làm sau'}.`;
             btn.setAttribute('aria-label', btn.title);
             updateHsaStripStatus(qId);
+            updateTsaLabStatus();
             updateExamAnswerProgress();
         }
 
@@ -2004,6 +2222,7 @@
         }
 
         function scrollToQuestion(index) {
+            if (isTsaLabMode()) { showTsaQuestion(index - 1); return; }
             const questionElement = document.getElementById('question-' + index);
             const scrollContainer = document.getElementById('exam-questions-scroll');
             // Nhảy câu từ menu: menu VẪN MỞ (chỉ đóng khi bấm nút menu lần nữa
@@ -2280,6 +2499,7 @@ function openSubmitModal() {
                 allowExamFullscreenExit = true;
                 hideExamFullscreenExitModal();
                 clearInterval(soloTimerInterval);
+                stopTsaLabTimer();
                 
                 let timeRemainingStr = document.getElementById('countdown-timer').innerText;
                 let parts = timeRemainingStr.split(':');

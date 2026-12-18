@@ -54,10 +54,10 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=162">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=162">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=162">
-    <link rel="stylesheet" href="css/campfire.css?v=162">
+    <link rel="stylesheet" href="css/vlcm.css?v=166">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=166">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=166">
+    <link rel="stylesheet" href="css/campfire.css?v=166">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1537,6 +1537,10 @@
         <div id="tsa-warmup-card" class="hidden relative bg-white w-full max-w-xl z-10 mx-4 tsa-lobby-card">
             <div id="tsa-warmup-body"></div>
         </div>
+        <!-- Thẻ xác nhận trước khi vào từng phần ghép đề TSA + loading -->
+        <div id="tsa-confirm-card" class="hidden relative bg-white w-full max-w-xl z-10 mx-4 tsa-confirm-card">
+            <div id="tsa-confirm-body"></div>
+        </div>
     </div>
 
 
@@ -1681,12 +1685,15 @@
             <div class="flex items-center gap-3 min-w-0 flex-1">
                 <img src="https://i.postimg.cc/Qd9TqDh7/vlcm.png" alt="Logo" class="h-10 object-contain" id="exam-header-logo">
                 <div id="hsa-section-icons" class="hidden" aria-label="Các phần thi HSA"></div>
+                <div id="tsa-lab-brand" class="hidden"><span class="tsa-lab-logo-box"></span><span class="tsa-lab-logo-text">VLCM</span></div>
                 <h1 class="text-base md:text-xl font-bold text-gray-900 truncate max-w-md md:max-w-2xl" id="active-exam-title">...</h1>
+                <span id="tsa-lab-code" class="hidden"></span>
             </div>
             <div class="exam-header-timer shrink-0" title="Thời gian còn lại">
                 <i class="fa-regular fa-clock"></i>
                 <span id="countdown-timer">00:00:00</span>
             </div>
+            <button type="button" id="exam-header-submit" onclick="openSubmitModal()">Nộp bài</button>
             <div id="hsa-exam-avatar" class="hidden" title="Thí sinh"><span id="hsa-exam-avatar-initial">V</span><img id="hsa-exam-avatar-img" class="hidden" alt="Ảnh thí sinh"></div>
         </header>
         <div id="hsa-question-strip" class="hidden" aria-label="Danh sách câu hỏi HSA"></div>
@@ -1750,6 +1757,32 @@
                     </div>
                 </div>
             </section>
+        </div>
+        <aside id="tsa-lab-sidebar" class="hidden" aria-label="Thông tin thí sinh">
+            <h2 class="tsa-lab-side-title">Thông tin thí sinh</h2>
+            <div class="tsa-lab-student"><span>Họ tên</span><b id="tsa-lab-student-name">...</b></div>
+            <div class="tsa-lab-timer-row">
+                <div class="tsa-lab-timer-box"><span>Thời gian còn lại</span><b id="tsa-lab-countdown">00:00</b></div>
+                <button type="button" class="tsa-lab-submit" onclick="openSubmitModal()">Nộp bài</button>
+            </div>
+            <div class="tsa-lab-legend">Chỉ thị màu sắc:
+                <span class="tsa-lab-legend-dot is-unanswered" id="tsa-lab-count-unanswered" title="Chưa làm">0</span>
+                <span class="tsa-lab-legend-dot is-done" id="tsa-lab-count-done" title="Đã làm">0</span>
+                <span class="tsa-lab-legend-dot is-marked" id="tsa-lab-count-marked" title="Đánh dấu">0</span>
+            </div>
+            <div id="tsa-lab-grid" class="tsa-lab-grid"></div>
+            <div class="tsa-lab-progress-wrap">
+                <div class="tsa-lab-progress-text"><span>Bạn đã hoàn thành</span><span><b id="tsa-lab-done-count">0/0</b> câu</span></div>
+                <div class="tsa-lab-progress-bar"><div id="tsa-lab-progress-fill"></div></div>
+                <div class="tsa-lab-progress-pct" id="tsa-lab-progress-pct">0%</div>
+                <div class="tsa-lab-connected"><span class="tsa-lab-connected-dot"></span> Đã kết nối máy chủ</div>
+            </div>
+        </aside>
+        <div id="tsa-lab-footer" class="hidden">
+            <button type="button" id="tsa-lab-prev" onclick="stepTsaQuestion(-1)" aria-label="Câu trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" id="tsa-lab-next" onclick="stepTsaQuestion(1)">Câu tiếp <i class="fa-solid fa-chevron-right"></i></button>
+            <span class="tsa-lab-qtime-label">Thời gian làm câu hiện tại</span>
+            <span id="tsa-lab-qtime">0:00</span>
         </div>
         <!-- Menu điền đáp án góc dưới bên phải: bật/tắt được, dùng cho mọi phòng luyện -->
         <div id="exam-answer-menu" class="exam-answer-menu">
@@ -2308,26 +2341,26 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=162"></script>
+    <script src="data/exams-meta.js?v=166"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=162"></script>
-    <script src="data/courses.js?v=162"></script>
-    <script src="data/library.js?v=162"></script>
-    <script src="js/core.js?v=162"></script>
-    <script src="js/vlcm-security.js?v=162"></script>
-    <script src="js/auth.js?v=162"></script>
-    <script src="js/courses.js?v=162"></script>
-    <script src="js/home-community.js?v=162"></script>
-    <script src="js/settings-library.js?v=162"></script>
-    <script src="js/exam.js?v=162"></script>
-    <script src="js/history.js?v=162"></script>
-    <script src="js/realtime.js?v=162"></script>
-    <script src="js/gemini-countdown.js?v=162"></script>
-    <script src="js/mixed-combo.js?v=162"></script>
-    <script src="js/wallet.js?v=162"></script>
-    <script src="js/guard.js?v=162"></script>
-    <script src="js/vlcm-plus.js?v=162"></script>
-    <script src="js/graph-plotter.js?v=162"></script>
-    <script src="js/campfire.js?v=162"></script>
+    <script src="js/exam-data-loader.js?v=166"></script>
+    <script src="data/courses.js?v=166"></script>
+    <script src="data/library.js?v=166"></script>
+    <script src="js/core.js?v=166"></script>
+    <script src="js/vlcm-security.js?v=166"></script>
+    <script src="js/auth.js?v=166"></script>
+    <script src="js/courses.js?v=166"></script>
+    <script src="js/home-community.js?v=166"></script>
+    <script src="js/settings-library.js?v=166"></script>
+    <script src="js/exam.js?v=166"></script>
+    <script src="js/history.js?v=166"></script>
+    <script src="js/realtime.js?v=166"></script>
+    <script src="js/gemini-countdown.js?v=166"></script>
+    <script src="js/mixed-combo.js?v=166"></script>
+    <script src="js/wallet.js?v=166"></script>
+    <script src="js/guard.js?v=166"></script>
+    <script src="js/vlcm-plus.js?v=166"></script>
+    <script src="js/graph-plotter.js?v=166"></script>
+    <script src="js/campfire.js?v=166"></script>
 </body>
 </html>

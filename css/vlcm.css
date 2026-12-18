@@ -3622,3 +3622,128 @@ body.rt-battle-active .rt-question-panel .rt-option { height: 100%; }
 .warmup-row-name span { font-weight:600; color:#3b82f6; font-size:13.5px; }
 .warmup-row-btn { margin-left:auto; background:#2563eb; color:#fff; font-weight:800; border:0; border-radius:12px; padding:11px 20px; font-size:15px; cursor:pointer; white-space:nowrap; }
 .warmup-row-btn:hover { background:#1d4ed8; }
+
+/* Thẻ xác nhận + loading trước từng phần ghép đề TSA */
+#modal-confirm .tsa-confirm-card { border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.16); padding: 34px 40px 26px; max-height: 92vh; overflow-y: auto; font-family: Arial, sans-serif; color: #222; }
+.tsa-confirm-brand { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 26px; }
+.tsa-confirm-mark { width: 30px; height: 30px; border-radius: 7px; background: #d40000; position: relative; flex: 0 0 auto; }
+.tsa-confirm-mark::after { content: ""; position: absolute; inset: 8px; background: #fff; clip-path: polygon(0 0, 55% 0, 55% 45%, 100% 45%, 100% 100%, 45% 100%, 45% 55%, 0 55%); }
+.tsa-confirm-logo { font-size: 34px; font-weight: 900; letter-spacing: 1px; color: #d40000; line-height: 1; }
+.tsa-confirm-brand-text { font-size: 15px; font-weight: 800; line-height: 1.3; color: #111; }
+.tsa-confirm-brand-red { color: #d40000; font-weight: 700; }
+.tsa-confirm-title { text-align: center; font-size: 27px; font-weight: 500; margin: 0 0 28px; color: #222; }
+.tsa-confirm-grid { display: grid; grid-template-columns: 170px 1fr; row-gap: 18px; font-size: 17px; margin-bottom: 26px; }
+.tsa-confirm-grid span { color: #555; }
+.tsa-confirm-grid b { font-weight: 600; }
+.tsa-confirm-note { font-style: italic; font-size: 16px; line-height: 1.55; color: #333; margin: 0 0 24px; }
+.tsa-confirm-guide { background: #fff5f5; border: 1px solid #fecdd3; border-radius: 10px; padding: 13px 16px; font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+.tsa-confirm-loading { margin-bottom: 20px; }
+.tsa-confirm-loading-text { font-size: 15px; font-weight: 700; color: #b00000; margin-bottom: 8px; }
+.tsa-confirm-loading-bar { height: 12px; background: #f3d9de; border-radius: 99px; overflow: hidden; }
+#tsa-confirm-loading-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #d40000, #ff4d4d); border-radius: 99px; transition: width .05s linear; }
+.tsa-confirm-start { width: 100%; background: #d40000; color: #fff; border: 0; border-radius: 8px; font-size: 19px; font-weight: 700; padding: 16px; cursor: pointer; }
+.tsa-confirm-start:hover:not(:disabled) { background: #b00000; }
+.tsa-confirm-start:disabled { opacity: .65; cursor: wait; }
+.tsa-confirm-links { display: flex; justify-content: space-between; margin-top: 20px; }
+.tsa-confirm-link { background: none; border: 0; padding: 0; color: #d40000; font-size: 16px; text-decoration: underline; cursor: pointer; }
+.tsa-confirm-link:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 640px) {
+  #modal-confirm .tsa-confirm-card { padding: 24px 20px 20px; }
+  .tsa-confirm-logo { font-size: 27px; }
+  .tsa-confirm-brand-text { font-size: 13px; }
+  .tsa-confirm-title { font-size: 22px; }
+  .tsa-confirm-grid { grid-template-columns: 130px 1fr; font-size: 15px; row-gap: 13px; }
+}
+
+/* ===== Giao diện làm bài TSA kiểu LABSTUDY ===== */
+#view-active-exam.tsa-lab { display: grid; grid-template-columns: minmax(0,1fr) 400px; grid-template-rows: auto minmax(0,1fr) auto; background: #f7f7f8; font-family: Arial, Helvetica, sans-serif; }
+#view-active-exam.tsa-lab.hidden { display: none; }
+#view-active-exam.tsa-lab > header { grid-column: 1 / -1; height: 62px; background: #fff; box-shadow: none; border-bottom: 1px solid #ececec; }
+#view-active-exam.tsa-lab #exam-header-logo,
+#view-active-exam.tsa-lab .exam-header-timer,
+#view-active-exam.tsa-lab #exam-answer-menu { display: none !important; }
+#tsa-lab-brand { display: flex; align-items: center; gap: 7px; margin-right: 26px; }
+#tsa-lab-brand.hidden { display: none; }
+.tsa-lab-logo-box { width: 30px; height: 30px; background: #d40000; border-radius: 5px; position: relative; }
+.tsa-lab-logo-box::before, .tsa-lab-logo-box::after { content: ''; position: absolute; width: 11px; height: 11px; background: #fff; }
+.tsa-lab-logo-box::before { left: 4px; top: 4px; }
+.tsa-lab-logo-box::after { right: 4px; bottom: 4px; }
+.tsa-lab-logo-text { color: #d40000; font-size: 30px; font-weight: 900; letter-spacing: 1px; line-height: 1; }
+#view-active-exam.tsa-lab #active-exam-title { font-size: 19px; font-weight: 800; color: #111; }
+#tsa-lab-code { color: #d40000; font-weight: 800; font-size: 17px; margin-left: 10px; white-space: nowrap; }
+#tsa-lab-code.hidden { display: none; }
+#view-active-exam.tsa-lab #exam-split-layout { grid-column: 1; grid-row: 2; padding: 18px 10px 8px 22px; }
+#view-active-exam.tsa-lab .exam-panel-header,
+#view-active-exam.tsa-lab #exam-section-nav,
+#view-active-exam.tsa-lab .exam-passage-resizer { display: none !important; }
+#view-active-exam.tsa-lab .exam-questions-panel { background: transparent; border: 0; box-shadow: none; border-radius: 0; width: 100%; margin: 0; }
+#view-active-exam.tsa-lab .exam-questions-scroll { padding: 4px 14px 20px 4px; }
+#view-active-exam.tsa-lab .exam-question-item { position: relative; background: #fff; border-radius: 14px; box-shadow: 0 2px 14px rgba(0,0,0,.06); padding: 26px 64px 30px 22px; margin-bottom: 0; }
+#view-active-exam.tsa-lab .exam-q-number { background: #f0f0f0; color: #111; width: 44px; height: 44px; font-size: 18px; }
+.tsa-lab-bookmark { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; background: #f5f5f5; color: #9aa0a6; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 0; }
+.tsa-lab-bookmark.is-marked { color: #f59e0b; background: #fef3c7; }
+/* Câu chùm: ngữ liệu phía trên câu hỏi trong cột trái */
+#view-active-exam.tsa-lab #exam-split-layout.is-split { flex-direction: column; gap: 12px; }
+#view-active-exam.tsa-lab .exam-passage-panel { flex: 0 1 42%; background: #fff; border-radius: 14px; border: 0; box-shadow: 0 2px 14px rgba(0,0,0,.06); }
+#view-active-exam.tsa-lab .exam-passage-scroll { padding: 18px 24px; }
+/* Sidebar phải */
+#tsa-lab-sidebar { grid-column: 2; grid-row: 2 / 4; background: #fff; border-left: 1px solid #ececec; padding: 22px 24px; overflow-y: auto; display: flex; flex-direction: column; }
+#tsa-lab-sidebar.hidden { display: none; }
+.tsa-lab-side-title { font-size: 18px; font-weight: 600; color: #111; margin-bottom: 16px; }
+.tsa-lab-student { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid #eee; color: #555; font-size: 15px; }
+.tsa-lab-student b { color: #111; font-weight: 600; }
+.tsa-lab-timer-row { display: flex; gap: 10px; margin: 18px 0; }
+.tsa-lab-timer-box { flex: 1; display: flex; align-items: center; justify-content: space-between; border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 14px; color: #333; font-size: 15px; }
+.tsa-lab-timer-box b { font-size: 26px; font-weight: 600; color: #111; font-variant-numeric: tabular-nums; }
+.tsa-lab-submit { background: #d40000; color: #fff; font-weight: 700; font-size: 16px; border: 0; border-radius: 8px; padding: 0 22px; cursor: pointer; }
+.tsa-lab-submit:hover { background: #b80000; }
+.tsa-lab-legend { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #333; margin-bottom: 16px; }
+.tsa-lab-legend-dot { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; }
+.tsa-lab-legend-dot.is-unanswered { background: #f0f0f0; color: #777; }
+.tsa-lab-legend-dot.is-done { background: #1e90ff; color: #fff; }
+.tsa-lab-legend-dot.is-marked { background: #fff; border: 2px solid #f59e0b; color: #f59e0b; }
+.tsa-lab-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 9px; }
+.tsa-lab-grid-btn { aspect-ratio: 1; border-radius: 50%; border: 0; background: #f2f2f2; color: #999; font-size: 14px; font-weight: 600; cursor: pointer; padding: 0; }
+.tsa-lab-grid-btn:hover { background: #e2e2e2; }
+.tsa-lab-grid-btn.is-done { background: #1e90ff; color: #fff; }
+.tsa-lab-grid-btn.is-current { background: #0a1f44; color: #fff; }
+.tsa-lab-grid-btn.is-marked { box-shadow: inset 0 0 0 2.5px #f59e0b; }
+.tsa-lab-progress-wrap { margin-top: auto; padding-top: 20px; border-top: 1px solid #eee; }
+.tsa-lab-progress-text { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; color: #333; }
+.tsa-lab-progress-text b { font-size: 24px; font-weight: 600; color: #111; }
+.tsa-lab-progress-bar { height: 8px; background: #eee; border-radius: 99px; overflow: hidden; margin: 10px 0 4px; }
+#tsa-lab-progress-fill { height: 100%; width: 0; background: #1e90ff; border-radius: 99px; transition: width .3s; }
+.tsa-lab-progress-pct { text-align: right; color: #777; font-size: 14px; }
+.tsa-lab-connected { color: #22a355; font-size: 14.5px; margin-top: 8px; display: flex; align-items: center; gap: 7px; }
+.tsa-lab-connected-dot { width: 11px; height: 11px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 0 3px #d9f7e6; }
+/* Thanh dưới trái */
+#tsa-lab-footer { grid-column: 1; grid-row: 3; display: flex; align-items: center; gap: 12px; padding: 14px 22px 20px; }
+#tsa-lab-footer.hidden { display: none; }
+#tsa-lab-prev, #tsa-lab-next { background: #0a1f44; color: #fff; border: 0; border-radius: 8px; height: 52px; font-size: 17px; font-weight: 700; cursor: pointer; }
+#tsa-lab-prev { width: 52px; }
+#tsa-lab-next { padding: 0 26px; }
+#tsa-lab-prev:disabled, #tsa-lab-next:disabled { opacity: .35; cursor: default; }
+.tsa-lab-qtime-label { color: #555; font-size: 15.5px; margin-left: 14px; }
+#tsa-lab-qtime { font-size: 26px; font-weight: 600; color: #111; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  #view-active-exam.tsa-lab { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto auto; }
+  #view-active-exam.tsa-lab #exam-split-layout { grid-column: 1; grid-row: 2; padding: 12px; }
+  #tsa-lab-sidebar { grid-column: 1; grid-row: 3; border-left: 0; border-top: 1px solid #ececec; max-height: 38vh; padding: 14px 16px; }
+  #tsa-lab-footer { grid-column: 1; grid-row: 4; padding: 10px 14px 14px; }
+  .tsa-lab-grid { grid-template-columns: repeat(10, 1fr); gap: 6px; }
+  .tsa-lab-logo-text { font-size: 23px; }
+  #view-active-exam.tsa-lab #active-exam-title { font-size: 15px; }
+  #tsa-lab-code { font-size: 13px; }
+  #view-active-exam.tsa-lab .exam-question-item { padding: 18px 52px 22px 14px; }
+}
+
+/* Đang thi: bỏ hẳn nút tròn công cụ ở góc màn hình */
+body:has(#view-active-exam:not(.hidden)) .gemini-fab,
+body:has(#view-active-exam:not(.hidden)) #vlcm-tools-menu,
+body:has(#view-active-exam:not(.hidden)) #gemini-chat-panel { display: none !important; }
+
+/* Bỏ nút tròn mở menu nộp ở góc; nộp bài bằng nút đỏ trên thanh trên */
+#exam-answer-menu { display: none !important; }
+#exam-header-submit { background:#d40000; color:#fff; font-weight:800; border:0; border-radius:9px; padding:10px 20px; font-size:15.5px; cursor:pointer; white-space:nowrap; }
+#exam-header-submit:hover { background:#b91c1c; }
+#view-active-exam.tsa-lab #exam-header-submit { display:none; }
