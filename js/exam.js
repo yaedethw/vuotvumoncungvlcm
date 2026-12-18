@@ -31,10 +31,9 @@
             // HSA: bỏ màn xác nhận thông tin, vào thẳng giao diện thi HSA
             // (màn hình chờ 120 giây). TSA/THPT giữ màn xác nhận như cũ.
             if (examInfo.type === 'HSA') { startActualExam(); return; }
-            // Đề ghép Toán: khởi động 10 câu ngẫu nhiên trước khi vào thi
-            if (examInfo.isMixed && (examInfo.category === 'math' || examInfo.subject === 'math')) { startTsaWarmup(); return; }
-            if (examInfo.type === 'TSA') renderTsaLobby(examInfo);
-            else showConfirmCard('old');
+            // Đề lẻ giữ nguyên giao diện xác nhận cũ. Sảnh thi + khởi động
+            // chỉ dành cho ghép đề TSA 3 phần (showTsaComboTransition).
+            showConfirmCard('old');
             playLogoBounce(() => {
                 document.getElementById('modal-confirm').classList.remove('hidden');
             });
@@ -62,15 +61,19 @@
             const m = String(examInfo.title || '').match(/(\d+)\s*-/) || String(examInfo.id || '').match(/(\d+)$/);
             return m ? String(parseInt(m[1], 10)).padStart(2, '0') : '01';
         }
-        function renderTsaLobby(examInfo) {
+        function renderTsaLobby(examInfo, activeIdx, examIds) {
             showConfirmCard('lobby');
             const num = tsaExamNumber(examInfo);
+            const partNum = i => {
+                const m = examIds && examsMeta.find(e => e.id === examIds[i]);
+                return m ? tsaExamNumber(m) : num;
+            };
             const parts = [
-                { key: 'math', name: 'TSA - Phần Tư duy Toán học', code: 'TOAN_' + num, after: '' },
-                { key: 'reading', name: 'TSA - Phần Tư duy Đọc hiểu', code: 'DOC_HIEU_' + num, after: 'sau khi hoàn thành phần Toán học' },
-                { key: 'science', name: 'TSA - Phần Tư duy Khoa học', code: 'KHOA_HOC_' + num, after: 'sau khi hoàn thành phần Đọc hiểu' }
+                { key: 'math', name: 'TSA - Phần Tư duy Toán học', code: 'TOAN_' + partNum(0), after: '' },
+                { key: 'reading', name: 'TSA - Phần Tư duy Đọc hiểu', code: 'DOC_HIEU_' + partNum(1), after: 'sau khi hoàn thành phần Toán học' },
+                { key: 'science', name: 'TSA - Phần Tư duy Khoa học', code: 'KHOA_HOC_' + partNum(2), after: 'sau khi hoàn thành phần Đọc hiểu' }
             ];
-            const activeIdx = Math.max(0, parts.findIndex(p => p.key === examInfo.category));
+            if (typeof activeIdx !== 'number') activeIdx = Math.max(0, parts.findIndex(p => p.key === examInfo.category));
             const rows = parts.map((p, i) => {
                 const state = i < activeIdx ? 'done' : (i === activeIdx ? 'open' : 'wait');
                 const openText = state === 'open' ? 'Đang mở' : (state === 'done' ? 'Đã mở' : p.after);
@@ -95,7 +98,7 @@
                     <span>Họ tên</span><b>${tsaEsc(currentUser ? currentUser.name : '')}</b>
                     <span>Ngày sinh</span><b>${tsaEsc(dob)}</b>
                     <span>Kíp thi</span><b>${tsaEsc(examInfo.title)}</b>
-                    <span>Thời gian</span><b>${examInfo.time} phút</b>
+                    <span>Thời gian</span><b>150 phút</b>
                     <span>Mã định danh</span><b>Thi_${num}</b>
                 </div>
                 <h3 class="tsa-lobby-h">Danh sách bài thi tiếp theo</h3>
@@ -103,14 +106,16 @@
             if (typeof refreshExamFullscreenRecordingToggle === 'function') refreshExamFullscreenRecordingToggle();
         }
         function tsaLobbyContinue() {
-            // Đề lẻ giữ nguyên: vào thi luôn. Khởi động chỉ ở phần ghép đề.
-            startActualExam();
+            // Chỉ ghép đề TSA mới tới đây: phần 1 khởi động trước, phần 2/3 vào thẳng.
+            if (typeof tsaComboSession !== 'undefined' && tsaComboSession && tsaComboSession.index === 0) startTsaWarmup();
+            else if (typeof startTsaComboPart === 'function') startTsaComboPart();
         }
         // --- Khởi động: 10 câu toán ngẫu nhiên từ đề TSA Toán KHÁC ---
         let tsaWarmup = null;
         async function startTsaWarmup() {
             try {
-                const others = examsMeta.filter(e => e.type === 'THPT' && (e.category === 'math' || e.subject === 'math') && !e.isMixed && e.id !== currentExamId);
+                const comboIds = (typeof tsaComboSession !== 'undefined' && tsaComboSession) ? tsaComboSession.examIds : [];
+                const others = examsMeta.filter(e => e.type === 'TSA' && e.category === 'math' && !comboIds.includes(e.id) && e.id !== currentExamId);
                 const picked = others.sort(() => Math.random() - 0.5).slice(0, 3);
                 await Promise.all(picked.map(e => ensureExamQuestions(e.id)));
                 let pool = [];
@@ -123,14 +128,14 @@
                 document.getElementById('modal-confirm').classList.remove('hidden');
                 showConfirmCard('warmup');
                 renderTsaWarmup();
-            } catch (e) { startActualExam(); }
+            } catch (e) { if (typeof startTsaComboPart === 'function') startTsaComboPart(); }
         }
         function renderTsaWarmup() {
             const w = tsaWarmup; if (!w) return;
             const total = w.questions.length;
             const done = w.idx >= total;
-            let html = `<div class="tsa-lobby-brand"><span class="tsa-lobby-logo">VLCM</span>
-                    <span class="tsa-lobby-brand-text">THI GHÉP ĐỀ<br>KHỞI ĐỘNG TRƯỚC KHI VÀO THI</span></div>
+            let html = `<div class="tsa-lobby-brand"><span class="tsa-lobby-logo">TSA</span>
+                    <span class="tsa-lobby-brand-text">ĐẠI HỌC BÁCH KHOA HÀ NỘI<br>BÀI THI ĐÁNH GIÁ TƯ DUY</span></div>
                 <h3 class="tsa-lobby-h">Phần khởi động</h3>
                 <p class="tsa-warmup-note">${total} câu toán ngẫu nhiên để làm nóng trước khi vào thi. Phần này không tính điểm, không tính giờ.</p>
                 <div class="tsa-warmup-progress"><div style="width:${Math.round(w.answered / total * 100)}%"></div></div>
@@ -186,7 +191,7 @@
             }
         }
         function nextTsaWarmup() { if (tsaWarmup) { tsaWarmup.idx++; tsaWarmup.locked = false; renderTsaWarmup(); } }
-        function finishTsaWarmup() { tsaWarmup = null; startActualExam(); }
+        function finishTsaWarmup() { tsaWarmup = null; if (typeof startTsaComboPart === 'function') startTsaComboPart(); }
 
         function closeConfirmModal() {
             document.getElementById('modal-confirm').classList.add('hidden');

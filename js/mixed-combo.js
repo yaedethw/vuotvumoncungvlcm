@@ -546,9 +546,7 @@
             currentExamType = 'THPT';
             userAnswers = {};
             markedQuestions = new Set();
-            // Ghép đề: khởi động 10 câu toán ngẫu nhiên trước môn đầu tiên (nếu là Toán)
-            if (session.index === 0 && subject === 'math' && typeof startTsaWarmup === 'function') startTsaWarmup();
-            else startActualExam();
+            startActualExam();
         }
         async function saveComboExamRecord(record) {
             if (!currentUser) return;
@@ -928,25 +926,18 @@
         function showTsaComboTransition(isStart) {
             const s = tsaComboSession;
             if (!s) return;
-            const part = TSA_COMBO_PARTS[s.index];
-            const title = document.getElementById('combo-transition-title');
-            const desc = document.getElementById('combo-transition-desc');
-            const progress = document.getElementById('combo-transition-progress');
-            const btn = document.getElementById('btn-combo-next');
-            if (title) title.textContent = isStart ? 'Bài thi ghép đề TSA · 3 phần' : `Đã nộp phần ${TSA_COMBO_PARTS[s.index - 1].label}`;
-            if (desc) desc.innerHTML = `Phần <b>${s.index + 1}/3: ${part.label}</b> · ${vlcmEsc(tsaComboExamTitle(s.examIds[s.index]))} · ${part.time} phút.<br>Thứ tự thi: ${TSA_COMBO_PARTS.map((x, i) => i < s.index ? `<s>${x.label}</s>` : x.label).join(' → ')}. Nộp phần này rồi không quay lại được, điểm chỉ hiện khi xong cả 3 phần.`;
-            if (progress) progress.innerHTML = TSA_COMBO_PARTS.map((x, i) =>
-                `<span class="vlcm-combo-step ${i < s.index ? 'done' : i === s.index ? 'current' : ''}">${i < s.index ? '<i class="fa-solid fa-check"></i>' : i + 1} ${x.label}</span>`).join('');
-            if (btn) {
-                btn.innerHTML = `<i class="fa-solid fa-play"></i> Bắt đầu phần ${part.label}`;
-                btn.setAttribute('onclick', 'startTsaComboPart()');
-            }
-            document.getElementById('modal-combo-transition').classList.remove('hidden');
+            // Màn sảnh thi kiểu chính thức (nền hồng chấm bi) thay màn chuyển
+            // phần cũ, dùng chung thẻ #tsa-lobby-card trong modal-confirm.
+            document.getElementById('modal-combo-transition').classList.add('hidden');
+            const meta = examsMeta.find(e => e.id === s.examIds[s.index]) || { title: tsaComboExamTitle(s.examIds[s.index]), category: TSA_COMBO_PARTS[s.index].key };
+            if (typeof renderTsaLobby === 'function') renderTsaLobby(meta, s.index, s.examIds);
+            document.getElementById('modal-confirm').classList.remove('hidden');
         }
         function startTsaComboPart() {
             const s = tsaComboSession;
             if (!s || s.finished) return;
             document.getElementById('modal-combo-transition').classList.add('hidden');
+            document.getElementById('modal-confirm').classList.add('hidden');
             s.awaitingNext = false;
             const meta = examsMeta.find(e => e.id === s.examIds[s.index]);
             currentExamId = s.examIds[s.index];
