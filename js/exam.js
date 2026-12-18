@@ -968,7 +968,8 @@
                 const stem = stems[index];
                 let questionHTML = `
                     <div id="question-${index + 1}" data-index="${index}" data-group="${examSplitLayout ? examQuestionPassageGroup[index] : 0}" class="exam-question-item flex items-start gap-4 mb-10 scroll-mt-6">
-                        <div class="w-10 h-10 shrink-0 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">${index + 1}</div>
+                        <div class="exam-q-number w-10 h-10 shrink-0 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">${index + 1}</div>
+                        <span class="hsa-q-label hidden">Câu ${index + 1}</span>
                         <div class="pt-1 flex-1 text-lg text-gray-800 w-full min-w-0">
                             <div class="mb-4 leading-relaxed">${q.type === 'drag_drop' ? buildDragDropExamHTML(q, stem) : (q.type === 'fill_blank' ? fillBlankDisplayContent(q, stem) : stem)}</div>
                 `;
@@ -1024,10 +1025,15 @@
                     }
                 }
                 else if (q.type === 'multiple_choice') {
-                    questionHTML += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">`;
+                    const isHsaQ = currentExamType === 'HSA';
+                    questionHTML += `<div class="${isHsaQ ? 'hsa-options' : 'grid grid-cols-1 md:grid-cols-2 gap-4 mt-4'}">`;
                     q.options.forEach((opt, optIdx) => {
                         const char = String.fromCharCode(65 + optIdx);
-                        questionHTML += `
+                        questionHTML += isHsaQ ? `
+                            <button onclick="selectOption(this, ${q.id}, '${char}')" class="hsa-option">
+                                <span class="hsa-opt-letter">(${char})</span><span class="hsa-radio"></span><span class="hsa-opt-text">${opt}</span>
+                            </button>
+                        ` : `
                             <button onclick="selectOption(this, ${q.id}, '${char}')" class="text-left py-3 px-5 border border-gray-200 rounded-xl hover:bg-blue-50 hover:border-blue-300 transition-all cursor-pointer">
                                 ${opt}
                             </button>
@@ -1409,6 +1415,174 @@
             }
         });
 
+
+        // ================= GIAO DIỆN THI HSA CHÍNH THỨC =================
+        const HSA_COMBOS = [
+            'Q01: LÍ - HÓA - SINH (TỰ CHỌN)',
+            'Q02: LÍ - HÓA - SỬ (TỰ CHỌN)',
+            'Q03: LÍ - HÓA - ĐỊA (TỰ CHỌN)',
+            'Q04: LÍ - SINH - SỬ (TỰ CHỌN)',
+            'Q05: LÍ - SINH - ĐỊA (TỰ CHỌN)',
+            'Q06: HÓA - SINH - SỬ (TỰ CHỌN)',
+            'Q07: HÓA - SINH - ĐỊA (TỰ CHỌN)',
+            'Q08: SINH - SỬ - ĐỊA (TỰ CHỌN)',
+            'Q09: LÍ - HÓA - TIẾNG ANH (TỰ CHỌN)',
+            'Q10: LÍ - SINH - TIẾNG ANH (TỰ CHỌN)',
+            'Q11: HÓA - SINH - TIẾNG ANH (TỰ CHỌN)',
+            'Q12: SINH - SỬ - TIẾNG ANH (TỰ CHỌN)'
+        ];
+        let hsaSelectedCombo = null;
+        let hsaPendingCombo = null;
+        let hsaWaitTimer = null;
+        let hsaExamTimerStarter = null;
+        try { hsaSelectedCombo = localStorage.getItem('vlcm_hsa_combo') || null; } catch (e) {}
+
+        function hsaExamCategory() {
+            const info = (typeof examsMeta !== 'undefined') ? examsMeta.find(e => e.id === currentExamId) : null;
+            return (info && info.category) || '';
+        }
+        function isHsaElective() {
+            const c = hsaExamCategory();
+            return c === 'science' || c === 'english';
+        }
+        function hsaSectionIndex() {
+            const c = hsaExamCategory();
+            if (c === 'language') return 1;
+            if (c === 'science' || c === 'english') return 2;
+            return 0;
+        }
+        function setupHsaOfficialUI(examQuestionsData) {
+            const view = document.getElementById('view-active-exam');
+            const isHsa = currentExamType === 'HSA';
+            if (view) view.classList.toggle('hsa-official', isHsa);
+            const icons = document.getElementById('hsa-section-icons');
+            const strip = document.getElementById('hsa-question-strip');
+            const avatar = document.getElementById('hsa-exam-avatar');
+            const logo = document.getElementById('exam-header-logo');
+            if (!isHsa) {
+                if (icons) icons.classList.add('hidden');
+                if (strip) strip.classList.add('hidden');
+                if (avatar) avatar.classList.add('hidden');
+                if (logo) logo.classList.remove('hidden');
+                hideHsaOverlays();
+                return;
+            }
+            if (logo) logo.classList.add('hidden');
+            const active = hsaSectionIndex();
+            const names = ['Phần 1: Toán học và Xử lý số liệu', 'Phần 2: Ngôn ngữ - Văn học', 'Phần 3: Khoa học hoặc Tiếng Anh'];
+            if (icons) {
+                icons.classList.remove('hidden');
+                icons.innerHTML = names.map((n, i) =>
+                    `<span class="hsa-sec-icon${i === active ? ' active' : ''}" title="${n}">${i + 1}</span>`).join('');
+            }
+            if (avatar) {
+                avatar.classList.remove('hidden');
+                const img = document.getElementById('hsa-exam-avatar-img');
+                const ini = document.getElementById('hsa-exam-avatar-initial');
+                if (img && currentUser && currentUser.avatar && String(currentUser.avatar).startsWith('data:image/')) {
+                    img.src = currentUser.avatar; img.classList.remove('hidden');
+                    if (ini) ini.classList.add('hidden');
+                } else {
+                    if (img) img.classList.add('hidden');
+                    if (ini) { ini.classList.remove('hidden'); ini.textContent = ((currentUser && currentUser.name) || 'V').trim().charAt(0).toUpperCase(); }
+                }
+            }
+            if (strip) {
+                strip.classList.remove('hidden');
+                strip.innerHTML = (examQuestionsData || []).map((q, i) =>
+                    `<button type="button" id="hsa-strip-${q.id}" class="hsa-strip-btn" onclick="scrollToQuestion(${i + 1})" title="Câu ${i + 1}">${i + 1}</button>`).join('');
+            }
+        }
+        function updateHsaStripStatus(qId) {
+            if (currentExamType !== 'HSA') return;
+            const btn = document.getElementById('hsa-strip-' + qId);
+            if (!btn) return;
+            const state = getQuestionAnswerState(getQuestionById(qId));
+            btn.classList.toggle('answered', state === 'complete');
+            btn.classList.toggle('partial', state === 'partial');
+        }
+        function hideHsaOverlays() {
+            const combo = document.getElementById('hsa-combo-overlay');
+            const wait = document.getElementById('hsa-wait-overlay');
+            if (combo) combo.classList.add('hidden');
+            if (wait) wait.classList.add('hidden');
+            if (hsaWaitTimer) { clearInterval(hsaWaitTimer); hsaWaitTimer = null; }
+        }
+        function showHsaComboPicker() {
+            hsaPendingCombo = hsaSelectedCombo || HSA_COMBOS[0];
+            const diamonds = document.getElementById('hsa-combo-diamonds');
+            if (diamonds) diamonds.innerHTML = HSA_COMBOS.slice(0, 9).map(() => '<span class="hsa-diamond"></span>').join('');
+            renderHsaComboList();
+            document.getElementById('hsa-combo-overlay').classList.remove('hidden');
+        }
+        function renderHsaComboList() {
+            const list = document.getElementById('hsa-combo-list');
+            if (!list) return;
+            list.innerHTML = HSA_COMBOS.map(c => {
+                const sel = c === hsaPendingCombo;
+                return `<button type="button" class="hsa-combo-row${sel ? ' selected' : ''}" onclick="pickHsaCombo('${c.replace(/'/g, "\\'")}')">${sel ? '✓ ' : ''}${c}</button>`;
+            }).join('');
+        }
+        function pickHsaCombo(combo) {
+            hsaPendingCombo = combo;
+            renderHsaComboList();
+        }
+        function confirmHsaCombo() {
+            hsaSelectedCombo = hsaPendingCombo || HSA_COMBOS[0];
+            try { localStorage.setItem('vlcm_hsa_combo', hsaSelectedCombo); } catch (e) {}
+            document.getElementById('hsa-combo-overlay').classList.add('hidden');
+            showHsaWaitScreen();
+        }
+        const HSA_WAIT_SECTIONS = [
+            { name: 'PHẦN 1: TOÁN HỌC VÀ XỬ LÝ SỐ LIỆU', ordinal: 'thứ nhất', scoreName: 'tư duy định lượng' },
+            { name: 'PHẦN 2: NGÔN NGỮ - VĂN HỌC', ordinal: 'thứ hai', scoreName: 'tư duy định tính' },
+            { name: 'PHẦN 3: KHOA HỌC HOẶC TIẾNG ANH', ordinal: 'thứ ba', scoreName: 'khoa học hoặc tiếng Anh' }
+        ];
+        function showHsaWaitScreen() {
+            const idx = hsaSectionIndex();
+            const sec = HSA_WAIT_SECTIONS[idx];
+            const info = (typeof examsMeta !== 'undefined') ? examsMeta.find(e => e.id === currentExamId) : null;
+            const minutes = (info && info.time) || currentExamTime || 75;
+            const nameEl = document.getElementById('hsa-wait-section-name');
+            const metaEl = document.getElementById('hsa-wait-meta');
+            const noteEl = document.getElementById('hsa-wait-note');
+            if (nameEl) nameEl.textContent = sec.name;
+            if (metaEl) metaEl.innerHTML = `Thời gian hoàn thành phần thi ${sec.ordinal}: ${minutes} phút<br>Tổng điểm phần thi ${sec.scoreName}: 50 điểm`;
+            if (noteEl) noteEl.textContent = `Phần ${idx + 1} tự động bắt đầu sau 120 giây. Nếu đã sẵn sàng, bạn có thể bấm nút «BẮT ĐẦU» dưới đây để bắt đầu phần thi.`;
+            document.getElementById('hsa-wait-overlay').classList.remove('hidden');
+            let remain = 120;
+            const countEl = document.getElementById('hsa-wait-count');
+            if (countEl) countEl.textContent = String(remain);
+            if (hsaWaitTimer) clearInterval(hsaWaitTimer);
+            hsaWaitTimer = setInterval(() => {
+                remain--;
+                if (countEl) countEl.textContent = String(Math.max(0, remain));
+                if (remain <= 0) startHsaFromWait();
+            }, 1000);
+        }
+        function startHsaFromWait() {
+            if (hsaWaitTimer) { clearInterval(hsaWaitTimer); hsaWaitTimer = null; }
+            const wait = document.getElementById('hsa-wait-overlay');
+            if (wait) wait.classList.add('hidden');
+            if (hsaExamTimerStarter) {
+                const starter = hsaExamTimerStarter;
+                hsaExamTimerStarter = null;
+                starter();
+            }
+        }
+        function cancelHsaWait() {
+            hideHsaOverlays();
+            hsaExamTimerStarter = null;
+            clearInterval(soloTimerInterval);
+            setExamMode(false);
+            allowExamFullscreenExit = true;
+            exitExamFullscreen();
+            document.getElementById('view-active-exam').classList.add('hidden');
+            document.getElementById('app-container').classList.remove('hidden');
+            const view = document.getElementById('view-active-exam');
+            if (view) view.classList.remove('hsa-official');
+        }
+
         async function startActualExam() {
             // Chốt an toàn: câu hỏi của đề phải có mặt trước khi dựng bài thi.
             if (typeof ensureExamQuestions === 'function') await ensureExamQuestions(currentExamId);
@@ -1441,8 +1615,12 @@
                     watermark.innerHTML += `<span class="watermark-text">${currentUser.name} - ${currentSessionEmail}</span>`;
                 }
 
+                document.getElementById('countdown-timer').innerText =
+                    String(Math.floor(currentExamTime / 60)).padStart(2, '0') + ':' + String(currentExamTime % 60).padStart(2, '0') + ':00';
+                setupHsaOfficialUI(examQuestionsData);
                 renderExamContainer(examQuestionsData);
 
+                const beginExamTimer = () => {
                 let timer = currentExamTime * 60;
                 clearInterval(soloTimerInterval);
                 soloTimerInterval = setInterval(() => {
@@ -1457,6 +1635,16 @@
                         submitExam(true);
                     }
                 }, 1000);
+                };
+                if (currentExamType === 'HSA') {
+                    // Màn hình chờ (và chọn tổ hợp nếu phần tự chọn) trước,
+                    // đồng hồ chỉ chạy khi vào màn hình câu hỏi.
+                    hsaExamTimerStarter = beginExamTimer;
+                    if (isHsaElective()) showHsaComboPicker();
+                    else showHsaWaitScreen();
+                } else {
+                    beginExamTimer();
+                }
             });
         }
 
@@ -1468,8 +1656,8 @@
 
         function selectOption(btn, qId, char) {
             const siblings = btn.parentElement.querySelectorAll('button');
-            siblings.forEach(b => b.classList.remove('bg-blue-50', 'border-blue-500', 'text-blue-700', 'ring-2', 'ring-blue-200'));
-            btn.classList.add('bg-blue-50', 'border-blue-500', 'text-blue-700', 'ring-2', 'ring-blue-200');
+            siblings.forEach(b => b.classList.remove('bg-blue-50', 'border-blue-500', 'text-blue-700', 'ring-2', 'ring-blue-200', 'hsa-opt-selected'));
+            btn.classList.add('bg-blue-50', 'border-blue-500', 'text-blue-700', 'ring-2', 'ring-blue-200', 'hsa-opt-selected');
             
             userAnswers[qId] = char;
             updateQuestionGridStatus(qId, true);
@@ -1583,6 +1771,7 @@
                 : (state === 'complete' ? 'đã trả lời đủ' : 'chưa làm');
             btn.title = `Câu ${questionNumber}: ${stateLabel}${isMarked ? ', đã đánh dấu làm sau' : ''}. Nhấp 2 lần để ${isMarked ? 'bỏ đánh dấu' : 'đánh dấu làm sau'}.`;
             btn.setAttribute('aria-label', btn.title);
+            updateHsaStripStatus(qId);
             updateExamAnswerProgress();
         }
 
@@ -1845,6 +2034,34 @@ function openSubmitModal() {
             const total = examQuestions.length;
             const remaining = total - answeredCount;
             const descEl = document.getElementById('submit-confirm-desc');
+            const isHsaSubmit = currentExamType === 'HSA';
+            const modalBox = document.getElementById('submit-confirm-box');
+            if (modalBox) modalBox.classList.toggle('hsa-submit-box', isHsaSubmit);
+            const titleEl = document.getElementById('submit-confirm-title');
+            const iconEl = document.getElementById('submit-confirm-icon');
+            const yesBtn = document.getElementById('submit-confirm-yes');
+            const noBtn = document.getElementById('submit-confirm-no');
+            if (isHsaSubmit) {
+                if (titleEl) titleEl.textContent = 'Kết thúc phần thi?';
+                if (iconEl) iconEl.classList.add('hidden');
+                if (yesBtn) yesBtn.textContent = 'Có';
+                if (noBtn) noBtn.textContent = 'Không';
+                const unanswered = examQuestions
+                    .map((q, i) => getQuestionAnswerState(q) === 'complete' ? null : i + 1)
+                    .filter(n => n !== null);
+                if (descEl) {
+                    descEl.innerHTML = (unanswered.length
+                        ? `<span class="hsa-unanswered-list">Bạn chưa làm câu: ${unanswered.join(', ')}</span><br>`
+                        : '')
+                        + 'Khi đã kết thúc phần thi, bạn sẽ không quay lại phần thi được nữa.<br>Bạn chắc chắn KẾT THÚC phần thi này?';
+                }
+                document.getElementById('modal-submit-confirm').classList.remove('hidden');
+                return;
+            }
+            if (titleEl) titleEl.textContent = 'Xác nhận nộp bài?';
+            if (iconEl) iconEl.classList.remove('hidden');
+            if (yesBtn) yesBtn.textContent = 'Xác nhận nộp';
+            if (noBtn) noBtn.textContent = 'Hủy';
             if (descEl) {
                 descEl.innerHTML = remaining > 0
                     ? `Bạn đã trả lời <b class="text-navy">${answeredCount}/${total}</b> câu (còn <b class="text-custom-red">${remaining}</b> câu chưa làm).<br>Hệ thống sẽ bắt đầu chấm điểm ngay sau khi nộp.`
@@ -1967,6 +2184,7 @@ function openSubmitModal() {
                     examName: document.getElementById('active-exam-title').innerText,
                     tsaComboId: (typeof tsaComboSession !== 'undefined' && tsaComboSession) ? tsaComboSession.id : null,
                     type: currentExamType,
+                    hsaCombo: currentExamType === 'HSA' ? (hsaSelectedCombo || null) : null,
                     score: result.score,
                     scoreScale: result.scoreScale || null,
                     total: result.total,
@@ -2066,6 +2284,36 @@ function openSubmitModal() {
                             <div class="hsa-sec-score">${scoreTxt}</div>
                         </div><div class="hsa-sec-note">${s.note}</div></div>`;
                     }).join('') + '</div>';
+                    const detailBox = document.getElementById('hsa-detail-box');
+                    if (detailBox) {
+                        detailBox.classList.remove('hidden');
+                        const comboLabel = hsaSelectedCombo || 'Q01: LÍ - HÓA - SINH (TỰ CHỌN)';
+                        const detailRows = [
+                            { name: 'TOÁN HỌC VÀ XỬ LÍ SỐ LIỆU (TƯ DUY ĐỊNH LƯỢNG)', count: 50, taken: examCategory === 'math' },
+                            { name: 'NGÔN NGỮ - VĂN HỌC (TƯ DUY ĐỊNH TÍNH)', count: 50, taken: examCategory === 'language' },
+                            { name: comboLabel, count: 50, taken: examCategory === 'science' || examCategory === 'english' }
+                        ];
+                        const totalCount = detailRows.reduce((a, r) => a + r.count, 0);
+                        const pct = (v, m) => m ? ((v / m) * 100).toFixed(1).replace(/\.0$/, '') + '%' : '0%';
+                        detailBox.innerHTML = `
+                            <div class="hsa-detail-title">KẾT QUẢ HOÀN THÀNH BÀI THI</div>
+                            <div class="hsa-detail-sub">Điểm gốc: ${result.correct}/${totalCount}</div>
+                            <div class="hsa-detail-head">DIỄN GIẢI CHI TIẾT</div>
+                            <table class="hsa-detail-table">
+                                <thead><tr><th>Phần thi</th><th>Số câu</th><th>Điểm gốc</th><th>% đạt</th></tr></thead>
+                                <tbody>
+                                    ${detailRows.map(r => `<tr><td>${r.name}</td><td>${r.count}</td><td>${r.taken ? result.correct : 0}/${r.count}</td><td>${pct(r.taken ? result.correct : 0, r.count)}</td></tr>`).join('')}
+                                    <tr class="hsa-detail-total"><td>Tổng</td><td>${totalCount}</td><td>${result.correct}/${totalCount}</td><td>${pct(result.correct, totalCount)}</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="hsa-detail-note">Vui lòng giữ nguyên giao diện này và đợi ký nhận nộp bài.<br>
+                            Sau ký nhận nộp bài, bạn có thể đóng bài thi bằng việc bấm nút «Đã ký nhận nộp bài. Đóng bài thi».<br>
+                            Bạn chỉ được rời khỏi phòng thi khi cán bộ coi thi cho phép.</p>`;
+                    }
+                    const closeBtn = document.getElementById('result-close-btn');
+                    const reviewBtn = document.getElementById('result-review-btn');
+                    if (closeBtn) closeBtn.textContent = 'Đã ký nhận nộp bài. Đóng bài thi.';
+                    if (reviewBtn) reviewBtn.textContent = 'Xem lại bài thi';
                 } else {
                     // Kết quả: THPT nền xanh dương, TSA nền đỏ như cũ.
                     const isThptResult = currentExamType === 'THPT';
@@ -2086,6 +2334,12 @@ function openSubmitModal() {
                     resultBannerSub.classList.add(resultTextClass);
                     resultBannerSub.innerText = isThptResult ? 'VLCM · TSA • HSA • THPT' : 'TEST REPORT FORM';
                     document.getElementById('result-banner-hsa').classList.add('hidden');
+                    const hsaDetailBox = document.getElementById('hsa-detail-box');
+                    if (hsaDetailBox) hsaDetailBox.classList.add('hidden');
+                    const resultCloseBtn = document.getElementById('result-close-btn');
+                    const resultReviewBtn = document.getElementById('result-review-btn');
+                    if (resultCloseBtn) resultCloseBtn.textContent = 'Trở về thư viện';
+                    if (resultReviewBtn) resultReviewBtn.textContent = 'Xem đáp án chi tiết';
                     document.getElementById('result-score-title').innerText = 'Điểm bài thi';
                     document.getElementById('result-score-sub').innerText = 'OVERALL SCORE';
                     document.getElementById('result-parts-title').innerText = 'Số câu đúng theo phần';

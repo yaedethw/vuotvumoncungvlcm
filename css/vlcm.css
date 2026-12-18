@@ -3438,3 +3438,83 @@ body.rt-battle-active .rt-question-panel .rt-option { height: 100%; }
     #view-exam-result.result-theme-hsa .result-main-row { grid-template-columns: 1fr; }
     .hsa-cert-banner-logo { font-size: 30px; padding: 0 10px; }
 }
+
+/* ===== Giao diện thi HSA chính thức ===== */
+#view-active-exam.hsa-official { background: #eef0f2; font-family: Arial, "Times New Roman", sans-serif; }
+#view-active-exam.hsa-official > header { height: 42px; padding: 0 12px; box-shadow: none; border-bottom: 1px solid #c9ced6; background: #f7f7f7; }
+#view-active-exam.hsa-official #active-exam-title { font-size: 13px; font-weight: 700; text-align: center; flex: 1; color: #333; text-transform: uppercase; }
+#hsa-section-icons { display: flex; gap: 4px; align-items: center; }
+#hsa-section-icons.hidden { display: none; }
+.hsa-sec-icon { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #9aa3ad; background: #fff; color: #555; font-size: 12px; font-weight: 700; }
+.hsa-sec-icon.active { background: #0a6b2d; border-color: #0a6b2d; color: #fff; }
+#view-active-exam.hsa-official .exam-header-timer { color: #d40000; font-weight: 800; font-size: 17px; background: transparent; border: 0; box-shadow: none; }
+#hsa-exam-avatar { width: 32px; height: 38px; border: 1px solid #9aa3ad; background: #e5e7eb; display: flex; align-items: center; justify-content: center; overflow: hidden; font-weight: 800; color: #0a6b2d; }
+#hsa-exam-avatar.hidden { display: none; }
+#hsa-exam-avatar img { width: 100%; height: 100%; object-fit: cover; }
+#hsa-question-strip { display: flex; flex-wrap: wrap; gap: 1px; padding: 4px 8px; background: #fff; border-bottom: 1px solid #c9ced6; }
+#hsa-question-strip.hidden { display: none; }
+.hsa-strip-btn { min-width: 22px; height: 18px; padding: 0 2px; font-size: 10.5px; line-height: 1; border: 1px solid #c9ced6; background: #fff; color: #333; cursor: pointer; }
+.hsa-strip-btn:hover { background: #e8f5e9; }
+.hsa-strip-btn.answered { background: #0a6b2d; border-color: #0a6b2d; color: #fff; font-weight: 700; }
+.hsa-strip-btn.partial { background: #fde68a; }
+#view-active-exam.hsa-official .exam-layout { padding: 8px; gap: 0; }
+#view-active-exam.hsa-official .exam-passage-panel,
+#view-active-exam.hsa-official .exam-questions-panel { border: 1px solid #c9ced6; border-radius: 0; box-shadow: none; }
+#view-active-exam.hsa-official .exam-passage-panel { background: #e6e6fa; }
+#view-active-exam.hsa-official .exam-panel-header { display: none; }
+#view-active-exam.hsa-official .exam-questions-scroll { padding: 14px 18px 90px; }
+#view-active-exam.hsa-official .exam-question-item { gap: 8px; margin-bottom: 22px; }
+#view-active-exam.hsa-official .exam-q-number { display: none; }
+#view-active-exam.hsa-official .hsa-q-label { display: inline-block !important; align-self: flex-start; background: #0a6b2d; color: #fff; font-size: 12px; font-weight: 700; padding: 2px 7px; white-space: nowrap; margin-top: 2px; }
+#view-active-exam.hsa-official .exam-question-item .text-lg { font-size: 15px; line-height: 1.55; color: #111; }
+.hsa-options { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.hsa-option { display: flex; align-items: flex-start; gap: 7px; text-align: left; background: transparent; border: 0; padding: 4px 6px; font-size: 15px; color: #111; cursor: pointer; }
+.hsa-option:hover { background: #f0f7f1; }
+.hsa-opt-letter { font-weight: 700; }
+.hsa-radio { flex: 0 0 auto; width: 15px; height: 15px; margin-top: 3px; border: 1.6px solid #555; border-radius: 50%; position: relative; background: #fff; }
+.hsa-option.hsa-opt-selected .hsa-radio::after { content: ''; position: absolute; inset: 2.5px; border-radius: 50%; background: #0a6b2d; }
+.hsa-option.hsa-opt-selected { background: #e8f5e9; }
+/* Màn hình chọn tổ hợp phần 3 */
+#hsa-combo-overlay, #hsa-wait-overlay { position: absolute; inset: 0; z-index: 40; background: #eef0f2; overflow-y: auto; padding: 18px 12px 40px; }
+#hsa-combo-overlay.hidden, #hsa-wait-overlay.hidden { display: none; }
+.hsa-combo-paper, .hsa-wait-paper { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid #c9ced6; padding: 26px 30px 34px; font-family: Arial, "Times New Roman", sans-serif; }
+.hsa-combo-diamonds { display: flex; justify-content: space-between; padding: 6px 26px 18px; }
+.hsa-diamond { width: 26px; height: 26px; background: #58a05c; transform: rotate(45deg); border: 2px solid #0a6b2d; }
+.hsa-combo-note { text-align: center; font-size: 13px; color: #333; margin-bottom: 16px; }
+.hsa-combo-row { display: block; width: 100%; text-align: center; padding: 13px 10px; margin-bottom: 5px; border: 0; background: #e3edf7; color: #0a6b2d; font-weight: 700; font-size: 15px; cursor: pointer; }
+.hsa-combo-row:hover { background: #d3e4f4; }
+.hsa-combo-row.selected { background: #f7e8c9; }
+#hsa-combo-start { display: block; margin: 18px auto 0; background: #0a6b2d; color: #fff; border: 0; padding: 11px 30px; font-weight: 800; font-size: 15px; cursor: pointer; }
+/* Màn hình chờ */
+.hsa-wait-paper { text-align: center; }
+.hsa-wait-intro { font-size: 16px; color: #111; margin-bottom: 8px; }
+.hsa-wait-parts { color: #1d4ed8; font-weight: 700; font-size: 17px; line-height: 1.7; }
+.hsa-wait-warn { font-size: 15.5px; color: #111; margin: 16px 0 8px; }
+.hsa-wait-arrows { color: #16a34a; font-size: 30px; letter-spacing: 6px; line-height: 1.2; }
+.hsa-wait-section { color: #0a6b2d; font-weight: 800; font-size: 19px; margin: 10px 0 6px; }
+.hsa-wait-meta { font-size: 15.5px; line-height: 1.65; color: #111; }
+.hsa-wait-logo { display: flex; justify-content: center; gap: 0; margin: 22px 0; }
+.hsa-wait-logo span { width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 58px; font-weight: 800; font-family: Arial, sans-serif; }
+.hsa-logo-h { background: #8a8d91; } .hsa-logo-s { background: #58a05c; } .hsa-logo-a { background: #d40000; }
+.hsa-wait-note { font-size: 15.5px; line-height: 1.65; color: #111; max-width: 640px; margin: 0 auto; }
+.hsa-wait-count { color: #d40000; font-size: 44px; font-weight: 800; margin: 12px 0; }
+#hsa-wait-start { background: #0a6b2d; color: #fff; border: 0; padding: 12px 44px; font-size: 17px; font-weight: 800; cursor: pointer; }
+#hsa-wait-back { display: block; margin: 14px auto 0; background: transparent; border: 0; color: #555; font-size: 14px; text-decoration: underline; cursor: pointer; }
+/* Modal nộp bài HSA */
+#submit-confirm-box.hsa-submit-box { border-radius: 0; max-width: 560px; font-family: Arial, "Times New Roman", sans-serif; }
+#submit-confirm-box.hsa-submit-box #submit-confirm-desc { color: #111; font-size: 14.5px; line-height: 1.7; }
+.hsa-unanswered-list { color: #d40000; font-weight: 700; }
+#submit-confirm-box.hsa-submit-box #submit-confirm-yes,
+#submit-confirm-box.hsa-submit-box #submit-confirm-no { flex: 0 0 auto; padding: 6px 26px; border-radius: 3px; background: #3b6ea5; color: #fff; font-weight: 700; box-shadow: none; }
+#submit-confirm-box.hsa-submit-box .flex.gap-3 { justify-content: center; }
+/* Bảng diễn giải chi tiết */
+#hsa-detail-box { margin-top: 26px; font-family: "Times New Roman", Times, serif; color: #111; }
+#hsa-detail-box.hidden { display: none; }
+.hsa-detail-title { text-align: center; font-weight: 700; font-size: 16px; letter-spacing: .03em; }
+.hsa-detail-sub { text-align: center; font-weight: 700; margin-top: 4px; }
+.hsa-detail-head { text-align: center; font-weight: 700; margin: 6px 0 10px; }
+.hsa-detail-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.hsa-detail-table th, .hsa-detail-table td { border: 1px solid #6b7280; padding: 8px 10px; text-align: center; }
+.hsa-detail-table td:first-child { text-align: left; }
+.hsa-detail-table .hsa-detail-total td { font-weight: 700; }
+.hsa-detail-note { text-align: center; font-size: 13.5px; line-height: 1.65; margin-top: 14px; }

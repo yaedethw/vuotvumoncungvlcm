@@ -54,10 +54,10 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=154">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=154">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=154">
-    <link rel="stylesheet" href="css/campfire.css?v=154">
+    <link rel="stylesheet" href="css/vlcm.css?v=155">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=155">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=155">
+    <link rel="stylesheet" href="css/campfire.css?v=155">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1668,14 +1668,42 @@
     <div id="view-active-exam" class="hidden fixed inset-0 bg-[#f8f9fa] z-50 flex flex-col">
         <header class="bg-white h-16 border-b border-gray-200 flex items-center justify-between gap-3 px-4 md:px-6 shrink-0 shadow-sm z-20">
             <div class="flex items-center gap-3 min-w-0 flex-1">
-                <img src="https://i.postimg.cc/Qd9TqDh7/vlcm.png" alt="Logo" class="h-10 object-contain">
+                <img src="https://i.postimg.cc/Qd9TqDh7/vlcm.png" alt="Logo" class="h-10 object-contain" id="exam-header-logo">
+                <div id="hsa-section-icons" class="hidden" aria-label="Các phần thi HSA"></div>
                 <h1 class="text-base md:text-xl font-bold text-gray-900 truncate max-w-md md:max-w-2xl" id="active-exam-title">...</h1>
             </div>
             <div class="exam-header-timer shrink-0" title="Thời gian còn lại">
                 <i class="fa-regular fa-clock"></i>
                 <span id="countdown-timer">00:00:00</span>
             </div>
+            <div id="hsa-exam-avatar" class="hidden" title="Thí sinh"><span id="hsa-exam-avatar-initial">V</span><img id="hsa-exam-avatar-img" class="hidden" alt="Ảnh thí sinh"></div>
         </header>
+        <div id="hsa-question-strip" class="hidden" aria-label="Danh sách câu hỏi HSA"></div>
+        <div id="hsa-wait-overlay" class="hidden">
+            <div class="hsa-wait-paper">
+                <p class="hsa-wait-intro">Bài thi bao gồm các phần:</p>
+                <p class="hsa-wait-parts">TOÁN HỌC VÀ XỬ LÝ SỐ LIỆU (TƯ DUY ĐỊNH LƯỢNG)<br>
+                NGÔN NGỮ - VĂN HỌC (TƯ DUY ĐỊNH TÍNH)<br>
+                KHOA HỌC hoặc TIẾNG ANH</p>
+                <p class="hsa-wait-warn">Bạn phải làm tuần tự các phần thi ở trên và không thể quay lại phần thi đã làm trước đó.</p>
+                <div class="hsa-wait-arrows">▶▶▶</div>
+                <p class="hsa-wait-section" id="hsa-wait-section-name">PHẦN 1: TOÁN HỌC VÀ XỬ LÝ SỐ LIỆU</p>
+                <p class="hsa-wait-meta" id="hsa-wait-meta">Thời gian hoàn thành phần thi thứ nhất: 75 phút<br>Tổng điểm phần thi tư duy định lượng: 50 điểm</p>
+                <div class="hsa-wait-logo"><span class="hsa-logo-h">H</span><span class="hsa-logo-s">S</span><span class="hsa-logo-a">A</span></div>
+                <p class="hsa-wait-note" id="hsa-wait-note">Phần 1 tự động bắt đầu sau 120 giây. Nếu đã sẵn sàng, bạn có thể bấm nút «BẮT ĐẦU» dưới đây để bắt đầu phần thi.</p>
+                <div class="hsa-wait-count" id="hsa-wait-count">120</div>
+                <button type="button" id="hsa-wait-start" onclick="startHsaFromWait()">BẮT ĐẦU</button>
+                <button type="button" id="hsa-wait-back" onclick="cancelHsaWait()">Quay lại</button>
+            </div>
+        </div>
+        <div id="hsa-combo-overlay" class="hidden">
+            <div class="hsa-combo-paper">
+                <div class="hsa-combo-diamonds" id="hsa-combo-diamonds"></div>
+                <p class="hsa-combo-note">Kích chọn một trong các phần thi sau đây<br><i>(Phần thi được chọn có nền màu hồng, phần thi không được chọn có nền màu xanh)</i></p>
+                <div id="hsa-combo-list"></div>
+                <button type="button" id="hsa-combo-start" onclick="confirmHsaCombo()">Bắt đầu phần thi tự chọn</button>
+            </div>
+        </div>
         <div id="exam-split-layout" class="exam-layout">
             <!-- Đọc hiểu / Khoa học TSA: văn bản, ngữ liệu bên trái -->
             <section id="exam-passage-panel" class="exam-passage-panel hidden" aria-label="Văn bản, ngữ liệu">
@@ -1853,21 +1881,21 @@
     </div>
 <!-- ================= 4.5 MODAL XÁC NHẬN NỘP BÀI ================= -->
     <div id="modal-submit-confirm" onclick="if(event.target === this) closeSubmitModal()" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 border border-gray-100 animate-view">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 border border-gray-100 animate-view" id="submit-confirm-box">
             <div class="flex flex-col items-center text-center">
-                <div class="w-14 h-14 bg-red-50 text-custom-red rounded-full flex items-center justify-center text-2xl mb-4">
+                <div class="w-14 h-14 bg-red-50 text-custom-red rounded-full flex items-center justify-center text-2xl mb-4" id="submit-confirm-icon">
                     <i class="fa-solid fa-paper-plane"></i>
                 </div>
-                <h3 class="text-xl font-extrabold text-navy mb-2">Xác nhận nộp bài?</h3>
+                <h3 class="text-xl font-extrabold text-navy mb-2" id="submit-confirm-title">Xác nhận nộp bài?</h3>
                 <p id="submit-confirm-desc" class="text-sm text-gray-500 leading-relaxed mb-6">
                     Hệ thống sẽ kết thúc tính giờ và bắt đầu chấm điểm bài làm của bạn.
                 </p>
             </div>
             <div class="flex gap-3">
-                <button type="button" onclick="closeSubmitModal()" class="flex-1 py-2.5 px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition-colors text-sm cursor-pointer">
+                <button type="button" id="submit-confirm-no" onclick="closeSubmitModal()" class="flex-1 py-2.5 px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition-colors text-sm cursor-pointer">
                     Hủy
                 </button>
-                <button type="button" onclick="confirmSubmitExam()" class="flex-1 py-2.5 px-4 bg-[#b91c1c] hover:bg-red-800 text-white font-bold rounded-xl shadow-md transition-colors text-sm cursor-pointer">
+                <button type="button" id="submit-confirm-yes" onclick="confirmSubmitExam()" class="flex-1 py-2.5 px-4 bg-[#b91c1c] hover:bg-red-800 text-white font-bold rounded-xl shadow-md transition-colors text-sm cursor-pointer">
                     Xác nhận nộp
                 </button>
             </div>
@@ -1947,6 +1975,8 @@
                 </div>
 
 
+                <div id="hsa-detail-box" class="hidden"></div>
+
                 <div class="result-paper-footer">
                     <div class="result-footer-left">VLCM - Hệ thống học tập và luyện thi<br>TSA &bull; HSA &bull; THPT</div>
                     <div class="result-footer-right">
@@ -1958,10 +1988,10 @@
             </div>
 
             <div class="flex gap-4 w-full mt-4">
-                <button onclick="closeResultAndGoHome()" class="flex-1 py-3.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition-colors">
+                <button id="result-close-btn" onclick="closeResultAndGoHome()" class="flex-1 py-3.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition-colors">
                     Trở về thư viện
                 </button>
-                <button onclick="openReviewExam()" class="result-review-btn flex-1 py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl shadow-lg transition-colors">
+                <button id="result-review-btn" onclick="openReviewExam()" class="result-review-btn flex-1 py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl shadow-lg transition-colors">
                     Xem đáp án chi tiết
                 </button>
             </div>
@@ -2265,26 +2295,26 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=154"></script>
+    <script src="data/exams-meta.js?v=155"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=154"></script>
-    <script src="data/courses.js?v=154"></script>
-    <script src="data/library.js?v=154"></script>
-    <script src="js/core.js?v=154"></script>
-    <script src="js/vlcm-security.js?v=154"></script>
-    <script src="js/auth.js?v=154"></script>
-    <script src="js/courses.js?v=154"></script>
-    <script src="js/home-community.js?v=154"></script>
-    <script src="js/settings-library.js?v=154"></script>
-    <script src="js/exam.js?v=154"></script>
-    <script src="js/history.js?v=154"></script>
-    <script src="js/realtime.js?v=154"></script>
-    <script src="js/gemini-countdown.js?v=154"></script>
-    <script src="js/mixed-combo.js?v=154"></script>
-    <script src="js/wallet.js?v=154"></script>
-    <script src="js/guard.js?v=154"></script>
-    <script src="js/vlcm-plus.js?v=154"></script>
-    <script src="js/graph-plotter.js?v=154"></script>
-    <script src="js/campfire.js?v=154"></script>
+    <script src="js/exam-data-loader.js?v=155"></script>
+    <script src="data/courses.js?v=155"></script>
+    <script src="data/library.js?v=155"></script>
+    <script src="js/core.js?v=155"></script>
+    <script src="js/vlcm-security.js?v=155"></script>
+    <script src="js/auth.js?v=155"></script>
+    <script src="js/courses.js?v=155"></script>
+    <script src="js/home-community.js?v=155"></script>
+    <script src="js/settings-library.js?v=155"></script>
+    <script src="js/exam.js?v=155"></script>
+    <script src="js/history.js?v=155"></script>
+    <script src="js/realtime.js?v=155"></script>
+    <script src="js/gemini-countdown.js?v=155"></script>
+    <script src="js/mixed-combo.js?v=155"></script>
+    <script src="js/wallet.js?v=155"></script>
+    <script src="js/guard.js?v=155"></script>
+    <script src="js/vlcm-plus.js?v=155"></script>
+    <script src="js/graph-plotter.js?v=155"></script>
+    <script src="js/campfire.js?v=155"></script>
 </body>
 </html>
