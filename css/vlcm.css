@@ -3930,3 +3930,7 @@ body:has(#view-active-exam:not(.hidden)) #gemini-chat-panel { display: none !imp
   text-indent: .42em; color: #1d42a6; text-transform: uppercase;
 }
 #logo-bounce-overlay.active .assemble-sub { animation: asmFadeUp .5s ease-out 2.0s both; }
+
+/* Nhãn ngữ liệu hiện tại ở cột câu hỏi Đọc hiểu/Khoa học */
+.tsa-split-group-label { padding: 10px 18px 0; font-size: 13.5px; font-weight: 700; color: #64748b; letter-spacing: .02em; }
+.tsa-split-group-label.hidden { display: none; }

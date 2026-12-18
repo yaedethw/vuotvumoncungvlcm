@@ -1854,19 +1854,41 @@
             if (!items.length) return;
             tsaLabIndex = Math.max(0, Math.min(items.length - 1, index));
             const splitMode = document.getElementById('view-active-exam')?.classList.contains('tsa-split');
+            const groupLabel = document.getElementById('tsa-split-group-label');
+            let group = null;
             if (splitMode) {
-                // Hiện nhiều câu nối tiếp, cuộn tới câu hiện tại trong cột phải
-                items.forEach(item => item.classList.remove('hidden'));
+                // Chia theo từng ngữ liệu: chỉ hiện ngữ liệu của nhóm hiện tại
+                // + các câu thuộc nhóm đó ở cột phải.
+                const g = examQuestionPassageGroup[tsaLabIndex];
+                if (g !== undefined && examPassageGroups[g]) {
+                    group = examPassageGroups[g];
+                    showExamPassageGroup(g, true);
+                    items.forEach(item => item.classList.toggle('hidden', parseInt(item.dataset.group, 10) !== g));
+                    if (groupLabel) {
+                        const range = group.start === group.end
+                            ? `Câu ${group.start + 1}`
+                            : `Câu ${group.start + 1}-${group.end + 1}`;
+                        groupLabel.textContent = `Ngữ liệu ${g + 1}/${examPassageGroups.length} · ${range}`;
+                        groupLabel.classList.remove('hidden');
+                    }
+                } else {
+                    items.forEach(item => item.classList.remove('hidden'));
+                    if (groupLabel) groupLabel.classList.add('hidden');
+                }
                 toggleTsaDrawer(false);
             } else {
                 items.forEach((item, i) => item.classList.toggle('hidden', i !== tsaLabIndex));
-            }
-            if (examSplitLayout) {
-                const g = examQuestionPassageGroup[tsaLabIndex];
-                if (g !== undefined) showExamPassageGroup(g, true);
+                if (groupLabel) groupLabel.classList.add('hidden');
+                if (examSplitLayout) {
+                    const g = examQuestionPassageGroup[tsaLabIndex];
+                    if (g !== undefined) showExamPassageGroup(g, true);
+                }
             }
             const scroll = document.getElementById('exam-questions-scroll');
-            if (splitMode && items[tsaLabIndex]) {
+            if (splitMode && group && tsaLabIndex === group.start) {
+                // Đầu nhóm mới (kể cả khi Câu tiếp qua ngữ liệu tiếp theo): về đầu cột câu hỏi
+                if (scroll) scroll.scrollTop = 0;
+            } else if (splitMode && items[tsaLabIndex]) {
                 items[tsaLabIndex].scrollIntoView({ block: 'start', behavior: 'smooth' });
             } else if (scroll) scroll.scrollTop = 0;
             tsaLabQSeconds = 0;
