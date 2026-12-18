@@ -3814,3 +3814,31 @@ body:has(#view-active-exam:not(.hidden)) #gemini-chat-panel { display: none !imp
   .tsa-lab-remaining-label { display:none; }
   #tsa-menu-open { padding:12px 16px; font-size:15px; }
 }
+
+/* Noel nhẹ nhàng cho ô tròn số câu */
+#view-active-exam.tsa-lab .exam-q-number {
+  position: relative;
+  background: linear-gradient(145deg,#fff7f7,#ffe9ec);
+  border: 2px solid #d40000;
+  color: #b80000;
+  box-shadow: 0 0 0 3px #e7f6ec, 0 2px 8px rgba(212,0,0,.18);
+}
+#view-active-exam.tsa-lab .exam-q-number::before {
+  content: ''; position: absolute; top: -9px; left: 50%;
+  width: 22px; height: 13px; transform: translateX(-38%) rotate(-14deg);
+  background: #d40000; border-radius: 22px 22px 3px 3px;
+  box-shadow: inset 0 -4px 0 #fff;
+}
+#view-active-exam.tsa-lab .exam-q-number::after {
+  content: ''; position: absolute; top: -12px; left: calc(50% + 8px);
+  width: 8px; height: 8px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+}
+
+/* Đọc hiểu/Khoa học: thanh kéo chỉnh độ rộng ngữ liệu - câu hỏi */
+#view-active-exam.tsa-lab.tsa-split .exam-passage-resizer { display: flex !important; }
+#view-active-exam.tsa-lab.tsa-split .exam-passage-panel { flex: 0 1 var(--exam-passage-pct, 55%); }
+#view-active-exam.tsa-lab.tsa-split .exam-questions-panel { flex: 1 1 0; }
+@media (max-width: 900px) {
+  #view-active-exam.tsa-lab.tsa-split .exam-passage-panel { flex: 0 1 var(--exam-passage-pct, 48%); }
+}
