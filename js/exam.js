@@ -138,7 +138,7 @@
             const minutes = meta.time || fallbackTime[meta.category] || 60;
             document.getElementById('tsa-confirm-body').innerHTML = `
                 <div class="tsa-confirm-brand">
-                    <span class="tsa-confirm-mark"></span><span class="tsa-confirm-logo">VLCM</span>
+                    <img src="https://i.postimg.cc/Qd9TqDh7/vlcm.png" alt="VLCM" class="tsa-confirm-logo-img"><span class="tsa-confirm-logo">VLCM</span>
                     <span class="tsa-confirm-brand-text"><span class="tsa-confirm-brand-red">Kì Thi Đánh Giá Tư Duy</span><br>Phòng Luyện Đề ĐGTD VLCM</span>
                 </div>
                 <h3 class="tsa-confirm-title">Xác nhận thông tin dự thi</h3>

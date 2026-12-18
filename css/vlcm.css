@@ -3747,3 +3747,33 @@ body:has(#view-active-exam:not(.hidden)) #gemini-chat-panel { display: none !imp
 #exam-header-submit { background:#d40000; color:#fff; font-weight:800; border:0; border-radius:9px; padding:10px 20px; font-size:15.5px; cursor:pointer; white-space:nowrap; }
 #exam-header-submit:hover { background:#b91c1c; }
 #view-active-exam.tsa-lab #exam-header-submit { display:none; }
+
+/* TSA Khoa học/Đọc hiểu: căn tỉ lệ ngữ liệu - câu hỏi cho dễ nhìn */
+#view-active-exam.tsa-lab { grid-template-columns: minmax(0,1fr) 360px; }
+#view-active-exam.tsa-lab #exam-split-layout.is-split { gap: 14px; }
+#view-active-exam.tsa-lab .exam-passage-panel { flex: 1 1 54%; min-height: 0; }
+#view-active-exam.tsa-lab .exam-questions-panel { flex: 1 1 46%; min-height: 0; }
+#view-active-exam.tsa-lab .exam-passage-scroll { padding: 22px 30px; font-size: 17.5px; line-height: 1.8; color: #1a1a1a; }
+#view-active-exam.tsa-lab .exam-passage-scroll p { margin-bottom: 12px; }
+#view-active-exam.tsa-lab .exam-passage-scroll img { max-width: 100%; height: auto; display: block; margin: 14px auto; }
+#view-active-exam.tsa-lab .exam-passage-scroll table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 16px; }
+#view-active-exam.tsa-lab .exam-passage-scroll th,
+#view-active-exam.tsa-lab .exam-passage-scroll td { border: 1px solid #d8dce2; padding: 8px 10px; text-align: center; }
+#view-active-exam.tsa-lab .exam-passage-scroll th { background: #f3f6fb; font-weight: 700; }
+#view-active-exam.tsa-lab .exam-question-item { font-size: 17.5px; line-height: 1.7; }
+#view-active-exam.tsa-lab .exam-question-item img { max-width: 100%; height: auto; }
+@media (max-width: 900px) {
+  #view-active-exam.tsa-lab .exam-passage-panel { flex-basis: 48%; }
+  #view-active-exam.tsa-lab .exam-passage-scroll { padding: 16px 18px; font-size: 16.5px; }
+}
+
+/* Logo VLCM thật, chữ VLCM xanh (không nhái logo mẫu) */
+.tsa-confirm-logo-img { height: 44px; width: auto; object-fit: contain; }
+.tsa-confirm-logo { color: #1e40af !important; }
+.tsa-lab-logo-img { height: 42px; width: auto; object-fit: contain; }
+.tsa-lab-logo-text { color: #1e40af !important; }
+
+/* Đọc hiểu: ngữ liệu dài, ưu tiên thêm chiều cao + chữ thoáng */
+#view-active-exam.tsa-lab .exam-passage-panel { flex: 1 1 56%; }
+#view-active-exam.tsa-lab .exam-questions-panel { flex: 1 1 44%; }
+#view-active-exam.tsa-lab .exam-passage-scroll { font-size: 18px; line-height: 1.85; text-align: justify; }
