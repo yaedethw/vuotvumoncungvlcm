@@ -84,7 +84,7 @@
                     : `<button type="button" class="tsa-continue-btn" disabled>Tiếp tục</button>`;
                 return `<div class="tsa-part-row">
                     <div class="tsa-part-info">
-                        <div class="tsa-part-name">${i + 1}. ${p.name}</div>
+                        <div class="tsa-part-name" ${i === 0 && state === 'open' ? 'onclick="startTsaWarmup()" style="cursor:pointer" title="Bấm để khởi động trước khi thi"' : ''}>${i + 1}. ${p.name}</div>
                         <div class="tsa-part-meta">Giờ mở kíp: ${openText}</div>
                         <div class="tsa-part-meta">Mã dự thi: ${p.code} &nbsp; Trạng thái: ${status}</div>
                     </div>${btn}</div>`;
@@ -102,13 +102,19 @@
                     <span>Mã định danh</span><b>Thi_${num}</b>
                 </div>
                 <h3 class="tsa-lobby-h">Danh sách bài thi tiếp theo</h3>
+                ${activeIdx === 0 ? `<div class="warmup-row">
+                    <div class="tsa-part-info">
+                        <div class="warmup-row-name">🏃 Phần khởi động <span>(không tính điểm)</span></div>
+                        <div class="tsa-part-meta">10 câu toán ngẫu nhiên làm nóng trước khi thi thật, không tính giờ.</div>
+                    </div>
+                    <button type="button" class="warmup-row-btn" onclick="startTsaWarmup()">Khởi động</button>
+                </div>` : ''}
                 ${rows}`;
             if (typeof refreshExamFullscreenRecordingToggle === 'function') refreshExamFullscreenRecordingToggle();
         }
         function tsaLobbyContinue() {
-            // Chỉ ghép đề TSA mới tới đây: phần 1 khởi động trước, phần 2/3 vào thẳng.
-            if (typeof tsaComboSession !== 'undefined' && tsaComboSession && tsaComboSession.index === 0) startTsaWarmup();
-            else if (typeof startTsaComboPart === 'function') startTsaComboPart();
+            // Tiếp tục = vào thi thật. Khởi động là hàng riêng phía trên.
+            if (typeof startTsaComboPart === 'function') startTsaComboPart();
         }
         // --- Khởi động: 10 câu toán ngẫu nhiên từ đề TSA Toán KHÁC ---
         let tsaWarmup = null;
@@ -136,8 +142,8 @@
             const done = w.idx >= total;
             let html = `<div class="tsa-lobby-brand"><span class="tsa-lobby-logo">TSA</span>
                     <span class="tsa-lobby-brand-text">ĐẠI HỌC BÁCH KHOA HÀ NỘI<br>BÀI THI ĐÁNH GIÁ TƯ DUY</span></div>
-                <h3 class="tsa-lobby-h">Phần khởi động</h3>
-                <p class="tsa-warmup-note">${total} câu toán ngẫu nhiên để làm nóng trước khi vào thi. Phần này không tính điểm, không tính giờ.</p>
+                <div class="warmup-banner">🏃 PHẦN KHỞI ĐỘNG — KHÔNG TÍNH ĐIỂM</div>
+                <p class="tsa-warmup-note">Đây <b>chưa phải bài thi thật</b>. ${total} câu toán ngẫu nhiên để làm nóng, chọn đáp án biết đúng/sai ngay, không tính giờ. Làm xong hoặc bấm bỏ qua để vào thi thật.</p>
                 <div class="tsa-warmup-progress"><div style="width:${Math.round(w.answered / total * 100)}%"></div></div>
                 <div class="tsa-warmup-count">Đã làm ${w.answered}/${total} câu · Đúng ${w.correct} câu</div>`;
             if (!done) {
