@@ -229,3 +229,12 @@
 .cf-lights{top:2%}
 .cf-fireflies i{background:#fde68a}
 @media(max-width:760px){.cf-shelf,.cf-poster,.cf-clock,.cf-desk,.cf-lamp{display:none}.cf-window{width:190px;height:145px}.cf-sofa{width:220px}}
+
+/* Phòng chill: đồ đạc hiện trên sàn, kệ sách thật hơn */
+.cf-room{z-index:2}
+.cf-ground{z-index:1}
+.cf-shelf::before{background:repeating-linear-gradient(180deg,transparent 0 42px,#3f2716 42px 48px),repeating-linear-gradient(90deg,#b91c1c 0 9px,#d97706 9px 17px,#15803d 17px 27px,#1d4ed8 27px 35px,#7e22ce 35px 45px,#be185d 45px 53px,#0f766e 53px 62px)}
+.cf-desk{bottom:30%}
+.cf-sofa{bottom:24%}
+.cf-lamp{bottom:29%}
+.cf-plant{bottom:26%}
