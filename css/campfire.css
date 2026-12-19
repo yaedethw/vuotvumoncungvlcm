@@ -281,3 +281,15 @@
 .cf-chair{width:44px;height:54px;bottom:auto}
 .cf-chair::before{height:34px;border-radius:12px 12px 6px 6px}
 .cf-chair::after{top:31px;height:15px}
+
+/* Lớp học: bỏ lửa trại, thêm bảng đen */
+#cf-fire,.cf-fire-glow,.cf-stones{display:none}
+.cf-scene{background:linear-gradient(180deg,#fef3c7 0%,#fde68a 38%,#d6a05a 62%,#8a5a36 100%)}
+.cf-window{left:auto;right:15%;transform:none;width:170px;height:150px;top:6%}
+.cf-blackboard{position:absolute;left:50%;top:5%;transform:translateX(-50%);width:340px;max-width:44%;padding:20px 18px 16px;border:10px solid #92400e;border-radius:14px;background:linear-gradient(160deg,#14532d,#166534);color:#fefce8;text-align:center;box-shadow:0 16px 32px rgba(0,0,0,.3)}
+.cf-blackboard strong{display:block;font-size:34px;letter-spacing:4px;font-family:"Comic Sans MS",cursive}
+.cf-blackboard span{display:block;font-size:16px;font-weight:800;margin-top:2px}
+.cf-blackboard small{display:block;color:#bbf7d0;font-size:13px;margin-top:8px;letter-spacing:1px}
+.cf-poster{left:16%}
+.cf-clock{right:16%}
+@media(max-width:760px){.cf-blackboard{width:230px}.cf-window{display:none}}

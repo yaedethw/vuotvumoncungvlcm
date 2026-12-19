@@ -211,10 +211,6 @@
     function clampPos() {
         state.x = Math.max(6, Math.min(94, state.x));
         state.y = Math.max(66, Math.min(95, state.y));
-        // Không đi xuyên qua đống lửa ở giữa
-        var dx = state.x - 50, dy = (state.y - 62) * 1.7;
-        var d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 13 && d > 0.01) { state.x = 50 + dx / d * 13; state.y = 62 + dy / d * 13 / 1.7; }
     }
     function moveLoop(ts) {
         if (!state.open) return;
