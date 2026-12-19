@@ -12,7 +12,7 @@
         open: false, me: null, seat: -1, color: COLORS[0],
         presence: {}, messages: [], pollTimer: null, beatTimer: null,
         lastFireTs: 0, bubbles: {}, lastSendTs: 0,
-        x: 50, y: 78, dir: 1, moving: false, sitting: false, timerEnd: 0, timerLeft: 0, timerDone: false, target: null, keys: {},
+        x: 50, y: 78, dir: 1, moving: false, sitting: false, timerEnd: 0, timerLeft: 0, timerDone: false, clockMode: 'countdown', swStart: 0, swElapsed: 0, target: null, keys: {},
         nodes: {}, display: {}, raf: null, lastBeatSent: 0, lastFrame: 0
     };
 
@@ -141,7 +141,35 @@
         var disp = document.getElementById('cf-timer-display');
         if (disp) {
             var left = state.timerEnd ? Math.max(0, Math.round((state.timerEnd - now) / 1000)) : state.timerLeft;
-            var txt = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+            var txt;
+            if (state.clockMode === 'now') {
+                var d = new Date(now);
+                txt = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0');
+            } else if (state.clockMode === 'stopwatch') {
+                var el = state.swElapsed + (state.swStart ? Math.floor((now - state.swStart) / 1000) : 0);
+                txt = String(Math.floor(el / 3600)).padStart(2, '0') + ':' + String(Math.floor(el / 60) % 60).padStart(2, '0') + ':' + String(el % 60).padStart(2, '0');
+            } else {
+                txt = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+            }
+            // Kim giờ/phút/giây của đồng hồ tròn
+            var ticks = document.getElementById('cf-analog-ticks');
+            if (ticks && !ticks.innerHTML) {
+                var th = '';
+                for (var ti = 0; ti < 12; ti++) {
+                    var a = ti * Math.PI / 6;
+                    th += '<line x1="' + (50 + Math.sin(a) * 38) + '" y1="' + (50 - Math.cos(a) * 38) + '" x2="' + (50 + Math.sin(a) * 43) + '" y2="' + (50 - Math.cos(a) * 43) + '" stroke="#92400e" stroke-width="' + (ti % 3 === 0 ? 3.4 : 1.8) + '"/>';
+                }
+                ticks.innerHTML = th;
+            }
+            var totalSec = state.clockMode === 'now'
+                ? (function () { var d2 = new Date(now); return d2.getHours() * 3600 + d2.getMinutes() * 60 + d2.getSeconds(); })()
+                : state.clockMode === 'stopwatch'
+                    ? state.swElapsed + (state.swStart ? (now - state.swStart) / 1000 : 0)
+                    : left;
+            var setHand = function (id, deg) { var el2 = document.getElementById(id); if (el2) el2.setAttribute('transform', 'rotate(' + deg + ' 50 50)'); };
+            setHand('cf-hand-s', (totalSec % 60) * 6);
+            setHand('cf-hand-m', ((totalSec / 60) % 60) * 6);
+            setHand('cf-hand-h', ((totalSec / 3600) % 12) * 30);
             if (disp.textContent !== txt) disp.textContent = txt;
             if (state.timerEnd && left <= 0 && !state.timerDone) {
                 state.timerDone = true; state.timerEnd = 0; state.timerLeft = 0;
@@ -413,17 +441,31 @@
         if (scene.requestFullscreen) scene.requestFullscreen().catch(function () {});
     };
 
+    window.campfireClockMode = function (mode) {
+        state.clockMode = mode;
+        document.querySelectorAll('.cf-timer-modes button').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+        });
+        renderScene();
+    };
     window.campfireTimerStart = function () {
+        if (state.clockMode === 'stopwatch') { if (!state.swStart) state.swStart = Date.now(); renderScene(); return; }
+        if (state.clockMode === 'now') return;
         var min = parseInt((document.getElementById('cf-timer-min') || {}).value, 10) || 25;
         var secs = state.timerLeft > 0 && !state.timerEnd ? state.timerLeft : Math.max(1, Math.min(180, min)) * 60;
         state.timerEnd = Date.now() + secs * 1000; state.timerDone = false;
         ensureSelfPresent(); heartbeat(); renderScene();
     };
     window.campfireTimerPause = function () {
+        if (state.clockMode === 'stopwatch') {
+            if (state.swStart) { state.swElapsed += Math.floor((Date.now() - state.swStart) / 1000); state.swStart = 0; }
+            renderScene(); return;
+        }
         if (state.timerEnd) state.timerLeft = Math.max(0, Math.round((state.timerEnd - Date.now()) / 1000));
         state.timerEnd = 0; ensureSelfPresent(); heartbeat(); renderScene();
     };
     window.campfireTimerReset = function () {
+        if (state.clockMode === 'stopwatch') { state.swStart = 0; state.swElapsed = 0; renderScene(); return; }
         state.timerEnd = 0; state.timerLeft = 0; state.timerDone = false;
         ensureSelfPresent(); heartbeat(); renderScene();
     };
