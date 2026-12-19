@@ -457,13 +457,15 @@
             const part = TSA_LESSON_PARTS.find(item => item.id === partId) || TSA_LESSON_PARTS[0];
             const data = normalizeTsaLessonPart(lesson, part.id);
             if (part.id === 'homework' && data.questions.length > 0) {
-                const key = [currentTsaCourseSectionId, currentTsaCourseModuleId, currentTsaCourseLessonIndex, lesson ? lesson.title : ''].join('|');
-                if (!tsaHomeworkState || tsaHomeworkState.key !== key) {
-                    tsaHomeworkState = { key, questions: data.questions, idx: 0, answers: {}, done: false };
-                }
+                tsaHomeworkPending = { lessonTitle: lesson ? lesson.title : '', questions: data.questions };
                 return `<div class="tsa-lesson-panel mt-4">
                         <h4 class="text-lg font-black mb-3"><i class="fa-solid ${part.icon} mr-2" style="color:${part.color}"></i>${part.title}</h4>
-                        <div id="tsa-homework-box">${tsaHomeworkHTML()}</div>
+                        <div class="text-center py-8">
+                            <i class="fa-solid ${part.icon} text-5xl mb-4" style="color:${part.color}"></i>
+                            <p class="text-xl font-black">${escapeHtml(lesson ? lesson.title : '')}</p>
+                            <p class="tsa-lesson-panel-text text-sm mt-2">${data.questions.length} câu trắc nghiệm · Làm trực tiếp toàn màn hình như phòng luyện · Nộp bài xong xem đáp án và lời giải</p>
+                            <button type="button" class="tsa-hw-start-btn" onclick="startTsaHomework()">Vào làm bài</button>
+                        </div>
                     </div>`;
             }
             if (part.id === 'homework') {
@@ -507,91 +509,34 @@
                         ${mediaHTML}${textHTML}${linkHTML}${emptyHTML}
                     </div>`;
         }
-        // --- Bài tập về nhà: làm trực tiếp trên máy, câu từ lesson.homework.questions ---
-        let tsaHomeworkState = null;
-        function tsaHomeworkHTML() {
-            const w = tsaHomeworkState; if (!w) return '';
-            const total = w.questions.length;
-            const answered = Object.keys(w.answers).length;
-            const correct = w.questions.reduce((sum, q, i) => sum + (w.answers[i] === q.correctAnswer ? 1 : 0), 0);
-            const wrong = answered - correct;
-            const name = (typeof currentUser !== 'undefined' && currentUser && currentUser.name) ? currentUser.name : '';
-            const grid = w.questions.map((q, i) => {
-                const a = w.answers[i];
-                const cls = a === undefined ? '' : (a === q.correctAnswer ? ' is-correct' : ' is-wrong');
-                return `<button type="button" class="tsa-hw-grid-btn${cls}${i === w.idx && !w.done ? ' is-current' : ''}" onclick="tsaHomeworkJump(${i})" aria-label="Câu ${i + 1}">${i + 1}</button>`;
-            }).join('');
-            const side = `<aside class="tsa-hw-side">
-                    <p class="tsa-hw-side-title">Thông tin học sinh</p>
-                    <div class="tsa-hw-student"><span>Họ tên</span><b>${escapeHtml(name)}</b></div>
-                    <p class="tsa-hw-side-count">Đã làm ${answered}/${total} câu · Đúng ${correct} câu</p>
-                    <div class="tsa-hw-progress"><div style="width:${Math.round(answered / total * 100)}%"></div></div>
-                    <p class="tsa-hw-legend-title">Chỉ thị màu sắc</p>
-                    <div class="tsa-hw-legend"><span class="tsa-hw-legend-dot is-unanswered">${total - answered}</span> Chưa làm</div>
-                    <div class="tsa-hw-legend"><span class="tsa-hw-legend-dot is-correct">${correct}</span> Đã làm đúng</div>
-                    <div class="tsa-hw-legend"><span class="tsa-hw-legend-dot is-wrong">${wrong}</span> Đã làm sai</div>
-                    <div class="tsa-hw-grid">${grid}</div>
-                </aside>`;
-            if (w.done) {
-                return `<div class="tsa-hw-layout"><div class="tsa-hw-main"><div class="tsa-hw-card tsa-hw-done">
-                        <p class="tsa-hw-done-title">Hoàn thành bài tập về nhà!</p>
-                        <p>Bạn đúng <b>${correct}/${total}</b> câu.</p>
-                        <button type="button" class="tsa-hw-btn is-primary" onclick="tsaHomeworkRestart()">Làm lại</button>
-                    </div></div>${side}</div>`;
-            }
-            const q = w.questions[w.idx];
-            const picked = w.answers[w.idx];
-            const locked = picked !== undefined;
-            const opts = (q.options || []).map((op, i) => {
-                const letter = 'ABCD'[i];
-                const cls = locked ? (letter === q.correctAnswer ? ' is-correct' : (letter === picked ? ' is-wrong' : '')) : '';
-                return `<button type="button" class="tsa-hw-opt${cls}" ${locked ? 'disabled' : ''} onclick="tsaHomeworkAnswer('${letter}')"><b>${letter}.</b> <span>${op}</span></button>`;
-            }).join('');
-            const feedback = locked
-                ? `<div class="tsa-hw-feedback ${picked === q.correctAnswer ? 'is-ok' : 'is-bad'}">${picked === q.correctAnswer ? 'Đúng rồi!' : 'Chưa đúng. Đáp án đúng là ' + q.correctAnswer + '.'}${q.explanation ? `<div class="tsa-hw-explain">${q.explanation}</div>` : ''}</div>`
-                : '';
-            return `<div class="tsa-hw-layout"><div class="tsa-hw-main">
-                <div class="tsa-hw-card">
-                    <div class="tsa-hw-qrow">
-                        <span class="tsa-hw-num">${w.idx + 1}</span>
-                        <div class="tsa-hw-q">${q.content || ''}</div>
-                    </div>
-                    <div class="tsa-hw-opts">${opts}</div>
-                    ${feedback}
-                </div>
-                <div class="tsa-hw-actions">
-                    <button type="button" class="tsa-hw-btn is-nav" ${w.idx === 0 ? 'disabled' : ''} onclick="tsaHomeworkStep(-1)" aria-label="Câu trước">&lt;</button>
-                    ${w.idx < total - 1
-                        ? `<button type="button" class="tsa-hw-btn is-nav" onclick="tsaHomeworkStep(1)">Câu tiếp &gt;</button>`
-                        : `<button type="button" class="tsa-hw-btn is-nav" onclick="tsaHomeworkFinish()">Xem kết quả</button>`}
-                </div>
-            </div>${side}</div>`;
-        }
-        function tsaHomeworkJump(i) {
-            const w = tsaHomeworkState; if (!w) return;
-            w.idx = i; w.done = false;
-            tsaHomeworkRender();
-        }
-        function tsaHomeworkRender() {
-            const box = document.getElementById('tsa-homework-box');
-            if (box) box.innerHTML = tsaHomeworkHTML();
-            if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]).catch(() => {});
-        }
-        function tsaHomeworkAnswer(letter) {
-            const w = tsaHomeworkState; if (!w || w.done || w.answers[w.idx] !== undefined) return;
-            w.answers[w.idx] = letter;
-            tsaHomeworkRender();
-        }
-        function tsaHomeworkStep(d) {
-            const w = tsaHomeworkState; if (!w) return;
-            w.idx = Math.min(w.questions.length - 1, Math.max(0, w.idx + d));
-            tsaHomeworkRender();
-        }
-        function tsaHomeworkFinish() { if (tsaHomeworkState) { tsaHomeworkState.done = true; tsaHomeworkRender(); } }
-        function tsaHomeworkRestart() {
-            if (!tsaHomeworkState) return;
-            tsaHomeworkState.idx = 0; tsaHomeworkState.answers = {}; tsaHomeworkState.done = false;
-            tsaHomeworkRender();
+        // --- Bài tập về nhà: vào phòng luyện toàn màn hình (tái dùng máy thi TSA) ---
+        let tsaHomeworkPending = null;
+        function startTsaHomework() {
+            const hw = tsaHomeworkPending;
+            if (!hw || !hw.questions.length) return;
+            const examId = 'homework-tsa-' + Math.abs([...(hw.lessonTitle || '')].reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0));
+            window.allExamsData = window.allExamsData || {};
+            allExamsData[examId] = hw.questions.map((q, i) => ({
+                id: 990000 + i,
+                type: 'multiple_choice',
+                content: q.content || '',
+                options: q.options || [],
+                correctAnswer: q.correctAnswer,
+                explanation: q.explanation || ''
+            }));
+            const meta = { id: examId, title: 'Bài tập về nhà: ' + hw.lessonTitle, type: 'TSA', category: 'math', time: 60, questionsCount: hw.questions.length, isVip: false };
+            const existing = examsMeta.findIndex(e => e.id === examId);
+            if (existing >= 0) examsMeta[existing] = meta; else examsMeta.push(meta);
+            currentExamId = examId;
+            currentExamTime = 60;
+            totalExamTime = 60 * 60;
+            currentExamType = 'TSA';
+            userAnswers = {};
+            markedQuestions = new Set();
+            window.__vlcmHomeworkMode = true;
+            window.__vlcmIntroAt = 0;
+            lastActiveViewBeforeExam = 'course-tsa-list';
+            startActualExam();
         }
         function setTsaLessonPart(partId) {
             currentTsaLessonPart = TSA_LESSON_PARTS.some(part => part.id === partId) ? partId : 'lecture';

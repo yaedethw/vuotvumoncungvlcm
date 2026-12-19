@@ -20,6 +20,7 @@
                     : (examInfo.type === 'THPT' ? 'VLCM - Kì thi Tốt Nghiệp THPT' : 'VLCM - Kì thi Đánh Giá Tư Duy');
             }
             
+            window.__vlcmHomeworkMode = false;
             currentExamId = examId;
             if (typeof refreshExamFullscreenRecordingToggle === 'function') refreshExamFullscreenRecordingToggle();
             currentExamTime = examInfo.time; 
@@ -2597,7 +2598,7 @@ function openSubmitModal() {
                 const nowLocal = new Date();
                 const pad2 = (n) => String(n).padStart(2, '0');
                 const todayStr = `${nowLocal.getFullYear()}-${pad2(nowLocal.getMonth() + 1)}-${pad2(nowLocal.getDate())}`;
-                if (currentUser.lastExamDate !== todayStr) {
+                if (!window.__vlcmHomeworkMode && currentUser.lastExamDate !== todayStr) {
                     const yesterday = new Date(nowLocal.getFullYear(), nowLocal.getMonth(), nowLocal.getDate() - 1);
                     const yesterdayStr = `${yesterday.getFullYear()}-${pad2(yesterday.getMonth() + 1)}-${pad2(yesterday.getDate())}`;
                     currentUser.streak = currentUser.lastExamDate === yesterdayStr
@@ -2612,6 +2613,7 @@ function openSubmitModal() {
                 // Khôi phục bài cũ của đúng tài khoản từ máy trước khi
                 // thêm bài mới, tránh phiên hiện tại đang thiếu lịch sử
                 // rồi ghi đè mất các bài trước.
+                if (!window.__vlcmHomeworkMode) {
                 if (typeof rehydrateExamHistoryFromLocal === 'function') rehydrateExamHistoryFromLocal();
                 if (!currentUser.examHistory) {
                     currentUser.examHistory = [];
@@ -2681,6 +2683,7 @@ function openSubmitModal() {
                 recordScoreSummary(currentUser.examHistory[0]);
                 if (typeof persistExamHistoryToFirebase === 'function') persistExamHistoryToFirebase();
 
+                }
                 // Bài thi ghép 3 môn: chuyển môn tiếp theo / hiện kết quả tổ hợp
                 // thay cho bảng kết quả một môn.
                 if (typeof handleTsaComboPartSubmitted === 'function' && handleTsaComboPartSubmitted(result)) {
@@ -2811,7 +2814,7 @@ function openSubmitModal() {
                     if (hsaDetailBox) hsaDetailBox.classList.add('hidden');
                     const resultCloseBtn = document.getElementById('result-close-btn');
                     const resultReviewBtn = document.getElementById('result-review-btn');
-                    if (resultCloseBtn) resultCloseBtn.textContent = 'Trở về thư viện';
+                    if (resultCloseBtn) resultCloseBtn.textContent = window.__vlcmHomeworkMode ? 'Về khóa học' : 'Trở về thư viện';
                     if (resultReviewBtn) resultReviewBtn.textContent = 'Xem đáp án chi tiết';
                     document.getElementById('result-score-title').innerText = 'Điểm bài thi';
                     document.getElementById('result-score-sub').innerText = 'OVERALL SCORE';
@@ -2884,11 +2887,12 @@ function openSubmitModal() {
                     }
                 }
 
-                lastActiveViewBeforeExam = currentExamType === 'THPT' ? 'exam-school-list' : (currentExamType === 'HSA' ? 'exam-hsa-list' : 'exam-list');
+                if (!window.__vlcmHomeworkMode) lastActiveViewBeforeExam = currentExamType === 'THPT' ? 'exam-school-list' : (currentExamType === 'HSA' ? 'exam-hsa-list' : 'exam-list');
             }
         }
 
         function closeResultAndGoHome() {
+            window.__vlcmHomeworkMode = false;
             setExamMode(false);
             exitExamFullscreen();
             document.getElementById('view-exam-result').classList.add('hidden');
@@ -3222,6 +3226,7 @@ function toggleExplanation(index) {
             icon.classList.toggle('rotate-180', !isHidden);
         }
         function closeReviewAndGoHome() {
+            window.__vlcmHomeworkMode = false;
             setExamMode(false);
             exitExamFullscreen();
             document.getElementById('view-exam-review').classList.add('hidden');
