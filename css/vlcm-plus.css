@@ -432,3 +432,5 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
 .vlp-ember { position:absolute; left:50%; bottom:40%; border-radius:999px; pointer-events:none; animation:vlp-ember-rise 2.2s ease-out infinite; }
 .vlp-burst-spark { left:50%; top:38%; bottom:auto; width:11px; height:11px; box-shadow:0 0 14px currentColor; }
 .vlp-ember { left:50%; top:42%; bottom:auto; }
+@keyframes vlp-blink { 0%,92%,100%{transform:scaleY(1)} 95%{transform:scaleY(.08)} }
+.vlp-flame-svg .fl-eye { animation:vlp-blink 3.4s ease-in-out infinite; transform-origin:center; transform-box:fill-box; }

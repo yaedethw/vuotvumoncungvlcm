@@ -621,7 +621,13 @@
             '<stop offset="100%" stop-color="' + dark + '"/></linearGradient></defs>' + sparks +
             '<path class="fl-outer" fill="url(#vlpFlameGrad)" d="M50 0 C56 16 66 24 74 38 C86 54 92 70 88 90 C84 110 68 122 50 122 C32 122 16 110 12 90 C9 74 15 60 24 48 C25 58 29 64 34 66 C31 50 33 36 40 26 C41 36 44 42 47 44 C45 28 46 12 50 0 Z"/>' +
             '<path class="fl-mid" fill="' + light + '" opacity=".85" d="M50 30 C55 43 65 50 71 63 C77 76 76 94 67 105 C61 113 55 116 50 116 C39 116 29 106 27 91 C26 79 30 69 36 60 C37 67 40 71 43 72 C41 58 44 42 50 30 Z"/>' +
-            '<path class="fl-inner" fill="' + core + '" d="M50 64 C54 73 60 79 61 90 C62 102 57 111 50 111 C43 111 38 102 39 90 C40 80 45 73 50 64 Z"/></svg>';
+            '<path class="fl-inner" fill="' + core + '" d="M50 64 C54 73 60 79 61 90 C62 102 57 111 50 111 C43 111 38 102 39 90 C40 80 45 73 50 64 Z"/>' +
+            '<g class="fl-face"><ellipse class="fl-eye" cx="42" cy="88" rx="3.4" ry="4.6" fill="#1f2937"/>' +
+            '<ellipse class="fl-eye" cx="58" cy="88" rx="3.4" ry="4.6" fill="#1f2937"/>' +
+            '<circle cx="43.2" cy="86.4" r="1.2" fill="#fff"/><circle cx="59.2" cy="86.4" r="1.2" fill="#fff"/>' +
+            '<path d="M45 96 Q50 101 55 96" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<ellipse cx="35" cy="95" rx="4.4" ry="2.6" fill="#fb7185" opacity=".65"/>' +
+            '<ellipse cx="65" cy="95" rx="4.4" ry="2.6" fill="#fb7185" opacity=".65"/></g></svg>';
     }
     window.vlcmApplyStreakTier = function () {
         var user = getCurrentUser();
