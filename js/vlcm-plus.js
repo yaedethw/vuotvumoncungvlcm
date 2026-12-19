@@ -679,13 +679,14 @@
         if (!tier) return;
         var old = document.getElementById('vlp-milestone'); if (old) old.remove();
         var sparks = '';
-        for (var i = 0; i < 16; i++) {
-            sparks += '<span class="vlp-spark" style="left:' + (38 + Math.random() * 24) + '%;background:' + tier.color + ';--dx:' + (Math.random() * 90 - 45) + 'px;animation-delay:' + (Math.random() * 1.2) + 's"></span>';
+        for (var i = 0; i < 26; i++) {
+            var angle = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 170;
+            sparks += '<span class="vlp-burst-spark" style="background:' + tier.color + ';--bx:' + Math.round(Math.cos(angle) * dist) + 'px;--by:' + Math.round(Math.sin(angle) * dist - 70) + 'px;animation-delay:' + (0.25 + Math.random() * 0.35) + 's"></span>';
         }
         var el = document.createElement('div');
         el.id = 'vlp-milestone'; el.className = 'vlp-milestone';
         el.innerHTML = sparks + '<div class="vlp-milestone-card">' +
-            '<div class="vlp-milestone-flame" style="color:' + tier.color + ';--flame-glow:' + tier.color + '">' + flameSvg(tier.color, true) + '</div>' +
+            '<div class="vlp-milestone-flame" style="color:' + tier.color + ';--flame-glow:' + tier.color + '"><span class="vlp-milestone-glow"></span>' + flameSvg(tier.color, true) + '</div>' +
             '<div class="vlp-milestone-days">' + days + ' ngày</div>' +
             '<div class="vlp-milestone-text">Chuỗi học tập của bạn đã lên <strong>' + tier.name + '</strong>! Giữ lửa mỗi ngày nhé 🔥</div>' +
             '<button type="button" class="vlp-milestone-btn" onclick="document.getElementById(\'vlp-milestone\').remove()">Tuyệt vời!</button></div>';
