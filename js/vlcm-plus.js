@@ -665,8 +665,9 @@
         var host = document.getElementById('vlcm-study-reminder');
         if (!host) return;
         var studiedToday = activityDaySet().has(localDateStr());
-        var due = typeof dueCount === 'number' ? dueCount : dueWrongAnswers().length;
-        if (!due && studiedToday) { host.innerHTML = ''; return; }
+        // Sổ câu sai chỉ để ở Lịch sử làm bài, không hiện ở khối chuỗi.
+        var due = 0;
+        if (studiedToday) { host.innerHTML = ''; return; }
         var canNotify = 'Notification' in window && Notification.permission === 'default';
         host.innerHTML =
             '<div class="vlp-reminder">' +
@@ -705,9 +706,9 @@
             if (!('Notification' in window) || Notification.permission !== 'granted') return;
             var reminder = lsGet(LS_REMINDER, {});
             if (!force && reminder.lastNotified === localDateStr()) return;
-            var due = dueWrongAnswers().length;
+            var due = 0;
             var studiedToday = activityDaySet().has(localDateStr());
-            if (!due && studiedToday) return;
+            if (studiedToday) return;
             new Notification('VLCM — đến giờ ôn bài rồi!', {
                 body: due
                     ? 'Hôm nay có ' + due + ' câu đến hạn ôn lại trong Sổ câu sai.'
