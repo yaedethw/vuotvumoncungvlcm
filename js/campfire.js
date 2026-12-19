@@ -23,7 +23,7 @@
     }
     var CHAIRS = [];
     (function () {
-        var rows = [68, 77, 86, 94];
+        var rows = [67, 75, 83, 91];
         rows.forEach(function (y, r) {
             for (var i = 0; i < 10; i++) CHAIRS.push({ x: 6 + i * 9.8, y: y });
         });

@@ -304,3 +304,6 @@
 .cf-desk{width:110px}
 .cf-shelf{width:92px;height:170px}
 @media(max-width:760px){.cf-scene{min-height:600px}}
+.cf-ground{height:42%}
+.cf-chairs{z-index:3}
+.cf-person{z-index:10}
