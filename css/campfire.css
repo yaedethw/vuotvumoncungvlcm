@@ -246,3 +246,5 @@
 .cf-chair::after{content:'';position:absolute;left:0;right:0;top:44px;height:20px;border-radius:10px;background:#115e59;box-shadow:0 22px 0 -14px #334155,-18px 22px 0 -16px #334155,18px 22px 0 -16px #334155}
 @keyframes cfHop{0%{margin-top:0}45%{margin-top:-46px}100%{margin-top:0}}
 .cf-person.cf-hop{animation:cfHop .5s ease-out}
+.cf-char-svg.cf-walking{animation:cfWaddle .36s ease-in-out infinite alternate}
+@keyframes cfWaddle{from{rotate:-3.5deg}to{rotate:3.5deg}}

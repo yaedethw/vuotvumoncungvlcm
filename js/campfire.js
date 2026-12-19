@@ -44,34 +44,28 @@
         return safeKey(u.email || myName());
     }
 
-    // Nhân vật đứng kiểu 3D (phối cảnh: càng gần càng to), chân vung khi đi
+    // Nhân vật kiểu Among Us: thân hạt đậu, kính visor, ba lô sau lưng
+    function shade(hex, f) {
+        var n = parseInt(hex.slice(1), 16);
+        var ch = function (sh) { return Math.max(0, Math.min(255, Math.round(((n >> sh) & 255) * f))); };
+        return '#' + [16, 8, 0].map(function (sh) { return ch(sh).toString(16).padStart(2, '0'); }).join('');
+    }
     function character(color, flip, moving, sitting) {
-        if (sitting) {
-            return '<svg viewBox="0 0 80 104" class="cf-char-svg" style="transform:scaleX(' + (flip ? -1 : 1) + ')">' +
-                '<ellipse cx="40" cy="99" rx="20" ry="5" fill="rgba(0,0,0,.4)"/>' +
-                '<path d="M28 66 L24 88 M52 66 L56 88" stroke="#334155" stroke-width="9" stroke-linecap="round"/>' +
-                '<ellipse cx="23" cy="91" rx="7" ry="3.4" fill="#111827"/><ellipse cx="57" cy="91" rx="7" ry="3.4" fill="#111827"/>' +
-                '<path d="M27 40 Q40 32 53 40 L56 68 Q40 74 24 68 Z" fill="' + color + '"/>' +
-                '<path d="M28 45 Q18 55 24 64 M52 45 Q62 55 56 64" stroke="' + color + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
-                '<circle cx="40" cy="24" r="16" fill="#fcd7b0"/>' +
-                '<path d="M24 22 Q26 5 40 6 Q54 5 56 22 Q49 13 40 14 Q31 13 24 22Z" fill="#3f2d20"/>' +
-                '<path d="M31 25 Q34.5 22 38 25 M42 25 Q45.5 22 49 25" stroke="#1f2937" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-                '<path d="M35.5 31 Q40 35 44.5 31" stroke="#b45309" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-                '<circle cx="29" cy="30" r="3.2" fill="#fda4af" opacity=".75"/><circle cx="51" cy="30" r="3.2" fill="#fda4af" opacity=".75"/></svg>';
-        }
-        return '<svg viewBox="0 0 80 104" class="cf-char-svg' + (moving ? ' cf-walking' : '') + '" style="transform:scaleX(' + (flip ? -1 : 1) + ')">' +
-            '<ellipse cx="40" cy="99" rx="20" ry="5" fill="rgba(0,0,0,.4)"/>' +
-            '<g class="cf-leg cf-leg-l"><path d="M36 68 L33 94" stroke="#334155" stroke-width="9" stroke-linecap="round"/><ellipse cx="32" cy="97" rx="7" ry="3.4" fill="#111827"/></g>' +
-            '<g class="cf-leg cf-leg-r"><path d="M45 68 L48 94" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/><ellipse cx="49" cy="97" rx="7" ry="3.4" fill="#111827"/></g>' +
-            '<path d="M27 40 Q40 32 53 40 L56 70 Q40 76 24 70 Z" fill="' + color + '"/>' +
-            '<g class="cf-arm cf-arm-l"><path d="M28 45 Q17 54 20 66" stroke="' + color + '" stroke-width="8" fill="none" stroke-linecap="round"/></g>' +
-            '<g class="cf-arm cf-arm-r"><path d="M52 45 Q63 54 60 66" stroke="' + color + '" stroke-width="8" fill="none" stroke-linecap="round"/></g>' +
-            '<circle cx="40" cy="24" r="16" fill="#fcd7b0"/>' +
-            '<path d="M24 22 Q26 5 40 6 Q54 5 56 22 Q49 13 40 14 Q31 13 24 22Z" fill="#3f2d20"/>' +
-            '<circle cx="34.5" cy="25" r="2" fill="#1f2937"/><circle cx="45.5" cy="25" r="2" fill="#1f2937"/>' +
-            '<circle cx="35.2" cy="24.2" r=".7" fill="#fff"/><circle cx="46.2" cy="24.2" r=".7" fill="#fff"/>' +
-            '<path d="M35.5 31 Q40 35 44.5 31" stroke="#b45309" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-            '<circle cx="29" cy="30" r="3.2" fill="#fda4af" opacity=".75"/><circle cx="51" cy="30" r="3.2" fill="#fda4af" opacity=".75"/>' +
+        var dark = shade(color, 0.68), light = shade(color, 1.22);
+        var legs = sitting
+            ? '<path d="M30 82 L27 97 M52 82 L55 97" stroke="' + dark + '" stroke-width="11" stroke-linecap="round"/>'
+            : '<g class="cf-leg cf-leg-l"><path d="M33 80 L31 97" stroke="' + dark + '" stroke-width="12" stroke-linecap="round"/></g>' +
+              '<g class="cf-leg cf-leg-r"><path d="M50 80 L52 97" stroke="' + color + '" stroke-width="12" stroke-linecap="round"/></g>';
+        return '<svg viewBox="0 0 86 104" class="cf-char-svg' + (moving && !sitting ? ' cf-walking' : '') + '" style="transform:scaleX(' + (flip ? -1 : 1) + ')">' +
+            '<ellipse cx="43" cy="100" rx="22" ry="5" fill="rgba(0,0,0,.42)"/>' +
+            '<rect x="8" y="38" width="17" height="36" rx="8" fill="' + dark + '"/>' + // ba lô
+            legs +
+            '<path d="M24 88 L24 42 Q24 10 44 10 Q66 10 66 40 L66 88 Q55 82 45 88 Q34 82 24 88 Z" fill="' + color + '"/>' + // thân đậu
+            '<path d="M24 88 L24 42 Q24 10 44 10 L44 88 Q34 82 24 88 Z" fill="' + light + '" opacity=".35"/>' +
+            '<path d="M38 30 Q38 20 50 20 L62 20 Q72 20 72 31 Q72 43 60 43 L50 43 Q38 43 38 30 Z" fill="#0f2a3d"/>' + // visor
+            '<path d="M41 29 Q41 23 49 23 L61 23 Q68 23 68 30 Q68 39 59 39 L50 39 Q41 39 41 29 Z" fill="#7dd3fc"/>' +
+            '<ellipse cx="52" cy="28" rx="9" ry="3.6" fill="#e0f2fe" opacity=".9" transform="rotate(-8 52 28)"/>' +
+            (sitting ? '<circle cx="70" cy="58" r="4" fill="#fda4af" opacity=".8"/>' : '') +
             '</svg>';
     }
 
