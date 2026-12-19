@@ -11,7 +11,9 @@
     var state = {
         open: false, me: null, seat: -1, color: COLORS[0],
         presence: {}, messages: [], pollTimer: null, beatTimer: null,
-        lastFireTs: 0, bubbles: {}, lastSendTs: 0
+        lastFireTs: 0, bubbles: {}, lastSendTs: 0,
+        x: 50, y: 78, dir: 1, moving: false, target: null, keys: {},
+        nodes: {}, raf: null, lastBeatSent: 0, lastFrame: 0
     };
 
     function db(path) { return FIREBASE_DB_URL + '/campfire/' + path + '.json'; }
@@ -42,19 +44,21 @@
         return safeKey(u.email || myName());
     }
 
-    // Nhân vật 2D ngồi xếp bằng, màu áo theo người chơi
-    function character(color, flip) {
-        return '<svg viewBox="0 0 80 84" class="cf-char-svg" style="transform:scaleX(' + (flip ? -1 : 1) + ')">' +
-            '<ellipse cx="40" cy="76" rx="26" ry="6" fill="rgba(0,0,0,.35)"/>' +
-            '<path d="M18 72 Q40 58 62 72 L58 78 Q40 70 22 78 Z" fill="#334155"/>' + // chân xếp bằng
-            '<path d="M28 44 Q40 36 52 44 L55 66 Q40 72 25 66 Z" fill="' + color + '"/>' + // áo
-            '<path d="M28 48 Q18 56 22 66" stroke="' + color + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-            '<path d="M52 48 Q62 56 58 66" stroke="' + color + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-            '<circle cx="40" cy="28" r="15" fill="#fcd7b0"/>' + // mặt
-            '<path d="M25 26 Q27 10 40 11 Q53 10 55 26 Q48 18 40 19 Q32 18 25 26Z" fill="#3f2d20"/>' + // tóc
-            '<circle cx="35" cy="29" r="1.8" fill="#1f2937"/><circle cx="45" cy="29" r="1.8" fill="#1f2937"/>' +
-            '<path d="M36 35 Q40 38 44 35" stroke="#b45309" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-            '<circle cx="30" cy="34" r="3" fill="#fda4af" opacity=".7"/><circle cx="50" cy="34" r="3" fill="#fda4af" opacity=".7"/>' +
+    // Nhân vật đứng kiểu 3D (phối cảnh: càng gần càng to), chân vung khi đi
+    function character(color, flip, moving) {
+        return '<svg viewBox="0 0 80 104" class="cf-char-svg' + (moving ? ' cf-walking' : '') + '" style="transform:scaleX(' + (flip ? -1 : 1) + ')">' +
+            '<ellipse cx="40" cy="99" rx="20" ry="5" fill="rgba(0,0,0,.4)"/>' +
+            '<g class="cf-leg cf-leg-l"><path d="M36 68 L33 94" stroke="#334155" stroke-width="9" stroke-linecap="round"/><ellipse cx="32" cy="97" rx="7" ry="3.4" fill="#111827"/></g>' +
+            '<g class="cf-leg cf-leg-r"><path d="M45 68 L48 94" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/><ellipse cx="49" cy="97" rx="7" ry="3.4" fill="#111827"/></g>' +
+            '<path d="M27 40 Q40 32 53 40 L56 70 Q40 76 24 70 Z" fill="' + color + '"/>' +
+            '<g class="cf-arm cf-arm-l"><path d="M28 45 Q17 54 20 66" stroke="' + color + '" stroke-width="8" fill="none" stroke-linecap="round"/></g>' +
+            '<g class="cf-arm cf-arm-r"><path d="M52 45 Q63 54 60 66" stroke="' + color + '" stroke-width="8" fill="none" stroke-linecap="round"/></g>' +
+            '<circle cx="40" cy="24" r="16" fill="#fcd7b0"/>' +
+            '<path d="M24 22 Q26 5 40 6 Q54 5 56 22 Q49 13 40 14 Q31 13 24 22Z" fill="#3f2d20"/>' +
+            '<circle cx="34.5" cy="25" r="2" fill="#1f2937"/><circle cx="45.5" cy="25" r="2" fill="#1f2937"/>' +
+            '<circle cx="35.2" cy="24.2" r=".7" fill="#fff"/><circle cx="46.2" cy="24.2" r=".7" fill="#fff"/>' +
+            '<path d="M35.5 31 Q40 35 44.5 31" stroke="#b45309" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+            '<circle cx="29" cy="30" r="3.2" fill="#fda4af" opacity=".75"/><circle cx="51" cy="30" r="3.2" fill="#fda4af" opacity=".75"/>' +
             '</svg>';
     }
 
@@ -72,27 +76,113 @@
         };
     }
 
+    function personPos(p) {
+        if (typeof p.x === 'number' && typeof p.y === 'number') return { left: p.x, top: p.y };
+        return seatPos(Math.max(0, Math.min(SEATS - 1, p.seat || 0)));
+    }
     function renderScene() {
         var layer = document.getElementById('cf-people');
         if (!layer) return;
         var now = Date.now();
         var people = Object.keys(state.presence)
             .map(function (k) { return Object.assign({ key: k }, state.presence[k]); })
-            .filter(function (p) { return now - (p.ts || 0) < 45000; })
-            .sort(function (a, b) { return (a.seat || 0) - (b.seat || 0); });
+            .filter(function (p) { return now - (p.ts || 0) < 45000; });
         var countEl = document.getElementById('cf-count');
-        if (countEl) countEl.textContent = people.length + ' bạn đang quanh lửa trại';
-        layer.innerHTML = people.map(function (p) {
-            var pos = seatPos(Math.max(0, Math.min(SEATS - 1, p.seat || 0)));
+        if (countEl) countEl.textContent = people.length + ' bạn đang quanh lửa trại · chạm vào mặt đất hoặc dùng phím WASD/mũi tên để di chuyển';
+        var seen = {};
+        people.forEach(function (p) {
+            seen[p.key] = true;
+            var node = state.nodes[p.key];
+            if (!node) {
+                node = document.createElement('div');
+                node.className = 'cf-person' + (p.key === state.me ? ' cf-me' : '');
+                layer.appendChild(node);
+                state.nodes[p.key] = node;
+            }
+            var pos = p.key === state.me ? { left: state.x, top: state.y } : personPos(p);
+            var scale = 0.62 + Math.max(0, Math.min(1, (pos.top - 42) / 52)) * 0.62;
             var bubble = state.bubbles[p.key];
             var showBubble = bubble && now - bubble.ts < 7000;
-            return '<div class="cf-person' + (pos.back ? ' cf-back' : '') + (p.key === state.me ? ' cf-me' : '') +
-                '" style="left:' + pos.left + '%;top:' + pos.top + '%">' +
-                (showBubble ? '<div class="cf-bubble">' + esc(bubble.text) + '</div>' : '') +
-                character(safeColor(p.color), pos.left > 50) +
-                '<div class="cf-name">' + esc(p.name || 'Bạn') + (p.key === state.me ? ' (bạn)' : '') + '</div>' +
-                '</div>';
-        }).join('');
+            var moving = p.key === state.me ? state.moving : !!p.moving;
+            var flip = p.key === state.me ? state.dir < 0 : (p.dir || 1) < 0;
+            var html = (showBubble ? '<div class="cf-bubble">' + esc(bubble.text) + '</div>' : '') +
+                character(safeColor(p.color), flip, moving) +
+                '<div class="cf-name">' + esc(p.name || 'Bạn') + (p.key === state.me ? ' (bạn)' : '') + '</div>';
+            if (node._html !== html) { node.innerHTML = html; node._html = html; }
+            node.style.left = pos.left + '%';
+            node.style.top = pos.top + '%';
+            node.style.zIndex = String(4 + Math.round(pos.top));
+            node.style.transform = 'translate(-50%,-92%) scale(' + scale.toFixed(3) + ')';
+            node.style.filter = 'brightness(' + (0.82 + scale * 0.18).toFixed(3) + ')';
+        });
+        Object.keys(state.nodes).forEach(function (k) {
+            if (!seen[k]) { state.nodes[k].remove(); delete state.nodes[k]; }
+        });
+    }
+
+    function clampPos() {
+        state.x = Math.max(6, Math.min(94, state.x));
+        state.y = Math.max(44, Math.min(94, state.y));
+        // Không đi xuyên qua đống lửa ở giữa
+        var dx = state.x - 50, dy = (state.y - 62) * 1.7;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 13 && d > 0.01) { state.x = 50 + dx / d * 13; state.y = 62 + dy / d * 13 / 1.7; }
+    }
+    function moveLoop(ts) {
+        if (!state.open) return;
+        var dt = Math.min(50, ts - (state.lastFrame || ts)) / 1000;
+        state.lastFrame = ts;
+        var vx = 0, vy = 0;
+        if (state.keys.left) vx -= 1;
+        if (state.keys.right) vx += 1;
+        if (state.keys.up) vy -= 1;
+        if (state.keys.down) vy += 1;
+        if (vx || vy) state.target = null;
+        else if (state.target) {
+            var tx = state.target.x - state.x, ty = state.target.y - state.y;
+            if (Math.sqrt(tx * tx + ty * ty) < 1.2) state.target = null;
+            else { vx = tx; vy = ty * 1.6; }
+        }
+        var wasMoving = state.moving;
+        state.moving = !!(vx || vy);
+        if (state.moving) {
+            var len = Math.sqrt(vx * vx + vy * vy) || 1;
+            state.x += vx / len * 17 * dt;
+            state.y += vy / len * 11 * dt;
+            if (vx) state.dir = vx > 0 ? 1 : -1;
+            clampPos();
+            ensureSelfPresent();
+            if (Date.now() - state.lastBeatSent > 700) { state.lastBeatSent = Date.now(); heartbeat(); }
+        } else if (wasMoving) { ensureSelfPresent(); heartbeat(); }
+        renderScene();
+        state.raf = requestAnimationFrame(moveLoop);
+    }
+    function bindMovement() {
+        var scene = document.querySelector('.cf-scene');
+        if (scene && !scene._cfMoveBound) {
+            scene._cfMoveBound = true;
+            scene.style.cursor = 'pointer';
+            scene.addEventListener('pointerdown', function (e) {
+                if (!state.open) return;
+                var r = scene.getBoundingClientRect();
+                state.target = {
+                    x: Math.max(6, Math.min(94, (e.clientX - r.left) / r.width * 100)),
+                    y: Math.max(44, Math.min(94, (e.clientY - r.top) / r.height * 100))
+                };
+            });
+        }
+        if (!window._cfKeysBound) {
+            window._cfKeysBound = true;
+            var map = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right',
+                        ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down' };
+            document.addEventListener('keydown', function (e) {
+                if (!state.open || !map[e.key]) return;
+                var tag = (document.activeElement && document.activeElement.tagName) || '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+                state.keys[map[e.key]] = true; e.preventDefault();
+            });
+            document.addEventListener('keyup', function (e) { if (map[e.key]) state.keys[map[e.key]] = false; });
+        }
     }
 
     function renderChat() {
@@ -180,7 +270,7 @@
         try {
             await fetch(db('presence/' + encodeURIComponent(state.me)), {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: myName(), color: state.color, seat: state.seat, ts: Date.now() })
+                body: JSON.stringify({ name: myName(), color: state.color, seat: state.seat, x: Math.round(state.x * 10) / 10, y: Math.round(state.y * 10) / 10, dir: state.dir, moving: state.moving, ts: Date.now() })
             });
         } catch (e) {}
     }
@@ -201,7 +291,8 @@
         if (!state.me) return;
         state.presence[state.me] = {
             name: myName(), color: state.color,
-            seat: state.seat >= 0 ? state.seat : 0, ts: Date.now()
+            seat: state.seat >= 0 ? state.seat : 0,
+            x: state.x, y: state.y, dir: state.dir, moving: state.moving, ts: Date.now()
         };
     }
 
@@ -224,13 +315,18 @@
         } catch (e) { state.presence = {}; }
         var mine = state.presence[state.me];
         state.seat = mine && typeof mine.seat === 'number' ? mine.seat : pickSeat(state.presence);
+        if (mine && typeof mine.x === 'number') { state.x = mine.x; state.y = mine.y; }
+        else { var sp = seatPos(state.seat); state.x = sp.left; state.y = Math.max(52, sp.top + 14); }
+        bindMovement();
+        cancelAnimationFrame(state.raf); state.lastFrame = 0;
+        state.raf = requestAnimationFrame(moveLoop);
         ensureSelfPresent();
         renderScene();
         await heartbeat();
         await poll();
         renderChat();
         clearInterval(state.pollTimer); clearInterval(state.beatTimer);
-        state.pollTimer = setInterval(poll, 4000);
+        state.pollTimer = setInterval(poll, 2500);
         state.beatTimer = setInterval(heartbeat, 15000);
         var input = document.getElementById('cf-input');
         if (input) setTimeout(function () { input.focus(); }, 350);
@@ -239,6 +335,7 @@
     window.closeCampfire = function () {
         if (!state.open) return;
         state.open = false;
+        cancelAnimationFrame(state.raf);
         clearInterval(state.pollTimer); clearInterval(state.beatTimer);
         if (state.me) {
             fetch(db('presence/' + encodeURIComponent(state.me)), { method: 'DELETE' }).catch(function () {});

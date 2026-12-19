@@ -135,3 +135,14 @@
 
 .cf-msg-del { background: none; border: none; color: #64748b; cursor: pointer; font-size: 11px; padding: 0 2px; }
 .cf-msg-del:hover { color: #f87171; }
+
+/* Nhân vật 3D di chuyển */
+.cf-person { width:96px; margin:0; animation:none; transition:left .55s linear, top .55s linear; will-change:left,top,transform; }
+.cf-person.cf-me { transition:none; }
+.cf-char-svg .cf-leg, .cf-char-svg .cf-arm { transform-origin:40px 68px; }
+.cf-char-svg.cf-walking .cf-leg-l { animation:cfWalk .42s ease-in-out infinite alternate; }
+.cf-char-svg.cf-walking .cf-leg-r { animation:cfWalk .42s ease-in-out infinite alternate-reverse; }
+.cf-char-svg.cf-walking .cf-arm-l { animation:cfWalk .42s ease-in-out infinite alternate-reverse; }
+.cf-char-svg.cf-walking .cf-arm-r { animation:cfWalk .42s ease-in-out infinite alternate; }
+@keyframes cfWalk { from{transform:rotate(-13deg)} to{transform:rotate(13deg)} }
+.cf-scene { perspective:700px; }
