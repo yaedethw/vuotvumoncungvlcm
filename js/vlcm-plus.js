@@ -599,14 +599,29 @@
         for (var i = 0; i < STREAK_TIERS.length; i++) if (days >= STREAK_TIERS[i].days) return STREAK_TIERS[i];
         return { days: 0, color: '#9ca3af', name: '' };
     };
-    function flameSvg(color) {
+    function mixHex(hex, target, ratio) {
+        var n = parseInt(hex.slice(1), 16), m = parseInt(target.slice(1), 16);
+        var ch = function (shift) {
+            var a = (n >> shift) & 255, b = (m >> shift) & 255;
+            return Math.round(a + (b - a) * ratio);
+        };
+        return '#' + [16, 8, 0].map(function (shift) { return ch(shift).toString(16).padStart(2, '0'); }).join('');
+    }
+    function flameSvg(color, big) {
+        var light = mixHex(color, '#ffffff', .3);
+        var dark = mixHex(color, '#000000', .28);
+        var core = mixHex(color, '#ffffff', .82);
+        var sparks = big
+            ? '<circle cx="14" cy="46" r="2.6" fill="' + light + '"/><circle cx="88" cy="38" r="2.2" fill="' + light + '"/>' +
+              '<circle cx="82" cy="72" r="1.8" fill="' + core + '"/><circle cx="18" cy="82" r="1.8" fill="' + core + '"/>'
+            : '';
         return '<svg class="vlp-flame-svg" viewBox="0 0 100 124" aria-hidden="true">' +
-            '<defs><radialGradient id="vlpFlameGrad" cx="50%" cy="78%" r="65%">' +
-            '<stop offset="0%" stop-color="#fff7cc"/><stop offset="28%" stop-color="' + color + '" stop-opacity=".95"/>' +
-            '<stop offset="68%" stop-color="' + color + '"/><stop offset="100%" stop-color="' + color + '" stop-opacity=".25"/></radialGradient></defs>' +
-            '<path class="fl-outer" fill="url(#vlpFlameGrad)" d="M50 2 C58 22 84 38 88 68 C91 96 74 118 50 118 C26 118 9 96 12 68 C14 50 24 40 30 28 C32 38 37 44 41 46 C38 30 42 14 50 2 Z"/>' +
-            '<path class="fl-mid" fill="' + color + '" opacity=".72" d="M50 34 C56 48 72 58 74 78 C76 98 65 112 50 112 C35 112 24 98 26 78 C27 64 35 56 39 47 C41 54 44 58 47 59 C45 49 46 41 50 34 Z"/>' +
-            '<path class="fl-inner" fill="#fff3b0" opacity=".95" d="M50 66 C55 75 62 81 62 93 C62 105 57 112 50 112 C43 112 38 105 38 93 C38 82 45 76 50 66 Z"/></svg>';
+            '<defs><linearGradient id="vlpFlameGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="' + light + '"/><stop offset="55%" stop-color="' + color + '"/>' +
+            '<stop offset="100%" stop-color="' + dark + '"/></linearGradient></defs>' + sparks +
+            '<path class="fl-outer" fill="url(#vlpFlameGrad)" d="M50 0 C56 16 66 24 74 38 C86 54 92 70 88 90 C84 110 68 122 50 122 C32 122 16 110 12 90 C9 74 15 60 24 48 C25 58 29 64 34 66 C31 50 33 36 40 26 C41 36 44 42 47 44 C45 28 46 12 50 0 Z"/>' +
+            '<path class="fl-mid" fill="' + light + '" opacity=".85" d="M50 30 C55 43 65 50 71 63 C77 76 76 94 67 105 C61 113 55 116 50 116 C39 116 29 106 27 91 C26 79 30 69 36 60 C37 67 40 71 43 72 C41 58 44 42 50 30 Z"/>' +
+            '<path class="fl-inner" fill="' + core + '" d="M50 64 C54 73 60 79 61 90 C62 102 57 111 50 111 C43 111 38 102 39 90 C40 80 45 73 50 64 Z"/></svg>';
     }
     window.vlcmApplyStreakTier = function () {
         var user = getCurrentUser();
@@ -670,7 +685,7 @@
         var el = document.createElement('div');
         el.id = 'vlp-milestone'; el.className = 'vlp-milestone';
         el.innerHTML = sparks + '<div class="vlp-milestone-card">' +
-            '<div class="vlp-milestone-flame" style="color:' + tier.color + ';--flame-glow:' + tier.color + '">' + flameSvg(tier.color) + '</div>' +
+            '<div class="vlp-milestone-flame" style="color:' + tier.color + ';--flame-glow:' + tier.color + '">' + flameSvg(tier.color, true) + '</div>' +
             '<div class="vlp-milestone-days">' + days + ' ngày</div>' +
             '<div class="vlp-milestone-text">Chuỗi học tập của bạn đã lên <strong>' + tier.name + '</strong>! Giữ lửa mỗi ngày nhé 🔥</div>' +
             '<button type="button" class="vlp-milestone-btn" onclick="document.getElementById(\'vlp-milestone\').remove()">Tuyệt vời!</button></div>';
