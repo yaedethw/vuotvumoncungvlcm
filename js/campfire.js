@@ -241,7 +241,16 @@
             state.y += vy / len * 11 * dt;
             if (vx) state.dir = vx > 0 ? 1 : -1;
             clampPos();
+            // Vừa nhảy ra khỏi ghế (Space): không ngồi lại ngay vào chính
+            // chiếc ghế đó, nhất là dãy ghế trước cùng (y=93) nhảy xuống bị
+            // chặn ở mép sàn y=95 vẫn nằm trong vùng ngồi. Chỉ ngồi lại khi
+            // đã đi ra khỏi vùng ghế rồi quay vào.
+            if (state.noSitChair &&
+                (Math.abs(state.x - state.noSitChair.x) >= 2 || Math.abs(state.y - state.noSitChair.y) >= 2.6)) {
+                state.noSitChair = null;
+            }
             for (var ci = 0; ci < CHAIRS.length; ci++) {
+                if (state.noSitChair && CHAIRS[ci] === state.noSitChair) continue;
                 if (Math.abs(state.x - CHAIRS[ci].x) < 2 && Math.abs(state.y - CHAIRS[ci].y) < 2.6) {
                     state.x = CHAIRS[ci].x; state.y = CHAIRS[ci].y; state.sitting = true; state.moving = false; state.target = null;
                     if (typeof showToast === 'function') showToast('Bạn đã ngồi xuống ghế 🪑 Ấn Space để nhảy ra nhé!');
@@ -263,15 +272,9 @@
                 if (!state.open) return;
                 var r = scene.getBoundingClientRect();
                 var tx = Math.max(6, Math.min(94, (e.clientX - r.left) / r.width * 100));
-                var ty = Math.max(44, Math.min(94, (e.clientY - r.top) / r.height * 100));
-                // Bấm vào giữa đống lửa: đích bị đẩy ra mép lửa, tránh nhân vật
-                // đi mãi không tới nơi (vùng cấm quanh lửa trong clampPos)
-                var fdx = tx - 50, fdy = (ty - 62) * 1.7;
-                var fd = Math.sqrt(fdx * fdx + fdy * fdy);
-                if (fd < 14) {
-                    if (fd < 0.01) { fdx = 0; fdy = 1; fd = 1; }
-                    tx = 50 + fdx / fd * 14; ty = 62 + fdy / fd * 14 / 1.7;
-                }
+                // Bấm vào tường/bảng: đích dừng ở chân tường (mép sàn y=66),
+                // nếu để đích trên tường nhân vật sẽ đi mãi không tới nơi.
+                var ty = Math.max(66, Math.min(94, (e.clientY - r.top) / r.height * 100));
                 state.target = { x: tx, y: ty };
                 var inp = document.getElementById('cf-input');
                 if (inp && document.activeElement === inp) inp.blur();
@@ -286,7 +289,12 @@
                 var tag0 = (document.activeElement && document.activeElement.tagName) || '';
                 if ((e.key === ' ' || e.code === 'Space') && state.sitting && tag0 !== 'INPUT' && tag0 !== 'TEXTAREA') {
                     e.preventDefault();
-                    state.sitting = false; state.y = Math.min(95, state.y + 13);
+                    state.sitting = false;
+                    state.noSitChair = null;
+                    for (var hi = 0; hi < CHAIRS.length; hi++) {
+                        if (Math.abs(state.x - CHAIRS[hi].x) < 2 && Math.abs(state.y - CHAIRS[hi].y) < 2.6) { state.noSitChair = CHAIRS[hi]; break; }
+                    }
+                    state.y = Math.min(95, state.y + 13);
                     ensureSelfPresent(); heartbeat(); renderScene();
                     var myNode = state.nodes[state.me];
                     if (myNode) { myNode.classList.remove('cf-hop'); void myNode.offsetWidth; myNode.classList.add('cf-hop'); }
@@ -434,7 +442,8 @@
         var mine = state.presence[state.me];
         state.seat = mine && typeof mine.seat === 'number' ? mine.seat : pickSeat(state.presence);
         if (mine && typeof mine.x === 'number') { state.x = mine.x; state.y = mine.y; }
-        else { var sp = seatPos(state.seat); state.x = sp.left; state.y = Math.max(52, sp.top + 14); }
+        else { var sp = seatPos(state.seat); state.x = sp.left; state.y = sp.top + 14; }
+        clampPos(); // luôn đứng trên sàn lớp học, không đứng trên tường/bảng
         bindMovement();
         cancelAnimationFrame(state.raf); state.lastFrame = 0;
         state.raf = requestAnimationFrame(moveLoop);
@@ -509,6 +518,7 @@
         state.room = code; state.roomName = name; state.messages = []; state.bubbles = {};
         Object.keys(state.nodes).forEach(function (k) { state.nodes[k].remove(); });
         state.nodes = {}; state.display = {}; state.sitting = false;
+        state.target = null; state.keys = {}; state.moving = false; state.noSitChair = null;
         var gameWrap = document.getElementById('cf-game-wrap');
         if (gameWrap) gameWrap.style.display = code === 'chung' ? 'none' : '';
         var roomBar = document.getElementById('cf-room-bar');
@@ -524,11 +534,21 @@
         var password = ((document.getElementById('cf-room-password') || {}).value || '').trim();
         var code = roomCode();
         try {
-            await fetch(FIREBASE_DB_URL + '/campfireRooms/' + code + '/meta.json', {
+            var res = await fetch(FIREBASE_DB_URL + '/campfireRooms/' + code + '/meta.json', {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name: name, host: myName(), password: password, createdAt: Date.now() })
             });
-        } catch (e) {}
+            var saved = await res.json().catch(function () { return null; });
+            if (!res.ok || (saved && saved.error)) {
+                // Firebase Rules chưa có nhánh campfireRooms thì tạo phòng bị
+                // chặn: báo rõ thay vì vào một phòng "ma" không ai thấy nhau.
+                if (typeof showToast === 'function') showToast('Chưa tạo được phòng: Firebase đang chặn nhánh phòng riêng (cần cập nhật Rules).', 'error');
+                return;
+            }
+        } catch (e) {
+            if (typeof showToast === 'function') showToast('Chưa tạo được phòng, bạn kiểm tra mạng rồi thử lại nhé.', 'error');
+            return;
+        }
         await switchRoom(code, name);
         if (typeof showToast === 'function') showToast('Đã tạo phòng "' + name + '" · Mã: ' + code);
         window.campfireListRooms();
@@ -566,16 +586,23 @@
             var data = await res.json();
             var codes = data && !data.error ? Object.keys(data) : [];
             if (!codes.length) { box.innerHTML = '<p class="cf-room-empty">Chưa có phòng nào. Bạn tạo phòng đầu tiên nhé!</p>'; return; }
-            var metas = await Promise.all(codes.slice(-30).map(async function (code) {
+            var metas = await Promise.all(codes.slice(-100).map(async function (code) {
                 try {
                     var r = await fetch(FIREBASE_DB_URL + '/campfireRooms/' + code + '/meta.json', { cache: 'no-store' });
                     var m = await r.json();
-                    var rp = await fetch(FIREBASE_DB_URL + '/campfireRooms/' + code + '/presence.json?shallow=true', { cache: 'no-store' });
+                    if (!m || m.error || m.password) return null; // danh sách chỉ hiện phòng công khai
+                    var rp = await fetch(FIREBASE_DB_URL + '/campfireRooms/' + code + '/presence.json', { cache: 'no-store' });
                     var pres = await rp.json();
-                    return { code: code, meta: m || {}, count: pres && !pres.error ? Object.keys(pres).length : 0 };
+                    var nowTs = Date.now();
+                    var count = pres && !pres.error
+                        ? Object.keys(pres).filter(function (k) { return nowTs - ((pres[k] || {}).ts || 0) < 45000; }).length
+                        : 0;
+                    return { code: code, meta: m, count: count };
                 } catch (e) { return null; }
             }));
-            metas = metas.filter(Boolean).sort(function (a, b) { return (b.meta.createdAt || 0) - (a.meta.createdAt || 0); });
+            metas = metas.filter(Boolean)
+                .sort(function (a, b) { return (b.meta.createdAt || 0) - (a.meta.createdAt || 0); })
+                .slice(0, 30);
             box.innerHTML = metas.map(function (r) {
                 return '<div class="cf-room-item"><div><strong>' + esc(r.meta.name || r.code) + '</strong>' +
                     '<small>' + (r.meta.password ? '🔒 Có mật khẩu' : '🌐 Công khai') + ' · ' + r.count + ' người · Mã ' + r.code + '</small></div>' +
