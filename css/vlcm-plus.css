@@ -426,3 +426,5 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
 .vlp-milestone-glow { position:absolute; inset:-55px; border-radius:999px; background:radial-gradient(circle,var(--flame-glow) 0%,transparent 62%); animation:vlp-glow-burst 1.4s ease-out both; pointer-events:none; }
 .vlp-burst-spark { position:absolute; left:50%; bottom:42%; width:8px; height:8px; border-radius:999px; animation:vlp-spark-burst 1.5s cubic-bezier(.1,.7,.3,1) both; }
 .vlp-milestone-days,.vlp-milestone-text,.vlp-milestone-btn { animation:vlp-flame-rise .6s .55s cubic-bezier(.2,1.3,.4,1) both; }
+.vlp-milestone-card { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.vlp-milestone-flame { display:flex; align-items:center; justify-content:center; margin:0 auto; }
