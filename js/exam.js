@@ -2598,7 +2598,7 @@ function openSubmitModal() {
                 const nowLocal = new Date();
                 const pad2 = (n) => String(n).padStart(2, '0');
                 const todayStr = `${nowLocal.getFullYear()}-${pad2(nowLocal.getMonth() + 1)}-${pad2(nowLocal.getDate())}`;
-                if (!window.__vlcmHomeworkMode && currentUser.lastExamDate !== todayStr) {
+                if (currentUser.lastExamDate !== todayStr) {
                     const yesterday = new Date(nowLocal.getFullYear(), nowLocal.getMonth(), nowLocal.getDate() - 1);
                     const yesterdayStr = `${yesterday.getFullYear()}-${pad2(yesterday.getMonth() + 1)}-${pad2(yesterday.getDate())}`;
                     currentUser.streak = currentUser.lastExamDate === yesterdayStr
@@ -2607,6 +2607,20 @@ function openSubmitModal() {
                     currentUser.lastExamDate = todayStr;
                     showToast(`🔥 Tuyệt vời! Bạn đã đạt chuỗi ${currentUser.streak} ngày!`);
                     renderStreakUI();
+                    // Lưu chuỗi lên máy + Firebase ngay, không thì đăng nhập
+                    // lại bị bản cloud cũ (0/1 ngày) ghi đè mất chuỗi thật.
+                    try {
+                        let users = JSON.parse(localStorage.getItem('yaecute_users') || '{}') || {};
+                        users[currentSessionEmail] = Object.assign({}, users[currentSessionEmail] || {}, currentUser);
+                        localStorage.setItem('yaecute_users', JSON.stringify(users));
+                    } catch (e) {}
+                    try {
+                        const key = typeof vlcmSafeKey === 'function' ? vlcmSafeKey(currentSessionEmail) : currentSessionEmail.replace(/[.#$\[\]]/g, '_');
+                        fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
+                            method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ streak: currentUser.streak, lastExamDate: currentUser.lastExamDate })
+                        }).catch(() => {});
+                    } catch (e) {}
                     }
 
                 // --- LƯU LỊCH SỬ LÀM BÀI ---

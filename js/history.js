@@ -178,7 +178,7 @@
                 const res = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ examHistory: merged })
+                    body: JSON.stringify({ examHistory: merged, streak: currentUser.streak || 0, lastExamDate: currentUser.lastExamDate || null })
                 });
                 return res.ok;
             } catch (e) {

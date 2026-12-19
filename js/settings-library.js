@@ -169,6 +169,25 @@
                     streakWasReset = true;
                 }
             }
+            // Dựng lại chuỗi từ lịch sử làm bài thật: bản cloud cũ có thể
+            // thiếu streak/lastExamDate làm chuỗi cứ quay về 0-1 ngày.
+            {
+                const pad2 = (n) => String(n).padStart(2, '0');
+                const fmt = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+                const days = new Set();
+                if (currentUser.lastExamDate) days.add(String(currentUser.lastExamDate));
+                (Array.isArray(currentUser.examHistory) ? currentUser.examHistory : []).forEach((entry) => {
+                    const ts = Number(entry && entry.id);
+                    if (ts > 0) days.add(fmt(new Date(ts)));
+                });
+                let cursor = new Date(today);
+                if (!days.has(fmt(cursor))) cursor.setDate(cursor.getDate() - 1);
+                let computed = 0;
+                while (days.has(fmt(cursor))) { computed++; cursor.setDate(cursor.getDate() - 1); }
+                if (computed > (currentUser.streak || 0)) currentUser.streak = computed;
+                const latest = Array.from(days).sort().pop();
+                if (latest && (!currentUser.lastExamDate || latest > currentUser.lastExamDate)) currentUser.lastExamDate = latest;
+            }
 
             let users = JSON.parse(localStorage.getItem('yaecute_users'));
             users[currentSessionEmail] = vlcmMergeLocalSecrets(users[currentSessionEmail], currentUser);
