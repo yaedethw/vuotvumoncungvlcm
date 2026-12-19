@@ -607,7 +607,7 @@
         };
         return '#' + [16, 8, 0].map(function (shift) { return ch(shift).toString(16).padStart(2, '0'); }).join('');
     }
-    function flameSvg(color, big) {
+    function flameSvg(color, big, days) {
         var light = mixHex(color, '#ffffff', .3);
         var dark = mixHex(color, '#000000', .28);
         var core = mixHex(color, '#ffffff', .82);
@@ -615,6 +615,33 @@
             ? '<circle cx="14" cy="46" r="2.6" fill="' + light + '"/><circle cx="88" cy="38" r="2.2" fill="' + light + '"/>' +
               '<circle cx="82" cy="72" r="1.8" fill="' + core + '"/><circle cx="18" cy="82" r="1.8" fill="' + core + '"/>'
             : '';
+        var face = '';
+        var blush = '<ellipse cx="35" cy="95" rx="4.4" ry="2.6" fill="#fb7185" opacity=".65"/><ellipse cx="65" cy="95" rx="4.4" ry="2.6" fill="#fb7185" opacity=".65"/>';
+        if (days >= 100) { // mắt ngôi sao
+            var star = function (cx) { return '<path d="M' + cx + ' 81 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7 Z" fill="#f59e0b" stroke="#92400e" stroke-width="1"/>'; };
+            face = star(42) + star(58) + '<path d="M44 97 Q50 104 56 97 Q50 100 44 97" fill="#7f1d1d"/>' + blush;
+        } else if (days >= 60) { // khóc hạnh phúc
+            face = '<path d="M37 90 Q42 84 47 90" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>' +
+                '<path d="M53 90 Q58 84 63 90" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>' +
+                '<path d="M35 92 q-3 7 0 10 q3 -3 0 -10" fill="#38bdf8"/><path d="M65 92 q3 7 0 10 q-3 -3 0 -10" fill="#38bdf8"/>' +
+                '<path d="M44 97 Q50 104 56 97 Q50 100 44 97" fill="#7f1d1d"/>' + blush;
+        } else if (days >= 30) { // ngầu kính râm
+            face = '<path d="M31 84 h38 l-3 11 a5 5 0 0 1 -5 4 h-4 a5 5 0 0 1 -5 -4 l-1 -3 h-2 l-1 3 a5 5 0 0 1 -5 4 h-4 a5 5 0 0 1 -5 -4 Z" fill="#111827"/>' +
+                '<path d="M36 87 l6 0 M54 87 l6 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>' +
+                '<path d="M45 102 Q50 105 55 102" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round"/>';
+        } else if (days >= 14) { // mắt trái tim
+            var heart = function (cx) { return '<path d="M' + cx + ' 93 C' + (cx - 7) + ' 86 ' + (cx - 3) + ' 80 ' + cx + ' 85 C' + (cx + 3) + ' 80 ' + (cx + 7) + ' 86 ' + cx + ' 93 Z" fill="#e11d48"/>'; };
+            face = heart(42) + heart(58) + '<path d="M45 97 Q50 102 55 97" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round"/>' + blush;
+        } else if (days >= 7) { // tức giận quyết tâm
+            face = '<path d="M36 82 L47 87 M64 82 L53 87" stroke="#1f2937" stroke-width="3.2" stroke-linecap="round"/>' +
+                '<ellipse class="fl-eye" cx="42" cy="91" rx="3.2" ry="4.2" fill="#1f2937"/><ellipse class="fl-eye" cx="58" cy="91" rx="3.2" ry="4.2" fill="#1f2937"/>' +
+                '<path d="M44 102 Q50 98 56 102" fill="none" stroke="#1f2937" stroke-width="2.8" stroke-linecap="round"/>' +
+                '<path d="M70 74 l4 -4 M74 78 l5 -1" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>';
+        } else { // đáng yêu mặc định
+            face = '<ellipse class="fl-eye" cx="42" cy="88" rx="3.4" ry="4.6" fill="#1f2937"/><ellipse class="fl-eye" cx="58" cy="88" rx="3.4" ry="4.6" fill="#1f2937"/>' +
+                '<circle cx="43.2" cy="86.4" r="1.2" fill="#fff"/><circle cx="59.2" cy="86.4" r="1.2" fill="#fff"/>' +
+                '<path d="M45 96 Q50 101 55 96" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round"/>' + blush;
+        }
         return '<svg class="vlp-flame-svg" viewBox="0 0 100 124" aria-hidden="true">' +
             '<defs><linearGradient id="vlpFlameGrad" x1="0" y1="0" x2="0" y2="1">' +
             '<stop offset="0%" stop-color="' + light + '"/><stop offset="55%" stop-color="' + color + '"/>' +
@@ -622,12 +649,7 @@
             '<path class="fl-outer" fill="url(#vlpFlameGrad)" d="M50 0 C56 16 66 24 74 38 C86 54 92 70 88 90 C84 110 68 122 50 122 C32 122 16 110 12 90 C9 74 15 60 24 48 C25 58 29 64 34 66 C31 50 33 36 40 26 C41 36 44 42 47 44 C45 28 46 12 50 0 Z"/>' +
             '<path class="fl-mid" fill="' + light + '" opacity=".85" d="M50 30 C55 43 65 50 71 63 C77 76 76 94 67 105 C61 113 55 116 50 116 C39 116 29 106 27 91 C26 79 30 69 36 60 C37 67 40 71 43 72 C41 58 44 42 50 30 Z"/>' +
             '<path class="fl-inner" fill="' + core + '" d="M50 64 C54 73 60 79 61 90 C62 102 57 111 50 111 C43 111 38 102 39 90 C40 80 45 73 50 64 Z"/>' +
-            '<g class="fl-face"><ellipse class="fl-eye" cx="42" cy="88" rx="3.4" ry="4.6" fill="#1f2937"/>' +
-            '<ellipse class="fl-eye" cx="58" cy="88" rx="3.4" ry="4.6" fill="#1f2937"/>' +
-            '<circle cx="43.2" cy="86.4" r="1.2" fill="#fff"/><circle cx="59.2" cy="86.4" r="1.2" fill="#fff"/>' +
-            '<path d="M45 96 Q50 101 55 96" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round"/>' +
-            '<ellipse cx="35" cy="95" rx="4.4" ry="2.6" fill="#fb7185" opacity=".65"/>' +
-            '<ellipse cx="65" cy="95" rx="4.4" ry="2.6" fill="#fb7185" opacity=".65"/></g></svg>';
+            '<g class="fl-face">' + face + '</g></svg>';
     }
     window.vlcmApplyStreakTier = function () {
         var user = getCurrentUser();
@@ -636,7 +658,7 @@
         var icon = document.getElementById('streak-icon');
         if (icon) {
             icon.style.color = tier.color;
-            icon.innerHTML = days > 0 ? flameSvg(tier.color) : '<i class="fa-solid fa-fire-flame-curved"></i>';
+            icon.innerHTML = days > 0 ? flameSvg(tier.color, false, days) : '<i class="fa-solid fa-fire-flame-curved"></i>';
             icon.title = tier.name ? tier.name + ' · chuỗi ' + days + ' ngày' : '';
         }
         var teacherBox = document.getElementById('vlcm-streak-teacher');
@@ -697,7 +719,7 @@
             embers += '<span class="vlp-ember" style="width:' + size + 'px;height:' + size + 'px;background:' + tier.color + ';box-shadow:0 0 10px ' + tier.color + ';--ex:' + Math.round(Math.random() * 180 - 90) + 'px;animation-delay:' + (Math.random() * 2.2) + 's;animation-duration:' + (1.7 + Math.random() * 1.4) + 's"></span>';
         }
         el.innerHTML = sparks + embers + '<div class="vlp-milestone-card">' +
-            '<div class="vlp-milestone-flame" style="color:' + tier.color + ';--flame-glow:' + tier.color + '"><span class="vlp-milestone-glow"></span>' + flameSvg(tier.color, true) + '</div>' +
+            '<div class="vlp-milestone-flame" style="color:' + tier.color + ';--flame-glow:' + tier.color + '"><span class="vlp-milestone-glow"></span>' + flameSvg(tier.color, true, days) + '</div>' +
             '<div class="vlp-milestone-days">' + days + ' ngày</div>' +
             '<div class="vlp-milestone-text">Chuỗi học tập của bạn đã lên <strong>' + tier.name + '</strong>! Giữ lửa mỗi ngày nhé 🔥</div>' +
             '<button type="button" class="vlp-milestone-btn" onclick="document.getElementById(\'vlp-milestone\').remove()">Tuyệt vời!</button></div>';
