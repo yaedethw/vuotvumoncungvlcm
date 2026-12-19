@@ -125,6 +125,8 @@
                 state.nodes[p.key] = node;
             }
             var targetPos = p.key === state.me ? { left: state.x, top: state.y } : personPos(p);
+            var isSitting = p.key === state.me ? state.sitting : !!p.sitting;
+            if (isSitting) targetPos = { left: targetPos.left, top: targetPos.top - 4.5 };
             var pos;
             if (p.key === state.me) { pos = targetPos; state.display[p.key] = pos; }
             else {
