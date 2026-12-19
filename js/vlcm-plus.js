@@ -679,15 +679,15 @@
         if (!tier) return;
         var old = document.getElementById('vlp-milestone'); if (old) old.remove();
         var sparks = '';
-        for (var i = 0; i < 26; i++) {
-            var angle = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 170;
-            sparks += '<span class="vlp-burst-spark" style="background:' + tier.color + ';--bx:' + Math.round(Math.cos(angle) * dist) + 'px;--by:' + Math.round(Math.sin(angle) * dist - 70) + 'px;animation-delay:' + (0.25 + Math.random() * 0.35) + 's"></span>';
+        for (var i = 0; i < 44; i++) {
+            var angle = Math.random() * Math.PI * 2, dist = 150 + Math.random() * 260;
+            sparks += '<span class="vlp-burst-spark" style="color:' + tier.color + ';background:' + tier.color + ';--bx:' + Math.round(Math.cos(angle) * dist) + 'px;--by:' + Math.round(Math.sin(angle) * dist - 70) + 'px;animation-delay:' + (0.25 + Math.random() * 0.35) + 's"></span>';
         }
         var el = document.createElement('div');
         el.id = 'vlp-milestone'; el.className = 'vlp-milestone';
         var embers = '';
-        for (var j = 0; j < 22; j++) {
-            var size = 3 + Math.random() * 6;
+        for (var j = 0; j < 34; j++) {
+            var size = 4 + Math.random() * 8;
             embers += '<span class="vlp-ember" style="width:' + size + 'px;height:' + size + 'px;background:' + tier.color + ';box-shadow:0 0 10px ' + tier.color + ';--ex:' + Math.round(Math.random() * 180 - 90) + 'px;animation-delay:' + (Math.random() * 2.2) + 's;animation-duration:' + (1.7 + Math.random() * 1.4) + 's"></span>';
         }
         el.innerHTML = sparks + embers + '<div class="vlp-milestone-card">' +
