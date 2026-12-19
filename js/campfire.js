@@ -12,7 +12,7 @@
         open: false, me: null, seat: -1, color: COLORS[0],
         presence: {}, messages: [], pollTimer: null, beatTimer: null,
         lastFireTs: 0, bubbles: {}, lastSendTs: 0,
-        x: 50, y: 78, dir: 1, moving: false, target: null, keys: {},
+        x: 50, y: 78, dir: 1, moving: false, sitting: false, target: null, keys: {},
         nodes: {}, display: {}, raf: null, lastBeatSent: 0, lastFrame: 0
     };
 
@@ -45,7 +45,20 @@
     }
 
     // Nhân vật đứng kiểu 3D (phối cảnh: càng gần càng to), chân vung khi đi
-    function character(color, flip, moving) {
+    function character(color, flip, moving, sitting) {
+        if (sitting) {
+            return '<svg viewBox="0 0 80 104" class="cf-char-svg" style="transform:scaleX(' + (flip ? -1 : 1) + ')">' +
+                '<ellipse cx="40" cy="99" rx="20" ry="5" fill="rgba(0,0,0,.4)"/>' +
+                '<path d="M28 66 L24 88 M52 66 L56 88" stroke="#334155" stroke-width="9" stroke-linecap="round"/>' +
+                '<ellipse cx="23" cy="91" rx="7" ry="3.4" fill="#111827"/><ellipse cx="57" cy="91" rx="7" ry="3.4" fill="#111827"/>' +
+                '<path d="M27 40 Q40 32 53 40 L56 68 Q40 74 24 68 Z" fill="' + color + '"/>' +
+                '<path d="M28 45 Q18 55 24 64 M52 45 Q62 55 56 64" stroke="' + color + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+                '<circle cx="40" cy="24" r="16" fill="#fcd7b0"/>' +
+                '<path d="M24 22 Q26 5 40 6 Q54 5 56 22 Q49 13 40 14 Q31 13 24 22Z" fill="#3f2d20"/>' +
+                '<path d="M31 25 Q34.5 22 38 25 M42 25 Q45.5 22 49 25" stroke="#1f2937" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+                '<path d="M35.5 31 Q40 35 44.5 31" stroke="#b45309" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+                '<circle cx="29" cy="30" r="3.2" fill="#fda4af" opacity=".75"/><circle cx="51" cy="30" r="3.2" fill="#fda4af" opacity=".75"/></svg>';
+        }
         return '<svg viewBox="0 0 80 104" class="cf-char-svg' + (moving ? ' cf-walking' : '') + '" style="transform:scaleX(' + (flip ? -1 : 1) + ')">' +
             '<ellipse cx="40" cy="99" rx="20" ry="5" fill="rgba(0,0,0,.4)"/>' +
             '<g class="cf-leg cf-leg-l"><path d="M36 68 L33 94" stroke="#334155" stroke-width="9" stroke-linecap="round"/><ellipse cx="32" cy="97" rx="7" ry="3.4" fill="#111827"/></g>' +
@@ -118,7 +131,7 @@
             var moving = p.key === state.me ? state.moving : (!!p.moving || Math.abs(targetPos.left - pos.left) > 0.4 || Math.abs(targetPos.top - pos.top) > 0.4);
             var flip = p.key === state.me ? state.dir < 0 : (p.dir || 1) < 0;
             var html = (showBubble ? '<div class="cf-bubble">' + esc(bubble.text) + '</div>' : '') +
-                character(safeColor(p.color), flip, moving) +
+                character(safeColor(p.color), flip, moving, p.key === state.me ? state.sitting : !!p.sitting) +
                 '<div class="cf-name">' + esc(p.name || 'Bạn') + (p.key === state.me ? ' (bạn)' : '') + '</div>';
             if (node._html !== html) { node.innerHTML = html; node._html = html; }
             node.style.left = pos.left + '%';
@@ -155,6 +168,7 @@
             if (Math.sqrt(tx * tx + ty * ty) < 1.2) state.target = null;
             else { vx = tx; vy = ty * 1.6; }
         }
+        if (state.sitting) { renderScene(); state.raf = requestAnimationFrame(moveLoop); return; }
         var wasMoving = state.moving;
         state.moving = !!(vx || vy);
         if (state.moving) {
@@ -163,6 +177,14 @@
             state.y += vy / len * 11 * dt;
             if (vx) state.dir = vx > 0 ? 1 : -1;
             clampPos();
+            var chairXs = [18, 30, 42, 58, 70, 82];
+            for (var ci = 0; ci < chairXs.length; ci++) {
+                if (Math.abs(state.x - chairXs[ci]) < 3.4 && state.y > 66 && state.y < 76) {
+                    state.x = chairXs[ci]; state.y = 71; state.sitting = true; state.moving = false; state.target = null;
+                    if (typeof showToast === 'function') showToast('Bạn đã ngồi xuống ghế 🪑 Ấn Space để nhảy ra nhé!');
+                    break;
+                }
+            }
             ensureSelfPresent();
             if (Date.now() - state.lastBeatSent > 700) { state.lastBeatSent = Date.now(); heartbeat(); }
         } else if (wasMoving) { ensureSelfPresent(); heartbeat(); }
@@ -197,7 +219,17 @@
             var map = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right',
                         ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down' };
             document.addEventListener('keydown', function (e) {
-                if (!state.open || !map[e.key]) return;
+                if (!state.open) return;
+                var tag0 = (document.activeElement && document.activeElement.tagName) || '';
+                if ((e.key === ' ' || e.code === 'Space') && state.sitting && tag0 !== 'INPUT' && tag0 !== 'TEXTAREA') {
+                    e.preventDefault();
+                    state.sitting = false; state.y = Math.min(95, state.y + 13);
+                    ensureSelfPresent(); heartbeat(); renderScene();
+                    var myNode = state.nodes[state.me];
+                    if (myNode) { myNode.classList.remove('cf-hop'); void myNode.offsetWidth; myNode.classList.add('cf-hop'); }
+                    return;
+                }
+                if (!map[e.key]) return;
                 var tag = (document.activeElement && document.activeElement.tagName) || '';
                 if (tag === 'INPUT' || tag === 'TEXTAREA') return;
                 state.keys[map[e.key]] = true; e.preventDefault();
@@ -291,7 +323,7 @@
         try {
             await fetch(db('presence/' + encodeURIComponent(state.me)), {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: myName(), color: state.color, seat: state.seat, x: Math.round(state.x * 10) / 10, y: Math.round(state.y * 10) / 10, dir: state.dir, moving: state.moving, ts: Date.now() })
+                body: JSON.stringify({ name: myName(), color: state.color, seat: state.seat, x: Math.round(state.x * 10) / 10, y: Math.round(state.y * 10) / 10, dir: state.dir, moving: state.moving, sitting: state.sitting, ts: Date.now() })
             });
         } catch (e) {}
     }
@@ -313,7 +345,7 @@
         state.presence[state.me] = {
             name: myName(), color: state.color,
             seat: state.seat >= 0 ? state.seat : 0,
-            x: state.x, y: state.y, dir: state.dir, moving: state.moving, ts: Date.now()
+            x: state.x, y: state.y, dir: state.dir, moving: state.moving, sitting: state.sitting, ts: Date.now()
         };
     }
 

@@ -238,3 +238,11 @@
 .cf-sofa{bottom:24%}
 .cf-lamp{bottom:29%}
 .cf-plant{bottom:26%}
+
+/* Dải ghế dọc tường: đi vào là ngồi, Space nhảy ra */
+.cf-chairs{position:absolute;inset:0}
+.cf-chair{position:absolute;bottom:25.5%;width:64px;height:78px;transform:translateX(-50%)}
+.cf-chair::before{content:'';position:absolute;left:6px;right:6px;top:0;height:48px;border-radius:16px 16px 8px 8px;background:linear-gradient(180deg,#0f766e,#134e4a);box-shadow:inset 0 8px 0 rgba(255,255,255,.16)}
+.cf-chair::after{content:'';position:absolute;left:0;right:0;top:44px;height:20px;border-radius:10px;background:#115e59;box-shadow:0 22px 0 -14px #334155,-18px 22px 0 -16px #334155,18px 22px 0 -16px #334155}
+@keyframes cfHop{0%{margin-top:0}45%{margin-top:-46px}100%{margin-top:0}}
+.cf-person.cf-hop{animation:cfHop .5s ease-out}
