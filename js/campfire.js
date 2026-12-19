@@ -364,6 +364,13 @@
         }
     };
 
+    window.campfireFullscreen = function () {
+        var scene = document.querySelector('.cf-scene');
+        if (!scene) return;
+        if (document.fullscreenElement) { document.exitFullscreen().catch(function () {}); return; }
+        if (scene.requestFullscreen) scene.requestFullscreen().catch(function () {});
+    };
+
     window.campfireSend = async function (event) {
         if (event) event.preventDefault();
         var input = document.getElementById('cf-input');
