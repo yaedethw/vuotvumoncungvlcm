@@ -2606,6 +2606,7 @@ function openSubmitModal() {
                         : 1;
                     currentUser.lastExamDate = todayStr;
                     showToast(`🔥 Tuyệt vời! Bạn đã đạt chuỗi ${currentUser.streak} ngày!`);
+                    if (typeof vlcmStreakMilestone === 'function') vlcmStreakMilestone(currentUser.streak);
                     renderStreakUI();
                     // Lưu chuỗi lên máy + Firebase ngay, không thì đăng nhập
                     // lại bị bản cloud cũ (0/1 ngày) ghi đè mất chuỗi thật.

@@ -586,10 +586,56 @@
         }
         return days;
     }
+    // Mốc màu lửa chuỗi: 1 cam, 7 đỏ, 14 hồng tím, 30 xanh dương, 60 xanh ngọc, 100 vàng kim
+    var STREAK_TIERS = [
+        { days: 100, color: '#f59e0b', name: 'Lửa vàng kim' },
+        { days: 60, color: '#14b8a6', name: 'Lửa xanh ngọc' },
+        { days: 30, color: '#2563eb', name: 'Lửa xanh dương' },
+        { days: 14, color: '#d946ef', name: 'Lửa hồng tím' },
+        { days: 7, color: '#dc2626', name: 'Lửa đỏ' },
+        { days: 1, color: '#ea580c', name: 'Lửa cam' }
+    ];
+    window.vlcmStreakTier = function (days) {
+        for (var i = 0; i < STREAK_TIERS.length; i++) if (days >= STREAK_TIERS[i].days) return STREAK_TIERS[i];
+        return { days: 0, color: '#9ca3af', name: '' };
+    };
+    window.vlcmApplyStreakTier = function () {
+        var user = getCurrentUser();
+        var days = user ? (user.streak || 0) : guestStreak();
+        var tier = window.vlcmStreakTier(days);
+        var icon = document.getElementById('streak-icon');
+        if (icon) {
+            icon.style.color = tier.color;
+            icon.classList.toggle('vlp-flame', days > 0);
+            icon.title = tier.name ? tier.name + ' · chuỗi ' + days + ' ngày' : '';
+        }
+        var count = document.getElementById('streak-days-count');
+        if (count && days > 0) count.parentElement.style.color = tier.color;
+    };
+    window.vlcmStreakMilestone = function (days) {
+        var tier = STREAK_TIERS.find(function (t) { return t.days === days; });
+        if (!tier) return;
+        var old = document.getElementById('vlp-milestone'); if (old) old.remove();
+        var sparks = '';
+        for (var i = 0; i < 16; i++) {
+            sparks += '<span class="vlp-spark" style="left:' + (38 + Math.random() * 24) + '%;background:' + tier.color + ';--dx:' + (Math.random() * 90 - 45) + 'px;animation-delay:' + (Math.random() * 1.2) + 's"></span>';
+        }
+        var el = document.createElement('div');
+        el.id = 'vlp-milestone'; el.className = 'vlp-milestone';
+        el.innerHTML = sparks + '<div class="vlp-milestone-card">' +
+            '<div class="vlp-milestone-flame" style="color:' + tier.color + '"><i class="fa-solid fa-fire-flame-curved"></i></div>' +
+            '<div class="vlp-milestone-days">' + days + ' ngày</div>' +
+            '<div class="vlp-milestone-text">Chuỗi học tập của bạn đã lên <strong>' + tier.name + '</strong>! Giữ lửa mỗi ngày nhé 🔥</div>' +
+            '<button type="button" class="vlp-milestone-btn" onclick="document.getElementById(\'vlp-milestone\').remove()">Tuyệt vời!</button></div>';
+        el.addEventListener('click', function (e) { if (e.target === el) el.remove(); });
+        document.body.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.remove(); }, 9000);
+    };
     function renderStreakWeek() {
         var host = document.getElementById('vlcm-streak-week');
         if (!host) return;
         var days = activityDaySet();
+        if (window.vlcmApplyStreakTier) window.vlcmApplyStreakTier();
         var today = localDateStr();
         var now = new Date();
         var mondayOffset = (now.getDay() + 6) % 7; // Thứ 2 = 0
