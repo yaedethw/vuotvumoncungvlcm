@@ -54,10 +54,10 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=218">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=218">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=218">
-    <link rel="stylesheet" href="css/campfire.css?v=218">
+    <link rel="stylesheet" href="css/vlcm.css?v=219">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=219">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=219">
+    <link rel="stylesheet" href="css/campfire.css?v=219">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1068,6 +1068,14 @@
                                 <input id="cf-input" type="text" maxlength="300" placeholder="Tâm sự điều gì đó..." autocomplete="off">
                                 <button type="submit">Gửi</button>
                             </form>
+                            <div class="cf-timer">
+                                <span class="cf-timer-label">⏱️ Đồng hồ của bạn</span>
+                                <span id="cf-timer-display" class="cf-timer-display">25:00</span>
+                                <input id="cf-timer-min" type="number" min="1" max="180" value="25" title="Số phút">
+                                <button type="button" onclick="campfireTimerStart()">Bắt đầu</button>
+                                <button type="button" onclick="campfireTimerPause()">Tạm dừng</button>
+                                <button type="button" onclick="campfireTimerReset()">Đặt lại</button>
+                            </div>
                             <div class="cf-tools">
                                 <button type="button" class="cf-log-btn" onclick="campfireThrowLog()">🪵 Ném thêm củi</button>
                                 <div id="cf-colors" title="Đổi màu áo nhân vật"></div>
@@ -2317,26 +2325,26 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=218"></script>
+    <script src="data/exams-meta.js?v=219"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=218"></script>
-    <script src="data/courses.js?v=218"></script>
-    <script src="data/library.js?v=218"></script>
-    <script src="js/core.js?v=218"></script>
-    <script src="js/vlcm-security.js?v=218"></script>
-    <script src="js/auth.js?v=218"></script>
-    <script src="js/courses.js?v=218"></script>
-    <script src="js/home-community.js?v=218"></script>
-    <script src="js/settings-library.js?v=218"></script>
-    <script src="js/exam.js?v=218"></script>
-    <script src="js/history.js?v=218"></script>
-    <script src="js/realtime.js?v=218"></script>
-    <script src="js/gemini-countdown.js?v=218"></script>
-    <script src="js/mixed-combo.js?v=218"></script>
-    <script src="js/wallet.js?v=218"></script>
-    <script src="js/guard.js?v=218"></script>
-    <script src="js/vlcm-plus.js?v=218"></script>
-    <script src="js/graph-plotter.js?v=218"></script>
-    <script src="js/campfire.js?v=218"></script>
+    <script src="js/exam-data-loader.js?v=219"></script>
+    <script src="data/courses.js?v=219"></script>
+    <script src="data/library.js?v=219"></script>
+    <script src="js/core.js?v=219"></script>
+    <script src="js/vlcm-security.js?v=219"></script>
+    <script src="js/auth.js?v=219"></script>
+    <script src="js/courses.js?v=219"></script>
+    <script src="js/home-community.js?v=219"></script>
+    <script src="js/settings-library.js?v=219"></script>
+    <script src="js/exam.js?v=219"></script>
+    <script src="js/history.js?v=219"></script>
+    <script src="js/realtime.js?v=219"></script>
+    <script src="js/gemini-countdown.js?v=219"></script>
+    <script src="js/mixed-combo.js?v=219"></script>
+    <script src="js/wallet.js?v=219"></script>
+    <script src="js/guard.js?v=219"></script>
+    <script src="js/vlcm-plus.js?v=219"></script>
+    <script src="js/graph-plotter.js?v=219"></script>
+    <script src="js/campfire.js?v=219"></script>
 </body>
 </html>

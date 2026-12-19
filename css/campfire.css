@@ -248,3 +248,9 @@
 .cf-person.cf-hop{animation:cfHop .5s ease-out}
 .cf-char-svg.cf-walking{animation:cfWaddle .36s ease-in-out infinite alternate}
 @keyframes cfWaddle{from{rotate:-3.5deg}to{rotate:3.5deg}}
+.cf-timer{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:0 16px 12px}
+.cf-timer-label{font-weight:900;color:#fde68a;font-size:13px}
+.cf-timer-display{font-size:22px;font-weight:900;color:#fff;background:#1e293b;border:1.5px solid rgba(245,158,11,.6);border-radius:10px;padding:2px 12px;font-variant-numeric:tabular-nums}
+.cf-timer input{width:58px;padding:8px;border-radius:10px;border:1.5px solid rgba(148,163,184,.4);background:#1e293b;color:#fff;font-weight:800}
+.cf-timer button{padding:8px 12px;border:0;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-weight:900;cursor:pointer}
+.cf-timer-badge{display:inline-block;background:rgba(15,23,42,.85);color:#fde68a;font-weight:900;font-size:12px;padding:2px 9px;border-radius:999px;margin-bottom:2px;font-variant-numeric:tabular-nums}

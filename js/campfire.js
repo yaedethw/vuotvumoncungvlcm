@@ -12,7 +12,7 @@
         open: false, me: null, seat: -1, color: COLORS[0],
         presence: {}, messages: [], pollTimer: null, beatTimer: null,
         lastFireTs: 0, bubbles: {}, lastSendTs: 0,
-        x: 50, y: 78, dir: 1, moving: false, sitting: false, target: null, keys: {},
+        x: 50, y: 78, dir: 1, moving: false, sitting: false, timerEnd: 0, timerLeft: 0, timerDone: false, target: null, keys: {},
         nodes: {}, display: {}, raf: null, lastBeatSent: 0, lastFrame: 0
     };
 
@@ -124,7 +124,11 @@
             var showBubble = bubble && now - bubble.ts < 7000;
             var moving = p.key === state.me ? state.moving : (!!p.moving || Math.abs(targetPos.left - pos.left) > 0.4 || Math.abs(targetPos.top - pos.top) > 0.4);
             var flip = p.key === state.me ? state.dir < 0 : (p.dir || 1) < 0;
-            var html = (showBubble ? '<div class="cf-bubble">' + esc(bubble.text) + '</div>' : '') +
+            var timerEnd = p.key === state.me ? state.timerEnd : (p.timerEnd || 0);
+            var timerLeft = timerEnd ? Math.max(0, Math.round((timerEnd - now) / 1000)) : 0;
+            var timerBadge = timerEnd && timerLeft > 0
+                ? '<div class="cf-timer-badge">⏱️ ' + String(Math.floor(timerLeft / 60)).padStart(2, '0') + ':' + String(timerLeft % 60).padStart(2, '0') + '</div>' : '';
+            var html = timerBadge + (showBubble ? '<div class="cf-bubble">' + esc(bubble.text) + '</div>' : '') +
                 character(safeColor(p.color), flip, moving, p.key === state.me ? state.sitting : !!p.sitting) +
                 '<div class="cf-name">' + esc(p.name || 'Bạn') + (p.key === state.me ? ' (bạn)' : '') + '</div>';
             if (node._html !== html) { node.innerHTML = html; node._html = html; }
@@ -134,6 +138,18 @@
             node.style.transform = 'translate(-50%,-92%) scale(' + scale.toFixed(3) + ')';
             node.style.filter = 'brightness(' + (0.82 + scale * 0.18).toFixed(3) + ')';
         });
+        var disp = document.getElementById('cf-timer-display');
+        if (disp) {
+            var left = state.timerEnd ? Math.max(0, Math.round((state.timerEnd - now) / 1000)) : state.timerLeft;
+            var txt = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+            if (disp.textContent !== txt) disp.textContent = txt;
+            if (state.timerEnd && left <= 0 && !state.timerDone) {
+                state.timerDone = true; state.timerEnd = 0; state.timerLeft = 0;
+                if (typeof showToast === 'function') showToast('⏰ Hết giờ rồi! Nghỉ ngơi một chút nhé.');
+                try { var ctx = new (window.AudioContext || window.webkitAudioContext)(); var o = ctx.createOscillator(); var g = ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value = 880; g.gain.value = 0.12; o.start(); o.stop(ctx.currentTime + 0.6); } catch (e) {}
+                ensureSelfPresent(); heartbeat();
+            }
+        }
         Object.keys(state.nodes).forEach(function (k) {
             if (!seen[k]) { state.nodes[k].remove(); delete state.nodes[k]; delete state.display[k]; }
         });
@@ -317,7 +333,7 @@
         try {
             await fetch(db('presence/' + encodeURIComponent(state.me)), {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: myName(), color: state.color, seat: state.seat, x: Math.round(state.x * 10) / 10, y: Math.round(state.y * 10) / 10, dir: state.dir, moving: state.moving, sitting: state.sitting, ts: Date.now() })
+                body: JSON.stringify({ name: myName(), color: state.color, seat: state.seat, x: Math.round(state.x * 10) / 10, y: Math.round(state.y * 10) / 10, dir: state.dir, moving: state.moving, sitting: state.sitting, timerEnd: state.timerEnd, ts: Date.now() })
             });
         } catch (e) {}
     }
@@ -339,7 +355,7 @@
         state.presence[state.me] = {
             name: myName(), color: state.color,
             seat: state.seat >= 0 ? state.seat : 0,
-            x: state.x, y: state.y, dir: state.dir, moving: state.moving, sitting: state.sitting, ts: Date.now()
+            x: state.x, y: state.y, dir: state.dir, moving: state.moving, sitting: state.sitting, timerEnd: state.timerEnd, ts: Date.now()
         };
     }
 
@@ -395,6 +411,21 @@
         if (!scene) return;
         if (document.fullscreenElement) { document.exitFullscreen().catch(function () {}); return; }
         if (scene.requestFullscreen) scene.requestFullscreen().catch(function () {});
+    };
+
+    window.campfireTimerStart = function () {
+        var min = parseInt((document.getElementById('cf-timer-min') || {}).value, 10) || 25;
+        var secs = state.timerLeft > 0 && !state.timerEnd ? state.timerLeft : Math.max(1, Math.min(180, min)) * 60;
+        state.timerEnd = Date.now() + secs * 1000; state.timerDone = false;
+        ensureSelfPresent(); heartbeat(); renderScene();
+    };
+    window.campfireTimerPause = function () {
+        if (state.timerEnd) state.timerLeft = Math.max(0, Math.round((state.timerEnd - Date.now()) / 1000));
+        state.timerEnd = 0; ensureSelfPresent(); heartbeat(); renderScene();
+    };
+    window.campfireTimerReset = function () {
+        state.timerEnd = 0; state.timerLeft = 0; state.timerDone = false;
+        ensureSelfPresent(); heartbeat(); renderScene();
     };
 
     window.campfireSend = async function (event) {
