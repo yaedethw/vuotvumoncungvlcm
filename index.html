@@ -54,10 +54,10 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=201">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=201">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=201">
-    <link rel="stylesheet" href="css/campfire.css?v=201">
+    <link rel="stylesheet" href="css/vlcm.css?v=202">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=202">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=202">
+    <link rel="stylesheet" href="css/campfire.css?v=202">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -491,6 +491,11 @@
                     </div>
                     <div id="vlcm-streak-week" class="w-full"></div>
                     <div id="vlcm-study-reminder" class="w-full"></div>
+                    <div id="vlcm-streak-teacher" class="hidden w-full items-center gap-2">
+                        <span class="text-[11px] font-bold text-orange-800">👩‍🏫 Chỉnh streak:</span>
+                        <input id="vlcm-streak-input" type="number" min="0" max="999" class="w-20 rounded-lg border border-orange-200 px-2 py-1 text-sm font-bold" placeholder="Số ngày">
+                        <button type="button" onclick="vlcmTeacherSetStreak()" class="rounded-lg bg-orange-600 text-white text-xs font-black px-3 py-1.5">Đặt</button>
+                    </div>
                     
                     <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-gray-800 text-white text-xs p-2.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none text-center z-50 shadow-lg">
                         Hoàn thành ít nhất 1 bài thi mỗi ngày để duy trì ngọn lửa! 🔥
@@ -2292,26 +2297,26 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=201"></script>
+    <script src="data/exams-meta.js?v=202"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=201"></script>
-    <script src="data/courses.js?v=201"></script>
-    <script src="data/library.js?v=201"></script>
-    <script src="js/core.js?v=201"></script>
-    <script src="js/vlcm-security.js?v=201"></script>
-    <script src="js/auth.js?v=201"></script>
-    <script src="js/courses.js?v=201"></script>
-    <script src="js/home-community.js?v=201"></script>
-    <script src="js/settings-library.js?v=201"></script>
-    <script src="js/exam.js?v=201"></script>
-    <script src="js/history.js?v=201"></script>
-    <script src="js/realtime.js?v=201"></script>
-    <script src="js/gemini-countdown.js?v=201"></script>
-    <script src="js/mixed-combo.js?v=201"></script>
-    <script src="js/wallet.js?v=201"></script>
-    <script src="js/guard.js?v=201"></script>
-    <script src="js/vlcm-plus.js?v=201"></script>
-    <script src="js/graph-plotter.js?v=201"></script>
-    <script src="js/campfire.js?v=201"></script>
+    <script src="js/exam-data-loader.js?v=202"></script>
+    <script src="data/courses.js?v=202"></script>
+    <script src="data/library.js?v=202"></script>
+    <script src="js/core.js?v=202"></script>
+    <script src="js/vlcm-security.js?v=202"></script>
+    <script src="js/auth.js?v=202"></script>
+    <script src="js/courses.js?v=202"></script>
+    <script src="js/home-community.js?v=202"></script>
+    <script src="js/settings-library.js?v=202"></script>
+    <script src="js/exam.js?v=202"></script>
+    <script src="js/history.js?v=202"></script>
+    <script src="js/realtime.js?v=202"></script>
+    <script src="js/gemini-countdown.js?v=202"></script>
+    <script src="js/mixed-combo.js?v=202"></script>
+    <script src="js/wallet.js?v=202"></script>
+    <script src="js/guard.js?v=202"></script>
+    <script src="js/vlcm-plus.js?v=202"></script>
+    <script src="js/graph-plotter.js?v=202"></script>
+    <script src="js/campfire.js?v=202"></script>
 </body>
 </html>

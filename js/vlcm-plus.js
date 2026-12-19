@@ -609,8 +609,46 @@
             icon.classList.toggle('vlp-flame', days > 0);
             icon.title = tier.name ? tier.name + ' · chuỗi ' + days + ' ngày' : '';
         }
+        var teacherBox = document.getElementById('vlcm-streak-teacher');
+        if (teacherBox) {
+            var showTeacher = isTeacherAccount();
+            teacherBox.classList.toggle('hidden', !showTeacher);
+            teacherBox.classList.toggle('flex', showTeacher);
+        }
         var count = document.getElementById('streak-days-count');
         if (count && days > 0) count.parentElement.style.color = tier.color;
+    };
+    function isTeacherAccount() {
+        var email = String((typeof currentSessionEmail !== 'undefined' && currentSessionEmail) || '').toLowerCase();
+        var user = getCurrentUser();
+        return email === 'trhuyvan270809@gmail.com' || !!(user && (user.isAdmin || user.role === 'admin' || user.role === 'teacher'));
+    }
+    window.vlcmTeacherSetStreak = function () {
+        if (!isTeacherAccount()) return;
+        var input = document.getElementById('vlcm-streak-input');
+        var days = Math.max(0, Math.min(999, parseInt(input && input.value, 10) || 0));
+        var user = getCurrentUser(); if (!user) return;
+        user.streak = days;
+        user.lastExamDate = days > 0 ? localDateStr() : null;
+        if (typeof currentUser !== 'undefined' && currentUser) { currentUser.streak = days; currentUser.lastExamDate = user.lastExamDate; }
+        var count = document.getElementById('streak-days-count');
+        if (count) count.innerText = days;
+        try {
+            var users = JSON.parse(localStorage.getItem('yaecute_users') || '{}') || {};
+            var email = (typeof currentSessionEmail !== 'undefined' && currentSessionEmail) || '';
+            if (email) { users[email] = Object.assign({}, users[email] || {}, user); localStorage.setItem('yaecute_users', JSON.stringify(users)); }
+            if (email && typeof FIREBASE_DB_URL !== 'undefined') {
+                var key = typeof vlcmSafeKey === 'function' ? vlcmSafeKey(email) : email.replace(/[.#$\[\]]/g, '_');
+                fetch(FIREBASE_DB_URL + '/users/' + encodeURIComponent(key) + '.json', {
+                    method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ streak: days, lastExamDate: user.lastExamDate })
+                }).catch(function () {});
+            }
+        } catch (e) {}
+        window.vlcmApplyStreakTier();
+        renderStreakWeek();
+        toast('Đã đặt chuỗi ' + days + ' ngày để test 🔥');
+        window.vlcmStreakMilestone(days);
     };
     window.vlcmStreakMilestone = function (days) {
         var tier = STREAK_TIERS.find(function (t) { return t.days === days; });
