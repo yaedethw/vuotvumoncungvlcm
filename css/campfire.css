@@ -32,7 +32,7 @@
 }
 @keyframes cfGlow { 0%, 100% { opacity: .75; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.07); } }
 
-#cf-fire { position: absolute; left: 50%; top: 60%; width: 150px; height: 150px; transform: translate(-50%, -72%); z-index: 6; pointer-events: none; }
+#cf-fire { position: absolute; left: 50%; top: 60%; width: 150px; height: 150px; transform: translate(-50%, -72%); z-index: 66; pointer-events: none; }
 #cf-fire.cf-flare { animation: cfFlare .9s ease-out; }
 @keyframes cfFlare { 0% { transform: translate(-50%, -72%) scale(1); } 35% { transform: translate(-50%, -76%) scale(1.38); } 100% { transform: translate(-50%, -72%) scale(1); } }
 .cf-flame { position: absolute; left: 50%; bottom: 26px; transform-origin: 50% 100%; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; }
@@ -137,7 +137,7 @@
 .cf-msg-del:hover { color: #f87171; }
 
 /* Nhân vật 3D di chuyển */
-.cf-person { width:96px; margin:0; animation:none; transition:left .55s linear, top .55s linear; will-change:left,top,transform; }
+.cf-person { width:96px; margin:0; animation:none; will-change:left,top,transform; }
 .cf-person.cf-me { transition:none; }
 .cf-char-svg .cf-leg, .cf-char-svg .cf-arm { transform-origin:40px 68px; }
 .cf-char-svg.cf-walking .cf-leg-l { animation:cfWalk .42s ease-in-out infinite alternate; }

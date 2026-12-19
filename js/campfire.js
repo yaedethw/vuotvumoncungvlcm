@@ -13,7 +13,7 @@
         presence: {}, messages: [], pollTimer: null, beatTimer: null,
         lastFireTs: 0, bubbles: {}, lastSendTs: 0,
         x: 50, y: 78, dir: 1, moving: false, target: null, keys: {},
-        nodes: {}, raf: null, lastBeatSent: 0, lastFrame: 0
+        nodes: {}, display: {}, raf: null, lastBeatSent: 0, lastFrame: 0
     };
 
     function db(path) { return FIREBASE_DB_URL + '/campfire/' + path + '.json'; }
@@ -99,11 +99,23 @@
                 layer.appendChild(node);
                 state.nodes[p.key] = node;
             }
-            var pos = p.key === state.me ? { left: state.x, top: state.y } : personPos(p);
+            var targetPos = p.key === state.me ? { left: state.x, top: state.y } : personPos(p);
+            var pos;
+            if (p.key === state.me) { pos = targetPos; state.display[p.key] = pos; }
+            else {
+                var disp = state.display[p.key];
+                if (!disp) { disp = { left: targetPos.left, top: targetPos.top }; state.display[p.key] = disp; }
+                // Trượt dần tới vị trí mới nhất (poll 2,5s) thay vì nhảy cóc
+                disp.left += (targetPos.left - disp.left) * 0.07;
+                disp.top += (targetPos.top - disp.top) * 0.07;
+                if (Math.abs(targetPos.left - disp.left) < 0.05) disp.left = targetPos.left;
+                if (Math.abs(targetPos.top - disp.top) < 0.05) disp.top = targetPos.top;
+                pos = disp;
+            }
             var scale = 0.62 + Math.max(0, Math.min(1, (pos.top - 42) / 52)) * 0.62;
             var bubble = state.bubbles[p.key];
             var showBubble = bubble && now - bubble.ts < 7000;
-            var moving = p.key === state.me ? state.moving : !!p.moving;
+            var moving = p.key === state.me ? state.moving : (!!p.moving || Math.abs(targetPos.left - pos.left) > 0.4 || Math.abs(targetPos.top - pos.top) > 0.4);
             var flip = p.key === state.me ? state.dir < 0 : (p.dir || 1) < 0;
             var html = (showBubble ? '<div class="cf-bubble">' + esc(bubble.text) + '</div>' : '') +
                 character(safeColor(p.color), flip, moving) +
@@ -116,7 +128,7 @@
             node.style.filter = 'brightness(' + (0.82 + scale * 0.18).toFixed(3) + ')';
         });
         Object.keys(state.nodes).forEach(function (k) {
-            if (!seen[k]) { state.nodes[k].remove(); delete state.nodes[k]; }
+            if (!seen[k]) { state.nodes[k].remove(); delete state.nodes[k]; delete state.display[k]; }
         });
     }
 
@@ -165,10 +177,19 @@
             scene.addEventListener('pointerdown', function (e) {
                 if (!state.open) return;
                 var r = scene.getBoundingClientRect();
-                state.target = {
-                    x: Math.max(6, Math.min(94, (e.clientX - r.left) / r.width * 100)),
-                    y: Math.max(44, Math.min(94, (e.clientY - r.top) / r.height * 100))
-                };
+                var tx = Math.max(6, Math.min(94, (e.clientX - r.left) / r.width * 100));
+                var ty = Math.max(44, Math.min(94, (e.clientY - r.top) / r.height * 100));
+                // Bấm vào giữa đống lửa: đích bị đẩy ra mép lửa, tránh nhân vật
+                // đi mãi không tới nơi (vùng cấm quanh lửa trong clampPos)
+                var fdx = tx - 50, fdy = (ty - 62) * 1.7;
+                var fd = Math.sqrt(fdx * fdx + fdy * fdy);
+                if (fd < 14) {
+                    if (fd < 0.01) { fdx = 0; fdy = 1; fd = 1; }
+                    tx = 50 + fdx / fd * 14; ty = 62 + fdy / fd * 14 / 1.7;
+                }
+                state.target = { x: tx, y: ty };
+                var inp = document.getElementById('cf-input');
+                if (inp && document.activeElement === inp) inp.blur();
             });
         }
         if (!window._cfKeysBound) {
@@ -328,13 +349,14 @@
         clearInterval(state.pollTimer); clearInterval(state.beatTimer);
         state.pollTimer = setInterval(poll, 2500);
         state.beatTimer = setInterval(heartbeat, 15000);
-        var input = document.getElementById('cf-input');
-        if (input) setTimeout(function () { input.focus(); }, 350);
+        // Không tự focus ô chat: nếu focus, phím WASD sẽ gõ chữ thay vì di chuyển.
+        // Học sinh bấm vào ô chat khi muốn nhắn tin.
     };
 
     window.closeCampfire = function () {
         if (!state.open) return;
         state.open = false;
+        state.keys = {}; state.target = null; state.moving = false;
         cancelAnimationFrame(state.raf);
         clearInterval(state.pollTimer); clearInterval(state.beatTimer);
         if (state.me) {
@@ -396,6 +418,7 @@
         heartbeat().then(poll);
     };
 
+    window.addEventListener('blur', function () { state.keys = {}; });
     document.addEventListener('visibilitychange', function () {
         if (!document.hidden && state.open) { heartbeat().then(poll); }
     });
