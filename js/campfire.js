@@ -230,7 +230,10 @@
             else { vx = tx; vy = ty * 1.6; }
         }
         if (state.sitting) {
-            if (state.keys.left || state.keys.right || state.keys.up || state.keys.down || state.target) {
+            // Phím đang giữ lúc ngồi xuống không tính là muốn đứng dậy:
+            // chỉ đứng khi thả phím ra rồi bấm lại / chạm chỗ khác.
+            if (!state.keys.left && !state.keys.right && !state.keys.up && !state.keys.down) state.sitKeysReleased = true;
+            if ((state.sitKeysReleased && (state.keys.left || state.keys.right || state.keys.up || state.keys.down)) || state.target) {
                 state.sitting = false; state.y = Math.min(95, state.y + 6); state.target = null;
                 ensureSelfPresent(); heartbeat();
             } else { renderScene(); state.raf = requestAnimationFrame(moveLoop); return; }
@@ -254,7 +257,7 @@
             for (var ci = 0; ci < CHAIRS.length; ci++) {
                 if (state.noSitChair && CHAIRS[ci] === state.noSitChair) continue;
                 if (Math.abs(state.x - CHAIRS[ci].x) < 2 && Math.abs(state.y - CHAIRS[ci].y) < 2.6) {
-                    state.x = CHAIRS[ci].x; state.y = CHAIRS[ci].y; state.sitting = true; state.moving = false; state.target = null;
+                    state.x = CHAIRS[ci].x; state.y = CHAIRS[ci].y; state.sitting = true; state.sitKeysReleased = false; state.moving = false; state.target = null;
                     if (typeof showToast === 'function') showToast('Bạn đã ngồi xuống ghế 🪑 Ấn Space để nhảy ra nhé!');
                     break;
                 }
