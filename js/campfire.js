@@ -95,7 +95,7 @@
             .map(function (k) { return Object.assign({ key: k }, state.presence[k]); })
             .filter(function (p) { return now - (p.ts || 0) < 45000; });
         var countEl = document.getElementById('cf-count');
-        if (countEl) countEl.textContent = people.length + ' bạn đang quanh lửa trại · chạm vào mặt đất hoặc dùng phím WASD/mũi tên để di chuyển';
+        if (countEl) countEl.textContent = people.length + ' bạn đang trong Room VLCM · chạm vào mặt đất hoặc dùng phím WASD/mũi tên để di chuyển';
         var seen = {};
         people.forEach(function (p) {
             seen[p.key] = true;
