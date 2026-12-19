@@ -685,7 +685,12 @@
         }
         var el = document.createElement('div');
         el.id = 'vlp-milestone'; el.className = 'vlp-milestone';
-        el.innerHTML = sparks + '<div class="vlp-milestone-card">' +
+        var embers = '';
+        for (var j = 0; j < 22; j++) {
+            var size = 3 + Math.random() * 6;
+            embers += '<span class="vlp-ember" style="width:' + size + 'px;height:' + size + 'px;background:' + tier.color + ';box-shadow:0 0 10px ' + tier.color + ';--ex:' + Math.round(Math.random() * 180 - 90) + 'px;animation-delay:' + (Math.random() * 2.2) + 's;animation-duration:' + (1.7 + Math.random() * 1.4) + 's"></span>';
+        }
+        el.innerHTML = sparks + embers + '<div class="vlp-milestone-card">' +
             '<div class="vlp-milestone-flame" style="color:' + tier.color + ';--flame-glow:' + tier.color + '"><span class="vlp-milestone-glow"></span>' + flameSvg(tier.color, true) + '</div>' +
             '<div class="vlp-milestone-days">' + days + ' ngày</div>' +
             '<div class="vlp-milestone-text">Chuỗi học tập của bạn đã lên <strong>' + tier.name + '</strong>! Giữ lửa mỗi ngày nhé 🔥</div>' +
