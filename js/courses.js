@@ -437,11 +437,12 @@
             const raw = (lesson && lesson[partId]) || {};
             const flatUrl = lesson ? (lesson[partId + 'Url'] || lesson[partId + 'Link'] || '') : '';
             const flatText = lesson ? (lesson[partId + 'Text'] || '') : '';
-            if (typeof raw === 'string') return { url: raw, text: flatText, image: '' };
+            if (typeof raw === 'string') return { url: raw, text: flatText, image: '', questions: [] };
             return {
                 url: raw.url || raw.link || flatUrl || '',
                 text: raw.text || raw.content || flatText || '',
-                image: raw.image || raw.imageUrl || ''
+                image: raw.image || raw.imageUrl || '',
+                questions: Array.isArray(raw.questions) ? raw.questions : []
             };
         }
         function tsaLessonPartCardsHTML(activePart) {
@@ -455,6 +456,27 @@
         function tsaLessonPartContentHTML(lesson, partId) {
             const part = TSA_LESSON_PARTS.find(item => item.id === partId) || TSA_LESSON_PARTS[0];
             const data = normalizeTsaLessonPart(lesson, part.id);
+            if (part.id === 'homework' && data.questions.length > 0) {
+                const key = [currentTsaCourseSectionId, currentTsaCourseModuleId, currentTsaCourseLessonIndex, lesson ? lesson.title : ''].join('|');
+                if (!tsaHomeworkState || tsaHomeworkState.key !== key) {
+                    tsaHomeworkState = { key, questions: data.questions, idx: 0, answers: {}, done: false };
+                }
+                return `<div class="tsa-lesson-panel mt-4">
+                        <h4 class="text-lg font-black mb-3"><i class="fa-solid ${part.icon} mr-2" style="color:${part.color}"></i>${part.title}</h4>
+                        <div id="tsa-homework-box">${tsaHomeworkHTML()}</div>
+                    </div>`;
+            }
+            if (part.id === 'homework') {
+                // Chưa có câu hỏi: trạng thái trống như cũ, không hiện file/tài liệu
+                return `<div class="tsa-lesson-panel mt-4">
+                        <h4 class="text-lg font-black mb-3"><i class="fa-solid ${part.icon} mr-2" style="color:${part.color}"></i>${part.title}</h4>
+                        <div class="text-center py-8">
+                            <i class="fa-solid ${part.icon} text-4xl mb-3" style="color:${part.color}"></i>
+                            <p class="font-extrabold">Bài tập về nhà đang được cập nhật.</p>
+                            <p class="tsa-lesson-panel-text text-sm mt-1">Cô sẽ bổ sung nội dung tại đây.</p>
+                        </div>
+                    </div>`;
+            }
             let mediaHTML = '';
             const youtube = String(data.url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
             if (part.id === 'lecture' && youtube) {
@@ -485,6 +507,70 @@
                         ${mediaHTML}${textHTML}${linkHTML}${emptyHTML}
                     </div>`;
         }
+        // --- Bài tập về nhà: làm trực tiếp trên máy, câu từ lesson.homework.questions ---
+        let tsaHomeworkState = null;
+        function tsaHomeworkHTML() {
+            const w = tsaHomeworkState; if (!w) return '';
+            const total = w.questions.length;
+            const answered = Object.keys(w.answers).length;
+            const correct = w.questions.reduce((sum, q, i) => sum + (w.answers[i] === q.correctAnswer ? 1 : 0), 0);
+            const head = `<div class="tsa-hw-head">
+                    <span class="tsa-hw-count">Đã làm ${answered}/${total} câu · Đúng ${correct} câu</span>
+                    <div class="tsa-hw-progress"><div style="width:${Math.round(answered / total * 100)}%"></div></div>
+                </div>`;
+            if (w.done) {
+                return head + `<div class="tsa-hw-done">
+                        <p class="tsa-hw-done-title">Hoàn thành bài tập về nhà!</p>
+                        <p>Bạn đúng <b>${correct}/${total}</b> câu.</p>
+                        <button type="button" class="tsa-hw-btn is-primary" onclick="tsaHomeworkRestart()">Làm lại</button>
+                    </div>`;
+            }
+            const q = w.questions[w.idx];
+            const picked = w.answers[w.idx];
+            const locked = picked !== undefined;
+            const opts = (q.options || []).map((op, i) => {
+                const letter = 'ABCD'[i];
+                const cls = locked ? (letter === q.correctAnswer ? ' is-correct' : (letter === picked ? ' is-wrong' : '')) : '';
+                return `<button type="button" class="tsa-hw-opt${cls}" ${locked ? 'disabled' : ''} onclick="tsaHomeworkAnswer('${letter}')"><b>${letter}.</b> <span>${op}</span></button>`;
+            }).join('');
+            const feedback = locked
+                ? `<div class="tsa-hw-feedback ${picked === q.correctAnswer ? 'is-ok' : 'is-bad'}">${picked === q.correctAnswer ? 'Đúng rồi!' : 'Chưa đúng. Đáp án đúng là ' + q.correctAnswer + '.'}${q.explanation ? `<div class="tsa-hw-explain">${q.explanation}</div>` : ''}</div>`
+                : '';
+            return head + `<div class="tsa-hw-qrow">
+                    <span class="tsa-hw-num">${w.idx + 1}</span>
+                    <div class="tsa-hw-q">${q.content || ''}</div>
+                </div>
+                <div class="tsa-hw-opts">${opts}</div>
+                ${feedback}
+                <div class="tsa-hw-actions">
+                    <button type="button" class="tsa-hw-btn" ${w.idx === 0 ? 'disabled' : ''} onclick="tsaHomeworkStep(-1)">Quay lại</button>
+                    <span style="flex:1"></span>
+                    ${w.idx < total - 1
+                        ? `<button type="button" class="tsa-hw-btn is-primary" onclick="tsaHomeworkStep(1)">Câu tiếp</button>`
+                        : `<button type="button" class="tsa-hw-btn is-primary" onclick="tsaHomeworkFinish()">Xem kết quả</button>`}
+                </div>`;
+        }
+        function tsaHomeworkRender() {
+            const box = document.getElementById('tsa-homework-box');
+            if (box) box.innerHTML = tsaHomeworkHTML();
+            if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]).catch(() => {});
+        }
+        function tsaHomeworkAnswer(letter) {
+            const w = tsaHomeworkState; if (!w || w.done || w.answers[w.idx] !== undefined) return;
+            w.answers[w.idx] = letter;
+            tsaHomeworkRender();
+        }
+        function tsaHomeworkStep(d) {
+            const w = tsaHomeworkState; if (!w) return;
+            w.idx = Math.min(w.questions.length - 1, Math.max(0, w.idx + d));
+            tsaHomeworkRender();
+        }
+        function tsaHomeworkFinish() { if (tsaHomeworkState) { tsaHomeworkState.done = true; tsaHomeworkRender(); } }
+        function tsaHomeworkRestart() {
+            if (!tsaHomeworkState) return;
+            tsaHomeworkState.idx = 0; tsaHomeworkState.answers = {}; tsaHomeworkState.done = false;
+            tsaHomeworkRender();
+        }
         function setTsaLessonPart(partId) {
             currentTsaLessonPart = TSA_LESSON_PARTS.some(part => part.id === partId) ? partId : 'lecture';
             renderTsaCourseModule();
@@ -501,6 +587,7 @@
         }
         function tsaLessonPartReady(lesson, partId) {
             const data = normalizeTsaLessonPart(lesson, partId);
+            if (partId === 'homework') return data.questions.length > 0;
             return !!(data.url || data.text || data.image);
         }
         function renderTsaLessonViewerHTML(section, module, lesson, lessonIndex, visual, entry) {
