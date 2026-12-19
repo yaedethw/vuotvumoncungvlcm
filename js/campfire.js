@@ -23,9 +23,9 @@
     }
     var CHAIRS = [];
     (function () {
-        var rows = [69, 77, 85, 93];
+        var rows = [68, 77, 86, 94];
         rows.forEach(function (y, r) {
-            for (var i = 0; i < 10; i++) CHAIRS.push({ x: 8 + i * 9.3 + (r % 2 ? 2 : 0), y: y });
+            for (var i = 0; i < 10; i++) CHAIRS.push({ x: 6 + i * 9.8, y: y });
         });
     })();
     function renderChairs() {
@@ -227,7 +227,12 @@
             if (Math.sqrt(tx * tx + ty * ty) < 1.2) state.target = null;
             else { vx = tx; vy = ty * 1.6; }
         }
-        if (state.sitting) { renderScene(); state.raf = requestAnimationFrame(moveLoop); return; }
+        if (state.sitting) {
+            if (state.keys.left || state.keys.right || state.keys.up || state.keys.down || state.target) {
+                state.sitting = false; state.y = Math.min(95, state.y + 6); state.target = null;
+                ensureSelfPresent(); heartbeat();
+            } else { renderScene(); state.raf = requestAnimationFrame(moveLoop); return; }
+        }
         var wasMoving = state.moving;
         state.moving = !!(vx || vy);
         if (state.moving) {
@@ -237,7 +242,7 @@
             if (vx) state.dir = vx > 0 ? 1 : -1;
             clampPos();
             for (var ci = 0; ci < CHAIRS.length; ci++) {
-                if (Math.abs(state.x - CHAIRS[ci].x) < 1.5 && Math.abs(state.y - CHAIRS[ci].y) < 2.2) {
+                if (Math.abs(state.x - CHAIRS[ci].x) < 2 && Math.abs(state.y - CHAIRS[ci].y) < 2.6) {
                     state.x = CHAIRS[ci].x; state.y = CHAIRS[ci].y; state.sitting = true; state.moving = false; state.target = null;
                     if (typeof showToast === 'function') showToast('Bạn đã ngồi xuống ghế 🪑 Ấn Space để nhảy ra nhé!');
                     break;

@@ -293,3 +293,14 @@
 .cf-poster{left:16%}
 .cf-clock{right:16%}
 @media(max-width:760px){.cf-blackboard{width:230px}.cf-window{display:none}}
+
+/* Thoáng hơn: bỏ thảm, phòng cao hơn, nhân vật + ghế nhỏ lại */
+.cf-rug{display:none}
+.cf-scene{min-height:720px}
+.cf-person{width:72px}
+.cf-chair{width:36px;height:44px;opacity:.92}
+.cf-chair::before{height:27px}
+.cf-chair::after{top:25px;height:12px}
+.cf-desk{width:110px}
+.cf-shelf{width:92px;height:170px}
+@media(max-width:760px){.cf-scene{min-height:600px}}
