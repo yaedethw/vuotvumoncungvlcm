@@ -54,10 +54,10 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=222">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=222">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=222">
-    <link rel="stylesheet" href="css/campfire.css?v=222">
+    <link rel="stylesheet" href="css/vlcm.css?v=223">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=223">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=223">
+    <link rel="stylesheet" href="css/campfire.css?v=223">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1012,6 +1012,32 @@
                             <button onclick="switchView('realtime-exam')" class="px-5 py-2.5 rounded-full font-black text-sm bg-white text-navy border-2 border-orange-300 hover:border-orange-500 transition">⚡ Phòng Thực Chiến</button>
                         </div>
                     </div>
+                    <div class="cf-lobby">
+                        <div class="cf-lobby-card">
+                            <h3>➕ Tạo phòng mới</h3>
+                            <form onsubmit="campfireCreateRoom(event)">
+                                <input id="cf-room-name" type="text" maxlength="40" placeholder="Tên phòng, VD: Lớp 12A1 học đêm">
+                                <input id="cf-room-password" type="text" maxlength="30" placeholder="Mật khẩu (không bắt buộc, để trống là phòng công khai)">
+                                <button type="submit">Tạo phòng</button>
+                            </form>
+                        </div>
+                        <div class="cf-lobby-card">
+                            <h3>🚪 Vào phòng bằng mã</h3>
+                            <form onsubmit="campfireJoinRoom(event)">
+                                <input id="cf-join-code" type="text" maxlength="8" placeholder="Mã phòng, VD: K7P2Q9" style="text-transform:uppercase">
+                                <input id="cf-join-password" type="text" maxlength="30" placeholder="Mật khẩu phòng (nếu có)">
+                                <button type="submit" class="cf-join-btn">Vào phòng</button>
+                            </form>
+                        </div>
+                        <div class="cf-lobby-card cf-lobby-rooms">
+                            <h3>🌐 Phòng công khai <button type="button" class="cf-refresh" onclick="campfireListRooms()">Làm mới</button></h3>
+                            <div id="cf-room-list"><p class="cf-room-empty">Đang tải danh sách phòng...</p></div>
+                        </div>
+                    </div>
+                    <div class="cf-room-bar">
+                        <span id="cf-current-room">🏠 Phòng chung VLCM</span>
+                        <button type="button" onclick="campfireLeaveRoom()">Rời phòng về phòng chung</button>
+                    </div>
                     <div class="cf-wrap">
                         <div class="cf-scene"><button type="button" class="cf-fullscreen-btn" onclick="campfireFullscreen()" title="Phóng to toàn màn hình">⛶ Toàn màn hình</button>
                             <div class="cf-stars"><i style="left:2%;top:3%;animation-delay:0.0s"></i><i style="left:39%;top:26%;animation-delay:0.4s"></i><i style="left:76%;top:11%;animation-delay:0.8s"></i><i style="left:17%;top:34%;animation-delay:1.2000000000000002s"></i><i style="left:54%;top:19%;animation-delay:1.6s"></i><i style="left:91%;top:4%;animation-delay:2.0s"></i><i style="left:32%;top:27%;animation-delay:2.4000000000000004s"></i><i style="left:69%;top:12%;animation-delay:0.0s"></i><i style="left:10%;top:35%;animation-delay:0.4s"></i><i style="left:47%;top:20%;animation-delay:0.8s"></i><i style="left:84%;top:5%;animation-delay:1.2000000000000002s"></i><i style="left:25%;top:28%;animation-delay:1.6s"></i><i style="left:62%;top:13%;animation-delay:2.0s"></i><i style="left:3%;top:36%;animation-delay:2.4000000000000004s"></i><i style="left:40%;top:21%;animation-delay:0.0s"></i><i style="left:77%;top:6%;animation-delay:0.4s"></i><i style="left:18%;top:29%;animation-delay:0.8s"></i><i style="left:55%;top:14%;animation-delay:1.2000000000000002s"></i><i style="left:92%;top:37%;animation-delay:1.6s"></i><i style="left:33%;top:22%;animation-delay:2.0s"></i><i style="left:70%;top:7%;animation-delay:2.4000000000000004s"></i><i style="left:11%;top:30%;animation-delay:0.0s"></i><i style="left:48%;top:15%;animation-delay:0.4s"></i><i style="left:85%;top:38%;animation-delay:0.8s"></i><i style="left:26%;top:23%;animation-delay:1.2000000000000002s"></i><i style="left:63%;top:8%;animation-delay:1.6s"></i><i style="left:4%;top:31%;animation-delay:2.0s"></i><i style="left:41%;top:16%;animation-delay:2.4000000000000004s"></i><i style="left:78%;top:39%;animation-delay:0.0s"></i><i style="left:19%;top:24%;animation-delay:0.4s"></i><i style="left:56%;top:9%;animation-delay:0.8s"></i><i style="left:93%;top:32%;animation-delay:1.2000000000000002s"></i><i style="left:34%;top:17%;animation-delay:1.6s"></i><i style="left:71%;top:40%;animation-delay:2.0s"></i><i style="left:12%;top:25%;animation-delay:2.4000000000000004s"></i><i style="left:49%;top:10%;animation-delay:0.0s"></i><i style="left:86%;top:33%;animation-delay:0.4s"></i><i style="left:27%;top:18%;animation-delay:0.8s"></i><i style="left:64%;top:3%;animation-delay:1.2000000000000002s"></i><i style="left:5%;top:26%;animation-delay:1.6s"></i><i style="left:42%;top:11%;animation-delay:2.0s"></i><i style="left:79%;top:34%;animation-delay:2.4000000000000004s"></i></div>
@@ -1029,8 +1055,7 @@
                                 <div class="cf-clock"></div>
                                 <div class="cf-desk cf-desk-l"><span>💻</span><i>☕</i></div>
                                 <div class="cf-desk cf-desk-r"><span>📖</span><i>🪴</i></div>
-                                <div class="cf-chairs"><div class="cf-chair" style="left:18%"></div><div class="cf-chair" style="left:30%"></div><div class="cf-chair" style="left:42%"></div><div class="cf-chair" style="left:58%"></div><div class="cf-chair" style="left:70%"></div><div class="cf-chair" style="left:82%"></div></div>
-                                <div class="cf-rug"></div>
+                                <div class="cf-chairs" id="cf-chairs"></div><div class="cf-rug"></div>
                                 <div class="cf-lamp cf-lamp-l"></div><div class="cf-lamp cf-lamp-r"></div>
                                 <div class="cf-plant cf-plant-l">🪴</div><div class="cf-plant cf-plant-r">🌿</div>
                                 <div class="cf-cat">🐱</div>
@@ -2331,26 +2356,26 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=222"></script>
+    <script src="data/exams-meta.js?v=223"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=222"></script>
-    <script src="data/courses.js?v=222"></script>
-    <script src="data/library.js?v=222"></script>
-    <script src="js/core.js?v=222"></script>
-    <script src="js/vlcm-security.js?v=222"></script>
-    <script src="js/auth.js?v=222"></script>
-    <script src="js/courses.js?v=222"></script>
-    <script src="js/home-community.js?v=222"></script>
-    <script src="js/settings-library.js?v=222"></script>
-    <script src="js/exam.js?v=222"></script>
-    <script src="js/history.js?v=222"></script>
-    <script src="js/realtime.js?v=222"></script>
-    <script src="js/gemini-countdown.js?v=222"></script>
-    <script src="js/mixed-combo.js?v=222"></script>
-    <script src="js/wallet.js?v=222"></script>
-    <script src="js/guard.js?v=222"></script>
-    <script src="js/vlcm-plus.js?v=222"></script>
-    <script src="js/graph-plotter.js?v=222"></script>
-    <script src="js/campfire.js?v=222"></script>
+    <script src="js/exam-data-loader.js?v=223"></script>
+    <script src="data/courses.js?v=223"></script>
+    <script src="data/library.js?v=223"></script>
+    <script src="js/core.js?v=223"></script>
+    <script src="js/vlcm-security.js?v=223"></script>
+    <script src="js/auth.js?v=223"></script>
+    <script src="js/courses.js?v=223"></script>
+    <script src="js/home-community.js?v=223"></script>
+    <script src="js/settings-library.js?v=223"></script>
+    <script src="js/exam.js?v=223"></script>
+    <script src="js/history.js?v=223"></script>
+    <script src="js/realtime.js?v=223"></script>
+    <script src="js/gemini-countdown.js?v=223"></script>
+    <script src="js/mixed-combo.js?v=223"></script>
+    <script src="js/wallet.js?v=223"></script>
+    <script src="js/guard.js?v=223"></script>
+    <script src="js/vlcm-plus.js?v=223"></script>
+    <script src="js/graph-plotter.js?v=223"></script>
+    <script src="js/campfire.js?v=223"></script>
 </body>
 </html>

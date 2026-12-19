@@ -12,11 +12,29 @@
         open: false, me: null, seat: -1, color: COLORS[0],
         presence: {}, messages: [], pollTimer: null, beatTimer: null,
         lastFireTs: 0, bubbles: {}, lastSendTs: 0,
-        x: 50, y: 78, dir: 1, moving: false, sitting: false, timerEnd: 0, timerLeft: 0, timerDone: false, clockMode: 'countdown', swStart: 0, swElapsed: 0, target: null, keys: {},
+        x: 50, y: 78, dir: 1, moving: false, sitting: false, timerEnd: 0, timerLeft: 0, timerDone: false, clockMode: 'countdown', swStart: 0, swElapsed: 0, room: 'chung', roomName: 'Phòng chung VLCM', target: null, keys: {},
         nodes: {}, display: {}, raf: null, lastBeatSent: 0, lastFrame: 0
     };
 
-    function db(path) { return FIREBASE_DB_URL + '/campfire/' + path + '.json'; }
+    function db(path) {
+        return state.room === 'chung'
+            ? FIREBASE_DB_URL + '/campfire/' + path + '.json'
+            : FIREBASE_DB_URL + '/campfireRooms/' + state.room + '/' + path + '.json';
+    }
+    var CHAIRS = [];
+    (function () {
+        var rows = [69, 77, 85, 93];
+        rows.forEach(function (y, r) {
+            for (var i = 0; i < 10; i++) CHAIRS.push({ x: 8 + i * 9.3 + (r % 2 ? 2 : 0), y: y });
+        });
+    })();
+    function renderChairs() {
+        var box = document.getElementById('cf-chairs');
+        if (!box || box.children.length) return;
+        box.innerHTML = CHAIRS.map(function (c) {
+            return '<div class="cf-chair" style="left:' + c.x + '%;top:' + (c.y - 7) + '%"></div>';
+        }).join('');
+    }
     function safeKey(email) {
         // Mã băm một chiều: không lộ email học sinh qua presence/messages
         var str = String(email || '').toLowerCase(), h1 = 5381, h2 = 52711;
@@ -222,10 +240,9 @@
             state.y += vy / len * 11 * dt;
             if (vx) state.dir = vx > 0 ? 1 : -1;
             clampPos();
-            var chairXs = [18, 30, 42, 58, 70, 82];
-            for (var ci = 0; ci < chairXs.length; ci++) {
-                if (Math.abs(state.x - chairXs[ci]) < 3.4 && state.y > 66 && state.y < 76) {
-                    state.x = chairXs[ci]; state.y = 71; state.sitting = true; state.moving = false; state.target = null;
+            for (var ci = 0; ci < CHAIRS.length; ci++) {
+                if (Math.abs(state.x - CHAIRS[ci].x) < 1.5 && Math.abs(state.y - CHAIRS[ci].y) < 2.2) {
+                    state.x = CHAIRS[ci].x; state.y = CHAIRS[ci].y; state.sitting = true; state.moving = false; state.target = null;
                     if (typeof showToast === 'function') showToast('Bạn đã ngồi xuống ghế 🪑 Ấn Space để nhảy ra nhé!');
                     break;
                 }
@@ -332,7 +349,7 @@
             var pres = await fetchJson(db('presence'));
             state.presence = (pres.data && !pres.data.error) ? pres.data : {};
             ensureSelfPresent();
-            var msgs = await fetchJson(FIREBASE_DB_URL + '/campfire/messages.json?orderBy=%22ts%22&limitToLast=60');
+            var msgs = await fetchJson(db('messages') + '?orderBy=%22ts%22&limitToLast=60');
             var list = (msgs.data && !msgs.data.error) ? Object.keys(msgs.data).map(function (k) { return Object.assign({ _id: k }, msgs.data[k]); }) : [];
             list.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
             // Tin nhắn tự xóa sau 15 phút: ẩn khỏi màn hình và dọn khỏi Firebase
@@ -405,7 +422,9 @@
             state.color = COLORS[hash % COLORS.length];
         }
         renderColorPicker();
+        renderChairs();
         state.open = true;
+        window.campfireListRooms();
         try {
             var res = await fetch(db('presence'));
             var presData = await res.json();
@@ -475,6 +494,91 @@
         if (state.clockMode === 'stopwatch') { state.swStart = 0; state.swElapsed = 0; ensureSelfPresent(); heartbeat(); renderScene(); return; }
         state.timerEnd = 0; state.timerLeft = 0; state.timerDone = false;
         ensureSelfPresent(); heartbeat(); renderScene();
+    };
+
+    function roomCode() {
+        var chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', code = '';
+        for (var i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+        return code;
+    }
+    async function switchRoom(code, name) {
+        if (state.me && state.open) {
+            fetch(db('presence/' + encodeURIComponent(state.me)), { method: 'DELETE' }).catch(function () {});
+        }
+        state.room = code; state.roomName = name; state.messages = []; state.bubbles = {};
+        Object.keys(state.nodes).forEach(function (k) { state.nodes[k].remove(); });
+        state.nodes = {}; state.display = {}; state.sitting = false;
+        var bar = document.getElementById('cf-current-room');
+        if (bar) bar.textContent = '🏠 ' + name + (code === 'chung' ? '' : ' · Mã phòng: ' + code);
+        ensureSelfPresent(); renderScene(); renderChat();
+        await heartbeat(); await poll(); renderChat();
+    }
+    window.campfireCreateRoom = async function (event) {
+        if (event) event.preventDefault();
+        var name = ((document.getElementById('cf-room-name') || {}).value || '').trim().slice(0, 40) || ('Phòng của ' + myName());
+        var password = ((document.getElementById('cf-room-password') || {}).value || '').trim();
+        var code = roomCode();
+        try {
+            await fetch(FIREBASE_DB_URL + '/campfireRooms/' + code + '/meta.json', {
+                method: 'PUT', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: name, host: myName(), password: password, createdAt: Date.now() })
+            });
+        } catch (e) {}
+        await switchRoom(code, name);
+        if (typeof showToast === 'function') showToast('Đã tạo phòng "' + name + '" · Mã: ' + code);
+        window.campfireListRooms();
+    };
+    window.campfireJoinRoom = async function (event) {
+        if (event) event.preventDefault();
+        var code = ((document.getElementById('cf-join-code') || {}).value || '').trim().toUpperCase();
+        var password = ((document.getElementById('cf-join-password') || {}).value || '').trim();
+        if (!code) return;
+        await window.campfireEnterRoom(code, password);
+    };
+    window.campfireEnterRoom = async function (code, password) {
+        try {
+            var res = await fetch(FIREBASE_DB_URL + '/campfireRooms/' + encodeURIComponent(code) + '/meta.json?_=' + Date.now(), { cache: 'no-store' });
+            var meta = await res.json();
+            if (!meta || meta.error) { if (typeof showToast === 'function') showToast('Không tìm thấy phòng ' + code, 'error'); return; }
+            if (meta.password && meta.password !== (password || '')) {
+                var pw = window.prompt('Phòng "' + meta.name + '" có mật khẩu. Nhập mật khẩu:');
+                if (pw !== meta.password) { if (typeof showToast === 'function') showToast('Mật khẩu phòng chưa đúng.', 'error'); return; }
+            }
+            await switchRoom(code, meta.name || code);
+            if (typeof showToast === 'function') showToast('Đã vào phòng "' + (meta.name || code) + '" 🏠');
+        } catch (e) {
+            if (typeof showToast === 'function') showToast('Chưa vào được phòng, bạn thử lại nhé.', 'error');
+        }
+    };
+    window.campfireLeaveRoom = async function () {
+        await switchRoom('chung', 'Phòng chung VLCM');
+    };
+    window.campfireListRooms = async function () {
+        var box = document.getElementById('cf-room-list');
+        if (!box) return;
+        try {
+            var res = await fetch(FIREBASE_DB_URL + '/campfireRooms.json?shallow=true&_=' + Date.now(), { cache: 'no-store' });
+            var data = await res.json();
+            var codes = data && !data.error ? Object.keys(data) : [];
+            if (!codes.length) { box.innerHTML = '<p class="cf-room-empty">Chưa có phòng nào. Bạn tạo phòng đầu tiên nhé!</p>'; return; }
+            var metas = await Promise.all(codes.slice(-30).map(async function (code) {
+                try {
+                    var r = await fetch(FIREBASE_DB_URL + '/campfireRooms/' + code + '/meta.json', { cache: 'no-store' });
+                    var m = await r.json();
+                    var rp = await fetch(FIREBASE_DB_URL + '/campfireRooms/' + code + '/presence.json?shallow=true', { cache: 'no-store' });
+                    var pres = await rp.json();
+                    return { code: code, meta: m || {}, count: pres && !pres.error ? Object.keys(pres).length : 0 };
+                } catch (e) { return null; }
+            }));
+            metas = metas.filter(Boolean).sort(function (a, b) { return (b.meta.createdAt || 0) - (a.meta.createdAt || 0); });
+            box.innerHTML = metas.map(function (r) {
+                return '<div class="cf-room-item"><div><strong>' + esc(r.meta.name || r.code) + '</strong>' +
+                    '<small>' + (r.meta.password ? '🔒 Có mật khẩu' : '🌐 Công khai') + ' · ' + r.count + ' người · Mã ' + r.code + '</small></div>' +
+                    '<button type="button" onclick="campfireEnterRoom(\'' + r.code + '\')">Vào</button></div>';
+            }).join('') || '<p class="cf-room-empty">Chưa có phòng nào.</p>';
+        } catch (e) {
+            box.innerHTML = '<p class="cf-room-empty">Chưa tải được danh sách phòng.</p>';
+        }
     };
 
     window.campfireSend = async function (event) {
