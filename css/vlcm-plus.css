@@ -408,3 +408,11 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
 .vlp-milestone-text { font-size:16px; color:#e2e8f0; margin:6px 0 20px; }
 .vlp-milestone-btn { background:#fff; color:#0f172a; border:0; border-radius:999px; padding:12px 34px; font-weight:900; font-size:16px; cursor:pointer; }
 .vlp-spark { position:absolute; bottom:38%; width:7px; height:7px; border-radius:999px; animation: vlp-spark 1.6s ease-out infinite; }
+
+/* Ngọn lửa nhiều lớp */
+.vlp-flame-svg { width:34px; height:42px; overflow:visible; }
+.vlp-flame-svg .fl-outer { animation: vlp-flame-sway 1.6s ease-in-out infinite; transform-origin:50% 92%; }
+.vlp-flame-svg .fl-mid { animation: vlp-flame-sway 1.15s ease-in-out infinite reverse; transform-origin:50% 92%; }
+.vlp-flame-svg .fl-inner { animation: vlp-flame-sway .8s ease-in-out infinite; transform-origin:50% 92%; }
+@keyframes vlp-flame-sway { 0%,100%{transform:scale(1,1) rotate(-2.5deg)} 35%{transform:scale(.94,1.13) rotate(2deg)} 65%{transform:scale(1.05,.95) rotate(-1deg)} }
+.vlp-milestone-flame .vlp-flame-svg { width:150px; height:185px; filter:drop-shadow(0 0 42px var(--flame-glow,#ea580c)); }
