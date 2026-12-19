@@ -124,10 +124,17 @@
             var showBubble = bubble && now - bubble.ts < 7000;
             var moving = p.key === state.me ? state.moving : (!!p.moving || Math.abs(targetPos.left - pos.left) > 0.4 || Math.abs(targetPos.top - pos.top) > 0.4);
             var flip = p.key === state.me ? state.dir < 0 : (p.dir || 1) < 0;
-            var timerEnd = p.key === state.me ? state.timerEnd : (p.timerEnd || 0);
+            var isMe = p.key === state.me;
+            var mode = isMe ? state.clockMode : (p.clockMode || 'countdown');
+            var timerEnd = isMe ? state.timerEnd : (p.timerEnd || 0);
             var timerLeft = timerEnd ? Math.max(0, Math.round((timerEnd - now) / 1000)) : 0;
-            var timerBadge = timerEnd && timerLeft > 0
-                ? '<div class="cf-timer-badge">⏱️ ' + String(Math.floor(timerLeft / 60)).padStart(2, '0') + ':' + String(timerLeft % 60).padStart(2, '0') + '</div>' : '';
+            var swStart = isMe ? state.swStart : (p.swStart || 0);
+            var swElapsed = (isMe ? state.swElapsed : (p.swElapsed || 0)) + (swStart ? Math.floor((now - swStart) / 1000) : 0);
+            var fmt = function (sec) { return String(Math.floor(sec / 3600)).padStart(2, '0') + ':' + String(Math.floor(sec / 60) % 60).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); };
+            var timerBadge = '';
+            if (mode === 'stopwatch' && (swStart || swElapsed > 0)) timerBadge = '<div class="cf-timer-badge">⏱️ ' + fmt(swElapsed) + '</div>';
+            else if (mode === 'now' && isMe) { var dn = new Date(now); timerBadge = '<div class="cf-timer-badge">🕐 ' + String(dn.getHours()).padStart(2, '0') + ':' + String(dn.getMinutes()).padStart(2, '0') + '</div>'; }
+            else if (timerEnd && timerLeft > 0) timerBadge = '<div class="cf-timer-badge">⏱️ ' + String(Math.floor(timerLeft / 60)).padStart(2, '0') + ':' + String(timerLeft % 60).padStart(2, '0') + '</div>';
             var html = timerBadge + (showBubble ? '<div class="cf-bubble">' + esc(bubble.text) + '</div>' : '') +
                 character(safeColor(p.color), flip, moving, p.key === state.me ? state.sitting : !!p.sitting) +
                 '<div class="cf-name">' + esc(p.name || 'Bạn') + (p.key === state.me ? ' (bạn)' : '') + '</div>';
@@ -361,7 +368,7 @@
         try {
             await fetch(db('presence/' + encodeURIComponent(state.me)), {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: myName(), color: state.color, seat: state.seat, x: Math.round(state.x * 10) / 10, y: Math.round(state.y * 10) / 10, dir: state.dir, moving: state.moving, sitting: state.sitting, timerEnd: state.timerEnd, ts: Date.now() })
+                body: JSON.stringify({ name: myName(), color: state.color, seat: state.seat, x: Math.round(state.x * 10) / 10, y: Math.round(state.y * 10) / 10, dir: state.dir, moving: state.moving, sitting: state.sitting, timerEnd: state.timerEnd, swStart: state.swStart, swElapsed: state.swElapsed, clockMode: state.clockMode, ts: Date.now() })
             });
         } catch (e) {}
     }
@@ -383,7 +390,7 @@
         state.presence[state.me] = {
             name: myName(), color: state.color,
             seat: state.seat >= 0 ? state.seat : 0,
-            x: state.x, y: state.y, dir: state.dir, moving: state.moving, sitting: state.sitting, timerEnd: state.timerEnd, ts: Date.now()
+            x: state.x, y: state.y, dir: state.dir, moving: state.moving, sitting: state.sitting, timerEnd: state.timerEnd, swStart: state.swStart, swElapsed: state.swElapsed, clockMode: state.clockMode, ts: Date.now()
         };
     }
 
@@ -446,10 +453,10 @@
         document.querySelectorAll('.cf-timer-modes button').forEach(function (b) {
             b.classList.toggle('active', b.getAttribute('data-mode') === mode);
         });
-        renderScene();
+        ensureSelfPresent(); heartbeat(); renderScene();
     };
     window.campfireTimerStart = function () {
-        if (state.clockMode === 'stopwatch') { if (!state.swStart) state.swStart = Date.now(); renderScene(); return; }
+        if (state.clockMode === 'stopwatch') { if (!state.swStart) state.swStart = Date.now(); ensureSelfPresent(); heartbeat(); renderScene(); return; }
         if (state.clockMode === 'now') return;
         var min = parseInt((document.getElementById('cf-timer-min') || {}).value, 10) || 25;
         var secs = state.timerLeft > 0 && !state.timerEnd ? state.timerLeft : Math.max(1, Math.min(180, min)) * 60;
@@ -459,13 +466,13 @@
     window.campfireTimerPause = function () {
         if (state.clockMode === 'stopwatch') {
             if (state.swStart) { state.swElapsed += Math.floor((Date.now() - state.swStart) / 1000); state.swStart = 0; }
-            renderScene(); return;
+            ensureSelfPresent(); heartbeat(); renderScene(); return;
         }
         if (state.timerEnd) state.timerLeft = Math.max(0, Math.round((state.timerEnd - Date.now()) / 1000));
         state.timerEnd = 0; ensureSelfPresent(); heartbeat(); renderScene();
     };
     window.campfireTimerReset = function () {
-        if (state.clockMode === 'stopwatch') { state.swStart = 0; state.swElapsed = 0; renderScene(); return; }
+        if (state.clockMode === 'stopwatch') { state.swStart = 0; state.swElapsed = 0; ensureSelfPresent(); heartbeat(); renderScene(); return; }
         state.timerEnd = 0; state.timerLeft = 0; state.timerDone = false;
         ensureSelfPresent(); heartbeat(); renderScene();
     };
