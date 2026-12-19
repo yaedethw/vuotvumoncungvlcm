@@ -509,6 +509,10 @@
         state.room = code; state.roomName = name; state.messages = []; state.bubbles = {};
         Object.keys(state.nodes).forEach(function (k) { state.nodes[k].remove(); });
         state.nodes = {}; state.display = {}; state.sitting = false;
+        var gameWrap = document.getElementById('cf-game-wrap');
+        if (gameWrap) gameWrap.style.display = code === 'chung' ? 'none' : '';
+        var roomBar = document.getElementById('cf-room-bar');
+        if (roomBar) roomBar.style.display = code === 'chung' ? 'none' : '';
         var bar = document.getElementById('cf-current-room');
         if (bar) bar.textContent = '🏠 ' + name + (code === 'chung' ? '' : ' · Mã phòng: ' + code);
         ensureSelfPresent(); renderScene(); renderChat();
