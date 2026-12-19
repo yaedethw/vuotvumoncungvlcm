@@ -514,16 +514,30 @@
             const total = w.questions.length;
             const answered = Object.keys(w.answers).length;
             const correct = w.questions.reduce((sum, q, i) => sum + (w.answers[i] === q.correctAnswer ? 1 : 0), 0);
-            const head = `<div class="tsa-hw-head">
-                    <span class="tsa-hw-count">Đã làm ${answered}/${total} câu · Đúng ${correct} câu</span>
+            const wrong = answered - correct;
+            const name = (typeof currentUser !== 'undefined' && currentUser && currentUser.name) ? currentUser.name : '';
+            const grid = w.questions.map((q, i) => {
+                const a = w.answers[i];
+                const cls = a === undefined ? '' : (a === q.correctAnswer ? ' is-correct' : ' is-wrong');
+                return `<button type="button" class="tsa-hw-grid-btn${cls}${i === w.idx && !w.done ? ' is-current' : ''}" onclick="tsaHomeworkJump(${i})" aria-label="Câu ${i + 1}">${i + 1}</button>`;
+            }).join('');
+            const side = `<aside class="tsa-hw-side">
+                    <p class="tsa-hw-side-title">Thông tin học sinh</p>
+                    <div class="tsa-hw-student"><span>Họ tên</span><b>${escapeHtml(name)}</b></div>
+                    <p class="tsa-hw-side-count">Đã làm ${answered}/${total} câu · Đúng ${correct} câu</p>
                     <div class="tsa-hw-progress"><div style="width:${Math.round(answered / total * 100)}%"></div></div>
-                </div>`;
+                    <p class="tsa-hw-legend-title">Chỉ thị màu sắc</p>
+                    <div class="tsa-hw-legend"><span class="tsa-hw-legend-dot is-unanswered">${total - answered}</span> Chưa làm</div>
+                    <div class="tsa-hw-legend"><span class="tsa-hw-legend-dot is-correct">${correct}</span> Đã làm đúng</div>
+                    <div class="tsa-hw-legend"><span class="tsa-hw-legend-dot is-wrong">${wrong}</span> Đã làm sai</div>
+                    <div class="tsa-hw-grid">${grid}</div>
+                </aside>`;
             if (w.done) {
-                return head + `<div class="tsa-hw-done">
+                return `<div class="tsa-hw-layout"><div class="tsa-hw-main"><div class="tsa-hw-card tsa-hw-done">
                         <p class="tsa-hw-done-title">Hoàn thành bài tập về nhà!</p>
                         <p>Bạn đúng <b>${correct}/${total}</b> câu.</p>
                         <button type="button" class="tsa-hw-btn is-primary" onclick="tsaHomeworkRestart()">Làm lại</button>
-                    </div>`;
+                    </div></div>${side}</div>`;
             }
             const q = w.questions[w.idx];
             const picked = w.answers[w.idx];
@@ -536,19 +550,27 @@
             const feedback = locked
                 ? `<div class="tsa-hw-feedback ${picked === q.correctAnswer ? 'is-ok' : 'is-bad'}">${picked === q.correctAnswer ? 'Đúng rồi!' : 'Chưa đúng. Đáp án đúng là ' + q.correctAnswer + '.'}${q.explanation ? `<div class="tsa-hw-explain">${q.explanation}</div>` : ''}</div>`
                 : '';
-            return head + `<div class="tsa-hw-qrow">
-                    <span class="tsa-hw-num">${w.idx + 1}</span>
-                    <div class="tsa-hw-q">${q.content || ''}</div>
+            return `<div class="tsa-hw-layout"><div class="tsa-hw-main">
+                <div class="tsa-hw-card">
+                    <div class="tsa-hw-qrow">
+                        <span class="tsa-hw-num">${w.idx + 1}</span>
+                        <div class="tsa-hw-q">${q.content || ''}</div>
+                    </div>
+                    <div class="tsa-hw-opts">${opts}</div>
+                    ${feedback}
                 </div>
-                <div class="tsa-hw-opts">${opts}</div>
-                ${feedback}
                 <div class="tsa-hw-actions">
-                    <button type="button" class="tsa-hw-btn" ${w.idx === 0 ? 'disabled' : ''} onclick="tsaHomeworkStep(-1)">Quay lại</button>
-                    <span style="flex:1"></span>
+                    <button type="button" class="tsa-hw-btn is-nav" ${w.idx === 0 ? 'disabled' : ''} onclick="tsaHomeworkStep(-1)" aria-label="Câu trước">&lt;</button>
                     ${w.idx < total - 1
-                        ? `<button type="button" class="tsa-hw-btn is-primary" onclick="tsaHomeworkStep(1)">Câu tiếp</button>`
-                        : `<button type="button" class="tsa-hw-btn is-primary" onclick="tsaHomeworkFinish()">Xem kết quả</button>`}
-                </div>`;
+                        ? `<button type="button" class="tsa-hw-btn is-nav" onclick="tsaHomeworkStep(1)">Câu tiếp &gt;</button>`
+                        : `<button type="button" class="tsa-hw-btn is-nav" onclick="tsaHomeworkFinish()">Xem kết quả</button>`}
+                </div>
+            </div>${side}</div>`;
+        }
+        function tsaHomeworkJump(i) {
+            const w = tsaHomeworkState; if (!w) return;
+            w.idx = i; w.done = false;
+            tsaHomeworkRender();
         }
         function tsaHomeworkRender() {
             const box = document.getElementById('tsa-homework-box');
