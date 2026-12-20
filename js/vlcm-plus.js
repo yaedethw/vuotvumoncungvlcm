@@ -1100,3 +1100,34 @@
         REVIEW_INTERVALS: REVIEW_INTERVALS
     };
 })();
+
+// Trang trí Noel toàn web: tuyết rơi, đèn dây, cây thông, ông già Noel
+(function () {
+    function initNoel() {
+        if (document.getElementById('vlcm-noel-snow')) return;
+        var snow = document.createElement('div'); snow.id = 'vlcm-noel-snow';
+        var flakes = '';
+        for (var i = 0; i < 70; i++) {
+            var size = 3 + Math.random() * 6;
+            flakes += '<i style="left:' + (Math.random() * 100) + '%;width:' + size + 'px;height:' + size +
+                'px;--drift:' + Math.round(Math.random() * 90 - 45) + 'px;animation-duration:' +
+                (6 + Math.random() * 8) + 's;animation-delay:-' + (Math.random() * 12) + 's;opacity:' +
+                (0.45 + Math.random() * 0.55) + '"></i>';
+        }
+        snow.innerHTML = flakes;
+        var colors = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#ec4899', '#facc15'];
+        var lights = document.createElement('div'); lights.id = 'vlcm-noel-lights';
+        var bulbs = '';
+        for (var j = 0; j < 42; j++) {
+            var c = colors[j % colors.length];
+            bulbs += '<i style="background:' + c + ';box-shadow:0 0 13px ' + c + ';animation-delay:' + (j * 0.09) + 's"></i>';
+        }
+        lights.innerHTML = bulbs;
+        var tree = document.createElement('div'); tree.id = 'vlcm-noel-tree'; tree.textContent = '🎄';
+        var santa = document.createElement('div'); santa.id = 'vlcm-noel-santa'; santa.textContent = '🎅';
+        document.body.appendChild(snow); document.body.appendChild(lights);
+        document.body.appendChild(tree); document.body.appendChild(santa);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initNoel);
+    else initNoel();
+})();
