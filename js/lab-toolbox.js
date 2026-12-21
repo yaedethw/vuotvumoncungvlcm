@@ -253,7 +253,10 @@
             '<div class="vlab-search"><input type="search" id="vlab-search" placeholder="🔍 Tra cứu thí nghiệm: con lắc, ném xiên, chuẩn độ, mạch điện..." aria-label="Tra cứu thí nghiệm"></div>' +
             '<div class="vlab-tabs">' + TABS.map(function (tb) {
                 return '<button class="vlab-tab" data-tab="' + tb[0] + '">' + tb[1] + '</button>';
-            }).join('') + '</div><div class="vlab-body" id="vlab-body"></div></div>';
+            }).join('') + '</div>' +
+            '<p id="vlab-empty" class="vlab-empty" style="display:none">Không tìm thấy thí nghiệm phù hợp, thử từ khóa khác nhé.</p>' +
+            '<div class="vlab-catalog" id="vlab-catalog"></div>' +
+            '<div class="vlab-body" id="vlab-body"></div></div>';
         ov.addEventListener('click', function (e) { if (e.target === ov) window.closeLabToolbox(); });
         document.body.appendChild(ov);
         ov.querySelectorAll('.vlab-tab').forEach(function (b) {
