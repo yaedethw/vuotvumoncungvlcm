@@ -10,7 +10,7 @@ window.allExamsData = window.allExamsData || {};
 
 (function () {
     'use strict';
-    var VERSION = '272';
+    var VERSION = '273';
     var pending = {}; // examId -> Promise
 
     function isLoaded(examId) {
@@ -54,7 +54,10 @@ window.allExamsData = window.allExamsData || {};
 
     // Tải nền lúc trình duyệt rảnh (gọi sau khi đăng nhập thành công).
     window.preloadExamQuestionsWhenIdle = function () {
-        var run = function () { window.ensureAllExamQuestions(); };
+        // Không tải nền đề tổng hợp VLCMTH (~180 KB/đề, câu trùng 3 đề gốc):
+        // chỉ tải khi học sinh mở đúng đề đó.
+        var ids = knownExamIds().filter(function (id) { return id.indexOf('vlcmth') !== 0; });
+        var run = function () { window.ensureAllExamQuestions(ids); };
         if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 4000 });
         else setTimeout(run, 1500);
     };

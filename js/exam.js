@@ -1069,7 +1069,14 @@
         let examCurrentPassageGroup = -1;
 
         function isSplitPassageExam(meta) {
-            return !!(meta && meta.type === 'TSA' && (meta.category === 'reading' || meta.category === 'science'));
+            return !!(meta && meta.type === 'TSA' && (meta.category === 'reading' || meta.category === 'science' || meta.category === 'comprehensive'));
+        }
+        // Đề tổng hợp VLCMTH: mỗi câu gắn section math/reading/science.
+        const TSA_SECTION_LABELS = { math: 'Tư duy Toán học', reading: 'Tư duy Đọc hiểu', science: 'Tư duy Khoa học' };
+        function tsaQuestionSection(q) { return (q && q.section) || null; }
+        function isComprehensiveExam() {
+            const meta = (typeof examsMeta !== 'undefined') ? examsMeta.find(e => e.id === currentExamId) : null;
+            return !!(meta && meta.type === 'TSA' && meta.category === 'comprehensive');
         }
 
         // Tách khối văn bản ở đầu nội dung câu hỏi (nếu có) khỏi phần câu hỏi.
@@ -1104,15 +1111,25 @@
             const stems = [];
             examData.forEach((q, index) => {
                 const split = splitPassageContent(q.content);
-                if (split.passage) {
-                    groups.push({ html: split.passage, start: index, end: index });
+                const section = tsaQuestionSection(q);
+                const prevSection = index > 0 ? tsaQuestionSection(examData[index - 1]) : null;
+                if (section && section !== prevSection && !split.passage) {
+                    // Sang phần mới (đề tổng hợp) mà câu đầu phần không có ngữ liệu:
+                    // mở nhóm mới với trang giới thiệu phần.
+                    groups.push({
+                        html: '<div class="exam-passage-placeholder"><i class="fa-solid fa-book-open"></i><br><b>Phần ' + (TSA_SECTION_LABELS[section] || section) + '</b><br>Đọc kỹ ngữ liệu của nhóm câu hỏi này ở cột bên phải, rồi trả lời từng câu nhé.</div>',
+                        start: index, end: index, section: section
+                    });
+                } else if (split.passage) {
+                    groups.push({ html: split.passage, start: index, end: index, section: section });
                 } else if (groups.length === 0) {
                     groups.push({
                         html: '<div class="exam-passage-placeholder"><i class="fa-solid fa-book-open"></i><br>Đọc kỹ ngữ liệu của nhóm câu hỏi này ở cột bên phải, rồi trả lời từng câu nhé.</div>',
-                        start: index, end: index
+                        start: index, end: index, section: section
                     });
                 }
                 const groupIndex = groups.length - 1;
+                if (section && !groups[groupIndex].section) groups[groupIndex].section = section;
                 groups[groupIndex].end = index;
                 questionGroup[index] = groupIndex;
                 stems[index] = split.passage ? split.stem : q.content;
@@ -1274,13 +1291,17 @@
             const layout = document.getElementById('exam-split-layout');
             const passagePanel = document.getElementById('exam-passage-panel');
             const questionsHint = document.getElementById('exam-questions-hint');
-            if (layout) layout.classList.toggle('is-split', examSplitLayout);
-            if (passagePanel) passagePanel.classList.toggle('hidden', !examSplitLayout);
+            // Đề tổng hợp bắt đầu bằng phần Toán (1 câu/thẻ + sidebar như thi
+            // thật); sang Đọc hiểu/Khoa học mới bật chia cột ngữ liệu trong
+            // showTsaQuestion theo section của câu hiện tại.
+            const startSplit = examSplitLayout && !(meta && meta.category === 'comprehensive');
+            if (layout) layout.classList.toggle('is-split', startSplit);
+            if (passagePanel) passagePanel.classList.toggle('hidden', !startSplit);
             const passageResizer = document.getElementById('exam-passage-resizer');
-            if (passageResizer) passageResizer.classList.toggle('hidden', !examSplitLayout);
-            if (examSplitLayout) applyExamPassageWidth(getSavedExamPassageWidth(), false);
+            if (passageResizer) passageResizer.classList.toggle('hidden', !startSplit);
+            if (startSplit) applyExamPassageWidth(getSavedExamPassageWidth(), false);
             if (questionsHint) {
-                questionsHint.textContent = examSplitLayout
+                questionsHint.textContent = startSplit
                     ? (meta.category === 'reading' ? 'Đọc văn bản bên trái' : 'Xem ngữ liệu bên trái')
                     : '';
             }
@@ -1403,7 +1424,7 @@
             const questionsScroll = document.getElementById('exam-questions-scroll');
             if (questionsScroll) questionsScroll.scrollTop = 0;
             initExamPassageScrollSpy();
-            if (examSplitLayout) {
+            if (examSplitLayout && !isComprehensiveExam()) {
                 examCurrentPassageGroup = 0;
                 showExamPassageGroup(0, true);
                 applyExamSectionVisibility();
@@ -1910,8 +1931,18 @@
             if (nameEl) nameEl.textContent = (currentUser && currentUser.name) || '';
             const grid = document.getElementById('tsa-lab-grid');
             if (grid) {
-                grid.innerHTML = (examQuestionsData || []).map((q, i) =>
-                    `<button type="button" id="tsa-lab-btn-${q.id}" class="tsa-lab-grid-btn" onclick="showTsaQuestion(${i})" title="Câu ${i + 1}">${i + 1}</button>`).join('');
+                // Đề tổng hợp: hàng nút nhảy nhanh 3 phần phía trên lưới câu.
+                let sectionNav = '';
+                if (isComprehensiveExam()) {
+                    const firstIdx = {};
+                    (examQuestionsData || []).forEach((q, i) => { if (q.section && firstIdx[q.section] === undefined) firstIdx[q.section] = i; });
+                    sectionNav = '<div class="tsa-section-jump" style="grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">'
+                        + ['math', 'reading', 'science'].filter(k => firstIdx[k] !== undefined).map((k, i) =>
+                            `<button type="button" onclick="showTsaQuestion(${firstIdx[k]})" style="flex:1;padding:8px 4px;border-radius:8px;border:1px solid #ddd6fe;background:#f5f3ff;color:#5b21b6;font-weight:800;font-size:12.5px;cursor:pointer;">Phần ${i + 1}: ${TSA_SECTION_LABELS[k]}</button>`).join('')
+                        + '</div>';
+                }
+                grid.innerHTML = sectionNav + (examQuestionsData || []).map((q, i) =>
+                    `<button type="button" id="tsa-lab-btn-${q.id}" class="tsa-lab-grid-btn" onclick="showTsaQuestion(${i})" title="Câu ${i + 1}${q.section ? ' · ' + (TSA_SECTION_LABELS[q.section] || '') : ''}">${i + 1}</button>`).join('');
             }
             // Nút đánh dấu (bookmark) góc phải mỗi thẻ câu hỏi
             document.querySelectorAll('#exam-content-container .exam-question-item').forEach((item, i) => {
@@ -1934,6 +1965,25 @@
             const items = document.querySelectorAll('#exam-content-container .exam-question-item');
             if (!items.length) return;
             tsaLabIndex = Math.max(0, Math.min(items.length - 1, index));
+            // Đề tổng hợp: Toán = 1 câu/thẻ + sidebar; Đọc hiểu/Khoa học =
+            // chia cột ngữ liệu + drawer. Chuyển layout theo câu hiện tại.
+            if (isComprehensiveExam()) {
+                const examData = (typeof allExamsData !== 'undefined' && allExamsData[currentExamId]) || [];
+                const section = tsaQuestionSection(examData[tsaLabIndex]);
+                const wantSplit = section === 'reading' || section === 'science';
+                const view = document.getElementById('view-active-exam');
+                if (view) view.classList.toggle('tsa-split', wantSplit);
+                const layout = document.getElementById('exam-split-layout');
+                if (layout) layout.classList.toggle('is-split', wantSplit);
+                const passagePanel = document.getElementById('exam-passage-panel');
+                if (passagePanel) passagePanel.classList.toggle('hidden', !wantSplit);
+                const passageResizer = document.getElementById('exam-passage-resizer');
+                if (passageResizer) passageResizer.classList.toggle('hidden', !wantSplit);
+                if (wantSplit) applyExamPassageWidth(getSavedExamPassageWidth(), false);
+                const hint = document.getElementById('exam-questions-hint');
+                if (hint) hint.textContent = wantSplit ? (section === 'reading' ? 'Đọc văn bản bên trái' : 'Xem ngữ liệu bên trái') : '';
+                if (!wantSplit) toggleTsaDrawer(false);
+            }
             const splitMode = document.getElementById('view-active-exam')?.classList.contains('tsa-split');
             const groupLabel = document.getElementById('tsa-split-group-label');
             let group = null;
@@ -1949,7 +1999,8 @@
                         const range = group.start === group.end
                             ? `Câu ${group.start + 1}`
                             : `Câu ${group.start + 1}-${group.end + 1}`;
-                        groupLabel.textContent = `Ngữ liệu ${g + 1}/${examPassageGroups.length} · ${range}`;
+                        const secLabel = group.section ? `Phần ${['math', 'reading', 'science'].indexOf(group.section) + 1}/3 · ${TSA_SECTION_LABELS[group.section]} · ` : '';
+                        groupLabel.textContent = `${secLabel}Ngữ liệu ${g + 1}/${examPassageGroups.length} · ${range}`;
                         groupLabel.classList.remove('hidden');
                     }
                 } else {
@@ -1959,7 +2010,14 @@
                 toggleTsaDrawer(false);
             } else {
                 items.forEach((item, i) => item.classList.toggle('hidden', i !== tsaLabIndex));
-                if (groupLabel) groupLabel.classList.add('hidden');
+                if (groupLabel && isComprehensiveExam()) {
+                    const examData = (typeof allExamsData !== 'undefined' && allExamsData[currentExamId]) || [];
+                    const section = tsaQuestionSection(examData[tsaLabIndex]);
+                    groupLabel.textContent = section
+                        ? `Phần ${['math', 'reading', 'science'].indexOf(section) + 1}/3 · ${TSA_SECTION_LABELS[section]} · Câu ${tsaLabIndex + 1}/${items.length}`
+                        : '';
+                    groupLabel.classList.toggle('hidden', !section);
+                } else if (groupLabel) groupLabel.classList.add('hidden');
                 if (examSplitLayout) {
                     const g = examQuestionPassageGroup[tsaLabIndex];
                     if (g !== undefined) showExamPassageGroup(g, true);
@@ -2558,8 +2616,19 @@
             let scoreScale = null;
             if (currentExamType === 'TSA') {
                 const meta = examsMeta.find(e => e.id === currentExamId) || {};
-                scoreScale = meta.category === 'reading' ? 20 : 40;
-                totalScore = vlcmCalibratedSectionScore(examQuestionsData, scoreScale);
+                if (meta.category === 'comprehensive') {
+                    // Đề tổng hợp thang 100 = Toán 40 + Đọc hiểu 20 + Khoa học 40,
+                    // chuẩn hóa từng phần như đề lẻ.
+                    scoreScale = 100;
+                    totalScore = Math.round((
+                        vlcmCalibratedSectionScore(examQuestionsData.filter(q => q.section === 'math'), 40)
+                        + vlcmCalibratedSectionScore(examQuestionsData.filter(q => q.section === 'reading'), 20)
+                        + vlcmCalibratedSectionScore(examQuestionsData.filter(q => q.section === 'science'), 40)
+                    ) * 10) / 10;
+                } else {
+                    scoreScale = meta.category === 'reading' ? 20 : 40;
+                    totalScore = vlcmCalibratedSectionScore(examQuestionsData, scoreScale);
+                }
             } else if (currentExamType === 'HSA') {
                 totalScore = correctCount;
             }
@@ -3101,7 +3170,7 @@ function openSubmitModal() {
                 item.classList.toggle('hidden', parseInt(item.dataset.group, 10) !== reviewCurrentGroup);
             });
             const label = document.getElementById('review-section-label');
-            if (label) label.textContent = `Phần ${reviewCurrentGroup + 1}/${reviewPassageGroups.length} · Câu ${group.start + 1} – ${group.end + 1}`;
+            if (label) label.textContent = (group.section ? `${TSA_SECTION_LABELS[group.section]} · ` : '') + `Phần ${reviewCurrentGroup + 1}/${reviewPassageGroups.length} · Câu ${group.start + 1} – ${group.end + 1}`;
             const prev = document.getElementById('review-section-prev');
             const next = document.getElementById('review-section-next');
             if (prev) prev.disabled = reviewCurrentGroup <= 0;
