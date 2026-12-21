@@ -107,7 +107,11 @@
         {id:'li10-bao-toan-co-nang',name:'Bảo toàn cơ năng của con lắc đơn',subject:'Vật lí',grade:'10',kind:'pendulum',apparatus:'Con lắc đơn (dây treo, quả nặng), giá đỡ, thước đo góc, cổng quang điện ở vị trí thấp nhất.',principle:'Bỏ qua ma sát: cơ năng bảo toàn mgh = ½mv²max, với h = L(1 − cosα) là độ cao thả so với vị trí thấp nhất; v_max = √(2gh) không phụ thuộc khối lượng quả nặng.',steps:'Đo chiều dài dây L → kéo quả nặng lệch góc α rồi thả không vận tốc đầu → cổng quang điện đo v tại vị trí thấp nhất → so với √(2gL(1 − cosα))',observation:'Quả nặng nhanh nhất ở vị trí thấp nhất, chậm dần khi lên cao; góc thả càng lớn tốc độ cực đại càng lớn.',safety:'Giữ khoảng trống cho quả nặng dao động, dây treo chắc chắn.',param:{label:'Góc thả α (L = 1 m, g = 10 m/s²)',min:10,max:60,step:5,value:30,unit:'°'},result:function(v){var h=1-Math.cos(v*Math.PI/180);return `α = ${v}°: độ cao thả h = ${f(h,3)} m, tốc độ cực đại <b>v_max = ${f(Math.sqrt(20*h))} m/s</b> ở vị trí thấp nhất.`;}},
         {id:'li11-giao-thoa-song-nuoc',name:'Giao thoa sóng nước hai nguồn',subject:'Vật lí',grade:'11',kind:'wave',apparatus:'Khay nước trong suốt, hai nguồn rung S₁ S₂ gắn cần rung, máy phát tần số, đèn chiếu sáng, thước.',principle:'Hai nguồn kết hợp cùng tần số: điểm cực đại khi d₂ − d₁ = kλ, cực tiểu khi d₂ − d₁ = (k + ½)λ; bước sóng λ = v/f.',steps:'Đổ nước mỏng vào khay → cho hai đầu rung chạm mặt nước, bật máy phát tần số → chiếu đèn quan sát hệ gợn sóng → đo λ và đổi tần số',observation:'Mặt nước xuất hiện các đường gợn cực đại xen kẽ vùng yên (cực tiểu) dạng hyperbol; tần số càng cao các gợn càng sít nhau.',safety:'Giữ máy phát tần số khô, tránh nước bắn vào thiết bị điện.',param:{label:'Tần số rung f (v sóng nước ≈ 0,30 m/s)',min:5,max:25,step:1,value:10,unit:'Hz'},result:function(v){return `f = ${v} Hz: bước sóng <b>λ = v/f = ${f(30/v,1)} cm</b>; hai gợn cực đại liên tiếp cách nhau khoảng λ/2 = ${f(15/v,1)} cm dọc đường nối hai nguồn.`;}},
         {id:'li11-may-phat-dien',name:'Máy phát điện xoay chiều đơn giản',subject:'Vật lí',grade:'11',kind:'magnet',apparatus:'Khung dây quay, nam châm chữ U, tay quay, vòng trượt và chổi quét, bóng đèn.',principle:'Khung dây N vòng quay đều trong từ trường B: suất điện động e = E₀sin(ωt) với E₀ = NBSω; quay càng nhanh điện áp càng lớn và đèn nhấp nháy càng nhanh.',steps:'Quay tay quay đều → quan sát bóng đèn sáng nhấp nháy → quay nhanh dần và so độ sáng/tần số nhấp nháy',observation:'Đèn sáng tối luân phiên theo chiều dòng điện đổi dấu mỗi nửa vòng quay; quay nhanh đèn sáng hơn, nhấp nháy nhanh hơn.',safety:'Quay đều tay, tránh kẹp tay vào tay quay và chổi quét.',param:{label:'Tần số quay khung dây (N = 100 vòng, B = 0,1 T, S = 0,01 m²)',min:1,max:10,step:1,value:5,unit:'vòng/s'},result:function(v){var E0=100*0.1*0.01*2*Math.PI*v;return `Quay ${v} vòng/s: E₀ = NBSω = <b>${f(E0)} V</b>, giá trị hiệu dụng E = ${f(E0/Math.SQRT2)} V, dòng điện đổi chiều ${2*v} lần mỗi giây.`;}},
-        {id:'li12-dang-tich',name:'Quá trình đẳng tích (p/T không đổi)',subject:'Vật lí',grade:'12',kind:'gas',apparatus:'Bình thủy tinh kín thể tích không đổi, áp kế, nhiệt kế, chậu nước nóng, đèn cồn.',principle:'Thể tích không đổi: p/T = hằng số (định luật Charles/Gay-Lussac dạng đẳng tích, T tính bằng Kelvin); đun nóng khí trong bình kín làm áp suất tăng tỉ lệ với nhiệt độ tuyệt đối.',steps:'Ghi áp suất và nhiệt độ ban đầu → đun chậu nước nóng dần → ghi p, T ở các nhiệt độ khác nhau → kiểm tra p/T không đổi',observation:'Kim áp kế tăng dần khi nước nóng lên dù thể tích bình không đổi; các phân tử khí chuyển động nhanh hơn, va chạm thành bình mạnh hơn.',safety:'Không đun quá nóng bình kín (áp suất tăng gây nổ vỡ); cẩn thận nước nóng gây bỏng.',param:{label:'Nhiệt độ khí (p₁ = 1 atm ở 300 K)',min:300,max:450,step:10,value:360,unit:'K'},result:function(v){var pp=v/300;return `T = ${v} K, V không đổi: <b>p = ${f(pp)} atm ≈ ${f(pp*101.3,1)} kPa</b> (p/T = 1/300 atm/K).`;}}
+        {id:'li12-dang-tich',name:'Quá trình đẳng tích (p/T không đổi)',subject:'Vật lí',grade:'12',kind:'gas',apparatus:'Bình thủy tinh kín thể tích không đổi, áp kế, nhiệt kế, chậu nước nóng, đèn cồn.',principle:'Thể tích không đổi: p/T = hằng số (định luật Charles/Gay-Lussac dạng đẳng tích, T tính bằng Kelvin); đun nóng khí trong bình kín làm áp suất tăng tỉ lệ với nhiệt độ tuyệt đối.',steps:'Ghi áp suất và nhiệt độ ban đầu → đun chậu nước nóng dần → ghi p, T ở các nhiệt độ khác nhau → kiểm tra p/T không đổi',observation:'Kim áp kế tăng dần khi nước nóng lên dù thể tích bình không đổi; các phân tử khí chuyển động nhanh hơn, va chạm thành bình mạnh hơn.',safety:'Không đun quá nóng bình kín (áp suất tăng gây nổ vỡ); cẩn thận nước nóng gây bỏng.',param:{label:'Nhiệt độ khí (p₁ = 1 atm ở 300 K)',min:300,max:450,step:10,value:360,unit:'K'},result:function(v){var pp=v/300;return `T = ${v} K, V không đổi: <b>p = ${f(pp)} atm ≈ ${f(pp*101.3,1)} kPa</b> (p/T = 1/300 atm/K).`;}},
+        {id:'hoa12-keo-soi-nylon66',name:'Kéo sợi tơ nylon-6,6 từ mặt phân cách hai dung dịch',subject:'Hóa học',grade:'12',kind:'beaker',apparatus:'Cốc thủy tinh 250 mL, dung dịch hexamethylenediamine trong nước (có NaOH), dung dịch adipoyl chloride trong hexane, kẹp gắp hoặc đũa thủy tinh, ống cuốn sợi, găng tay và kính bảo hộ.',principle:'Trùng ngưng bề mặt (trùng ngưng tại mặt phân cách): n H₂N–[CH₂]₆–NH₂ + n ClOC–[CH₂]₄–COCl → [–NH–[CH₂]₆–NH–CO–[CH₂]₄–CO–]ₙ + 2n HCl. Polymer chỉ tạo thành ở mặt phân cách hai lớp dung dịch không trộn lẫn; kéo màng polymer lên, monomer mới khuếch tán tới mặt phân cách nên sợi tạo thành liên tục. Mắt xích nylon-6,6 có M = 226 g/mol; NaOH trong lớp nước trung hòa HCl sinh ra.',steps:'Rót dung dịch hexamethylenediamine (lớp nước, ở dưới) vào cốc → rót nhẹ dung dịch adipoyl chloride trong hexane lên trên thành lớp riêng → chờ màng polymer mỏng xuất hiện ở mặt phân cách → dùng kẹp gắp nhấc màng lên và kéo sợi đều tay, cuốn quanh ống cuốn sợi → rửa sợi bằng nước, để khô',observation:'Ở mặt phân cách xuất hiện màng trắng mỏng; nhấc màng lên kéo được sợi nylon trắng, dai, kéo dài liên tục chừng nào hai monomer còn gặp nhau ở mặt phân cách. Kéo càng đều sợi càng mảnh và dài.',safety:'Adipoyl chloride ăn mòn, phản ứng mạnh với nước sinh HCl; hexane dễ cháy, hexamethylenediamine và NaOH gây bỏng: giáo viên biểu diễn trong tủ hút, đeo găng tay và kính bảo hộ, không chạm tay trần vào sợi vừa kéo, thu gom dung dịch thừa vào bình chất thải hữu cơ.',param:{label:'Lượng mỗi monomer (hexamethylenediamine = adipoyl chloride)',min:1,max:10,step:1,value:5,unit:'mmol'},result:function(v){return `${v} mmol mỗi monomer tạo tối đa <b>${f(v*226/1000)} g nylon-6,6</b> (M mắt xích = 226 g/mol) và ${2*v} mmol HCl cần khoảng ${f(2*v*40/1000)} g NaOH trung hòa.`;}},
+        {id:'hoa12-dot-soi-phan-biet',name:'Phân biệt tơ tằm, tơ nylon và sợi bông bằng cách đốt',subject:'Hóa học',grade:'12',kind:'flame',variants:[{id:'tam',label:'Tơ tằm'},{id:'nylon',label:'Tơ nylon'},{id:'bong',label:'Sợi bông'}],apparatus:'Đèn cồn, kẹp gắp kim loại, mẫu tơ tằm, mẫu tơ nylon, mẫu sợi bông, đĩa sứ hứng cặn, que đóm.',principle:'Tơ tằm là protein (polyamide thiên nhiên chứa nitrogen) nên khi đốt có mùi tóc cháy, vo viên giòn. Tơ nylon là polyamide tổng hợp: gặp lửa nóng chảy, co lại thành giọt cứng trước khi cháy. Sợi bông là cellulose (polysaccharide): cháy nhanh như giấy, mùi giấy cháy, tro mịn nhẹ. Bấm ba nút để so sánh hiện tượng của từng loại sợi.',steps:'Dùng kẹp gắp một nhúm sợi nhỏ đưa vào mép ngọn lửa đèn cồn → quan sát: sợi có nóng chảy/co lại không, cháy nhanh hay chậm → ngửi nhẹ mùi khói (phẩy tay đưa hơi về phía mũi) → để nguội, bóp nhẹ cặn trên đĩa sứ xem giòn hay cứng → lặp lại với hai loại sợi còn lại',observation:'Tơ tằm: cháy chậm, mùi tóc cháy, cặn vo viên đen giòn bóp vụn được. Tơ nylon: nóng chảy, co khỏi ngọn lửa, nhỏ giọt và đông thành hạt cứng, mùi nhựa nóng chảy. Sợi bông: bắt lửa cháy nhanh, mùi giấy cháy, còn tro xám mịn nhẹ.',safety:'Chỉ đốt nhúm sợi rất nhỏ, gắp bằng kẹp kim loại, hứng cặn trên đĩa sứ, tránh xa vật dễ cháy; nylon nóng chảy nhỏ giọt gây bỏng sâu nên không để giọt rơi vào da; không hít khói trực tiếp.',param:{label:'Tổng khối lượng ba mẫu sợi',min:0.1,max:1,step:0.1,value:0.3,unit:'g'},result:function(v){return `Chia ${f(v,1)} g thành ba mẫu khoảng <b>${f(v/3,2)} g mỗi loại</b> để đốt so sánh; mẫu càng nhỏ hiện tượng nóng chảy/cháy và mùi càng dễ quan sát an toàn.`;}},
+        {id:'hoa12-pvc-beilstein',name:'Nhận biết PVC bằng thử nghiệm ngọn lửa dây đồng (Beilstein)',subject:'Hóa học',grade:'12',kind:'flame',apparatus:'Đèn cồn, dây đồng sạch có đầu vòng, mẫu nhựa PVC, kẹp gắp, đĩa sứ đựng mẫu, kính bảo hộ.',principle:'PVC là poly(vinyl chloride), mắt xích –[CH₂–CHCl]– (M = 62,5 g/mol) chứa khoảng 56,8% chlorine theo khối lượng. Thử nghiệm Beilstein: dây đồng nung sạch chạm vào mẫu chứa halogen rồi đưa lại vào ngọn lửa tạo hợp chất đồng của chlorine bay hơi, nhuộm ngọn lửa màu xanh lục đặc trưng. Lưu ý: Beilstein nhận biết halogen nói chung, không riêng PVC.',steps:'Nung đầu vòng dây đồng trên đèn cồn tới khi ngọn lửa không còn màu xanh (dây đã sạch) → để nguội bớt, chạm đầu vòng vào mẫu PVC cho một ít nhựa bám vào → đưa đầu vòng trở lại mép ngọn lửa → quan sát màu xanh lục bùng lên',observation:'Ngọn lửa chuyển màu xanh lục rõ rệt khi đầu dây đồng dính PVC được đưa vào lửa, chứng tỏ mẫu chứa chlorine (halogen). Dây đồng sạch không có mẫu thì ngọn lửa giữ màu thường.',safety:'Đốt PVC sinh khí HCl độc và khói kích ứng: chỉ thử lượng mẫu cực nhỏ, giáo viên biểu diễn nơi thoáng khí hoặc trong tủ hút, không hít khói, đeo kính bảo hộ; dây đồng rất nóng sau khi nung, để nguội trên đĩa sứ.',param:{label:'Khối lượng mẫu PVC',min:0.1,max:2,step:0.1,value:0.5,unit:'g'},result:function(v){return `${f(v,1)} g PVC chứa khoảng <b>${f(v*0.568)} g chlorine</b> (56,8% khối lượng, tương đương ${f(v/62.5*1000,1)} mmol mắt xích –CH₂–CHCl–).`;}}
+
     ];
 
 
@@ -126,6 +130,7 @@
         ['Hóa học','12','Ester – Lipid',['hoa12-ester-hoa','hoa12-xa-phong']],
         ['Hóa học','12','Carbohydrate',['hoa12-glucose-cuoh2','hoa12-trang-bac','hoa12-saccharose-thuy-phan','hoa12-tinh-bot-iot']],
         ['Hóa học','12','Hợp chất chứa nitrogen',['hoa12-amino-acid-chi-thi','hoa12-aniline-br2','hoa12-biuret']],
+        ['Hóa học','12','Polymer',['hoa12-keo-soi-nylon66','hoa12-dot-soi-phan-biet','hoa12-pvc-beilstein']],
         ['Hóa học','12','Pin điện và điện phân',['hoa12-pin-zn-cu','hoa12-dien-phan-cuso4','hoa12-dien-phan-nacl','hoa12-an-mon','hoa12-bao-ve-zn']],
         ['Hóa học','12','Đại cương về kim loại',['hoa12-fe-cuso4','hoa12-nhiet-nhom']],
         ['Hóa học','12','Kim loại kiềm, kiềm thổ và nhôm',['hoa12-na-nuoc','hoa12-cao-nuoc','hoa12-nhiet-phan-caco3','hoa12-al-naoh','hoa12-aloh3-luong-tinh']],
@@ -3203,6 +3208,267 @@
             label('Chậu nước nóng', 196, TABLE - 176, 216, TABLE - 104, 'center');
             label('Đèn cồn', 452, TABLE - 26, 344, TABLE + 8);
         }
+
+        function sceneNylon66() {
+            caption('Trùng ngưng bề mặt: kéo sợi nylon-6,6 liên tục');
+            var bx = 112, bw = 238, by = TABLE - 154, bh = 154, iface = by + 74;
+            shadow(bx + bw / 2, bw + 24);
+            /* hai lớp dung dịch không trộn lẫn trong cốc */
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(bx + 3, by); ctx.lineTo(bx + 10, by + bh - 3);
+            ctx.lineTo(bx + bw - 10, by + bh - 3); ctx.lineTo(bx + bw - 3, by);
+            ctx.closePath(); ctx.clip();
+            ctx.fillStyle = liquidGrad(bx, iface, by + bh - iface, 'rgba(147,197,253,.95)', 'rgba(37,99,235,.88)');
+            ctx.fillRect(bx, iface, bw, by + bh - iface);
+            ctx.fillStyle = liquidGrad(bx, iface - 48, 48, 'rgba(254,249,195,.96)', 'rgba(253,224,71,.88)');
+            ctx.fillRect(bx, iface - 48, bw, 48);
+            /* monomer khuếch tán về mặt phân cách từ hai phía */
+            for (var i = 0; i < 30; i++) {
+                var prog = (rnd(i * 7) + t * (0.16 + R * 0.22)) % 1;
+                var dx = bx + 18 + rnd(i * 13) * (bw - 36);
+                ctx.fillStyle = i % 2 ? 'rgba(180,83,9,.85)' : 'rgba(30,64,175,.85)';
+                ctx.beginPath();
+                ctx.arc(dx, i % 2 ? iface - 46 + prog * 44 : by + bh - 8 - prog * (by + bh - iface - 12), 3, 0, 7);
+                ctx.fill();
+            }
+            /* màng polymer trắng ở mặt phân cách, gợn sóng */
+            ctx.fillStyle = 'rgba(255,255,255,' + (0.72 + R * 0.26) + ')';
+            ctx.beginPath();
+            ctx.moveTo(bx + 6, iface);
+            for (var px = bx + 6; px <= bx + bw - 6; px += 10) ctx.lineTo(px, iface + Math.sin(t * 3 + px / 20) * 2.2);
+            ctx.lineTo(bx + bw - 6, iface + 7); ctx.lineTo(bx + 6, iface + 7);
+            ctx.closePath(); ctx.fill();
+            ctx.restore();
+            ctx.beginPath();
+            ctx.moveTo(bx, by); ctx.lineTo(bx + 8, by + bh);
+            ctx.quadraticCurveTo(bx + 9, by + bh + 2, bx + 16, by + bh + 2);
+            ctx.lineTo(bx + bw - 16, by + bh + 2);
+            ctx.quadraticCurveTo(bx + bw - 9, by + bh + 2, bx + bw - 8, by + bh);
+            ctx.lineTo(bx + bw, by); glassStroke();
+            line(bx - 3, by, bx + bw + 3, by, GLASS, 3);
+            line(bx + 8, iface, bx + bw - 8, iface, 'rgba(146,64,14,.55)', 1.6, [6, 5]);
+            /* ống cuốn sợi trên giá bên phải */
+            var sx = 502, sy = 142;
+            shadow(sx, 130);
+            line(sx, sy + 26, sx, TABLE - 8, '#475569', 7);
+            ctx.fillStyle = '#334155'; ctx.fillRect(sx - 46, TABLE - 10, 92, 10);
+            ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(sx - 52, sy - 26, 104, 52, 12); else ctx.rect(sx - 52, sy - 26, 104, 52);
+            ctx.fill(); ctx.stroke();
+            ctx.save(); ctx.strokeStyle = 'rgba(100,116,139,.75)'; ctx.lineWidth = 2;
+            var loops = Math.round(4 + R * 7);
+            for (var lp = 0; lp < loops; lp++) {
+                var ly = sy - 20 + lp * (40 / Math.max(1, loops - 1 || 1));
+                ctx.beginPath(); ctx.ellipse(sx, ly, 50, 7, 0, 0, 7); ctx.stroke();
+            }
+            ctx.restore();
+            ctx.fillStyle = '#b45309';
+            ctx.beginPath(); ctx.ellipse(sx, sy - 28, 58, 10, 0, 0, 7); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(sx, sy + 28, 58, 10, 0, 0, 7); ctx.fill();
+            /* sợi đang kéo: mặt phân cách -> kẹp gắp -> ống cuốn */
+            var pullX = bx + bw / 2, gripX = 352, gripY = 104 + Math.sin(t * 2.1) * 5;
+            var pts = [[pullX, iface], [292, 168], [gripX, gripY], [sx - 42, sy - 16]];
+            ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+            ctx.strokeStyle = 'rgba(71,85,105,.55)'; ctx.lineWidth = 5 + R * 3;
+            ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+            ctx.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]);
+            ctx.quadraticCurveTo(410, 92, pts[3][0], pts[3][1]); ctx.stroke();
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.6 + R * 2;
+            ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+            ctx.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]);
+            ctx.quadraticCurveTo(410, 92, pts[3][0], pts[3][1]); ctx.stroke();
+            /* hạt polymer chạy dọc sợi cho thấy sợi dài ra liên tục */
+            for (var b = 0; b < 7; b++) {
+                var bp = (b / 7 + t * 0.28) % 1, seg = bp < 0.62 ? 0 : 1, k = seg ? (bp - 0.62) / 0.38 : bp / 0.62;
+                var ax = seg ? gripX : pullX, ay = seg ? gripY : iface;
+                var cx = seg ? 410 : 292, cy = seg ? 92 : 168;
+                var ex = seg ? pts[3][0] : gripX, ey = seg ? pts[3][1] : gripY;
+                var qx = (1 - k) * (1 - k) * ax + 2 * (1 - k) * k * cx + k * k * ex;
+                var qy = (1 - k) * (1 - k) * ay + 2 * (1 - k) * k * cy + k * k * ey;
+                ctx.fillStyle = 'rgba(37,99,235,.9)';
+                ctx.beginPath(); ctx.arc(qx, qy, 3.2, 0, 7); ctx.fill();
+            }
+            ctx.restore();
+            /* kẹp gắp giữ sợi */
+            line(458, 44, gripX + 2, gripY - 3, '#475569', 7);
+            line(478, 68, gripX + 8, gripY + 7, '#64748b', 7);
+            line(458, 44, gripX + 2, gripY - 3, '#cbd5e1', 2.4);
+            ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(466, 54, 6, 0, 7); ctx.fill();
+            txt('kéo lên đều tay ↑', 222, 96, 13.5, '#1d4ed8');
+            label('Lớp hữu cơ: adipoyl chloride trong hexane', bx + 34, iface - 24, bx + 40, iface - 26);
+            label('Lớp nước: hexamethylenediamine + NaOH', bx + 34, iface + 46, bx + 40, iface + 44);
+            label('Mặt phân cách: nơi polymer tạo thành', bx + bw - 36, iface, bx + bw - 42, iface);
+            label('Sợi tơ nylon-6,6 đang kéo', 306, 150, 306, 152);
+            label('Kẹp gắp kéo sợi', 438, 62, 428, 66);
+            label('Ống cuốn sợi nylon', sx, sy, sx + 34, sy + 8);
+        }
+        function sceneDotSoi() {
+            var aTam = vAmt('tam'), aNylon = vAmt('nylon'), aBong = vAmt('bong');
+            caption(aBong > 0.5 ? 'Sợi bông: cháy nhanh, mùi giấy cháy, tro mịn'
+                : aNylon > 0.5 ? 'Tơ nylon: nóng chảy thành giọt, đông cứng lại'
+                : 'Tơ tằm: mùi tóc cháy, cặn vo viên giòn');
+            alcoholLamp(282, TABLE, 0.52 + aBong * 0.38 - aNylon * 0.14 + R * 0.1);
+            var tipX = 396, tipY = 198, burnX = 294 + aNylon * 18, burnY = 246 - aNylon * 10;
+            /* khói: tơ tằm nhiều nhất, bông ít nhất */
+            var smokeAmt = aTam * 1 + aNylon * 0.45 + aBong * 0.22;
+            ctx.save();
+            for (var i = 0; i < 16; i++) {
+                var prog = (rnd(i * 11) + t * 0.3) % 1;
+                ctx.fillStyle = 'rgba(100,116,139,' + (0.42 * smokeAmt * (1 - prog) * (0.5 + R * 0.7)) + ')';
+                ctx.beginPath();
+                ctx.arc(burnX + Math.sin(t * 2 + i * 1.7) * 14 * prog - prog * 26, burnY - 16 - prog * 108, 5 + prog * 15, 0, 7);
+                ctx.fill();
+            }
+            ctx.restore();
+            /* ngọn lửa lan trên sợi: bông cháy bùng, tằm cháy vừa, nylon gần như chỉ chảy */
+            var flameAmt = aBong * 1 + aTam * 0.5 + aNylon * 0.14;
+            if (flameAmt > 0.03) {
+                ctx.save(); ctx.globalAlpha = Math.min(1, flameAmt);
+                var fh = (34 + R * 26) * (0.55 + flameAmt * 0.6);
+                [['rgba(234,88,12,.55)', 1], ['rgba(249,115,22,.8)', 0.72], ['rgba(250,204,21,.95)', 0.45]].forEach(function (L, li) {
+                    var fw = 40 * L[1] * (0.7 + flameAmt * 0.5), wob = Math.sin(t * 10 + li * 2) * 5;
+                    ctx.beginPath();
+                    ctx.moveTo(burnX - fw / 2, burnY + 8);
+                    ctx.bezierCurveTo(burnX - fw * 0.6, burnY - fh * 0.4, burnX - fw * 0.15 + wob, burnY - fh * 0.8, burnX + wob, burnY - fh);
+                    ctx.bezierCurveTo(burnX + fw * 0.25 + wob, burnY - fh * 0.7, burnX + fw * 0.6, burnY - fh * 0.35, burnX + fw / 2, burnY + 8);
+                    ctx.closePath(); ctx.fillStyle = L[0]; ctx.fill();
+                });
+                ctx.restore();
+            }
+            /* nhúm sợi gắp đưa vào lửa: nylon co ngắn lại, bông đỏ rực ở đầu cháy */
+            var strandCol = mix(mix('#fbbf24', '#7dd3fc', aNylon), '#f8fafc', aBong);
+            var nStrand = Math.round(5 + R * 6);
+            ctx.save(); ctx.lineCap = 'round';
+            for (var si = 0; si < nStrand; si++) {
+                var off = (si - (nStrand - 1) / 2) * 4.2;
+                [[ 'rgba(100,116,139,.6)', 5 ], [ strandCol, 2.7 ]].forEach(function (pass) {
+                    ctx.strokeStyle = pass[0]; ctx.lineWidth = pass[1];
+                    ctx.beginPath();
+                    ctx.moveTo(tipX + off * 0.4, tipY + Math.abs(off) * 0.5);
+                    ctx.quadraticCurveTo((tipX + burnX) / 2 + off, (tipY + burnY) / 2 - 14 + off,
+                        burnX + off * (0.7 - aNylon * 0.45), burnY + Math.sin(si * 2.3) * 6);
+                    ctx.stroke();
+                });
+            }
+            ctx.restore();
+            if (aBong > 0.03) { /* đầu sợi bông đỏ rực + tro bay */
+                ctx.save(); ctx.globalAlpha = aBong;
+                var glow = ctx.createRadialGradient(burnX, burnY, 2, burnX, burnY, 30);
+                glow.addColorStop(0, 'rgba(249,115,22,.95)'); glow.addColorStop(1, 'rgba(249,115,22,0)');
+                ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(burnX, burnY, 30, 0, 7); ctx.fill();
+                for (var f = 0; f < 9; f++) {
+                    var fp = (rnd(f * 7) + t * 0.4) % 1;
+                    ctx.fillStyle = 'rgba(148,163,184,.9)';
+                    ctx.beginPath(); ctx.arc(burnX - 8 + rnd(f * 3) * 30, burnY + 14 + fp * 62, 2.6, 0, 7); ctx.fill();
+                }
+                ctx.restore();
+            }
+            if (aTam > 0.03) { /* vo viên đen giòn ở đầu tơ tằm */
+                ctx.save(); ctx.globalAlpha = aTam;
+                ctx.fillStyle = '#1f2937';
+                ctx.beginPath(); ctx.arc(burnX, burnY + 4, 9 + R * 4, 0, 7); ctx.fill();
+                ctx.fillStyle = 'rgba(255,255,255,.35)';
+                ctx.beginPath(); ctx.arc(burnX - 3, burnY, 3, 0, 7); ctx.fill();
+                ctx.restore();
+            }
+            if (aNylon > 0.03) { /* giọt nylon nóng chảy kéo dài rồi rơi */
+                ctx.save(); ctx.globalAlpha = aNylon;
+                var dropP = (t * 0.45) % 1;
+                ctx.fillStyle = 'rgba(245,158,11,.92)';
+                ctx.beginPath(); ctx.ellipse(burnX, burnY + 12, 7 + R * 3, 12 + R * 5, 0, 0, 7); ctx.fill();
+                ctx.beginPath(); ctx.ellipse(burnX, burnY + 26 + dropP * 58, 5, 7.5, 0, 0, 7); ctx.fill();
+                ctx.fillStyle = 'rgba(255,255,255,.75)';
+                ctx.beginPath(); ctx.arc(burnX - 2.5, burnY + 8, 2.4, 0, 7); ctx.fill();
+                ctx.restore();
+            }
+            /* kẹp gắp kim loại từ phải */
+            line(552, 104, tipX, tipY - 4, '#475569', 7);
+            line(562, 132, tipX + 6, tipY + 8, '#64748b', 7);
+            line(552, 104, tipX, tipY - 4, '#cbd5e1', 2.4);
+            /* đĩa sứ hứng cặn bên phải đèn */
+            shadow(468, 118);
+            ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.ellipse(468, TABLE - 8, 56, 13, 0, 0, 7); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(468, TABLE - 11, 42, 8.5, 0, 0, 7);
+            ctx.fillStyle = '#e2e8f0'; ctx.fill();
+            if (aTam > 0.03) { ctx.save(); ctx.globalAlpha = aTam; ctx.fillStyle = '#1f2937'; ctx.beginPath(); ctx.arc(452, TABLE - 16, 8, 0, 7); ctx.fill(); ctx.restore(); }
+            if (aNylon > 0.03) { ctx.save(); ctx.globalAlpha = aNylon; ctx.fillStyle = 'rgba(217,119,6,.95)'; ctx.beginPath(); ctx.ellipse(468, TABLE - 15, 11, 7, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(464, TABLE - 18, 3, 0, 7); ctx.fill(); ctx.restore(); }
+            if (aBong > 0.03) { ctx.save(); ctx.globalAlpha = aBong; ctx.fillStyle = 'rgba(148,163,184,.95)'; ctx.beginPath(); ctx.ellipse(484, TABLE - 14, 20, 6, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(226,232,240,.98)'; ctx.beginPath(); ctx.ellipse(480, TABLE - 17, 13, 4, 0, 0, 7); ctx.fill(); ctx.restore(); }
+            txt(aBong > 0.5 ? 'mùi giấy cháy' : aNylon > 0.5 ? 'mùi nhựa nóng chảy' : 'mùi tóc cháy', 148, 118, 14, '#7c2d12');
+            label('Mẫu sợi đang đốt', burnX, burnY, burnX + 26, burnY - 26);
+            label('Kẹp gắp kim loại', 500, 128, 492, 132);
+            label('Đèn cồn', 282, TABLE - 20, 248, TABLE - 22);
+            label('Khói khi đốt sợi', 250, 150, 262, 152);
+            label('Đĩa sứ hứng cặn sau đốt', 468, TABLE - 12, 500, TABLE - 14);
+        }
+        function scenePVCBeilstein() {
+            caption('Beilstein: PVC nhuộm ngọn lửa xanh lục');
+            alcoholLamp(262, TABLE, 0.58 + R * 0.3);
+            /* ngọn lửa xanh lục phủ quanh đầu dây đồng */
+            var gx = 262, gBase = TABLE - 40, gTip = gBase - (74 + R * 42);
+            ctx.save();
+            [['rgba(5,150,105,.58)', 1], ['rgba(16,185,129,.78)', 0.74], ['rgba(52,211,153,.92)', 0.5], ['rgba(167,243,208,.97)', 0.28]].forEach(function (L, li) {
+                var fw = 58 * L[1] * (0.75 + R * 0.45), fh = (gBase - gTip) * L[1];
+                var wob = Math.sin(t * 9 + li * 1.8) * (6 - li);
+                ctx.beginPath();
+                ctx.moveTo(gx - fw / 2, gBase);
+                ctx.bezierCurveTo(gx - fw * 0.62, gBase - fh * 0.42, gx - fw * 0.16 + wob * 0.6, gBase - fh * 0.8, gx + wob, gBase - fh);
+                ctx.bezierCurveTo(gx + fw * 0.22 + wob * 0.6, gBase - fh * 0.72, gx + fw * 0.62, gBase - fh * 0.4, gx + fw / 2, gBase);
+                ctx.closePath(); ctx.fillStyle = L[0]; ctx.fill();
+            });
+            for (var i = 0; i < 12; i++) {
+                var prog = (rnd(i * 7) + t * 0.5) % 1;
+                ctx.fillStyle = 'rgba(16,185,129,' + (0.85 * (1 - prog)) + ')';
+                ctx.beginPath();
+                ctx.arc(gx + (rnd(i * 3) - 0.5) * 54, gBase - prog * (gBase - gTip + 34), 3, 0, 7);
+                ctx.fill();
+            }
+            ctx.restore();
+            /* dây đồng đầu vòng đưa vào ngọn lửa, cán cầm bên phải */
+            line(552, 82, 438, 146, '#334155', 10);
+            line(438, 146, 292, 224, '#b45309', 5.5);
+            line(438, 146, 292, 224, '#f59e0b', 2);
+            ctx.save(); ctx.strokeStyle = '#b45309'; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.arc(278, 230, 15, 0, 7); ctx.stroke();
+            ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(278, 230, 15, Math.PI * 0.9, Math.PI * 1.7); ctx.stroke();
+            ctx.restore();
+            /* mẫu PVC dạng thanh, kẹp gắp từ trái chạm vào đầu vòng dây đồng */
+            ctx.save(); ctx.translate(196, 188); ctx.rotate(0.52);
+            ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(-78, -14, 156, 28, 7); else ctx.rect(-78, -14, 156, 28);
+            ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = 'rgba(100,116,139,.45)'; ctx.lineWidth = 2;
+            line(-70, 0, 62, 0, 'rgba(100,116,139,.45)', 2);
+            ctx.fillStyle = 'rgba(16,185,129,.5)';
+            ctx.beginPath(); ctx.ellipse(72, 0, 10, 12, 0, 0, 7); ctx.fill();
+            ctx.restore();
+            line(52, 66, 140, 140, '#475569', 7);
+            line(76, 52, 148, 128, '#64748b', 7);
+            line(52, 66, 140, 140, '#cbd5e1', 2.4);
+            /* đĩa sứ đựng mẫu PVC dự phòng bên phải */
+            shadow(486, 124);
+            ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.ellipse(486, TABLE - 8, 58, 13, 0, 0, 7); ctx.fill(); ctx.stroke();
+            ctx.save(); ctx.translate(486, TABLE - 22); ctx.rotate(-0.16);
+            ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#64748b';
+            ctx.fillRect(-42, -8, 84, 16); ctx.strokeRect(-42, -8, 84, 16);
+            ctx.restore();
+            ctx.save(); ctx.translate(472, TABLE - 36); ctx.rotate(0.22);
+            ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#64748b';
+            ctx.fillRect(-34, -7, 68, 14); ctx.strokeRect(-34, -7, 68, 14);
+            ctx.restore();
+            txt('xanh lục = có halogen (Cl)', 116, 306, 13.5, '#047857');
+            label('Dây đồng đầu vòng (Beilstein)', 368, 182, 368, 184);
+            label('Ngọn lửa xanh lục', gx, 252, gx - 30, 254);
+            label('Mẫu nhựa PVC', 196, 188, 182, 172);
+            label('Kẹp gắp mẫu PVC', 104, 104, 100, 100);
+            label('Đèn cồn', 262, TABLE - 20, 228, TABLE - 22);
+            label('Đĩa sứ đựng mẫu PVC', 486, TABLE - 14, 522, TABLE - 16);
+        }
         /* ---------- chọn cảnh theo từng thí nghiệm ---------- */
         var SCENES = {
             'hoa11-chung-cat': sceneDistillation,
@@ -3472,6 +3738,9 @@
             'li11-giao-thoa-song-nuoc': sceneWaterInterference,
             'li11-may-phat-dien': sceneGenerator,
             'li12-dang-tich': sceneIsochoric,
+            'hoa12-keo-soi-nylon66': sceneNylon66,
+            'hoa12-dot-soi-phan-biet': sceneDotSoi,
+            'hoa12-pvc-beilstein': scenePVCBeilstein,
         };
         var scene = SCENES[itemId];
         if (scene) scene();
@@ -3494,6 +3763,19 @@
         function hotspotRole(text) {
             var low = String(text).toLowerCase();
             var extra = [
+                ['mặt phân cách', 'Mặt tiếp xúc giữa hai lớp dung dịch không trộn lẫn: hai monomer chỉ gặp nhau tại đây nên màng polymer tạo thành đúng ở mặt phân cách và kéo lên thành sợi liên tục.'],
+                ['lớp hữu cơ', 'Lớp hexane ở trên chứa adipoyl chloride; hexane nhẹ hơn nước và không trộn lẫn với lớp nước nên tạo mặt phân cách rõ ràng.'],
+                ['lớp nước', 'Lớp nước ở dưới chứa hexamethylenediamine và NaOH; NaOH trung hòa HCl sinh ra khi trùng ngưng.'],
+                ['sợi tơ nylon-6,6', 'Sợi polyamide vừa tạo thành ở mặt phân cách, được kéo lên đều tay và cuốn lại; kéo càng đều sợi càng mảnh, dai.'],
+                ['ống cuốn sợi', 'Cuốn sợi nylon vừa kéo để sợi không rối và thấy rõ sợi tạo thành liên tục chừng nào monomer còn gặp nhau.'],
+                ['mẫu sợi đang đốt', 'Nhúm sợi gắp đưa vào mép ngọn lửa: tơ tằm cháy mùi tóc, nylon nóng chảy thành giọt, bông cháy nhanh như giấy.'],
+                ['khói khi đốt sợi', 'Mùi khói là dấu hiệu phân biệt: tơ tằm mùi tóc cháy, nylon mùi nhựa nóng chảy, bông mùi giấy cháy.'],
+                ['đĩa sứ hứng cặn', 'Hứng cặn sau đốt để bóp thử khi nguội: tơ tằm vo viên giòn, nylon hạt cứng, bông tro mịn nhẹ.'],
+                ['xanh lục', 'Màu xanh lục do hợp chất đồng của chlorine bay hơi trong ngọn lửa — dấu hiệu nhận biết halogen (thử nghiệm Beilstein).'],
+                ['dây đồng', 'Dây đồng nung sạch, chạm vào mẫu PVC rồi đưa lại vào lửa: hợp chất đồng của chlorine nhuộm ngọn lửa xanh lục.'],
+                ['mẫu nhựa pvc', 'Poly(vinyl chloride) chứa khoảng 56,8% chlorine theo khối lượng; chlorine trong mẫu là nguyên nhân gây màu xanh lục Beilstein.'],
+                ['đĩa sứ đựng mẫu', 'Đựng mẫu PVC dự phòng và là nơi để dây đồng nóng nguội an toàn sau khi nung.'],
+                ['kẹp gắp', 'Gắp mẫu/sợi đưa vào đúng vị trí thí nghiệm mà tay không chạm hóa chất hay ngọn lửa.'],
                 ['nước vào', 'Nước lạnh đi vào đầu dưới áo ống sinh hàn để làm lạnh hơi.'],
                 ['nước ra', 'Nước đã nóng lên chảy ra ở đầu trên; vào dưới ra trên giúp áo nước luôn đầy.'],
                 ['sinh hàn', 'Làm lạnh hơi bằng nước chảy trong áo ống, hơi ngưng tụ thành giọt lỏng.'],
@@ -3586,6 +3868,18 @@
         }
     }
     var APPARATUS_ROLES = [
+        ['hexamethylenediamine', 'Monomer diamine H₂N–[CH₂]₆–NH₂ tan trong lớp nước: một trong hai monomer trùng ngưng tạo nylon-6,6 tại mặt phân cách.'],
+        ['adipoyl chloride', 'Monomer ClOC–[CH₂]₄–COCl tan trong hexane (lớp trên): trùng ngưng với hexamethylenediamine tạo nylon-6,6 và HCl.'],
+        ['ống cuốn sợi', 'Cuốn sợi nylon-6,6 vừa kéo lên để sợi không rối và quan sát được độ dài sợi tạo thành.'],
+        ['găng tay và kính bảo hộ', 'Bảo vệ da và mắt khỏi adipoyl chloride, NaOH, hexane và khói/khí độc khi đốt mẫu polymer.'],
+        ['mẫu tơ tằm', 'Protein thiên nhiên: đốt có mùi tóc cháy, cặn vo viên đen giòn — dấu hiệu nhận biết tơ tằm.'],
+        ['mẫu tơ nylon', 'Polyamide tổng hợp: gặp lửa nóng chảy, co lại thành giọt rồi đông cứng — dấu hiệu nhận biết tơ nylon.'],
+        ['mẫu sợi bông', 'Cellulose: cháy nhanh như giấy, mùi giấy cháy, tro xám mịn nhẹ — dấu hiệu nhận biết sợi bông.'],
+        ['đĩa sứ hứng cặn', 'Hứng cặn/giọt nóng chảy khi đốt sợi, tránh rơi xuống bàn và để bóp thử cặn khi đã nguội.'],
+        ['dây đồng sạch', 'Đầu vòng dây đồng nung sạch là thuốc thử Beilstein: mang chlorine từ mẫu PVC vào ngọn lửa tạo màu xanh lục.'],
+        ['mẫu nhựa pvc', 'Poly(vinyl chloride) chứa khoảng 56,8% chlorine: mẫu cần nhận biết bằng màu xanh lục Beilstein.'],
+        ['đĩa sứ đựng mẫu', 'Đựng mẫu PVC dự phòng và để dây đồng nóng nguội an toàn sau khi nung.'],
+        ['kính bảo hộ', 'Bảo vệ mắt khỏi tia lửa, giọt nóng chảy và khí HCl khi thử mẫu PVC.'],
         ['súng lò xo', 'Bắn viên bi với vận tốc đầu v₀ gần như không đổi ở góc ném α chỉnh được, để khảo sát tầm xa theo góc ném.'],
         ['viên bi thép', 'Vật ném: chuyển động theo quỹ đạo parabol dưới tác dụng của trọng lực, in dấu điểm rơi lên giấy than.'],
         ['vòng chia độ', 'Đọc chính xác góc ném α / góc thả của con lắc theo độ, để đối chiếu với công thức tính toán.'],
