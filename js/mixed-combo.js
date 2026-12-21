@@ -902,6 +902,15 @@
                 });
             }
         }
+        // --- Mở ghép đề TSA ở TAB TRÌNH DUYỆT MỚI ---
+        // Phiên đăng nhập chỉ nằm trong bộ nhớ tab cũ, nên chuyển phiên
+        // một lần qua localStorage: token ngẫu nhiên trong URL khớp bản
+        // ghi, hạn 3 phút, tab mới đọc xong xóa ngay. Chỉ chứa hồ sơ đã
+        // bỏ mật khẩu/bản băm (vlcmStripSecrets) như currentUser hiện tại.
+        const TSA_COMBO_HANDOFF_KEY = 'vlcm_tsa_combo_handoff';
+        function tsaComboHandoffUrl(token) {
+            return location.pathname + '?ghepde=1&token=' + encodeURIComponent(token);
+        }
         function startTsaCombo() {
             if (typeof isVipUnlocked === 'function' && !isVipUnlocked('practice-tsa')) {
                 closeTsaComboModal();
@@ -912,16 +921,76 @@
             if (examIds.some(id => !id || !examsMeta.find(e => e.id === id))) {
                 showToast('Chưa đủ đề để ghép TSA, bạn thử lại nhé.'); return;
             }
+            const token = Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36);
+            try {
+                localStorage.setItem(TSA_COMBO_HANDOFF_KEY, JSON.stringify({
+                    token, examIds, mode: tsaComboMode, ts: Date.now(),
+                    email: currentSessionEmail,
+                    user: (typeof vlcmStripSecrets === 'function' ? vlcmStripSecrets(currentUser) : currentUser)
+                }));
+            } catch (e) {}
+            const url = tsaComboHandoffUrl(token);
+            const win = window.open(url, '_blank');
+            if (!win || win.closed) {
+                // Trình duyệt chặn popup: hiện nút bấm tay (cú bấm của học
+                // sinh không bị chặn) ngay trong trang ghép đề.
+                let box = document.getElementById('tsa-combo-popup-fallback');
+                if (!box) {
+                    box = document.createElement('div');
+                    box.id = 'tsa-combo-popup-fallback';
+                    box.style.cssText = 'margin-top:1rem;background:#fff7ed;border:2px solid #fdba74;border-radius:1rem;padding:1rem;text-align:center';
+                    const inner = document.querySelector('#modal-tsa-combo .tsa-combo-page-inner');
+                    if (inner) inner.appendChild(box);
+                }
+                box.innerHTML = '<p style="font-weight:700;margin-bottom:.6rem">Trình duyệt đã chặn mở tab mới. Bạn bấm nút dưới đây để mở phòng thi ghép đề:</p>'
+                    + '<a href="' + url + '" target="_blank" rel="noopener" class="vlcm-feature-primary" style="display:inline-block;text-decoration:none">Mở tab thi ghép đề TSA</a>';
+                box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            try { win.focus(); } catch (e) {}
+            showToast('Đã mở tab thi ghép đề TSA, bạn thi ở tab mới nhé.');
+        }
+        // Tab mới: đọc handoff, khôi phục phiên, vào thẳng sảnh thi.
+        function tsaComboRestoreFromHandoff() {
+            let params;
+            try { params = new URLSearchParams(location.search); } catch (e) { return; }
+            if (params.get('ghepde') !== '1') return;
+            let data = null;
+            try { data = JSON.parse(localStorage.getItem(TSA_COMBO_HANDOFF_KEY) || 'null'); } catch (e) {}
+            try { localStorage.removeItem(TSA_COMBO_HANDOFF_KEY); } catch (e) {}
+            if (!data || data.token !== params.get('token') || Date.now() - data.ts > 3 * 60 * 1000
+                || !Array.isArray(data.examIds) || data.examIds.length !== 3
+                || data.examIds.some(id => !examsMeta.find(e => e.id === id))) {
+                showToast('Liên kết ghép đề đã hết hạn, bạn quay lại tab cũ bấm Bắt đầu lại nhé.');
+                return;
+            }
+            currentSessionEmail = data.email;
+            currentUser = data.user;
+            if (!currentUser.examHistory) currentUser.examHistory = [];
+            if (typeof migrateLegacyDeviceScopes === 'function') migrateLegacyDeviceScopes();
+            if (typeof cacheAccountScopes === 'function' && typeof getVipScopes === 'function') cacheAccountScopes(getVipScopes());
+            const nameEl = document.getElementById('display-user-name');
+            if (nameEl) nameEl.textContent = currentUser.name || '';
+            if (typeof renderUserAvatar === 'function') renderUserAvatar();
+            if (typeof updateShopBadge === 'function') updateShopBadge();
+            const authView = document.getElementById('view-auth');
+            const appView = document.getElementById('app-container');
+            if (authView) authView.classList.add('hidden');
+            if (appView) { appView.classList.replace('hidden', 'flex'); appView.classList.remove('hidden'); }
+            if (typeof renderExamLists === 'function') renderExamLists();
+            if (typeof switchView === 'function') switchView('home');
+            tsaComboMode = data.mode === 'choose' ? 'choose' : 'random';
+            TSA_COMBO_PARTS.forEach((part, i) => { tsaComboPicks[part.key] = data.examIds[i]; });
             tsaComboSession = {
                 id: 'tsa_combo_' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36),
-                mode: tsaComboMode, examIds, index: 0, results: [], answers: [],
+                mode: tsaComboMode, examIds: data.examIds, index: 0, results: [], answers: [],
                 awaitingNext: false, finished: false, startedAt: Date.now()
             };
             window.__tsaComboResult = null;
             window.__tsaComboReviewOpened = false;
-            closeTsaComboModal();
             showTsaComboTransition(true);
         }
+        window.addEventListener('DOMContentLoaded', () => setTimeout(tsaComboRestoreFromHandoff, 350));
         function tsaComboAwaitingNext() {
             return !!(tsaComboSession && tsaComboSession.awaitingNext && !tsaComboSession.finished);
         }
