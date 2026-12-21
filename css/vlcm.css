@@ -4129,3 +4129,55 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
 #tsa-warmup-card { z-index: 141; background: #ffffff; }
 /* Kết quả ghép đề TSA: trắng tinh, phủ Noel/toolbox. */
 #view-exam-result.tsa-combo-result-white { z-index: 140; background: #ffffff; }
+
+/* === Bìa thẻ đề: nền động + ánh kim lấp lánh ===
+   Gradient chảy chậm (background-position), tia sáng quét qua và hạt
+   kim tuyến nhấp nháy bằng background-image chấm nhỏ. Chỉ dùng
+   transform/opacity/background-position nên hàng chục thẻ vẫn mượt. */
+.vlcm-cover {
+  background-size: 220% 220% !important;
+  animation: vlcmCoverFlow 14s ease-in-out infinite alternate;
+  animation-delay: var(--vlcm-cover-delay, 0s);
+}
+@keyframes vlcmCoverFlow {
+  0% { background-position: 0% 30%; }
+  50% { background-position: 100% 70%; }
+  100% { background-position: 30% 100%; }
+}
+.vlcm-cover-shine {
+  position: absolute; inset: -20% -60%;
+  background: linear-gradient(115deg, transparent 42%, rgba(255,215,130,.28) 48%, rgba(255,255,255,.55) 50%, rgba(255,215,130,.28) 52%, transparent 58%);
+  transform: translateX(-70%);
+  animation: vlcmCoverShine 5.5s ease-in-out infinite;
+  animation-delay: var(--vlcm-cover-delay, 0s);
+  pointer-events: none;
+}
+@keyframes vlcmCoverShine {
+  0%, 55% { transform: translateX(-70%); opacity: 0; }
+  65% { opacity: 1; }
+  85%, 100% { transform: translateX(70%); opacity: 0; }
+}
+.vlcm-cover-sparkles {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(rgba(255,236,170,.95) 1.6px, transparent 2.2px),
+    radial-gradient(rgba(255,255,255,.9) 1.2px, transparent 1.8px),
+    radial-gradient(rgba(255,205,90,.85) 1px, transparent 1.6px);
+  background-size: 90px 70px, 60px 55px, 130px 95px;
+  background-position: 0 0, 25px 18px, 55px 40px;
+  animation: vlcmCoverSparkle 3.2s ease-in-out infinite alternate;
+  animation-delay: var(--vlcm-cover-delay, 0s);
+  pointer-events: none;
+}
+@keyframes vlcmCoverSparkle {
+  0% { opacity: .25; background-position: 0 0, 25px 18px, 55px 40px; }
+  50% { opacity: .95; }
+  100% { opacity: .4; background-position: 14px -10px, 12px 30px, 70px 26px; }
+}
+.vlcm-exam-card:hover .vlcm-cover { animation-duration: 6s; }
+.vlcm-exam-card:hover .vlcm-cover-shine { animation-duration: 2.2s; }
+.vlcm-exam-card:hover .vlcm-cover-sparkles { animation-duration: 1.4s; }
+@media (prefers-reduced-motion: reduce) {
+  .vlcm-cover, .vlcm-cover-shine, .vlcm-cover-sparkles { animation: none !important; }
+  .vlcm-cover-shine { display: none; }
+}

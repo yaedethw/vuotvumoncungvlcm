@@ -458,8 +458,11 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                     ? 'linear-gradient(135deg,#064e3b 0%,#059669 55%,#0d9488 100%)'
                     : 'linear-gradient(135deg,#9a3412 0%,#ea580c 55%,#f59e0b 100%)');
             const typeLabel = isTSA ? 'TSA · ĐÁNH GIÁ TƯ DUY' : (isHSA ? 'HSA · ĐÁNH GIÁ NĂNG LỰC' : 'THPT · TỐT NGHIỆP');
+            const coverDelay = ((String(exam.id).split('').reduce((a,c)=>a+c.charCodeAt(0),0) % 40) / 10).toFixed(1);
             const mediaHTML = `
-                <div class="absolute inset-0" style="background:${coverGradient};" aria-hidden="true">
+                <div class="absolute inset-0 vlcm-cover" style="background:${coverGradient};--vlcm-cover-delay:-${coverDelay}s;" aria-hidden="true">
+                    <div class="vlcm-cover-sparkles"></div>
+                    <div class="vlcm-cover-shine"></div>
                     <div class="absolute rounded-full" style="width:190px;height:190px;right:-55px;top:-75px;background:rgba(255,255,255,.14);"></div>
                     <div class="absolute rounded-full" style="width:120px;height:120px;right:38px;bottom:-62px;background:rgba(255,255,255,.10);"></div>
                     <div class="absolute rounded-full" style="width:64px;height:64px;left:-18px;bottom:-24px;background:rgba(255,255,255,.12);"></div>
@@ -478,7 +481,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             const starIconClass = isStarred ? 'fa-solid fa-star' : 'fa-regular fa-star';
 
             return `
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 hover:border-blue-300 overflow-hidden flex flex-col hover:shadow-md transition">
+                <div class="vlcm-exam-card bg-white rounded-2xl shadow-sm border border-gray-200 hover:border-blue-300 overflow-hidden flex flex-col hover:shadow-md transition">
                     <div class="relative h-48 ${coverBgClass} flex items-center justify-center overflow-hidden">
                         ${mediaHTML}
                         <button type="button"
