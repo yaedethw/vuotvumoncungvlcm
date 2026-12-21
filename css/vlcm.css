@@ -4132,7 +4132,7 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
    thẻ ngoài màn hình đứng yên hoàn toàn. Chu kỳ chậm 11-14s, lớp
    ánh kim chỉ dùng transform/opacity. Hover sáng/nhanh hơn. */
 .vlcm-cover {
-  
+  position: absolute; inset: 0;
   contain: paint;
 }
 @keyframes vlcmCoverFlow {
@@ -4142,13 +4142,7 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
 }
 /* Lớp ánh sáng chảy trên bìa: chỉ transform/opacity (compositor),
    không animate background-position (vẽ lại mỗi khung hình). */
-.vlcm-cover::before {
-  content: ''; position: absolute; inset: -30%;
-  background:
-    radial-gradient(closest-side, rgba(255,225,150,.50), transparent 70%) 18% 22% / 55% 55% no-repeat,
-    radial-gradient(closest-side, rgba(255,255,255,.38), transparent 70%) 82% 78% / 60% 60% no-repeat;
-  pointer-events: none;
-}
+
 .vlcm-cover-shine { display:none;
   position: absolute; inset: -20% -60%;
   background: linear-gradient(115deg, transparent 42%, rgba(255,215,130,.55) 46%, rgba(255,255,255,.85) 50%, rgba(255,215,130,.55) 54%, transparent 58%);
