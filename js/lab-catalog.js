@@ -83,6 +83,44 @@
 
     /* Lưới nút thí nghiệm nhóm theo môn; bấm nút gọi onOpen(item).
        data-name chứa tên thường + không dấu để lọc tìm kiếm. */
+
+    /* Animation mở/đóng mượt cho mọi menu <details> trong hộp thí nghiệm */
+    window.vlabAnimateMenus = function (root) {
+        if (!root) return;
+        root.querySelectorAll('details').forEach(function (d) {
+            if (d.dataset.vlabAnim) return;
+            d.dataset.vlabAnim = '1';
+            var summary = d.querySelector(':scope > summary');
+            if (!summary) return;
+            summary.addEventListener('click', function (e) {
+                e.preventDefault();
+                if (d.dataset.animating) return;
+                d.dataset.animating = '1';
+                var startH = d.offsetHeight;
+                if (!d.open) {
+                    d.open = true;
+                    var endH = d.offsetHeight;
+                    d.style.overflow = 'hidden';
+                    var anim = d.animate(
+                        [{ height: startH + 'px', opacity: 0.6 }, { height: endH + 'px', opacity: 1 }],
+                        { duration: 340, easing: 'cubic-bezier(.22,1,.36,1)' });
+                    anim.onfinish = anim.oncancel = function () {
+                        d.style.overflow = ''; delete d.dataset.animating;
+                    };
+                } else {
+                    var sumH = summary.offsetHeight + 4;
+                    d.style.overflow = 'hidden';
+                    var anim2 = d.animate(
+                        [{ height: startH + 'px', opacity: 1 }, { height: sumH + 'px', opacity: 0.6 }],
+                        { duration: 300, easing: 'cubic-bezier(.4,0,.2,1)' });
+                    anim2.onfinish = anim2.oncancel = function () {
+                        d.open = false; d.style.overflow = ''; delete d.dataset.animating;
+                    };
+                }
+            });
+        });
+    };
+
     window.renderLabCatalog = function (container, onOpen) {
         if (!container) return;
         container.innerHTML = '';
@@ -121,6 +159,7 @@
             });
             container.appendChild(subj);
         });
+        if (window.vlabAnimateMenus) window.vlabAnimateMenus(container);
     };
 
     /* Vẽ animation theo kind; ratio = vị trí thanh trượt 0..1 để đổi mức độ hiện tượng.
@@ -2894,6 +2933,7 @@
                         '<p>' + item.safety + '</p></details>' +
                 '</div>' +
             '</div>';
+        if (window.vlabAnimateMenus) window.vlabAnimateMenus(bodyEl);
         var canvas = bodyEl.querySelector('canvas');
         vlabSelected = null; vlabHotspots = [];
         function canvasPos(e) {
