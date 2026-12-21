@@ -221,7 +221,7 @@
                 if (!items.length) return;
                 var g = document.createElement('details');
                 g.className = 'vlab-menu-grade';
-                g.open = grade === '10';
+                g.open = false;
                 var gs = document.createElement('summary');
                 gs.textContent = 'Lớp ' + grade + ' (' + items.length + ')';
                 g.appendChild(gs);
@@ -233,7 +233,7 @@
                     var cItems = items.filter(function (it) { return it.chapter === chapter; });
                     var ch = document.createElement('details');
                     ch.className = 'vlab-menu-chapter';
-                    ch.open = true;
+                    ch.open = false;
                     var cs = document.createElement('summary');
                     cs.textContent = chapter + ' (' + cItems.length + ')';
                     ch.appendChild(cs);
