@@ -2931,6 +2931,10 @@
         slider.addEventListener('input', function () {
             value = parseFloat(slider.value);
             update();
+            resultEl.classList.remove('pulse');
+            void resultEl.offsetWidth;
+            resultEl.classList.add('pulse');
+            setTimeout(function () { resultEl.classList.remove('pulse'); }, 190);
         });
         update();
         var start = performance.now();

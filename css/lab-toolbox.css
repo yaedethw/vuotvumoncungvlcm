@@ -69,3 +69,25 @@
 .vlab-note-menu[open]>summary::after{transform:rotate(90deg)}
 .vlab-note-menu>summary:hover{background:#dbeafe}
 .vlab-note-menu>p,.vlab-note-menu>ul{margin:10px 13px;font-size:14.5px;line-height:1.65;color:#334155}
+
+/* Animation mượt cho mọi thao tác trong hộp thí nghiệm */
+.vlab-overlay{animation:vlabFade .25s ease both}
+.vlab-panel{animation:vlabPanelIn .38s cubic-bezier(.22,1.2,.36,1) both}
+@keyframes vlabFade{from{opacity:0}to{opacity:1}}
+@keyframes vlabPanelIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.vlab-body>*{animation:vlabSlideIn .45s cubic-bezier(.22,1,.36,1) both}
+.vlab-body>*:nth-child(2){animation-delay:.07s}
+@keyframes vlabSlideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.vlab-menu-subject>summary,.vlab-menu-grade>summary,.vlab-cat-item,.vlab-note-menu>summary{transition:background .2s,color .2s,transform .15s}
+.vlab-menu-grade .vlab-cat-item:hover{transform:translateX(4px)}
+.vlab-menu-grade .vlab-cat-item:active{transform:translateX(4px) scale(.98)}
+.vlab-note-menu>summary::after{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.vlab-note-menu[open]>p,.vlab-note-menu[open]>ul{animation:vlabSlideIn .32s ease both}
+.vlab-result{transition:transform .18s,box-shadow .18s}
+.vlab-result.pulse{transform:scale(1.025);box-shadow:0 8px 22px rgba(249,115,22,.28)}
+.vlab-controls input[type=range]{transition:filter .15s}
+.vlab-controls input[type=range]:active{filter:brightness(1.15)}
+.vlab-search input{transition:border-color .2s,box-shadow .2s}
+.vlab-close{transition:transform .2s,background .2s}
+.vlab-close:hover{transform:rotate(90deg);background:rgba(255,255,255,.35)}
+@media(prefers-reduced-motion:reduce){.vlab-overlay,.vlab-panel,.vlab-body>*,.vlab-note-menu[open]>p,.vlab-note-menu[open]>ul{animation:none}}
