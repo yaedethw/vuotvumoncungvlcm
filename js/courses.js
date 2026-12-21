@@ -798,7 +798,7 @@
                 backdrop.classList.add('hidden');
             }
 
-            const views = ['view-home', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-campfire', 'view-documents', 'view-settings', 'view-history'];
+            const views = ['view-home', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-campfire', 'view-documents', 'view-settings', 'view-history', 'view-weakness', 'view-daily'];
             
             if (viewName !== 'campfire' && typeof closeCampfire === 'function') closeCampfire();
             views.forEach(v => {
@@ -883,6 +883,16 @@
                 applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
                 renderUserAvatar();
                 if (typeof refreshVlcmWalletBalance === 'function') refreshVlcmWalletBalance();
+            } else if (viewName === 'weakness') {
+                targetView = document.getElementById('view-weakness');
+                targetView.classList.add('block');
+                document.getElementById('nav-weakness').classList.add('active');
+                if (typeof renderWeaknessAnalysis === 'function') renderWeaknessAnalysis();
+            } else if (viewName === 'daily') {
+                targetView = document.getElementById('view-daily');
+                targetView.classList.add('block');
+                document.getElementById('nav-daily').classList.add('active');
+                if (typeof renderDailyChallenge === 'function') renderDailyChallenge();
             } else if (viewName === 'history') {
                 targetView = document.getElementById('view-history');
                 targetView.classList.add('block');

@@ -46,7 +46,7 @@
             if (!currentUser || !currentSessionEmail) return;
             try {
                 await fetch(`${FIREBASE_DB_URL}/publicScores/${vlcmSafeKey(currentSessionEmail)}.json`, {
-                    method: 'PUT',
+                    method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         name: currentUser.name || '',
