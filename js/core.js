@@ -445,7 +445,12 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             // Bìa VLCM vẽ bằng CSS (không phụ thuộc ảnh ngoài dễ hỏng):
             // gradient theo loại đề + mã đề lớn + tên phần thi.
             const titleParts = String(exam.title || '').split(' - ');
-            const examCode = (titleParts[0] || exam.id || '').trim();
+            const rawCode = (titleParts[0] || exam.id || '').trim();
+            // Đề THPT không có mã ngắn: phần đầu tiêu đề dài 20–46 ký tự,
+            // để nguyên ở cỡ chữ lớn sẽ tràn/cắt bìa. Khi đó bìa hiện tên môn
+            // lớn, dòng dưới là trường/sở; tiêu đề đầy đủ vẫn ở thân thẻ.
+            const subjectLabel = { math: 'TOÁN HỌC', chemistry: 'HÓA HỌC', physics: 'VẬT LÍ', biology: 'SINH HỌC' }[exam.subject || exam.category] || 'THPT';
+            const examCode = rawCode.length <= 12 ? rawCode : subjectLabel;
             const examPart = titleParts.slice(1).join(' - ').trim() || (isTSA ? 'Đánh giá tư duy' : (isHSA ? 'Đánh giá năng lực' : 'Tốt nghiệp THPT'));
             const coverGradient = isTSA
                 ? 'linear-gradient(135deg,#4c1d95 0%,#7c3aed 55%,#2563eb 100%)'
