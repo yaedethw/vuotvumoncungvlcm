@@ -2858,7 +2858,7 @@
     function apparatusRolesHtml(item) {
         var items = apparatusItems(item.apparatus);
         if (!items.length) return '';
-        return '<p><b>🧰 Tác dụng của từng dụng cụ / hóa chất:</b></p>' +
+        return '' +
             '<ul class="vlab-apparatus-list" style="margin:2px 0 10px 18px;padding:0;line-height:1.55">' +
             items.map(function (name) {
                 var shown = name.charAt(0).toUpperCase() + name.slice(1);
@@ -2882,11 +2882,16 @@
                     '" step="' + p.step + '" value="' + p.value + '">' +
                 '<div class="vlab-result"></div>' +
                 '<div class="vlab-annotation"><h3>📌 Chú thích thí nghiệm</h3>' +
-                    '<p><b>Dụng cụ:</b> ' + item.apparatus + '</p>' + apparatusRolesHtml(item) +
-                    '<p><b>Nguyên tắc / công thức:</b> ' + item.principle + '</p>' +
-                    '<p><b>Các bước:</b> ' + item.steps + '</p>' +
-                    '<p><b>Hiện tượng quan sát:</b> ' + item.observation + '</p>' +
-                    '<p><b>Lưu ý an toàn:</b> ' + item.safety + '</p>' +
+                    '<details class="vlab-note-menu" open><summary>🧰 Dụng cụ &amp; tác dụng từng vật</summary>' +
+                        '<p><b>Dụng cụ:</b> ' + item.apparatus + '</p>' + apparatusRolesHtml(item) + '</details>' +
+                    '<details class="vlab-note-menu"><summary>📐 Nguyên tắc / công thức</summary>' +
+                        '<p>' + item.principle + '</p></details>' +
+                    '<details class="vlab-note-menu"><summary>👣 Các bước tiến hành</summary>' +
+                        '<p>' + item.steps + '</p></details>' +
+                    '<details class="vlab-note-menu"><summary>👀 Hiện tượng quan sát</summary>' +
+                        '<p>' + item.observation + '</p></details>' +
+                    '<details class="vlab-note-menu"><summary>⚠️ Lưu ý an toàn</summary>' +
+                        '<p>' + item.safety + '</p></details>' +
                 '</div>' +
             '</div>';
         var canvas = bodyEl.querySelector('canvas');
