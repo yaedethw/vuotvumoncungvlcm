@@ -8,6 +8,64 @@
         ['titration', '🧪 Chuẩn độ acid – base'], ['wave', '🌊 Sóng cơ'], ['gas', '🎈 Khí lí tưởng']
     ];
 
+
+
+    var KEYWORDS = {
+        pendulum: 'con lac dao dong chu ki day treo qua nang',
+        projectile: 'nem xien tam xa goc nem quy dao',
+        circuit: 'mach dien dien tro dong dien hieu dien the bong den om',
+        titration: 'chuan do acid base hcl naoh phenolphtalein ph buret',
+        wave: 'song co buoc song tan so truyen song',
+        gas: 'khi li tuong ap suat nhiet do the tich clapeyron phan tu'
+    };
+
+    var NOTES = {
+        pendulum: { title: 'Chú thích: Con lắc đơn', items: [
+            ['Dụng cụ', 'Dây treo, quả nặng nhỏ, giá đỡ, đồng hồ bấm giờ, thước đo chiều dài.'],
+            ['Công thức', 'T = 2π√(L/g). Chu kì chỉ phụ thuộc L và g, không phụ thuộc khối lượng quả nặng.'],
+            ['Quan sát', 'Dây càng dài dao động càng chậm; g càng lớn dao động càng nhanh.'],
+            ['Lưu ý', 'Chỉ đúng khi góc lệch nhỏ (dưới khoảng 10°) và bỏ qua ma sát.']
+        ]},
+        projectile: { title: 'Chú thích: Ném xiên', items: [
+            ['Dụng cụ', 'Súng bắn bi / ống phóng, thước đo góc, thước dây đo tầm xa.'],
+            ['Công thức', 'L = v₀²·sin2α/g; H = (v₀sinα)²/(2g).'],
+            ['Quan sát', 'Góc 45° cho tầm xa lớn nhất; 30° và 60° cho tầm xa bằng nhau.'],
+            ['Lưu ý', 'Mô phỏng bỏ qua sức cản không khí, g = 9,8 m/s².']
+        ]},
+        circuit: { title: 'Chú thích: Mạch điện', items: [
+            ['Dụng cụ', 'Nguồn điện, điện trở / bóng đèn, ampe kế mắc nối tiếp, vôn kế mắc song song, dây nối.'],
+            ['Công thức', 'Định luật Ôm I = U/R; công suất P = U·I = U²/R.'],
+            ['Quan sát', 'Tăng U hoặc giảm R thì dòng điện tăng, đèn sáng mạnh hơn.'],
+            ['Lưu ý', 'Không nối tắt hai cực nguồn; kiểm tra thang đo trước khi đóng mạch.']
+        ]},
+        titration: { title: 'Chú thích: Chuẩn độ acid – base', items: [
+            ['Dụng cụ', 'Buret chứa NaOH, bình tam giác chứa HCl + phenolphtalein, pipet, giá đỡ.'],
+            ['Nguyên tắc', 'Tại điểm tương đương: n(HCl) = n(NaOH). Ở đây 25 mL HCl 0,1M cần đúng 25 mL NaOH 0,1M.'],
+            ['Quan sát', 'Trước điểm tương đương dung dịch không màu; vừa qua điểm tương đương chuyển hồng nhạt bền.'],
+            ['Lưu ý', 'Gần điểm tương đương nhỏ từng giọt, lắc đều bình; đọc buret ngang tầm mắt.']
+        ]},
+        wave: { title: 'Chú thích: Sóng cơ', items: [
+            ['Dụng cụ', 'Lò xo dài / dây đàn hồi, máy phát tần số, thước đo bước sóng.'],
+            ['Công thức', 'v = λ·f = λ/T.'],
+            ['Quan sát', 'Các chấm đỏ chỉ dao động lên xuống tại chỗ, sóng mới truyền đi.'],
+            ['Lưu ý', 'Bước sóng là khoảng cách giữa hai đỉnh sóng liên tiếp.']
+        ]},
+        gas: { title: 'Chú thích: Khí lí tưởng', items: [
+            ['Dụng cụ', 'Xi lanh có pít-tông, áp kế, nhiệt kế, nguồn nhiệt.'],
+            ['Công thức', 'Phương trình Clapeyron: pV = nRT.'],
+            ['Quan sát', 'Nhiệt độ tăng → phân tử chuyển động nhanh hơn → áp suất tăng. Nén thể tích → áp suất tăng.'],
+            ['Lưu ý', 'Nhiệt độ phải đổi sang Kelvin: T(K) = t(°C) + 273.']
+        ]}
+    };
+
+    function noteHtml() {
+        var n = NOTES[state.tab];
+        if (!n) return '';
+        return '<div class="vlab-annotation"><h3>📌 ' + n.title + '</h3>' + n.items.map(function (it) {
+            return '<p><b>' + it[0] + ':</b> ' + it[1] + '</p>';
+        }).join('') + '</div>';
+    }
+
     function slider(id, label, min, max, step, val, unit) {
         return '<label>' + label + ': <span id="vlab-' + id + '-val">' + val + '</span> ' + unit + '</label>' +
             '<input type="range" id="vlab-' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '">';
@@ -163,7 +221,7 @@
         var body = document.getElementById('vlab-body');
         if (!body) return;
         body.innerHTML = '<div class="vlab-stage"><canvas id="vlab-canvas" width="620" height="430"></canvas></div>' +
-            '<div class="vlab-controls">' + controls() + '<div class="vlab-result" id="vlab-result">' + result() + '</div></div>';
+            '<div class="vlab-controls">' + controls() + '<div class="vlab-result" id="vlab-result">' + result() + '</div>' + noteHtml() + '</div>';
         body.querySelectorAll('input[type=range]').forEach(function (inp) {
             inp.addEventListener('input', function () {
                 var id = inp.id.replace('vlab-', '');
@@ -192,6 +250,7 @@
         ov.innerHTML = '<div class="vlab-panel" role="dialog" aria-modal="true" aria-label="Hộp công cụ thí nghiệm">' +
             '<div class="vlab-head"><div><h2>🔬 Hộp công cụ thí nghiệm</h2><p>Mô phỏng tương tác Vật lí – Hóa học · kéo thanh trượt và quan sát</p></div>' +
             '<button class="vlab-close" onclick="closeLabToolbox()" aria-label="Đóng">✕</button></div>' +
+            '<div class="vlab-search"><input type="search" id="vlab-search" placeholder="🔍 Tra cứu thí nghiệm: con lắc, ném xiên, chuẩn độ, mạch điện..." aria-label="Tra cứu thí nghiệm"></div>' +
             '<div class="vlab-tabs">' + TABS.map(function (tb) {
                 return '<button class="vlab-tab" data-tab="' + tb[0] + '">' + tb[1] + '</button>';
             }).join('') + '</div><div class="vlab-body" id="vlab-body"></div></div>';
@@ -199,6 +258,23 @@
         document.body.appendChild(ov);
         ov.querySelectorAll('.vlab-tab').forEach(function (b) {
             b.addEventListener('click', function () { state.tab = b.dataset.tab; render(); });
+        });
+        var search = ov.querySelector('#vlab-search');
+        if (search) search.addEventListener('input', function () {
+            var q = search.value.trim().toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+            var first = null;
+            ov.querySelectorAll('.vlab-tab').forEach(function (b) {
+                var name = b.textContent.toLowerCase()
+                    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+                var kw = (KEYWORDS[b.dataset.tab] || '');
+                var show = !q || name.indexOf(q) >= 0 || kw.indexOf(q) >= 0;
+                b.style.display = show ? '' : 'none';
+                if (show && !first) first = b;
+            });
+            var empty = ov.querySelector('#vlab-empty');
+            if (empty) empty.style.display = first ? 'none' : '';
+            if (q && first && first.dataset.tab !== state.tab) { state.tab = first.dataset.tab; render(); }
         });
         render();
         if (!raf) loop();

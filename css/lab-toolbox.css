@@ -17,3 +17,12 @@
 .vlab-result b{color:#9a3412}
 .vlab-note{font-size:13.5px;color:#475569;line-height:1.6;margin-top:12px}
 @media(max-width:760px){.vlab-body{grid-template-columns:1fr}.vlab-stage{min-height:300px}.vlab-head h2{font-size:20px}}
+
+.vlab-search{padding:16px 20px 0}
+.vlab-search input{width:100%;padding:13px 16px;border:2px solid #bfdbfe;border-radius:14px;font-size:16px;font-weight:600;outline:none}
+.vlab-search input:focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.vlab-empty{margin:14px 20px 0;color:#b45309;font-weight:700}
+.vlab-annotation{background:#eff6ff;border:2px solid #bfdbfe;border-radius:16px;padding:14px 16px;margin-top:14px}
+.vlab-annotation h3{margin:0 0 8px;color:#1e3a8a;font-size:16px}
+.vlab-annotation p{margin:6px 0;font-size:14.5px;line-height:1.65;color:#334155}
+.vlab-annotation b{color:#1d4ed8}
