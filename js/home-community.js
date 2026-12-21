@@ -62,15 +62,10 @@
             // Số liệu thật trên các thẻ
             const setMeta = (id, text) => { const el = document.getElementById(id); if (el) el.innerHTML = text; };
             if (typeof examsMeta !== 'undefined') {
-                const count = type => examsMeta.filter(e => e.type === type).length;
-                setMeta('home-meta-tsa', `<i class="fa-solid fa-layer-group"></i> ${count('TSA')} đề luyện TSA`);
-                setMeta('home-meta-hsa', `<i class="fa-solid fa-layer-group"></i> ${count('HSA')} đề luyện HSA`);
-                setMeta('home-meta-thpt', `<i class="fa-solid fa-layer-group"></i> ${count('THPT')} đề Trường/Sở`);
                 setMeta('home-meta-course-tsa', `<i class="fa-solid fa-book-open"></i> 21 bài Nền tảng + Tổng ôn Toán`);
                 setMeta('home-meta-course-hsa', `<i class="fa-solid fa-book-open"></i> Định lượng · Định tính · Khoa học`);
                 setMeta('home-meta-course-thpt', `<i class="fa-solid fa-book-open"></i> Toán · Vật lí · Hóa học · Sinh học`);
             }
-            setMeta('home-meta-rt', `<i class="fa-solid fa-users"></i> Tạo phòng, đấu cùng bạn bè`);
             loadHomeAnnouncement();
         }
         async function loadHomeAnnouncement() {

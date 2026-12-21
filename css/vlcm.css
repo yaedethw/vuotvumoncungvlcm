@@ -664,7 +664,7 @@
         #main-sidebar .nav-item i {
             color: #94a3b8 !important;
         }
-        #main-sidebar #btn-practice-menu svg {
+        #main-sidebar #nav-practice-hub svg {
             color: #60a5fa !important;
         }
         #main-sidebar .nav-item:hover {
@@ -680,9 +680,6 @@
         #main-sidebar .nav-item.active i,
         #main-sidebar .nav-item.active svg {
             color: #ffffff !important;
-        }
-        #main-sidebar #practice-submenu {
-            border-left-color: rgba(255, 255, 255, 0.16) !important;
         }
         #main-sidebar #courses-submenu {
             border-left-color: rgba(255, 255, 255, 0.16) !important;
@@ -1633,7 +1630,7 @@
         }
         body.theme-light #main-sidebar .nav-item { color: #475569 !important; }
         body.theme-light #main-sidebar .nav-item i { color: #64748b !important; }
-        body.theme-light #main-sidebar #btn-practice-menu svg { color: #dc2626 !important; }
+        body.theme-light #main-sidebar #nav-practice-hub svg { color: #dc2626 !important; }
         body.theme-light #main-sidebar .nav-item:hover { background-color: #e8f0fe !important; color: #1a365d !important; }
         body.theme-light #main-sidebar .nav-item.active {
             background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
@@ -1642,7 +1639,6 @@
         }
         body.theme-light #main-sidebar .nav-item.active i,
         body.theme-light #main-sidebar .nav-item.active svg { color: #ffffff !important; }
-        body.theme-light #main-sidebar #practice-submenu,
         body.theme-light #main-sidebar #courses-submenu { border-left-color: #cbd5e1 !important; }
         body.theme-light #main-sidebar .border-t { border-top-color: #e2e8f0 !important; }
         body.theme-light #main-sidebar .from-orange-50 {
@@ -4214,3 +4210,163 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
   .vlcm-cover, .vlcm-cover-shine, .vlcm-cover-sparkles { animation: none !important; }
   .vlcm-cover-shine { display: none; }
 }
+
+/* === Phòng luyện đề: trang giới thiệu chọn phòng (nhẹ CPU, không animation thường trực) === */
+.vlcm-practice-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(220, 38, 38, .10), transparent 30%),
+    radial-gradient(circle at 92% 18%, rgba(5, 150, 105, .12), transparent 32%),
+    radial-gradient(circle at 50% 115%, rgba(37, 99, 235, .14), transparent 42%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 28px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, .08);
+  padding: clamp(28px, 6vw, 64px) clamp(18px, 6vw, 72px);
+}
+.vlcm-practice-hero::before,
+.vlcm-practice-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.vlcm-practice-hero::before {
+  width: 280px; height: 280px; left: -130px; bottom: -170px;
+  background: rgba(220, 38, 38, .07);
+}
+.vlcm-practice-hero::after {
+  width: 320px; height: 320px; right: -150px; top: -190px;
+  background: rgba(5, 150, 105, .08);
+}
+.vlcm-practice-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #1e40af;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 950;
+  letter-spacing: .04em;
+  line-height: 1;
+}
+.vlcm-practice-logo {
+  width: clamp(42px, 6vw, 58px);
+  height: clamp(42px, 6vw, 58px);
+  object-fit: contain;
+}
+.vlcm-practice-kicker {
+  margin: 28px 0 10px;
+  color: #475569;
+  font-size: clamp(13px, 2vw, 17px);
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.vlcm-practice-kicker strong { color: #dc2626; }
+.vlcm-practice-title {
+  margin: 0;
+  color: #b91c1c;
+  font-size: clamp(42px, 8vw, 82px);
+  font-weight: 950;
+  letter-spacing: -.035em;
+  line-height: 1.02;
+}
+.vlcm-practice-desc {
+  max-width: 760px;
+  margin: 22px auto 0;
+  color: #475569;
+  font-size: clamp(16px, 2.2vw, 20px);
+  font-weight: 600;
+  line-height: 1.65;
+}
+.vlcm-practice-desc strong { color: #1e40af; }
+.vlcm-practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 34px;
+}
+.vlcm-practice-btn {
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 950;
+  letter-spacing: .02em;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, .16);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.vlcm-practice-btn:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 16px 30px rgba(15, 23, 42, .20); }
+.vlcm-practice-btn:active { transform: translateY(0) scale(.985); }
+.vlcm-practice-btn:focus-visible { outline: 4px solid rgba(37, 99, 235, .35); outline-offset: 3px; }
+.vlcm-practice-btn-tsa,
+.vlcm-practice-btn-hsa {
+  min-width: min(280px, 100%);
+  padding: 20px 34px;
+  font-size: clamp(19px, 3vw, 25px);
+}
+.vlcm-practice-btn-tsa { background: linear-gradient(135deg, #dc2626, #991b1b); }
+.vlcm-practice-btn-hsa { background: linear-gradient(135deg, #059669, #047857); }
+.vlcm-practice-btn-thpt {
+  margin-top: 16px;
+  padding: 13px 28px;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  font-size: 17px;
+}
+.vlcm-practice-fallback {
+  max-width: 640px;
+  margin: 24px auto 0;
+  padding: 18px;
+  border: 2px solid #fdba74;
+  border-radius: 16px;
+  background: #fff7ed;
+  color: #7c2d12;
+  font-weight: 700;
+}
+.vlcm-practice-fallback a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #1e40af;
+  color: #fff;
+  font-weight: 950;
+  text-decoration: none;
+}
+.vlcm-practice-fallback button {
+  display: block;
+  margin: 12px auto 0;
+  border: 0;
+  background: none;
+  color: #64748b;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+}
+.vlcm-practice-notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  margin-top: 34px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 700;
+}
+.vlcm-practice-notes i { margin-right: 6px; color: #1e40af; }
+@media (max-width: 640px) {
+  .vlcm-practice-actions { flex-direction: column; align-items: stretch; }
+  .vlcm-practice-btn-tsa, .vlcm-practice-btn-hsa { width: 100%; }
+  .vlcm-practice-notes { align-items: center; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vlcm-practice-btn { transition: none; }
+  .vlcm-practice-btn:hover { transform: none; }
+}
+

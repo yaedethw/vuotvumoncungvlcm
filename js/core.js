@@ -629,7 +629,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                 return;
             }
 
-            const views = ['view-home', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-realtime-exam', 'view-documents', 'view-settings', 'view-history'];
+            const views = ['view-home', 'view-practice-hub', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-realtime-exam', 'view-documents', 'view-settings', 'view-history'];
             views.forEach(v => {
                 const el = document.getElementById(v);
                 if (el) { el.classList.add('hidden'); el.classList.remove('block', 'flex'); }

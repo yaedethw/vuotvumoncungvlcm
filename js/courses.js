@@ -749,7 +749,7 @@
 
         // --- THANH ĐIỀU HƯỚNG LIQUID GLASS DƯỚI CÙNG ---
         function closeDockPopups() {
-            ['dock-popup-practice', 'dock-popup-courses'].forEach(id => {
+            ['dock-popup-courses'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.add('hidden');
             });
@@ -757,7 +757,7 @@
         function toggleDockPopup(which, event) {
             if (event) event.stopPropagation();
             const popup = document.getElementById('dock-popup-' + which);
-            const other = document.getElementById('dock-popup-' + (which === 'practice' ? 'courses' : 'practice'));
+            const other = which === 'courses' ? null : document.getElementById('dock-popup-courses');
             if (other) other.classList.add('hidden');
             if (!popup) return;
             popup.classList.toggle('hidden');
@@ -768,7 +768,7 @@
         }
         function updateDockActive(viewName) {
             const map = {
-                'exam-list': 'practice', 'exam-hsa-list': 'practice', 'exam-school-list': 'practice',
+                'practice-hub': 'practice', 'exam-list': 'practice', 'exam-hsa-list': 'practice', 'exam-school-list': 'practice',
                 'course-tsa-list': 'courses', 'course-hsa-list': 'courses', 'course-thpt-list': 'courses',
                 'realtime-exam': 'realtime', 'documents': 'documents', 'settings': 'settings'
             };
@@ -780,6 +780,155 @@
         document.addEventListener('click', function (e) {
             if (!e.target.closest('#liquid-dock') && !e.target.closest('.dock-popup')) closeDockPopups();
         });
+
+
+        // --- PHÒNG LUYỆN ĐỀ: chọn phòng ở tab hiện tại, mở phòng ở TAB MỚI ---
+        // Phiên đăng nhập chỉ nằm trong bộ nhớ tab cũ nên chuyển một lần qua
+        // localStorage giống ghép đề TSA: token ngẫu nhiên trong URL phải khớp
+        // bản ghi, hạn 3 phút, tab mới đọc xong xóa ngay, hồ sơ đã strip secrets.
+        const VLCM_PRACTICE_HANDOFF_PREFIX = 'vlcm_practice_room_handoff:';
+        function vlcmPracticeHandoffKey(token) { return VLCM_PRACTICE_HANDOFF_PREFIX + token; }
+        const VLCM_PRACTICE_ROOMS = {
+            tsa: { view: 'exam-list', label: 'TSA' },
+            hsa: { view: 'exam-hsa-list', label: 'HSA' },
+            thpt: { view: 'exam-school-list', label: 'THPT' }
+        };
+        function vlcmPracticeRoomKey(room) {
+            const key = String(room || '').trim().toLowerCase();
+            return Object.prototype.hasOwnProperty.call(VLCM_PRACTICE_ROOMS, key) ? key : null;
+        }
+        function vlcmPracticeHandoffUrl(room, token) {
+            return location.pathname + '?phongluyen=' + encodeURIComponent(room)
+                + '&token=' + encodeURIComponent(token);
+        }
+        function vlcmPracticeToken() {
+            try {
+                if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+                    const bytes = new Uint8Array(18);
+                    window.crypto.getRandomValues(bytes);
+                    return Array.from(bytes, b => b.toString(36).padStart(2, '0')).join('');
+                }
+            } catch (e) {}
+            return Date.now().toString(36) + Math.floor(Math.random() * 1e12).toString(36)
+                + Math.floor(Math.random() * 1e12).toString(36);
+        }
+        function vlcmPracticeSafeUser() {
+            if (typeof vlcmStripSecrets === 'function') return vlcmStripSecrets(currentUser);
+            const copy = Object.assign({}, currentUser || {});
+            delete copy.password;
+            delete copy.passwordHash;
+            delete copy.passwordSalt;
+            delete copy.passwordAlgo;
+            return copy;
+        }
+        function openPracticeRoom(room) {
+            const key = vlcmPracticeRoomKey(room);
+            if (!key) { showToast('Phòng luyện này chưa sẵn sàng, bạn chọn phòng khác nhé.'); return false; }
+            if (!currentUser || !currentSessionEmail) {
+                showToast('Bạn đăng nhập trước rồi vào phòng luyện nhé.');
+                return false;
+            }
+            const token = vlcmPracticeToken();
+            const url = vlcmPracticeHandoffUrl(key, token);
+            try {
+                // Dọn bản ghi cũ hết hạn; mỗi token một bản ghi riêng để
+                // bấm nhanh nhiều phòng không ghi đè handoff của tab trước.
+                for (let i = localStorage.length - 1; i >= 0; i--) {
+                    const oldKey = localStorage.key(i);
+                    if (!oldKey || oldKey.indexOf(VLCM_PRACTICE_HANDOFF_PREFIX) !== 0) continue;
+                    let oldData = null;
+                    try { oldData = JSON.parse(localStorage.getItem(oldKey) || 'null'); } catch (e) {}
+                    if (!oldData || Date.now() - Number(oldData.ts) > 3 * 60 * 1000) localStorage.removeItem(oldKey);
+                }
+                localStorage.setItem(vlcmPracticeHandoffKey(token), JSON.stringify({
+                    token, room: key, view: VLCM_PRACTICE_ROOMS[key].view, ts: Date.now(),
+                    email: currentSessionEmail, user: vlcmPracticeSafeUser()
+                }));
+            } catch (e) {
+                showToast('Trình duyệt chưa cho chuyển phiên sang tab mới, bạn thử lại nhé.');
+                return false;
+            }
+            const fallback = document.getElementById('practice-popup-fallback');
+            if (fallback) { fallback.classList.add('hidden'); fallback.innerHTML = ''; }
+            const win = window.open(url, '_blank');
+            if (!win || win.closed) {
+                if (fallback) {
+                    fallback.innerHTML = '<p>Trình duyệt đã chặn mở tab mới. Bạn bấm nút dưới đây để vào phòng '
+                        + VLCM_PRACTICE_ROOMS[key].label + ':</p>'
+                        + '<a href="' + url + '" target="_blank" rel="noopener">Mở phòng '
+                        + VLCM_PRACTICE_ROOMS[key].label + ' ở tab mới</a>'
+                        + '<button type="button" onclick="document.getElementById(\'practice-popup-fallback\').classList.add(\'hidden\')">Đóng thông báo này</button>';
+                    fallback.classList.remove('hidden');
+                    fallback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    showToast('Trình duyệt đã chặn mở tab mới, bạn cho phép popup rồi bấm lại nhé.');
+                }
+                return false;
+            }
+            try { win.opener = null; } catch (e) {}
+            try { win.focus(); } catch (e) {}
+            showToast('Đã mở phòng ' + VLCM_PRACTICE_ROOMS[key].label + ' ở tab mới nhé.');
+            return true;
+        }
+        function vlcmPracticeRestoreFromHandoff() {
+            let params;
+            try { params = new URLSearchParams(location.search); } catch (e) { return false; }
+            const room = vlcmPracticeRoomKey(params.get('phongluyen'));
+            if (!params.has('phongluyen')) return false;
+            const handoffKey = vlcmPracticeHandoffKey(params.get('token') || '');
+            let data = null;
+            try { data = JSON.parse(localStorage.getItem(handoffKey) || 'null'); } catch (e) {}
+            try { localStorage.removeItem(handoffKey); } catch (e) {}
+            try {
+                if (window.history && typeof window.history.replaceState === 'function') {
+                    window.history.replaceState(null, '', location.pathname + location.hash);
+                }
+            } catch (e) {}
+            const now = Date.now();
+            if (!room || !data || data.token !== params.get('token') || data.room !== room
+                || data.view !== VLCM_PRACTICE_ROOMS[room].view
+                || !Number.isFinite(Number(data.ts)) || now - Number(data.ts) > 3 * 60 * 1000
+                || Number(data.ts) - now > 60 * 1000
+                || !data.user || typeof data.user !== 'object' || !data.email) {
+                showToast('Liên kết vào phòng luyện đã hết hạn, bạn quay lại tab cũ bấm chọn phòng lại nhé.');
+                return false;
+            }
+            currentSessionEmail = data.email;
+            currentUser = (typeof vlcmStripSecrets === 'function')
+                ? vlcmStripSecrets(data.user) : Object.assign({}, data.user);
+            if (!Array.isArray(currentUser.examHistory)) currentUser.examHistory = [];
+            currentUser.balance = Math.max(0, Math.round(Number(currentUser.balance) || 0));
+            if (!Array.isArray(currentUser.walletHistory)) currentUser.walletHistory = [];
+            if (typeof migrateLegacyDeviceScopes === 'function') migrateLegacyDeviceScopes();
+            if (typeof cacheAccountScopes === 'function' && typeof getVipScopes === 'function') cacheAccountScopes(getVipScopes());
+            if (typeof checkAndUpdateStreakOnLogin === 'function') checkAndUpdateStreakOnLogin();
+            if (typeof updateShopBadge === 'function') updateShopBadge();
+            if (typeof ensureCurrentUserSbd === 'function') ensureCurrentUserSbd();
+            if (typeof syncScoresFromHistory === 'function') syncScoresFromHistory();
+            if (typeof loadMixedExamsForUser === 'function') {
+                const mixed = loadMixedExamsForUser();
+                if (mixed && typeof mixed.then === 'function') {
+                    mixed.then(() => { if (typeof filterTHPT === 'function') filterTHPT('math'); }).catch(() => {});
+                }
+            }
+            if (typeof syncPublicScore === 'function') syncPublicScore();
+            const nameEl = document.getElementById('display-user-name');
+            if (nameEl) nameEl.textContent = currentUser.name || '';
+            if (typeof applyAppTheme === 'function') applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
+            if (typeof applyAppFont === 'function') applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
+            if (typeof renderUserAvatar === 'function') renderUserAvatar();
+            if (typeof refreshVlcmWalletBalance === 'function') refreshVlcmWalletBalance();
+            if (typeof loadCoursePrices === 'function') loadCoursePrices(true);
+            const authView = document.getElementById('view-auth');
+            const appView = document.getElementById('app-container');
+            if (authView) authView.classList.add('hidden');
+            if (appView) { appView.classList.replace('hidden', 'flex'); appView.classList.remove('hidden'); }
+            if (typeof renderExamLists === 'function') renderExamLists();
+            if (typeof preloadExamQuestionsWhenIdle === 'function') preloadExamQuestionsWhenIdle();
+            switchView(VLCM_PRACTICE_ROOMS[room].view);
+            return true;
+        }
+        window.addEventListener('DOMContentLoaded', () => setTimeout(vlcmPracticeRestoreFromHandoff, 350));
 
         function switchView(viewName) {
             if ((viewName === 'course-hsa-list' && !isVipUnlocked('course-hsa')) || (viewName === 'course-thpt-list' && !isVipUnlocked('course-thpt'))) {
@@ -798,7 +947,7 @@
                 backdrop.classList.add('hidden');
             }
 
-            const views = ['view-home', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-campfire', 'view-documents', 'view-settings', 'view-history', 'view-weakness', 'view-daily', 'view-khao-thi', 'view-analytics'];
+            const views = ['view-home', 'view-practice-hub', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-campfire', 'view-documents', 'view-settings', 'view-history', 'view-weakness', 'view-daily', 'view-khao-thi', 'view-analytics'];
             
             if (viewName !== 'campfire' && typeof closeCampfire === 'function') closeCampfire();
             views.forEach(v => {
@@ -818,7 +967,12 @@
                 document.getElementById('nav-home').classList.add('active');
                 renderHomeDashboard();
             }
-             else if (viewName === 'course-tsa-list') {
+             else if (viewName === 'practice-hub') {
+                targetView = document.getElementById('view-practice-hub');
+                targetView.classList.add('block');
+                const navPractice = document.getElementById('nav-practice-hub');
+                if (navPractice) navPractice.classList.add('active');
+            } else if (viewName === 'course-tsa-list') {
                 targetView = document.getElementById('view-course-tsa-list');
                 targetView.classList.add('block');
                 document.getElementById('nav-course-tsa-list').classList.add('active');
@@ -839,18 +993,18 @@
             } else if (viewName === 'exam-list') {
                 targetView = document.getElementById('view-exam-list');
                 targetView.classList.add('block');
-                document.getElementById('nav-exam-list').classList.add('active');
-                togglePracticeMenu(true);
+                const navPractice = document.getElementById('nav-practice-hub');
+                if (navPractice) navPractice.classList.add('active');
             } else if (viewName === 'exam-hsa-list') {
                 targetView = document.getElementById('view-exam-hsa-list');
                 targetView.classList.add('block');
-                document.getElementById('nav-exam-hsa-list').classList.add('active');
-                togglePracticeMenu(true);
+                const navPractice = document.getElementById('nav-practice-hub');
+                if (navPractice) navPractice.classList.add('active');
             } else if (viewName === 'exam-school-list') {
                 targetView = document.getElementById('view-exam-school-list');
                 targetView.classList.add('block');
-                document.getElementById('nav-exam-school-list').classList.add('active');
-                togglePracticeMenu(true);
+                const navPractice = document.getElementById('nav-practice-hub');
+                if (navPractice) navPractice.classList.add('active');
             } else if (viewName === 'realtime-exam') {
                 targetView = document.getElementById('view-realtime-exam');
                 targetView.classList.add('flex');

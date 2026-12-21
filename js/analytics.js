@@ -28,7 +28,7 @@
     var TEACHER_EMAIL = 'trhuyvan270809@gmail.com';
 
     var PAGE_LABELS = {
-        'app': 'Trang chính (app)', 'home': 'Trang chủ', 'exam-list': 'Phòng luyện TSA',
+        'app': 'Trang chính (app)', 'home': 'Trang chủ', 'practice-hub': 'Phòng luyện đề', 'exam-list': 'Phòng luyện TSA',
         'exam-hsa-list': 'Phòng luyện HSA', 'exam-school-list': 'Phòng luyện THPT',
         'course-tsa-list': 'Khóa học TSA', 'course-hsa-list': 'Khóa học HSA',
         'course-thpt-list': 'Khóa học THPT', 'campfire': 'Phòng Thực Chiến & Room VLCM',

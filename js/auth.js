@@ -594,19 +594,6 @@
         function toggleDropdown() {
             document.getElementById('profile-dropdown').classList.toggle('hidden');
         }
-function togglePracticeMenu(forceOpen = false) {
-            const submenu = document.getElementById('practice-submenu');
-            const arrow = document.getElementById('practice-menu-arrow');
-            if (!submenu || !arrow) return;
-
-            if (forceOpen) {
-                submenu.classList.remove('hidden');
-                arrow.classList.add('rotate-180');
-            } else {
-                const isHidden = submenu.classList.toggle('hidden');
-                arrow.classList.toggle('rotate-180', !isHidden);
-            }
-        }
         function toggleCoursesMenu(forceOpen = false) {
             const submenu = document.getElementById('courses-submenu');
             const arrow = document.getElementById('courses-menu-arrow');
