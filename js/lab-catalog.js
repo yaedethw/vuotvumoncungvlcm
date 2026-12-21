@@ -325,17 +325,18 @@
             return { mouthY: y - r - neckH + 8, neckW: nw };
         }
         /* giá đỡ + kẹp */
-        function stand(x, topY) {
+        function stand(x, topY, baseY) {
+            baseY = baseY === undefined ? TABLE : baseY;
             shadow(x + 26, 110);
             ctx.save();
             var g = ctx.createLinearGradient(x - 46, 0, x + 70, 0);
             g.addColorStop(0, '#475569'); g.addColorStop(0.5, '#94a3b8'); g.addColorStop(1, '#334155');
             ctx.fillStyle = g;
             ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(x - 48, TABLE - 9, 122, 10, 4); else ctx.rect(x - 48, TABLE - 9, 122, 10);
+            if (ctx.roundRect) ctx.roundRect(x - 48, baseY - 9, 122, 10, 4); else ctx.rect(x - 48, baseY - 9, 122, 10);
             ctx.fill();
-            ctx.fillRect(x - 4, topY, 8, TABLE - topY - 6);
-            ctx.fillStyle = '#cbd5e1'; ctx.fillRect(x - 1.5, topY, 3, TABLE - topY - 6);
+            ctx.fillRect(x - 4, topY, 8, baseY - topY - 6);
+            ctx.fillStyle = '#cbd5e1'; ctx.fillRect(x - 1.5, topY, 3, baseY - topY - 6);
             ctx.restore();
         }
         function clampArm(x, y, toX) {
@@ -382,11 +383,12 @@
             ctx.fillStyle = '#78350f'; ctx.fillRect(x - 3.5, fy - 3, 7, 9);
             return fy - fh;
         }
-        function tripod(x, topY) {
+        function tripod(x, topY, baseY) {
+            baseY = baseY === undefined ? TABLE : baseY;
             ctx.save(); ctx.strokeStyle = '#475569'; ctx.lineWidth = 5;
             line(x - 52, topY, x + 52, topY, '#475569', 6);
-            line(x - 44, topY, x - 56, TABLE, '#475569', 5);
-            line(x + 44, topY, x + 56, TABLE, '#475569', 5);
+            line(x - 44, topY, x - 56, baseY, '#475569', 5);
+            line(x + 44, topY, x + 56, baseY, '#475569', 5);
             ctx.restore();
         }
         /* nhiệt kế đứng tại x, bóng ở botY */
@@ -490,8 +492,8 @@
             var pout = pt(len * 0.2, -30), pout2 = pt(len * 0.2, -46);
             arrow(pin[0], pin[1], pin2[0], pin2[1], '#0284c7', 3);
             arrow(pout[0], pout[1], pout2[0], pout2[1], '#0284c7', 3);
-            label('Nước vào', pin[0] + 8, pin[1] + 2, pin[0], pin[1]);
-            label('Nước ra', pout2[0] + 8, pout2[1] - 8, pout2[0], pout2[1]);
+            label('Nước vào', pin[0] - 82, pin[1] + 6, pin[0], pin[1]);
+            label('Nước ra', pout2[0] + 8, pout2[1] - 14, pout2[0], pout2[1]);
         }
         /* ống dẫn khí qua các điểm, hạt khí chạy dọc */
         function gasTube(pts, speed) {
@@ -905,35 +907,39 @@
         /* ---------- cảnh Hóa học ---------- */
         function sceneDistillation() {
             caption('Chưng cất: hơi ngưng tụ trong ống sinh hàn, hứng chất lỏng tinh khiết');
-            stand(96, 66);
-            var flaskX = 196, flaskY = 248, fr = 56;
-            alcoholLamp(flaskX, TABLE, 0.35 + R * 0.65);
-            tripod(flaskX, TABLE - 66);
+            /* toàn cảnh nâng lên + thu nhỏ: đáy dụng cụ ở BASE, cách mép dưới canvas
+               đủ chỗ thấy trọn đèn cồn + ngọn lửa và bình hứng, không bị cắt */
+            var BASE = TABLE - 28;
+            stand(96, 58, BASE);
+            var flaskX = 196, flaskY = 202, fr = 48;
+            alcoholLamp(flaskX, BASE, 0.3 + R * 0.55);
+            tripod(flaskX, BASE - 74, BASE);
             ctx.fillStyle = 'rgba(100,116,139,.85)';
-            ctx.beginPath(); ctx.ellipse(flaskX, TABLE - 68, 44, 6, 0, 0, 7); ctx.fill();
-            var info = roundFlask(flaskX, flaskY, fr, 74, 0.52, 'rgba(251,191,36,.75)', 'rgba(217,119,6,.9)', Math.round(4 + R * 22));
-            steam(flaskX, flaskY - fr - 60, Math.round(R * 7), 26);
-            clampArm(96, 150, flaskX - 14); clampJaw(flaskX, 150, 30);
+            ctx.beginPath(); ctx.ellipse(flaskX, BASE - 76, 40, 6, 0, 0, 7); ctx.fill();
+            var info = roundFlask(flaskX, flaskY, fr, 62, 0.52, 'rgba(251,191,36,.75)', 'rgba(217,119,6,.9)', Math.round(4 + R * 22));
+            steam(flaskX, flaskY - fr - 52, Math.round(R * 7), 26);
+            clampArm(96, 132, flaskX - 14); clampJaw(flaskX, 132, 28);
             /* nhiệt kế ở cổ bình, bầu ngang miệng ống nhánh */
-            thermometer(flaskX + 2, 52, 150, 0.25 + R * 0.72);
+            thermometer(flaskX + 2, 46, 126, 0.25 + R * 0.72);
             /* ống nhánh + sinh hàn nghiêng xuống bình hứng */
-            var jx = flaskX + 16, jy = 128;
+            var jx = flaskX + 16, jy = 112;
             gasTube([[jx, jy], [jx + 34, jy + 6]], 0.3);
-            condenser(jx + 30, jy + 7, 452, 226);
-            stand(468, 120);
-            clampArm(468, 196, 446); clampJaw(438, 196, 26);
+            condenser(jx + 30, jy + 7, 448, 196);
+            stand(464, 104, BASE);
+            clampArm(464, 172, 442); clampJaw(434, 172, 24);
             /* đầu cong nhỏ giọt vào bình hứng */
-            gasTube([[452, 226], [486, 246], [486, 268]], 0.3);
+            gasTube([[448, 196], [482, 214], [482, 234]], 0.3);
             var drip = (t * (0.5 + R)) % 1;
             ctx.fillStyle = 'rgba(56,189,248,.95)';
-            ctx.beginPath(); ctx.ellipse(486, 272 + drip * 26, 3.6, 5.4, 0, 0, 7); ctx.fill();
-            erlenmeyer(486, TABLE, 104, 108, 0.18 + R * 0.55, 'rgba(186,230,253,.9)', 'rgba(56,189,248,.9)', 0);
-            label('Giá đỡ + kẹp', 14, 92, 96, 130);
-            label('Nhiệt kế', flaskX - 118, 44, flaskX + 2, 84);
-            label('Bình cầu: hỗn hợp X', 30, 196, flaskX - 44, flaskY - 18);
-            label('Đèn cồn', 66, TABLE - 34, flaskX - 26, TABLE - 22);
-            label('Ống sinh hàn', 330, 96, 368, 158, 'center');
-            label('Bình hứng: hỗn hợp Y', 486, TABLE - 138, 486, TABLE - 96, 'center');
+            ctx.beginPath(); ctx.ellipse(482, 238 + drip * 22, 3.6, 5.4, 0, 0, 7); ctx.fill();
+            erlenmeyer(482, BASE, 96, 96, 0.18 + R * 0.55, 'rgba(186,230,253,.9)', 'rgba(56,189,248,.9)', 0);
+            label('Giá đỡ + kẹp', 14, 84, 96, 118);
+            label('Nhiệt kế', flaskX - 118, 42, flaskX + 2, 78);
+            label('Bình cầu: hỗn hợp X', 24, 172, flaskX - 40, flaskY - 14);
+            label('Đèn cồn', 52, BASE - 30, flaskX - 26, BASE - 18);
+            /* nhãn sinh hàn dời sang phải để không đè nhãn "Nước ra" ở đầu trên */
+            label('Ống sinh hàn', 436, 82, 404, 164, 'center');
+            label('Bình hứng: hỗn hợp Y', 482, BASE + 12, 482, BASE - 30, 'center');
         }
         function sceneGasCollect(opts) {
             caption(opts.caption);
