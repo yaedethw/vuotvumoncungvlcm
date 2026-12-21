@@ -472,7 +472,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
 
             return `
                 <div class="vlcm-exam-card bg-white rounded-2xl shadow-sm border border-gray-200 hover:border-blue-300 overflow-hidden flex flex-col hover:shadow-md transition">
-                    <div class="relative h-48 ${coverBgClass} flex items-center justify-center overflow-hidden">
+                    <div class="relative h-48 flex items-center justify-center overflow-hidden" style="background:${coverGradient};">
                         ${mediaHTML}
                         <button type="button"
                                 onclick="toggleExamStar(event, '${exam.id}')"
