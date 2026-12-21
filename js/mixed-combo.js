@@ -911,20 +911,31 @@
         function tsaComboHandoffUrl(token) {
             return location.pathname + '?ghepde=1&token=' + encodeURIComponent(token);
         }
-        function startTsaCombo() {
+        // Đề tổng hợp VLCMTH00N: bộ 3 đề cố định cùng số thứ tự, vào thẳng
+        // luồng ghép đề (tab mới -> sảnh thi -> khởi động -> từng phần).
+        function startVlcmthCombo(examId) {
+            if (!currentUser || !currentSessionEmail) { showToast('Bạn đăng nhập trước rồi làm đề tổng hợp nhé.'); return; }
+            const meta = examsMeta.find(e => e.id === examId);
+            if (!meta || !Array.isArray(meta.comboExamIds) || meta.comboExamIds.length !== 3) {
+                showToast('Chưa đủ đề để mở đề tổng hợp, bạn thử lại nhé.'); return;
+            }
+            TSA_COMBO_PARTS.forEach((part, i) => { tsaComboPicks[part.key] = meta.comboExamIds[i]; });
+            startTsaCombo(meta.comboExamIds.slice(), 'fixed');
+        }
+        function startTsaCombo(fixedExamIds, fixedMode) {
             if (typeof isVipUnlocked === 'function' && !window.__vlcmMockExamPending && !isVipUnlocked('practice-tsa')) {
                 closeTsaComboModal();
                 if (typeof openShopModal === 'function') openShopModal('practice-tsa', null, null);
                 return;
             }
-            const examIds = TSA_COMBO_PARTS.map(p => tsaComboPicks[p.key]);
+            const examIds = Array.isArray(fixedExamIds) ? fixedExamIds.slice() : TSA_COMBO_PARTS.map(p => tsaComboPicks[p.key]);
             if (examIds.some(id => !id || !examsMeta.find(e => e.id === id))) {
                 showToast('Chưa đủ đề để ghép TSA, bạn thử lại nhé.'); return;
             }
             const token = Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36);
             try {
                 localStorage.setItem(TSA_COMBO_HANDOFF_KEY, JSON.stringify({
-                    token, examIds, mode: tsaComboMode, ts: Date.now(),
+                    token, examIds, mode: fixedMode || tsaComboMode, ts: Date.now(),
                     mockExam: window.__vlcmMockExamPending || null,
                     email: currentSessionEmail,
                     user: (typeof vlcmStripSecrets === 'function' ? vlcmStripSecrets(currentUser) : currentUser)
@@ -942,6 +953,12 @@
                     box.style.cssText = 'margin-top:1rem;background:#fff7ed;border:2px solid #fdba74;border-radius:1rem;padding:1rem;text-align:center';
                     const inner = document.querySelector('#modal-tsa-combo .tsa-combo-page-inner');
                     if (inner) inner.appendChild(box);
+                }
+                const comboPage = document.getElementById('modal-tsa-combo');
+                if (comboPage && comboPage.classList.contains('hidden')) {
+                    // VLCMTH bấm từ danh sách đề: hộp dự phòng phải nổi trên trang
+                    box.style.cssText = 'position:fixed;inset:0;z-index:200;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:1rem;text-align:center';
+                    document.body.appendChild(box);
                 }
                 box.innerHTML = '<p style="font-weight:700;margin-bottom:.6rem">Trình duyệt đã chặn mở tab mới. Bạn bấm nút dưới đây để mở phòng thi ghép đề:</p>'
                     + '<a href="' + url + '" target="_blank" rel="noopener" class="vlcm-feature-primary" style="display:inline-block;text-decoration:none">Mở tab thi ghép đề TSA</a>';
@@ -981,7 +998,7 @@
             if (typeof renderExamLists === 'function') renderExamLists();
             if (typeof switchView === 'function') switchView('home');
             if (data.mockExam) window.__vlcmMockExam = Object.assign({}, data.mockExam, { combo: true, startedAt: Date.now() });
-            tsaComboMode = data.mode === 'choose' ? 'choose' : 'random';
+            tsaComboMode = (data.mode === 'choose' || data.mode === 'fixed') ? data.mode : 'random';
             TSA_COMBO_PARTS.forEach((part, i) => { tsaComboPicks[part.key] = data.examIds[i]; });
             tsaComboSession = {
                 id: 'tsa_combo_' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36),

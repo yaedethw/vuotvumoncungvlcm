@@ -2,6 +2,10 @@
         async function openConfirmModal(examId) {
             const examInfo = examsMeta.find(e => e.id === examId);
             if(!examInfo) return alert("Không tìm thấy dữ liệu đề thi!");
+            // Đề tổng hợp VLCMTH: chia 3 phần như ghép đề TSA (sảnh thi,
+            // khởi động, xác nhận, giờ riêng từng phần), bộ đề cố định.
+            if (examInfo.category === 'comprehensive' && Array.isArray(examInfo.comboExamIds)
+                && typeof startVlcmthCombo === 'function') { startVlcmthCombo(examId); return; }
             // Đề trả phí: chưa mua gói phòng luyện thì mở cửa hàng thay vì vào thi
             if (examInfo.isVip && !(window.__vlcmMockExam && window.__vlcmMockExam.examId === examId) && !isVipUnlocked('practice-' + String(examInfo.type || '').toLowerCase())) { openShopModal('practice-' + String(examInfo.type || '').toLowerCase(), null, examId); return; }
             // Chỉ tải câu hỏi của đúng đề này (~36 KB) thay vì cả kho đề.

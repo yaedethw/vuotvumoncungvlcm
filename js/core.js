@@ -492,6 +492,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                     </div>
                     <div class="p-5 flex flex-col flex-1">
                         <h3 class="text-lg font-bold text-gray-800 mb-4 mt-2 leading-snug">${exam.title}</h3>
+                        ${exam.category === 'comprehensive' ? '<p class="text-sm text-gray-500 font-semibold -mt-2 mb-4">3 phần như ghép đề: Toán 60p · Đọc hiểu 30p · Khoa học 60p</p>' : ''}
                         <div class="flex gap-4 mb-6 text-sm text-gray-600 mt-auto">
                             <div class="flex items-center gap-2">
                                 <div class="w-8 h-8 rounded-full ${qIconBgClass} flex items-center justify-center"><i class="fa-regular fa-circle-question"></i></div>

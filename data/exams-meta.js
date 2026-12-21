@@ -315,6 +315,7 @@ const examsMeta = [
     // --- Đề Tổng hợp TSA (Toán + Đọc hiểu + Khoa học cùng số thứ tự) ---
     {
         id: "vlcmth001",
+        comboExamIds: ["tsa_toan_01", "tsa_dochieu_01", "tsa_khoahoc_01"],
         type: "TSA",
         category: "comprehensive",
         title: "VLCMTH001 - Đề Tổng hợp TSA",
@@ -325,6 +326,7 @@ const examsMeta = [
     },
     {
         id: "vlcmth002",
+        comboExamIds: ["tsa_toan_02", "tsa_dochieu_02", "tsa_khoahoc_02"],
         type: "TSA",
         category: "comprehensive",
         title: "VLCMTH002 - Đề Tổng hợp TSA",
@@ -335,6 +337,7 @@ const examsMeta = [
     },
     {
         id: "vlcmth003",
+        comboExamIds: ["tsa_vlcmbt001", "tsa_dochieu_03", "tsa_khoahoc_03"],
         type: "TSA",
         category: "comprehensive",
         title: "VLCMTH003 - Đề Tổng hợp TSA",
@@ -345,6 +348,7 @@ const examsMeta = [
     },
     {
         id: "vlcmth004",
+        comboExamIds: ["tsa_toan_04", "tsa_dochieu_04", "tsa_khoahoc_04"],
         type: "TSA",
         category: "comprehensive",
         title: "VLCMTH004 - Đề Tổng hợp TSA",
@@ -355,6 +359,7 @@ const examsMeta = [
     },
     {
         id: "vlcmth005",
+        comboExamIds: ["tsa_toan_05", "tsa_dochieu_05", "tsa_khoahoc_05"],
         type: "TSA",
         category: "comprehensive",
         title: "VLCMTH005 - Đề Tổng hợp TSA",
@@ -365,6 +370,7 @@ const examsMeta = [
     },
     {
         id: "vlcmth006",
+        comboExamIds: ["tsa_toan_06", "tsa_dochieu_06", "tsa_khoahoc_06"],
         type: "TSA",
         category: "comprehensive",
         title: "VLCMTH006 - Đề Tổng hợp TSA",
@@ -375,6 +381,7 @@ const examsMeta = [
     },
     {
         id: "vlcmth007",
+        comboExamIds: ["tsa_toan_07", "tsa_dochieu_07", "tsa_khoahoc_07"],
         type: "TSA",
         category: "comprehensive",
         title: "VLCMTH007 - Đề Tổng hợp TSA",
@@ -385,6 +392,7 @@ const examsMeta = [
     },
     {
         id: "vlcmth008",
+        comboExamIds: ["tsa_toan_08", "tsa_dochieu_08", "tsa_khoahoc_08"],
         type: "TSA",
         category: "comprehensive",
         title: "VLCMTH008 - Đề Tổng hợp TSA",
@@ -395,6 +403,7 @@ const examsMeta = [
     },
     {
         id: "vlcmth009",
+        comboExamIds: ["tsa_toan_09", "tsa_dochieu_09", "tsa_khoahoc_09"],
         type: "TSA",
         category: "comprehensive",
         title: "VLCMTH009 - Đề Tổng hợp TSA",
@@ -405,6 +414,7 @@ const examsMeta = [
     },
     {
         id: "vlcmth010",
+        comboExamIds: ["tsa_toan_10", "tsa_dochieu_10", "tsa_khoahoc_10"],
         type: "TSA",
         category: "comprehensive",
         title: "VLCMTH010 - Đề Tổng hợp TSA",
