@@ -125,7 +125,7 @@
     /* Vẽ animation theo kind; ratio = vị trí thanh trượt 0..1 để đổi mức độ hiện tượng.
        Phong cách minh họa khoa học: bối cảnh bàn thí nghiệm, dụng cụ đầy đủ,
        kính trong suốt có highlight, chất lỏng gradient, bọt/hơi chuyển động theo t. */
-    function draw(ctx, W, H, kind, t, ratio) {
+    function draw(ctx, W, H, kind, t, ratio, itemId) {
         var cx = W / 2, i, x, y;
         var TABLE = H - 42;
         ratio = Math.max(0, Math.min(1, ratio));
@@ -403,7 +403,236 @@
             label('Bình điện phân', cx, TABLE + 30, '#fff7ed', 13);
         }
 
-        else if (kind === 'crystal') {
+        else if (kind === 'crystal' && itemId === 'hoa12-trang-bac') {
+            /* Glucose tráng bạc: ống nghiệm ngâm nồi nước ấm, lớp Ag gương bám thành ống */
+            shadow(cx, 340);
+            /* nồi nước ấm */
+            var potW = 330, potH = 128, potX = cx - potW / 2, potY = TABLE - potH;
+            var wg = ctx.createLinearGradient(0, potY + 26, 0, TABLE);
+            wg.addColorStop(0, 'rgba(125,211,252,.85)'); wg.addColorStop(1, 'rgba(2,132,199,.75)');
+            ctx.fillStyle = wg;
+            ctx.beginPath();
+            ctx.moveTo(potX + 8, potY + 26); ctx.lineTo(potX + 26, TABLE - 6);
+            ctx.quadraticCurveTo(potX + 28, TABLE, potX + 44, TABLE);
+            ctx.lineTo(potX + potW - 44, TABLE);
+            ctx.quadraticCurveTo(potX + potW - 28, TABLE, potX + potW - 26, TABLE - 6);
+            ctx.lineTo(potX + potW - 8, potY + 26); ctx.closePath(); ctx.fill();
+            risingBubbles(potX + 30, potY + 30, potW - 60, TABLE - 8, 16, 0.9);
+            ctx.strokeStyle = '#64748b'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(potX, potY + 22); ctx.lineTo(potX + 24, TABLE - 4);
+            ctx.moveTo(potX + potW, potY + 22); ctx.lineTo(potX + potW - 24, TABLE - 4);
+            ctx.moveTo(potX - 4, potY + 22); ctx.lineTo(potX + potW + 4, potY + 22);
+            ctx.stroke(); ctx.lineCap = 'butt';
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 7;
+            ctx.beginPath(); ctx.arc(potX - 12, potY + 52, 15, Math.PI * 0.4, Math.PI * 1.5); ctx.stroke();
+            ctx.beginPath(); ctx.arc(potX + potW + 12, potY + 52, 15, -Math.PI * 0.5, Math.PI * 0.6); ctx.stroke();
+            vapor(cx - 110, potY + 18, 5, 34); vapor(cx + 112, potY + 18, 5, 34);
+            label('Nồi nước ấm ~60 °C', potX + 6, potY + 6, '#0369a1', 13, 'left');
+
+            /* ống nghiệm */
+            var tubeW = 86, tubeTop = 58, tubeBot = TABLE - 34, tx = cx - tubeW / 2;
+            function tubePath(inset) {
+                var a = tx + inset, b = tx + tubeW - inset, bot = tubeBot - inset;
+                ctx.beginPath();
+                ctx.moveTo(a, tubeTop); ctx.lineTo(a, bot - tubeW / 2 + inset);
+                ctx.arc(cx, bot - tubeW / 2 + inset, tubeW / 2 - inset, Math.PI, 0, true);
+                ctx.lineTo(b, tubeTop); ctx.closePath();
+            }
+            /* dung dịch glucose + Tollens trong ống */
+            ctx.save(); tubePath(4); ctx.clip();
+            var sg = ctx.createLinearGradient(0, tubeTop + 70, 0, tubeBot);
+            sg.addColorStop(0, 'rgba(254,249,195,.95)'); sg.addColorStop(1, 'rgba(253,224,71,.85)');
+            ctx.fillStyle = sg; ctx.fillRect(tx, tubeTop + 72, tubeW, tubeBot - tubeTop);
+            /* lớp bạc bám thành ống: phủ dần từ đáy lên theo ratio */
+            var cover = 0.1 + ratio * 0.9;
+            var coatTop = tubeBot - (tubeBot - tubeTop - 76) * cover;
+            var ag = ctx.createLinearGradient(tx, 0, tx + tubeW, 0);
+            ag.addColorStop(0, '#94a3b8'); ag.addColorStop(0.28, '#f8fafc');
+            ag.addColorStop(0.52, '#cbd5e1'); ag.addColorStop(0.76, '#ffffff'); ag.addColorStop(1, '#94a3b8');
+            ctx.fillStyle = ag; ctx.globalAlpha = 0.55 + ratio * 0.45;
+            ctx.fillRect(tx, coatTop, tubeW, tubeBot - coatTop);
+            ctx.globalAlpha = 1;
+            /* vệt sáng gương + lấp lánh trên lớp Ag */
+            ctx.fillStyle = 'rgba(255,255,255,.85)';
+            ctx.fillRect(tx + 14, coatTop + 8, 9, tubeBot - coatTop - 30);
+            ctx.fillRect(tx + tubeW - 26, coatTop + 20, 5, tubeBot - coatTop - 56);
+            for (i = 0; i < 18; i++) {
+                var tw2 = 0.5 + 0.5 * Math.sin(t * 3.6 + i * 2.7);
+                if (tw2 < 0.6) continue;
+                var spx = tx + 10 + rnd(i * 13 + 4) * (tubeW - 20);
+                var spy = coatTop + 12 + rnd(i * 17 + 6) * Math.max(16, tubeBot - coatTop - 30);
+                var sr2 = 3 + tw2 * 6;
+                ctx.strokeStyle = 'rgba(255,255,255,' + tw2 + ')'; ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(spx - sr2, spy); ctx.lineTo(spx + sr2, spy);
+                ctx.moveTo(spx, spy - sr2); ctx.lineTo(spx, spy + sr2); ctx.stroke();
+            }
+            ctx.restore();
+            tubePath(0);
+            ctx.strokeStyle = 'rgba(71,105,140,.95)'; ctx.lineWidth = 3.5; ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(cx, tubeTop, tubeW / 2, 7, 0, 0, 7);
+            ctx.strokeStyle = 'rgba(71,105,140,.6)'; ctx.lineWidth = 2.5; ctx.stroke();
+            /* nhãn lớp Ag */
+            var lyAg = Math.max(tubeTop + 96, coatTop + 44);
+            ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(tx + tubeW - 6, lyAg); ctx.lineTo(tx + tubeW + 42, lyAg - 16); ctx.stroke();
+            label('Lớp Ag (gương bạc)', tx + tubeW + 48, lyAg - 12, '#475569', 13.5, 'left');
+            label('Glucose + Tollens', tx - 14, tubeTop + 92, '#a16207', 13, 'right');
+            label('Bạc bám thành ống nghiệm thành lớp gương sáng', cx, TABLE + 30, '#fff7ed', 13);
+        }
+
+        else if (kind === 'crystal' && itemId === 'hoa12-fe-cuso4') {
+            /* Sắt đẩy đồng: đinh Fe ngâm CuSO4, lớp Cu đỏ cam bám dày dần, dung dịch nhạt màu */
+            shadow(cx, 320);
+            var bw4 = 280, bh4 = 216, bx4 = cx - bw4 / 2, by4 = TABLE - bh4;
+            var blueA = 0.92 - ratio * 0.55;
+            var ly4 = liquidIn(bx4, by4, bw4, bh4, 0.8,
+                'rgba(96,165,250,' + blueA + ')', 'rgba(29,78,216,' + blueA + ')', false);
+            risingBubbles(bx4, ly4, bw4, TABLE - 8, 7, 0.45);
+            beakerGlass(bx4, by4, bw4, bh4);
+
+            /* đinh sắt cắm chéo: đầu đinh trên miệng cốc, mũi chạm gần đáy */
+            var hx = cx - 66, hy = by4 - 42;              /* đầu đinh */
+            var tipx = cx + 58, tipy = TABLE - 26;         /* mũi đinh */
+            var dxn = tipx - hx, dyn = tipy - hy, lenN = Math.hypot(dxn, dyn);
+            var ux = dxn / lenN, uy = dyn / lenN, nx = -uy, ny = ux;
+            function nailSeg(f0, f1, halfW, fill) {
+                var ax = hx + dxn * f0, ay = hy + dyn * f0;
+                var bx5 = hx + dxn * f1, by5 = hy + dyn * f1;
+                ctx.beginPath();
+                ctx.moveTo(ax + nx * halfW, ay + ny * halfW);
+                ctx.lineTo(bx5 + nx * halfW * (f1 >= 1 ? 0.12 : 1), by5 + ny * halfW * (f1 >= 1 ? 0.12 : 1));
+                ctx.lineTo(bx5 - nx * halfW * (f1 >= 1 ? 0.12 : 1), by5 - ny * halfW * (f1 >= 1 ? 0.12 : 1));
+                ctx.lineTo(ax - nx * halfW, ay - ny * halfW);
+                ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+                ctx.strokeStyle = 'rgba(51,65,85,.55)'; ctx.lineWidth = 1.6; ctx.stroke();
+            }
+            /* thân đinh Fe xám */
+            var feG = ctx.createLinearGradient(hx - 14, hy, hx + 14, hy + 30);
+            feG.addColorStop(0, '#cbd5e1'); feG.addColorStop(0.5, '#94a3b8'); feG.addColorStop(1, '#64748b');
+            nailSeg(0, 1, 10, feG);
+            /* lớp Cu bám từ mũi đinh lan dần lên theo ratio, dày dần */
+            var submerged = 0.34; /* phần đinh ngập trong dung dịch bắt đầu từ đây */
+            var cuFrom = 1 - (1 - submerged) * (0.18 + ratio * 0.82);
+            var cuG = ctx.createLinearGradient(hx - 16, hy, hx + 16, hy + 34);
+            cuG.addColorStop(0, '#fdba74'); cuG.addColorStop(0.45, '#ea580c'); cuG.addColorStop(1, '#9a3412');
+            nailSeg(cuFrom, 1, 10 + ratio * 6, cuG);
+            /* bề mặt Cu xù xì: hạt nhỏ bám quanh đoạn đã phủ */
+            for (i = 0; i < 46; i++) {
+                var f6 = cuFrom + rnd(i * 7 + 2) * (1 - cuFrom);
+                var gx = hx + dxn * f6 + nx * (rnd(i * 11) - 0.5) * (20 + ratio * 12);
+                var gy = hy + dyn * f6 + ny * (rnd(i * 11) - 0.5) * (20 + ratio * 12);
+                ctx.beginPath(); ctx.arc(gx, gy, 2 + rnd(i * 13) * (2.4 + ratio * 2.6), 0, 7);
+                ctx.fillStyle = i % 3 ? 'rgba(234,88,12,.9)' : 'rgba(194,65,12,.95)'; ctx.fill();
+            }
+            /* đầu đinh */
+            ctx.save(); ctx.translate(hx, hy); ctx.rotate(Math.atan2(uy, ux));
+            ctx.fillStyle = '#64748b'; ctx.fillRect(-7, -24, 13, 48);
+            ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(-7, -24, 13, 9);
+            ctx.strokeStyle = 'rgba(51,65,85,.7)'; ctx.lineWidth = 2; ctx.strokeRect(-7, -24, 13, 48);
+            ctx.restore();
+            label('Đinh Fe', hx - 16, hy - 30, '#475569', 13.5, 'right');
+            var cuLabX = hx + dxn * 0.86, cuLabY = hy + dyn * 0.86;
+            ctx.strokeStyle = '#9a3412'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(cuLabX + 12, cuLabY); ctx.lineTo(cuLabX + 58, cuLabY - 22); ctx.stroke();
+            label('Lớp Cu đỏ cam', cuLabX + 62, cuLabY - 18, '#9a3412', 13.5, 'left');
+            label('Dung dịch CuSO₄' + (ratio > 0.45 ? ' (đã nhạt màu)' : ''), bx4 + 12, ly4 + 24, '#eff6ff', 13, 'left');
+            label('Fe đẩy Cu ra khỏi dung dịch, đồng bám trên đinh', cx, TABLE + 30, '#fff7ed', 13);
+        }
+
+        else if (kind === 'crystal' && itemId === 'li12-phong-xa') {
+            /* Phóng xạ: lưới hạt nhân phân rã dần + tia α/β/γ + đường cong N(t) */
+            var halfLives = ratio * 6;
+            var remain = Math.pow(0.5, halfLives);
+            /* khung lưới hạt nhân bên trái */
+            var gx0 = 56, gy0 = 64, cols = 8, rows = 7, gap = 42;
+            ctx.fillStyle = 'rgba(255,255,255,.72)';
+            ctx.beginPath(); ctx.roundRect(gx0 - 26, gy0 - 40, cols * gap + 22, rows * gap + 58, 16); ctx.fill();
+            ctx.strokeStyle = 'rgba(100,116,139,.5)'; ctx.lineWidth = 2; ctx.stroke();
+            label('Các hạt nhân', gx0 + cols * gap / 2 - 12, gy0 - 16, '#334155', 13.5);
+            var aliveCount = 0;
+            for (i = 0; i < cols * rows; i++) {
+                var px2 = gx0 + (i % cols) * gap, py2 = gy0 + Math.floor(i / cols) * gap;
+                var alive = rnd(i * 3 + 9) < remain;
+                if (alive) aliveCount++;
+                var pulse = alive ? 1 + Math.sin(t * 3 + i) * 0.06 : 1;
+                var ng = ctx.createRadialGradient(px2 - 5, py2 - 5, 2, px2, py2, 15 * pulse);
+                if (alive) { ng.addColorStop(0, '#c4b5fd'); ng.addColorStop(0.6, '#7c3aed'); ng.addColorStop(1, '#4c1d95'); }
+                else { ng.addColorStop(0, '#e2e8f0'); ng.addColorStop(1, '#94a3b8'); }
+                ctx.beginPath(); ctx.arc(px2, py2, 14 * pulse, 0, 7);
+                ctx.fillStyle = ng; ctx.fill();
+                ctx.strokeStyle = alive ? 'rgba(76,29,149,.7)' : 'rgba(100,116,139,.55)';
+                ctx.lineWidth = 1.6; ctx.stroke();
+                if (alive) { /* proton/neutron tượng trưng */
+                    ctx.fillStyle = 'rgba(255,255,255,.85)';
+                    [[-5, -3], [5, -5], [0, 5]].forEach(function (o) {
+                        ctx.beginPath(); ctx.arc(px2 + o[0], py2 + o[1], 3.1, 0, 7); ctx.fill();
+                    });
+                }
+            }
+            /* tia α β γ bay ra từ vài hạt nhân */
+            var rays = [
+                { sym: 'α', color: '#dc2626', seed: 5, ang: -0.7 },
+                { sym: 'β', color: '#2563eb', seed: 23, ang: 0.25 },
+                { sym: 'γ', color: '#d97706', seed: 41, ang: -1.25 }
+            ];
+            rays.forEach(function (ray, ri) {
+                var srcI = ray.seed % (cols * rows);
+                var sx3 = gx0 + (srcI % cols) * gap, sy3 = gy0 + Math.floor(srcI / cols) * gap;
+                for (var k2 = 0; k2 < 3; k2++) {
+                    var prog2 = (t * 0.55 + k2 / 3 + ri * 0.21) % 1;
+                    var dist = 20 + prog2 * 105;
+                    var rx = sx3 + Math.cos(ray.ang) * dist;
+                    var ry = sy3 + Math.sin(ray.ang) * dist + (ri === 2 ? Math.sin(prog2 * 22) * 5 : 0);
+                    ctx.beginPath(); ctx.arc(rx, ry, ri === 0 ? 5.5 : 3.6, 0, 7);
+                    ctx.fillStyle = ray.color; ctx.globalAlpha = 1 - prog2 * 0.75; ctx.fill(); ctx.globalAlpha = 1;
+                    if (k2 === 0) label(ray.sym, rx + 12, ry - 8, ray.color, 16, 'left');
+                }
+                ctx.strokeStyle = ray.color; ctx.globalAlpha = 0.35; ctx.lineWidth = 2;
+                ctx.setLineDash([4, 5]);
+                ctx.beginPath(); ctx.moveTo(sx3, sy3);
+                ctx.lineTo(sx3 + Math.cos(ray.ang) * 118, sy3 + Math.sin(ray.ang) * 118); ctx.stroke();
+                ctx.setLineDash([]); ctx.globalAlpha = 1;
+            });
+            label('Còn ' + aliveCount + '/' + (cols * rows) + ' hạt (' +
+                  Math.round(remain * 100) + '%)', gx0 + cols * gap / 2 - 12, gy0 + rows * gap + 14, '#4c1d95', 13.5);
+
+            /* đường cong số hạt còn lại bên phải */
+            var ax0 = 448, ay0 = 292, aw = 138, ah = 196;
+            ctx.fillStyle = 'rgba(255,255,255,.72)';
+            ctx.beginPath(); ctx.roundRect(ax0 - 34, ay0 - ah - 42, aw + 56, ah + 84, 16); ctx.fill();
+            ctx.strokeStyle = 'rgba(100,116,139,.5)'; ctx.lineWidth = 2; ctx.stroke();
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(ax0, ay0 - ah); ctx.lineTo(ax0, ay0); ctx.lineTo(ax0 + aw, ay0); ctx.stroke();
+            ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+            for (i = 1; i <= 3; i++) {
+                ctx.beginPath(); ctx.moveTo(ax0, ay0 - ah * Math.pow(0.5, i));
+                ctx.lineTo(ax0 + aw * i / 6, ay0 - ah * Math.pow(0.5, i)); ctx.stroke();
+            }
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            for (i = 0; i <= 60; i++) {
+                var fx = i / 60, fy = Math.pow(0.5, fx * 6);
+                var cxp = ax0 + fx * aw, cyp = ay0 - fy * ah;
+                i ? ctx.lineTo(cxp, cyp) : ctx.moveTo(cxp, cyp);
+            }
+            ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 3.5; ctx.stroke();
+            var mxp = ax0 + ratio * aw, myp = ay0 - remain * ah;
+            ctx.strokeStyle = 'rgba(220,38,38,.65)'; ctx.lineWidth = 1.8; ctx.setLineDash([4, 4]);
+            ctx.beginPath(); ctx.moveTo(mxp, ay0); ctx.lineTo(mxp, myp); ctx.lineTo(ax0, myp); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.beginPath(); ctx.arc(mxp, myp, 6.5, 0, 7);
+            ctx.fillStyle = '#dc2626'; ctx.fill();
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke();
+            label('N', ax0 - 12, ay0 - ah - 8, '#334155', 14, 'right');
+            label('N₀', ax0 - 8, ay0 - ah + 5, '#475569', 12, 'right');
+            label('t/T', ax0 + aw - 4, ay0 + 22, '#334155', 13);
+            label('N = N₀·(1/2)^(t/T)', ax0 + aw / 2, ay0 - ah - 24, '#4c1d95', 13);
+            label('Sau mỗi chu kì bán rã, số hạt còn lại giảm một nửa', cx, TABLE + 30, '#fff7ed', 13);
+        }
+
+        else if (kind === 'crystal') { /* fallback: cụm tinh thể chung */
             shadow(cx, 320);
             /* cốc dung dịch bão hòa */
             var bw3 = 300, bh3 = 150, bx3 = cx - bw3 / 2, by3 = TABLE - bh3;
@@ -954,6 +1183,216 @@
         }
     }
 
+
+    /* ---------- Tác dụng của từng dụng cụ / hóa chất ----------
+       Từ điển tra theo từ khóa (khớp chuỗi con, mục đặc thù đứng trước mục chung).
+       Món không có trong từ điển dùng tác dụng chung theo ngữ cảnh, không để trống. */
+    var APPARATUS_ROLES = [
+        ['mô phỏng máy tính', 'Thay thế thí nghiệm thật nguy hiểm/không làm được ở trường, cho phép thay đổi thông số và quan sát kết quả an toàn.'],
+        ['xúc xắc', 'Tượng trưng cho hạt nhân: mỗi lượt gieo, mặt quy ước xuất hiện nghĩa là hạt nhân đã phân rã.'],
+        ['thuốc thử tollens', 'Chứa phức bạc [Ag(NH₃)₂]⁺: bị aldehyde (glucose) khử thành bạc kim loại bám thành ống — thuốc thử nhận biết nhóm –CHO.'],
+        ['agno₃ trong nh₃', 'Thuốc thử Tollens: cung cấp Ag⁺ để glucose khử thành lớp bạc gương.'],
+        ['phenolphtalein', 'Chất chỉ thị: không màu trong acid/trung tính, chuyển hồng trong base — báo điểm cuối chuẩn độ.'],
+        ['quỳ tím', 'Chất chỉ thị: hóa đỏ trong acid, hóa xanh trong base, dùng nhận biết tính acid–base.'],
+        ['giấy ph', 'Đổi màu theo pH, so với thang màu để ước lượng pH của dung dịch.'],
+        ['máy đo ph', 'Đo chính xác pH của dung dịch bằng điện cực thủy tinh.'],
+        ['nước vôi trong', 'Dung dịch Ca(OH)₂: hấp thụ CO₂ tạo kết tủa CaCO₃ làm đục — dùng nhận biết khí CO₂.'],
+        ['nước bromine', 'Dung dịch Br₂ vàng cam: bị chất khử / liên kết bội làm mất màu — nhận biết SO₂, alkene, phenol.'],
+        ['buret', 'Chứa và nhỏ từng giọt dung dịch chuẩn (NaOH), đọc chính xác thể tích đã dùng khi chuẩn độ.'],
+        ['pipet', 'Lấy chính xác một thể tích dung dịch mẫu (25 mL) đưa vào bình tam giác.'],
+        ['bình tam giác', 'Chứa dung dịch mẫu khi chuẩn độ, cổ hẹp giúp lắc đều mà không bắn dung dịch ra ngoài.'],
+        ['bình định mức', 'Pha dung dịch tới đúng thể tích ghi trên bình nhờ vạch định mức ở cổ bình.'],
+        ['bình điện phân', 'Chứa dung dịch điện phân và hai điện cực, nơi xảy ra phản ứng oxi hóa–khử ở hai cực.'],
+        ['ống nghiệm chịu nhiệt', 'Chứa chất cần đun nóng mạnh (nhiệt phân, điều chế khí) mà không nứt vỡ.'],
+        ['ống thủy tinh kín chứa no₂', 'Giữ khí NO₂ độc không thoát ra ngoài, quan sát màu khí thay đổi theo nhiệt độ.'],
+        ['ống thủy tinh chứa khí', 'Chứa mẫu khí để quan sát hiện tượng (màu, phản ứng) một cách an toàn.'],
+        ['ống cộng hưởng', 'Cột khí trong ống cộng hưởng với âm thoa khi chiều dài cột bằng bội lẻ của λ/4 — đo bước sóng âm.'],
+        ['ống dẫn khí', 'Dẫn khí sinh ra từ ống nghiệm phản ứng sang bình thu / dung dịch nhận biết.'],
+        ['ống nghiệm', 'Chứa lượng nhỏ hóa chất để thực hiện phản ứng và quan sát hiện tượng.'],
+        ['đĩa petri', 'Chứa môi trường agar và mẫu vật phẳng, quan sát vùng màu quanh đinh sắt khi ăn mòn.'],
+        ['chậu nước', 'Chứa nước để thu khí bằng cách đẩy nước hoặc làm môi trường phản ứng (Na + nước).'],
+        ['nồi nước ấm', 'Giữ nhiệt độ ổn định khoảng 60 °C cho phản ứng tráng bạc xảy ra đều, lớp bạc bám đẹp.'],
+        ['cốc nước đá', 'Làm lạnh nhanh, hạ nhiệt độ để dịch chuyển cân bằng / ngưng tụ hơi.'],
+        ['cốc nước nóng', 'Cấp nhiệt gián tiếp (đun cách thủy), tránh đun trực tiếp gây cháy/nứt ống.'],
+        ['cốc nước lạnh', 'Làm lạnh và ngưng tụ sản phẩm (ester) tách thành lớp nổi trên mặt nước.'],
+        ['cốc znso₄', 'Chứa dung dịch ZnSO₄ — nửa pin anode, nơi lá Zn bị oxi hóa.'],
+        ['cốc cuso₄', 'Chứa dung dịch CuSO₄ — nửa pin cathode, nơi Cu²⁺ bị khử thành Cu bám lên lá đồng.'],
+        ['cốc thủy tinh', 'Chứa dung dịch/hóa chất, quan sát phản ứng; chịu nhiệt vừa, trong suốt dễ nhìn hiện tượng.'],
+        ['bình chứa khí cl₂', 'Chứa sẵn khí chlorine độc để đưa giấy màu ẩm vào thử tính tẩy màu an toàn.'],
+        ['bình chứa ch₄', 'Chứa khí methane làm nhiên liệu đốt cháy trong thí nghiệm.'],
+        ['bình nước', 'Chứa nước làm môi trường / thu khí / làm lạnh tùy bước thí nghiệm.'],
+        ['đèn cồn', 'Nguồn nhiệt đun nóng ống nghiệm, cốc phản ứng.'],
+        ['bếp đun', 'Cấp nhiệt đun sôi / đun nóng hỗn hợp phản ứng.'],
+        ['nguồn nhiệt', 'Cấp nhiệt cho hệ (đun nóng khí, nước) để khảo sát sự thay đổi theo nhiệt độ.'],
+        ['tủ hút', 'Hút khí độc (NO₂, Cl₂, SO₂, NH₃, HCl đặc) ra khỏi phòng, bảo vệ người làm thí nghiệm.'],
+        ['giá đỡ', 'Giữ cố định ống nghiệm, lò xo, con lắc… ở vị trí và độ cao cần thiết.'],
+        ['kẹp gắp', 'Gắp mẩu chất rắn (Na, kim loại) an toàn, tránh tiếp xúc trực tiếp với tay.'],
+        ['đũa thủy tinh', 'Khuấy trộn dung dịch, hoặc chấm dung dịch đưa lại gần nhau cho hơi gặp nhau.'],
+        ['que đóm', 'Thử khí: bùng cháy trong O₂, cháy nổ nhỏ với H₂, tắt trong CO₂.'],
+        ['cân', 'Cân chính xác khối lượng chất rắn cần lấy theo tính toán.'],
+        ['nhiệt kế', 'Đo nhiệt độ của dung dịch / hệ trong quá trình thí nghiệm.'],
+        ['nhiệt lượng kế', 'Cách nhiệt để đo nhiệt lượng trao đổi, tính nhiệt dung riêng / nhiệt nóng chảy.'],
+        ['đồng hồ bấm giờ', 'Đo khoảng thời gian của quá trình (rơi, dao động, phản ứng) để tính đại lượng cần tìm.'],
+        ['đồng hồ đo thời gian', 'Đo thời gian chuyển động chính xác, kết hợp cổng quang điện.'],
+        ['đồng hồ', 'Theo dõi thời gian diễn ra quá trình / số lượt mô phỏng.'],
+        ['cổng quang điện', 'Cảm biến ghi thời điểm vật đi qua, đo thời gian/vận tốc rất chính xác.'],
+        ['thước đo góc', 'Đo góc lệch / góc giữa hai lực / góc khúc xạ.'],
+        ['thước đo cánh tay đòn', 'Đo khoảng cách từ điểm tựa tới điểm đặt lực để tính moment.'],
+        ['thước đo chiều cao', 'Đo độ cao thả vật / cột chất lỏng.'],
+        ['thước đo thể tích', 'Đo thể tích chất lỏng/khí trong xi lanh hoặc ống đo.'],
+        ['thước quang học', 'Đo vị trí vật, thấu kính, màn trên băng quang học để tính tiêu cự.'],
+        ['thước thẳng', 'Đo chiều dài, độ dãn của lò xo, khoảng cách trên màn.'],
+        ['thước đo', 'Đo độ dài/quãng đường trong thí nghiệm.'],
+        ['thước', 'Đo chiều dài, khoảng cách, độ dãn phục vụ tính toán.'],
+        ['lực kế', 'Đo độ lớn của lực kéo / lực đàn hồi / trọng lượng.'],
+        ['ampe kế', 'Mắc nối tiếp để đo cường độ dòng điện qua mạch.'],
+        ['vôn kế', 'Mắc song song để đo hiệu điện thế giữa hai điểm.'],
+        ['điện kế / cảm biến điện tích', 'Phát hiện và đo điện tích/dòng điện rất nhỏ khi tụ phóng điện.'],
+        ['điện kế nhạy', 'Phát hiện dòng điện cảm ứng rất nhỏ, kim lệch cho biết chiều dòng điện.'],
+        ['điện kế', 'Phát hiện dòng điện nhỏ và chiều của nó qua độ lệch của kim.'],
+        ['nguồn điện một chiều', 'Cấp điện áp một chiều ổn định cho mạch / bình điện phân.'],
+        ['nguồn xoay chiều', 'Cấp điện áp xoay chiều cho mạch RLC / máy biến áp.'],
+        ['nguồn laser', 'Phát chùm sáng đơn sắc, song song để tạo giao thoa Young rõ nét.'],
+        ['nguồn sáng trắng', 'Phát ánh sáng trắng gồm nhiều màu để tán sắc qua lăng kính.'],
+        ['nguồn sáng', 'Chiếu sáng vật / tạo chùm tia cho thí nghiệm quang học.'],
+        ['đèn hơi sodium / hydrogen', 'Phát quang phổ vạch đặc trưng của nguyên tố để quan sát qua máy quang phổ.'],
+        ['đèn uv', 'Phát tia tử ngoại có năng lượng đủ gây hiện tượng quang điện.'],
+        ['nguồn', 'Cấp năng lượng điện cho mạch hoạt động.'],
+        ['biến trở', 'Thay đổi điện trở để điều chỉnh cường độ dòng điện / điện áp trong mạch.'],
+        ['hai điện trở', 'Hai điện trở mẫu mắc nối tiếp/song song để kiểm chứng công thức điện trở tương đương.'],
+        ['điện trở', 'Cản trở dòng điện, là vật khảo sát định luật Ohm / công suất tỏa nhiệt.'],
+        ['bóng đèn', 'Tải tiêu thụ điện: độ sáng cho biết công suất điện của mạch.'],
+        ['tụ điện', 'Tích trữ điện tích và năng lượng điện trường; khảo sát điện dung Q = CU.'],
+        ['cuộn cảm', 'Tạo cảm kháng trong mạch xoay chiều, cùng tụ điện gây cộng hưởng RLC.'],
+        ['cuộn dây', 'Khi từ thông qua cuộn biến thiên sẽ xuất hiện suất điện động cảm ứng.'],
+        ['máy biến áp', 'Biến đổi điện áp xoay chiều nhờ cảm ứng điện từ giữa hai cuộn dây.'],
+        ['máy phát tần số', 'Tạo dao động điện có tần số điều chỉnh được để kích thích sóng / cộng hưởng.'],
+        ['âm thoa', 'Phát âm có tần số xác định, kích thích cột khí trong ống cộng hưởng.'],
+        ['điện cực graphite', 'Dẫn điện vào dung dịch điện phân mà không tham gia phản ứng (điện cực trơ).'],
+        ['cầu muối', 'Nối hai nửa pin, cho ion di chuyển để mạch kín và giữ trung hòa điện tích.'],
+        ['lá zn', 'Điện cực anode của pin Daniell: Zn bị oxi hóa thành Zn²⁺, giải phóng electron.'],
+        ['lá cu', 'Điện cực cathode của pin Daniell: Cu²⁺ nhận electron bám thành Cu lên lá đồng.'],
+        ['lá nhôm', 'Kim loại lưỡng tính: tan trong NaOH giải phóng khí H₂.'],
+        ['đinh sắt', 'Nguồn Fe: bị Cu²⁺ oxi hóa (đồng bám lên) hoặc bị ăn mòn điện hóa trong môi trường muối.'],
+        ['mảnh đồng', 'Kim loại Cu tham gia phản ứng oxi hóa–khử với HNO₃ đặc tạo khí NO₂.'],
+        ['viên kẽm', 'Kim loại Zn phản ứng với acid giải phóng khí H₂.'],
+        ['mẩu na nhỏ', 'Kim loại kiềm rất hoạt động: phản ứng mãnh liệt với nước tạo NaOH và H₂.'],
+        ['miếng kim loại', 'Mẫu vật rắn để đo nhiệt dung riêng qua trao đổi nhiệt với nước.'],
+        ['khối gỗ', 'Vật trượt trên mặt phẳng để đo lực ma sát trượt.'],
+        ['quả cân', 'Tạo lực kéo/trọng lượng đã biết để khảo sát lò xo, đòn bẩy, ma sát.'],
+        ['quả nặng', 'Vật treo tạo dao động / lực căng cho con lắc, lò xo.'],
+        ['vật nặng', 'Tạo trọng lượng đã biết tác dụng lên hệ khảo sát.'],
+        ['vật rơi', 'Vật thả rơi tự do để đo thời gian rơi và tính g.'],
+        ['vật sáng', 'Vật phát/phản xạ ánh sáng đặt trước thấu kính để tạo ảnh.'],
+        ['viên bi', 'Vật chuyển động ném ngang / lăn trên máng để khảo sát quỹ đạo.'],
+        ['xe lăn', 'Chuyển động gần như không ma sát trên máng để khảo sát chuyển động thẳng, va chạm.'],
+        ['máng khí', 'Tạo đệm khí nâng xe, giảm ma sát gần như bằng không cho chuyển động cơ học.'],
+        ['máng cong', 'Định hướng viên bi lăn ra theo phương ngang với vận tốc ban đầu xác định.'],
+        ['mặt phẳng nghiêng', 'Giảm lực cần kéo vật lên cao, khảo sát hiệu suất máy cơ đơn giản.'],
+        ['mặt phẳng ngang', 'Bề mặt cho vật trượt để đo ma sát; phản lực cân bằng trọng lượng.'],
+        ['thanh đòn bẩy', 'Thanh cứng quay quanh điểm tựa để khảo sát cân bằng moment lực.'],
+        ['bảng lực', 'Mặt phẳng có thước đo góc để kéo hai lực đồng quy và dựng hợp lực.'],
+        ['dây đàn hồi', 'Môi trường truyền sóng cơ, tạo sóng dừng khi kích thích đúng tần số.'],
+        ['dây dẫn treo', 'Dây dẫn mang dòng điện treo trong từ trường, bị lực từ đẩy lệch.'],
+        ['dây dẫn thẳng', 'Dòng điện chạy qua tạo từ trường xung quanh — khảo sát thí nghiệm Oersted.'],
+        ['dây treo', 'Treo quả nặng tạo con lắc; chiều dài dây quyết định chu kì dao động.'],
+        ['lò xo', 'Vật đàn hồi: độ dãn tỉ lệ lực kéo (Hooke) và tạo dao động điều hòa với vật nặng.'],
+        ['nam châm chữ u', 'Tạo từ trường đều giữa hai cực để khảo sát lực từ lên dây dẫn.'],
+        ['nam châm thẳng', 'Tạo từ trường; đưa lại gần cuộn dây làm biến thiên từ thông gây cảm ứng điện từ.'],
+        ['kim nam châm', 'Chỉ hướng đường sức từ tại vị trí đặt, lệch đi khi có từ trường của dòng điện.'],
+        ['thấu kính hội tụ', 'Hội tụ chùm tia song song tại tiêu điểm, tạo ảnh thật/ảo của vật sáng.'],
+        ['lăng kính', 'Khúc xạ và tán sắc ánh sáng trắng thành dải màu cầu vồng.'],
+        ['bản thủy tinh bán trụ', 'Cho tia sáng khúc xạ tại mặt phẳng, đo góc tới/góc khúc xạ kiểm chứng định luật khúc xạ.'],
+        ['khe young', 'Hai khe hẹp tạo hai nguồn sáng kết hợp cho giao thoa ánh sáng.'],
+        ['máy quang phổ', 'Tán sắc ánh sáng thành quang phổ để quan sát các vạch màu đặc trưng.'],
+        ['tế bào quang điện', 'Cathode phát electron khi chiếu sáng thích hợp — nơi xảy ra hiện tượng quang điện.'],
+        ['màn hứng', 'Hứng ảnh / vệt sáng / hệ vân giao thoa để quan sát và đo khoảng vân.'],
+        ['màn', 'Hứng ảnh của vật qua thấu kính, dịch chuyển để tìm vị trí ảnh rõ nét.'],
+        ['xi lanh', 'Chứa khí, pít-tông thay đổi thể tích để khảo sát định luật Boyle/Charles.'],
+        ['pít-tông', 'Nén hoặc giãn khí trong xi lanh, thay đổi thể tích/áp suất của khí.'],
+        ['áp kế', 'Đo áp suất khí trong xi lanh/bình kín.'],
+        ['cầu thang', 'Độ cao leo đã biết để tính công và công suất của người chạy.'],
+        ['giấy than', 'In dấu điểm chạm của viên bi lên giấy trắng khi ném ngang.'],
+        ['giấy màu ẩm', 'Chất màu bị HClO (từ Cl₂ + H₂O) oxi hóa làm mất màu — chứng tỏ tính tẩy màu.'],
+        ['nước cất', 'Dung môi tinh khiết pha dung dịch, không chứa ion lạ gây sai số.'],
+        ['nước đá', 'Giữ nhiệt độ 0 °C / làm lạnh hệ, nguồn nhiệt nóng chảy trong thí nghiệm nhiệt.'],
+        ['hồ tinh bột', 'Chứa amylose xoắn: giữ iodine tạo phức màu xanh tím đặc trưng.'],
+        ['lòng trắng trứng', 'Chứa protein (albumin) có liên kết peptide cho phản ứng màu biuret.'],
+        ['dầu ăn', 'Chất béo (ester của glycerol) bị xà phòng hóa bởi NaOH tạo xà phòng.'],
+        ['đường saccharose', 'Carbohydrate bị H₂SO₄ đặc hút nước than hóa thành carbon đen.'],
+        ['dung dịch glucose', 'Chất khử chứa nhóm aldehyde: khử Ag⁺ thành bạc kim loại (tráng gương).'],
+        ['dung dịch iodine', 'Chứa I₂: tạo màu xanh tím với tinh bột, nhận biết tinh bột.'],
+        ['dung dịch phenol', 'Phenol phản ứng thế với nước bromine tạo kết tủa trắng tribromophenol.'],
+        ['dung dịch na₂s₂o₃', 'Chất phản ứng với HCl sinh lưu huỳnh kết tủa làm đục dung dịch — đo tốc độ phản ứng.'],
+        ['dung dịch k₂cro₄', 'Chứa ion chromate CrO₄²⁻ màu vàng, chuyển thành dichromate da cam trong acid.'],
+        ['dung dịch cuso₄', 'Chứa Cu²⁺ màu xanh lam: bị Fe đẩy thành Cu, hoặc bị điện phân thu đồng ở cathode.'],
+        ['cuso₄ loãng', 'Cung cấp Cu²⁺ nhận electron ở cathode trong phản ứng biuret / điện phân.'],
+        ['dung dịch nacl', 'Môi trường điện li chứa Cl⁻ thúc đẩy ăn mòn điện hóa của sắt.'],
+        ['nacl bão hòa', 'Làm giảm độ tan của xà phòng, giúp xà phòng tách ra khỏi hỗn hợp (kết muối).'],
+        ['k₃[fe(cn)₆]', 'Thuốc thử nhận biết Fe²⁺: tạo màu xanh đậm tại vùng sắt bị ăn mòn.'],
+        ['dung dịch nh₃ đặc', 'Bốc hơi NH₃ gặp hơi HCl tạo khói trắng NH₄Cl.'],
+        ['dung dịch nh₃', 'Tạo phức [Cu(NH₃)₄]²⁺ xanh lam đậm với Cu²⁺ khi dùng dư.'],
+        ['dung dịch hcl và naoh loãng', 'Hai dung dịch mẫu acid/base để thử màu chất chỉ thị.'],
+        ['dung dịch hcl các nồng độ', 'Các mẫu acid nồng độ khác nhau để đo pH và thấy pH phụ thuộc nồng độ.'],
+        ['dung dịch hcl 1m', 'Acid phản ứng với Zn giải phóng khí H₂.'],
+        ['hcl đặc', 'Bốc hơi HCl gặp NH₃ tạo khói trắng; acid mạnh ăn mòn.'],
+        ['hcl loãng', 'Cung cấp H⁺ cho phản ứng: hòa tan kết tủa, dịch chuyển cân bằng, tạo khí.'],
+        ['hno₃ đặc', 'Chất oxi hóa mạnh: oxi hóa Cu tạo khí NO₂ nâu đỏ.'],
+        ['hno₃ loãng', 'Acid hóa môi trường, ngăn kết tủa Ag₂O/AgOH khi nhận biết ion halide.'],
+        ['h₂so₄ đặc', 'Hút nước mạnh, xúc tác ester hóa và than hóa đường; chất oxi hóa khi nóng.'],
+        ['dung dịch naoh', 'Base mạnh: trung hòa acid, xà phòng hóa, hòa tan Al, tạo môi trường kiềm.'],
+        ['naoh loãng', 'Base loãng: dịch chuyển cân bằng chromate, tạo môi trường kiềm cho phản ứng màu.'],
+        ['naoh', 'Base mạnh tham gia trung hòa / xà phòng hóa / tạo kết tủa hydroxide.'],
+        ['acetic acid', 'Acid hữu cơ phản ứng ester hóa với ethanol tạo ethyl acetate mùi thơm.'],
+        ['ethanol', 'Alcohol phản ứng ester hóa với acetic acid tạo ester.'],
+        ['khí c₂h₂', 'Acetylene có H đầu mạch: tạo kết tủa vàng Ag₂C₂ với AgNO₃/NH₃.'],
+        ['khí c₂h₄', 'Ethylene có liên kết đôi: cộng Br₂ làm mất màu nước bromine.'],
+        ['khí so₂', 'Chất khử: khử Br₂ thành Br⁻ làm mất màu nước bromine.'],
+        ['kmno₄', 'Chất oxi hóa bị nhiệt phân giải phóng khí oxygen.'],
+        ['caco₃', 'Muối carbonate bị nhiệt phân thành CaO và khí CO₂.'],
+        ['agno₃', 'Thuốc thử Ag⁺: tạo kết tủa AgCl/AgBr/AgI nhận biết ion halide.'],
+        ['nabr', 'Dung dịch chứa Br⁻ để nhận biết bằng AgNO₃ (kết tủa vàng nhạt).'],
+        ['nai', 'Dung dịch chứa I⁻ để nhận biết bằng AgNO₃ (kết tủa vàng đậm).']
+    ];
+
+    function apparatusItems(apparatus) {
+        /* tách bằng dấu phẩy nhưng không tách trong ngoặc () [] */
+        var parts = [], cur = '', depth = 0;
+        String(apparatus || '').split('').forEach(function (ch) {
+            if (ch === '(' || ch === '[') depth++;
+            if (ch === ')' || ch === ']') depth = Math.max(0, depth - 1);
+            if (ch === ',' && depth === 0) { parts.push(cur); cur = ''; }
+            else cur += ch;
+        });
+        if (cur.trim()) parts.push(cur);
+        return parts.map(function (s) { return s.trim().replace(/\.$/, ''); })
+                    .filter(function (s) { return s.length > 0; });
+    }
+    function apparatusRole(name) {
+        var low = name.toLowerCase();
+        for (var i = 0; i < APPARATUS_ROLES.length; i++) {
+            if (low.indexOf(APPARATUS_ROLES[i][0]) >= 0) return APPARATUS_ROLES[i][1];
+        }
+        /* tác dụng chung theo ngữ cảnh, không để trống */
+        if (low.indexOf('dung dịch') >= 0) return 'Dung dịch chứa chất tham gia phản ứng / chất cần khảo sát trong thí nghiệm.';
+        if (low.indexOf('khí') >= 0) return 'Chất khí tham gia phản ứng hoặc sản phẩm khí cần quan sát/nhận biết.';
+        if (low.indexOf('cốc') >= 0 || low.indexOf('bình') >= 0) return 'Dụng cụ chứa hóa chất/dung dịch để thực hiện và quan sát phản ứng.';
+        if (low.indexOf('ống') >= 0) return 'Dụng cụ chứa hoặc dẫn chất trong quá trình thí nghiệm.';
+        if (low.indexOf('máy') >= 0) return 'Thiết bị đo/tạo tín hiệu phục vụ khảo sát đại lượng của thí nghiệm.';
+        if (low.indexOf('dây') >= 0) return 'Dẫn điện / treo vật / truyền dao động tùy vai trò trong bố trí thí nghiệm.';
+        return 'Dụng cụ/hóa chất cần thiết để bố trí và thực hiện thí nghiệm này.';
+    }
+    function apparatusRolesHtml(item) {
+        var items = apparatusItems(item.apparatus);
+        if (!items.length) return '';
+        return '<p><b>🧰 Tác dụng của từng dụng cụ / hóa chất:</b></p>' +
+            '<ul class="vlab-apparatus-list" style="margin:2px 0 10px 18px;padding:0;line-height:1.55">' +
+            items.map(function (name) {
+                var shown = name.charAt(0).toUpperCase() + name.slice(1);
+                return '<li style="margin:3px 0"><b>' + shown + ':</b> ' + apparatusRole(name) + '</li>';
+            }).join('') + '</ul>';
+    }
+
     /* Mở một thí nghiệm: canvas animation + thanh trượt + chú thích bên cạnh.
        Animation tự hủy khi canvas bị gỡ khỏi DOM. */
     window.openLabCatalogItem = function (item, bodyEl) {
@@ -969,7 +1408,7 @@
                     '" step="' + p.step + '" value="' + p.value + '">' +
                 '<div class="vlab-result"></div>' +
                 '<div class="vlab-annotation"><h3>📌 Chú thích thí nghiệm</h3>' +
-                    '<p><b>Dụng cụ:</b> ' + item.apparatus + '</p>' +
+                    '<p><b>Dụng cụ:</b> ' + item.apparatus + '</p>' + apparatusRolesHtml(item) +
                     '<p><b>Nguyên tắc / công thức:</b> ' + item.principle + '</p>' +
                     '<p><b>Các bước:</b> ' + item.steps + '</p>' +
                     '<p><b>Hiện tượng quan sát:</b> ' + item.observation + '</p>' +
@@ -997,7 +1436,7 @@
         (function loop() {
             if (!canvas.isConnected) return; /* canvas đã bị gỡ: dừng animation */
             draw(canvas.getContext('2d'), canvas.width, canvas.height,
-                 item.kind, (performance.now() - start) / 1000, ratio());
+                 item.kind, (performance.now() - start) / 1000, ratio(), item.id);
             requestAnimationFrame(loop);
         })();
     };
