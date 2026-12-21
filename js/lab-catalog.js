@@ -110,6 +110,56 @@
         {id:'li12-dang-tich',name:'Quá trình đẳng tích (p/T không đổi)',subject:'Vật lí',grade:'12',kind:'gas',apparatus:'Bình thủy tinh kín thể tích không đổi, áp kế, nhiệt kế, chậu nước nóng, đèn cồn.',principle:'Thể tích không đổi: p/T = hằng số (định luật Charles/Gay-Lussac dạng đẳng tích, T tính bằng Kelvin); đun nóng khí trong bình kín làm áp suất tăng tỉ lệ với nhiệt độ tuyệt đối.',steps:'Ghi áp suất và nhiệt độ ban đầu → đun chậu nước nóng dần → ghi p, T ở các nhiệt độ khác nhau → kiểm tra p/T không đổi',observation:'Kim áp kế tăng dần khi nước nóng lên dù thể tích bình không đổi; các phân tử khí chuyển động nhanh hơn, va chạm thành bình mạnh hơn.',safety:'Không đun quá nóng bình kín (áp suất tăng gây nổ vỡ); cẩn thận nước nóng gây bỏng.',param:{label:'Nhiệt độ khí (p₁ = 1 atm ở 300 K)',min:300,max:450,step:10,value:360,unit:'K'},result:function(v){var pp=v/300;return `T = ${v} K, V không đổi: <b>p = ${f(pp)} atm ≈ ${f(pp*101.3,1)} kPa</b> (p/T = 1/300 atm/K).`;}}
     ];
 
+
+    /* Thứ tự chương trình: gán chương cho từng thí nghiệm và sắp xếp danh mục
+       theo Môn -> Lớp -> Chương -> trình tự bài học (sách giáo khoa hiện hành). */
+    var VLAB_CHAPTERS = [
+        ['Hóa học','10','Thực hành & kiến thức cơ bản',['hoa10-pha-dung-dich','hoa10-chi-thi','hoa10-thang-hoa-iodine']],
+        ['Hóa học','10','Phản ứng oxi hóa – khử',['hoa10-zn-hcl','hoa10-dieu-che-o2']],
+        ['Hóa học','10','Nguyên tố nhóm halogen',['hoa10-dieu-che-hcl','hoa10-cl2-tay-mau','hoa10-nhan-biet-halide']],
+        ['Hóa học','10','Tốc độ phản ứng hóa học',['hoa10-toc-do-nhiet-do']],
+        ['Hóa học','11','Cân bằng hóa học',['hoa11-can-bang-no2','hoa11-ph','hoa11-chuan-do']],
+        ['Hóa học','11','Nitrogen, sulfur và carbon',['hoa11-nh3-hcl','hoa11-nhan-biet-nh4','hoa11-hno3-cu','hoa11-h2so4-duong','hoa11-so2-tay-mau','hoa11-nhan-biet-so4','hoa11-co2-voi']],
+        ['Hóa học','11','Đại cương hóa học hữu cơ',['hoa11-chung-cat']],
+        ['Hóa học','11','Hydrocarbon',['hoa11-methane-chay','hoa11-ethene-br2','hoa11-ethyne-agno3','hoa11-benzene-br2']],
+        ['Hóa học','11','Dẫn xuất halogen – alcohol – phenol',['hoa11-ethanol-na','hoa11-glycerol-cuoh2','hoa11-phenol-br2']],
+        ['Hóa học','12','Ester – Lipid',['hoa12-ester-hoa','hoa12-xa-phong']],
+        ['Hóa học','12','Carbohydrate',['hoa12-glucose-cuoh2','hoa12-trang-bac','hoa12-saccharose-thuy-phan','hoa12-tinh-bot-iot']],
+        ['Hóa học','12','Hợp chất chứa nitrogen',['hoa12-amino-acid-chi-thi','hoa12-aniline-br2','hoa12-biuret']],
+        ['Hóa học','12','Pin điện và điện phân',['hoa12-pin-zn-cu','hoa12-dien-phan-cuso4','hoa12-dien-phan-nacl','hoa12-an-mon','hoa12-bao-ve-zn']],
+        ['Hóa học','12','Đại cương về kim loại',['hoa12-fe-cuso4','hoa12-nhiet-nhom']],
+        ['Hóa học','12','Kim loại kiềm, kiềm thổ và nhôm',['hoa12-na-nuoc','hoa12-cao-nuoc','hoa12-nhiet-phan-caco3','hoa12-al-naoh','hoa12-aloh3-luong-tinh']],
+        ['Hóa học','12','Sắt, kim loại chuyển tiếp và phức chất',['hoa12-nhan-biet-fe','hoa12-phuc-cu-nh3','hoa12-cromat']],
+        ['Vật lí','10','Động học',['li10-thang-deu','li10-roi-tu-do','li10-nem-ngang','li10-nem-xien']],
+        ['Vật lí','10','Động lực học',['li10-newton-2','li10-hop-luc','li10-moment','li10-ma-sat']],
+        ['Vật lí','10','Cơ học chất lưu',['li10-ap-suat-chat-long','li10-archimedes']],
+        ['Vật lí','10','Năng lượng, công và công suất',['li10-cong-suat','li10-rong-roc','li10-bao-toan-co-nang']],
+        ['Vật lí','10','Động lượng',['li10-dong-luong']],
+        ['Vật lí','10','Biến dạng của vật rắn',['li10-hooke']],
+        ['Vật lí','11','Dao động',['li11-lo-xo-dao-dong','li11-con-lac-don','li11-cong-huong-co']],
+        ['Vật lí','11','Sóng',['li11-song-dung','li11-song-am','li11-giao-thoa-song-nuoc']],
+        ['Vật lí','11','Điện trường',['li11-tu-dien']],
+        ['Vật lí','11','Dòng điện, mạch điện',['li11-ohm','li11-mac-noi-tiep','li11-cong-suat-dien','li11-suat-dien-dong','li11-dien-tro-suat']],
+        ['Vật lí','11','Từ trường',['li11-tu-truong-day','li11-luc-tu','li11-luc-lorentz']],
+        ['Vật lí','11','Cảm ứng điện từ',['li11-cam-ung','li11-tu-cam','li11-may-phat-dien']],
+        ['Vật lí','11','Quang hình học',['li11-khuc-xa','li11-chiet-suat','li11-thau-kinh','li11-lang-kinh']],
+        ['Vật lí','12','Vật lí nhiệt',['li12-nhiet-dung','li12-nong-chay','li12-can-bang-nhiet']],
+        ['Vật lí','12','Khí lí tưởng',['li12-boyle','li12-charles','li12-dang-tich']],
+        ['Vật lí','12','Dòng điện xoay chiều',['li12-rlc','li12-bien-ap']],
+        ['Vật lí','12','Sóng ánh sáng và lượng tử ánh sáng',['li12-giao-thoa','li12-quang-pho','li12-quang-dien']],
+        ['Vật lí','12','Vật lí hạt nhân',['li12-phong-xa']],
+    ];
+    (function () {
+        var rank = {}, chapOf = {}, n = 0;
+        VLAB_CHAPTERS.forEach(function (g) {
+            g[3].forEach(function (id) { rank[id] = n++; chapOf[id] = g[2]; });
+        });
+        window.VLCM_LAB_CATALOG.forEach(function (it) { it.chapter = chapOf[it.id] || ''; });
+        window.VLCM_LAB_CATALOG.sort(function (a, b) {
+            return (rank[a.id] === undefined ? 999 : rank[a.id]) - (rank[b.id] === undefined ? 999 : rank[b.id]);
+        });
+    })();
+
     function noAccent(s) {
         return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
     }
@@ -175,18 +225,32 @@
                 var gs = document.createElement('summary');
                 gs.textContent = 'Lớp ' + grade + ' (' + items.length + ')';
                 g.appendChild(gs);
+                var chapters = [];
                 items.forEach(function (it) {
+                    if (chapters.indexOf(it.chapter) < 0) chapters.push(it.chapter);
+                });
+                chapters.forEach(function (chapter) {
+                    var cItems = items.filter(function (it) { return it.chapter === chapter; });
+                    var ch = document.createElement('details');
+                    ch.className = 'vlab-menu-chapter';
+                    ch.open = true;
+                    var cs = document.createElement('summary');
+                    cs.textContent = chapter + ' (' + cItems.length + ')';
+                    ch.appendChild(cs);
+                    cItems.forEach(function (it) {
                     var b = document.createElement('button');
                     b.type = 'button';
                     b.className = 'vlab-cat-item';
-                    b.dataset.name = it.name.toLowerCase() + ' ' + noAccent(it.name) + ' lop ' + it.grade + ' ' + noAccent(subject);
+                    b.dataset.name = it.name.toLowerCase() + ' ' + noAccent(it.name) + ' ' + noAccent(it.chapter || '') + ' lop ' + it.grade + ' ' + noAccent(subject);
                     b.textContent = it.name;
                     b.addEventListener('click', function () {
                         container.querySelectorAll('.vlab-cat-item.active').forEach(function (x) { x.classList.remove('active'); });
                         b.classList.add('active');
                         if (onOpen) onOpen(it);
                     });
-                    g.appendChild(b);
+                    ch.appendChild(b);
+                    });
+                    g.appendChild(ch);
                 });
                 subj.appendChild(g);
             });
@@ -3795,7 +3859,7 @@
             '<div style="padding:8px 12px;font-weight:700;color:#1d4ed8;font-size:15px;text-align:center">👆 Bấm vào các chấm xanh để xem tên và tác dụng của từng bộ phận</div></div>' +
             '<div class="vlab-controls">' +
                 '<h3 class="vlab-item-title">' + (item.subject === 'Hóa học' ? '🧪 ' : '⚛️ ') + item.name +
-                    ' <span class="vlab-cat-grade">Lớp ' + item.grade + ' · ' + item.subject + '</span></h3>' +
+                    ' <span class="vlab-cat-grade">Lớp ' + item.grade + ' · ' + item.subject + (item.chapter ? ' · ' + item.chapter : '') + '</span></h3>' +
                 '<label>' + p.label + ': <span class="vlab-param-val">' + p.value + '</span> ' + p.unit + '</label>' +
                 '<input type="range" class="vlab-param" min="' + p.min + '" max="' + p.max +
                     '" step="' + p.step + '" value="' + p.value + '">' +
