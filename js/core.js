@@ -435,18 +435,37 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
         function buildExamCardHTML(exam) {
             const isTSA = exam.type === 'TSA';
             const isHSA = exam.type === 'HSA';
-            const isUrlImg = exam.img && (exam.img.startsWith('http://') || exam.img.startsWith('https://') || exam.img.startsWith('data:'));
             const isStarred = currentUser && Array.isArray(currentUser.starredExams) && currentUser.starredExams.includes(exam.id);
             
             const coverBgClass = isTSA ? 'bg-purple-100' : (isHSA ? 'bg-emerald-100' : 'bg-blue-100');
-            const iconColorClass = isTSA ? 'text-purple-300' : (isHSA ? 'text-emerald-300' : 'text-blue-300');
             const btnBgClass = isTSA ? 'bg-purple-600 hover:bg-purple-700' : (isHSA ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-600 hover:bg-blue-700');
             const qIconBgClass = isTSA ? 'bg-purple-50 text-purple-600' : (isHSA ? 'bg-emerald-50 text-emerald-600' : 'bg-blue-50 text-blue-500');
             const actualCount = (allExamsData[exam.id] && allExamsData[exam.id].length > 0) ? allExamsData[exam.id].length : exam.questionsCount;
 
-            const mediaHTML = isUrlImg
-                ? `<img src="${exam.img}" class="w-full h-full object-cover" alt="Cover" onerror="this.onerror=null;this.src='https://via.placeholder.com/400x200?text=YAECUTE+EXAM';">`
-                : `<i class="fa-solid ${exam.img || 'fa-file-signature'} text-6xl ${iconColorClass}"></i>`;
+            // Bìa VLCM vẽ bằng CSS (không phụ thuộc ảnh ngoài dễ hỏng):
+            // gradient theo loại đề + mã đề lớn + tên phần thi.
+            const titleParts = String(exam.title || '').split(' - ');
+            const examCode = (titleParts[0] || exam.id || '').trim();
+            const examPart = titleParts.slice(1).join(' - ').trim() || (isTSA ? 'Đánh giá tư duy' : (isHSA ? 'Đánh giá năng lực' : 'Tốt nghiệp THPT'));
+            const coverGradient = isTSA
+                ? 'linear-gradient(135deg,#4c1d95 0%,#7c3aed 55%,#2563eb 100%)'
+                : (isHSA
+                    ? 'linear-gradient(135deg,#064e3b 0%,#059669 55%,#0d9488 100%)'
+                    : 'linear-gradient(135deg,#9a3412 0%,#ea580c 55%,#f59e0b 100%)');
+            const typeLabel = isTSA ? 'TSA · ĐÁNH GIÁ TƯ DUY' : (isHSA ? 'HSA · ĐÁNH GIÁ NĂNG LỰC' : 'THPT · TỐT NGHIỆP');
+            const mediaHTML = `
+                <div class="absolute inset-0" style="background:${coverGradient};" aria-hidden="true">
+                    <div class="absolute rounded-full" style="width:190px;height:190px;right:-55px;top:-75px;background:rgba(255,255,255,.14);"></div>
+                    <div class="absolute rounded-full" style="width:120px;height:120px;right:38px;bottom:-62px;background:rgba(255,255,255,.10);"></div>
+                    <div class="absolute rounded-full" style="width:64px;height:64px;left:-18px;bottom:-24px;background:rgba(255,255,255,.12);"></div>
+                    <div class="absolute inset-0" style="background-image:radial-gradient(rgba(255,255,255,.20) 1.5px,transparent 1.6px);background-size:22px 22px;opacity:.35;"></div>
+                </div>
+                <div class="relative z-[1] text-center px-5 select-none">
+                    <div class="text-white/85 font-black tracking-[.35em] text-sm" style="text-shadow:0 2px 10px rgba(0,0,0,.25);">VLCM</div>
+                    <div class="text-white font-black leading-none mt-2" style="font-size:2.35rem;letter-spacing:.02em;text-shadow:0 3px 14px rgba(0,0,0,.30);">${examCode}</div>
+                    <div class="text-white/95 font-bold text-base mt-2" style="text-shadow:0 2px 8px rgba(0,0,0,.25);">${examPart}</div>
+                    <div class="inline-block mt-3 px-3 py-1 rounded-full text-[11px] font-black tracking-widest text-white" style="background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(2px);">${typeLabel}</div>
+                </div>`;
 
             const starBtnClass = isStarred
                 ? 'bg-amber-50 border-amber-300 text-amber-400'
@@ -464,7 +483,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                                 class="absolute top-3 left-3 w-8 h-8 rounded-full border shadow-sm flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer z-10 ${starBtnClass}">
                             <i class="${starIconClass} text-sm"></i>
                         </button>
-                        ${exam.isVip ? '<div class="absolute top-3 right-3 bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow"><i class="fa-solid fa-gift"></i> Miễn phí</div>' : ''}
+                        <div class="absolute top-3 right-3 bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow"><i class="fa-solid fa-gift"></i> Miễn phí</div>
                     </div>
                     <div class="p-5 flex flex-col flex-1">
                         <h3 class="text-lg font-bold text-gray-800 mb-4 mt-2 leading-snug">${exam.title}</h3>
