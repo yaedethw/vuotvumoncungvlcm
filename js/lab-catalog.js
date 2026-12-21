@@ -222,8 +222,16 @@
         function rnd(n) { var v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
         function lerp(a, b, k) { return a + (b - a) * k; }
         function mix(c1, c2, k) {
-            function p(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+            /* Nhận cả '#rrggbb' lẫn 'rgb(r,g,b)'/'rgba(r,g,b,a)' để mix lồng nhau
+               không sinh rgb(NaN,NaN,NaN) làm addColorStop ném lỗi trên trình duyệt thật. */
+            function p(c) {
+                c = String(c);
+                if (c.charAt(0) === '#') return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+                var m = c.match(/[\d.]+/g) || [0, 0, 0];
+                return [parseFloat(m[0]) || 0, parseFloat(m[1]) || 0, parseFloat(m[2]) || 0];
+            }
             var a = p(c1), b = p(c2);
+            k = Math.max(0, Math.min(1, k || 0));
             return 'rgb(' + a.map(function (v, i) { return Math.round(lerp(v, b[i], k)); }).join(',') + ')';
         }
         /* nền + bàn */
@@ -3881,9 +3889,14 @@
             if (!canvas.isConnected) return; /* canvas đã bị gỡ: dừng animation */
             var vk = variantAt ? Math.min(1, (performance.now() - variantAt) / 650) : 1;
             vk = 1 - Math.pow(1 - vk, 3); /* ease-out cho chuyển cảnh mượt */
-            draw(canvas.getContext('2d'), canvas.width, canvas.height,
-                 item.kind, (performance.now() - start) / 1000, ratio(), item.id,
-                 variantId ? { id: variantId, prevId: prevVariantId, k: vk } : null);
+            try {
+                draw(canvas.getContext('2d'), canvas.width, canvas.height,
+                     item.kind, (performance.now() - start) / 1000, ratio(), item.id,
+                     variantId ? { id: variantId, prevId: prevVariantId, k: vk } : null);
+            } catch (err) {
+                /* Một cảnh lỗi không được giết vòng animation (hình đóng băng, bấm nút không đổi) */
+                if (!loop._warned) { loop._warned = true; console.error('VLCM lab draw error:', item.id, err); }
+            }
             requestAnimationFrame(loop);
         })();
     };
