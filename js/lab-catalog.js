@@ -161,33 +161,9 @@
         }
         /* nhãn + đường chỉ */
         function label(text, x, y, tx, ty, align) {
-            /* đăng ký điểm nóng tại đầu đường chỉ để học sinh bấm xem tên + tác dụng */
+            /* Không hiện chữ sẵn cho đỡ rối: chỉ đăng ký điểm nóng (chấm xanh),
+               học sinh bấm vào mới hiện tên + tác dụng của bộ phận. */
             vlabHotspots.push({ text: String(text), x: tx, y: ty });
-            ctx.save();
-            ctx.font = 'bold 15px system-ui';
-            var w = ctx.measureText(text).width + 16;
-            var lx = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
-            lx = Math.max(4, Math.min(lx, W - w - 4));
-            var ly = Math.max(38, Math.min(y, H - 34));
-            /* tránh nhãn chồng nhau: dịch xuống từng nấc 27px nếu đè nhãn trước */
-            for (var guard = 0; guard < 6; guard++) {
-                var clash = placedLabels.some(function (r) {
-                    return lx < r.x + r.w && lx + w > r.x && ly < r.y + 25 && ly + 25 > r.y;
-                });
-                if (!clash) break;
-                ly += 27; if (ly > H - 34) ly = 38;
-            }
-            placedLabels.push({ x: lx, y: ly, w: w });
-            ctx.strokeStyle = 'rgba(30,64,175,.55)'; ctx.lineWidth = 1.4;
-            ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(lx + w / 2, ly + 12); ctx.stroke();
-            ctx.fillStyle = 'rgba(255,255,255,.96)';
-            ctx.strokeStyle = 'rgba(59,130,246,.95)'; ctx.lineWidth = 1.6;
-            ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(lx, ly, w, 25, 10); else ctx.rect(lx, ly, w, 25);
-            ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#1e3a8a'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-            ctx.fillText(text, lx + 8, ly + 13);
-            ctx.restore();
         }
         function txt(s, x, y, size, color, align, bold) {
             ctx.save(); ctx.font = (bold === false ? '' : 'bold ') + (size || 12) + 'px system-ui';
