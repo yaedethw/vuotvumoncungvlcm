@@ -1053,8 +1053,8 @@
             padding: 8px 10px;
             border-radius: 9999px;
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.12));
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(10px) saturate(160%);
+            backdrop-filter: blur(10px) saturate(160%);
             border: 1px solid rgba(255, 255, 255, 0.5);
             box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.15);
         }
@@ -1094,8 +1094,8 @@
             padding: 8px;
             border-radius: 24px;
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.14));
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(10px) saturate(160%);
+            backdrop-filter: blur(10px) saturate(160%);
             border: 1px solid rgba(255, 255, 255, 0.5);
             box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65);
         }
@@ -4136,14 +4136,22 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
    thẻ ngoài màn hình đứng yên hoàn toàn. Chu kỳ chậm 11-14s, lớp
    ánh kim chỉ dùng transform/opacity. Hover sáng/nhanh hơn. */
 .vlcm-cover {
-  background-size: 180% 180% !important;
-  background-position: 30% 40%;
+  
   contain: paint;
 }
 @keyframes vlcmCoverFlow {
-  0% { background-position: 0% 30%; }
-  50% { background-position: 100% 70%; }
-  100% { background-position: 30% 100%; }
+  0% { transform: translate3d(-6%, -4%, 0) scale(1.15); opacity: .55; }
+  50% { transform: translate3d(6%, 5%, 0) scale(1.25); opacity: .95; }
+  100% { transform: translate3d(-6%, -4%, 0) scale(1.15); opacity: .55; }
+}
+/* Lớp ánh sáng chảy trên bìa: chỉ transform/opacity (compositor),
+   không animate background-position (vẽ lại mỗi khung hình). */
+.vlcm-cover::before {
+  content: ''; position: absolute; inset: -30%;
+  background:
+    radial-gradient(closest-side, rgba(255,225,150,.50), transparent 70%) 18% 22% / 55% 55% no-repeat,
+    radial-gradient(closest-side, rgba(255,255,255,.38), transparent 70%) 82% 78% / 60% 60% no-repeat;
+  pointer-events: none;
 }
 .vlcm-cover-shine {
   position: absolute; inset: -20% -60%;
@@ -4151,7 +4159,6 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
   transform: translateX(-70%);
   opacity: 0;
   pointer-events: none;
-  will-change: transform, opacity;
 }
 @keyframes vlcmCoverShine {
   0% { transform: translateX(-70%); opacity: 0; }
@@ -4168,7 +4175,6 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
   background-position: 0 0, 25px 18px, 55px 40px;
   opacity: .45;
   pointer-events: none;
-  will-change: transform, opacity;
 }
 @keyframes vlcmCoverSparkle {
   0% { opacity: .35; transform: translate3d(0,0,0); }
@@ -4176,8 +4182,8 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
   100% { opacity: .5; transform: translate3d(10px,-8px,0); }
 }
 /* Thẻ trong màn hình: nền chảy chậm + ánh kim quét thưa + lấp lánh. */
-.vlcm-exam-card.vlcm-cover-inview .vlcm-cover {
-  animation: vlcmCoverFlow 6s ease-in-out infinite alternate;
+.vlcm-exam-card.vlcm-cover-inview .vlcm-cover::before {
+  animation: vlcmCoverFlow 7s ease-in-out infinite;
   animation-delay: var(--vlcm-cover-delay, 0s);
 }
 .vlcm-exam-card.vlcm-cover-inview .vlcm-cover-shine {
@@ -4189,10 +4195,10 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
   animation-delay: var(--vlcm-cover-delay, 0s);
 }
 /* Hover/chạm/focus: sáng và nhanh hơn. */
-.vlcm-exam-card:hover .vlcm-cover,
-.vlcm-exam-card:focus-within .vlcm-cover,
-.vlcm-exam-card:active .vlcm-cover {
-  animation: vlcmCoverFlow 6s ease-in-out infinite alternate;
+.vlcm-exam-card:hover .vlcm-cover::before,
+.vlcm-exam-card:focus-within .vlcm-cover::before,
+.vlcm-exam-card:active .vlcm-cover::before {
+  animation: vlcmCoverFlow 3.5s ease-in-out infinite;
 }
 .vlcm-exam-card:hover .vlcm-cover-shine,
 .vlcm-exam-card:focus-within .vlcm-cover-shine,

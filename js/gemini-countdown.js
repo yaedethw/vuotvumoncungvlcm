@@ -354,7 +354,9 @@
             return String(value).padStart(2, '0');
         }
 
+        let lastCountdownRenderKey = '';
         function renderExamCountdown() {
+            if (document.hidden) return;
             const nameEl = document.getElementById('countdown-exam-name');
             const daysEl = document.getElementById('countdown-days-text');
             const iconWrap = document.getElementById('countdown-icon-wrap');
@@ -368,7 +370,10 @@
             const diffCalendarDays = Math.round((targetDay - today) / (1000 * 60 * 60 * 24));
             const diffMs = target - now;
 
-            nameEl.textContent = data.name || 'Kỳ thi mục tiêu';
+            const renderKey = (data.name || '') + '|' + Math.floor(diffMs / 1000);
+            if (renderKey === lastCountdownRenderKey) return;
+            lastCountdownRenderKey = renderKey;
+            if (nameEl.textContent !== (data.name || 'Kỳ thi mục tiêu')) nameEl.textContent = data.name || 'Kỳ thi mục tiêu';
             iconWrap.className = 'w-7 h-7 rounded-full text-white flex items-center justify-center text-xs shadow-sm group-hover:scale-105 transition-transform';
 
             if (diffMs > 0) {

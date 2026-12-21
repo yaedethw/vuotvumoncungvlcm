@@ -143,16 +143,6 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             if (headerAvatar) {
                 headerAvatar.innerHTML = avatar ? `<img src="${avatar}" alt="Ảnh đại diện của ${name}">` : initial;
             }
-            const preview = document.getElementById('profile-avatar-preview');
-            if (preview) {
-                preview.innerHTML = avatar ? `<img src="${avatar}" alt="Ảnh đại diện của ${name}">` : initial;
-            }
-            const avatarName = document.getElementById('profile-avatar-name');
-            if (avatarName) avatarName.textContent = name;
-            const avatarEmail = document.getElementById('profile-avatar-email');
-            if (avatarEmail) avatarEmail.textContent = currentSessionEmail || 'Học viên VLCM';
-            const removeBtn = document.getElementById('btn-remove-avatar');
-            if (removeBtn) removeBtn.classList.toggle('hidden', !avatar);
             const quickPreview = document.getElementById('quick-avatar-preview');
             if (quickPreview) quickPreview.innerHTML = avatar ? `<img src="${avatar}" alt="Ảnh đại diện của ${name}">` : initial;
             const quickName = document.getElementById('quick-avatar-name');
@@ -712,10 +702,23 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             }
             function scheduleScan() {
                 if (scanTimer) return;
-                scanTimer = setTimeout(function () { scanTimer = null; scan(); }, 120);
+                scanTimer = setTimeout(function () { scanTimer = null; scan(); }, 400);
             }
             if ('MutationObserver' in window && document.body) {
-                new MutationObserver(scheduleScan).observe(document.body, { childList: true, subtree: true });
+                // Chỉ quét khi có thẻ đề mới xuất hiện; tránh quét toàn
+                // trang mỗi lần đồng hồ/đếm ngược cập nhật DOM.
+                new MutationObserver(function (muts) {
+                    for (var i = 0; i < muts.length; i++) {
+                        var added = muts[i].addedNodes;
+                        for (var j = 0; j < added.length; j++) {
+                            var n = added[j];
+                            if (n.nodeType === 1 && (n.classList.contains('vlcm-exam-card') ||
+                                (n.querySelector && n.querySelector('.vlcm-exam-card')))) {
+                                scheduleScan(); return;
+                            }
+                        }
+                    }
+                }).observe(document.body, { childList: true, subtree: true });
             }
             if (document.readyState === 'loading') {
                 document.addEventListener('DOMContentLoaded', scan);

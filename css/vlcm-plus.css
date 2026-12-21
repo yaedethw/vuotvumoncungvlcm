@@ -437,13 +437,13 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
 
 /* Trang trí Noel toàn web */
 #vlcm-noel-snow{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
-#vlcm-noel-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 6px rgba(255,255,255,.9);animation:vlcmSnow linear infinite}
-@keyframes vlcmSnow{to{transform:translate(var(--drift,30px),105vh) rotate(360deg)}}
+#vlcm-noel-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:vlcmSnow linear infinite}
+@keyframes vlcmSnow{to{transform:translate3d(var(--drift,30px),105vh,0)}}
 #vlcm-noel-lights{position:fixed;top:0;left:0;right:0;height:26px;pointer-events:none;z-index:96;display:flex;justify-content:space-around}
-#vlcm-noel-lights i{width:11px;height:11px;border-radius:50%;margin-top:9px;position:relative;animation:vlcmBulb 1.1s ease-in-out infinite alternate}
+#vlcm-noel-lights i{width:11px;height:11px;border-radius:50%;margin-top:9px;position:relative;animation:vlcmBulb 2.2s ease-in-out infinite alternate}
 #vlcm-noel-lights i::before{content:'';position:absolute;left:50%;top:-10px;width:2px;height:10px;background:#166534;transform:translateX(-50%)}
-@keyframes vlcmBulb{from{filter:brightness(.65)}to{filter:brightness(1.6)}}
-#vlcm-noel-tree{position:fixed;left:10px;bottom:10px;z-index:94;font-size:54px;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));animation:vlcmTreeSway 3.2s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes vlcmBulb{from{opacity:.55}to{opacity:1}}
+#vlcm-noel-tree{position:fixed;left:10px;bottom:10px;z-index:94;font-size:54px;pointer-events:none;animation:vlcmTreeSway 4.5s ease-in-out infinite alternate;transform-origin:50% 100%}
 @keyframes vlcmTreeSway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 #vlcm-noel-santa{position:fixed;right:12px;bottom:12px;z-index:94;font-size:46px;pointer-events:none;animation:vlcmSantaBob 2.4s ease-in-out infinite}
 @keyframes vlcmSantaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
@@ -485,3 +485,25 @@ body:has(#logo-bounce-overlay.active) #vlcm-noel-tree,
 body:has(#logo-bounce-overlay.active) #vlcm-noel-santa { display: none !important; }
 
 .vlcm-tools-icon-lab{background:linear-gradient(135deg,#059669,#0ea5e9);color:#fff}
+
+/* Tab ẩn: dừng animation trang trí (JS gắn class khi visibilitychange) */
+body.vlcm-anim-paused #vlcm-noel-snow i,
+body.vlcm-anim-paused #vlcm-noel-lights i,
+body.vlcm-anim-paused #vlcm-noel-tree,
+body.vlcm-anim-paused #vlcm-noel-santa,
+body.vlcm-anim-paused .vlcm-cover,
+body.vlcm-anim-paused .vlcm-cover-shine,
+body.vlcm-anim-paused .vlcm-cover-sparkles,
+body.vlcm-anim-paused .vlcm-bee-wrap,
+body.vlcm-anim-paused .vlcm-bee,
+body.vlcm-anim-paused .bee-wing,
+body.vlcm-anim-paused .vlcm-auth-wave-layer,
+body.vlcm-anim-paused #streak-icon.vlp-flame,
+body.vlcm-anim-paused .vlp-flame-svg .fl-outer,
+body.vlcm-anim-paused .vlp-flame-svg .fl-mid,
+body.vlcm-anim-paused .vlp-flame-svg .fl-inner { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  #vlcm-noel-snow, #vlcm-noel-lights { display: none !important; }
+  #vlcm-noel-tree, #vlcm-noel-santa, .vlcm-bee-wrap, .vlcm-bee, .bee-wing,
+  .vlcm-auth-wave-layer, #streak-icon.vlp-flame { animation: none !important; }
+}
