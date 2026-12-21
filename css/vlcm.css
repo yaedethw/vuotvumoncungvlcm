@@ -4046,3 +4046,80 @@ body:has(#view-active-exam:not(.hidden)) #gemini-chat-panel { display: none !imp
 
 .tsa-hw-start-btn{display:inline-block;margin-top:20px;padding:16px 56px;border:0;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#b45309);color:#fff;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(217,119,6,.35)}
 .tsa-hw-start-btn:hover{filter:brightness(1.07)}
+
+/* Phần khởi động TSA: toàn màn hình như phòng thi thật */
+body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { display: none !important; }
+#tsa-warmup-card { position: fixed; inset: 0; z-index: 80; background: #fdf2f4; font-family: Arial, sans-serif; color: #1f2937; }
+.tsa-warm-screen { display: flex; flex-direction: column; height: 100dvh; }
+.tsa-warm-topbar { display: flex; align-items: center; gap: 18px; background: #fff; border-bottom: 2px solid #f3d9de; padding: 10px 20px; flex-wrap: wrap; }
+.tsa-warm-brand { display: flex; align-items: center; gap: 12px; }
+.tsa-warm-logo { color: #1e40af; font-size: 34px; font-weight: 900; letter-spacing: 1px; line-height: 1; }
+.tsa-warm-brand-text { font-size: 12.5px; font-weight: 700; line-height: 1.35; color: #111; }
+.tsa-warm-banner { flex: 1; text-align: center; background: linear-gradient(90deg,#2563eb,#0ea5e9); color: #fff; font-weight: 800; font-size: 19px; padding: 11px 14px; border-radius: 12px; letter-spacing: .3px; min-width: 260px; }
+.tsa-warm-enter { background: #d40000; border: 0; color: #fff; font-weight: 800; font-size: 17px; padding: 13px 26px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+.tsa-warm-enter:hover { background: #b00000; }
+.tsa-warm-layout { flex: 1; display: flex; gap: 18px; padding: 18px 20px; overflow: hidden; max-width: 1500px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+.tsa-warm-main { flex: 1; overflow-y: auto; min-width: 0; }
+.tsa-warm-qcard, .tsa-warm-summary { background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.08); padding: 26px 30px; }
+.tsa-warm-qhead { margin-bottom: 14px; }
+.tsa-warm-qnum { background: #d40000; color: #fff; font-weight: 800; font-size: 16px; padding: 6px 14px; border-radius: 99px; }
+.tsa-warm-qof { color: #6b7280; font-size: 15px; margin-left: 8px; }
+.tsa-warm-q { font-size: 19px; line-height: 1.7; margin-bottom: 20px; }
+.tsa-warm-opts { display: grid; gap: 12px; }
+.tsa-warm-opt { display: flex; align-items: center; gap: 14px; text-align: left; border: 2px solid #d8dce2; background: #fff; padding: 15px 18px; font-size: 18px; border-radius: 12px; cursor: pointer; line-height: 1.55; }
+.tsa-warm-opt:hover:not(:disabled) { border-color: #2563eb; background: #eff6ff; }
+.tsa-warm-opt-letter { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #9ca3af; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; }
+.tsa-warm-opt.is-correct { border-color: #0a8a3c; background: #e8f7ee; font-weight: 700; }
+.tsa-warm-opt.is-correct .tsa-warm-opt-letter { background: #0a8a3c; border-color: #0a8a3c; color: #fff; }
+.tsa-warm-opt.is-wrong { border-color: #d40000; background: #fdecec; }
+.tsa-warm-opt.is-wrong .tsa-warm-opt-letter { background: #d40000; border-color: #d40000; color: #fff; }
+.tsa-warm-feedback { margin-top: 18px; border-radius: 12px; padding: 16px 18px; font-size: 17px; }
+.tsa-warm-feedback.is-correct { background: #e8f7ee; color: #065f46; }
+.tsa-warm-feedback.is-wrong { background: #fdecec; color: #991b1b; }
+.tsa-warm-explain { margin-top: 10px; font-size: 16px; line-height: 1.65; color: #374151; max-height: 260px; overflow-y: auto; }
+.tsa-warm-summary { text-align: center; padding: 48px 30px; }
+.tsa-warm-summary-icon { font-size: 56px; }
+.tsa-warm-summary h2 { font-size: 30px; margin: 10px 0; }
+.tsa-warm-summary p { font-size: 19px; }
+.tsa-warm-summary-note { color: #6b7280; font-size: 16px !important; line-height: 1.6; max-width: 560px; margin: 12px auto 24px; }
+.tsa-warm-side { flex: 0 0 320px; background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.08); padding: 20px; overflow-y: auto; }
+.tsa-warm-side h2 { font-size: 19px; margin: 0 0 14px; }
+.tsa-warm-student { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; padding: 10px 0; border-bottom: 1px solid #e5e7eb; }
+.tsa-warm-student span { color: #6b7280; }
+.tsa-warm-side-note { background: #eff6ff; border: 1.5px dashed #2563eb; border-radius: 10px; padding: 12px 14px; font-size: 15px; line-height: 1.55; margin: 14px 0; }
+.tsa-warm-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14.5px; color: #4b5563; margin-bottom: 14px; }
+.tsa-warm-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; vertical-align: -3px; margin-right: 5px; border: 2px solid #d1d5db; background: #fff; }
+.tsa-warm-dot.is-correct { background: #0a8a3c; border-color: #0a8a3c; }
+.tsa-warm-dot.is-wrong { background: #d40000; border-color: #d40000; }
+.tsa-warm-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
+.tsa-warm-grid-btn { height: 48px; border-radius: 50%; border: 2px solid #d1d5db; background: #fff; font-size: 17px; font-weight: 800; cursor: pointer; color: #374151; }
+.tsa-warm-grid-btn.is-correct { background: #0a8a3c; border-color: #0a8a3c; color: #fff; }
+.tsa-warm-grid-btn.is-wrong { background: #d40000; border-color: #d40000; color: #fff; }
+.tsa-warm-grid-btn.is-current { outline: 3px solid #2563eb; outline-offset: 2px; }
+.tsa-warm-progress-text { display: flex; justify-content: space-between; font-size: 15.5px; margin-bottom: 8px; }
+.tsa-warm-progress { height: 10px; background: #f3d9de; border-radius: 99px; overflow: hidden; }
+.tsa-warm-progress > div { height: 100%; background: #2563eb; transition: width .3s; }
+.tsa-warm-progress-pct { text-align: center; color: #6b7280; font-size: 14.5px; margin: 8px 0 16px; }
+.tsa-warm-skip { width: 100%; border: 2px solid #9ca3af; color: #4b5563; background: #fff; font-weight: 800; font-size: 16px; padding: 13px; border-radius: 10px; cursor: pointer; }
+.tsa-warm-skip:hover { border-color: #d40000; color: #d40000; }
+.tsa-warm-footer { display: flex; align-items: center; gap: 16px; background: #fff; border-top: 2px solid #f3d9de; padding: 12px 20px; flex-wrap: wrap; }
+.tsa-warm-prev { width: 52px; height: 52px; border-radius: 12px; border: 2px solid #d1d5db; background: #fff; font-size: 26px; cursor: pointer; }
+.tsa-warm-prev:disabled { opacity: .35; cursor: not-allowed; }
+.tsa-warm-next { background: #1e3a8a; border: 0; color: #fff; font-weight: 800; font-size: 17px; padding: 15px 30px; border-radius: 12px; cursor: pointer; }
+.tsa-warm-next:hover { background: #172e6e; }
+.tsa-warm-qtime-label { color: #6b7280; font-size: 15px; }
+#tsa-warm-qtime { font-size: 19px; font-weight: 800; color: #1e3a8a; min-width: 52px; }
+.tsa-warm-footer-right { margin-left: auto; color: #2563eb; font-weight: 800; font-size: 15.5px; }
+@media (max-width: 860px) {
+  .tsa-warm-layout { flex-direction: column; overflow-y: auto; padding: 12px; }
+  .tsa-warm-main { overflow: visible; }
+  .tsa-warm-side { flex: none; order: 2; }
+  .tsa-warm-grid { grid-template-columns: repeat(10, 1fr); gap: 7px; }
+  .tsa-warm-grid-btn { height: 40px; font-size: 15px; }
+  .tsa-warm-qcard, .tsa-warm-summary { padding: 20px 16px; }
+  .tsa-warm-q { font-size: 17.5px; }
+  .tsa-warm-opt { font-size: 16.5px; padding: 13px 14px; }
+  .tsa-warm-banner { order: 3; flex-basis: 100%; font-size: 16.5px; }
+  .tsa-warm-enter-top { margin-left: auto; padding: 11px 18px; font-size: 15.5px; }
+  .tsa-warm-footer-right { display: none; }
+}
