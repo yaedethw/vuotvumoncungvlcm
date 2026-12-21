@@ -3,7 +3,7 @@
         let historyFilterSubject = 'all';
         let historyLastSeenEntryId = null;
         let historyLastSeenEmail = null;
-        // Một khối duy nhất, hai phần riêng: Đánh giá lực học / Lịch sử làm bài.
+        // Một khối duy nhất, hai phần riêng: Biểu đồ điểm / Lịch sử làm bài.
         let historyMainTab = 'assessment';
         let assessmentChartSubjectKey = null;
         let assessmentChartPointIndex = null;
@@ -715,8 +715,8 @@
                 ? (last.percent - first.percent >= 3
                     ? `Từ bài đầu đến bài gần nhất, em tăng ${assessmentFormat(last.percent - first.percent)}% — đang tiến bộ rõ.`
                     : last.percent - first.percent <= -3
-                        ? `Từ bài đầu đến bài gần nhất, em giảm ${assessmentFormat(first.percent - last.percent)}% — cần xem lại chuyên đề yếu bên dưới và luyện chậm lại cho chắc.`
-                        : 'Điểm các bài đang giữ ổn định, chưa bứt phá. Luyện đúng chuyên đề yếu bên dưới sẽ giúp điểm nhích lên.')
+                        ? `Từ bài đầu đến bài gần nhất, em giảm ${assessmentFormat(first.percent - last.percent)}% — cần xem lại chuyên đề yếu ở mục Phân tích điểm yếu và luyện chậm lại cho chắc.`
+                        : 'Điểm các bài đang giữ ổn định, chưa bứt phá. Luyện đúng chuyên đề yếu ở mục Phân tích điểm yếu sẽ giúp điểm nhích lên.')
                 : 'Em mới có 1 bài ở môn này, làm thêm bài nữa để thấy đường tiến bộ.';
             return `
             <div class="assess-chart assess-type-${selected.type.toLowerCase()}">
@@ -743,50 +743,20 @@
             </div>`;
         }
 
-        function renderAssessmentTopicsHTML(assessment) {
-            if (!assessment.topics || !assessment.topics.length) {
-                return `
-                <div class="assess-topics">
-                    <h3>Nhận xét theo chuyên đề</h3>
-                    <p class="assess-parts-note">Chưa đủ dữ liệu từng câu để chỉ ra chuyên đề yếu/mạnh. Em làm thêm đề, phần này sẽ nêu cụ thể kiểu "yếu Hàm số", "yếu Este – Lipid", "yếu Vật lí nhiệt" kèm tỉ lệ đúng từng chuyên đề.</p>
-                </div>`;
-            }
-            const shown = assessment.topics.filter(t => t.total >= 2).slice(0, 6);
-            const rows = (shown.length ? shown : assessment.topics.slice(0, 6)).map(topic => {
-                const level = assessmentLevel(topic.percent);
-                return `
-                <div class="assess-topic-row">
-                    <div class="assess-topic-main">
-                        <span class="assess-topic-name">${escapeHtml(topic.label)}</span>
-                        <span class="assess-topic-context">${escapeHtml(topic.subjectLabel || '')}${topic.type ? ' · ' + topic.type : ''}</span>
-                    </div>
-                    <span class="assess-part-bar assess-topic-bar"><span class="${topic.percent < 50 ? 'assess-topic-fill-weak' : topic.percent < 65 ? 'assess-topic-fill-mid' : 'assess-topic-fill-good'}" style="width:${Math.max(2, Math.min(100, topic.percent))}%"></span></span>
-                    <span class="assess-part-value">${topic.correct}/${topic.total} câu · ${assessmentFormat(topic.percent)}%</span>
-                    <span class="assess-level ${level.className}">${level.label}</span>
-                </div>`;
-            }).join('');
-            const note = assessment.weakestTopic
-                ? `Tính từ ${assessment.topicBasedOn} bài có dữ liệu từng câu. Chỉ kết luận yếu/mạnh ở chuyên đề đã gặp ít nhất 3 câu.`
-                : `Tính từ ${assessment.topicBasedOn} bài có dữ liệu từng câu. Chưa chuyên đề nào đủ 3 câu nên đây là đánh giá sơ bộ, em làm thêm đề để nhận xét chắc chắn hơn.`;
-            return `
-            <div class="assess-topics">
-                <h3>Nhận xét theo chuyên đề</h3>
-                <p class="assess-parts-note">${note}</p>
-                ${rows}
-            </div>`;
-        }
-
+        // Lịch sử làm bài chỉ giữ biểu đồ điểm qua từng bài làm.
+        // Nhận xét chuyên đề/môn yếu-mạnh/gợi ý đã chuyển hẳn sang
+        // mục Phân tích điểm yếu (js/weakness-daily.js) để không trùng.
         function renderLearningAssessmentHTML(assessment) {
             if (!assessment || assessment.totalEntries === 0) {
                 return `
-                <section class="assess-panel" aria-label="Đánh giá lực học">
+                <section class="assess-panel" aria-label="Biểu đồ điểm qua từng bài làm">
                     <div class="assess-head">
                         <span class="assess-head-icon"><i class="fa-solid fa-chart-line"></i></span>
                         <div>
-                            <h2>Đánh giá lực học</h2>
+                            <h2>Biểu đồ điểm qua từng bài làm</h2>
                             <p>${assessment && assessment.pendingCount > 0
-                                ? 'Bài ghép đề của em đang được chấm. Sau 15 phút, khi có điểm, phần đánh giá sẽ hiện ở đây.'
-                                : 'Em làm xong một đề, phần này sẽ chỉ rõ môn nào đang mạnh, môn nào cần cải thiện và nên luyện phần nào tiếp theo.'}</p>
+                                ? 'Bài ghép đề của em đang được chấm. Sau 15 phút, khi có điểm, biểu đồ sẽ hiện ở đây.'
+                                : 'Em làm xong một đề, biểu đồ điểm qua từng bài làm sẽ hiện ở đây.'}</p>
                         </div>
                     </div>
                     <div class="assess-empty-actions">
@@ -796,131 +766,9 @@
                     </div>
                 </section>`;
             }
-
-            const subjectBars = assessment.subjects.map(subject => {
-                const level = assessmentLevel(subject.avgPercent);
-                const trendHTML = subject.trend
-                    ? (subject.trend.delta >= 3
-                        ? `<span class="assess-trend assess-trend-up"><i class="fa-solid fa-arrow-trend-up"></i> Đang tiến bộ (+${assessmentFormat(subject.trend.delta)}%)</span>`
-                        : subject.trend.delta <= -3
-                            ? `<span class="assess-trend assess-trend-down"><i class="fa-solid fa-arrow-trend-down"></i> Đang giảm (${assessmentFormat(subject.trend.delta)}%)</span>`
-                            : `<span class="assess-trend assess-trend-flat"><i class="fa-solid fa-minus"></i> Ổn định</span>`)
-                    : '<span class="assess-trend assess-trend-flat">Chưa đủ đề để xem xu hướng</span>';
-                return `
-                <div class="assess-subject assess-type-${subject.type.toLowerCase()}">
-                    <div class="assess-subject-top">
-                        <div>
-                            <span class="assess-subject-name">${escapeHtml(subject.label)}</span>
-                            <span class="assess-subject-type">${subject.type}</span>
-                        </div>
-                        <span class="assess-level ${level.className}">${level.label}</span>
-                    </div>
-                    <div class="assess-bar" role="img" aria-label="${escapeHtml(subject.label)} đạt ${assessmentFormat(subject.avgPercent)} phần trăm">
-                        <span style="width:${Math.max(2, Math.min(100, subject.avgPercent))}%"></span>
-                    </div>
-                    <div class="assess-subject-meta">
-                        <span>Trung bình <strong>${assessmentFormat(subject.avgNative, subject.type === 'THPT' ? 2 : 1)}/${subject.nativeMax}</strong></span>
-                        <span>Gần nhất <strong>${assessmentFormat(subject.latestNative, subject.type === 'THPT' ? 2 : 1)}/${subject.nativeMax}</strong></span>
-                        <span>${subject.count} đề</span>
-                        ${trendHTML}
-                    </div>
-                </div>`;
-            }).join('');
-
-            const partBars = assessment.parts.length ? `
-                <div class="assess-parts">
-                    <h3>Tỉ lệ đúng theo phần câu hỏi</h3>
-                    <p class="assess-parts-note">Tính từ ${assessment.partBasedOn} bài có dữ liệu từng câu.</p>
-                    ${assessment.parts.map(part => `
-                    <div class="assess-part-row">
-                        <span class="assess-part-label">${escapeHtml(part.label)}</span>
-                        <span class="assess-part-bar"><span style="width:${Math.max(2, Math.min(100, part.percent))}%"></span></span>
-                        <span class="assess-part-value">${part.correct}/${part.total} · ${assessmentFormat(part.percent)}%</span>
-                    </div>`).join('')}
-                </div>` : '';
-
-            const weakest = assessment.weakest;
-            const strongest = assessment.strongest;
-            const suggestions = [];
-            if (assessment.weakestTopic) {
-                const topic = assessment.weakestTopic;
-                suggestions.push(`
-                    <div class="assess-suggestion assess-suggestion-weak">
-                        <span class="assess-suggestion-icon"><i class="fa-solid fa-crosshairs"></i></span>
-                        <div class="assess-suggestion-body">
-                            <strong>Bạn đang yếu phần ${escapeHtml(topic.label)}${topic.subjectLabel ? ' (' + escapeHtml(topic.subjectLabel) + (topic.type ? ' ' + topic.type : '') + ')' : ''}</strong>
-                            <p>Đúng ${topic.correct}/${topic.total} câu, đạt ${assessmentFormat(topic.percent)}%. ${escapeHtml(topic.tip || 'Ôn lại chuyên đề này rồi luyện đề có nhiều câu thuộc chuyên đề.')}</p>
-                            ${topic.type && topic.subject ? `<button type="button" class="assess-action-btn" onclick="goToAssessmentTarget('${topic.type}', '${topic.subject}')">Ôn ngay: ${escapeHtml(assessmentTargetLabel({ type: topic.type, subject: topic.subject, label: topic.subjectLabel || topic.label }))} <i class="fa-solid fa-arrow-right"></i></button>` : ''}
-                        </div>
-                    </div>`);
-            }
-            if (assessment.strongestTopic && (!assessment.weakestTopic || assessment.strongestTopic.id !== assessment.weakestTopic.id) && assessment.strongestTopic.percent >= 65) {
-                const topic = assessment.strongestTopic;
-                suggestions.push(`
-                    <div class="assess-suggestion assess-suggestion-strong">
-                        <span class="assess-suggestion-icon"><i class="fa-solid fa-medal"></i></span>
-                        <div class="assess-suggestion-body">
-                            <strong>Chuyên đề mạnh: ${escapeHtml(topic.label)}</strong>
-                            <p>Đúng ${topic.correct}/${topic.total} câu, đạt ${assessmentFormat(topic.percent)}%. Em giữ nhịp phần này, dành thời gian nhiều hơn cho chuyên đề yếu ở trên.</p>
-                        </div>
-                    </div>`);
-            }
-            if (weakest) {
-                const weakAdvice = weakest.avgPercent < 50
-                    ? 'Em nên học lại phần Tổng ôn/kiến thức nền của môn này trước, rồi mới luyện đề tính giờ.'
-                    : weakest.avgPercent < 65
-                        ? 'Em nên luyện theo từng chuyên đề của môn này, làm xong xem kỹ đáp án chi tiết ở câu sai.'
-                        : 'Môn này đã khá ổn, em luyện thêm đề tính giờ để giữ phong độ và nâng điểm số.';
-                suggestions.push(`
-                    <div class="assess-suggestion assess-suggestion-weak">
-                        <span class="assess-suggestion-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
-                        <div class="assess-suggestion-body">
-                            <strong>Cần cải thiện nhất: ${escapeHtml(weakest.label)} (${weakest.type})</strong>
-                            <p>Điểm trung bình ${assessmentFormat(weakest.avgNative, weakest.type === 'THPT' ? 2 : 1)}/${weakest.nativeMax} qua ${weakest.count} đề. ${weakAdvice}</p>
-                            <button type="button" class="assess-action-btn" onclick="goToAssessmentTarget('${weakest.type}', '${weakest.subject}')">${escapeHtml(assessmentTargetLabel(weakest))} <i class="fa-solid fa-arrow-right"></i></button>
-                        </div>
-                    </div>`);
-            }
-            if (assessment.weakestPart && assessment.parts.length > 1) {
-                const part = assessment.weakestPart;
-                suggestions.push(`
-                    <div class="assess-suggestion assess-suggestion-part">
-                        <span class="assess-suggestion-icon"><i class="fa-solid fa-bullseye"></i></span>
-                        <div class="assess-suggestion-body">
-                            <strong>Phần câu hỏi yếu nhất: ${escapeHtml(part.label)} (${assessmentFormat(part.percent)}% đúng)</strong>
-                            <p>${escapeHtml(ASSESSMENT_PART_TIPS[part.part] || 'Luyện thêm dạng câu này và xem kỹ đáp án chi tiết sau mỗi đề.')}</p>
-                        </div>
-                    </div>`);
-            }
-            if (strongest && assessment.subjects.length > 1) {
-                suggestions.push(`
-                    <div class="assess-suggestion assess-suggestion-strong">
-                        <span class="assess-suggestion-icon"><i class="fa-solid fa-trophy"></i></span>
-                        <div class="assess-suggestion-body">
-                            <strong>Điểm mạnh: ${escapeHtml(strongest.label)} (${strongest.type})</strong>
-                            <p>Trung bình ${assessmentFormat(strongest.avgNative, strongest.type === 'THPT' ? 2 : 1)}/${strongest.nativeMax} qua ${strongest.count} đề. Em giữ nhịp luyện môn này, dành thêm thời gian cho môn yếu hơn ở trên.</p>
-                        </div>
-                    </div>`);
-            }
-
-            const basisNote = assessment.totalEntries < 3
-                ? `Đánh giá sơ bộ dựa trên ${assessment.totalEntries} bài đã chấm. Em làm thêm đề, nhất là mỗi môn vài đề, để đánh giá chính xác hơn.`
-                : `Dựa trên ${assessment.totalEntries} bài đã chấm${assessment.pendingCount > 0 ? ' (bài đang chờ chấm chưa tính vào)' : ''}.`;
-
             return `
-            <section class="assess-panel" aria-label="Đánh giá lực học">
-                <div class="assess-head">
-                    <span class="assess-head-icon"><i class="fa-solid fa-chart-line"></i></span>
-                    <div>
-                        <h2>Đánh giá lực học</h2>
-                        <p>${basisNote}</p>
-                    </div>
-                </div>
+            <section class="assess-panel" aria-label="Biểu đồ điểm qua từng bài làm">
                 ${renderAssessmentChartHTML(assessment)}
-                ${renderAssessmentTopicsHTML(assessment)}
-                <div class="assess-subjects">${subjectBars}</div>
-                ${partBars}
-                <div class="assess-suggestions">${suggestions.join('')}</div>
             </section>`;
         }
 
@@ -1039,13 +887,13 @@
 
             const assessment = buildLearningAssessment(entries, currentUser);
             const mainTabs = `
-                <div class="history-main-tabs" role="tablist" aria-label="Đánh giá lực học và lịch sử làm bài">
+                <div class="history-main-tabs" role="tablist" aria-label="Biểu đồ điểm và lịch sử làm bài">
                     <button type="button" role="tab" aria-selected="${historyMainTab === 'assessment' ? 'true' : 'false'}"
                         class="history-main-tab history-main-tab-assess ${historyMainTab === 'assessment' ? 'active' : ''}"
                         onclick="setHistoryMainTab('assessment')">
                         <i class="fa-solid fa-chart-line"></i>
-                        <span>Đánh giá lực học</span>
-                        <small>Biểu đồ từng bài · chuyên đề yếu/mạnh</small>
+                        <span>Biểu đồ điểm</span>
+                        <small>Điểm qua từng bài làm</small>
                     </button>
                     <button type="button" role="tab" aria-selected="${historyMainTab === 'history' ? 'true' : 'false'}"
                         class="history-main-tab history-main-tab-list ${historyMainTab === 'history' ? 'active' : ''}"
