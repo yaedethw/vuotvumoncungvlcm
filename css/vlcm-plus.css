@@ -448,3 +448,5 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
 #vlcm-noel-santa{position:fixed;right:12px;bottom:12px;z-index:94;font-size:46px;pointer-events:none;animation:vlcmSantaBob 2.4s ease-in-out infinite}
 @keyframes vlcmSantaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(max-width:760px){#vlcm-noel-tree{font-size:38px}#vlcm-noel-santa{font-size:34px}}
+
+.vlcm-tools-icon-lab{background:linear-gradient(135deg,#059669,#0ea5e9);color:#fff}

@@ -54,10 +54,11 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=233">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=233">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=233">
-    <link rel="stylesheet" href="css/campfire.css?v=233">
+    <link rel="stylesheet" href="css/vlcm.css?v=234">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=234">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=234">
+    <link rel="stylesheet" href="css/lab-toolbox.css?v=234">
+    <link rel="stylesheet" href="css/campfire.css?v=234">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -2155,8 +2156,12 @@
             <span class="vlcm-tools-icon vlcm-tools-icon-graph"><i class="fa-solid fa-chart-line"></i></span>
             <span>Vẽ đồ thị hàm số</span>
         </button>
+        <button type="button" class="vlcm-tools-item" onclick="vlcmToolChoose('lab')">
+            <span class="vlcm-tools-icon vlcm-tools-icon-lab"><i class="fa-solid fa-flask"></i></span>
+            <span>Hộp công cụ thí nghiệm</span>
+        </button>
     </div>
-    <div class="gemini-fab" id="vlcm-tools-fab" onclick="toggleVlcmTools(event)" title="Công cụ học tập: Gia sư AI và Vẽ đồ thị" role="button" aria-label="Mở công cụ học tập">
+    <div class="gemini-fab" id="vlcm-tools-fab" onclick="toggleVlcmTools(event)" title="Công cụ học tập: Gia sư AI, Vẽ đồ thị và Thí nghiệm" role="button" aria-label="Mở công cụ học tập">
         <i class="fa-solid fa-toolbox sparkle-icon" id="vlcm-tools-fab-icon"></i>
     </div>
 
@@ -2357,26 +2362,27 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=233"></script>
+    <script src="data/exams-meta.js?v=234"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=233"></script>
-    <script src="data/courses.js?v=233"></script>
-    <script src="data/library.js?v=233"></script>
-    <script src="js/core.js?v=233"></script>
-    <script src="js/vlcm-security.js?v=233"></script>
-    <script src="js/auth.js?v=233"></script>
-    <script src="js/courses.js?v=233"></script>
-    <script src="js/home-community.js?v=233"></script>
-    <script src="js/settings-library.js?v=233"></script>
-    <script src="js/exam.js?v=233"></script>
-    <script src="js/history.js?v=233"></script>
-    <script src="js/realtime.js?v=233"></script>
-    <script src="js/gemini-countdown.js?v=233"></script>
-    <script src="js/mixed-combo.js?v=233"></script>
-    <script src="js/wallet.js?v=233"></script>
-    <script src="js/guard.js?v=233"></script>
-    <script src="js/vlcm-plus.js?v=233"></script>
-    <script src="js/graph-plotter.js?v=233"></script>
-    <script src="js/campfire.js?v=233"></script>
+    <script src="js/exam-data-loader.js?v=234"></script>
+    <script src="data/courses.js?v=234"></script>
+    <script src="data/library.js?v=234"></script>
+    <script src="js/core.js?v=234"></script>
+    <script src="js/vlcm-security.js?v=234"></script>
+    <script src="js/auth.js?v=234"></script>
+    <script src="js/courses.js?v=234"></script>
+    <script src="js/home-community.js?v=234"></script>
+    <script src="js/settings-library.js?v=234"></script>
+    <script src="js/exam.js?v=234"></script>
+    <script src="js/history.js?v=234"></script>
+    <script src="js/realtime.js?v=234"></script>
+    <script src="js/gemini-countdown.js?v=234"></script>
+    <script src="js/mixed-combo.js?v=234"></script>
+    <script src="js/wallet.js?v=234"></script>
+    <script src="js/guard.js?v=234"></script>
+    <script src="js/vlcm-plus.js?v=234"></script>
+    <script src="js/graph-plotter.js?v=234"></script>
+    <script src="js/lab-toolbox.js?v=234"></script>
+    <script src="js/campfire.js?v=234"></script>
 </body>
 </html>

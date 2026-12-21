@@ -1,0 +1,19 @@
+/* Hộp công cụ thí nghiệm VLCM: mô phỏng tương tác Vật lí - Hóa học */
+.vlab-overlay{position:fixed;inset:0;z-index:120;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:14px}
+.vlab-panel{background:#fff;width:min(980px,100%);max-height:94vh;overflow:auto;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.vlab-head{position:sticky;top:0;background:linear-gradient(120deg,#1e40af,#0ea5e9);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.vlab-head h2{font-size:24px;font-weight:900;margin:0}
+.vlab-head p{margin:2px 0 0;opacity:.9;font-weight:600;font-size:13px}
+.vlab-close{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer}
+.vlab-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px 4px}
+.vlab-tab{border:2px solid #bfdbfe;background:#eff6ff;color:#1e3a8a;font-weight:800;border-radius:999px;padding:10px 15px;cursor:pointer;font-size:15px}
+.vlab-tab.active{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.vlab-body{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;padding:16px 20px 22px}
+.vlab-stage{background:linear-gradient(180deg,#f8fbff,#eef6ff);border:2px solid #dbeafe;border-radius:18px;min-height:380px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vlab-stage canvas{width:100%;height:auto;display:block}
+.vlab-controls label{display:block;font-weight:800;color:#1e3a8a;margin:14px 0 6px;font-size:15px}
+.vlab-controls input[type=range]{width:100%;height:34px;accent-color:#2563eb;cursor:pointer}
+.vlab-result{background:#fff7ed;border:2px solid #fed7aa;border-radius:16px;padding:14px 16px;margin-top:16px;font-size:16px;line-height:1.75;color:#7c2d12}
+.vlab-result b{color:#9a3412}
+.vlab-note{font-size:13.5px;color:#475569;line-height:1.6;margin-top:12px}
+@media(max-width:760px){.vlab-body{grid-template-columns:1fr}.vlab-stage{min-height:300px}.vlab-head h2{font-size:20px}}

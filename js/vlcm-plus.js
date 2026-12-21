@@ -879,6 +879,7 @@
         if (icon) icon.className = 'fa-solid fa-toolbox sparkle-icon';
         if (tool === 'ai' && typeof toggleGeminiChat === 'function') toggleGeminiChat();
         if (tool === 'graph' && typeof openGraphPlotter === 'function') openGraphPlotter();
+        if (tool === 'lab' && typeof openLabToolbox === 'function') openLabToolbox();
     };
     document.addEventListener('click', function (event) {
         var menu = document.getElementById('vlcm-tools-menu');
