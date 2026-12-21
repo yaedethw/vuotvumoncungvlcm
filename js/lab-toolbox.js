@@ -251,9 +251,6 @@
             '<div class="vlab-head"><div><h2>🔬 Hộp công cụ thí nghiệm</h2><p>Mô phỏng tương tác Vật lí – Hóa học · kéo thanh trượt và quan sát</p></div>' +
             '<button class="vlab-close" onclick="closeLabToolbox()" aria-label="Đóng">✕</button></div>' +
             '<div class="vlab-search"><input type="search" id="vlab-search" placeholder="🔍 Tra cứu thí nghiệm: con lắc, ném xiên, chuẩn độ, mạch điện..." aria-label="Tra cứu thí nghiệm"></div>' +
-            '<div class="vlab-tabs">' + TABS.map(function (tb) {
-                return '<button class="vlab-tab" data-tab="' + tb[0] + '">' + tb[1] + '</button>';
-            }).join('') + '</div>' +
             '<p id="vlab-empty" class="vlab-empty" style="display:none">Không tìm thấy thí nghiệm phù hợp, thử từ khóa khác nhé.</p>' +
             '<div class="vlab-main"><aside class="vlab-catalog" id="vlab-catalog"></aside>' +
             '<div class="vlab-body" id="vlab-body"></div></div></div>';
@@ -286,7 +283,11 @@
             if (empty) empty.style.display = (first || catFound) ? 'none' : '';
             if (q && first && first.dataset.tab !== state.tab) { state.tab = first.dataset.tab; render(); }
         });
-        render();
+        var body0 = document.getElementById('vlab-body');
+        if (body0) body0.innerHTML = '<div class="vlab-stage" style="grid-column:1/-1;min-height:340px;text-align:center;padding:30px">' +
+            '<div><div style="font-size:54px">🔬</div>' +
+            '<p style="font-size:19px;font-weight:900;color:#1e3a8a;margin:10px 0 6px">Chọn một thí nghiệm trong menu bên trái</p>' +
+            '<p style="color:#475569;font-weight:600;margin:0">Hoặc gõ vào ô tra cứu ở trên để tìm nhanh thí nghiệm Hóa học / Vật lí lớp 10–12.</p></div></div>';
         var cat = ov.querySelector('#vlab-catalog');
         if (cat && typeof renderLabCatalog === 'function') {
             renderLabCatalog(cat, function (item) {
