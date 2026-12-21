@@ -54,13 +54,14 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=268">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=268">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=268">
-    <link rel="stylesheet" href="css/lab-toolbox.css?v=268">
-    <link rel="stylesheet" href="css/campfire.css?v=268">
-    <link rel="stylesheet" href="css/weakness-daily.css?v=268">
-    <link rel="stylesheet" href="css/khao-thi.css?v=268">
+    <link rel="stylesheet" href="css/vlcm.css?v=269">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=269">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=269">
+    <link rel="stylesheet" href="css/lab-toolbox.css?v=269">
+    <link rel="stylesheet" href="css/campfire.css?v=269">
+    <link rel="stylesheet" href="css/weakness-daily.css?v=269">
+    <link rel="stylesheet" href="css/khao-thi.css?v=269">
+    <link rel="stylesheet" href="css/analytics.css?v=269">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -475,6 +476,9 @@
                     </a>
                     <a href="javascript:void(0)" onclick="switchView('khao-thi')" id="nav-khao-thi" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
                         <i class="fa-solid fa-trophy w-5 text-center text-amber-500"></i> 🏆 Khảo thí
+                    </a>
+                    <a href="javascript:void(0)" onclick="switchView('analytics')" id="nav-analytics" class="hidden nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
+                        <i class="fa-solid fa-chart-line w-5 text-center text-emerald-500"></i> 📈 Thống kê truy cập
                     </a>
                 </nav>
 
@@ -1219,6 +1223,11 @@
                 <!-- 2.10 KHẢO THÍ / ĐẠI HỘI THI THỬ TOÀN QUỐC -->
                 <div id="view-khao-thi" class="hidden max-w-6xl mx-auto">
                     <div id="khao-thi-content"></div>
+                </div>
+
+                <!-- 2.11 THỐNG KÊ TRUY CẬP (chỉ giáo viên) -->
+                <div id="view-analytics" class="hidden max-w-6xl mx-auto">
+                    <div id="analytics-content"></div>
                 </div>
 
                 <!-- 2.6 CÀI ĐẶT -->
@@ -2237,30 +2246,31 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=268"></script>
+    <script src="data/exams-meta.js?v=269"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=268"></script>
-    <script src="data/courses.js?v=268"></script>
-    <script src="data/library.js?v=268"></script>
-    <script src="js/core.js?v=268"></script>
-    <script src="js/vlcm-security.js?v=268"></script>
-    <script src="js/auth.js?v=268"></script>
-    <script src="js/courses.js?v=268"></script>
-    <script src="js/home-community.js?v=268"></script>
-    <script src="js/settings-library.js?v=268"></script>
-    <script src="js/exam.js?v=268"></script>
-    <script src="js/history.js?v=268"></script>
-    <script src="js/realtime.js?v=268"></script>
-    <script src="js/gemini-countdown.js?v=268"></script>
-    <script src="js/mixed-combo.js?v=268"></script>
-    <script src="js/wallet.js?v=268"></script>
-    <script src="js/guard.js?v=268"></script>
-    <script src="js/vlcm-plus.js?v=268"></script>
-    <script src="js/graph-plotter.js?v=268"></script>
-    <script src="js/lab-toolbox.js?v=268"></script>
-    <script src="js/lab-catalog.js?v=268"></script>
-    <script src="js/campfire.js?v=268"></script>
-    <script src="js/weakness-daily.js?v=268"></script>
-    <script src="js/khao-thi.js?v=268"></script>
+    <script src="js/exam-data-loader.js?v=269"></script>
+    <script src="data/courses.js?v=269"></script>
+    <script src="data/library.js?v=269"></script>
+    <script src="js/core.js?v=269"></script>
+    <script src="js/vlcm-security.js?v=269"></script>
+    <script src="js/auth.js?v=269"></script>
+    <script src="js/courses.js?v=269"></script>
+    <script src="js/home-community.js?v=269"></script>
+    <script src="js/settings-library.js?v=269"></script>
+    <script src="js/exam.js?v=269"></script>
+    <script src="js/history.js?v=269"></script>
+    <script src="js/realtime.js?v=269"></script>
+    <script src="js/gemini-countdown.js?v=269"></script>
+    <script src="js/mixed-combo.js?v=269"></script>
+    <script src="js/wallet.js?v=269"></script>
+    <script src="js/guard.js?v=269"></script>
+    <script src="js/vlcm-plus.js?v=269"></script>
+    <script src="js/graph-plotter.js?v=269"></script>
+    <script src="js/lab-toolbox.js?v=269"></script>
+    <script src="js/lab-catalog.js?v=269"></script>
+    <script src="js/campfire.js?v=269"></script>
+    <script src="js/weakness-daily.js?v=269"></script>
+    <script src="js/khao-thi.js?v=269"></script>
+    <script src="js/analytics.js?v=269"></script>
 </body>
 </html>

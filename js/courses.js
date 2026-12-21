@@ -798,7 +798,7 @@
                 backdrop.classList.add('hidden');
             }
 
-            const views = ['view-home', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-campfire', 'view-documents', 'view-settings', 'view-history', 'view-weakness', 'view-daily', 'view-khao-thi'];
+            const views = ['view-home', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-campfire', 'view-documents', 'view-settings', 'view-history', 'view-weakness', 'view-daily', 'view-khao-thi', 'view-analytics'];
             
             if (viewName !== 'campfire' && typeof closeCampfire === 'function') closeCampfire();
             views.forEach(v => {
@@ -898,6 +898,11 @@
                 targetView.classList.add('block');
                 const navKt = document.getElementById('nav-khao-thi'); if (navKt) navKt.classList.add('active');
                 if (typeof renderKhaoThi === 'function') renderKhaoThi();
+            } else if (viewName === 'analytics') {
+                targetView = document.getElementById('view-analytics');
+                targetView.classList.add('block');
+                const navAn = document.getElementById('nav-analytics'); if (navAn) navAn.classList.add('active');
+                if (typeof renderAnalytics === 'function') renderAnalytics();
             } else if (viewName === 'history') {
                 targetView = document.getElementById('view-history');
                 targetView.classList.add('block');
