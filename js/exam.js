@@ -3138,7 +3138,7 @@ function openSubmitModal() {
 
         function openReviewFromHistory(historyId) {
             window.__tsaComboResult = null; window.__tsaComboReviewOpened = false;
-            const hist = currentUser.examHistory.find(h => h.id === historyId);
+            const hist = currentUser.examHistory.find(h => Number(h.id) === Number(historyId));
             if (!hist) return;
             currentExamId = hist.examId;
             currentExamType = hist.type;

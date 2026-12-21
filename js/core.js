@@ -694,9 +694,16 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                 });
             }, { rootMargin: '80px 0px', threshold: 0.05 });
             var scanTimer = null;
+            var observed = new Set();
             function scan() {
+                // Gỡ thẻ đã bị render lại/xóa khỏi DOM: không gỡ thì
+                // observer giữ tham chiếu mọi thẻ cũ suốt phiên.
+                observed.forEach(function (c) {
+                    if (!c.isConnected) { io.unobserve(c); observed.delete(c); }
+                });
                 document.querySelectorAll('.vlcm-exam-card:not([data-vlcm-cover-observed])').forEach(function (c) {
                     c.setAttribute('data-vlcm-cover-observed', '1');
+                    observed.add(c);
                     io.observe(c);
                 });
             }

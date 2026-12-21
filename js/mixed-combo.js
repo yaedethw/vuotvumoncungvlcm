@@ -950,18 +950,22 @@
                 if (!box) {
                     box = document.createElement('div');
                     box.id = 'tsa-combo-popup-fallback';
-                    box.style.cssText = 'margin-top:1rem;background:#fff7ed;border:2px solid #fdba74;border-radius:1rem;padding:1rem;text-align:center';
-                    const inner = document.querySelector('#modal-tsa-combo .tsa-combo-page-inner');
-                    if (inner) inner.appendChild(box);
                 }
                 const comboPage = document.getElementById('modal-tsa-combo');
                 if (comboPage && comboPage.classList.contains('hidden')) {
                     // VLCMTH bấm từ danh sách đề: hộp dự phòng phải nổi trên trang
                     box.style.cssText = 'position:fixed;inset:0;z-index:200;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:1rem;text-align:center';
                     document.body.appendChild(box);
+                } else {
+                    // Đặt lại kiểu/vị trí mỗi lần: hộp từng nổi toàn màn
+                    // hình ở lượt trước không được ở lại che trang ghép đề.
+                    box.style.cssText = 'margin-top:1rem;background:#fff7ed;border:2px solid #fdba74;border-radius:1rem;padding:1rem;text-align:center';
+                    const inner = document.querySelector('#modal-tsa-combo .tsa-combo-page-inner');
+                    if (inner) inner.appendChild(box); else document.body.appendChild(box);
                 }
                 box.innerHTML = '<p style="font-weight:700;margin-bottom:.6rem">Trình duyệt đã chặn mở tab mới. Bạn bấm nút dưới đây để mở phòng thi ghép đề:</p>'
-                    + '<a href="' + url + '" target="_blank" rel="noopener" class="vlcm-feature-primary" style="display:inline-block;text-decoration:none">Mở tab thi ghép đề TSA</a>';
+                    + '<a href="' + url + '" target="_blank" rel="noopener" class="vlcm-feature-primary" style="display:inline-block;text-decoration:none">Mở tab thi ghép đề TSA</a>'
+                    + '<button type="button" onclick="document.getElementById(\'tsa-combo-popup-fallback\').remove()" style="display:block;margin:.8rem auto 0;background:none;border:0;color:#64748b;font-weight:700;cursor:pointer;text-decoration:underline">Đóng hộp này, quay lại trang</button>';
                 box.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
@@ -977,6 +981,7 @@
             try { data = JSON.parse(localStorage.getItem(TSA_COMBO_HANDOFF_KEY) || 'null'); } catch (e) {}
             try { localStorage.removeItem(TSA_COMBO_HANDOFF_KEY); } catch (e) {}
             if (!data || data.token !== params.get('token') || Date.now() - data.ts > 3 * 60 * 1000
+                || !data.user || !data.email
                 || !Array.isArray(data.examIds) || data.examIds.length !== 3
                 || data.examIds.some(id => !examsMeta.find(e => e.id === id))) {
                 showToast('Liên kết ghép đề đã hết hạn, bạn quay lại tab cũ bấm Bắt đầu lại nhé.');

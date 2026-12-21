@@ -876,7 +876,7 @@
                                     <div>${scoreDisplay}</div>
                                     <div class="history-correct">${comboPending ? 'Chưa có điểm' : correct + '/' + total + ' câu đúng'}</div>
                                 </div>
-                                ${comboPending ? '' : `<button type="button" onclick="openReviewFromHistory(${hist.id})" class="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg text-xs transition-colors whitespace-nowrap">
+                                ${comboPending ? '' : `<button type="button" onclick="openReviewFromHistory(${Number(hist.id) || 0})" class="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg text-xs transition-colors whitespace-nowrap">
                                     Xem đáp án
                                 </button>`}
                             </div>

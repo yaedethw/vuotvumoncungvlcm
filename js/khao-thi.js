@@ -114,22 +114,50 @@
 
     // ---------- tải dữ liệu ----------
     function loadExams() {
-        if (state.loading) return Promise.resolve();
+        // Trả cùng một promise đang tải: nếu trả Promise.resolve() ngay,
+        // renderKhaoThi() gọi lần 2 trong lúc chờ mạng sẽ tự gọi lại
+        // chính nó qua .then() vô hạn (vòng lặp microtask treo tab).
+        if (state.loadingPromise) return state.loadingPromise;
         state.loading = true;
-        return fbFetch('leaderboard/_mockExams').then(function (data) {
+        state.loadingPromise = fbFetch('leaderboard/_mockExams').then(function (data) {
             state.exams = data || {};
             try { localStorage.setItem(LS_CACHE, JSON.stringify(state.exams)); } catch (e) {}
         }).catch(function () {
             // Mất mạng / Rules chặn: dùng bản lưu trên máy
             try { state.exams = JSON.parse(localStorage.getItem(LS_CACHE) || '{}') || {}; }
             catch (e) { state.exams = {}; }
-        }).then(function () { state.loading = false; });
+        }).then(function () { state.loading = false; state.loadingPromise = null; });
+        return state.loadingPromise;
+    }
+    // Gửi lại kết quả nộp bài bị kẹt trên máy (mất mạng lúc nộp):
+    // chỉ ghi nếu bảng xếp hạng chưa có kết quả của thí sinh này.
+    var pendingRetryBusy = false;
+    function retryPendingResult() {
+        if (pendingRetryBusy) return;
+        var pending = null;
+        try { pending = JSON.parse(localStorage.getItem('vlcm_mock_result_pending') || 'null'); } catch (e) {}
+        if (!pending || !pending.path || !pending.record) return;
+        pendingRetryBusy = true;
+        fbFetch(pending.path).then(function (existing) {
+            if (existing) return null;
+            return fbFetch(pending.path, {
+                method: 'PUT', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(pending.record)
+            });
+        }).then(function () {
+            try { localStorage.removeItem('vlcm_mock_result_pending'); } catch (e) {}
+            state.exams = null; // tải lại để thấy xếp hạng mới
+            var view = document.getElementById('view-khao-thi');
+            if (view && !view.classList.contains('hidden')) renderKhaoThi();
+        }).catch(function () { /* vẫn mất mạng: giữ lại, lần mở trang sau thử tiếp */ })
+          .then(function () { pendingRetryBusy = false; });
     }
 
     // ---------- render ----------
     window.renderKhaoThi = function () {
         var box = document.getElementById('khao-thi-content');
         if (!box) return;
+        retryPendingResult();
         if (!state.exams) {
             box.innerHTML = '<div class="kt-loading">🏆 Đang tải thông tin khảo thí…</div>';
             loadExams().then(function () { renderKhaoThi(); });
@@ -364,6 +392,9 @@
     // ---------- hành động ----------
     window.vlcmKhaoThiSelect = function (id) { state.selectedId = id; renderKhaoThi(); };
     window.vlcmKhaoThiInterest = function () {
+        // Chưa đăng nhập thì khóa rỗng: PUT vào .../interest/.json sẽ
+        // ghi đè cả nút dữ liệu của mọi người. Bắt đăng nhập trước.
+        if (!myKey()) { toast('Bạn đăng nhập trước rồi đăng ký nhận thông báo nhé.'); return; }
         var u = user() || {};
         fbFetch('leaderboard/_mockExamInterest/' + encodeURIComponent(myKey()), {
             method: 'PUT', headers: { 'Content-Type': 'application/json' },
@@ -373,6 +404,7 @@
     };
     window.vlcmKhaoThiRegister = function (ev) {
         ev.preventDefault();
+        if (!myKey()) { toast('Bạn đăng nhập trước rồi đăng ký khảo thí nhé.'); return false; }
         var ex = selectedExam(); if (!ex) return false;
         var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
         var reg = {
@@ -401,6 +433,9 @@
             province: reg.province || '', startedAt: Date.now()
         };
         if (ex.examType === 'TSA_COMBO') {
+            if (!Array.isArray(ex.examIds) || ex.examIds.length !== 3 || ex.examIds.some(function (id) { return !id; })) {
+                toast('Kỳ khảo thí này chưa chọn đủ 3 đề, bạn báo cô giáo kiểm tra nhé.'); return;
+            }
             // Ghép đề TSA mở tab trình duyệt mới như luồng ghép đề hiện tại;
             // thông tin kỳ khảo thí đi theo handoff sang tab mới.
             window.__vlcmMockExamPending = mock;
@@ -429,15 +464,19 @@
             email: email(), score: payload.score, correct: payload.correct,
             total: payload.total, timeSec: payload.timeSec, at: Date.now()
         };
+        if (!myKey()) return; // khóa rỗng sẽ ghi đè cả nút results
         var path = 'leaderboard/_mockExams/' + mock.mockExamId + '/results/' + encodeURIComponent(myKey());
+        var alreadyRecorded = false;
         fbFetch(path).then(function (existing) {
-            if (existing) return null; // chỉ tính lần nộp đầu tiên
+            if (existing) { alreadyRecorded = true; return null; } // chỉ tính lần nộp đầu tiên
             return fbFetch(path, {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(record)
             });
         }).then(function () {
             state.exams = null; // tải lại khi mở trang Khảo thí để thấy xếp hạng mới
-            toast('🏆 Đã ghi điểm khảo thí của bạn vào bảng xếp hạng toàn quốc!');
+            toast(alreadyRecorded
+                ? '🏆 Bảng xếp hạng giữ kết quả lần nộp đầu tiên của bạn nhé.'
+                : '🏆 Đã ghi điểm khảo thí của bạn vào bảng xếp hạng toàn quốc!');
         }).catch(function () {
             try { localStorage.setItem('vlcm_mock_result_pending', JSON.stringify({ path: path, record: record })); } catch (e) {}
         });
@@ -479,6 +518,7 @@
         }
         if (!data.name || !data.regStart || !data.regEnd || !data.examStart) { toast('Bạn điền đủ tên kỳ và lịch trình nhé.'); return false; }
         if (data.regEnd < data.regStart || data.examStart < data.regStart) { toast('Lịch trình chưa hợp lí: đóng đăng ký/giờ thi phải sau lúc mở đăng ký.'); return false; }
+        if (data.examStart < data.regEnd) { toast('Lịch trình chưa hợp lí: giờ thi đang trước lúc đóng đăng ký. Bạn đặt đóng đăng ký trước giờ thi nhé.'); return false; }
         var id = state.editingId || ('ky-' + Date.now().toString(36));
         if (!state.editingId) data.createdAt = Date.now();
         // PATCH để không xóa registrations/results đã có khi sửa kỳ

@@ -189,7 +189,7 @@
                 if (latest && (!currentUser.lastExamDate || latest > currentUser.lastExamDate)) currentUser.lastExamDate = latest;
             }
 
-            let users = JSON.parse(localStorage.getItem('yaecute_users'));
+            let users = JSON.parse(localStorage.getItem('yaecute_users') || '{}') || {};
             users[currentSessionEmail] = vlcmMergeLocalSecrets(users[currentSessionEmail], currentUser);
             localStorage.setItem('yaecute_users', JSON.stringify(users));
 
@@ -212,5 +212,9 @@
                     streakIcon.classList.add('text-gray-400');
                 }
             }
+            // Vẽ lại lửa theo mốc + chấm tuần ngay (nộp bài/daily xong
+            // không phải chờ tải lại trang mới thấy lửa đổi màu).
+            if (typeof renderStreakWeek === 'function') renderStreakWeek();
+            else if (typeof vlcmApplyStreakTier === 'function') vlcmApplyStreakTier();
         }
 

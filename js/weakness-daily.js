@@ -455,7 +455,7 @@
     };
 
     window.nextDailyQuestion = function () {
-        if (!dailyState) return;
+        if (!dailyState || !dailyState.answers[dailyState.index]) return; // chưa trả lời thì không nhảy câu
         if (dailyState.index < dailyState.questions.length - 1) {
             dailyState.index++;
             drawDailyQuestion();

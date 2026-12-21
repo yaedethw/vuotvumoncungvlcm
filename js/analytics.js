@@ -61,7 +61,7 @@
     }
     // Ngày theo giờ Việt Nam (UTC+7), dạng YYYY-MM-DD
     function vnDateKey(ts) {
-        var d = new Date((ts || Date.now()) + 7 * 3600 * 1000);
+        var d = new Date((ts == null ? Date.now() : ts) + 7 * 3600 * 1000);
         var p = function (n) { return String(n).padStart(2, '0'); };
         return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
     }
@@ -116,13 +116,15 @@
     }
 
     // ---------- Ghi lượt truy cập (1 lần/phiên/trang) ----------
-    var lastVisitorName = '';
+    var lastVisitorKey = '';
     function trackVisit(pageKey) {
         pageKey = pageKey || currentPageKey();
-        var flag = 'vlcm_analytics_counted_' + pageKey;
+        var date = vnDateKey();
+        // Cờ đếm gắn theo ngày: phiên mở qua nửa đêm giờ VN vẫn được
+        // tính lượt cho ngày mới (trước đây cờ không có ngày nên mất lượt).
+        var flag = 'vlcm_analytics_counted_' + date + '_' + pageKey;
         var counted = false;
         try { counted = sessionStorage.getItem(flag) === '1'; } catch (e) {}
-        var date = vnDateKey();
         if (!counted) {
             try { sessionStorage.setItem(flag, '1'); } catch (e) {}
             increment('leaderboard/_analytics/' + date + '/total');
@@ -131,8 +133,8 @@
         // Bản ghi người ghé hôm nay (để giáo viên thấy ai đã vào);
         // đăng nhập sau khi vào với tư cách khách thì cập nhật tên.
         var name = displayName();
-        if (name !== lastVisitorName) {
-            lastVisitorName = name;
+        if (date + '|' + name !== lastVisitorKey) {
+            lastVisitorKey = date + '|' + name;
             fbPut('leaderboard/_analytics/' + date + '/visitors/' + sessionKey(), {
                 name: name, page: pageKey, firstSeen: sessionSince()
             });

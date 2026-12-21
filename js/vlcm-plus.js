@@ -1087,6 +1087,7 @@
     else init();
 
     // Mở ra để kiểm thử logic (không ảnh hưởng giao diện).
+    window.renderStreakWeek = renderStreakWeek;
     window.VLCMPlus = {
         localDateStr: localDateStr,
         shiftDateStr: shiftDateStr,
