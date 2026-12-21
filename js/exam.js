@@ -127,6 +127,7 @@
         }
         // --- Thẻ xác nhận + loading trước từng phần ghép đề TSA ---
         let tsaConfirmLoadingTimer = null;
+        let tsaWarmupLoadToken = 0;
         function cancelTsaConfirmLoading() {
             if (tsaConfirmLoadingTimer) { clearInterval(tsaConfirmLoadingTimer); tsaConfirmLoadingTimer = null; }
         }
@@ -135,13 +136,25 @@
             if (!sess || sess.finished) return null;
             return examsMeta.find(e => e.id === sess.examIds[sess.index]) || null;
         }
-        function renderTsaConfirmCard() {
+        function renderTsaConfirmCard(mode) {
             cancelTsaConfirmLoading();
+            const isWarmup = mode === 'warmup';
             const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
             const meta = tsaComboCurrentMeta();
-            if (!sess || !meta) { if (typeof startTsaComboPart === 'function') startTsaComboPart(); return; }
+            if (!isWarmup && (!sess || !meta)) { if (typeof startTsaComboPart === 'function') startTsaComboPart(); return; }
             const fallbackTime = { math: 60, reading: 30, science: 60 };
-            const minutes = meta.time || fallbackTime[meta.category] || 60;
+            const minutes = meta ? (meta.time || fallbackTime[meta.category] || 60) : 60;
+            const kipThi = isWarmup ? 'Phần khởi động — Tư duy Toán học (không tính điểm)' : meta.title;
+            const thoiGian = isWarmup ? 'Không tính giờ' : minutes + ' phút';
+            const luuY = isWarmup
+                ? 'Lưu ý: Bằng việc nhấn nút "Bắt đầu" hệ thống sẽ đưa bạn vào phần khởi động 10 câu toán làm nóng, không tính điểm và không tính giờ. Làm xong hoặc bỏ qua để vào thi thật.'
+                : 'Lưu ý: Bằng việc nhấn nút "Bắt đầu thi" hệ thống sẽ bắt đầu tính giờ cho bài thi của bạn';
+            const guide = isWarmup
+                ? 'Phần khởi động gồm 10 câu toán ngẫu nhiên: chọn đáp án biết đúng/sai ngay kèm lời giải, bấm số câu ở cột bên phải để xem lại. Khởi động không tính điểm, không vào lịch sử làm bài; bấm "Vào thi thật" hoặc "Bỏ qua khởi động" khi muốn thi thật.'
+                : 'Bài thi ghép gồm 3 phần làm tuần tự: Tư duy Toán học → Tư duy Đọc hiểu → Tư duy Khoa học. Nộp xong một phần sẽ không quay lại được nữa. Điểm chỉ hiện khi hoàn thành cả 3 phần.';
+            const startLabel = isWarmup ? 'Bắt đầu' : 'Bắt đầu thi';
+            const startFn = isWarmup ? 'startTsaWarmupLoading()' : 'startTsaConfirmLoading()';
+            const loadingLabel = isWarmup ? 'Đang tải phần khởi động...' : 'Đang tải đề thi...';
             document.getElementById('tsa-confirm-body').innerHTML = `
                 <div class="tsa-confirm-brand">
                     <img src="https://i.postimg.cc/Qd9TqDh7/vlcm.png" alt="VLCM" class="tsa-confirm-logo-img"><span class="tsa-confirm-logo">VLCM</span>
@@ -150,19 +163,16 @@
                 <h3 class="tsa-confirm-title">Xác nhận thông tin dự thi</h3>
                 <div class="tsa-confirm-grid">
                     <span>Họ tên</span><b>${tsaEsc(currentUser ? currentUser.name : '')}</b>
-                    <span>Kíp thi</span><b>${tsaEsc(meta.title)}</b>
-                    <span>Thời gian làm bài</span><b>${minutes} phút</b>
+                    <span>Kíp thi</span><b>${tsaEsc(kipThi)}</b>
+                    <span>Thời gian làm bài</span><b>${tsaEsc(thoiGian)}</b>
                 </div>
-                <p class="tsa-confirm-note">Lưu ý: Bằng việc nhấn nút "Bắt đầu thi" hệ thống sẽ bắt đầu tính giờ cho bài thi của bạn</p>
-                <div id="tsa-confirm-guide" class="tsa-confirm-guide hidden">
-                    Bài thi ghép gồm 3 phần làm tuần tự: Tư duy Toán học → Tư duy Đọc hiểu → Tư duy Khoa học.
-                    Nộp xong một phần sẽ không quay lại được nữa. Điểm chỉ hiện khi hoàn thành cả 3 phần.
-                </div>
+                <p class="tsa-confirm-note">${tsaEsc(luuY)}</p>
+                <div id="tsa-confirm-guide" class="tsa-confirm-guide hidden">${tsaEsc(guide)}</div>
                 <div id="tsa-confirm-loading" class="tsa-confirm-loading hidden">
-                    <div class="tsa-confirm-loading-text">Đang tải đề thi... <span id="tsa-confirm-loading-pct">0%</span></div>
+                    <div class="tsa-confirm-loading-text">${loadingLabel} <span id="tsa-confirm-loading-pct">0%</span></div>
                     <div class="tsa-confirm-loading-bar"><div id="tsa-confirm-loading-fill"></div></div>
                 </div>
-                <button type="button" id="tsa-confirm-start" class="tsa-confirm-start" onclick="startTsaConfirmLoading()">Bắt đầu thi</button>
+                <button type="button" id="tsa-confirm-start" class="tsa-confirm-start" onclick="${startFn}">${startLabel}</button>
                 <div class="tsa-confirm-links">
                     <button type="button" class="tsa-confirm-link" onclick="tsaConfirmBack()">Quay lại</button>
                     <button type="button" id="tsa-confirm-guide-btn" class="tsa-confirm-link" onclick="toggleTsaConfirmGuide()">Hướng dẫn</button>
@@ -175,65 +185,94 @@
         }
         function tsaConfirmBack() {
             // Quay về màn sảnh thi, không hủy session; đang loading thì hủy timer.
+            tsaWarmupLoadToken++;
             cancelTsaConfirmLoading();
             const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
             const meta = tsaComboCurrentMeta();
             if (sess && meta) renderTsaLobby(meta, sess.index, sess.examIds);
             else showConfirmCard('lobby');
         }
-        function startTsaConfirmLoading() {
-            if (tsaConfirmLoadingTimer) return; // chống bấm đúp
+        // Thanh load chậm như thi thật: ~3,6 giây, chạy nhanh đoạn đầu rồi
+        // chậm dần đoạn cuối (ease-out), không bỏ qua được; Quay lại hủy.
+        const TSA_CONFIRM_LOAD_MS = 3600;
+        function runTsaConfirmLoading(loadingLabel, isReady, onDone) {
+            if (tsaConfirmLoadingTimer) return false; // chống bấm đúp
             const startBtn = document.getElementById('tsa-confirm-start');
             const guideBtn = document.getElementById('tsa-confirm-guide-btn');
             const loading = document.getElementById('tsa-confirm-loading');
             const fill = document.getElementById('tsa-confirm-loading-fill');
             const pct = document.getElementById('tsa-confirm-loading-pct');
-            if (startBtn) { startBtn.disabled = true; startBtn.textContent = 'Đang tải đề thi...'; }
+            if (startBtn) { startBtn.disabled = true; startBtn.textContent = loadingLabel; }
             if (guideBtn) guideBtn.disabled = true;
             if (loading) loading.classList.remove('hidden');
-            const DURATION = 1800, TICK = 50;
-            let elapsed = 0;
+            const t0 = Date.now();
             tsaConfirmLoadingTimer = setInterval(() => {
-                elapsed += TICK;
-                const ratio = Math.min(1, elapsed / DURATION);
-                const shown = Math.round((1 - Math.pow(1 - ratio, 1.6)) * 100);
+                const ratio = Math.min(1, (Date.now() - t0) / TSA_CONFIRM_LOAD_MS);
+                // Ease-out mạnh: nửa đầu lên ~85%, đoạn cuối bò chậm tới 100%.
+                let shown = Math.round((1 - Math.pow(1 - ratio, 2.6)) * 100);
+                if (ratio < 1) shown = Math.min(shown, 99);
                 if (fill) fill.style.width = shown + '%';
                 if (pct) pct.textContent = shown + '%';
-                if (ratio >= 1) {
+                if (ratio >= 1 && (!isReady || isReady())) {
+                    if (fill) fill.style.width = '100%';
+                    if (pct) pct.textContent = '100%';
                     cancelTsaConfirmLoading();
-                    // Sau loading: intro logo chạy ở startActualExam rồi mới vào câu hỏi.
-                    if (typeof startTsaComboPart === 'function') startTsaComboPart();
+                    onDone();
                 }
-            }, TICK);
+            }, 50);
+            return true;
+        }
+        function startTsaConfirmLoading() {
+            runTsaConfirmLoading('Đang tải đề thi...', null, () => {
+                // Sau loading: intro logo chạy ở startActualExam rồi mới vào câu hỏi.
+                if (typeof startTsaComboPart === 'function') startTsaComboPart();
+            });
         }
         // --- Khởi động: 10 câu toán ngẫu nhiên, giao diện như thi thật ---
         let tsaWarmup = null;
         let tsaWarmupTimer = null;
         function tsaWarmupStopTimer() { if (tsaWarmupTimer) { clearInterval(tsaWarmupTimer); tsaWarmupTimer = null; } }
         function tsaWarmupFmt(sec) { sec = Math.max(0, Math.floor(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
-        async function startTsaWarmup() {
-            try {
-                const comboIds = (typeof tsaComboSession !== 'undefined' && tsaComboSession) ? tsaComboSession.examIds : [];
-                const others = examsMeta.filter(e => e.type === 'TSA' && e.category === 'math' && !comboIds.includes(e.id) && e.id !== currentExamId);
-                const picked = others.sort(() => Math.random() - 0.5).slice(0, 3);
-                await Promise.all(picked.map(e => ensureExamQuestions(e.id)));
-                let pool = [];
-                picked.forEach(e => { (allExamsData[e.id] || []).forEach(q => {
-                    if (q && q.type === 'multiple_choice' && Array.isArray(q.options) && q.options.length >= 2 && /^[A-D]$/.test(String(q.correctAnswer || ''))) pool.push(q);
-                }); });
-                pool = pool.sort(() => Math.random() - 0.5).slice(0, 10);
-                if (!pool.length) throw new Error('no warmup questions');
-                tsaWarmup = { questions: pool, idx: 0, answers: pool.map(() => null), qStart: Date.now(), finished: false };
-                document.body.classList.add('tsa-warmup-open');
-                document.getElementById('modal-confirm').classList.remove('hidden');
-                showConfirmCard('warmup');
-                renderTsaWarmup();
-                tsaWarmupStopTimer();
-                tsaWarmupTimer = setInterval(() => {
-                    const el = document.getElementById('tsa-warm-qtime');
-                    if (el && tsaWarmup && !tsaWarmup.finished) el.textContent = tsaWarmupFmt((Date.now() - tsaWarmup.qStart) / 1000);
-                }, 500);
-            } catch (e) { if (typeof startTsaComboPart === 'function') startTsaComboPart(); }
+        // Bấm Phần khởi động -> bảng Xác nhận thông tin dự thi trước,
+        // bấm Bắt đầu mới load chậm rồi vào màn khởi động toàn màn hình.
+        function startTsaWarmup() {
+            document.getElementById('modal-confirm').classList.remove('hidden');
+            renderTsaConfirmCard('warmup');
+        }
+        async function prepareTsaWarmupPool() {
+            const comboIds = (typeof tsaComboSession !== 'undefined' && tsaComboSession) ? tsaComboSession.examIds : [];
+            const others = examsMeta.filter(e => e.type === 'TSA' && e.category === 'math' && !comboIds.includes(e.id) && e.id !== currentExamId);
+            const picked = others.sort(() => Math.random() - 0.5).slice(0, 3);
+            await Promise.all(picked.map(e => ensureExamQuestions(e.id)));
+            let pool = [];
+            picked.forEach(e => { (allExamsData[e.id] || []).forEach(q => {
+                if (q && q.type === 'multiple_choice' && Array.isArray(q.options) && q.options.length >= 2 && /^[A-D]$/.test(String(q.correctAnswer || ''))) pool.push(q);
+            }); });
+            pool = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+            if (!pool.length) throw new Error('no warmup questions');
+            return pool;
+        }
+        function startTsaWarmupLoading() {
+            const token = ++tsaWarmupLoadToken;
+            let pool = null, failed = false;
+            prepareTsaWarmupPool().then(p => { pool = p; }).catch(() => { failed = true; });
+            const started = runTsaConfirmLoading('Đang tải phần khởi động...',
+                () => token !== tsaWarmupLoadToken || pool !== null || failed,
+                () => {
+                    if (token !== tsaWarmupLoadToken) return; // đã Quay lại/hủy
+                    if (failed || !pool) { if (typeof startTsaComboPart === 'function') startTsaComboPart(); return; }
+                    tsaWarmup = { questions: pool, idx: 0, answers: pool.map(() => null), qStart: Date.now(), finished: false };
+                    document.body.classList.add('tsa-warmup-open');
+                    document.getElementById('modal-confirm').classList.remove('hidden');
+                    showConfirmCard('warmup');
+                    renderTsaWarmup();
+                    tsaWarmupStopTimer();
+                    tsaWarmupTimer = setInterval(() => {
+                        const el = document.getElementById('tsa-warm-qtime');
+                        if (el && tsaWarmup && !tsaWarmup.finished) el.textContent = tsaWarmupFmt((Date.now() - tsaWarmup.qStart) / 1000);
+                    }, 500);
+                });
+            if (!started) tsaWarmupLoadToken++;
         }
         function renderTsaWarmup() {
             const w = tsaWarmup; if (!w) return;
@@ -335,6 +374,7 @@
 
         function closeConfirmModal() {
             document.getElementById('modal-confirm').classList.add('hidden');
+            tsaWarmupLoadToken++;
             cancelTsaConfirmLoading();
             tsaWarmup = null; tsaWarmupStopTimer();
             document.body.classList.remove('tsa-warmup-open');
