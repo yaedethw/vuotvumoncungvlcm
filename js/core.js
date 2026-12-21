@@ -683,3 +683,41 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             filterTHPT('math');
         }
 
+
+        // --- BÌA THẺ ĐỀ: chỉ chạy nền động khi thẻ trong màn hình ---
+        // IntersectionObserver gắn/gỡ .vlcm-cover-inview; thẻ ngoài màn
+        // hình không chạy animation nào, đỡ nóng CPU khi danh sách dài.
+        (function initVlcmCoverObserver() {
+            if (window.__vlcmCoverObserverInit) return;
+            window.__vlcmCoverObserverInit = true;
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced) return;
+            function markAll() {
+                document.querySelectorAll('.vlcm-exam-card:not(.vlcm-cover-inview)').forEach(function (c) {
+                    c.classList.add('vlcm-cover-inview');
+                });
+            }
+            if (!('IntersectionObserver' in window)) { markAll(); return; }
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    e.target.classList.toggle('vlcm-cover-inview', e.isIntersecting);
+                });
+            }, { rootMargin: '80px 0px', threshold: 0.05 });
+            var scanTimer = null;
+            function scan() {
+                document.querySelectorAll('.vlcm-exam-card:not([data-vlcm-cover-observed])').forEach(function (c) {
+                    c.setAttribute('data-vlcm-cover-observed', '1');
+                    io.observe(c);
+                });
+            }
+            function scheduleScan() {
+                if (scanTimer) return;
+                scanTimer = setTimeout(function () { scanTimer = null; scan(); }, 120);
+            }
+            if ('MutationObserver' in window && document.body) {
+                new MutationObserver(scheduleScan).observe(document.body, { childList: true, subtree: true });
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', scan);
+            } else { scan(); }
+        })();

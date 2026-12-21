@@ -4130,13 +4130,13 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
 /* Kết quả ghép đề TSA: trắng tinh, phủ Noel/toolbox. */
 #view-exam-result.tsa-combo-result-white { z-index: 140; background: #ffffff; }
 
-/* === Bìa thẻ đề: ánh kim nhẹ, chỉ chạy khi hover/focus ===
-   Mặc định mọi thẻ đứng yên (gradient tĩnh + hạt kim tuyến tĩnh rất
-   nhẹ) để hàng chục thẻ không cùng chạy animation làm nóng CPU.
-   Chỉ thẻ đang hover/chạm/focus mới chảy gradient, quét tia sáng và
-   nhấp nháy; thẻ ngoài màn hình không chạy gì cả. */
+/* === Bìa thẻ đề: nền động ánh kim, nhẹ CPU ===
+   Chỉ thẻ đang trong màn hình (class .vlcm-cover-inview do
+   IntersectionObserver trong js/core.js gắn) mới chạy animation;
+   thẻ ngoài màn hình đứng yên hoàn toàn. Chu kỳ chậm 11-14s, lớp
+   ánh kim chỉ dùng transform/opacity. Hover sáng/nhanh hơn. */
 .vlcm-cover {
-  background-size: 160% 160% !important;
+  background-size: 180% 180% !important;
   background-position: 30% 40%;
   contain: paint;
 }
@@ -4147,33 +4147,48 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
 }
 .vlcm-cover-shine {
   position: absolute; inset: -20% -60%;
-  background: linear-gradient(115deg, transparent 42%, rgba(255,215,130,.28) 48%, rgba(255,255,255,.55) 50%, rgba(255,215,130,.28) 52%, transparent 58%);
+  background: linear-gradient(115deg, transparent 42%, rgba(255,215,130,.30) 48%, rgba(255,255,255,.60) 50%, rgba(255,215,130,.30) 52%, transparent 58%);
   transform: translateX(-70%);
   opacity: 0;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 @keyframes vlcmCoverShine {
-  0%, 55% { transform: translateX(-70%); opacity: 0; }
-  65% { opacity: 1; }
-  85%, 100% { transform: translateX(70%); opacity: 0; }
+  0%, 62% { transform: translateX(-70%); opacity: 0; }
+  72% { opacity: 1; }
+  88%, 100% { transform: translateX(70%); opacity: 0; }
 }
 .vlcm-cover-sparkles {
-  position: absolute; inset: 0;
+  position: absolute; inset: -12px;
   background-image:
     radial-gradient(rgba(255,236,170,.95) 1.6px, transparent 2.2px),
     radial-gradient(rgba(255,255,255,.9) 1.2px, transparent 1.8px),
     radial-gradient(rgba(255,205,90,.85) 1px, transparent 1.6px);
   background-size: 90px 70px, 60px 55px, 130px 95px;
   background-position: 0 0, 25px 18px, 55px 40px;
-  opacity: .35;
+  opacity: .45;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 @keyframes vlcmCoverSparkle {
-  0% { opacity: .25; background-position: 0 0, 25px 18px, 55px 40px; }
+  0% { opacity: .35; transform: translate3d(0,0,0); }
   50% { opacity: .95; }
-  100% { opacity: .4; background-position: 14px -10px, 12px 30px, 70px 26px; }
+  100% { opacity: .5; transform: translate3d(10px,-8px,0); }
 }
-/* Chỉ thẻ đang tương tác mới chạy hiệu ứng (tối đa 1 thẻ cùng lúc). */
+/* Thẻ trong màn hình: nền chảy chậm + ánh kim quét thưa + lấp lánh. */
+.vlcm-exam-card.vlcm-cover-inview .vlcm-cover {
+  animation: vlcmCoverFlow 14s ease-in-out infinite alternate;
+  animation-delay: var(--vlcm-cover-delay, 0s);
+}
+.vlcm-exam-card.vlcm-cover-inview .vlcm-cover-shine {
+  animation: vlcmCoverShine 11s ease-in-out infinite;
+  animation-delay: var(--vlcm-cover-delay, 0s);
+}
+.vlcm-exam-card.vlcm-cover-inview .vlcm-cover-sparkles {
+  animation: vlcmCoverSparkle 6s ease-in-out infinite alternate;
+  animation-delay: var(--vlcm-cover-delay, 0s);
+}
+/* Hover/chạm/focus: sáng và nhanh hơn. */
 .vlcm-exam-card:hover .vlcm-cover,
 .vlcm-exam-card:focus-within .vlcm-cover,
 .vlcm-exam-card:active .vlcm-cover {
@@ -4182,12 +4197,12 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
 .vlcm-exam-card:hover .vlcm-cover-shine,
 .vlcm-exam-card:focus-within .vlcm-cover-shine,
 .vlcm-exam-card:active .vlcm-cover-shine {
-  animation: vlcmCoverShine 2.2s ease-in-out infinite;
+  animation: vlcmCoverShine 2.4s ease-in-out infinite;
 }
 .vlcm-exam-card:hover .vlcm-cover-sparkles,
 .vlcm-exam-card:focus-within .vlcm-cover-sparkles,
 .vlcm-exam-card:active .vlcm-cover-sparkles {
-  animation: vlcmCoverSparkle 1.4s ease-in-out infinite alternate;
+  animation: vlcmCoverSparkle 1.6s ease-in-out infinite alternate;
 }
 @media (prefers-reduced-motion: reduce) {
   .vlcm-cover, .vlcm-cover-shine, .vlcm-cover-sparkles { animation: none !important; }
