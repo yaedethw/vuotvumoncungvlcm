@@ -362,20 +362,8 @@
             return tab;
         }
         async function openMoneyHub(tab) {
-            if (!currentUser || !currentSessionEmail) { showToast('Em đăng nhập trước rồi vào Ví & Khóa học nhé.', 'error'); return; }
-            const dropdown = document.getElementById('profile-dropdown');
-            if (dropdown) dropdown.classList.add('hidden');
-            const modal = document.getElementById('modal-money');
-            if (modal) modal.classList.remove('hidden');
-            currentUser.balance = getVlcmBalance(currentUser);
-            renderVlcmWalletBalance();
-            switchMoneyTab(tab || vlcmMoneyTab || 'topup');
-            if (!vlcmTopupDraft || vlcmTopupDraft.submitted) setVlcmTopupAmount(50000, false);
-            else renderVlcmTopupDraft();
-            await Promise.all([refreshVlcmWalletBalance(), loadVlcmWalletData()]);
-            if (typeof loadCoursePrices === 'function') await loadCoursePrices(true);
-            if (vlcmMoneyTab === 'shop' && typeof renderShopPackages === 'function') renderShopPackages();
-            if (vlcmMoneyTab === 'prices' && typeof loadShopPurchaseHistory === 'function') loadShopPurchaseHistory();
+            // VLCM miễn phí toàn bộ: ví/nạp tiền đã bỏ khỏi giao diện.
+            if (typeof showToast === 'function') showToast('Tất cả đề và khóa học trên VLCM đều miễn phí nhé.', 'success');
         }
         function closeMoneyHub() {
             const modal = document.getElementById('modal-money');

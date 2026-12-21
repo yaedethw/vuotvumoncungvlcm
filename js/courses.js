@@ -118,7 +118,7 @@
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-200 hover:border-blue-300 overflow-hidden flex flex-col hover:shadow-md transition">
                     <div class="relative h-40 bg-amber-50 flex items-center justify-center overflow-hidden">
                         <i class="fa-solid fa-book-open text-6xl text-amber-300"></i>
-                        ${course.isVip ? '<div class="absolute top-3 right-3 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow"><i class="fa-solid fa-lock"></i> Trả phí</div>' : ''}
+                        ${course.isVip ? '<div class="absolute top-3 right-3 bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow"><i class="fa-solid fa-gift"></i> Miễn phí</div>' : ''}
                     </div>
                     <div class="p-5 flex flex-col flex-1">
                         <h3 class="text-lg font-bold text-gray-800 mb-4 mt-2 leading-snug">${course.title}</h3>

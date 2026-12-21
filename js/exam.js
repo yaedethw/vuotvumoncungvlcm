@@ -526,11 +526,9 @@
             return false;
         }
         function isVipUnlocked(scope) {
-            if (isScopeOwned(scope)) return true;
-            // Cô đặt giá 0đ thì phần đó miễn phí, mở luôn không cần mua
-            if (scope && coursePricesLoaded && getCoursePrice(scope) === 0) return true;
-            if (!scope && coursePricesLoaded) return COURSE_PACKAGES.some(pkg => getCoursePrice(pkg.scope) === 0);
-            return false;
+            // VLCM miễn phí toàn bộ: mọi đề, khóa học, phòng luyện, ghép đề
+            // đều mở cho mọi học sinh, không cần VIP/nạp tiền.
+            return true;
         }
         function requirePurchaseScope(scope, action) {
             if (isVipUnlocked(scope)) { if (action) action(); return true; }
@@ -731,22 +729,9 @@
         }
 
         async function openShopModal(scope, action, examId, adminFocus) {
-            if (!currentUser || !currentSessionEmail) { showToast('Em đăng nhập trước rồi mua khóa học nhé.', 'error'); return; }
-            shopPendingScope = scope || null;
-            shopPendingAction = action || null;
-            shopPendingExamId = examId || null;
-            const desc = document.getElementById('shop-desc');
-            if (desc) desc.textContent = scope
-                ? 'Phần em đang vào thuộc gói "' + (COURSE_SCOPE_LABELS[scope] || scope) + '". Mua bằng số dư ví là vào học ngay.'
-                : 'Chọn gói em muốn học, mua bằng số dư ví VLCM. Chưa đủ tiền thì chuyển sang tab Nạp tiền nhé.';
-            if (typeof openMoneyHub === 'function') await openMoneyHub(adminFocus ? 'prices' : 'shop');
-            renderShopPackages();
-            updateShopBadge();
-            if (shopPendingScope) {
-                const card = document.getElementById('shop-package-' + shopPendingScope);
-                if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-            if (typeof isVlcmWalletAdmin === 'function' && isVlcmWalletAdmin()) loadShopPurchaseHistory();
+            // VLCM miễn phí toàn bộ: không còn cửa hàng, vào thẳng nội dung.
+            if (typeof action === 'function') { action(); return; }
+            if (examId && typeof openConfirmModal === 'function') openConfirmModal(examId);
         }
         function closeShopModal() {
             if (typeof closeMoneyHub === 'function') closeMoneyHub();

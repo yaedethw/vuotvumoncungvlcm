@@ -331,12 +331,11 @@
         }).join('');
         var exams = filteredExams();
         var cards = exams.map(function (meta) {
-            var sampleCount = meta.isVip ? 3 : 5;
+            var sampleCount = 5;
             return '<button type="button" class="vlp-exam-card" data-action="open-exam" data-exam="' + esc(meta.id) + '">' +
                 '<span class="vlp-exam-top">' +
                     '<span class="vlp-badge vlp-badge-' + esc(String(meta.type || '').toLowerCase()) + '">' + esc(meta.type || '') + '</span>' +
-                    (meta.isVip ? '<span class="vlp-badge vlp-badge-vip">VIP · xem ' + sampleCount + ' câu</span>'
-                                : '<span class="vlp-badge vlp-badge-free">Miễn phí · xem ' + sampleCount + ' câu</span>') +
+                    '<span class="vlp-badge vlp-badge-free">Miễn phí · xem ' + sampleCount + ' câu</span>' +
                 '</span>' +
                 '<span class="vlp-exam-title">' + esc(meta.title || meta.id) + '</span>' +
                 '<span class="vlp-exam-meta">' +
@@ -368,7 +367,7 @@
 
     function sampleQuestions(meta) {
         var questions = getQuestions(meta.id);
-        var limit = meta.isVip ? 3 : 5;
+        var limit = 5;
         var interactive = questions
             .map(function (q, index) { return { q: q, index: index }; })
             .filter(function (item) {
@@ -432,7 +431,7 @@
             meta.title || 'Đề mẫu',
             (meta.type || '') + ' · ' + (meta.questionsCount || getQuestions(meta.id).length) + ' câu' +
             (meta.time ? ' · ' + meta.time + ' phút' : '') +
-            (meta.isVip ? ' · Đề VIP: bạn đang xem thử ' + picked.length + ' câu đầu' : ' · Bạn đang xem thử ' + picked.length + ' câu')
+            (' · Bạn đang xem thử ' + picked.length + ' câu đầu, đăng nhập để làm trọn đề miễn phí')
         );
         body.innerHTML =
             '<button type="button" class="vlp-back" data-action="back-list">← Chọn đề khác</button>' +

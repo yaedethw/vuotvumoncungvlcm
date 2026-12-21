@@ -442,7 +442,7 @@
             'Vào lớp đúng giờ, chuẩn bị sẵn vở ghi và máy tính cầm tay trước buổi live.',
             'Khi học live: tắt mic, chỉ bật mic khi cô mời phát biểu; muốn hỏi bài hãy giơ tay hoặc nhắn tin trong phòng.',
             'Làm bài tập về nhà đầy đủ và nộp đúng hạn cô giao.',
-            'Không chia sẻ tài khoản, gói học đã mua và tài liệu của lớp cho người ngoài.',
+            'Không chia sẻ tài khoản và tài liệu của lớp cho người ngoài.',
             'Trong phòng luyện và Phòng Thực Chiến: làm bài trung thực, không chép bài, không dùng AI khi đang thi.',
             'Trao đổi trong cộng đồng VLCM lịch sự, không đăng nội dung không liên quan đến học tập.',
             'Có thắc mắc về bài học, các em nhắn trong mục Trao đổi hoặc hỏi trực tiếp trong buổi live.'
