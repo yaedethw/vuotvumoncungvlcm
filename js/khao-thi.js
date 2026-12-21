@@ -4,10 +4,12 @@
 // HSA / THPT, lịch đăng ký + giờ thi), học sinh đăng ký, đến giờ vào
 // thi bằng cơ chế thi hiện có, nộp bài ghi điểm vào bảng xếp hạng
 // toàn quốc của kỳ đó.
-// Dữ liệu Firebase: mockExams/<id> {thông tin kỳ, registrations,
-// results}; đăng ký quan tâm khi chưa có kỳ: mockExamInterest.
+// Dữ liệu Firebase: leaderboard/_mockExams/<id> {thông tin kỳ, registrations,
+// results}; đăng ký quan tâm khi chưa có kỳ: leaderboard/_mockExamInterest.
 // Rules hiện tại đang mở; database.rules.json đã bổ sung nhánh
-// mockExams/mockExamInterest cho đợt khóa bảo mật sau này.
+// leaderboard/_mockExams và leaderboard/_mockExamInterest cho đợt khóa
+// bảo mật sau này (đặt dưới leaderboard vì Rules live chỉ mở các nhánh
+// đã liệt kê, node gốc mới sẽ bị Permission denied).
 // Giới hạn: chấm điểm phía client như toàn bộ web tĩnh — học sinh
 // sửa localStorage/Firebase trực tiếp thì không chặn được nếu Rules
 // còn mở; kết quả chỉ ghi lần nộp đầu tiên để hạn chế cày lại.
@@ -114,7 +116,7 @@
     function loadExams() {
         if (state.loading) return Promise.resolve();
         state.loading = true;
-        return fbFetch('mockExams').then(function (data) {
+        return fbFetch('leaderboard/_mockExams').then(function (data) {
             state.exams = data || {};
             try { localStorage.setItem(LS_CACHE, JSON.stringify(state.exams)); } catch (e) {}
         }).catch(function () {
@@ -363,7 +365,7 @@
     window.vlcmKhaoThiSelect = function (id) { state.selectedId = id; renderKhaoThi(); };
     window.vlcmKhaoThiInterest = function () {
         var u = user() || {};
-        fbFetch('mockExamInterest/' + encodeURIComponent(myKey()), {
+        fbFetch('leaderboard/_mockExamInterest/' + encodeURIComponent(myKey()), {
             method: 'PUT', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name: u.name || '', email: email(), at: Date.now() })
         }).then(function () { toast('🔔 Đã đăng ký! Mở đại hội thi thử, VLCM sẽ thông báo cho bạn.'); })
@@ -378,7 +380,7 @@
             school: val('kt-reg-school'), className: val('kt-reg-class'),
             province: val('kt-reg-province'), email: email(), at: Date.now()
         };
-        fbFetch('mockExams/' + ex.id + '/registrations/' + encodeURIComponent(myKey()), {
+        fbFetch('leaderboard/_mockExams/' + ex.id + '/registrations/' + encodeURIComponent(myKey()), {
             method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reg)
         }).then(function () {
             if (!state.exams[ex.id].registrations) state.exams[ex.id].registrations = {};
@@ -427,7 +429,7 @@
             email: email(), score: payload.score, correct: payload.correct,
             total: payload.total, timeSec: payload.timeSec, at: Date.now()
         };
-        var path = 'mockExams/' + mock.mockExamId + '/results/' + encodeURIComponent(myKey());
+        var path = 'leaderboard/_mockExams/' + mock.mockExamId + '/results/' + encodeURIComponent(myKey());
         fbFetch(path).then(function (existing) {
             if (existing) return null; // chỉ tính lần nộp đầu tiên
             return fbFetch(path, {
@@ -480,7 +482,7 @@
         var id = state.editingId || ('ky-' + Date.now().toString(36));
         if (!state.editingId) data.createdAt = Date.now();
         // PATCH để không xóa registrations/results đã có khi sửa kỳ
-        fbFetch('mockExams/' + id, {
+        fbFetch('leaderboard/_mockExams/' + id, {
             method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
         }).then(function () {
             state.exams[id] = Object.assign({}, state.exams[id] || {}, data);
@@ -495,7 +497,7 @@
         if (!isTeacher() || !state.editingId) return;
         if (!confirm('Xóa kỳ khảo thí này cùng danh sách đăng ký và bảng xếp hạng?')) return;
         var id = state.editingId;
-        fbFetch('mockExams/' + id, { method: 'DELETE' }).then(function () {
+        fbFetch('leaderboard/_mockExams/' + id, { method: 'DELETE' }).then(function () {
             delete state.exams[id];
             state.editingId = null; state.formOpen = false; state.selectedId = null;
             toast('Đã xóa kỳ khảo thí.');

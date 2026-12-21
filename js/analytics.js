@@ -1,16 +1,17 @@
 // ============================================================
 // THỐNG KÊ TRUY CẬP + AI ĐANG ONLINE (chỉ giáo viên xem)
-// - Lượt truy cập: analytics/<YYYY-MM-DD giờ VN>/{total, pages/<trang>,
+// - Lượt truy cập: leaderboard/_analytics/<YYYY-MM-DD giờ VN>/{total, pages/<trang>,
 //   visitors/<phiên> {name, page, firstSeen}} — đếm 1 lần/phiên/trang
 //   (sessionStorage), tăng bộ đếm bằng server increment của Firebase.
 //   Khách chưa đăng nhập ghi "Khách", học sinh ghi tên tài khoản.
 //   Không ghi IP/thông tin nhạy cảm.
-// - Đang online: analyticsOnline/<khóa phiên> {name, page, pageLabel,
+// - Đang online: leaderboard/_analyticsOnline/<khóa phiên> {name, page, pageLabel,
 //   since, lastSeen}, heartbeat 40s, tạm dừng khi tab ẩn, bản ghi quá
 //   2 phút không heartbeat coi như đã rời (dashboard lọc + dọn).
 // - Dashboard "📈 Thống kê truy cập" chỉ hiện với giáo viên/admin.
 // Rules live đang mở nên chạy ngay; database.rules.json đã bổ sung
-// nhánh analytics/analyticsOnline cho đợt khóa bảo mật (ghi: mọi
+// nhánh leaderboard/_analytics và leaderboard/_analyticsOnline cho đợt khóa
+// bảo mật (đặt dưới leaderboard vì Rules live chỉ mở nhánh đã liệt kê; ghi: mọi
 // người để khách đếm được; đọc: chỉ giáo viên).
 // Giới hạn: số liệu phía client — ai sửa Firebase trực tiếp khi
 // Rules còn mở thì số có thể lệch; đồng hồ máy khách quyết định
@@ -124,15 +125,15 @@
         var date = vnDateKey();
         if (!counted) {
             try { sessionStorage.setItem(flag, '1'); } catch (e) {}
-            increment('analytics/' + date + '/total');
-            increment('analytics/' + date + '/pages/' + pageKey);
+            increment('leaderboard/_analytics/' + date + '/total');
+            increment('leaderboard/_analytics/' + date + '/pages/' + pageKey);
         }
         // Bản ghi người ghé hôm nay (để giáo viên thấy ai đã vào);
         // đăng nhập sau khi vào với tư cách khách thì cập nhật tên.
         var name = displayName();
         if (name !== lastVisitorName) {
             lastVisitorName = name;
-            fbPut('analytics/' + date + '/visitors/' + sessionKey(), {
+            fbPut('leaderboard/_analytics/' + date + '/visitors/' + sessionKey(), {
                 name: name, page: pageKey, firstSeen: sessionSince()
             });
         }
@@ -142,7 +143,7 @@
     function heartbeat() {
         if (document.hidden) return; // tab ẩn: tạm dừng, tiết kiệm băng thông
         var key = currentPageKey();
-        fbPut('analyticsOnline/' + sessionKey(), {
+        fbPut('leaderboard/_analyticsOnline/' + sessionKey(), {
             name: displayName(), page: key,
             pageLabel: PAGE_LABELS[key] || key,
             since: sessionSince(), lastSeen: Date.now()
@@ -150,7 +151,7 @@
         trackVisit(key); // bắt kịp đăng nhập/đổi view
         refreshTeacherNav();
     }
-    function leavePresence() { fbDelete('analyticsOnline/' + sessionKey(), true); }
+    function leavePresence() { fbDelete('leaderboard/_analyticsOnline/' + sessionKey(), true); }
 
     // ---------- Dashboard giáo viên ----------
     function refreshTeacherNav() {
@@ -212,9 +213,9 @@
         var now = Date.now();
         var days = [];
         for (var i = 6; i >= 0; i--) days.push(vnDateKey(now - i * 86400 * 1000));
-        var pAnalytics = fetchCached(DB + '/analytics.json?orderBy=%22%24key%22&startAt=%22' + days[0] + '%22')
+        var pAnalytics = fetchCached(DB + '/leaderboard/_analytics.json?orderBy=%22%24key%22&startAt=%22' + days[0] + '%22')
             .catch(function () { return null; });
-        var pOnline = fetchCached(DB + '/analyticsOnline.json').catch(function () { return null; });
+        var pOnline = fetchCached(DB + '/leaderboard/_analyticsOnline.json').catch(function () { return null; });
         var pUsers = fetchCached(DB + '/users.json').catch(function () { return null; });
 
         Promise.all([pAnalytics, pOnline, pUsers]).then(function (res) {
@@ -227,7 +228,7 @@
                 if (o.lastSeen && now - o.lastSeen <= ONLINE_TTL_MS) onlineRows.push(o);
                 else stale.push(k);
             });
-            stale.slice(0, 50).forEach(function (k) { fbDelete('analyticsOnline/' + k); });
+            stale.slice(0, 50).forEach(function (k) { fbDelete('leaderboard/_analyticsOnline/' + k); });
             onlineRows.sort(function (a, b) { return (a.since || 0) - (b.since || 0); });
 
             // --- Lượt truy cập 7 ngày ---

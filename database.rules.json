@@ -138,29 +138,55 @@
                 ".validate": "newData.hasChildren(['examId', 'questionId', 'reason', 'createdAt'])"
             }
         },
-        "mockExams": {
-            ".read": "auth != null",
-            "$id": {
-                ".write": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'",
-                "registrations": { "$key": { ".write": "auth != null && $key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth != null && auth.token.email === 'trhuyvan270809@gmail.com'" } },
-                "results": { "$key": { ".write": "auth != null && $key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth != null && auth.token.email === 'trhuyvan270809@gmail.com'" } }
+        "leaderboard": {
+            "_mockExams": {
+                ".read": "auth != null",
+                "$id": {
+                    ".write": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'",
+                    "registrations": {
+                        "$key": {
+                            ".write": "auth != null && $key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth != null && auth.token.email === 'trhuyvan270809@gmail.com'"
+                        }
+                    },
+                    "results": {
+                        "$key": {
+                            ".write": "auth != null && $key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth != null && auth.token.email === 'trhuyvan270809@gmail.com'"
+                        }
+                    }
+                }
+            },
+            "_analytics": {
+                ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'",
+                "$date": {
+                    "total": {
+                        ".write": true,
+                        ".validate": "newData.isNumber()"
+                    },
+                    "pages": {
+                        "$page": {
+                            ".write": true,
+                            ".validate": "newData.isNumber()"
+                        }
+                    },
+                    "visitors": {
+                        "$session": {
+                            ".write": true
+                        }
+                    }
+                }
+            },
+            "_analyticsOnline": {
+                ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'",
+                "$session": {
+                    ".write": true
+                }
+            },
+            "_mockExamInterest": {
+                ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'",
+                "$key": {
+                    ".write": "auth != null && $key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth != null && auth.token.email === 'trhuyvan270809@gmail.com'"
+                }
             }
-        },
-        "analytics": {
-            ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'",
-            "$date": {
-                "total": { ".write": true, ".validate": "newData.isNumber()" },
-                "pages": { "$page": { ".write": true, ".validate": "newData.isNumber()" } },
-                "visitors": { "$session": { ".write": true } }
-            }
-        },
-        "analyticsOnline": {
-            ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'",
-            "$session": { ".write": true }
-        },
-        "mockExamInterest": {
-            ".read": "auth != null && auth.token.email === 'trhuyvan270809@gmail.com'",
-            "$key": { ".write": "auth != null && $key === auth.token.email.replace('.', '_').replace('#', '_').replace('$', '_').replace('[', '_').replace(']', '_') || auth != null && auth.token.email === 'trhuyvan270809@gmail.com'" }
         }
     }
 }
