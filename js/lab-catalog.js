@@ -2604,12 +2604,32 @@
                 ctx.restore();
             });
             if (!vlabSelected) return;
+            var age = Math.min(1, (performance.now() - (vlabSelected.at || 0)) / 420);
+            var ease = 1 - Math.pow(1 - age, 3);
+            var pop = age < 1 ? (0.55 + 0.45 * ease + Math.sin(age * Math.PI) * 0.08) : 1;
             var h = null;
             vlabHotspots.forEach(function (x) { if (x.text === vlabSelected.text) h = x; });
             if (!h) return;
             /* hộp thông tin nổi: tên + tác dụng, chữ to dễ đọc */
             var role = hotspotRole(h.text);
+            /* vòng sóng bùng ra từ chấm vừa ấn + quầng sáng quanh bộ phận */
             ctx.save();
+            for (var ring = 0; ring < 3; ring++) {
+                var rp = Math.max(0, Math.min(1, age * 1.5 - ring * 0.22));
+                if (rp <= 0 || rp >= 1) continue;
+                ctx.strokeStyle = 'rgba(249,115,22,' + (0.85 * (1 - rp)) + ')';
+                ctx.lineWidth = 3.5 - ring;
+                ctx.beginPath(); ctx.arc(h.x, h.y, 10 + rp * 46, 0, 7); ctx.stroke();
+            }
+            var glow = ctx.createRadialGradient(h.x, h.y, 2, h.x, h.y, 52);
+            glow.addColorStop(0, 'rgba(251,191,36,' + (0.45 * ease) + ')');
+            glow.addColorStop(1, 'rgba(251,191,36,0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath(); ctx.arc(h.x, h.y, 52, 0, 7); ctx.fill();
+            ctx.restore();
+            ctx.save();
+            ctx.globalAlpha = ease;
+            ctx.translate(h.x, h.y); ctx.scale(pop, pop); ctx.translate(-h.x, -h.y);
             ctx.font = '14px system-ui';
             var maxW = 292, words = role.split(' '), lines = [], cur = '';
             words.forEach(function (wd) {
@@ -2887,7 +2907,7 @@
         }
         canvas.addEventListener('click', function (e) {
             var h = nearestHotspot(canvasPos(e));
-            vlabSelected = (h && !(vlabSelected && vlabSelected.text === h.text)) ? { text: h.text } : null;
+            vlabSelected = (h && !(vlabSelected && vlabSelected.text === h.text)) ? { text: h.text, at: performance.now() } : null;
         });
         canvas.addEventListener('mousemove', function (e) {
             canvas.style.cursor = nearestHotspot(canvasPos(e)) ? 'pointer' : '';
