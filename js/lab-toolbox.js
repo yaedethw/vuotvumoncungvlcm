@@ -255,8 +255,8 @@
                 return '<button class="vlab-tab" data-tab="' + tb[0] + '">' + tb[1] + '</button>';
             }).join('') + '</div>' +
             '<p id="vlab-empty" class="vlab-empty" style="display:none">Không tìm thấy thí nghiệm phù hợp, thử từ khóa khác nhé.</p>' +
-            '<div class="vlab-catalog" id="vlab-catalog"></div>' +
-            '<div class="vlab-body" id="vlab-body"></div></div>';
+            '<div class="vlab-main"><aside class="vlab-catalog" id="vlab-catalog"></aside>' +
+            '<div class="vlab-body" id="vlab-body"></div></div></div>';
         ov.addEventListener('click', function (e) { if (e.target === ov) window.closeLabToolbox(); });
         document.body.appendChild(ov);
         ov.querySelectorAll('.vlab-tab').forEach(function (b) {
@@ -275,6 +275,7 @@
                 b.style.display = show ? '' : 'none';
                 if (show && !first) first = b;
             });
+            if (q) ov.querySelectorAll('.vlab-catalog details').forEach(function (d) { d.open = true; });
             var catFound = false;
             ov.querySelectorAll('.vlab-cat-item').forEach(function (b) {
                 var show = !q || (b.dataset.name || '').indexOf(q) >= 0;

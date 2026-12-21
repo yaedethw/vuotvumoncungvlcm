@@ -86,26 +86,39 @@
         if (!container) return;
         container.innerHTML = '';
         ['Hóa học', 'Vật lí'].forEach(function (subject) {
-            var list = window.VLCM_LAB_CATALOG.filter(function (it) { return it.subject === subject; })
-                .slice().sort(function (a, b) { return Number(a.grade) - Number(b.grade); });
+            var list = window.VLCM_LAB_CATALOG.filter(function (it) { return it.subject === subject; });
             if (!list.length) return;
-            var h = document.createElement('h3');
-            h.className = 'vlab-cat-heading';
-            h.textContent = (subject === 'Hóa học' ? '🧪 ' : '⚛️ ') + 'Thí nghiệm ' + subject + ' (' + list.length + ')';
-            container.appendChild(h);
-            var grid = document.createElement('div');
-            grid.className = 'vlab-cat-grid';
-            list.forEach(function (it) {
-                var b = document.createElement('button');
-                b.type = 'button';
-                b.className = 'vlab-cat-item';
-                b.dataset.name = it.name.toLowerCase() + ' ' + noAccent(it.name) + ' lop ' + it.grade + ' ' + noAccent(subject);
-                b.innerHTML = '<span class="vlab-cat-name"></span><span class="vlab-cat-grade">Lớp ' + it.grade + '</span>';
-                b.querySelector('.vlab-cat-name').textContent = it.name;
-                b.addEventListener('click', function () { if (onOpen) onOpen(it); });
-                grid.appendChild(b);
+            var subj = document.createElement('details');
+            subj.className = 'vlab-menu-subject';
+            subj.open = subject === 'Hóa học';
+            var sum = document.createElement('summary');
+            sum.textContent = (subject === 'Hóa học' ? '🧪 ' : '⚛️ ') + subject + ' (' + list.length + ')';
+            subj.appendChild(sum);
+            ['10', '11', '12'].forEach(function (grade) {
+                var items = list.filter(function (it) { return it.grade === grade; });
+                if (!items.length) return;
+                var g = document.createElement('details');
+                g.className = 'vlab-menu-grade';
+                g.open = grade === '10';
+                var gs = document.createElement('summary');
+                gs.textContent = 'Lớp ' + grade + ' (' + items.length + ')';
+                g.appendChild(gs);
+                items.forEach(function (it) {
+                    var b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'vlab-cat-item';
+                    b.dataset.name = it.name.toLowerCase() + ' ' + noAccent(it.name) + ' lop ' + it.grade + ' ' + noAccent(subject);
+                    b.textContent = it.name;
+                    b.addEventListener('click', function () {
+                        container.querySelectorAll('.vlab-cat-item.active').forEach(function (x) { x.classList.remove('active'); });
+                        b.classList.add('active');
+                        if (onOpen) onOpen(it);
+                    });
+                    g.appendChild(b);
+                });
+                subj.appendChild(g);
             });
-            container.appendChild(grid);
+            container.appendChild(subj);
         });
     };
 
