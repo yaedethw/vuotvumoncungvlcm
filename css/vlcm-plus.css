@@ -448,5 +448,40 @@ body.rt-battle-active .vlcm-tools-menu { display: none !important; }
 #vlcm-noel-santa{position:fixed;right:12px;bottom:12px;z-index:94;font-size:46px;pointer-events:none;animation:vlcmSantaBob 2.4s ease-in-out infinite}
 @keyframes vlcmSantaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(max-width:760px){#vlcm-noel-tree{font-size:38px}#vlcm-noel-santa{font-size:34px}}
+/* Vào thi thì bỏ hết Noel cho học sinh tập trung: đang làm bài mọi loại
+   (body.exam-in-progress do setExamMode() bật ở startActualExam — gồm
+   TSA đơn/ghép, HSA chờ+thi, THPT, bài tập về nhà toàn màn hình),
+   khởi động TSA, thi trực tiếp, màn thi đang hiện, sảnh/xác nhận/load
+   ghép đề (#modal-confirm), chuyển môn ghép THPT, intro logo bắt đầu
+   thi. Nộp bài/thoát thi gỡ các trạng thái trên nên Noel hiện lại ở
+   màn kết quả (kết quả ghép đề nền trắng z-140 vẫn phủ kín Noel). */
+body.exam-in-progress #vlcm-noel-snow,
+body.exam-in-progress #vlcm-noel-lights,
+body.exam-in-progress #vlcm-noel-tree,
+body.exam-in-progress #vlcm-noel-santa,
+body.tsa-warmup-open #vlcm-noel-snow,
+body.tsa-warmup-open #vlcm-noel-lights,
+body.tsa-warmup-open #vlcm-noel-tree,
+body.tsa-warmup-open #vlcm-noel-santa,
+body.rt-battle-active #vlcm-noel-snow,
+body.rt-battle-active #vlcm-noel-lights,
+body.rt-battle-active #vlcm-noel-tree,
+body.rt-battle-active #vlcm-noel-santa,
+body:has(#view-active-exam:not(.hidden)) #vlcm-noel-snow,
+body:has(#view-active-exam:not(.hidden)) #vlcm-noel-lights,
+body:has(#view-active-exam:not(.hidden)) #vlcm-noel-tree,
+body:has(#view-active-exam:not(.hidden)) #vlcm-noel-santa,
+body:has(#modal-confirm:not(.hidden)) #vlcm-noel-snow,
+body:has(#modal-confirm:not(.hidden)) #vlcm-noel-lights,
+body:has(#modal-confirm:not(.hidden)) #vlcm-noel-tree,
+body:has(#modal-confirm:not(.hidden)) #vlcm-noel-santa,
+body:has(#modal-combo-transition:not(.hidden)) #vlcm-noel-snow,
+body:has(#modal-combo-transition:not(.hidden)) #vlcm-noel-lights,
+body:has(#modal-combo-transition:not(.hidden)) #vlcm-noel-tree,
+body:has(#modal-combo-transition:not(.hidden)) #vlcm-noel-santa,
+body:has(#logo-bounce-overlay.active) #vlcm-noel-snow,
+body:has(#logo-bounce-overlay.active) #vlcm-noel-lights,
+body:has(#logo-bounce-overlay.active) #vlcm-noel-tree,
+body:has(#logo-bounce-overlay.active) #vlcm-noel-santa { display: none !important; }
 
 .vlcm-tools-icon-lab{background:linear-gradient(135deg,#059669,#0ea5e9);color:#fff}
