@@ -4123,3 +4123,19 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
   .tsa-warm-enter-top { margin-left: auto; padding: 11px 18px; font-size: 15.5px; }
   .tsa-warm-footer-right { display: none; }
 }
+
+/* === Ghép đề TSA: nền trắng tinh như phòng thi riêng ===
+   Sảnh thi / bảng xác nhận + thanh load / khởi động nằm trong
+   #modal-confirm; class .tsa-combo-white do showConfirmCard() gắn khi
+   không phải thẻ xác nhận đề lẻ. Nền đục hoàn toàn (trước đây lớp nền
+   hồng chấm bi opacity .9 nên vẫn thấy mờ sidebar/trang chủ), z-index
+   140 phủ trên toolbox (100), Noel tuyết/đèn/cây/Santa (94-96),
+   lab/graph (120). Thẻ sảnh/xác nhận tự cuộn (max-height 92vh). */
+#modal-confirm.tsa-combo-white { z-index: 140; background: #ffffff; overflow-y: auto; }
+#modal-confirm.tsa-combo-white > div:first-child { background: #ffffff !important; background-image: none !important; opacity: 1 !important; }
+#modal-confirm.tsa-combo-white #tsa-lobby-card,
+#modal-confirm.tsa-combo-white #tsa-confirm-card { margin-top: auto; margin-bottom: auto; }
+/* Màn khởi động toàn màn hình: trắng tinh, trên Noel/toolbox. */
+#tsa-warmup-card { z-index: 141; background: #ffffff; }
+/* Kết quả ghép đề TSA: trắng tinh, phủ Noel/toolbox. */
+#view-exam-result.tsa-combo-result-white { z-index: 140; background: #ffffff; }

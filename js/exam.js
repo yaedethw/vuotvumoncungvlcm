@@ -56,6 +56,11 @@
             if (lobby) lobby.classList.toggle('hidden', which !== 'lobby');
             if (warm) warm.classList.toggle('hidden', which !== 'warmup');
             if (confirmCard) confirmCard.classList.toggle('hidden', which !== 'confirm');
+            // Luồng ghép đề TSA (sảnh/xác nhận/loading/khởi động): phủ nền
+            // trắng tinh đục hoàn toàn, không thấy web phía sau. Thẻ xác
+            // nhận đề lẻ ('old') giữ nguyên nền hồng chấm bi mờ như cũ.
+            const modalConfirm = document.getElementById('modal-confirm');
+            if (modalConfirm) modalConfirm.classList.toggle('tsa-combo-white', which !== 'old');
             // Ô tắt toàn màn hình (giáo viên) đi theo thẻ đang hiện
             const wrap = document.getElementById('exam-fullscreen-recording-wrap');
             const slot = document.getElementById('tsa-lobby-recording-slot');
@@ -2828,7 +2833,7 @@ function openSubmitModal() {
 
                 if (currentExamType === 'HSA') {
                     // Kết quả HSA: nền xanh lá (khác hẳn TSA đỏ và THPT xanh dương)
-                    document.getElementById('view-exam-result').classList.remove('result-theme-tsa', 'result-theme-thpt');
+                    document.getElementById('view-exam-result').classList.remove('result-theme-tsa', 'result-theme-thpt', 'tsa-combo-result-white');
                     document.getElementById('view-exam-result').classList.add('result-theme-hsa');
                     document.getElementById('result-paper').classList.remove('border-blue-200');
                     document.getElementById('result-paper').classList.add('border-hsa-green');
@@ -2897,6 +2902,8 @@ function openSubmitModal() {
                     const resultTextClass = isThptResult ? 'text-vlcm-blue' : 'text-vlcm-red';
                     document.getElementById('view-exam-result').classList.remove('result-theme-tsa', 'result-theme-thpt', 'result-theme-hsa');
                     document.getElementById('view-exam-result').classList.add(isThptResult ? 'result-theme-thpt' : 'result-theme-tsa');
+                    // Kết quả ghép đề TSA: nền trắng tinh như sảnh thi.
+                    document.getElementById('view-exam-result').classList.toggle('tsa-combo-result-white', !!window.__tsaComboResult);
                     document.getElementById('result-paper').classList.add('border-blue-200');
                     document.getElementById('result-paper').classList.remove('border-hsa-green');
                     const resultScoreBox = document.getElementById('result-score-box');
