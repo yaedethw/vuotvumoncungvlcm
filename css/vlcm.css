@@ -3130,7 +3130,7 @@ body.theme-light .history-progress { background: #e2e8f0; }
 @keyframes rt-flame-flicker { from { transform: scaleY(.82) skewX(-3deg); } to { transform: scaleY(1.18) skewX(3deg); } }
 :is(#view-realtime-exam, #rt-exam-content) .rt-smoke-puff { animation: rt-smoke-rise 2.6s ease-in-out infinite; }
 :is(#view-realtime-exam, #rt-exam-content) .rt-smoke-puff.s2 { animation-delay: .8s; } :is(#view-realtime-exam, #rt-exam-content) .rt-smoke-puff.s3 { animation-delay: 1.5s; }
-@keyframes rt-smoke-rise { 0%,100% { transform: translateY(0); opacity: .8; } 50% { transform: translateY(-14px); opacity: .45; } }
+@keyframes rt-smoke-rise { 0%,100% { transform: translateY(0); opacity: .8; } 50% { transform: translateY(-14px); opacity: .8; } }
 :is(#view-realtime-exam, #rt-exam-content) .rt-castle.hit { animation: rt-castle-hit .6s ease; }
 @keyframes rt-castle-hit { 0%,100% { filter: none; } 25% { filter: brightness(1.9) sepia(.7) hue-rotate(-25deg); } 55% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 :is(#view-realtime-exam, #rt-exam-content) .rt-castle-warn, :is(#view-realtime-exam, #rt-exam-content) .rt-castle-dead { position: absolute; top: 30%; left: 50%; transform: translateX(-50%) rotate(-4deg); font-weight: 900; font-size: 15px; white-space: nowrap; padding: 4px 12px; border-radius: 999px; z-index: 4; }
@@ -4147,22 +4147,22 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
 }
 .vlcm-cover-shine {
   position: absolute; inset: -20% -60%;
-  background: linear-gradient(115deg, transparent 42%, rgba(255,215,130,.30) 48%, rgba(255,255,255,.60) 50%, rgba(255,215,130,.30) 52%, transparent 58%);
+  background: linear-gradient(115deg, transparent 42%, rgba(255,215,130,.55) 46%, rgba(255,255,255,.85) 50%, rgba(255,215,130,.55) 54%, transparent 58%);
   transform: translateX(-70%);
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
 }
 @keyframes vlcmCoverShine {
-  0%, 62% { transform: translateX(-70%); opacity: 0; }
-  72% { opacity: 1; }
-  88%, 100% { transform: translateX(70%); opacity: 0; }
+  0% { transform: translateX(-70%); opacity: 0; }
+  25% { opacity: 1; }
+  55%, 100% { transform: translateX(70%); opacity: 0; }
 }
 .vlcm-cover-sparkles {
   position: absolute; inset: -12px;
   background-image:
-    radial-gradient(rgba(255,236,170,.95) 1.6px, transparent 2.2px),
-    radial-gradient(rgba(255,255,255,.9) 1.2px, transparent 1.8px),
+    radial-gradient(rgba(255,236,170,1) 2.4px, transparent 3.2px),
+    radial-gradient(rgba(255,255,255,1) 1.8px, transparent 2.6px),
     radial-gradient(rgba(255,205,90,.85) 1px, transparent 1.6px);
   background-size: 90px 70px, 60px 55px, 130px 95px;
   background-position: 0 0, 25px 18px, 55px 40px;
@@ -4177,15 +4177,15 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
 }
 /* Thẻ trong màn hình: nền chảy chậm + ánh kim quét thưa + lấp lánh. */
 .vlcm-exam-card.vlcm-cover-inview .vlcm-cover {
-  animation: vlcmCoverFlow 14s ease-in-out infinite alternate;
+  animation: vlcmCoverFlow 6s ease-in-out infinite alternate;
   animation-delay: var(--vlcm-cover-delay, 0s);
 }
 .vlcm-exam-card.vlcm-cover-inview .vlcm-cover-shine {
-  animation: vlcmCoverShine 11s ease-in-out infinite;
+  animation: vlcmCoverShine 4s ease-in-out infinite;
   animation-delay: var(--vlcm-cover-delay, 0s);
 }
 .vlcm-exam-card.vlcm-cover-inview .vlcm-cover-sparkles {
-  animation: vlcmCoverSparkle 6s ease-in-out infinite alternate;
+  animation: vlcmCoverSparkle 2.4s ease-in-out infinite alternate;
   animation-delay: var(--vlcm-cover-delay, 0s);
 }
 /* Hover/chạm/focus: sáng và nhanh hơn. */
