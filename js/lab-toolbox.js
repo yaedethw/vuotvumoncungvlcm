@@ -275,7 +275,8 @@
             if (q) ov.querySelectorAll('.vlab-catalog details').forEach(function (d) { d.open = true; });
             var catFound = false;
             ov.querySelectorAll('.vlab-cat-item').forEach(function (b) {
-                var show = !q || (b.dataset.name || '').indexOf(q) >= 0;
+                var hay = b.dataset.name || '';
+                var show = !q || q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
                 b.style.display = show ? '' : 'none';
                 if (show) catFound = true;
             });
