@@ -129,7 +129,11 @@
     /* ===== Vẽ cảnh thí nghiệm: thư viện thành phần + cảnh riêng từng bài =====
        Mỗi thí nghiệm vẽ đúng bộ dụng cụ của nó, nhãn từng bộ phận kèm đường chỉ,
        hiện tượng chạy trong bộ dụng cụ và đổi theo ratio thanh trượt. */
+    var vlabHotspots = [];      /* điểm nóng của khung hình mới nhất */
+    var vlabSelected = null;    /* {text} bộ phận đang được bấm chọn */
     function draw(ctx, W, H, kind, t, ratio, itemId) {
+        vlabHotspots = [];
+        var placedLabels = [];
         var TABLE = H - 40;
         ratio = Math.max(0, Math.min(1, ratio));
         var R = ratio;
@@ -157,20 +161,32 @@
         }
         /* nhãn + đường chỉ */
         function label(text, x, y, tx, ty, align) {
+            /* đăng ký điểm nóng tại đầu đường chỉ để học sinh bấm xem tên + tác dụng */
+            vlabHotspots.push({ text: String(text), x: tx, y: ty });
             ctx.save();
-            ctx.font = 'bold 11px system-ui';
-            var w = ctx.measureText(text).width + 12;
+            ctx.font = 'bold 15px system-ui';
+            var w = ctx.measureText(text).width + 16;
             var lx = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
-            ctx.strokeStyle = 'rgba(30,64,175,.55)'; ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(lx + w / 2, y + 8); ctx.stroke();
-            ctx.fillStyle = '#1d4ed8'; ctx.beginPath(); ctx.arc(tx, ty, 2.4, 0, 7); ctx.fill();
-            ctx.fillStyle = 'rgba(255,255,255,.94)';
-            ctx.strokeStyle = 'rgba(147,197,253,.9)';
+            lx = Math.max(4, Math.min(lx, W - w - 4));
+            var ly = Math.max(38, Math.min(y, H - 34));
+            /* tránh nhãn chồng nhau: dịch xuống từng nấc 27px nếu đè nhãn trước */
+            for (var guard = 0; guard < 6; guard++) {
+                var clash = placedLabels.some(function (r) {
+                    return lx < r.x + r.w && lx + w > r.x && ly < r.y + 25 && ly + 25 > r.y;
+                });
+                if (!clash) break;
+                ly += 27; if (ly > H - 34) ly = 38;
+            }
+            placedLabels.push({ x: lx, y: ly, w: w });
+            ctx.strokeStyle = 'rgba(30,64,175,.55)'; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(lx + w / 2, ly + 12); ctx.stroke();
+            ctx.fillStyle = 'rgba(255,255,255,.96)';
+            ctx.strokeStyle = 'rgba(59,130,246,.95)'; ctx.lineWidth = 1.6;
             ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(lx, y - 2, w, 18, 8); else ctx.rect(lx, y - 2, w, 18);
+            if (ctx.roundRect) ctx.roundRect(lx, ly, w, 25, 10); else ctx.rect(lx, ly, w, 25);
             ctx.fill(); ctx.stroke();
             ctx.fillStyle = '#1e3a8a'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-            ctx.fillText(text, lx + 6, y + 7);
+            ctx.fillText(text, lx + 8, ly + 13);
             ctx.restore();
         }
         function txt(s, x, y, size, color, align, bold) {
@@ -895,13 +911,13 @@
         }
         function caption(s) {
             ctx.save();
-            ctx.font = 'bold 12.5px system-ui';
+            ctx.font = 'bold 16px system-ui';
             var w = ctx.measureText(s).width + 24;
             ctx.fillStyle = 'rgba(30,58,138,.88)';
             ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(W / 2 - w / 2, 8, w, 26, 13); else ctx.rect(W / 2 - w / 2, 8, w, 26);
+            if (ctx.roundRect) ctx.roundRect(W / 2 - w / 2, 6, w, 30, 15); else ctx.rect(W / 2 - w / 2, 6, w, 30);
             ctx.fill();
-            txt(s, W / 2, 21, 12.5, '#fff');
+            txt(s, W / 2, 21, 16, '#fff');
             ctx.restore();
         }
         /* ---------- cảnh Hóa học ---------- */
@@ -2552,7 +2568,8 @@
             'li12-quang-pho': function () { scenePrism({ caption: 'Quang phổ vạch: mỗi nguyên tố cho vạch sáng riêng', spectrum: true, lines: true, lampLabel: 'Đèn hơi nguyên tố', screenLabel: 'Màn quang phổ vạch' }); }
         };
         var scene = SCENES[itemId];
-        if (scene) { scene(); return; }
+        if (scene) scene();
+        else {
         /* dự phòng theo kind (thí nghiệm thêm sau này) */
         if (kind === 'circuit') sceneCircuitBasic({ caption: 'Mạch điện thí nghiệm', bulb: true });
         else if (kind === 'lens') sceneLens();
@@ -2566,6 +2583,81 @@
         else if (kind === 'crystal') sceneSilverMirror();
         else if (kind === 'flame') sceneBeakerReaction({ caption: 'Đun nóng chất trong cốc', cTop: 'rgba(254,215,170,.92)', cBot: 'rgba(249,115,22,.85)', bubbles: Math.round(6 + R * 18), steam: true, mainLabel: 'Cốc đun trên đèn cồn' });
         else sceneBeakerReaction({ caption: 'Phản ứng trong cốc thủy tinh', cTop: 'rgba(186,230,253,.92)', cBot: 'rgba(56,189,248,.85)', bubbles: Math.round(4 + R * 14), dropperColor: 'rgba(56,189,248,.9)', mainLabel: 'Cốc chứa dung dịch', stir: true });
+        }
+        drawHotspots();
+        function hotspotRole(text) {
+            var low = String(text).toLowerCase();
+            var extra = [
+                ['nước vào', 'Nước lạnh đi vào đầu dưới áo ống sinh hàn để làm lạnh hơi.'],
+                ['nước ra', 'Nước đã nóng lên chảy ra ở đầu trên; vào dưới ra trên giúp áo nước luôn đầy.'],
+                ['sinh hàn', 'Làm lạnh hơi bằng nước chảy trong áo ống, hơi ngưng tụ thành giọt lỏng.'],
+                ['bình cầu', 'Chứa hỗn hợp cần đun/chưng cất; đáy tròn chịu nhiệt đều.'],
+                ['bình hứng', 'Hứng chất lỏng tinh khiết ngưng tụ chảy xuống.'],
+                ['khí', 'Khí sinh ra / khí cần thu và nhận biết trong thí nghiệm.'],
+                ['kết tủa', 'Chất rắn không tan tạo thành, dấu hiệu nhận biết phản ứng.'],
+                ['ngọn lửa', 'Cung cấp nhiệt cho phản ứng; chỉnh lửa vừa, không đun quá mạnh.'],
+                ['lớp', 'Lớp chất mới tạo thành bám trên bề mặt, hiện tượng cần quan sát.'],
+                ['màu', 'Màu sắc thay đổi là dấu hiệu nhận biết chất/phản ứng.'],
+                ['tia', 'Tia sáng/tia bức xạ dùng để quan sát hiện tượng trong thí nghiệm.'],
+                ['màn', 'Màn hứng ảnh/vân để quan sát kết quả.'],
+                ['nguồn', 'Cung cấp năng lượng/ánh sáng/dòng điện cho thí nghiệm.'],
+                ['cực', 'Điện cực nơi xảy ra quá trình oxi hóa hoặc khử.'],
+                ['dây', 'Dẫn điện / treo vật / truyền dao động trong bố trí thí nghiệm.'],
+                ['thước', 'Đo độ dài/quãng đường/độ dãn để lấy số liệu.'],
+                ['đồng hồ', 'Đo thời gian hoặc đại lượng điện của thí nghiệm.'],
+                ['nhiệt kế', 'Đo nhiệt độ để theo dõi quá trình đun/làm lạnh.']
+            ];
+            for (var i = 0; i < extra.length; i++) if (low.indexOf(extra[i][0]) >= 0) return extra[i][1];
+            return apparatusRole(text);
+        }
+        function drawHotspots() {
+            /* dấu hiệu ấn được: chấm xanh viền trắng + vòng lan tỏa nhấp nháy */
+            vlabHotspots.forEach(function (h, idx) {
+                var phase = (t * 0.9 + idx * 0.23) % 1;
+                var sel = vlabSelected && vlabSelected.text === h.text;
+                ctx.save();
+                ctx.strokeStyle = 'rgba(37,99,235,' + (0.75 * (1 - phase)) + ')';
+                ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.arc(h.x, h.y, 9 + phase * 13, 0, 7); ctx.stroke();
+                ctx.fillStyle = sel ? '#f97316' : '#2563eb';
+                ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.6;
+                ctx.beginPath(); ctx.arc(h.x, h.y, sel ? 10 : 8.5, 0, 7); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#fff'; ctx.font = 'bold 11px system-ui';
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText('?', h.x, h.y + 0.5);
+                ctx.restore();
+            });
+            if (!vlabSelected) return;
+            var h = null;
+            vlabHotspots.forEach(function (x) { if (x.text === vlabSelected.text) h = x; });
+            if (!h) return;
+            /* hộp thông tin nổi: tên + tác dụng, chữ to dễ đọc */
+            var role = hotspotRole(h.text);
+            ctx.save();
+            ctx.font = '14px system-ui';
+            var maxW = 292, words = role.split(' '), lines = [], cur = '';
+            words.forEach(function (wd) {
+                if (ctx.measureText(cur + ' ' + wd).width > maxW - 24 && cur) { lines.push(cur); cur = wd; }
+                else cur = cur ? cur + ' ' + wd : wd;
+            });
+            if (cur) lines.push(cur);
+            var bw = maxW, bh = 40 + lines.length * 19;
+            var bx = Math.max(8, Math.min(h.x - bw / 2, W - bw - 8));
+            var by = h.y - bh - 26; if (by < 42) by = Math.min(h.y + 26, H - bh - 8);
+            ctx.shadowColor = 'rgba(15,23,42,.35)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+            ctx.fillStyle = 'rgba(255,255,255,.98)';
+            ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 14); else ctx.rect(bx, by, bw, bh);
+            ctx.fill(); ctx.stroke();
+            ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+            ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 16.5px system-ui';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText(h.text, bx + 14, by + 20);
+            ctx.fillStyle = '#334155'; ctx.font = '14px system-ui';
+            lines.forEach(function (ln, i) { ctx.fillText(ln, bx + 14, by + 44 + i * 19); });
+            ctx.restore();
+        }
     }
     var APPARATUS_ROLES = [
         ['ống sinh hàn', 'Làm lạnh hơi chất lỏng bằng nước chảy trong áo ống: hơi ngưng tụ thành giọt chảy xuống bình hứng. Nước vào đầu dưới, ra đầu trên để áo nước luôn đầy.'],
@@ -2784,7 +2876,8 @@
         if (!item || !bodyEl) return;
         var p = item.param;
         bodyEl.innerHTML =
-            '<div class="vlab-stage"><canvas width="620" height="380" aria-label="Mô phỏng ' + item.name + '"></canvas></div>' +
+            '<div class="vlab-stage" style="flex-direction:column"><canvas width="620" height="380" aria-label="Mô phỏng ' + item.name + '"></canvas>' +
+            '<div style="padding:8px 12px;font-weight:700;color:#1d4ed8;font-size:15px;text-align:center">👆 Bấm vào các chấm xanh để xem tên và tác dụng của từng bộ phận</div></div>' +
             '<div class="vlab-controls">' +
                 '<h3 class="vlab-item-title">' + (item.subject === 'Hóa học' ? '🧪 ' : '⚛️ ') + item.name +
                     ' <span class="vlab-cat-grade">Lớp ' + item.grade + ' · ' + item.subject + '</span></h3>' +
@@ -2801,6 +2894,28 @@
                 '</div>' +
             '</div>';
         var canvas = bodyEl.querySelector('canvas');
+        vlabSelected = null; vlabHotspots = [];
+        function canvasPos(e) {
+            var r = canvas.getBoundingClientRect();
+            var cx = (e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX);
+            var cy = (e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY);
+            return { x: (cx - r.left) * canvas.width / r.width, y: (cy - r.top) * canvas.height / r.height };
+        }
+        function nearestHotspot(pos) {
+            var best = null, bd = 27;
+            vlabHotspots.forEach(function (h) {
+                var d = Math.hypot(h.x - pos.x, h.y - pos.y);
+                if (d < bd) { bd = d; best = h; }
+            });
+            return best;
+        }
+        canvas.addEventListener('click', function (e) {
+            var h = nearestHotspot(canvasPos(e));
+            vlabSelected = (h && !(vlabSelected && vlabSelected.text === h.text)) ? { text: h.text } : null;
+        });
+        canvas.addEventListener('mousemove', function (e) {
+            canvas.style.cursor = nearestHotspot(canvasPos(e)) ? 'pointer' : '';
+        });
         var slider = bodyEl.querySelector('.vlab-param');
         var valEl = bodyEl.querySelector('.vlab-param-val');
         var resultEl = bodyEl.querySelector('.vlab-result');
