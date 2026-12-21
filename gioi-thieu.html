@@ -103,6 +103,24 @@
         nav.top a { color:#dbeafe; text-decoration:none; font-weight:800; font-size:14.5px; }
         nav.top a:hover, nav.top a.active { color:#fbbf24; }
         nav.top .brand { color:#fff; font-size:18px; margin-right:auto; }
+    
+        .vlcm-legal-footer{background:#fff;border-top:1px solid #e2e8f0;margin-top:48px;text-align:left}
+        .vlcm-legal-grid{max-width:1180px;margin:0 auto;padding:36px 20px 28px;display:grid;grid-template-columns:1.4fr 1.4fr .8fr 1.1fr .9fr;gap:28px}
+        .vlcm-legal-grid h3{font-size:15px;font-weight:900;color:#1e3a8a;margin-bottom:12px}
+        .vlcm-legal-grid p,.vlcm-legal-grid li{font-size:13.5px;color:#475569;line-height:1.65}
+        .vlcm-legal-grid ul{list-style:none;padding:0;margin:0}
+        .vlcm-legal-grid li{margin:6px 0}
+        .vlcm-legal-grid a{color:#334155;font-weight:600;text-decoration:none}
+        .vlcm-legal-grid a:hover{color:#1d4ed8;text-decoration:underline}
+        .vlcm-legal-logo{font-size:26px;font-weight:900;color:#1e40af;letter-spacing:.5px}
+        .vlcm-legal-logo span{color:#38bdf8}
+        .vlcm-legal-label{font-size:12px;color:#94a3b8;margin-top:10px}
+        .vlcm-legal-social{display:flex;gap:10px}
+        .vlcm-legal-social a{width:40px;height:40px;border:1px solid #e2e8f0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#1e3a8a;background:#f8fafc}
+        .vlcm-legal-bar{background:#1d4ed8;color:#fff}
+        .vlcm-legal-bar-inner{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;font-size:13px}
+        @media(max-width:900px){.vlcm-legal-grid{grid-template-columns:1fr 1fr}}
+        @media(max-width:560px){.vlcm-legal-grid{grid-template-columns:1fr}}
     </style>
 </head>
 <body>
@@ -223,8 +241,68 @@
         </div>
     </main>
 
-    <footer>
-        <p>VLCM — Luyện thi TSA · HSA · THPT · <a href="https://vlcmstudy.online/">vlcmstudy.online</a> · <a href="dieu-khoan">Điều khoản, hoàn tiền và liên hệ</a></p>
+    <footer class="vlcm-legal-footer">
+        <div class="vlcm-legal-grid">
+            <div>
+                <p class="vlcm-legal-logo">VLCM<span>.</span></p>
+                <p class="vlcm-legal-label">Địa chỉ:</p>
+                <p><strong>Khu 2, phường Vân Phú, tỉnh Phú Thọ</strong></p>
+                <p class="vlcm-legal-label">Email:</p>
+                <p><a href="mailto:trhuyvan270809@gmail.com">trhuyvan270809@gmail.com</a></p>
+                <p class="vlcm-legal-label">Số điện thoại:</p>
+                <p><a href="tel:0971347178">0971347178</a></p>
+                <p class="vlcm-legal-label">Fanpage:</p>
+                <p><a href="https://www.facebook.com/profile.php?id=61594327412021" target="_blank" rel="noopener">VLCM — Vượt Lên Chính Mình</a></p>
+            </div>
+            <div>
+                <h3>Thông tin pháp lý</h3>
+                <p class="vlcm-legal-label">Tên chủ quản</p>
+                <p><strong>CÔNG TY CỔ PHẦN GIÁO DỤC VÀ THƯƠNG MẠI VLCMSTUDY</strong></p>
+                <p class="vlcm-legal-label">Địa chỉ trụ sở chính</p>
+                <p><strong>Khu 2, phường Vân Phú, tỉnh Phú Thọ, Việt Nam</strong></p>
+                <p class="vlcm-legal-label">Người đại diện theo pháp luật</p>
+                <p><strong>Trần Văn Huy</strong></p>
+            </div>
+            <div>
+                <h3>Về VLCM</h3>
+                <ul>
+                    <li><a href="gioi-thieu">Trang chủ giới thiệu</a></li>
+                    <li><a href="index.html">Khóa học</a></li>
+                    <li><a href="index.html#de-mau">Thi thử / Phòng luyện</a></li>
+                    <li><a href="phong-thuc-chien">Phòng Thực Chiến</a></li>
+                    <li><a href="tsa">Luyện thi TSA</a></li>
+                    <li><a href="hsa">Luyện thi HSA</a></li>
+                    <li><a href="thpt">Luyện thi THPT</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Điều khoản &amp; chính sách</h3>
+                <ul>
+                    <li><a href="dieu-khoan">Điều khoản dịch vụ</a></li>
+                    <li><a href="chinh-sach#bao-mat">Chính sách bảo mật</a></li>
+                    <li><a href="chinh-sach#thanh-toan">Chính sách thanh toán</a></li>
+                    <li><a href="chinh-sach#gia-ban">Chính sách giá bán</a></li>
+                    <li><a href="chinh-sach#han-che">Điều kiện hạn chế cung cấp dịch vụ</a></li>
+                    <li><a href="chinh-sach#cung-cap">Phương thức cung cấp &amp; chấm dứt dịch vụ</a></li>
+                    <li><a href="chinh-sach#khieu-nai">Tiếp nhận &amp; giải quyết khiếu nại</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Theo dõi chúng tôi</h3>
+                <div class="vlcm-legal-social">
+                    <a href="https://www.facebook.com/profile.php?id=61594327412021" target="_blank" rel="noopener" aria-label="Facebook VLCM" title="Facebook">f</a>
+                    <a href="https://www.tiktok.com/@vlcm2009" target="_blank" rel="noopener" aria-label="TikTok VLCM" title="TikTok">♪</a>
+                    <a href="http://www.youtube.com/@VLCM-V%C6%AF%E1%BB%A2TL%C3%8ANCH%C3%8DNHM%C3%8CNH" target="_blank" rel="noopener" aria-label="YouTube VLCM" title="YouTube">▶</a>
+                </div>
+                <p style="margin-top:12px;">TikTok: @vlcm2009<br>YouTube: VLCM — Vượt Lên Chính Mình</p>
+            </div>
+        </div>
+        <div class="vlcm-legal-bar">
+            <div class="vlcm-legal-bar-inner">
+                <span>© 2025–2026 Bản quyền thuộc về VLCMSTUDY</span>
+                <span>CÔNG TY CỔ PHẦN GIÁO DỤC VÀ THƯƠNG MẠI VLCMSTUDY — Khu 2, phường Vân Phú, tỉnh Phú Thọ</span>
+            </div>
+        </div>
     </footer>
 </body>
 </html>
