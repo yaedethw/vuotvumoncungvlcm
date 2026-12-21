@@ -272,11 +272,27 @@
                 b.style.display = show ? '' : 'none';
                 if (show && !first) first = b;
             });
+            var catFound = false;
+            ov.querySelectorAll('.vlab-cat-item').forEach(function (b) {
+                var show = !q || (b.dataset.name || '').indexOf(q) >= 0;
+                b.style.display = show ? '' : 'none';
+                if (show) catFound = true;
+            });
             var empty = ov.querySelector('#vlab-empty');
-            if (empty) empty.style.display = first ? 'none' : '';
+            if (empty) empty.style.display = (first || catFound) ? 'none' : '';
             if (q && first && first.dataset.tab !== state.tab) { state.tab = first.dataset.tab; render(); }
         });
         render();
+        var cat = ov.querySelector('#vlab-catalog');
+        if (cat && typeof renderLabCatalog === 'function') {
+            renderLabCatalog(cat, function (item) {
+                document.querySelectorAll('.vlab-tab').forEach(function (b) { b.classList.remove('active'); });
+                if (typeof openLabCatalogItem === 'function') {
+                    openLabCatalogItem(item, document.getElementById('vlab-body'));
+                    document.getElementById('vlab-body').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        }
         if (!raf) loop();
     };
     window.closeLabToolbox = function () {
