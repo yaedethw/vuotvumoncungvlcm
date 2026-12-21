@@ -17,6 +17,7 @@
         {id:'hoa11-can-bang-no2',name:'Cân bằng hóa học NO₂ ⇌ N₂O₄',subject:'Hóa học',grade:'11',kind:'gas',apparatus:'Ống thủy tinh kín chứa NO₂, cốc nước đá, cốc nước nóng.',principle:'2NO₂ (nâu đỏ) ⇌ N₂O₄ (không màu); phản ứng thuận tỏa nhiệt nên làm lạnh cân bằng chuyển dịch sang phải.',steps:'Ngâm ống vào nước đá → quan sát màu → ngâm vào nước nóng → quan sát lại',observation:'Lạnh: màu nâu nhạt dần; nóng: màu nâu đậm trở lại.',safety:'NO₂ độc; ống phải kín, không mở nắp.',param:{label:'Nhiệt độ ống khí',min:0,max:80,step:10,value:20,unit:'°C'},result:function(v){return `Ở ${v} °C màu nâu <b>${v<20?'rất nhạt (nhiều N₂O₄)':v>50?'đậm (nhiều NO₂)':'trung bình'}</b>.`;}},
         {id:'hoa11-ph',name:'Đo pH của dung dịch acid mạnh',subject:'Hóa học',grade:'11',kind:'color',apparatus:'Máy đo pH hoặc giấy pH, dung dịch HCl các nồng độ.',principle:'pH = −log[H⁺]; pha loãng 10 lần thì pH tăng 1 đơn vị.',steps:'Nhúng giấy pH / điện cực vào dung dịch → đọc giá trị → pha loãng và đo lại',observation:'Nồng độ acid càng nhỏ, pH càng gần 7.',safety:'Rửa điện cực bằng nước cất sau mỗi lần đo.',param:{label:'Nồng độ HCl',min:0.001,max:0.1,step:0.001,value:0.01,unit:'mol/L'},result:function(v){return `pH = −log(${v}) = <b>${f(-Math.log10(v))}</b>.`;}},
         {id:'hoa11-chuan-do',name:'Chuẩn độ HCl bằng NaOH',subject:'Hóa học',grade:'11',kind:'beaker',apparatus:'Buret, bình tam giác, pipet 25 mL, phenolphtalein.',principle:'Tại điểm tương đương n(HCl) = n(NaOH); phenolphtalein chuyển hồng nhạt.',steps:'Pipet 25 mL HCl vào bình tam giác → thêm chỉ thị → nhỏ NaOH từ buret, lắc đều → dừng khi hồng nhạt bền',observation:'Dung dịch từ không màu chuyển hồng nhạt tại điểm cuối.',safety:'Đọc buret ngang tầm mắt; gần điểm cuối nhỏ từng giọt.',param:{label:'Thể tích NaOH 0,1M đã dùng',min:0,max:50,step:0.5,value:25,unit:'mL'},result:function(v){return `Nồng độ HCl tính được: <b>${f(v*0.1/25,3)} mol/L</b> (25 mL mẫu).`;}},
+        {id:'hoa11-chung-cat',name:'Chưng cất tách hỗn hợp lỏng',subject:'Hóa học',grade:'11',kind:'flame',apparatus:'Bình cầu đáy tròn, ống sinh hàn, nhiệt kế, đèn cồn, giá đỡ và kẹp, bình hứng (bình tam giác), đá bọt.',principle:'Các chất lỏng có nhiệt độ sôi khác nhau: chất sôi thấp bay hơi trước, hơi qua ống sinh hàn ngưng tụ thành chất lỏng tinh khiết chảy vào bình hứng. Nước làm mát vào ở đầu dưới, ra ở đầu trên của sinh hàn để áo nước luôn đầy.',steps:'Cho hỗn hợp X + đá bọt vào bình cầu → lắp nhiệt kế bầu ngang miệng ống nhánh → đun sôi nhẹ → hơi ngưng tụ trong sinh hàn → hứng chất lỏng Y, giữ nhiệt kế ổn định ở nhiệt độ sôi của chất cần tách',observation:'Hỗn hợp sôi, hơi bay sang sinh hàn ngưng thành giọt chảy xuống bình hứng; nhiệt kế giữ nguyên ở nhiệt độ sôi của chất tinh khiết (vd ethanol 78,3 °C).',safety:'Đá bọt chống sôi bùng; không chưng cất cạn bình; chất dễ cháy phải đun cách thủy, xa ngọn lửa trực tiếp.',param:{label:'Nhiệt độ bình cầu',min:60,max:110,step:1,value:78,unit:'°C'},result:function(v){return v<78?'Ở '+v+' °C hỗn hợp <b>chưa sôi</b>, chưa có chất lỏng ngưng tụ ở bình hứng.':v<=82?'Ở '+v+' °C ethanol sôi (78,3 °C): <b>hơi ethanol ngưng tụ chảy vào bình hứng</b>, nhiệt kế giữ ổn định.':'Ở '+v+' °C đã quá nhiệt độ sôi của ethanol: <b>nước bắt đầu bay hơi lẫn vào</b>, chất hứng kém tinh khiết.';}},
         {id:'hoa11-nh3-hcl',name:'Ammonia tác dụng với hydrogen chloride',subject:'Hóa học',grade:'11',kind:'bubbles',apparatus:'Hai đũa thủy tinh, dung dịch NH₃ đặc, HCl đặc.',principle:'NH₃ + HCl → NH₄Cl; khói trắng là các hạt muối NH₄Cl rất nhỏ.',steps:'Nhúng hai đũa vào hai dung dịch → đưa lại gần nhau (không chạm) → quan sát',observation:'Khói trắng xuất hiện giữa hai đầu đũa.',safety:'NH₃ và HCl đặc bốc khói gây kích ứng; làm trong tủ hút.',param:{label:'Khoảng cách hai đũa',min:1,max:10,step:1,value:3,unit:'cm'},result:function(v){return `Ở khoảng cách ${v} cm, khói trắng NH₄Cl <b>${v<=5?'xuất hiện rõ':'khó quan sát, cần đưa gần hơn'}</b>.`;}},
         {id:'hoa11-hno3-cu',name:'Đồng tác dụng với nitric acid đặc',subject:'Hóa học',grade:'11',kind:'bubbles',apparatus:'Ống nghiệm, mảnh đồng, HNO₃ đặc, tủ hút.',principle:'Cu + 4HNO₃(đặc) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O.',steps:'Cho đồng vào ống nghiệm → rót HNO₃ đặc trong tủ hút → quan sát khí và màu dung dịch',observation:'Khí nâu đỏ NO₂ thoát ra, dung dịch chuyển xanh lam.',safety:'NO₂ rất độc; bắt buộc làm trong tủ hút.',param:{label:'Khối lượng Cu',min:0.64,max:6.4,step:0.64,value:1.28,unit:'g'},result:function(v){return `${f(v)} g Cu tạo <b>${f(v/64*2*24.79)} L NO₂</b> ở điều kiện chuẩn.`;}},
         {id:'hoa11-h2so4-duong',name:'Sulfuric acid đặc với đường',subject:'Hóa học',grade:'11',kind:'flame',apparatus:'Cốc thủy tinh, đường saccharose, H₂SO₄ đặc.',principle:'H₂SO₄ đặc hút nước mạnh, than hóa đường; một phần C bị oxi hóa tạo CO₂, SO₂ làm khối than phồng lên.',steps:'Cho đường vào cốc → rót H₂SO₄ đặc → quan sát',observation:'Đường chuyển đen, khối than phồng xốp dâng lên, tỏa nhiều nhiệt.',safety:'H₂SO₄ đặc cực kì ăn mòn; đeo kính, găng tay, không chạm vào cốc nóng.',param:{label:'Khối lượng đường',min:5,max:50,step:5,value:20,unit:'g'},result:function(v){return `${f(v)} g saccharose chứa khoảng <b>${f(v*144/342,1)} g carbon</b> bị than hóa.`;}},
@@ -125,1069 +126,2447 @@
     /* Vẽ animation theo kind; ratio = vị trí thanh trượt 0..1 để đổi mức độ hiện tượng.
        Phong cách minh họa khoa học: bối cảnh bàn thí nghiệm, dụng cụ đầy đủ,
        kính trong suốt có highlight, chất lỏng gradient, bọt/hơi chuyển động theo t. */
+    /* ===== Vẽ cảnh thí nghiệm: thư viện thành phần + cảnh riêng từng bài =====
+       Mỗi thí nghiệm vẽ đúng bộ dụng cụ của nó, nhãn từng bộ phận kèm đường chỉ,
+       hiện tượng chạy trong bộ dụng cụ và đổi theo ratio thanh trượt. */
     function draw(ctx, W, H, kind, t, ratio, itemId) {
-        var cx = W / 2, i, x, y;
-        var TABLE = H - 42;
+        var TABLE = H - 40;
         ratio = Math.max(0, Math.min(1, ratio));
-
-        /* ---------- nền + mặt bàn + bóng đổ ---------- */
-        var bg = ctx.createLinearGradient(0, 0, 0, H);
-        bg.addColorStop(0, '#f4f9ff'); bg.addColorStop(0.72, '#e8f2fd'); bg.addColorStop(1, '#dbeafe');
-        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = 'rgba(255,255,255,.5)';
-        for (i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(60 + i * 130, 46 + (i % 2) * 22, 26, 0, 7); ctx.fill(); }
-        var tg = ctx.createLinearGradient(0, TABLE, 0, H);
-        tg.addColorStop(0, '#b08968'); tg.addColorStop(0.12, '#9c6644'); tg.addColorStop(1, '#7f5539');
-        ctx.fillStyle = tg; ctx.fillRect(0, TABLE, W, H - TABLE);
-        ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(0, TABLE, W, 3);
-        ctx.strokeStyle = 'rgba(90,55,25,.35)'; ctx.lineWidth = 1.5;
-        for (i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(0, TABLE + i * 11); ctx.lineTo(W, TABLE + i * 11); ctx.stroke(); }
-
-        function shadow(sx, sw) {
-            var g = ctx.createRadialGradient(sx, TABLE + 8, 4, sx, TABLE + 8, sw / 2);
-            g.addColorStop(0, 'rgba(30,41,59,.35)'); g.addColorStop(1, 'rgba(30,41,59,0)');
-            ctx.save(); ctx.translate(sx, TABLE + 8); ctx.scale(1, 0.22); ctx.translate(-sx, -(TABLE + 8));
-            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, TABLE + 8, sw / 2, 0, 7); ctx.fill(); ctx.restore();
-        }
-        function label(txt, lx, ly, color, size, align) {
-            ctx.font = 'bold ' + (size || 13) + 'px system-ui';
-            ctx.textAlign = align || 'center'; ctx.fillStyle = color || '#334155';
-            ctx.fillText(txt, lx, ly); ctx.textAlign = 'left';
-        }
+        var R = ratio;
         function rnd(n) { var v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
-
-        /* ---------- kính + chất lỏng ---------- */
-        function beakerGlass(bx, by, bw, bh) {
-            ctx.beginPath();
-            ctx.moveTo(bx - 6, by); ctx.lineTo(bx + 4, by + bh - 10);
-            ctx.quadraticCurveTo(bx + 6, by + bh, bx + 18, by + bh);
-            ctx.lineTo(bx + bw - 18, by + bh);
-            ctx.quadraticCurveTo(bx + bw - 6, by + bh, bx + bw - 4, by + bh - 10);
-            ctx.lineTo(bx + bw + 6, by);
-            ctx.strokeStyle = 'rgba(71,105,140,.9)'; ctx.lineWidth = 3.5; ctx.stroke();
-            ctx.beginPath(); ctx.ellipse(cxOf(bx, bw), by, bw / 2 + 6, 7, 0, 0, 7);
-            ctx.strokeStyle = 'rgba(71,105,140,.55)'; ctx.lineWidth = 2.5; ctx.stroke();
-            /* highlight kính */
-            ctx.beginPath();
-            ctx.moveTo(bx + 16, by + 22); ctx.lineTo(bx + 24, by + bh - 34);
-            ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(bx + bw - 26, by + 30); ctx.lineTo(bx + bw - 20, by + bh - 60);
-            ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 4; ctx.stroke();
-            ctx.lineCap = 'butt';
-            /* vạch chia độ */
-            ctx.fillStyle = 'rgba(71,105,140,.65)';
-            for (var k = 1; k <= 4; k++) ctx.fillRect(bx + bw - 36, by + bh - k * bh / 5, k % 2 ? 16 : 24, 2.5);
+        function lerp(a, b, k) { return a + (b - a) * k; }
+        function mix(c1, c2, k) {
+            function p(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+            var a = p(c1), b = p(c2);
+            return 'rgb(' + a.map(function (v, i) { return Math.round(lerp(v, b[i], k)); }).join(',') + ')';
         }
-        function cxOf(bx, bw) { return bx + bw / 2; }
-        function liquidIn(bx, by, bw, bh, frac, cTop, cBot, swirl) {
-            var lh = bh * frac, ly = by + bh - lh;
+        /* nền + bàn */
+        var bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#f5faff'); bg.addColorStop(0.75, '#e7f1fd'); bg.addColorStop(1, '#d9e9fb');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        var tg = ctx.createLinearGradient(0, TABLE, 0, H);
+        tg.addColorStop(0, '#b08968'); tg.addColorStop(0.15, '#9c6644'); tg.addColorStop(1, '#7f5539');
+        ctx.fillStyle = tg; ctx.fillRect(0, TABLE, W, H - TABLE);
+        ctx.strokeStyle = 'rgba(90,55,25,.35)'; ctx.lineWidth = 1;
+        for (var gi = 0; gi < 4; gi++) { ctx.beginPath(); ctx.moveTo(0, TABLE + 9 + gi * 9); ctx.lineTo(W, TABLE + 7 + gi * 9); ctx.stroke(); }
+        ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(0, TABLE, W, 2);
+
+        function shadow(x, w) {
+            ctx.save(); ctx.fillStyle = 'rgba(60,40,20,.22)';
+            ctx.beginPath(); ctx.ellipse(x, TABLE + 6, w / 2, 6, 0, 0, 7); ctx.fill(); ctx.restore();
+        }
+        /* nhãn + đường chỉ */
+        function label(text, x, y, tx, ty, align) {
+            ctx.save();
+            ctx.font = 'bold 11px system-ui';
+            var w = ctx.measureText(text).width + 12;
+            var lx = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+            ctx.strokeStyle = 'rgba(30,64,175,.55)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(lx + w / 2, y + 8); ctx.stroke();
+            ctx.fillStyle = '#1d4ed8'; ctx.beginPath(); ctx.arc(tx, ty, 2.4, 0, 7); ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,.94)';
+            ctx.strokeStyle = 'rgba(147,197,253,.9)';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(lx, y - 2, w, 18, 8); else ctx.rect(lx, y - 2, w, 18);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#1e3a8a'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText(text, lx + 6, y + 7);
+            ctx.restore();
+        }
+        function txt(s, x, y, size, color, align, bold) {
+            ctx.save(); ctx.font = (bold === false ? '' : 'bold ') + (size || 12) + 'px system-ui';
+            ctx.fillStyle = color || '#1e3a8a'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(s, x, y); ctx.restore();
+        }
+        function line(x1, y1, x2, y2, color, w, dash) {
+            ctx.save(); ctx.strokeStyle = color || '#334155'; ctx.lineWidth = w || 2;
+            if (dash) ctx.setLineDash(dash);
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+        }
+        function arrow(x1, y1, x2, y2, color, w) {
+            var a = Math.atan2(y2 - y1, x2 - x1);
+            line(x1, y1, x2, y2, color, w || 2.5);
+            ctx.save(); ctx.fillStyle = color || '#334155'; ctx.beginPath();
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - 9 * Math.cos(a - 0.42), y2 - 9 * Math.sin(a - 0.42));
+            ctx.lineTo(x2 - 9 * Math.cos(a + 0.42), y2 - 9 * Math.sin(a + 0.42));
+            ctx.closePath(); ctx.fill(); ctx.restore();
+        }
+        var GLASS = 'rgba(100,140,180,.95)';
+        function glassStroke() { ctx.strokeStyle = GLASS; ctx.lineWidth = 2.6; ctx.stroke(); }
+        function liquidGrad(x, y, h, cTop, cBot) {
+            var g = ctx.createLinearGradient(0, y, 0, y + h);
+            g.addColorStop(0, cTop); g.addColorStop(1, cBot); return g;
+        }
+        /* cốc thủy tinh: (x,y) góc trên trái */
+        function beaker(x, y, w, h, frac, cTop, cBot, bubbles) {
+            shadow(x + w / 2, w + 16);
+            if (frac > 0) {
+                var lh = h * frac, ly = y + h - lh;
+                ctx.save(); ctx.beginPath();
+                ctx.moveTo(x + 3, y); ctx.lineTo(x + 9, y + h - 3); ctx.lineTo(x + w - 9, y + h - 3); ctx.lineTo(x + w - 3, y);
+                ctx.closePath(); ctx.clip();
+                ctx.fillStyle = liquidGrad(x, ly, lh, cTop, cBot);
+                ctx.beginPath(); ctx.moveTo(x, ly + Math.sin(t * 3) * 1.6);
+                for (var px = x; px <= x + w; px += 8) ctx.lineTo(px, ly + Math.sin(t * 3 + px / 22) * 1.8);
+                ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath(); ctx.fill();
+                if (bubbles) bubbleField(x + 12, ly + 4, w - 24, lh - 8, bubbles);
+                ctx.restore();
+            }
+            ctx.beginPath();
+            ctx.moveTo(x, y); ctx.lineTo(x + 7, y + h); ctx.quadraticCurveTo(x + 8, y + h + 2, x + 14, y + h + 2);
+            ctx.lineTo(x + w - 14, y + h + 2); ctx.quadraticCurveTo(x + w - 8, y + h + 2, x + w - 7, y + h);
+            ctx.lineTo(x + w, y); glassStroke();
+            line(x - 3, y, x + w + 3, y, GLASS, 3);
+            ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(x + 12, y + 12); ctx.lineTo(x + 16, y + h - 16); ctx.stroke(); ctx.restore();
+            ctx.save(); ctx.strokeStyle = 'rgba(100,140,180,.5)'; ctx.lineWidth = 1.4;
+            for (var m = 1; m <= 3; m++) { var my = y + h * m / 4; line(x + w - 20, my, x + w - 11, my, 'rgba(100,140,180,.5)', 1.4); }
+            ctx.restore();
+            return y + h - h * frac;
+        }
+        function bubbleField(x, y, w, h, n) {
+            if (h < 8) return;
+            ctx.save();
+            for (var i = 0; i < n; i++) {
+                var sp = 0.25 + rnd(i * 3) * 0.5;
+                var prog = (rnd(i * 7) + t * sp) % 1;
+                var bx = x + rnd(i * 13) * w + Math.sin(t * 4 + i) * 2;
+                var by = y + h - prog * h;
+                var br = 1.6 + prog * 3.4 + rnd(i) * 1.6;
+                ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 1.2;
+                ctx.beginPath(); ctx.arc(bx, by, br, 0, 7); ctx.stroke();
+                ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.arc(bx - br * 0.3, by - br * 0.3, br * 0.35, 0, 7); ctx.fill();
+            }
+            ctx.restore();
+        }
+        function steam(x, y, n, spread) {
+            ctx.save();
+            for (var i = 0; i < (n || 6); i++) {
+                var prog = (rnd(i * 11) + t * 0.35) % 1;
+                var sx = x + (rnd(i * 5) - 0.5) * (spread || 40) + Math.sin(t * 2 + i * 2) * 6 * prog;
+                var sy = y - prog * 52;
+                ctx.fillStyle = 'rgba(255,255,255,' + (0.5 * (1 - prog)) + ')';
+                ctx.beginPath(); ctx.arc(sx, sy, 4 + prog * 9, 0, 7); ctx.fill();
+            }
+            ctx.restore();
+        }
+        /* ống nghiệm đứng: tâm miệng (x,y), dài h */
+        function testTube(x, y, w, h, frac, cTop, cBot, bubbles) {
             ctx.save();
             ctx.beginPath();
-            ctx.moveTo(bx, by); ctx.lineTo(bx + 6, by + bh - 8);
-            ctx.quadraticCurveTo(bx + 8, by + bh, bx + 18, by + bh);
-            ctx.lineTo(bx + bw - 18, by + bh);
-            ctx.quadraticCurveTo(bx + bw - 8, by + bh, bx + bw - 6, by + bh - 8);
-            ctx.lineTo(bx + bw, by); ctx.closePath(); ctx.clip();
-            var g = ctx.createLinearGradient(0, ly, 0, by + bh);
-            g.addColorStop(0, cTop); g.addColorStop(1, cBot);
+            ctx.moveTo(x - w / 2, y); ctx.lineTo(x - w / 2, y + h - w / 2);
+            ctx.arc(x, y + h - w / 2, w / 2, Math.PI, 0, true);
+            ctx.lineTo(x + w / 2, y); ctx.closePath();
+            ctx.clip();
+            ctx.fillStyle = 'rgba(224,242,254,.35)'; ctx.fillRect(x - w / 2, y, w, h);
+            if (frac > 0) {
+                var lh = h * frac, ly = y + h - lh;
+                ctx.fillStyle = liquidGrad(x, ly, lh, cTop, cBot);
+                ctx.fillRect(x - w / 2, ly, w, lh);
+                if (bubbles) bubbleField(x - w / 2 + 5, ly + 3, w - 10, lh - 6, bubbles);
+            }
+            ctx.restore();
+            ctx.beginPath();
+            ctx.moveTo(x - w / 2, y); ctx.lineTo(x - w / 2, y + h - w / 2);
+            ctx.arc(x, y + h - w / 2, w / 2, Math.PI, 0, true);
+            ctx.lineTo(x + w / 2, y); glassStroke();
+            line(x - w / 2 - 3, y, x + w / 2 + 3, y, GLASS, 3);
+            ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 3.4;
+            ctx.beginPath(); ctx.moveTo(x - w / 2 + 6, y + 12); ctx.lineTo(x - w / 2 + 6, y + h - 24); ctx.stroke(); ctx.restore();
+        }
+        /* bình tam giác */
+        function erlenmeyer(x, baseY, w, h, frac, cTop, cBot, bubbles) {
+            shadow(x, w + 14);
+            var neckW = w * 0.34, neckH = h * 0.34;
+            function path() {
+                ctx.beginPath();
+                ctx.moveTo(x - neckW / 2, baseY - h); ctx.lineTo(x - neckW / 2, baseY - h + neckH);
+                ctx.lineTo(x - w / 2, baseY - 4); ctx.quadraticCurveTo(x - w / 2, baseY, x - w / 2 + 8, baseY);
+                ctx.lineTo(x + w / 2 - 8, baseY); ctx.quadraticCurveTo(x + w / 2, baseY, x + w / 2, baseY - 4);
+                ctx.lineTo(x + neckW / 2, baseY - h + neckH); ctx.lineTo(x + neckW / 2, baseY - h);
+            }
+            ctx.save(); path(); ctx.clip();
+            ctx.fillStyle = 'rgba(224,242,254,.3)'; ctx.fillRect(x - w / 2, baseY - h, w, h);
+            if (frac > 0) {
+                var lh = h * 0.62 * frac, ly = baseY - lh;
+                ctx.fillStyle = liquidGrad(x, ly, lh, cTop, cBot);
+                ctx.fillRect(x - w / 2, ly + Math.sin(t * 2.6) * 1.4, w, lh);
+                if (bubbles) bubbleField(x - w / 3, ly + 4, w * 0.66, lh - 8, bubbles);
+            }
+            ctx.restore(); path(); glassStroke();
+            line(x - neckW / 2 - 3, baseY - h, x + neckW / 2 + 3, baseY - h, GLASS, 3);
+            ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 3.4;
+            ctx.beginPath(); ctx.moveTo(x - neckW / 2 + 5, baseY - h + 8); ctx.lineTo(x - w / 2 + 13, baseY - 14); ctx.stroke(); ctx.restore();
+        }
+        /* bình cầu đáy tròn: tâm cầu (x,y) bán kính r, cổ cao neckH */
+        function roundFlask(x, y, r, neckH, frac, cTop, cBot, bubbles) {
+            ctx.save();
+            ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.clip();
+            ctx.fillStyle = 'rgba(224,242,254,.3)'; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+            if (frac > 0) {
+                var lh = r * 2 * frac, ly = y + r - lh;
+                ctx.fillStyle = liquidGrad(x, ly, lh, cTop, cBot);
+                ctx.beginPath(); ctx.moveTo(x - r, ly + Math.sin(t * 3.4) * 2);
+                for (var px = x - r; px <= x + r; px += 8) ctx.lineTo(px, ly + Math.sin(t * 3.4 + px / 18) * 2.2);
+                ctx.lineTo(x + r, y + r); ctx.lineTo(x - r, y + r); ctx.closePath(); ctx.fill();
+                if (bubbles) bubbleField(x - r * 0.7, ly + 5, r * 1.4, lh - 10, bubbles);
+            }
+            ctx.restore();
+            ctx.beginPath(); ctx.arc(x, y, r, 0, 7); glassStroke();
+            var nw = r * 0.42;
+            ctx.fillStyle = 'rgba(224,242,254,.28)';
+            ctx.fillRect(x - nw / 2, y - r - neckH + 8, nw, neckH);
+            line(x - nw / 2, y - r - neckH + 8, x - nw / 2, y - r + 12, GLASS, 2.6);
+            line(x + nw / 2, y - r - neckH + 8, x + nw / 2, y - r + 12, GLASS, 2.6);
+            line(x - nw / 2 - 3, y - r - neckH + 8, x + nw / 2 + 3, y - r - neckH + 8, GLASS, 3);
+            ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.arc(x, y, r - 7, Math.PI * 1.08, Math.PI * 1.42); ctx.stroke(); ctx.restore();
+            return { mouthY: y - r - neckH + 8, neckW: nw };
+        }
+        /* giá đỡ + kẹp */
+        function stand(x, topY) {
+            shadow(x + 26, 110);
+            ctx.save();
+            var g = ctx.createLinearGradient(x - 46, 0, x + 70, 0);
+            g.addColorStop(0, '#475569'); g.addColorStop(0.5, '#94a3b8'); g.addColorStop(1, '#334155');
             ctx.fillStyle = g;
-            ctx.beginPath(); ctx.moveTo(bx - 4, by + bh + 4); ctx.lineTo(bx - 4, ly);
-            for (x = bx - 4; x <= bx + bw + 4; x += 8)
-                ctx.lineTo(x, ly + Math.sin(x * 0.055 + t * 3.2) * 2.6);
-            ctx.lineTo(bx + bw + 4, by + bh + 4); ctx.closePath(); ctx.fill();
-            /* mặt thoáng sáng */
             ctx.beginPath();
-            for (x = bx + 6; x <= bx + bw - 6; x += 8) {
-                y = ly + Math.sin(x * 0.055 + t * 3.2) * 2.6;
-                x === bx + 6 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-            }
-            ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2.5; ctx.stroke();
-            if (swirl) { /* vệt màu xoáy lan dần */
-                for (var s = 0; s < 5; s++) {
-                    var ph = (t * 0.35 + s * 0.2) % 1;
-                    ctx.beginPath();
-                    ctx.ellipse(cxOf(bx, bw) + Math.sin(t + s * 2) * bw * 0.18,
-                        ly + 14 + ph * (lh - 26), 16 + ph * bw * 0.3, 7 + ph * 12,
-                        Math.sin(t * 0.7 + s) * 0.4, 0, 7);
-                    ctx.fillStyle = 'rgba(255,255,255,' + (0.16 * (1 - ph)) + ')'; ctx.fill();
-                }
-            }
+            if (ctx.roundRect) ctx.roundRect(x - 48, TABLE - 9, 122, 10, 4); else ctx.rect(x - 48, TABLE - 9, 122, 10);
+            ctx.fill();
+            ctx.fillRect(x - 4, topY, 8, TABLE - topY - 6);
+            ctx.fillStyle = '#cbd5e1'; ctx.fillRect(x - 1.5, topY, 3, TABLE - topY - 6);
             ctx.restore();
-            return ly;
         }
-        function risingBubbles(bx, topY, bw, botY, n, speed, tint) {
-            for (var b = 0; b < n; b++) {
-                var span = Math.max(20, botY - topY - 14);
-                var prog = (rnd(b * 3 + 1) + t * speed * (0.5 + rnd(b * 7) * 0.9) / span * 22) % 1;
-                var bxPos = bx + 16 + rnd(b * 13 + 2) * (bw - 32) + Math.sin(t * 4 + b * 2.4) * 3;
-                var byPos = botY - 8 - prog * span;
-                var r = (2 + rnd(b * 17) * 4.5) * (0.55 + prog * 0.75);
-                var fade = prog > 0.92 ? (1 - prog) / 0.08 : 1;
-                ctx.beginPath(); ctx.arc(bxPos, byPos, r, 0, 7);
-                ctx.fillStyle = 'rgba(255,255,255,' + (0.28 * fade) + ')'; ctx.fill();
-                ctx.strokeStyle = (tint || 'rgba(255,255,255,') + (0.85 * fade) + ')';
-                ctx.lineWidth = 1.4; ctx.stroke();
-                ctx.beginPath(); ctx.arc(bxPos - r * 0.35, byPos - r * 0.35, r * 0.3, 0, 7);
-                ctx.fillStyle = 'rgba(255,255,255,' + (0.9 * fade) + ')'; ctx.fill();
-            }
-        }
-        function vapor(vx, vy, n, spread, tint) {
-            for (var v = 0; v < n; v++) {
-                var prog = (rnd(v * 11 + 5) + t * 0.16 * (0.7 + rnd(v * 3))) % 1;
-                var px = vx + Math.sin(t * 1.6 + v * 2.2 + prog * 5) * spread * prog + (rnd(v * 19) - 0.5) * spread;
-                var py = vy - prog * 105;
-                var r = 7 + prog * 24;
-                var g = ctx.createRadialGradient(px, py, 1, px, py, r);
-                g.addColorStop(0, (tint || 'rgba(148,184,220,') + (0.34 * (1 - prog)) + ')');
-                g.addColorStop(1, (tint || 'rgba(148,184,220,') + '0)');
-                ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill();
-            }
-        }
-        function dropper(dx, dy, dropColor) {
-            ctx.save(); ctx.translate(dx, dy); ctx.rotate(0.32);
-            ctx.fillStyle = '#334155';
-            ctx.beginPath(); ctx.ellipse(0, -52, 15, 20, 0, 0, 7); ctx.fill();
-            ctx.fillStyle = 'rgba(190,225,250,.55)';
-            ctx.fillRect(-6, -36, 12, 74);
-            ctx.strokeStyle = 'rgba(71,105,140,.9)'; ctx.lineWidth = 2.5; ctx.strokeRect(-6, -36, 12, 74);
-            ctx.fillStyle = dropColor; ctx.fillRect(-4.5, -8, 9, 42);
-            ctx.beginPath(); ctx.moveTo(-6, 38); ctx.lineTo(0, 58); ctx.lineTo(6, 38); ctx.closePath();
-            ctx.fillStyle = 'rgba(190,225,250,.7)'; ctx.fill(); ctx.stroke();
+        function clampArm(x, y, toX) {
+            ctx.save();
+            ctx.fillStyle = '#334155'; ctx.fillRect(x - 9, y - 8, 18, 16);
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 6;
+            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(toX, y); ctx.stroke();
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(x, y - 2); ctx.lineTo(toX, y - 2); ctx.stroke();
             ctx.restore();
-            var prog = (t * 0.85) % 1;
-            if (prog < 0.72) {
-                var ddx = dx + 18, ddy = dy + 52 + prog * prog * 66;
-                ctx.beginPath();
-                ctx.moveTo(ddx, ddy - 8);
-                ctx.quadraticCurveTo(ddx + 6, ddy + 2, ddx, ddy + 7);
-                ctx.quadraticCurveTo(ddx - 6, ddy + 2, ddx, ddy - 8);
-                ctx.fillStyle = dropColor; ctx.fill();
-            }
         }
-        function flask(bx, by, bw, bh) { /* bình tam giác */
-            ctx.beginPath();
-            ctx.moveTo(cxOf(bx, bw) - 17, by); ctx.lineTo(cxOf(bx, bw) - 17, by + bh * 0.34);
-            ctx.lineTo(bx + 6, by + bh - 8); ctx.quadraticCurveTo(bx + 8, by + bh, bx + 20, by + bh);
-            ctx.lineTo(bx + bw - 20, by + bh);
-            ctx.quadraticCurveTo(bx + bw - 8, by + bh, bx + bw - 6, by + bh - 8);
-            ctx.lineTo(cxOf(bx, bw) + 17, by + bh * 0.34); ctx.lineTo(cxOf(bx, bw) + 17, by);
-            ctx.strokeStyle = 'rgba(71,105,140,.9)'; ctx.lineWidth = 3.5; ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(bx + bw * 0.3, by + bh * 0.55); ctx.lineTo(bx + 26, by + bh - 26);
-            ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.stroke();
-            ctx.lineCap = 'butt';
+        function clampJaw(x, y, w) {
+            ctx.save(); ctx.strokeStyle = '#b45309'; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.arc(x, y, w / 2 + 3, 0.5, Math.PI - 0.5); ctx.stroke();
+            ctx.beginPath(); ctx.arc(x, y, w / 2 + 3, Math.PI + 0.5, Math.PI * 2 - 0.5); ctx.stroke();
+            ctx.restore();
         }
-
-        if (kind === 'beaker' || kind === 'color' || kind === 'bubbles') {
-            var bw = 200, bh = 218, bx = cx - bw / 2, by = TABLE - bh;
-            shadow(cx, 270);
-            var hue = Math.round(205 - ratio * 205);
-            var cTop = kind === 'color' ? 'hsla(' + hue + ',88%,74%,.92)' : 'rgba(125,211,252,.9)';
-            var cBot = kind === 'color' ? 'hsla(' + hue + ',86%,' + Math.round(58 - ratio * 16) + '%,.96)'
-                                        : 'rgba(2,132,199,' + (0.55 + ratio * 0.4) + ')';
-            var ly = liquidIn(bx, by, bw, bh, 0.42 + ratio * 0.42, cTop, cBot, kind === 'color');
-            if (kind === 'bubbles') {
-                risingBubbles(bx, ly, bw, by + bh, Math.round(14 + ratio * 30), 1 + ratio * 2.2);
-                vapor(cx, ly - 6, 7, 46);
-                /* viên chất rắn ở đáy tan dần */
-                ctx.fillStyle = '#cbd5e1';
-                for (i = 0; i < 6; i++) {
-                    var sw2 = 20 - ratio * 13;
-                    ctx.beginPath();
-                    ctx.ellipse(bx + 42 + i * 24, by + bh - 9, sw2 / 2, 6 - ratio * 3, 0, 0, 7); ctx.fill();
-                }
-            }
-            beakerGlass(bx, by, bw, bh);
-            if (kind !== 'bubbles')
-                dropper(cx + 88, by - 66, kind === 'color' ? 'hsla(' + hue + ',88%,55%,.95)' : 'rgba(2,132,199,.95)');
-            label(kind === 'bubbles' ? 'Khí thoát ra ↑' : 'Cốc thủy tinh', cx, TABLE + 30, '#fff7ed', 13);
-        }
-
-        else if (kind === 'flame') {
-            shadow(cx, 300);
-            /* vật được đun: cốc trên kiềng */
-            var fbw = 170, fbh = 118, fbx = cx - fbw / 2, fby = TABLE - 196;
-            var fly = liquidIn(fbx, fby, fbw, fbh, 0.62, 'rgba(253,224,171,.95)',
-                               'rgba(217,119,6,' + (0.45 + ratio * 0.5) + ')', false);
-            risingBubbles(fbx, fly, fbw, fby + fbh, Math.round(4 + ratio * 22), 0.6 + ratio * 1.8);
-            beakerGlass(fbx, fby, fbw, fbh);
-            vapor(cx, fby - 4, Math.round(3 + ratio * 8), 40);
-            /* kiềng ba chân */
-            ctx.strokeStyle = '#475569'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(cx - 92, fby + fbh + 8); ctx.lineTo(cx + 92, fby + fbh + 8); ctx.stroke();
-            [-78, 78].forEach(function (dx) {
-                ctx.beginPath(); ctx.moveTo(cx + dx * 0.82, fby + fbh + 8);
-                ctx.lineTo(cx + dx, TABLE); ctx.stroke();
-            });
-            ctx.lineCap = 'butt';
-            /* ngọn lửa nhiều lớp uốn */
-            var baseY = TABLE - 34, fh = 52 + ratio * 66;
-            var layers = [
-                ['rgba(234,88,12,.55)', 1], ['rgba(249,115,22,.8)', 0.78],
-                ['rgba(250,204,21,.92)', 0.55], ['rgba(254,249,195,.97)', 0.33],
-                ['rgba(96,165,250,.85)', 0.2]
-            ];
+        /* đèn cồn với ngọn lửa; (x, baseY) đáy đèn, heat 0..1 */
+        function alcoholLamp(x, baseY, heat) {
+            heat = heat === undefined ? 0.75 : heat;
+            shadow(x, 76);
+            var fh = 34 + heat * 30;
+            var fy = baseY - 44;
+            var layers = [['rgba(234,88,12,.5)', 1], ['rgba(249,115,22,.75)', 0.76], ['rgba(250,204,21,.92)', 0.52], ['rgba(254,249,195,.97)', 0.3], ['rgba(96,165,250,.85)', 0.18]];
             layers.forEach(function (L, li) {
-                var wob = Math.sin(t * 8.5 + li * 1.7) * (9 - li * 1.6) + Math.sin(t * 15 + li) * 3;
-                var fw = 66 * L[1] * (0.8 + ratio * 0.4), fhh = fh * L[1] * (1 + Math.sin(t * 11 + li * 2) * 0.07);
+                var wob = Math.sin(t * 8.5 + li * 1.7) * (7 - li * 1.2);
+                var fw = 34 * L[1] * (0.75 + heat * 0.45), hh = fh * L[1] * (1 + Math.sin(t * 11 + li * 2) * 0.07);
                 ctx.beginPath();
-                ctx.moveTo(cx - fw / 2, baseY);
-                ctx.bezierCurveTo(cx - fw * 0.62, baseY - fhh * 0.45, cx - fw * 0.18 + wob * 0.5, baseY - fhh * 0.78, cx + wob, baseY - fhh);
-                ctx.bezierCurveTo(cx + fw * 0.2 + wob * 0.5, baseY - fhh * 0.72, cx + fw * 0.62, baseY - fhh * 0.42, cx + fw / 2, baseY);
+                ctx.moveTo(x - fw / 2, fy);
+                ctx.bezierCurveTo(x - fw * 0.62, fy - hh * 0.45, x - fw * 0.16 + wob * 0.5, fy - hh * 0.78, x + wob, fy - hh);
+                ctx.bezierCurveTo(x + fw * 0.2 + wob * 0.5, fy - hh * 0.72, x + fw * 0.62, fy - hh * 0.42, x + fw / 2, fy);
                 ctx.closePath(); ctx.fillStyle = L[0]; ctx.fill();
             });
-            /* tia lửa nhỏ */
-            for (i = 0; i < 10; i++) {
-                var prog = (rnd(i * 7 + 3) + t * (0.5 + rnd(i))) % 1;
-                ctx.beginPath();
-                ctx.arc(cx + Math.sin(i * 2.6 + t * 3) * 26 * prog, baseY - fh * 0.7 - prog * 46, 2.2 * (1 - prog) + 0.6, 0, 7);
-                ctx.fillStyle = 'rgba(251,191,36,' + (0.9 * (1 - prog)) + ')'; ctx.fill();
-            }
-            /* đèn cồn */
-            var lg = ctx.createLinearGradient(cx - 44, 0, cx + 44, 0);
-            lg.addColorStop(0, 'rgba(186,230,253,.65)'); lg.addColorStop(0.5, 'rgba(224,242,254,.9)'); lg.addColorStop(1, 'rgba(125,211,252,.6)');
+            var lg = ctx.createLinearGradient(x - 36, 0, x + 36, 0);
+            lg.addColorStop(0, 'rgba(186,230,253,.65)'); lg.addColorStop(0.5, 'rgba(224,242,254,.92)'); lg.addColorStop(1, 'rgba(125,211,252,.6)');
             ctx.beginPath();
-            ctx.moveTo(cx - 16, baseY + 2); ctx.lineTo(cx - 44, TABLE - 8);
-            ctx.quadraticCurveTo(cx - 46, TABLE, cx - 34, TABLE);
-            ctx.lineTo(cx + 34, TABLE); ctx.quadraticCurveTo(cx + 46, TABLE, cx + 44, TABLE - 8);
-            ctx.lineTo(cx + 16, baseY + 2); ctx.closePath();
-            ctx.fillStyle = lg; ctx.fill();
-            ctx.strokeStyle = 'rgba(71,105,140,.9)'; ctx.lineWidth = 3; ctx.stroke();
-            ctx.fillStyle = 'rgba(56,189,248,.55)';
-            ctx.beginPath(); ctx.ellipse(cx, TABLE - 7, 38, 6, 0, 0, Math.PI); ctx.fill();
-            ctx.fillStyle = '#78350f'; ctx.fillRect(cx - 4, baseY - 4, 8, 10); /* bấc */
-            label('Đèn cồn', cx + 96, TABLE - 8, '#fff7ed', 13, 'left');
+            ctx.moveTo(x - 13, fy + 2); ctx.lineTo(x - 36, baseY - 6);
+            ctx.quadraticCurveTo(x - 38, baseY, x - 28, baseY);
+            ctx.lineTo(x + 28, baseY); ctx.quadraticCurveTo(x + 38, baseY, x + 36, baseY - 6);
+            ctx.lineTo(x + 13, fy + 2); ctx.closePath();
+            ctx.fillStyle = lg; ctx.fill(); glassStroke();
+            ctx.fillStyle = 'rgba(56,189,248,.5)';
+            ctx.beginPath(); ctx.ellipse(x, baseY - 6, 30, 5, 0, 0, Math.PI); ctx.fill();
+            ctx.fillStyle = '#78350f'; ctx.fillRect(x - 3.5, fy - 3, 7, 9);
+            return fy - fh;
         }
-
-        else if (kind === 'electrolysis') {
-            shadow(cx, 360);
-            var bw2 = 268, bh2 = 208, bx2 = cx - bw2 / 2, by2 = TABLE - bh2;
-            var ly2 = liquidIn(bx2, by2, bw2, bh2, 0.82, 'rgba(147,197,253,.9)',
-                               'rgba(29,78,216,' + (0.75 - ratio * 0.42) + ')', false);
-            /* bọt hai cực, anode nhanh gấp đôi */
-            risingBubbles(cx - 104, ly2, 44, by2 + bh2 - 26, Math.round(8 + ratio * 16), 1.4);
-            risingBubbles(cx + 60, ly2, 44, by2 + bh2 - 26, Math.round(16 + ratio * 26), 2.6);
-            beakerGlass(bx2, by2, bw2, bh2);
-            /* điện cực */
-            [-82, 82].forEach(function (dx, idx) {
-                var ex = cx + dx;
-                var eg = ctx.createLinearGradient(ex - 11, 0, ex + 11, 0);
-                if (idx === 0) { eg.addColorStop(0, '#92400e'); eg.addColorStop(0.5, '#d97706'); eg.addColorStop(1, '#92400e'); }
-                else { eg.addColorStop(0, '#64748b'); eg.addColorStop(0.5, '#cbd5e1'); eg.addColorStop(1, '#64748b'); }
-                ctx.fillStyle = eg; ctx.fillRect(ex - 11, by2 - 52, 22, bh2 + 18);
-                ctx.strokeStyle = 'rgba(51,65,85,.7)'; ctx.lineWidth = 2; ctx.strokeRect(ex - 11, by2 - 52, 22, bh2 + 18);
-                if (idx === 0) { /* lớp kim loại bám cathode dày dần */
-                    var coat = 2 + ratio * 9;
-                    ctx.fillStyle = 'rgba(180,83,9,.92)';
-                    ctx.fillRect(ex - 11 - coat, ly2 + 8, coat, by2 + bh2 - ly2 - 16);
-                    ctx.fillRect(ex + 11, ly2 + 8, coat, by2 + bh2 - ly2 - 16);
-                    for (i = 0; i < 14; i++) {
-                        ctx.beginPath();
-                        ctx.arc(ex - 13 - coat + rnd(i * 3) * (26 + coat * 2), ly2 + 18 + rnd(i * 7) * (bh2 - 80), 2.4, 0, 7);
-                        ctx.fillStyle = 'rgba(251,191,36,.85)'; ctx.fill();
-                    }
-                }
-                label(idx === 0 ? 'Cathode (−)' : 'Anode (+)', ex, by2 - 64, idx === 0 ? '#92400e' : '#475569', 13.5);
-            });
-            /* dây nối + nguồn pin */
-            ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 3.5;
-            ctx.beginPath(); ctx.moveTo(cx + 82, by2 - 52); ctx.quadraticCurveTo(cx + 150, 34, cx + 44, 40); ctx.stroke();
-            ctx.strokeStyle = '#1e293b';
-            ctx.beginPath(); ctx.moveTo(cx - 82, by2 - 52); ctx.quadraticCurveTo(cx - 150, 34, cx - 44, 40); ctx.stroke();
-            ctx.fillStyle = '#1e3a8a';
-            ctx.beginPath(); ctx.roundRect(cx - 46, 24, 92, 34, 8); ctx.fill();
-            ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 46, 24, 30, 34);
-            label('−', cx - 31, 48, '#1e293b', 17); label('NGUỒN', cx + 16, 46, '#fff', 12.5);
-            label('+', cx + 58, 48, '#dc2626', 16);
-            label('Bình điện phân', cx, TABLE + 30, '#fff7ed', 13);
+        function tripod(x, topY) {
+            ctx.save(); ctx.strokeStyle = '#475569'; ctx.lineWidth = 5;
+            line(x - 52, topY, x + 52, topY, '#475569', 6);
+            line(x - 44, topY, x - 56, TABLE, '#475569', 5);
+            line(x + 44, topY, x + 56, TABLE, '#475569', 5);
+            ctx.restore();
         }
-
-        else if (kind === 'crystal' && itemId === 'hoa12-trang-bac') {
-            /* Glucose tráng bạc: ống nghiệm ngâm nồi nước ấm, lớp Ag gương bám thành ống */
-            shadow(cx, 340);
-            /* nồi nước ấm */
-            var potW = 330, potH = 128, potX = cx - potW / 2, potY = TABLE - potH;
-            var wg = ctx.createLinearGradient(0, potY + 26, 0, TABLE);
-            wg.addColorStop(0, 'rgba(125,211,252,.85)'); wg.addColorStop(1, 'rgba(2,132,199,.75)');
-            ctx.fillStyle = wg;
-            ctx.beginPath();
-            ctx.moveTo(potX + 8, potY + 26); ctx.lineTo(potX + 26, TABLE - 6);
-            ctx.quadraticCurveTo(potX + 28, TABLE, potX + 44, TABLE);
-            ctx.lineTo(potX + potW - 44, TABLE);
-            ctx.quadraticCurveTo(potX + potW - 28, TABLE, potX + potW - 26, TABLE - 6);
-            ctx.lineTo(potX + potW - 8, potY + 26); ctx.closePath(); ctx.fill();
-            risingBubbles(potX + 30, potY + 30, potW - 60, TABLE - 8, 16, 0.9);
-            ctx.strokeStyle = '#64748b'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(potX, potY + 22); ctx.lineTo(potX + 24, TABLE - 4);
-            ctx.moveTo(potX + potW, potY + 22); ctx.lineTo(potX + potW - 24, TABLE - 4);
-            ctx.moveTo(potX - 4, potY + 22); ctx.lineTo(potX + potW + 4, potY + 22);
-            ctx.stroke(); ctx.lineCap = 'butt';
-            ctx.strokeStyle = '#475569'; ctx.lineWidth = 7;
-            ctx.beginPath(); ctx.arc(potX - 12, potY + 52, 15, Math.PI * 0.4, Math.PI * 1.5); ctx.stroke();
-            ctx.beginPath(); ctx.arc(potX + potW + 12, potY + 52, 15, -Math.PI * 0.5, Math.PI * 0.6); ctx.stroke();
-            vapor(cx - 110, potY + 18, 5, 34); vapor(cx + 112, potY + 18, 5, 34);
-            label('Nồi nước ấm ~60 °C', potX + 6, potY + 6, '#0369a1', 13, 'left');
-
-            /* ống nghiệm */
-            var tubeW = 86, tubeTop = 58, tubeBot = TABLE - 34, tx = cx - tubeW / 2;
-            function tubePath(inset) {
-                var a = tx + inset, b = tx + tubeW - inset, bot = tubeBot - inset;
-                ctx.beginPath();
-                ctx.moveTo(a, tubeTop); ctx.lineTo(a, bot - tubeW / 2 + inset);
-                ctx.arc(cx, bot - tubeW / 2 + inset, tubeW / 2 - inset, Math.PI, 0, true);
-                ctx.lineTo(b, tubeTop); ctx.closePath();
-            }
-            /* dung dịch glucose + Tollens trong ống */
-            ctx.save(); tubePath(4); ctx.clip();
-            var sg = ctx.createLinearGradient(0, tubeTop + 70, 0, tubeBot);
-            sg.addColorStop(0, 'rgba(254,249,195,.95)'); sg.addColorStop(1, 'rgba(253,224,71,.85)');
-            ctx.fillStyle = sg; ctx.fillRect(tx, tubeTop + 72, tubeW, tubeBot - tubeTop);
-            /* lớp bạc bám thành ống: phủ dần từ đáy lên theo ratio */
-            var cover = 0.1 + ratio * 0.9;
-            var coatTop = tubeBot - (tubeBot - tubeTop - 76) * cover;
-            var ag = ctx.createLinearGradient(tx, 0, tx + tubeW, 0);
-            ag.addColorStop(0, '#94a3b8'); ag.addColorStop(0.28, '#f8fafc');
-            ag.addColorStop(0.52, '#cbd5e1'); ag.addColorStop(0.76, '#ffffff'); ag.addColorStop(1, '#94a3b8');
-            ctx.fillStyle = ag; ctx.globalAlpha = 0.55 + ratio * 0.45;
-            ctx.fillRect(tx, coatTop, tubeW, tubeBot - coatTop);
-            ctx.globalAlpha = 1;
-            /* vệt sáng gương + lấp lánh trên lớp Ag */
+        /* nhiệt kế đứng tại x, bóng ở botY */
+        function thermometer(x, topY, botY, frac, color) {
+            ctx.save();
             ctx.fillStyle = 'rgba(255,255,255,.85)';
-            ctx.fillRect(tx + 14, coatTop + 8, 9, tubeBot - coatTop - 30);
-            ctx.fillRect(tx + tubeW - 26, coatTop + 20, 5, tubeBot - coatTop - 56);
-            for (i = 0; i < 18; i++) {
-                var tw2 = 0.5 + 0.5 * Math.sin(t * 3.6 + i * 2.7);
-                if (tw2 < 0.6) continue;
-                var spx = tx + 10 + rnd(i * 13 + 4) * (tubeW - 20);
-                var spy = coatTop + 12 + rnd(i * 17 + 6) * Math.max(16, tubeBot - coatTop - 30);
-                var sr2 = 3 + tw2 * 6;
-                ctx.strokeStyle = 'rgba(255,255,255,' + tw2 + ')'; ctx.lineWidth = 1.8;
-                ctx.beginPath();
-                ctx.moveTo(spx - sr2, spy); ctx.lineTo(spx + sr2, spy);
-                ctx.moveTo(spx, spy - sr2); ctx.lineTo(spx, spy + sr2); ctx.stroke();
+            ctx.strokeStyle = GLASS; ctx.lineWidth = 2;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(x - 5, topY, 10, botY - topY, 5); else ctx.rect(x - 5, topY, 10, botY - topY);
+            ctx.fill(); ctx.stroke();
+            var colH = (botY - topY - 14) * Math.max(0.06, Math.min(1, frac));
+            ctx.fillStyle = color || '#dc2626';
+            ctx.fillRect(x - 2, botY - 8 - colH, 4, colH);
+            ctx.beginPath(); ctx.arc(x, botY - 4, 8, 0, 7); ctx.fill();
+            ctx.strokeStyle = 'rgba(100,140,180,.7)'; ctx.lineWidth = 1.2;
+            for (var m = 0; m <= 5; m++) { var my = topY + 8 + m * (botY - topY - 22) / 5; line(x + 5, my, x + (m % 5 === 0 ? 13 : 10), my, 'rgba(100,140,180,.7)', 1.2); }
+            ctx.restore();
+        }
+        /* buret: miệng trên (x, topY), khóa + đầu nhỏ ở botY; giọt rơi xuống dropToY */
+        function burette(x, topY, botY, frac, color, dropToY) {
+            ctx.save();
+            ctx.fillStyle = 'rgba(224,242,254,.3)'; ctx.fillRect(x - 9, topY, 18, botY - topY - 26);
+            var lh = (botY - topY - 30) * frac;
+            ctx.fillStyle = color || 'rgba(125,211,252,.85)';
+            ctx.fillRect(x - 7, botY - 28 - lh, 14, lh);
+            ctx.strokeStyle = GLASS; ctx.lineWidth = 2.4;
+            ctx.strokeRect(x - 9, topY, 18, botY - topY - 26);
+            ctx.strokeStyle = 'rgba(71,105,140,.65)'; ctx.lineWidth = 1.1;
+            for (var m = 0; m <= 10; m++) {
+                var my = topY + 8 + m * (botY - topY - 44) / 10;
+                line(x + 2, my, x + (m % 5 === 0 ? 9 : 6), my, 'rgba(71,105,140,.65)', 1.1);
+            }
+            ctx.fillStyle = '#0ea5e9';
+            ctx.beginPath(); ctx.arc(x, botY - 18, 7, 0, 7); ctx.fill();
+            line(x, botY - 18, x + 16, botY - 26, '#0369a1', 4);
+            ctx.beginPath();
+            ctx.moveTo(x - 5, botY - 12); ctx.lineTo(x + 5, botY - 12); ctx.lineTo(x, botY + 4); ctx.closePath();
+            ctx.fillStyle = 'rgba(224,242,254,.8)'; ctx.fill(); glassStroke();
+            if (dropToY && dropToY > botY + 8) {
+                var prog = (t * 0.9) % 1;
+                var dy = botY + 6 + prog * (dropToY - botY - 8);
+                ctx.fillStyle = 'rgba(56,189,248,.9)';
+                ctx.beginPath(); ctx.ellipse(x, dy, 3.4, 5, 0, 0, 7); ctx.fill();
             }
             ctx.restore();
-            tubePath(0);
-            ctx.strokeStyle = 'rgba(71,105,140,.95)'; ctx.lineWidth = 3.5; ctx.stroke();
-            ctx.beginPath(); ctx.ellipse(cx, tubeTop, tubeW / 2, 7, 0, 0, 7);
-            ctx.strokeStyle = 'rgba(71,105,140,.6)'; ctx.lineWidth = 2.5; ctx.stroke();
-            /* nhãn lớp Ag */
-            var lyAg = Math.max(tubeTop + 96, coatTop + 44);
-            ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(tx + tubeW - 6, lyAg); ctx.lineTo(tx + tubeW + 42, lyAg - 16); ctx.stroke();
-            label('Lớp Ag (gương bạc)', tx + tubeW + 48, lyAg - 12, '#475569', 13.5, 'left');
-            label('Glucose + Tollens', tx - 14, tubeTop + 92, '#a16207', 13, 'right');
-            label('Bạc bám thành ống nghiệm thành lớp gương sáng', cx, TABLE + 30, '#fff7ed', 13);
         }
-
-        else if (kind === 'crystal' && itemId === 'hoa12-fe-cuso4') {
-            /* Sắt đẩy đồng: đinh Fe ngâm CuSO4, lớp Cu đỏ cam bám dày dần, dung dịch nhạt màu */
-            shadow(cx, 320);
-            var bw4 = 280, bh4 = 216, bx4 = cx - bw4 / 2, by4 = TABLE - bh4;
-            var blueA = 0.92 - ratio * 0.55;
-            var ly4 = liquidIn(bx4, by4, bw4, bh4, 0.8,
-                'rgba(96,165,250,' + blueA + ')', 'rgba(29,78,216,' + blueA + ')', false);
-            risingBubbles(bx4, ly4, bw4, TABLE - 8, 7, 0.45);
-            beakerGlass(bx4, by4, bw4, bh4);
-
-            /* đinh sắt cắm chéo: đầu đinh trên miệng cốc, mũi chạm gần đáy */
-            var hx = cx - 66, hy = by4 - 42;              /* đầu đinh */
-            var tipx = cx + 58, tipy = TABLE - 26;         /* mũi đinh */
-            var dxn = tipx - hx, dyn = tipy - hy, lenN = Math.hypot(dxn, dyn);
-            var ux = dxn / lenN, uy = dyn / lenN, nx = -uy, ny = ux;
-            function nailSeg(f0, f1, halfW, fill) {
-                var ax = hx + dxn * f0, ay = hy + dyn * f0;
-                var bx5 = hx + dxn * f1, by5 = hy + dyn * f1;
-                ctx.beginPath();
-                ctx.moveTo(ax + nx * halfW, ay + ny * halfW);
-                ctx.lineTo(bx5 + nx * halfW * (f1 >= 1 ? 0.12 : 1), by5 + ny * halfW * (f1 >= 1 ? 0.12 : 1));
-                ctx.lineTo(bx5 - nx * halfW * (f1 >= 1 ? 0.12 : 1), by5 - ny * halfW * (f1 >= 1 ? 0.12 : 1));
-                ctx.lineTo(ax - nx * halfW, ay - ny * halfW);
-                ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
-                ctx.strokeStyle = 'rgba(51,65,85,.55)'; ctx.lineWidth = 1.6; ctx.stroke();
+        function dropper(x, y, color, dropToY) {
+            ctx.save();
+            ctx.fillStyle = '#f472b6';
+            ctx.beginPath(); ctx.ellipse(x, y - 34, 11, 14, 0, 0, 7); ctx.fill();
+            ctx.strokeStyle = '#be185d'; ctx.lineWidth = 2; ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x - 6, y - 24); ctx.lineTo(x - 2.4, y + 22); ctx.lineTo(x + 2.4, y + 22); ctx.lineTo(x + 6, y - 24);
+            ctx.closePath(); ctx.fillStyle = 'rgba(224,242,254,.55)'; ctx.fill(); glassStroke();
+            ctx.fillStyle = color || 'rgba(56,189,248,.85)';
+            ctx.beginPath(); ctx.moveTo(x - 4, y - 2); ctx.lineTo(x - 2, y + 20); ctx.lineTo(x + 2, y + 20); ctx.lineTo(x + 4, y - 2);
+            ctx.closePath(); ctx.fill();
+            if (dropToY) {
+                var prog = (t * 0.8) % 1;
+                ctx.beginPath(); ctx.ellipse(x, y + 26 + prog * (dropToY - y - 28), 3.2, 4.8, 0, 0, 7); ctx.fill();
             }
-            /* thân đinh Fe xám */
-            var feG = ctx.createLinearGradient(hx - 14, hy, hx + 14, hy + 30);
-            feG.addColorStop(0, '#cbd5e1'); feG.addColorStop(0.5, '#94a3b8'); feG.addColorStop(1, '#64748b');
-            nailSeg(0, 1, 10, feG);
-            /* lớp Cu bám từ mũi đinh lan dần lên theo ratio, dày dần */
-            var submerged = 0.34; /* phần đinh ngập trong dung dịch bắt đầu từ đây */
-            var cuFrom = 1 - (1 - submerged) * (0.18 + ratio * 0.82);
-            var cuG = ctx.createLinearGradient(hx - 16, hy, hx + 16, hy + 34);
-            cuG.addColorStop(0, '#fdba74'); cuG.addColorStop(0.45, '#ea580c'); cuG.addColorStop(1, '#9a3412');
-            nailSeg(cuFrom, 1, 10 + ratio * 6, cuG);
-            /* bề mặt Cu xù xì: hạt nhỏ bám quanh đoạn đã phủ */
-            for (i = 0; i < 46; i++) {
-                var f6 = cuFrom + rnd(i * 7 + 2) * (1 - cuFrom);
-                var gx = hx + dxn * f6 + nx * (rnd(i * 11) - 0.5) * (20 + ratio * 12);
-                var gy = hy + dyn * f6 + ny * (rnd(i * 11) - 0.5) * (20 + ratio * 12);
-                ctx.beginPath(); ctx.arc(gx, gy, 2 + rnd(i * 13) * (2.4 + ratio * 2.6), 0, 7);
-                ctx.fillStyle = i % 3 ? 'rgba(234,88,12,.9)' : 'rgba(194,65,12,.95)'; ctx.fill();
-            }
-            /* đầu đinh */
-            ctx.save(); ctx.translate(hx, hy); ctx.rotate(Math.atan2(uy, ux));
-            ctx.fillStyle = '#64748b'; ctx.fillRect(-7, -24, 13, 48);
-            ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(-7, -24, 13, 9);
-            ctx.strokeStyle = 'rgba(51,65,85,.7)'; ctx.lineWidth = 2; ctx.strokeRect(-7, -24, 13, 48);
             ctx.restore();
-            label('Đinh Fe', hx - 16, hy - 30, '#475569', 13.5, 'right');
-            var cuLabX = hx + dxn * 0.86, cuLabY = hy + dyn * 0.86;
-            ctx.strokeStyle = '#9a3412'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(cuLabX + 12, cuLabY); ctx.lineTo(cuLabX + 58, cuLabY - 22); ctx.stroke();
-            label('Lớp Cu đỏ cam', cuLabX + 62, cuLabY - 18, '#9a3412', 13.5, 'left');
-            label('Dung dịch CuSO₄' + (ratio > 0.45 ? ' (đã nhạt màu)' : ''), bx4 + 12, ly4 + 24, '#eff6ff', 13, 'left');
-            label('Fe đẩy Cu ra khỏi dung dịch, đồng bám trên đinh', cx, TABLE + 30, '#fff7ed', 13);
         }
-
-        else if (kind === 'crystal' && itemId === 'li12-phong-xa') {
-            /* Phóng xạ: lưới hạt nhân phân rã dần + tia α/β/γ + đường cong N(t) */
-            var halfLives = ratio * 6;
-            var remain = Math.pow(0.5, halfLives);
-            /* khung lưới hạt nhân bên trái */
-            var gx0 = 56, gy0 = 64, cols = 8, rows = 7, gap = 42;
-            ctx.fillStyle = 'rgba(255,255,255,.72)';
-            ctx.beginPath(); ctx.roundRect(gx0 - 26, gy0 - 40, cols * gap + 22, rows * gap + 58, 16); ctx.fill();
-            ctx.strokeStyle = 'rgba(100,116,139,.5)'; ctx.lineWidth = 2; ctx.stroke();
-            label('Các hạt nhân', gx0 + cols * gap / 2 - 12, gy0 - 16, '#334155', 13.5);
-            var aliveCount = 0;
-            for (i = 0; i < cols * rows; i++) {
-                var px2 = gx0 + (i % cols) * gap, py2 = gy0 + Math.floor(i / cols) * gap;
-                var alive = rnd(i * 3 + 9) < remain;
-                if (alive) aliveCount++;
-                var pulse = alive ? 1 + Math.sin(t * 3 + i) * 0.06 : 1;
-                var ng = ctx.createRadialGradient(px2 - 5, py2 - 5, 2, px2, py2, 15 * pulse);
-                if (alive) { ng.addColorStop(0, '#c4b5fd'); ng.addColorStop(0.6, '#7c3aed'); ng.addColorStop(1, '#4c1d95'); }
-                else { ng.addColorStop(0, '#e2e8f0'); ng.addColorStop(1, '#94a3b8'); }
-                ctx.beginPath(); ctx.arc(px2, py2, 14 * pulse, 0, 7);
-                ctx.fillStyle = ng; ctx.fill();
-                ctx.strokeStyle = alive ? 'rgba(76,29,149,.7)' : 'rgba(100,116,139,.55)';
-                ctx.lineWidth = 1.6; ctx.stroke();
-                if (alive) { /* proton/neutron tượng trưng */
-                    ctx.fillStyle = 'rgba(255,255,255,.85)';
-                    [[-5, -3], [5, -5], [0, 5]].forEach(function (o) {
-                        ctx.beginPath(); ctx.arc(px2 + o[0], py2 + o[1], 3.1, 0, 7); ctx.fill();
-                    });
-                }
-            }
-            /* tia α β γ bay ra từ vài hạt nhân */
-            var rays = [
-                { sym: 'α', color: '#dc2626', seed: 5, ang: -0.7 },
-                { sym: 'β', color: '#2563eb', seed: 23, ang: 0.25 },
-                { sym: 'γ', color: '#d97706', seed: 41, ang: -1.25 }
-            ];
-            rays.forEach(function (ray, ri) {
-                var srcI = ray.seed % (cols * rows);
-                var sx3 = gx0 + (srcI % cols) * gap, sy3 = gy0 + Math.floor(srcI / cols) * gap;
-                for (var k2 = 0; k2 < 3; k2++) {
-                    var prog2 = (t * 0.55 + k2 / 3 + ri * 0.21) % 1;
-                    var dist = 20 + prog2 * 105;
-                    var rx = sx3 + Math.cos(ray.ang) * dist;
-                    var ry = sy3 + Math.sin(ray.ang) * dist + (ri === 2 ? Math.sin(prog2 * 22) * 5 : 0);
-                    ctx.beginPath(); ctx.arc(rx, ry, ri === 0 ? 5.5 : 3.6, 0, 7);
-                    ctx.fillStyle = ray.color; ctx.globalAlpha = 1 - prog2 * 0.75; ctx.fill(); ctx.globalAlpha = 1;
-                    if (k2 === 0) label(ray.sym, rx + 12, ry - 8, ray.color, 16, 'left');
-                }
-                ctx.strokeStyle = ray.color; ctx.globalAlpha = 0.35; ctx.lineWidth = 2;
-                ctx.setLineDash([4, 5]);
-                ctx.beginPath(); ctx.moveTo(sx3, sy3);
-                ctx.lineTo(sx3 + Math.cos(ray.ang) * 118, sy3 + Math.sin(ray.ang) * 118); ctx.stroke();
-                ctx.setLineDash([]); ctx.globalAlpha = 1;
-            });
-            label('Còn ' + aliveCount + '/' + (cols * rows) + ' hạt (' +
-                  Math.round(remain * 100) + '%)', gx0 + cols * gap / 2 - 12, gy0 + rows * gap + 14, '#4c1d95', 13.5);
-
-            /* đường cong số hạt còn lại bên phải */
-            var ax0 = 448, ay0 = 292, aw = 138, ah = 196;
-            ctx.fillStyle = 'rgba(255,255,255,.72)';
-            ctx.beginPath(); ctx.roundRect(ax0 - 34, ay0 - ah - 42, aw + 56, ah + 84, 16); ctx.fill();
-            ctx.strokeStyle = 'rgba(100,116,139,.5)'; ctx.lineWidth = 2; ctx.stroke();
-            ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.5;
-            ctx.beginPath(); ctx.moveTo(ax0, ay0 - ah); ctx.lineTo(ax0, ay0); ctx.lineTo(ax0 + aw, ay0); ctx.stroke();
-            ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
-            for (i = 1; i <= 3; i++) {
-                ctx.beginPath(); ctx.moveTo(ax0, ay0 - ah * Math.pow(0.5, i));
-                ctx.lineTo(ax0 + aw * i / 6, ay0 - ah * Math.pow(0.5, i)); ctx.stroke();
-            }
-            ctx.setLineDash([]);
+        /* ống sinh hàn nghiêng từ (x1,y1) tới (x2,y2): áo nước + nước vào dưới, ra trên */
+        function condenser(x1, y1, x2, y2) {
+            var a = Math.atan2(y2 - y1, x2 - x1), len = Math.hypot(x2 - x1, y2 - y1);
+            ctx.save(); ctx.translate(x1, y1); ctx.rotate(a);
+            /* áo nước */
+            var jg = ctx.createLinearGradient(0, -17, 0, 17);
+            jg.addColorStop(0, 'rgba(186,230,253,.55)'); jg.addColorStop(0.5, 'rgba(125,211,252,.75)'); jg.addColorStop(1, 'rgba(56,189,248,.6)');
+            ctx.fillStyle = jg;
             ctx.beginPath();
-            for (i = 0; i <= 60; i++) {
-                var fx = i / 60, fy = Math.pow(0.5, fx * 6);
-                var cxp = ax0 + fx * aw, cyp = ay0 - fy * ah;
-                i ? ctx.lineTo(cxp, cyp) : ctx.moveTo(cxp, cyp);
+            if (ctx.roundRect) ctx.roundRect(len * 0.14, -17, len * 0.72, 34, 12); else ctx.rect(len * 0.14, -17, len * 0.72, 34);
+            ctx.fill(); ctx.strokeStyle = GLASS; ctx.lineWidth = 2.4; ctx.stroke();
+            /* dòng nước trong áo */
+            ctx.save(); ctx.beginPath(); ctx.rect(len * 0.14, -17, len * 0.72, 34); ctx.clip();
+            ctx.strokeStyle = 'rgba(2,132,199,.55)'; ctx.lineWidth = 2.4;
+            for (var i = 0; i < 7; i++) {
+                var px = len * 0.16 + ((rnd(i * 3) + t * 0.22) % 1) * len * 0.68;
+                ctx.beginPath(); ctx.moveTo(px, 9); ctx.quadraticCurveTo(px - 14, 0, px, -9); ctx.stroke();
             }
-            ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 3.5; ctx.stroke();
-            var mxp = ax0 + ratio * aw, myp = ay0 - remain * ah;
-            ctx.strokeStyle = 'rgba(220,38,38,.65)'; ctx.lineWidth = 1.8; ctx.setLineDash([4, 4]);
-            ctx.beginPath(); ctx.moveTo(mxp, ay0); ctx.lineTo(mxp, myp); ctx.lineTo(ax0, myp); ctx.stroke();
-            ctx.setLineDash([]);
-            ctx.beginPath(); ctx.arc(mxp, myp, 6.5, 0, 7);
-            ctx.fillStyle = '#dc2626'; ctx.fill();
-            ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke();
-            label('N', ax0 - 12, ay0 - ah - 8, '#334155', 14, 'right');
-            label('N₀', ax0 - 8, ay0 - ah + 5, '#475569', 12, 'right');
-            label('t/T', ax0 + aw - 4, ay0 + 22, '#334155', 13);
-            label('N = N₀·(1/2)^(t/T)', ax0 + aw / 2, ay0 - ah - 24, '#4c1d95', 13);
-            label('Sau mỗi chu kì bán rã, số hạt còn lại giảm một nửa', cx, TABLE + 30, '#fff7ed', 13);
-        }
-
-        else if (kind === 'crystal') { /* fallback: cụm tinh thể chung */
-            shadow(cx, 320);
-            /* cốc dung dịch bão hòa */
-            var bw3 = 300, bh3 = 150, bx3 = cx - bw3 / 2, by3 = TABLE - bh3;
-            var ly3 = liquidIn(bx3, by3, bw3, bh3, 0.78, 'rgba(196,181,253,.75)', 'rgba(109,40,217,.5)', false);
-            beakerGlass(bx3, by3, bw3, bh3);
-            /* cụm tinh thể mọc từ đáy, lớn dần theo ratio */
-            var grow = 0.35 + ratio * 0.85;
-            var shards = [
-                [-96, 0.62, -0.34, '#7c3aed'], [-58, 0.95, -0.16, '#8b5cf6'], [-16, 1.25, 0.02, '#a78bfa'],
-                [26, 1.05, 0.14, '#7c3aed'], [64, 0.8, 0.3, '#38bdf8'], [100, 0.52, 0.44, '#60a5fa'],
-                [-38, 0.55, -0.42, '#38bdf8'], [48, 0.6, 0.4, '#c084fc']
-            ];
-            shards.forEach(function (sh, si) {
-                var shH = 128 * sh[1] * grow * (1 + Math.sin(t * 1.4 + si) * 0.012);
-                var shW = 34 * sh[1] * (0.7 + grow * 0.45);
-                var baseX = cx + sh[0], baseY = TABLE - 8, tilt = sh[2];
-                var tipX = baseX + Math.sin(tilt) * shH, tipY = baseY - Math.cos(tilt) * shH;
-                var mx = baseX + Math.sin(tilt) * shH * 0.62, my = baseY - Math.cos(tilt) * shH * 0.62;
-                var px = Math.cos(tilt), py = Math.sin(tilt);
-                var facets = [
-                    [sh[3], [[baseX - px * shW / 2, baseY - py * shW / 2], [mx - px * shW / 2, my - py * shW / 2], [tipX, tipY], [mx, my], [baseX, baseY]]],
-                    ['rgba(255,255,255,.45)', [[baseX, baseY], [mx, my], [tipX, tipY], [mx + px * shW / 2, my + py * shW / 2], [baseX + px * shW / 2, baseY + py * shW / 2]]]
-                ];
-                facets.forEach(function (fc) {
-                    ctx.beginPath();
-                    fc[1].forEach(function (pt, pi) { pi ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]); });
-                    ctx.closePath(); ctx.fillStyle = fc[0]; ctx.globalAlpha = 0.92; ctx.fill(); ctx.globalAlpha = 1;
-                    ctx.strokeStyle = 'rgba(76,29,149,.55)'; ctx.lineWidth = 1.6; ctx.stroke();
-                });
-                /* cạnh sáng giữa */
-                ctx.beginPath(); ctx.moveTo(baseX, baseY); ctx.lineTo(tipX, tipY);
-                ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 2; ctx.stroke();
-            });
-            /* lấp lánh */
-            for (i = 0; i < 16; i++) {
-                var tw = 0.5 + 0.5 * Math.sin(t * 3.4 + i * 2.39);
-                if (tw < 0.55) continue;
-                var sx = cx - 130 + rnd(i * 13 + 1) * 260;
-                var sy = TABLE - 30 - rnd(i * 17 + 2) * 150 * grow;
-                var sr = 4 + tw * 8;
-                ctx.strokeStyle = 'rgba(255,255,255,' + (tw * 0.95) + ')'; ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(sx - sr, sy); ctx.lineTo(sx + sr, sy);
-                ctx.moveTo(sx, sy - sr); ctx.lineTo(sx, sy + sr);
-                ctx.moveTo(sx - sr * 0.6, sy - sr * 0.6); ctx.lineTo(sx + sr * 0.6, sy + sr * 0.6);
-                ctx.moveTo(sx + sr * 0.6, sy - sr * 0.6); ctx.lineTo(sx - sr * 0.6, sy + sr * 0.6);
-                ctx.stroke();
+            ctx.restore();
+            /* ống trong + hơi ngưng tụ */
+            ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(-4, -6, len + 8, 12);
+            ctx.strokeStyle = GLASS; ctx.lineWidth = 2.2;
+            line(-4, -6, len + 4, -6, GLASS, 2.2); line(-4, 6, len + 4, 6, GLASS, 2.2);
+            for (var d = 0; d < 9; d++) {
+                var prog = (rnd(d * 7) + t * 0.3) % 1;
+                var dx = prog * len;
+                ctx.fillStyle = 'rgba(56,189,248,' + (0.25 + prog * 0.65) + ')';
+                ctx.beginPath(); ctx.arc(dx, 3.4, 1.8 + prog * 2.2, 0, 7); ctx.fill();
             }
-            risingBubbles(bx3, ly3, bw3, TABLE - 6, 8, 0.5);
-            label('Tinh thể mọc dần trong dung dịch bão hòa', cx, TABLE + 30, '#fff7ed', 13);
+            /* vòi nước: vào ở đầu thấp (phải), ra ở đầu cao (trái) */
+            ctx.strokeStyle = '#0369a1'; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(len * 0.8, 15); ctx.lineTo(len * 0.8, 34); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(len * 0.2, -15); ctx.lineTo(len * 0.2, -34); ctx.stroke();
+            ctx.restore();
+            /* mũi tên + nhãn nước vào/ra (tọa độ thật) */
+            function pt(fx, fy) { return [x1 + Math.cos(a) * fx - Math.sin(a) * fy, y1 + Math.sin(a) * fx + Math.cos(a) * fy]; }
+            var pin = pt(len * 0.8, 44), pin2 = pt(len * 0.8, 30);
+            var pout = pt(len * 0.2, -30), pout2 = pt(len * 0.2, -46);
+            arrow(pin[0], pin[1], pin2[0], pin2[1], '#0284c7', 3);
+            arrow(pout[0], pout[1], pout2[0], pout2[1], '#0284c7', 3);
+            label('Nước vào', pin[0] + 8, pin[1] + 2, pin[0], pin[1]);
+            label('Nước ra', pout2[0] + 8, pout2[1] - 8, pout2[0], pout2[1]);
         }
-
-        else if (kind === 'spring') {
-            shadow(cx - 40, 260);
-            /* giá đỡ */
-            ctx.strokeStyle = '#475569'; ctx.lineWidth = 8; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(150, TABLE); ctx.lineTo(150, 52); ctx.lineTo(430, 52); ctx.stroke();
-            ctx.fillStyle = '#334155'; ctx.fillRect(96, TABLE - 8, 150, 10);
-            ctx.lineCap = 'butt';
-            /* dao động */
-            var amp = 16 + ratio * 46, om = 2.6 + ratio * 1.6;
-            var disp = Math.cos(t * om) * amp;
-            var topY = 56, restLen = 150, botY = topY + restLen + disp;
-            var sx2 = 330;
-            /* thước đo bên cạnh */
-            ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(452, 60, 34, 240);
-            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.strokeRect(452, 60, 34, 240);
-            ctx.fillStyle = '#64748b';
-            for (i = 0; i <= 12; i++) ctx.fillRect(452, 60 + i * 20, i % 2 ? 12 : 20, 2);
-            label('cm', 469, 52, '#475569', 12);
-            /* lò xo xoắn zigzag cuộn */
-            var coils = 11;
-            ctx.beginPath(); ctx.moveTo(sx2, topY);
-            for (i = 0; i <= coils * 2; i++) {
-                var yy = topY + (botY - topY) * i / (coils * 2);
-                var xx = sx2 + (i % 2 ? 30 : -30) * (i === 0 || i === coils * 2 ? 0 : 1);
-                ctx.lineTo(xx, yy);
-            }
-            ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(sx2, topY);
-            for (i = 0; i <= coils * 2; i++) {
-                var yy2 = topY + (botY - topY) * i / (coils * 2);
-                var xx2 = sx2 + (i % 2 ? 30 : -30) * (i === 0 || i === coils * 2 ? 0 : 1);
-                ctx.lineTo(xx2 - 3, yy2 - 2);
-            }
-            ctx.strokeStyle = 'rgba(147,197,253,.8)'; ctx.lineWidth = 2; ctx.stroke();
-            /* quả nặng */
-            var mg = ctx.createLinearGradient(sx2 - 42, 0, sx2 + 42, 0);
-            mg.addColorStop(0, '#7c2d12'); mg.addColorStop(0.35, '#ea580c'); mg.addColorStop(0.55, '#fdba74'); mg.addColorStop(1, '#9a3412');
-            ctx.fillStyle = mg;
-            ctx.beginPath(); ctx.roundRect(sx2 - 44, botY, 88, 62, 10); ctx.fill();
-            ctx.strokeStyle = 'rgba(124,45,18,.8)'; ctx.lineWidth = 2.5; ctx.stroke();
-            ctx.fillStyle = 'rgba(255,255,255,.55)';
-            ctx.beginPath(); ctx.ellipse(sx2 - 24, botY + 14, 12, 6, -0.5, 0, 7); ctx.fill();
-            label('m', sx2, botY + 40, '#fff', 20);
-            /* vạch vị trí cân bằng + mũi tên chỉ */
-            ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(220,38,38,.75)'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(210, topY + restLen + 31); ctx.lineTo(452, topY + restLen + 31); ctx.stroke();
-            ctx.setLineDash([]);
-            label('VTCB', 222, topY + restLen + 22, '#dc2626', 12, 'left');
-            ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.moveTo(414, botY + 31); ctx.lineTo(446, botY + 31); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(446, botY + 31); ctx.lineTo(436, botY + 25); ctx.lineTo(436, botY + 37); ctx.closePath();
-            ctx.fillStyle = '#dc2626'; ctx.fill();
-        }
-
-        else if (kind === 'lens') {
-            /* trục chính */
-            var axisY = 196;
-            ctx.strokeStyle = 'rgba(71,85,105,.8)'; ctx.lineWidth = 2; ctx.setLineDash([10, 7]);
-            ctx.beginPath(); ctx.moveTo(26, axisY); ctx.lineTo(W - 26, axisY); ctx.stroke(); ctx.setLineDash([]);
-            /* vật sáng mũi tên */
-            var objX = 118, objH = 92, lensX = 318, f = 96;
-            ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(objX, axisY); ctx.lineTo(objX, axisY - objH); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(objX, axisY - objH - 4); ctx.lineTo(objX - 11, axisY - objH + 16);
-            ctx.lineTo(objX + 11, axisY - objH + 16); ctx.closePath(); ctx.fillStyle = '#dc2626'; ctx.fill();
-            ctx.lineCap = 'butt';
-            label('Vật AB', objX, axisY + 30, '#b91c1c', 13.5);
-            /* ảnh thật ngược chiều: 1/f = 1/d + 1/d' */
-            var d = lensX - objX, dp = 1 / (1 / f - 1 / d), imgX = lensX + dp, imgH = objH * dp / d;
-            /* tia sáng chuyển động: chấm sáng chạy dọc tia */
-            var rays = [
-                [[objX, axisY - objH], [lensX, axisY - objH], [imgX, axisY + imgH]],
-                [[objX, axisY - objH], [lensX, axisY], [imgX, axisY + imgH]],
-                [[objX, axisY - objH], [lensX, axisY + imgH], [imgX, axisY + imgH]]
-            ];
-            rays.forEach(function (ray, ri) {
-                ctx.beginPath();
-                ray.forEach(function (pt, pi) { pi ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]); });
-                ctx.strokeStyle = ['rgba(245,158,11,.95)', 'rgba(14,165,233,.95)', 'rgba(168,85,247,.9)'][ri];
-                ctx.lineWidth = 3; ctx.stroke();
-                /* hạt sáng chạy */
-                for (var s = 0; s < 3; s++) {
-                    var prog = (t * 0.45 + s / 3 + ri * 0.13) % 1;
-                    var segLens = [Math.hypot(ray[1][0] - ray[0][0], ray[1][1] - ray[0][1]),
-                                   Math.hypot(ray[2][0] - ray[1][0], ray[2][1] - ray[1][1])];
-                    var dist = prog * (segLens[0] + segLens[1]), px2, py2;
-                    if (dist < segLens[0]) { var u = dist / segLens[0]; px2 = ray[0][0] + (ray[1][0] - ray[0][0]) * u; py2 = ray[0][1] + (ray[1][1] - ray[0][1]) * u; }
-                    else { var u2 = (dist - segLens[0]) / segLens[1]; px2 = ray[1][0] + (ray[2][0] - ray[1][0]) * u2; py2 = ray[1][1] + (ray[2][1] - ray[1][1]) * u2; }
-                    ctx.beginPath(); ctx.arc(px2, py2, 4.5, 0, 7);
-                    ctx.fillStyle = '#fef08a'; ctx.fill();
-                    ctx.strokeStyle = 'rgba(217,119,6,.9)'; ctx.lineWidth = 1.5; ctx.stroke();
-                }
-            });
-            /* thấu kính lồi */
-            var lg2 = ctx.createLinearGradient(lensX - 20, 0, lensX + 20, 0);
-            lg2.addColorStop(0, 'rgba(125,211,252,.35)'); lg2.addColorStop(0.5, 'rgba(224,242,254,.85)'); lg2.addColorStop(1, 'rgba(125,211,252,.35)');
-            ctx.beginPath();
-            ctx.moveTo(lensX, axisY - 128);
-            ctx.quadraticCurveTo(lensX + 34, axisY, lensX, axisY + 128);
-            ctx.quadraticCurveTo(lensX - 34, axisY, lensX, axisY - 128);
-            ctx.closePath(); ctx.fillStyle = lg2; ctx.fill();
-            ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3.5; ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(lensX - 12, axisY - 92); ctx.quadraticCurveTo(lensX - 22, axisY, lensX - 12, axisY + 70);
-            ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineCap = 'butt';
-            /* chân đế */
-            ctx.strokeStyle = '#475569'; ctx.lineWidth = 6;
-            ctx.beginPath(); ctx.moveTo(lensX, axisY + 128); ctx.lineTo(lensX, TABLE); ctx.stroke();
-            ctx.fillStyle = '#334155'; ctx.fillRect(lensX - 52, TABLE - 6, 104, 8);
-            shadow(lensX, 150);
-            /* tiêu điểm F, F' và quang tâm O */
-            [[lensX - f, 'F'], [lensX + f, "F'"], [lensX, 'O']].forEach(function (pt) {
-                ctx.beginPath(); ctx.arc(pt[0], axisY, 5, 0, 7);
-                ctx.fillStyle = '#1d4ed8'; ctx.fill();
-                label(pt[1], pt[0], axisY + 30, '#1d4ed8', 14);
-            });
-            /* ảnh */
-            ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(imgX, axisY); ctx.lineTo(imgX, axisY + imgH); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(imgX, axisY + imgH + 4); ctx.lineTo(imgX - 11, axisY + imgH - 16);
-            ctx.lineTo(imgX + 11, axisY + imgH - 16); ctx.closePath(); ctx.fillStyle = '#16a34a'; ctx.fill();
-            ctx.lineCap = 'butt';
-            label("Ảnh A'B'", imgX, axisY + imgH + 34 > TABLE - 8 ? axisY - 16 : axisY + imgH + 34, '#15803d', 13.5);
-            label('Thấu kính hội tụ', lensX, 44, '#0369a1', 14);
-        }
-
-        else if (kind === 'circuit') {
-            shadow(cx, 420);
-            var x1 = 110, x2 = W - 110, y1 = 86, y2 = TABLE - 54;
-            var glow = 0.15 + ratio * 0.85;
-            /* dây nối */
-            ctx.strokeStyle = '#334155'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
-            ctx.beginPath();
-            ctx.moveTo(x1, y2); ctx.lineTo(x1, y1); ctx.lineTo(x2 - 44, y1);
-            ctx.moveTo(x2 + 44, y1); ctx.lineTo(x2, y1); ctx.lineTo(x2, y2); ctx.lineTo(cx + 52, y2);
-            ctx.moveTo(cx - 52, y2); ctx.lineTo(x1, y2);
+        /* ống dẫn khí qua các điểm, hạt khí chạy dọc */
+        function gasTube(pts, speed) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(100,140,180,.9)'; ctx.lineWidth = 7; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+            for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
             ctx.stroke();
-            /* electron chạy dọc mạch */
-            var path = [[x1, y2], [x1, y1], [x2, y1], [x2, y2], [x1, y2]];
-            var segL = [], total = 0;
-            for (i = 0; i < 4; i++) { var L = Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]); segL.push(L); total += L; }
-            for (i = 0; i < 22; i++) {
-                var dist = ((i / 22 + t * (0.05 + ratio * 0.16)) % 1) * total, acc = 0, px3 = x1, py3 = y2;
-                for (var s2 = 0; s2 < 4; s2++) {
-                    if (dist <= acc + segL[s2]) {
-                        var u3 = (dist - acc) / segL[s2];
-                        px3 = path[s2][0] + (path[s2 + 1][0] - path[s2][0]) * u3;
-                        py3 = path[s2][1] + (path[s2 + 1][1] - path[s2][1]) * u3;
+            ctx.strokeStyle = 'rgba(240,249,255,.95)'; ctx.lineWidth = 3.6;
+            ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+            for (i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+            ctx.stroke();
+            /* hạt khí */
+            var segs = [], total = 0;
+            for (i = 1; i < pts.length; i++) {
+                var L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+                segs.push(L); total += L;
+            }
+            for (var b = 0; b < 7; b++) {
+                var d = ((rnd(b * 9) + t * (speed || 0.16)) % 1) * total;
+                for (i = 0; i < segs.length; i++) {
+                    if (d <= segs[i]) {
+                        var k = segs[i] ? d / segs[i] : 0;
+                        var bx = lerp(pts[i][0], pts[i + 1][0], k), by = lerp(pts[i][1], pts[i + 1][1], k);
+                        ctx.fillStyle = 'rgba(56,189,248,.85)';
+                        ctx.beginPath(); ctx.arc(bx, by, 2.6, 0, 7); ctx.fill();
                         break;
                     }
-                    acc += segL[s2];
+                    d -= segs[i];
                 }
-                ctx.beginPath(); ctx.arc(px3, py3, 5, 0, 7);
-                ctx.fillStyle = '#38bdf8'; ctx.fill();
-                ctx.strokeStyle = '#0369a1'; ctx.lineWidth = 1.5; ctx.stroke();
-                label('−', px3, py3 + 4, '#fff', 10);
             }
-            /* bóng đèn */
-            var bulbX = x2, bulbY = y1;
-            var halo = ctx.createRadialGradient(bulbX, bulbY, 6, bulbX, bulbY, 60 + glow * 70);
-            halo.addColorStop(0, 'rgba(253,224,71,' + (0.75 * glow) + ')');
-            halo.addColorStop(1, 'rgba(253,224,71,0)');
-            ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(bulbX, bulbY, 60 + glow * 70, 0, 7); ctx.fill();
-            ctx.save(); ctx.translate(bulbX, bulbY); ctx.rotate(Math.PI / 2);
-            ctx.beginPath(); ctx.arc(0, -16, 34, 0, 7);
-            ctx.fillStyle = 'rgba(254,249,195,' + (0.35 + glow * 0.65) + ')'; ctx.fill();
-            ctx.strokeStyle = '#92400e'; ctx.lineWidth = 3.5; ctx.stroke();
-            ctx.strokeStyle = glow > 0.4 ? '#f59e0b' : '#a8a29e'; ctx.lineWidth = 3;
+            ctx.restore();
+        }
+        /* chậu nước + ống nghiệm úp thu khí */
+        function troughCollect(x, gasFrac) {
+            shadow(x, 170);
+            var w = 168, h = 74, y = TABLE - h;
+            ctx.save();
             ctx.beginPath();
-            ctx.moveTo(-12, 12); ctx.lineTo(-6, -16); ctx.lineTo(0, -4); ctx.lineTo(6, -16); ctx.lineTo(12, 12);
+            ctx.moveTo(x - w / 2, y); ctx.lineTo(x - w / 2 + 12, TABLE); ctx.lineTo(x + w / 2 - 12, TABLE); ctx.lineTo(x + w / 2, y);
+            ctx.closePath(); ctx.clip();
+            ctx.fillStyle = liquidGrad(x, y + 16, h, 'rgba(186,230,253,.95)', 'rgba(56,189,248,.9)');
+            ctx.fillRect(x - w / 2, y + 16, w, h);
+            bubbleField(x - 30, y + 24, 60, h - 30, 10);
+            ctx.restore();
+            ctx.beginPath();
+            ctx.moveTo(x - w / 2, y); ctx.lineTo(x - w / 2 + 12, TABLE); ctx.lineTo(x + w / 2 - 12, TABLE); ctx.lineTo(x + w / 2, y);
+            glassStroke(); line(x - w / 2 - 3, y, x + w / 2 + 3, y, GLASS, 3);
+            /* ống úp */
+            var tw = 40, th = 118, tx = x, ty = TABLE - th + 14;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(tx - tw / 2, ty + tw / 2); ctx.arc(tx, ty + tw / 2, tw / 2, Math.PI, 0);
+            ctx.lineTo(tx + tw / 2, ty + th); ctx.lineTo(tx - tw / 2, ty + th); ctx.closePath(); ctx.clip();
+            ctx.fillStyle = 'rgba(224,242,254,.4)'; ctx.fillRect(tx - tw / 2, ty, tw, th);
+            var gh = th * 0.72 * gasFrac;
+            ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(tx - tw / 2, ty, tw, gh);
+            ctx.fillStyle = 'rgba(56,189,248,.75)'; ctx.fillRect(tx - tw / 2, ty + gh, tw, th - gh);
+            bubbleField(tx - 14, ty + gh, 28, th - gh - 8, 7);
+            ctx.restore();
+            ctx.beginPath();
+            ctx.moveTo(tx - tw / 2, ty + tw / 2); ctx.arc(tx, ty + tw / 2, tw / 2, Math.PI, 0);
+            ctx.lineTo(tx + tw / 2, ty + th); glassStroke();
+            return { tubeX: tx, tubeTopY: ty, mouthY: ty + th };
+        }
+        function funnel(x, y, w) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(x - w / 2, y); ctx.lineTo(x - 5, y + w * 0.42); ctx.lineTo(x - 5, y + w * 0.42 + 34);
+            ctx.lineTo(x + 5, y + w * 0.42 + 34); ctx.lineTo(x + 5, y + w * 0.42); ctx.lineTo(x + w / 2, y);
+            ctx.closePath(); ctx.fillStyle = 'rgba(224,242,254,.45)'; ctx.fill(); glassStroke();
+            ctx.restore();
+        }
+        function volumetric(x, baseY, h, frac, color) {
+            shadow(x, 84);
+            var bw = 74, bh = h * 0.58;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(x - 11, baseY - h); ctx.lineTo(x - 11, baseY - bh - 16);
+            ctx.quadraticCurveTo(x - bw / 2, baseY - bh + 6, x - bw / 2, baseY - bh * 0.45);
+            ctx.quadraticCurveTo(x - bw / 2, baseY, x, baseY);
+            ctx.quadraticCurveTo(x + bw / 2, baseY, x + bw / 2, baseY - bh * 0.45);
+            ctx.quadraticCurveTo(x + bw / 2, baseY - bh + 6, x + 11, baseY - bh - 16);
+            ctx.lineTo(x + 11, baseY - h); ctx.closePath(); ctx.clip();
+            ctx.fillStyle = 'rgba(224,242,254,.3)'; ctx.fillRect(x - bw / 2, baseY - h, bw, h);
+            var lh = bh * frac;
+            ctx.fillStyle = color || 'rgba(125,211,252,.85)';
+            ctx.fillRect(x - bw / 2, baseY - lh, bw, lh);
+            ctx.restore();
+            ctx.beginPath();
+            ctx.moveTo(x - 11, baseY - h); ctx.lineTo(x - 11, baseY - bh - 16);
+            ctx.quadraticCurveTo(x - bw / 2, baseY - bh + 6, x - bw / 2, baseY - bh * 0.45);
+            ctx.quadraticCurveTo(x - bw / 2, baseY, x, baseY);
+            ctx.quadraticCurveTo(x + bw / 2, baseY, x + bw / 2, baseY - bh * 0.45);
+            ctx.quadraticCurveTo(x + bw / 2, baseY - bh + 6, x + 11, baseY - bh - 16);
+            ctx.lineTo(x + 11, baseY - h); glassStroke();
+            line(x - 16, baseY - h + 26, x + 16, baseY - h + 26, '#dc2626', 2.4);
+        }
+        function balance(x, baseY, load) {
+            shadow(x, 150);
+            ctx.save();
+            ctx.fillStyle = '#334155';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(x - 62, baseY - 34, 124, 34, 8); else ctx.rect(x - 62, baseY - 34, 124, 34);
+            ctx.fill();
+            ctx.fillStyle = '#e0f2fe';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(x + 8, baseY - 27, 46, 20, 4); else ctx.rect(x + 8, baseY - 27, 46, 20);
+            ctx.fill();
+            txt(load, x + 31, baseY - 16, 12, '#0369a1');
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(x - 54, baseY - 42, 92, 8);
+            ctx.restore();
+        }
+        function ruler(x, y, len, vertical) {
+            ctx.save(); ctx.translate(x, y); if (vertical) ctx.rotate(Math.PI / 2);
+            ctx.fillStyle = '#fde68a'; ctx.fillRect(0, -8, len, 16);
+            ctx.strokeStyle = '#b45309'; ctx.lineWidth = 1.4; ctx.strokeRect(0, -8, len, 16);
+            ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1;
+            for (var m = 0; m <= len; m += 10) { line(m, -8, m, m % 50 === 0 ? 2 : -2, '#92400e', 1); }
+            ctx.restore();
+        }
+        function stopwatch(x, y, labelText) {
+            ctx.save();
+            ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(x, y, 27, 0, 7); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(x, y, 22, 0, 7); ctx.fill();
+            var a = -Math.PI / 2 + (t % 6) / 6 * Math.PI * 2;
+            line(x, y, x + Math.cos(a) * 17, y + Math.sin(a) * 17, '#dc2626', 2.4);
+            ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill();
+            ctx.fillRect(x - 6, y - 36, 12, 9);
+            txt(labelText || 'bấm giờ', x, y + 40, 10.5, '#334155');
+            ctx.restore();
+        }
+        function precipitate(x, baseY, w, frac, color) {
+            var h = 4 + frac * 20;
+            ctx.save(); ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(x - w / 2, baseY);
+            for (var px = -w / 2; px <= w / 2; px += 7) {
+                ctx.lineTo(x + px, baseY - h * (0.55 + 0.45 * Math.cos(px / w * Math.PI)) - rnd(px + 50) * 2.4);
+            }
+            ctx.lineTo(x + w / 2, baseY); ctx.closePath(); ctx.fill();
+            for (var i = 0; i < 14 * frac; i++) {
+                var prog = (rnd(i * 7) + t * 0.12) % 1;
+                ctx.fillStyle = color; ctx.globalAlpha = 0.75;
+                ctx.beginPath(); ctx.arc(x + (rnd(i * 3) - 0.5) * w * 0.85, baseY - h - prog * 34, 1.8, 0, 7); ctx.fill();
+            }
+            ctx.restore();
+        }
+        function solidChunks(x, baseY, n, color, shrink) {
+            ctx.save();
+            for (var i = 0; i < n; i++) {
+                var s = (7 + rnd(i * 7) * 8) * (1 - (shrink || 0) * 0.55);
+                var px = x + (i - (n - 1) / 2) * 17 + rnd(i) * 5;
+                ctx.fillStyle = color; ctx.strokeStyle = 'rgba(51,65,85,.55)'; ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(px - s, baseY); ctx.lineTo(px - s * 0.4, baseY - s); ctx.lineTo(px + s * 0.6, baseY - s * 0.8);
+                ctx.lineTo(px + s, baseY); ctx.closePath(); ctx.fill(); ctx.stroke();
+            }
+            ctx.restore();
+        }
+        /* ---------- thành phần Vật lí ---------- */
+        function meterDial(x, y, r, frac, unit, name) {
+            ctx.save();
+            shadow(x, r * 2 + 10);
+            ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(x - r, y - r, r * 2, r * 1.72, 10); else ctx.rect(x - r, y - r, r * 2, r * 1.72);
+            ctx.fill(); ctx.stroke();
+            for (var m = 0; m <= 10; m++) {
+                var a = Math.PI * (0.82 + m / 10 * 1.36);
+                line(x + Math.cos(a) * r * 0.62, y + Math.sin(a) * r * 0.62,
+                     x + Math.cos(a) * r * (m % 5 === 0 ? 0.8 : 0.72), y + Math.sin(a) * r * (m % 5 === 0 ? 0.8 : 0.72), '#64748b', 1.4);
+            }
+            var na = Math.PI * (0.82 + Math.max(0, Math.min(1, frac)) * 1.36) + Math.sin(t * 9) * 0.012;
+            line(x, y, x + Math.cos(na) * r * 0.74, y + Math.sin(na) * r * 0.74, '#dc2626', 2.6);
+            ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill();
+            txt(unit, x, y + r * 0.52, 12, '#1e3a8a');
+            if (name) txt(name, x, y + r * 0.95, 10.5, '#475569');
+            ctx.restore();
+        }
+        function batteryPack(x, y, volts) {
+            ctx.save(); shadow(x, 92);
+            ctx.fillStyle = '#1e40af';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(x - 42, y - 24, 84, 48, 8); else ctx.rect(x - 42, y - 24, 84, 48);
+            ctx.fill();
+            ctx.fillStyle = '#facc15'; ctx.fillRect(x - 42, y - 24, 84, 13);
+            txt('NGUỒN ' + (volts || ''), x, y + 6, 11.5, '#fff');
+            ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(x - 24, y - 30, 7, 0, 7); ctx.fill();
+            ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(x + 24, y - 30, 7, 0, 7); ctx.fill();
+            txt('+', x - 24, y - 30, 12, '#fff'); txt('−', x + 24, y - 30, 12, '#fff');
+            ctx.restore();
+            return { plus: [x - 24, y - 30], minus: [x + 24, y - 30] };
+        }
+        function wire(pts, color, electrons) {
+            ctx.save(); ctx.strokeStyle = color || '#334155'; ctx.lineWidth = 3;
+            ctx.lineJoin = 'round'; ctx.beginPath();
+            ctx.moveTo(pts[0][0], pts[0][1]);
+            for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
             ctx.stroke();
-            ctx.fillStyle = '#78716c'; ctx.fillRect(-13, 14, 26, 18);
-            ctx.strokeStyle = '#57534e'; ctx.lineWidth = 2;
-            for (i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-13, 19 + i * 5); ctx.lineTo(13, 19 + i * 5); ctx.stroke(); }
-            ctx.restore();
-            label('Đèn', bulbX, bulbY - 62, '#92400e', 13.5);
-            /* công tắc */
-            ctx.fillStyle = '#1e293b';
-            ctx.beginPath(); ctx.arc(x1, (y1 + y2) / 2 + 34, 6, 0, 7); ctx.fill();
-            ctx.beginPath(); ctx.arc(x1, (y1 + y2) / 2 - 34, 6, 0, 7); ctx.fill();
-            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(x1, (y1 + y2) / 2 + 34);
-            ctx.lineTo(x1 + (ratio > 0.04 ? 0 : 30), (y1 + y2) / 2 - 34); ctx.stroke(); ctx.lineCap = 'butt';
-            label('Khóa K', x1 - 8, (y1 + y2) / 2 + 4, '#334155', 12.5, 'right');
-            /* nguồn pin */
-            ctx.fillStyle = '#1e3a8a';
-            ctx.beginPath(); ctx.roundRect(cx - 52, y2 - 22, 104, 44, 9); ctx.fill();
-            ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 52, y2 - 22, 34, 44);
-            label('−', cx - 35, y2 + 7, '#1e293b', 18);
-            label('PIN', cx + 18, y2 + 6, '#fff', 14);
-            label('+', cx + 66, y2 + 7, '#dc2626', 17);
-            /* ampe kế */
-            ctx.beginPath(); ctx.arc(cx - 130, y1, 27, 0, 7);
-            ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#334155'; ctx.lineWidth = 3.5; ctx.stroke();
-            var needle = -2.2 + ratio * 2.6 + Math.sin(t * 7) * 0.02;
-            ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.moveTo(cx - 130, y1);
-            ctx.lineTo(cx - 130 + Math.cos(needle) * 20, y1 + Math.sin(needle) * 20); ctx.stroke();
-            label('A', cx - 130, y1 + 20, '#334155', 13);
-        }
-
-        else if (kind === 'magnet') {
-            /* mạt sắt quanh nam châm */
-            for (i = 0; i < 90; i++) {
-                var mxp = 60 + rnd(i * 3 + 1) * (W - 120);
-                var myp = 56 + rnd(i * 7 + 2) * (TABLE - 96);
-                var dxm = mxp - cx, dym = myp - 190;
-                var ang = Math.atan2(dym, dxm) + Math.PI / 2 + Math.sin(t * 2 + i) * 0.06;
-                var near = Math.max(0, 1 - Math.hypot(dxm, dym) / 330);
-                ctx.save(); ctx.translate(mxp, myp); ctx.rotate(ang);
-                ctx.fillStyle = 'rgba(71,85,105,' + (0.25 + near * 0.65) + ')';
-                ctx.fillRect(-5, -1.2, 10, 2.4); ctx.restore();
-            }
-            /* đường sức cong có mũi tên chạy */
-            [-1, 1].forEach(function (side) {
-                for (var k = 0; k < 4; k++) {
-                    var spread = 44 + k * 40;
-                    ctx.beginPath();
-                    ctx.moveTo(cx + 92, 190);
-                    ctx.bezierCurveTo(cx + 190, 190 - side * spread * 0.4,
-                                      cx - 190, 190 - side * spread * 1.9,
-                                      cx - 92, 190);
-                    ctx.strokeStyle = 'rgba(37,99,235,' + (0.5 - k * 0.09) + ')';
-                    ctx.lineWidth = 2.5; ctx.stroke();
-                    /* mũi tên chạy dọc đường sức (xấp xỉ bằng điểm trên bezier) */
-                    var prog = (t * 0.22 + k * 0.24 + (side > 0 ? 0.5 : 0)) % 1;
-                    var p0 = [cx + 92, 190], p1 = [cx + 190, 190 - side * spread * 0.4],
-                        p2 = [cx - 190, 190 - side * spread * 1.9], p3 = [cx - 92, 190];
-                    function bez(u, a, b, c, d2) {
-                        var w = 1 - u;
-                        return w * w * w * a + 3 * w * w * u * b + 3 * w * u * u * c + u * u * u * d2;
+            if (electrons) {
+                var segs = [], total = 0;
+                for (i = 1; i < pts.length; i++) { var L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(L); total += L; }
+                for (var b = 0; b < 10; b++) {
+                    var d = ((b / 10 + t * 0.14) % 1) * total;
+                    for (i = 0; i < segs.length; i++) {
+                        if (d <= segs[i]) {
+                            var k = segs[i] ? d / segs[i] : 0;
+                            ctx.fillStyle = '#f59e0b';
+                            ctx.beginPath(); ctx.arc(lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k), 3, 0, 7); ctx.fill();
+                            break;
+                        }
+                        d -= segs[i];
                     }
-                    var axp = bez(prog, p0[0], p1[0], p2[0], p3[0]);
-                    var ayp = bez(prog, p0[1], p1[1], p2[1], p3[1]);
-                    var axp2 = bez(Math.min(1, prog + 0.02), p0[0], p1[0], p2[0], p3[0]);
-                    var ayp2 = bez(Math.min(1, prog + 0.02), p0[1], p1[1], p2[1], p3[1]);
-                    var aa = Math.atan2(ayp2 - ayp, axp2 - axp);
-                    ctx.save(); ctx.translate(axp, ayp); ctx.rotate(aa);
-                    ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(-6, -5); ctx.lineTo(-6, 5); ctx.closePath();
-                    ctx.fillStyle = 'rgba(37,99,235,.9)'; ctx.fill(); ctx.restore();
                 }
+            }
+            ctx.restore();
+        }
+        function resistorBox(x, y, name) {
+            ctx.save();
+            ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(x - 34, y - 15, 68, 30, 6); else ctx.rect(x - 34, y - 15, 68, 30);
+            ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.2; ctx.beginPath();
+            ctx.moveTo(x - 26, y);
+            for (var i = 0; i < 6; i++) ctx.lineTo(x - 21 + i * 8.4, y + (i % 2 ? 7 : -7));
+            ctx.lineTo(x + 26, y); ctx.stroke();
+            if (name) txt(name, x, y + 28, 11, '#92400e');
+            ctx.restore();
+        }
+        function bulbLamp(x, y, glow) {
+            ctx.save();
+            var g = ctx.createRadialGradient(x, y, 4, x, y, 62);
+            g.addColorStop(0, 'rgba(253,224,71,' + (0.15 + glow * 0.75) + ')');
+            g.addColorStop(1, 'rgba(253,224,71,0)');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 62, 0, 7); ctx.fill();
+            ctx.beginPath(); ctx.arc(x, y, 25, 0, 7);
+            ctx.fillStyle = mix('#e2e8f0', '#fde047', glow); ctx.fill();
+            ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.4; ctx.stroke();
+            ctx.strokeStyle = glow > 0.25 ? '#ea580c' : '#94a3b8'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(x - 9, y + 14); ctx.lineTo(x - 5, y - 4); ctx.lineTo(x, y + 5); ctx.lineTo(x + 5, y - 4); ctx.lineTo(x + 9, y + 14); ctx.stroke();
+            ctx.fillStyle = '#64748b'; ctx.fillRect(x - 10, y + 23, 20, 12);
+            ctx.restore();
+        }
+        function springCoil(x, topY, len, w) {
+            ctx.save(); ctx.strokeStyle = '#475569'; ctx.lineWidth = 3.4; ctx.lineJoin = 'round';
+            ctx.beginPath(); ctx.moveTo(x, topY);
+            var coils = 9;
+            for (var i = 1; i <= coils * 2; i++) {
+                ctx.lineTo(x + (i % 2 ? w : -w), topY + len * i / (coils * 2 + 1));
+            }
+            ctx.lineTo(x, topY + len); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(x - 2, topY + 4);
+            for (i = 1; i <= coils * 2; i++) ctx.lineTo(x + (i % 2 ? w : -w) - 2, topY + len * i / (coils * 2 + 1));
+            ctx.stroke(); ctx.restore();
+        }
+        function massBlock(x, y, w, h, text, color) {
+            ctx.save(); shadow(x, w + 12);
+            var g = ctx.createLinearGradient(x - w / 2, y, x + w / 2, y + h);
+            g.addColorStop(0, color || '#93c5fd'); g.addColorStop(1, '#2563eb');
+            ctx.fillStyle = g; ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(x - w / 2, y, w, h, 7); else ctx.rect(x - w / 2, y, w, h);
+            ctx.fill(); ctx.stroke();
+            txt(text || '', x, y + h / 2, 13, '#fff');
+            ctx.restore();
+        }
+        function cart(x, y, color, text) {
+            ctx.save(); shadow(x, 104);
+            var g = ctx.createLinearGradient(x - 46, y - 34, x + 46, y);
+            g.addColorStop(0, color || '#fca5a5'); g.addColorStop(1, '#dc2626');
+            ctx.fillStyle = g; ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(x - 46, y - 36, 92, 30, 7); else ctx.rect(x - 46, y - 36, 92, 30);
+            ctx.fill(); ctx.stroke();
+            txt(text || '', x, y - 21, 12, '#fff');
+            [-28, 28].forEach(function (dx) {
+                ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(x + dx, y, 11, 0, 7); ctx.fill();
+                ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(x + dx, y, 4.4, 0, 7); ctx.fill();
             });
-            shadow(cx, 260);
-            /* nam châm thanh */
-            var mw = 196, mh = 58, mx2 = cx - mw / 2, my2 = 190 - mh / 2;
-            var ng = ctx.createLinearGradient(0, my2, 0, my2 + mh);
-            ng.addColorStop(0, '#fca5a5'); ng.addColorStop(0.45, '#ef4444'); ng.addColorStop(1, '#b91c1c');
-            ctx.fillStyle = ng; ctx.fillRect(mx2 + mw / 2, my2, mw / 2, mh);
-            var sg = ctx.createLinearGradient(0, my2, 0, my2 + mh);
-            sg.addColorStop(0, '#93c5fd'); sg.addColorStop(0.45, '#3b82f6'); sg.addColorStop(1, '#1d4ed8');
-            ctx.fillStyle = sg; ctx.fillRect(mx2, my2, mw / 2, mh);
-            ctx.strokeStyle = 'rgba(30,41,59,.65)'; ctx.lineWidth = 3; ctx.strokeRect(mx2, my2, mw, mh);
-            ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillRect(mx2 + 6, my2 + 6, mw - 12, 12);
-            label('S', cx - mw / 4, 190 + 11, '#fff', 30);
-            label('N', cx + mw / 4, 190 + 11, '#fff', 30);
-            /* kim nam châm lệch dao động tắt dần */
-            var nx = cx + 196, ny = TABLE - 66;
-            ctx.beginPath(); ctx.arc(nx, ny, 40, 0, 7);
-            ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fill();
-            ctx.strokeStyle = '#475569'; ctx.lineWidth = 3.5; ctx.stroke();
-            for (i = 0; i < 12; i++) {
-                var ta = i * Math.PI / 6;
-                ctx.beginPath();
-                ctx.moveTo(nx + Math.cos(ta) * 33, ny + Math.sin(ta) * 33);
-                ctx.lineTo(nx + Math.cos(ta) * 38, ny + Math.sin(ta) * 38);
-                ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.stroke();
-            }
-            var swing = Math.sin(t * 3.2) * Math.exp(-((t % 6) / 2.4)) * 0.9 - 0.5 + ratio * 0.4;
-            ctx.save(); ctx.translate(nx, ny); ctx.rotate(swing);
-            ctx.beginPath(); ctx.moveTo(30, 0); ctx.lineTo(-6, -7); ctx.lineTo(-6, 7); ctx.closePath();
-            ctx.fillStyle = '#dc2626'; ctx.fill();
-            ctx.beginPath(); ctx.moveTo(-30, 0); ctx.lineTo(6, -7); ctx.lineTo(6, 7); ctx.closePath();
-            ctx.fillStyle = '#2563eb'; ctx.fill();
             ctx.restore();
-            ctx.beginPath(); ctx.arc(nx, ny, 5, 0, 7); ctx.fillStyle = '#334155'; ctx.fill();
-            label('Kim nam châm', nx, ny + 58, '#fff7ed', 12.5);
-            /* đinh sắt bị hút */
-            for (i = 0; i < 5; i++) {
-                var nailX = cx + 118 + i * 22, nailY = TABLE - 16 - (i % 2) * 7 + Math.sin(t * 9 + i * 2) * (1 + ratio * 2);
-                ctx.save(); ctx.translate(nailX, nailY); ctx.rotate(-0.5 - i * 0.12);
-                ctx.fillStyle = '#64748b'; ctx.fillRect(-2, -14, 4, 20);
-                ctx.fillRect(-7, -17, 14, 5); ctx.restore();
-            }
         }
-
-        else if (kind === 'wave') {
-            /* nguồn sóng: loa / cần rung */
-            shadow(86, 130);
-            ctx.fillStyle = '#334155'; ctx.fillRect(52, TABLE - 96, 26, 96);
-            ctx.beginPath();
-            ctx.moveTo(78, TABLE - 84); ctx.lineTo(128, TABLE - 122); ctx.lineTo(128, TABLE - 40); ctx.lineTo(78, TABLE - 66);
-            ctx.closePath();
-            var wg = ctx.createLinearGradient(78, 0, 128, 0);
-            wg.addColorStop(0, '#1d4ed8'); wg.addColorStop(1, '#38bdf8');
-            ctx.fillStyle = wg; ctx.fill(); ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 3; ctx.stroke();
-            for (i = 0; i < 3; i++) {
-                var rp = (t * 0.9 + i / 3) % 1;
-                ctx.beginPath(); ctx.arc(134, TABLE - 81, 12 + rp * 46, -0.85, 0.85);
-                ctx.strokeStyle = 'rgba(2,132,199,' + (0.75 * (1 - rp)) + ')';
-                ctx.lineWidth = 3.5; ctx.stroke();
-            }
-            label('Nguồn sóng', 86, TABLE + 30, '#fff7ed', 12.5);
-            /* mặt nước / dây sóng */
-            var baseY2 = 178, amp2 = 30 + ratio * 52, lam = 150 - ratio * 62, fr = 1.1 + ratio * 1.7;
-            var wgrad = ctx.createLinearGradient(0, baseY2 - amp2, 0, TABLE);
-            wgrad.addColorStop(0, 'rgba(125,211,252,.55)'); wgrad.addColorStop(1, 'rgba(2,132,199,.28)');
-            ctx.beginPath(); ctx.moveTo(140, TABLE);
-            for (x = 140; x <= W - 24; x += 5) {
-                y = baseY2 + Math.sin((x - 140) / lam * Math.PI * 2 - t * fr * Math.PI * 2) * amp2;
-                ctx.lineTo(x, y);
-            }
-            ctx.lineTo(W - 24, TABLE); ctx.closePath(); ctx.fillStyle = wgrad; ctx.fill();
-            ctx.beginPath();
-            for (x = 140; x <= W - 24; x += 5) {
-                y = baseY2 + Math.sin((x - 140) / lam * Math.PI * 2 - t * fr * Math.PI * 2) * amp2;
-                x === 140 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-            }
-            ctx.strokeStyle = '#0369a1'; ctx.lineWidth = 4; ctx.stroke();
-            /* các hạt dao động tại chỗ (đường đứt nét dọc chứng tỏ không trôi theo sóng) */
-            for (i = 0; i < 9; i++) {
-                var hx = 176 + i * 50;
-                var hy = baseY2 + Math.sin((hx - 140) / lam * Math.PI * 2 - t * fr * Math.PI * 2) * amp2;
-                ctx.setLineDash([4, 5]); ctx.strokeStyle = 'rgba(100,116,139,.55)'; ctx.lineWidth = 1.8;
-                ctx.beginPath(); ctx.moveTo(hx, baseY2 - amp2 - 8); ctx.lineTo(hx, baseY2 + amp2 + 8); ctx.stroke();
-                ctx.setLineDash([]);
-                var bg2 = ctx.createRadialGradient(hx - 3, hy - 3, 1, hx, hy, 11);
-                bg2.addColorStop(0, '#fecaca'); bg2.addColorStop(1, '#dc2626');
-                ctx.beginPath(); ctx.arc(hx, hy, 10, 0, 7); ctx.fillStyle = bg2; ctx.fill();
-                ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 2; ctx.stroke();
-            }
-            /* mũi tên truyền sóng */
-            ctx.strokeStyle = '#0369a1'; ctx.lineWidth = 3.5;
-            ctx.beginPath(); ctx.moveTo(W - 150, 64); ctx.lineTo(W - 52, 64); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(W - 44, 64); ctx.lineTo(W - 62, 55); ctx.lineTo(W - 62, 73); ctx.closePath();
-            ctx.fillStyle = '#0369a1'; ctx.fill();
-            label('Sóng truyền đi →', W - 100, 48, '#0369a1', 13.5);
-            label('Hạt chỉ dao động tại chỗ', 330, TABLE + 30, '#fff7ed', 12.5);
-        }
-
-        else if (kind === 'drop') {
-            /* thước đo độ cao */
-            ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(120, 40, 44, TABLE - 40);
-            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.5; ctx.strokeRect(120, 40, 44, TABLE - 40);
-            ctx.fillStyle = '#475569'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'left';
-            for (i = 0; i <= 10; i++) {
-                var ry = 40 + i * (TABLE - 40) / 10;
-                ctx.fillRect(120, ry, i % 2 ? 16 : 26, 2.5);
-                if (i % 2 === 0) ctx.fillText(String(10 - i), 140, ry + 4);
-            }
-            label('m', 142, 32, '#475569', 13);
-            /* giá thả */
-            ctx.strokeStyle = '#475569'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(250, TABLE); ctx.lineTo(250, 52); ctx.lineTo(392, 52); ctx.stroke();
-            ctx.lineCap = 'butt';
-            ctx.fillStyle = '#334155'; ctx.fillRect(196, TABLE - 8, 130, 10);
-            shadow(392, 190);
-            /* vật rơi: chu trình rơi + nghỉ */
-            var cyc = 2.3, ph = (t % cyc) / cyc;
-            var fallT = Math.min(1, ph / 0.62);
-            var dropH = TABLE - 96;
-            var byy = 78 + fallT * fallT * dropH;
-            var ballX = 392;
-            /* vệt chuyển động */
-            for (i = 1; i <= 7; i++) {
-                var pf = Math.max(0, fallT - i * 0.045);
-                var vy2 = 78 + pf * pf * dropH;
-                ctx.beginPath(); ctx.arc(ballX, vy2, 17 - i * 1.7, 0, 7);
-                ctx.fillStyle = 'rgba(220,38,38,' + (0.16 - i * 0.018) + ')'; ctx.fill();
-            }
-            /* bóng dưới đất lớn dần khi vật gần đất */
-            var shScale = 0.45 + fallT * 0.75;
-            ctx.save(); ctx.translate(ballX, TABLE + 6); ctx.scale(1, 0.24);
-            ctx.beginPath(); ctx.arc(0, 0, 34 * shScale, 0, 7);
-            ctx.fillStyle = 'rgba(30,41,59,' + (0.14 + fallT * 0.3) + ')'; ctx.fill(); ctx.restore();
-            /* quả bóng */
-            var squash = ph > 0.62 && ph < 0.72 ? 1 - Math.sin((ph - 0.62) / 0.1 * Math.PI) * 0.32 : 1;
-            ctx.save(); ctx.translate(ballX, byy + (1 - squash) * 17); ctx.scale(2 - squash > 1.3 ? 1.3 : 1 / squash * 0.94 + 0.06, squash);
-            var bg3 = ctx.createRadialGradient(-7, -8, 2, 0, 0, 20);
-            bg3.addColorStop(0, '#fecaca'); bg3.addColorStop(0.45, '#ef4444'); bg3.addColorStop(1, '#991b1b');
-            ctx.beginPath(); ctx.arc(0, 0, 19, 0, 7); ctx.fillStyle = bg3; ctx.fill();
-            ctx.strokeStyle = 'rgba(127,29,29,.8)'; ctx.lineWidth = 2.5; ctx.stroke();
-            ctx.beginPath(); ctx.arc(-7, -8, 5.5, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill();
+        function track(x1, x2, y) {
+            ctx.save();
+            ctx.fillStyle = '#cbd5e1'; ctx.fillRect(x1, y + 10, x2 - x1, 10);
+            ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.strokeRect(x1, y + 10, x2 - x1, 10);
+            ctx.strokeStyle = 'rgba(100,116,139,.6)'; ctx.lineWidth = 1.2;
+            for (var px = x1 + 14; px < x2; px += 26) line(px, y + 10, px, y + 20, 'rgba(100,116,139,.6)', 1.2);
             ctx.restore();
-            /* vạch độ cao hiện tại */
-            ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(220,38,38,.7)'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(164, byy); ctx.lineTo(ballX - 24, byy); ctx.stroke(); ctx.setLineDash([]);
-            label('h', 196, byy - 10, '#dc2626', 15);
-            /* mũi tên g */
-            ctx.strokeStyle = '#1d4ed8'; ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.moveTo(ballX + 52, byy - 8); ctx.lineTo(ballX + 52, byy + 42); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(ballX + 52, byy + 52); ctx.lineTo(ballX + 42, byy + 34); ctx.lineTo(ballX + 62, byy + 34);
-            ctx.closePath(); ctx.fillStyle = '#1d4ed8'; ctx.fill();
-            label('g', ballX + 72, byy + 28, '#1d4ed8', 16);
         }
-
-        else if (kind === 'pendulum') {
-            shadow(cx, 330);
-            /* giá đỡ */
-            ctx.strokeStyle = '#475569'; ctx.lineWidth = 9; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(168, TABLE); ctx.lineTo(168, 54); ctx.lineTo(452, 54); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(452, 54); ctx.lineTo(452, TABLE); ctx.stroke();
-            ctx.lineCap = 'butt';
+        function photogate(x, y) {
+            ctx.save();
             ctx.fillStyle = '#334155';
-            ctx.fillRect(118, TABLE - 8, 120, 10); ctx.fillRect(402, TABLE - 8, 120, 10);
-            var pivotX = cx, pivotY = 60, len = 168 + ratio * 62;
-            var om2 = Math.sqrt(9.8 / (0.6 + ratio * 1.1)) * 1.55;
-            var theta = 0.52 * Math.cos(t * om2);
-            var bobX = pivotX + Math.sin(theta) * len, bobY = pivotY + Math.cos(theta) * len;
-            /* vệt quỹ đạo mờ */
-            for (i = 1; i <= 9; i++) {
-                var th2 = 0.52 * Math.cos((t - i * 0.045) * om2);
-                ctx.beginPath();
-                ctx.arc(pivotX + Math.sin(th2) * len, pivotY + Math.cos(th2) * len, 21 - i * 1.5, 0, 7);
-                ctx.fillStyle = 'rgba(245,158,11,' + (0.15 - i * 0.014) + ')'; ctx.fill();
-            }
-            /* cung quỹ đạo đứt nét + đường cân bằng */
-            ctx.setLineDash([5, 7]); ctx.strokeStyle = 'rgba(100,116,139,.6)'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.arc(pivotX, pivotY, len, Math.PI / 2 - 0.56, Math.PI / 2 + 0.56); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(pivotX, pivotY); ctx.lineTo(pivotX, pivotY + len + 34); ctx.stroke();
-            ctx.setLineDash([]);
-            /* dây + nhãn L */
-            ctx.strokeStyle = '#334155'; ctx.lineWidth = 3.5;
-            ctx.beginPath(); ctx.moveTo(pivotX, pivotY); ctx.lineTo(bobX, bobY); ctx.stroke();
-            label('L', (pivotX + bobX) / 2 + 18, (pivotY + bobY) / 2, '#334155', 15);
-            /* góc lệch */
-            ctx.beginPath(); ctx.arc(pivotX, pivotY, 52, Math.PI / 2, Math.PI / 2 + theta, theta < 0);
-            ctx.strokeStyle = 'rgba(220,38,38,.85)'; ctx.lineWidth = 2.5; ctx.stroke();
-            label('α', pivotX + Math.sin(theta / 2) * 68, pivotY + Math.cos(theta / 2) * 68 + 5, '#dc2626', 14);
-            /* quả nặng kim loại */
-            var bg4 = ctx.createRadialGradient(bobX - 9, bobY - 10, 2, bobX, bobY, 26);
-            bg4.addColorStop(0, '#fef3c7'); bg4.addColorStop(0.4, '#f59e0b'); bg4.addColorStop(1, '#92400e');
-            ctx.beginPath(); ctx.arc(bobX, bobY, 24, 0, 7); ctx.fillStyle = bg4; ctx.fill();
-            ctx.strokeStyle = 'rgba(120,53,15,.85)'; ctx.lineWidth = 2.5; ctx.stroke();
-            ctx.beginPath(); ctx.arc(bobX - 9, bobY - 10, 6, 0, 7);
-            ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fill();
-            label('m', bobX, bobY + 6, '#78350f', 15);
-            /* trục quay */
-            ctx.beginPath(); ctx.arc(pivotX, pivotY, 8, 0, 7);
-            ctx.fillStyle = '#1e293b'; ctx.fill();
-            ctx.beginPath(); ctx.arc(pivotX - 2.5, pivotY - 2.5, 2.6, 0, 7);
-            ctx.fillStyle = '#e2e8f0'; ctx.fill();
+            ctx.fillRect(x - 22, y - 66, 9, 66); ctx.fillRect(x + 13, y - 66, 9, 66);
+            ctx.fillRect(x - 22, y - 74, 44, 10);
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(x - 17, y - 40, 3.4, 0, 7); ctx.fill();
+            line(x - 13, y - 40, x + 13, y - 40, 'rgba(239,68,68,.75)', 2, [4, 3]);
+            ctx.restore();
         }
-
-        else if (kind === 'gas') {
-            shadow(cx, 380);
-            var gw = 190 + ratio * 130, gh = 216, gx = cx - gw / 2, gy = TABLE - gh;
-            /* thân xi lanh kính */
-            var cg = ctx.createLinearGradient(gx, 0, gx + gw, 0);
-            cg.addColorStop(0, 'rgba(186,230,253,.35)'); cg.addColorStop(0.5, 'rgba(240,249,255,.12)'); cg.addColorStop(1, 'rgba(125,211,252,.35)');
-            ctx.fillStyle = cg; ctx.fillRect(gx, gy, gw, gh);
-            /* phân tử va chạm thành + vệt ngắn */
-            var speed = 0.55 + ratio * 1.5;
-            for (i = 0; i < 30; i++) {
-                var spanX = gw - 52, spanY = gh - 36;
-                function bounce(seed, tt, span) {
-                    var v = Math.abs(((seed + tt) % (span * 2)) - span);
-                    return v;
+        function barMagnet(x, y, w, h, angle) {
+            ctx.save(); ctx.translate(x, y); ctx.rotate(angle || 0); shadow(0, 0);
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(-w / 2, -h / 2, w / 2, h);
+            ctx.fillStyle = '#2563eb'; ctx.fillRect(0, -h / 2, w / 2, h);
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2; ctx.strokeRect(-w / 2, -h / 2, w, h);
+            txt('N', -w / 4, 0, 15, '#fff'); txt('S', w / 4, 0, 15, '#fff');
+            ctx.restore();
+        }
+        function coilSpring(x, y, w, h, turns) {
+            ctx.save(); ctx.strokeStyle = '#b45309'; ctx.lineWidth = 3.4;
+            for (var i = 0; i < turns; i++) {
+                ctx.beginPath();
+                ctx.ellipse(x - w / 2 + w * (i + 0.5) / turns, y, w / turns * 0.62, h / 2, 0, 0, 7);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+        function convexLens(x, y, h) {
+            ctx.save();
+            var g = ctx.createLinearGradient(x - 14, y, x + 14, y);
+            g.addColorStop(0, 'rgba(125,211,252,.35)'); g.addColorStop(0.5, 'rgba(224,242,254,.9)'); g.addColorStop(1, 'rgba(125,211,252,.35)');
+            ctx.beginPath();
+            ctx.moveTo(x, y - h / 2);
+            ctx.quadraticCurveTo(x + 17, y, x, y + h / 2);
+            ctx.quadraticCurveTo(x - 17, y, x, y - h / 2);
+            ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+            ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.6; ctx.stroke();
+            line(x, y + h / 2, x, TABLE - 16, '#475569', 5);
+            ctx.fillStyle = '#334155'; ctx.fillRect(x - 26, TABLE - 16, 52, 9);
+            ctx.restore();
+        }
+        function screenBoard(x, y, h, glow) {
+            ctx.save(); shadow(x, 40);
+            ctx.fillStyle = mix('#f1f5f9', '#fef9c3', glow || 0);
+            ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.4;
+            ctx.fillRect(x - 6, y - h / 2, 12, h); ctx.strokeRect(x - 6, y - h / 2, 12, h);
+            line(x, y + h / 2, x, TABLE - 14, '#475569', 5);
+            ctx.fillStyle = '#334155'; ctx.fillRect(x - 24, TABLE - 14, 48, 9);
+            ctx.restore();
+        }
+        function lightBox(x, y, color) {
+            ctx.save(); shadow(x, 76);
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(x - 34, y - 26, 68, 52, 9); else ctx.rect(x - 34, y - 26, 68, 52);
+            ctx.fill();
+            var g = ctx.createRadialGradient(x + 30, y, 2, x + 30, y, 20);
+            g.addColorStop(0, '#fff'); g.addColorStop(0.5, color || '#fde047'); g.addColorStop(1, 'rgba(253,224,71,0)');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x + 30, y, 19, 0, 7); ctx.fill();
+            txt('nguồn sáng', x - 4, y + 42, 10.5, '#334155');
+            ctx.restore();
+        }
+        function rayLine(x1, y1, x2, y2, color) {
+            ctx.save();
+            ctx.strokeStyle = color; ctx.lineWidth = 2.6;
+            ctx.shadowColor = color; ctx.shadowBlur = 6;
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+            var prog = (t * 0.55) % 1;
+            ctx.fillStyle = '#fff';
+            ctx.beginPath(); ctx.arc(lerp(x1, x2, prog), lerp(y1, y2, prog), 3, 0, 7); ctx.fill();
+            ctx.restore();
+        }
+        function syringe(x, y, w, pistonK, particles) {
+            ctx.save(); shadow(x + w / 2, w);
+            ctx.fillStyle = 'rgba(224,242,254,.45)';
+            ctx.fillRect(x, y - 34, w, 68);
+            ctx.strokeStyle = GLASS; ctx.lineWidth = 2.6; ctx.strokeRect(x, y - 34, w, 68);
+            ctx.strokeStyle = 'rgba(71,105,140,.6)'; ctx.lineWidth = 1.2;
+            for (var m = 0; m <= 8; m++) line(x + 8 + m * (w - 16) / 8, y - 34, x + 8 + m * (w - 16) / 8, y - 24, 'rgba(71,105,140,.6)', 1.2);
+            var px = x + 26 + pistonK * (w - 66);
+            /* phân tử khí bên trái pít-tông */
+            for (var i = 0; i < (particles || 22); i++) {
+                var spanX = Math.max(18, px - x - 16), spanY = 52;
+                var mx = x + 9 + Math.abs(((rnd(i * 7) * 200 + t * (26 + R * 46) * (0.7 + rnd(i))) % (spanX * 2)) - spanX);
+                var my = y - 26 + Math.abs(((rnd(i * 13) * 160 + t * (22 + R * 40) * (0.7 + rnd(i * 3))) % (spanY * 2)) - spanY);
+                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(mx, my, 4.4, 0, 7); ctx.fill();
+                ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.beginPath(); ctx.arc(mx - 1.4, my - 1.4, 1.5, 0, 7); ctx.fill();
+            }
+            ctx.fillStyle = '#64748b'; ctx.fillRect(px, y - 38, 15, 76);
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.strokeRect(px, y - 38, 15, 76);
+            line(px + 15, y, px + 58, y, '#475569', 7);
+            ctx.fillStyle = '#334155'; ctx.fillRect(px + 56, y - 24, 10, 48);
+            ctx.restore();
+            return px;
+        }
+        function calorimeter(x, baseY, w, h, frac, cTop, cBot, bubbles) {
+            shadow(x, w + 30);
+            ctx.save();
+            ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(x - w / 2 - 12, baseY - h - 10, w + 24, h + 10, 10);
+            else ctx.rect(x - w / 2 - 12, baseY - h - 10, w + 24, h + 10);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#cbd5e1'; ctx.fillRect(x - w / 2 - 12, baseY - h - 22, w + 24, 14);
+            ctx.strokeRect(x - w / 2 - 12, baseY - h - 22, w + 24, 14);
+            ctx.restore();
+            beaker(x - w / 2, baseY - h, w, h, frac, cTop, cBot, bubbles);
+        }
+        function caption(s) {
+            ctx.save();
+            ctx.font = 'bold 12.5px system-ui';
+            var w = ctx.measureText(s).width + 24;
+            ctx.fillStyle = 'rgba(30,58,138,.88)';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(W / 2 - w / 2, 8, w, 26, 13); else ctx.rect(W / 2 - w / 2, 8, w, 26);
+            ctx.fill();
+            txt(s, W / 2, 21, 12.5, '#fff');
+            ctx.restore();
+        }
+        /* ---------- cảnh Hóa học ---------- */
+        function sceneDistillation() {
+            caption('Chưng cất: hơi ngưng tụ trong ống sinh hàn, hứng chất lỏng tinh khiết');
+            stand(96, 66);
+            var flaskX = 196, flaskY = 248, fr = 56;
+            alcoholLamp(flaskX, TABLE, 0.35 + R * 0.65);
+            tripod(flaskX, TABLE - 66);
+            ctx.fillStyle = 'rgba(100,116,139,.85)';
+            ctx.beginPath(); ctx.ellipse(flaskX, TABLE - 68, 44, 6, 0, 0, 7); ctx.fill();
+            var info = roundFlask(flaskX, flaskY, fr, 74, 0.52, 'rgba(251,191,36,.75)', 'rgba(217,119,6,.9)', Math.round(4 + R * 22));
+            steam(flaskX, flaskY - fr - 60, Math.round(R * 7), 26);
+            clampArm(96, 150, flaskX - 14); clampJaw(flaskX, 150, 30);
+            /* nhiệt kế ở cổ bình, bầu ngang miệng ống nhánh */
+            thermometer(flaskX + 2, 52, 150, 0.25 + R * 0.72);
+            /* ống nhánh + sinh hàn nghiêng xuống bình hứng */
+            var jx = flaskX + 16, jy = 128;
+            gasTube([[jx, jy], [jx + 34, jy + 6]], 0.3);
+            condenser(jx + 30, jy + 7, 452, 226);
+            stand(468, 120);
+            clampArm(468, 196, 446); clampJaw(438, 196, 26);
+            /* đầu cong nhỏ giọt vào bình hứng */
+            gasTube([[452, 226], [486, 246], [486, 268]], 0.3);
+            var drip = (t * (0.5 + R)) % 1;
+            ctx.fillStyle = 'rgba(56,189,248,.95)';
+            ctx.beginPath(); ctx.ellipse(486, 272 + drip * 26, 3.6, 5.4, 0, 0, 7); ctx.fill();
+            erlenmeyer(486, TABLE, 104, 108, 0.18 + R * 0.55, 'rgba(186,230,253,.9)', 'rgba(56,189,248,.9)', 0);
+            label('Giá đỡ + kẹp', 14, 92, 96, 130);
+            label('Nhiệt kế', flaskX - 118, 44, flaskX + 2, 84);
+            label('Bình cầu: hỗn hợp X', 30, 196, flaskX - 44, flaskY - 18);
+            label('Đèn cồn', 66, TABLE - 34, flaskX - 26, TABLE - 22);
+            label('Ống sinh hàn', 330, 96, 368, 158, 'center');
+            label('Bình hứng: hỗn hợp Y', 486, TABLE - 138, 486, TABLE - 96, 'center');
+        }
+        function sceneGasCollect(opts) {
+            caption(opts.caption);
+            stand(84, 78);
+            /* ống nghiệm nghiêng kẹp trên giá, đèn cồn dưới đáy */
+            var tx = 196, ty = 196;
+            ctx.save(); ctx.translate(tx, ty); ctx.rotate(0.62);
+            testTube(0, -118, 46, 150, 0.42, opts.cTop, opts.cBot, Math.round(4 + R * 18));
+            solidChunks(0, 26, 4, opts.solid, R * 0.5);
+            ctx.restore();
+            clampArm(84, 158, tx - 34); clampJaw(tx - 26, 158, 40);
+            alcoholLamp(150, TABLE, opts.heat === undefined ? 0.8 : opts.heat);
+            /* nút + ống dẫn khí sang chậu nước */
+            var mouthX = tx + Math.sin(0.62) * -118 * -1 - 68, mouthY = ty - 96;
+            mouthX = 264; mouthY = 104;
+            ctx.fillStyle = '#b45309';
+            ctx.beginPath(); ctx.ellipse(mouthX - 8, mouthY + 8, 15, 10, 0.62, 0, 7); ctx.fill();
+            var col = troughCollect(472, 0.15 + R * 0.8);
+            gasTube([[mouthX, mouthY], [mouthX + 52, mouthY - 16], [col.tubeX + 26, mouthY - 16], [col.tubeX + 8, col.mouthY - 6]], 0.2);
+            label(opts.tubeLabel, 18, 96, tx - 40, ty - 60);
+            label('Đèn cồn', 40, TABLE - 30, 128, TABLE - 24);
+            label('Ống dẫn khí', 330, 52, 372, 88, 'center');
+            label('Ống úp thu khí ' + opts.gas, 472, 96, col.tubeX, col.tubeTopY + 16, 'center');
+            label('Chậu nước', 540, TABLE - 96, 520, TABLE - 44);
+        }
+        function sceneTitration() {
+            caption('Chuẩn độ: nhỏ NaOH từ buret, lắc đều bình tam giác');
+            stand(150, 52);
+            clampArm(150, 118, 262); clampJaw(278, 118, 24);
+            var pink = Math.max(0, (R - 0.42) / 0.58);
+            burette(278, 58, 196, 0.92 - R * 0.8, 'rgba(125,211,252,.9)', 252);
+            erlenmeyer(278, TABLE, 128, 116, 0.62,
+                mix('#bae6fd', '#f9a8d4', pink), mix('#38bdf8', '#ec4899', pink), Math.round(pink * 6));
+            /* tay lắc: vệt chuyển động */
+            ctx.save(); ctx.strokeStyle = 'rgba(100,116,139,.4)'; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.arc(278, TABLE - 52, 82, Math.PI * 0.15, Math.PI * 0.4); ctx.stroke();
+            ctx.beginPath(); ctx.arc(278, TABLE - 52, 82, Math.PI * 0.6, Math.PI * 0.85); ctx.stroke();
+            ctx.restore();
+            /* pipet + cốc NaOH bên cạnh */
+            beaker(452, TABLE - 86, 96, 86, 0.66, 'rgba(186,230,253,.9)', 'rgba(56,189,248,.85)', 0);
+            ctx.save(); ctx.translate(452, TABLE - 150); ctx.rotate(0.5);
+            ctx.fillStyle = 'rgba(224,242,254,.6)'; ctx.fillRect(-4, -58, 8, 118); glassStroke();
+            ctx.beginPath(); ctx.ellipse(0, -16, 11, 24, 0, 0, 7);
+            ctx.fillStyle = 'rgba(125,211,252,.8)'; ctx.fill(); glassStroke();
+            ctx.restore();
+            label('Buret chứa NaOH', 300, 66, 287, 96);
+            label('Khóa buret', 316, 160, 292, 178);
+            label('Bình tam giác: HCl + phenolphtalein', 278, TABLE - 148, 250, TABLE - 70, 'center');
+            label('Pipet', 512, TABLE - 196, 470, TABLE - 168);
+            label('Cốc NaOH', 500, TABLE - 104, 492, TABLE - 62);
+            if (pink > 0.04) txt('hồng nhạt = điểm cuối', 278, 44, 12.5, '#be185d');
+        }
+        function sceneTestTubeReaction(opts) {
+            caption(opts.caption);
+            /* giá ống nghiệm với 3 ống, ống giữa là phản ứng chính */
+            shadow(250, 300);
+            ctx.save();
+            ctx.fillStyle = '#a16207'; ctx.fillRect(108, TABLE - 96, 284, 12);
+            ctx.fillRect(108, TABLE - 14, 284, 12);
+            ctx.fillRect(112, TABLE - 96, 10, 94); ctx.fillRect(378, TABLE - 96, 10, 94);
+            ctx.fillStyle = 'rgba(0,0,0,.18)';
+            [168, 250, 332].forEach(function (hx) { ctx.beginPath(); ctx.ellipse(hx, TABLE - 90, 24, 5, 0, 0, 7); ctx.fill(); });
+            ctx.restore();
+            testTube(168, TABLE - 196, 42, 150, 0.5, opts.sideTop || 'rgba(186,230,253,.85)', opts.sideBot || 'rgba(125,211,252,.85)', 0);
+            testTube(332, TABLE - 196, 42, 150, 0.5, opts.side2Top || opts.sideTop || 'rgba(254,249,195,.9)', opts.side2Bot || 'rgba(250,204,21,.8)', 0);
+            testTube(250, TABLE - 212, 50, 168, opts.frac === undefined ? 0.58 : opts.frac, opts.cTop, opts.cBot, opts.bubbles || 0);
+            if (opts.precip) precipitate(250, TABLE - 48, 40, R, opts.precip);
+            if (opts.solid) solidChunks(250, TABLE - 48, 3, opts.solid, R * 0.6);
+            if (opts.dropperColor) dropper(250, TABLE - 292, opts.dropperColor, TABLE - 196);
+            if (opts.gasIn) {
+                gasTube([[408, 84], [300, 84], [258, TABLE - 196]], 0.22);
+                label(opts.gasIn, 452, 66, 400, 84);
+            }
+            if (opts.heat) { alcoholLamp(486, TABLE, 0.8); label('Đèn cồn', 512, TABLE - 66, 496, TABLE - 30); }
+            if (opts.steam) steam(250, TABLE - 216, Math.round(3 + R * 8), 34);
+            label(opts.mainLabel, 250, 40, 250, TABLE - 196, 'center');
+            if (opts.dropperLabel) label(opts.dropperLabel, 318, TABLE - 316, 262, TABLE - 300);
+            label('Giá ống nghiệm', 108, TABLE - 122, 150, TABLE - 92);
+            if (opts.sideLabel) label(opts.sideLabel, 60, TABLE - 232, 152, TABLE - 180);
+            if (opts.side2Label) label(opts.side2Label, 392, TABLE - 232, 348, TABLE - 180);
+        }
+        function sceneBeakerReaction(opts) {
+            caption(opts.caption);
+            var bx = 196, bw = 190, bh = 168, by = TABLE - bh;
+            if (opts.heat) { tripod(bx + bw / 2, TABLE - 4); alcoholLamp(bx + bw / 2, TABLE, 0.85); by -= 0; }
+            beaker(bx, by, bw, bh, opts.frac === undefined ? 0.68 : opts.frac, opts.cTop, opts.cBot, opts.bubbles || 0);
+            if (opts.precip) precipitate(bx + bw / 2, TABLE - 6, bw - 44, R, opts.precip);
+            if (opts.solid) solidChunks(bx + bw / 2, TABLE - 6, 5, opts.solid, R * 0.55);
+            if (opts.stir) {
+                var sx = bx + bw / 2 + Math.sin(t * 2.4) * 26;
+                line(sx + 34, by - 74, sx, TABLE - 22, 'rgba(100,140,180,.95)', 6);
+                label('Đũa thủy tinh khuấy', bx + bw + 18, by - 84, sx + 30, by - 66);
+            }
+            if (opts.dropperColor) { dropper(bx + bw / 2 - 52, by - 92, opts.dropperColor, by + 26); label(opts.dropperLabel || 'Ống nhỏ giọt', bx - 8, by - 128, bx + bw / 2 - 58, by - 112, 'right'); }
+            if (opts.thermo) { thermometer(bx + bw - 30, by - 96, TABLE - 26, 0.3 + R * 0.65); label('Nhiệt kế', bx + bw + 16, by - 96, bx + bw - 24, by - 60); }
+            if (opts.steam) steam(bx + bw / 2, by + 8, Math.round(3 + R * 9), 90);
+            label(opts.mainLabel, bx + bw / 2, 40, bx + bw / 2, by + 30, 'center');
+            if (opts.side) opts.side();
+        }
+        function sceneElectrolysis() {
+            caption('Điện phân CuSO₄: Cu bám cathode, O₂ thoát ở anode');
+            var bx = 150, bw = 240, bh = 176, by = TABLE - bh;
+            beaker(bx, by, bw, bh, 0.82, mix('#93c5fd', '#dbeafe', R), mix('#1d4ed8', '#93c5fd', R), 0);
+            /* điện cực */
+            [[bx + 58, 'Cathode (−)', '#b45309'], [bx + bw - 58, 'Anode (+)', '#475569']].forEach(function (e, idx) {
+                ctx.fillStyle = e[2]; ctx.fillRect(e[0] - 11, by - 56, 22, bh + 22);
+                ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2; ctx.strokeRect(e[0] - 11, by - 56, 22, bh + 22);
+                if (idx === 0) {
+                    ctx.fillStyle = 'rgba(234,88,12,' + (0.25 + R * 0.7) + ')';
+                    ctx.fillRect(e[0] - 11 - R * 7, by + 16, 22 + R * 14, bh - 22);
                 }
-                var mx3 = gx + 18 + bounce(rnd(i * 3 + 1) * 400, t * 74 * speed * (0.7 + rnd(i * 5) * 0.7), spanX);
-                var my3 = gy + 18 + bounce(rnd(i * 7 + 2) * 400, t * 63 * speed * (0.7 + rnd(i * 11) * 0.7), spanY);
-                var mxPrev = gx + 18 + bounce(rnd(i * 3 + 1) * 400, (t - 0.045) * 74 * speed * (0.7 + rnd(i * 5) * 0.7), spanX);
-                var myPrev = gy + 18 + bounce(rnd(i * 7 + 2) * 400, (t - 0.045) * 63 * speed * (0.7 + rnd(i * 11) * 0.7), spanY);
-                ctx.strokeStyle = 'rgba(220,38,38,.35)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
-                ctx.beginPath(); ctx.moveTo(mxPrev, myPrev); ctx.lineTo(mx3, my3); ctx.stroke(); ctx.lineCap = 'butt';
-                var mg2 = ctx.createRadialGradient(mx3 - 2.5, my3 - 2.5, 1, mx3, my3, 8);
-                mg2.addColorStop(0, '#fecaca'); mg2.addColorStop(1, '#dc2626');
-                ctx.beginPath(); ctx.arc(mx3, my3, 7, 0, 7); ctx.fillStyle = mg2; ctx.fill();
-                ctx.strokeStyle = 'rgba(153,27,27,.8)'; ctx.lineWidth = 1.4; ctx.stroke();
-            }
-            ctx.strokeStyle = 'rgba(71,105,140,.95)'; ctx.lineWidth = 4; ctx.strokeRect(gx, gy, gw, gh);
-            ctx.beginPath(); ctx.moveTo(gx + 18, gy + 16); ctx.lineTo(gx + 18, TABLE - 30);
-            ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineCap = 'butt';
-            /* pít-tông + cần đẩy */
-            var px4 = gx + gw - 30;
-            var pg = ctx.createLinearGradient(px4, 0, px4 + 30, 0);
-            pg.addColorStop(0, '#64748b'); pg.addColorStop(0.5, '#cbd5e1'); pg.addColorStop(1, '#475569');
-            ctx.fillStyle = pg; ctx.fillRect(px4, gy - 6, 30, gh + 6);
-            ctx.strokeStyle = 'rgba(51,65,85,.8)'; ctx.lineWidth = 2.5; ctx.strokeRect(px4, gy - 6, 30, gh + 6);
-            ctx.fillStyle = '#334155';
-            ctx.fillRect(px4 + 30, gy + gh / 2 - 7, 52, 14);
-            ctx.fillRect(px4 + 78, gy + gh / 2 - 30, 12, 60);
-            label('Pít-tông', px4 + 15, gy - 16, '#334155', 13);
-            /* nhiệt kế */
-            var thx = gx - 52;
-            ctx.fillStyle = 'rgba(255,255,255,.9)';
-            ctx.beginPath(); ctx.roundRect(thx - 11, gy + 26, 22, 150, 11); ctx.fill();
-            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.5; ctx.stroke();
-            var mercury = 24 + ratio * 118;
-            ctx.fillStyle = '#dc2626';
-            ctx.beginPath(); ctx.roundRect(thx - 4.5, gy + 168 - mercury, 9, mercury, 4.5); ctx.fill();
-            ctx.beginPath(); ctx.arc(thx, gy + 188, 17, 0, 7); ctx.fill();
-            ctx.beginPath(); ctx.arc(thx - 6, gy + 182, 5, 0, 7);
-            ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fill();
-            label('T', thx, gy + 14, '#b91c1c', 14);
-            label('Khí trong xi lanh', cx - 20, TABLE + 30, '#fff7ed', 13);
+                bubbleField(e[0] - 16, by + 26, 32, bh - 40, idx === 0 ? 5 : Math.round(8 + R * 18));
+                label(e[1], e[0], by - 92, e[0], by - 52, 'center');
+            });
+            var bat = batteryPack(510, TABLE - 40, 'DC');
+            wire([[bx + 58, by - 56], [bx + 58, 66], [486, 66], [486, TABLE - 70]], '#dc2626', true);
+            wire([[bx + bw - 58, by - 56], [bx + bw - 58, 84], [534, 84], [534, TABLE - 70]], '#1e293b', true);
+            label('Nguồn điện một chiều', 510, TABLE - 104, 510, TABLE - 72, 'center');
+            label('Dung dịch CuSO₄ nhạt dần', 270, 40, 270, by + 44, 'center');
+            label('Lớp Cu đỏ bám', 92, TABLE - 62, bx + 44, TABLE - 52, 'right');
         }
+        function sceneDaniell() {
+            caption('Pin Daniell: Zn bị oxi hóa, Cu²⁺ bị khử, cầu muối khép mạch');
+            beaker(96, TABLE - 132, 140, 132, 0.72, 'rgba(224,242,254,.9)', 'rgba(125,211,252,.8)', 0);
+            beaker(384, TABLE - 132, 140, 132, 0.72, mix('#93c5fd', '#dbeafe', R), mix('#2563eb', '#93c5fd', R), 0);
+            /* lá kim loại */
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(150, TABLE - 196, 20, 150);
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.strokeRect(150, TABLE - 196, 20, 150);
+            ctx.fillStyle = 'rgba(234,88,12,.9)'; ctx.fillRect(444 - R * 5, TABLE - 196, 20 + R * 10, 150);
+            ctx.strokeRect(444 - R * 5, TABLE - 196, 20 + R * 10, 150);
+            /* cầu muối chữ U */
+            ctx.save(); ctx.strokeStyle = 'rgba(100,140,180,.95)'; ctx.lineWidth = 17; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(206, TABLE - 84); ctx.lineTo(206, 128);
+            ctx.quadraticCurveTo(206, 102, 232, 102); ctx.lineTo(388, 102);
+            ctx.quadraticCurveTo(414, 102, 414, 128); ctx.lineTo(414, TABLE - 84); ctx.stroke();
+            ctx.strokeStyle = 'rgba(254,249,195,.95)'; ctx.lineWidth = 11;
+            ctx.beginPath(); ctx.moveTo(206, TABLE - 84); ctx.lineTo(206, 128);
+            ctx.quadraticCurveTo(206, 102, 232, 102); ctx.lineTo(388, 102);
+            ctx.quadraticCurveTo(414, 102, 414, 128); ctx.lineTo(414, TABLE - 84); ctx.stroke();
+            for (var i = 0; i < 8; i++) {
+                var prog = (i / 8 + t * 0.06) % 1;
+                ctx.fillStyle = i % 2 ? '#dc2626' : '#2563eb';
+                ctx.beginPath(); ctx.arc(lerp(214, 406, prog), 102 + Math.sin(prog * Math.PI) * -2, 3.4, 0, 7); ctx.fill();
+            }
+            ctx.restore();
+            meterDial(310, 196, 40, 0.55, 'V', 'vôn kế');
+            wire([[160, TABLE - 196], [160, 168], [282, 182]], '#dc2626', true);
+            wire([[454, TABLE - 196], [454, 168], [338, 182]], '#1e293b', true);
+            label('Lá Zn (anode −)', 160, TABLE - 224, 160, TABLE - 192, 'center');
+            label('Lá Cu (cathode +)', 454, TABLE - 224, 454, TABLE - 192, 'center');
+            label('Cốc ZnSO₄', 96, TABLE - 152, 130, TABLE - 96, 'right');
+            label('Cốc CuSO₄', 524, TABLE - 152, 500, TABLE - 96);
+            label('Cầu muối KCl', 310, 62, 310, 100, 'center');
+        }
+        function sceneSilverMirror() {
+            caption('Tráng bạc: lớp Ag gương bám thành ống nghiệm');
+            /* nồi nước ấm */
+            var px = 250, pw = 210, ph = 118, py = TABLE - ph;
+            shadow(px, pw + 20);
+            ctx.fillStyle = '#64748b';
+            ctx.beginPath();
+            ctx.moveTo(px - pw / 2, py); ctx.lineTo(px - pw / 2 + 14, TABLE); ctx.lineTo(px + pw / 2 - 14, TABLE); ctx.lineTo(px + pw / 2, py);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = 'rgba(125,211,252,.9)';
+            ctx.beginPath(); ctx.ellipse(px, py + 4, pw / 2 - 4, 11, 0, 0, 7); ctx.fill();
+            bubbleField(px - 70, py + 14, 140, ph - 26, 12);
+            steam(px - 60, py - 6, 5, 50); steam(px + 66, py - 6, 5, 50);
+            /* ống nghiệm + lớp bạc */
+            var tx = px, ty = py - 148, tw = 54, th = 196;
+            testTube(tx, ty, tw, th, 0.62, 'rgba(254,249,195,.95)', 'rgba(250,204,21,.75)', 0);
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(tx - tw / 2 + 3, ty + 6); ctx.lineTo(tx - tw / 2 + 3, ty + th - tw / 2);
+            ctx.arc(tx, ty + th - tw / 2, tw / 2 - 3, Math.PI, 0, true);
+            ctx.lineTo(tx + tw / 2 - 3, ty + 6); ctx.closePath(); ctx.clip();
+            var cover = th * 0.62 * (0.15 + R * 0.85);
+            var sg = ctx.createLinearGradient(tx - tw / 2, 0, tx + tw / 2, 0);
+            sg.addColorStop(0, '#94a3b8'); sg.addColorStop(0.35, '#f8fafc'); sg.addColorStop(0.62, '#cbd5e1'); sg.addColorStop(1, '#f1f5f9');
+            ctx.fillStyle = sg;
+            ctx.fillRect(tx - tw / 2, ty + th - cover, tw, cover);
+            ctx.fillStyle = 'rgba(255,255,255,.9)';
+            ctx.fillRect(tx - 12, ty + th - cover, 7, cover);
+            for (var i = 0; i < 10; i++) {
+                var sx = tx + (rnd(i * 7) - 0.5) * 38, sy = ty + th - rnd(i * 3) * cover;
+                var tw2 = 0.5 + 0.5 * Math.sin(t * 5 + i * 2);
+                ctx.strokeStyle = 'rgba(255,255,255,' + tw2 + ')'; ctx.lineWidth = 1.6;
+                line(sx - 5, sy, sx + 5, sy, 'rgba(255,255,255,' + tw2 + ')', 1.6);
+                line(sx, sy - 5, sx, sy + 5, 'rgba(255,255,255,' + tw2 + ')', 1.6);
+            }
+            ctx.restore();
+            /* chai thuốc thử bên cạnh */
+            beaker(452, TABLE - 104, 86, 104, 0.55, 'rgba(254,249,195,.9)', 'rgba(250,204,21,.7)', 0);
+            label('Ống nghiệm: glucose + Tollens', tx, 40, tx, ty + 26, 'center');
+            label('Lớp Ag (gương bạc)', tx + 44, ty + 96, tx + 22, ty + th - cover / 2);
+            label('Nồi nước ấm ~60 °C', px - pw / 2 - 8, py + 34, px - pw / 2 + 16, py + 44, 'right');
+            label('Thuốc thử Tollens', 452, TABLE - 132, 452, TABLE - 84, 'center');
+        }
+        function sceneCopperNail() {
+            caption('Fe + CuSO₄: đồng đỏ bám trên đinh sắt, dung dịch nhạt màu');
+            var bx = 196, bw = 216, bh = 176, by = TABLE - bh;
+            beaker(bx, by, bw, bh, 0.8, mix('#93c5fd', '#dbeafe', R), mix('#1d4ed8', '#7dd3fc', R), 0);
+            /* đinh sắt chéo */
+            ctx.save(); ctx.translate(304, by + 58); ctx.rotate(0.5);
+            ctx.fillStyle = '#64748b'; ctx.fillRect(-7, -96, 14, 196);
+            ctx.fillStyle = '#475569'; ctx.fillRect(-17, -108, 34, 14);
+            ctx.beginPath(); ctx.moveTo(-7, 100); ctx.lineTo(0, 124); ctx.lineTo(7, 100); ctx.closePath(); ctx.fill();
+            var coat = 196 * (0.12 + R * 0.88);
+            ctx.fillStyle = 'rgba(234,88,12,.92)';
+            ctx.fillRect(-7 - R * 4, 100 - coat, 14 + R * 8, coat);
+            for (var i = 0; i < 26; i++) {
+                ctx.fillStyle = i % 2 ? '#c2410c' : '#fb923c';
+                ctx.beginPath();
+                ctx.arc((rnd(i * 7) - 0.5) * (16 + R * 8), 100 - rnd(i * 3) * coat, 2.6, 0, 7); ctx.fill();
+            }
+            ctx.restore();
+            precipitate(304, TABLE - 6, 120, R * 0.6, 'rgba(194,65,12,.85)');
+            label('Đinh sắt (Fe)', 196, 58, 258, by + 6, 'center');
+            label('Lớp Cu đỏ cam bám', 420, 120, 348, by + 96);
+            label('Dung dịch CuSO₄ nhạt dần', 304, TABLE - 206, 250, by + 40, 'center');
+        }
+        function sceneBurningGas(opts) {
+            caption(opts.caption);
+            /* bình khí + ống dẫn + ngọn lửa + cốc úp */
+            var bx = 92;
+            ctx.save(); shadow(bx + 40, 110);
+            ctx.fillStyle = '#0ea5e9';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(bx, TABLE - 168, 82, 168, 16); else ctx.rect(bx, TABLE - 168, 82, 168);
+            ctx.fill(); ctx.strokeStyle = '#0369a1'; ctx.lineWidth = 2.6; ctx.stroke();
+            ctx.fillStyle = '#facc15'; ctx.fillRect(bx, TABLE - 168, 82, 30);
+            txt(opts.gas, bx + 41, TABLE - 86, 17, '#fff');
+            ctx.fillStyle = '#334155'; ctx.fillRect(bx + 30, TABLE - 190, 22, 24);
+            ctx.beginPath(); ctx.arc(bx + 41, TABLE - 196, 13, 0, 7);
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 4; ctx.stroke();
+            ctx.restore();
+            gasTube([[bx + 52, TABLE - 182], [250, TABLE - 182], [286, TABLE - 150]], 0.24);
+            /* đầu đốt + lửa */
+            line(286, TABLE - 150, 306, TABLE - 118, '#475569', 9);
+            var fx = 312, fy = TABLE - 116;
+            [[46, 'rgba(59,130,246,.55)'], [34, 'rgba(96,165,250,.8)'], [20, 'rgba(191,219,254,.95)']].forEach(function (L, li) {
+                var wob = Math.sin(t * 9 + li * 2) * 4;
+                ctx.beginPath();
+                ctx.moveTo(fx - 13, fy);
+                ctx.bezierCurveTo(fx - 16, fy - L[0] * 0.5, fx - 4 + wob, fy - L[0] * 0.8, fx + wob, fy - L[0] * (0.8 + R * 0.45));
+                ctx.bezierCurveTo(fx + 8 + wob, fy - L[0] * 0.7, fx + 15, fy - L[0] * 0.4, fx + 13, fy);
+                ctx.closePath(); ctx.fillStyle = L[1]; ctx.fill();
+            });
+            /* cốc úp đọng hơi nước */
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(fx - 52, fy - 96); ctx.lineTo(fx + 52, fy - 96); ctx.lineTo(fx + 44, fy - 8); ctx.lineTo(fx - 44, fy - 8);
+            ctx.closePath(); ctx.clip();
+            ctx.fillStyle = 'rgba(224,242,254,.28)'; ctx.fillRect(fx - 52, fy - 96, 104, 88);
+            for (var i = 0; i < 26; i++) {
+                ctx.fillStyle = 'rgba(125,211,252,' + (0.35 + R * 0.55) + ')';
+                ctx.beginPath();
+                ctx.arc(fx - 44 + rnd(i * 7) * 88, fy - 92 + rnd(i * 13) * 76, 1.8 + rnd(i) * 2.4, 0, 7); ctx.fill();
+            }
+            ctx.restore();
+            ctx.beginPath();
+            ctx.moveTo(fx - 52, fy - 96); ctx.lineTo(fx + 52, fy - 96); ctx.lineTo(fx + 44, fy - 8); ctx.lineTo(fx - 44, fy - 8);
+            glassStroke();
+            if (opts.limewater) {
+                testTube(512, TABLE - 150, 46, 150, 0.62, mix('#e0f2fe', '#f8fafc', R), mix('#7dd3fc', '#e2e8f0', R), Math.round(4 + R * 10));
+                gasTube([[fx + 40, fy - 60], [470, fy - 60], [512, TABLE - 150]], 0.2);
+                label('Nước vôi trong đục', 512, TABLE - 182, 512, TABLE - 120, 'center');
+            }
+            label('Bình chứa ' + opts.gas, bx + 41, TABLE - 226, bx + 41, TABLE - 192, 'center');
+            label('Ngọn lửa xanh', fx + 58, fy - 34, fx + 12, fy - 30);
+            label('Cốc úp: đọng hơi nước', fx, fy - 128, fx, fy - 94, 'center');
+        }
+        function scenePrepareSolution() {
+            caption('Pha dung dịch: cân NaCl, hòa tan, định mức tới vạch');
+            balance(128, TABLE, (R * 14.6).toFixed(2).replace('.', ',') + ' g');
+            solidChunks(104, TABLE - 44, 3, '#f8fafc', 0);
+            beaker(238, TABLE - 112, 104, 112, 0.55, 'rgba(186,230,253,.9)', 'rgba(56,189,248,.8)', 4);
+            line(330, TABLE - 190, 302, TABLE - 34, 'rgba(100,140,180,.95)', 6);
+            volumetric(452, TABLE, 216, 0.3 + R * 0.62, 'rgba(125,211,252,.85)');
+            funnel(452, TABLE - 262, 84);
+            var drip = (t * 0.9) % 1;
+            ctx.fillStyle = 'rgba(56,189,248,.95)';
+            ctx.beginPath(); ctx.ellipse(452, TABLE - 222 + drip * 44, 3.4, 5, 0, 0, 7); ctx.fill();
+            label('Cân điện tử', 128, TABLE - 84, 128, TABLE - 40, 'center');
+            label('Cốc hòa tan NaCl', 290, TABLE - 146, 290, TABLE - 80, 'center');
+            label('Đũa thủy tinh', 356, TABLE - 206, 326, TABLE - 180);
+            label('Phễu', 500, TABLE - 268, 478, TABLE - 248);
+            label('Bình định mức 250 mL', 452, 44, 452, TABLE - 170, 'center');
+            label('Vạch định mức', 524, TABLE - 196, 468, TABLE - 190);
+        }
+        function sceneIndicator() {
+            caption('Chất chỉ thị đổi màu theo môi trường acid – base');
+            var cols = [['#fca5a5', '#dc2626', 'HCl: quỳ đỏ'], ['#e9d5ff', '#a855f7', 'Trung tính'], ['#93c5fd', '#2563eb', 'NaOH: quỳ xanh']];
+            cols.forEach(function (c, i) {
+                var x = 150 + i * 160;
+                testTube(x, TABLE - 208, 52, 168, 0.6, c[0], c[1], 0);
+                /* giấy quỳ nhúng */
+                ctx.save(); ctx.translate(x + 16, TABLE - 238); ctx.rotate(0.28);
+                ctx.fillStyle = c[1]; ctx.fillRect(-6, 0, 12, 76);
+                ctx.fillStyle = '#f8fafc'; ctx.fillRect(-6, 0, 12, 22);
+                ctx.restore();
+                txt(c[2], x, TABLE + 22, 12, '#334155');
+            });
+            var phX = 150 + R * 320;
+            arrow(phX, 66, phX, 104, '#dc2626', 3);
+            txt('pH tăng →', 310, 52, 13, '#1e3a8a');
+            label('Giấy quỳ tím', 486, TABLE - 262, 486, TABLE - 222, 'center');
+            label('Ống nghiệm', 84, TABLE - 160, 128, TABLE - 140, 'right');
+        }
+        function scenePHMeter() {
+            caption('Đo pH: điện cực nhúng vào dung dịch, máy hiện số');
+            beaker(196, TABLE - 150, 180, 150, 0.72, mix('#fca5a5', '#93c5fd', R), mix('#dc2626', '#2563eb', R), 3);
+            line(250, 96, 268, TABLE - 40, '#334155', 9);
+            ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.arc(270, TABLE - 34, 10, 0, 7); ctx.fill();
+            /* máy đo */
+            shadow(486, 140);
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(420, TABLE - 196, 136, 104, 12); else ctx.rect(420, TABLE - 196, 136, 104);
+            ctx.fill();
+            ctx.fillStyle = '#dcfce7'; ctx.fillRect(434, TABLE - 182, 108, 44);
+            txt('pH ' + (R * 7).toFixed(2).replace('.', ','), 488, TABLE - 159, 21, '#166534');
+            ctx.fillStyle = '#475569';
+            [0, 1, 2].forEach(function (i) { ctx.beginPath(); ctx.arc(452 + i * 36, TABLE - 116, 10, 0, 7); ctx.fill(); });
+            wire([[258, 92], [340, 70], [452, TABLE - 196]], '#334155', false);
+            /* thang pH */
+            for (var i = 0; i <= 14; i++) {
+                ctx.fillStyle = 'hsl(' + (i * 19) + ',85%,55%)';
+                ctx.fillRect(120 + i * 27, 44, 25, 16);
+                if (i % 2 === 0) txt(String(i), 132 + i * 27, 74, 10.5, '#334155');
+            }
+            arrow(120 + R * 7 * 27, 34, 120 + R * 7 * 27, 42, '#dc2626', 3);
+            label('Điện cực pH', 168, 104, 248, 130, 'right');
+            label('Dung dịch HCl', 286, TABLE - 186, 300, TABLE - 96, 'center');
+            label('Máy đo pH', 488, TABLE - 228, 488, TABLE - 198, 'center');
+        }
+        function sceneNO2Equilibrium() {
+            caption('Cân bằng NO₂ ⇌ N₂O₄: lạnh nhạt màu, nóng đậm màu nâu');
+            /* cốc nước đá trái, cốc nước nóng phải, ống kín giữa */
+            beaker(84, TABLE - 118, 132, 118, 0.78, 'rgba(186,230,253,.95)', 'rgba(125,211,252,.9)', 0);
+            solidChunks(150, TABLE - 66, 5, 'rgba(224,242,254,.95)', 0);
+            beaker(404, TABLE - 118, 132, 118, 0.78, 'rgba(254,215,170,.9)', 'rgba(249,115,22,.75)', Math.round(4 + R * 14));
+            steam(470, TABLE - 122, Math.round(3 + R * 8), 70);
+            alcoholLamp(470, TABLE + 2, 0.4 + R * 0.6);
+            var tubeX = 310;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(tubeX - 30, 96); ctx.lineTo(tubeX - 30, TABLE - 58);
+            ctx.arc(tubeX, TABLE - 58, 30, Math.PI, 0, true);
+            ctx.lineTo(tubeX + 30, 96); ctx.closePath(); ctx.clip();
+            ctx.fillStyle = mix('#fef3c7', '#92400e', R); ctx.fillRect(tubeX - 30, 96, 60, TABLE - 140);
+            for (var i = 0; i < 20; i++) {
+                ctx.fillStyle = 'rgba(120,53,15,' + (0.25 + R * 0.6) + ')';
+                ctx.beginPath();
+                ctx.arc(tubeX + (rnd(i * 7) - 0.5) * 44, 116 + ((rnd(i * 3) + t * 0.05) % 1) * (TABLE - 196), 4.4, 0, 7); ctx.fill();
+            }
+            ctx.restore();
+            ctx.beginPath();
+            ctx.moveTo(tubeX - 30, 96); ctx.lineTo(tubeX - 30, TABLE - 58);
+            ctx.arc(tubeX, TABLE - 58, 30, Math.PI, 0, true);
+            ctx.lineTo(tubeX + 30, 96); glassStroke();
+            ctx.fillStyle = '#b45309'; ctx.fillRect(tubeX - 34, 82, 68, 16);
+            arrow(216, 150, 272, 150, '#0284c7', 3);
+            arrow(404, 150, 348, 150, '#ea580c', 3);
+            label('Cốc nước đá: nhạt màu', 150, TABLE - 152, 150, TABLE - 104, 'center');
+            label('Ống kín chứa NO₂', tubeX, 52, tubeX, 88, 'center');
+            label('Cốc nước nóng: đậm màu', 470, TABLE - 152, 470, TABLE - 104, 'center');
+        }
+        function sceneChromate() {
+            caption('Chromate ⇌ dichromate: acid hóa cam, base hóa vàng');
+            var col = mix('#facc15', '#ea580c', R);
+            sceneBeakerReaction({
+                caption: 'Chromate ⇌ dichromate: thêm acid → da cam, thêm base → vàng',
+                cTop: col, cBot: mix('#eab308', '#c2410c', R), frac: 0.68,
+                dropperColor: R > 0.5 ? 'rgba(220,38,38,.9)' : 'rgba(37,99,235,.9)',
+                dropperLabel: R > 0.5 ? 'Nhỏ HCl' : 'Nhỏ NaOH',
+                mainLabel: R > 0.5 ? 'Cr₂O₇²⁻ da cam' : 'CrO₄²⁻ vàng',
+                stir: true
+            });
+        }
+        function sceneCorrosion() {
+            caption('Ăn mòn điện hóa: Fe²⁺ xanh đậm, OH⁻ làm hồng phenolphtalein');
+            shadow(310, 380);
+            ctx.save();
+            ctx.beginPath(); ctx.ellipse(310, TABLE - 66, 196, 92, 0, 0, 7); ctx.clip();
+            ctx.fillStyle = 'rgba(254,249,195,.85)'; ctx.fillRect(104, TABLE - 168, 412, 204);
+            var blue = ctx.createRadialGradient(310, TABLE - 66, 8, 310, TABLE - 66, 120 + R * 60);
+            blue.addColorStop(0, 'rgba(29,78,216,' + (0.35 + R * 0.55) + ')');
+            blue.addColorStop(1, 'rgba(29,78,216,0)');
+            ctx.fillStyle = blue; ctx.fillRect(104, TABLE - 168, 412, 204);
+            [[150, TABLE - 66], [470, TABLE - 66]].forEach(function (p) {
+                var pink = ctx.createRadialGradient(p[0], p[1], 4, p[0], p[1], 52 + R * 40);
+                pink.addColorStop(0, 'rgba(236,72,153,' + (0.3 + R * 0.6) + ')');
+                pink.addColorStop(1, 'rgba(236,72,153,0)');
+                ctx.fillStyle = pink; ctx.fillRect(p[0] - 100, p[1] - 100, 200, 200);
+            });
+            ctx.restore();
+            ctx.beginPath(); ctx.ellipse(310, TABLE - 66, 196, 92, 0, 0, 7); glassStroke();
+            /* đinh sắt nằm ngang */
+            ctx.save(); ctx.translate(310, TABLE - 66);
+            ctx.fillStyle = '#64748b'; ctx.fillRect(-150, -7, 300, 14);
+            ctx.fillStyle = '#475569'; ctx.fillRect(-166, -15, 18, 30);
+            ctx.beginPath(); ctx.moveTo(150, -7); ctx.lineTo(176, 0); ctx.lineTo(150, 7); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = 'rgba(194,65,12,' + (0.2 + R * 0.7) + ')';
+            for (var i = 0; i < 22; i++) {
+                ctx.beginPath(); ctx.arc((rnd(i * 7) - 0.5) * 280, (rnd(i * 3) - 0.5) * 12, 2.8, 0, 7); ctx.fill();
+            }
+            ctx.restore();
+            label('Đĩa petri: agar + NaCl + chỉ thị', 310, 52, 310, TABLE - 148, 'center');
+            label('Thân đinh: Fe → Fe²⁺ (xanh đậm)', 310, TABLE - 196, 310, TABLE - 80, 'center');
+            label('Đầu đinh: OH⁻ (hồng)', 128, TABLE - 176, 158, TABLE - 76, 'center');
+            label('Mũi đinh: OH⁻ (hồng)', 492, TABLE - 176, 462, TABLE - 76, 'center');
+        }
+        function sceneSodiumWater() {
+            caption('Na + nước: giọt Na chạy trên mặt nước, phenolphtalein hóa hồng');
+            var bx = 130, bw = 360, bh = 120, by = TABLE - bh;
+            beaker(bx, by, bw, bh, 0.74, mix('#bae6fd', '#f9a8d4', R * 0.85), mix('#38bdf8', '#ec4899', R * 0.85), Math.round(6 + R * 20));
+            var nx = 310 + Math.sin(t * 1.7) * 105, ny = by + bh * 0.26 - 8;
+            ctx.save();
+            var g = ctx.createRadialGradient(nx - 5, ny - 6, 2, nx, ny, 19);
+            g.addColorStop(0, '#f8fafc'); g.addColorStop(0.6, '#cbd5e1'); g.addColorStop(1, '#64748b');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(nx, ny, 16 - R * 5, 0, 7); ctx.fill();
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.stroke();
+            for (var i = 0; i < 8; i++) {
+                var prog = (rnd(i * 7) + t * 0.8) % 1;
+                ctx.fillStyle = 'rgba(251,191,36,' + (1 - prog) + ')';
+                ctx.beginPath();
+                ctx.arc(nx + (rnd(i * 3) - 0.5) * 44, ny - 12 - prog * 34, 2.4, 0, 7); ctx.fill();
+            }
+            ctx.restore();
+            steam(nx, ny - 18, 6, 30);
+            /* kẹp gắp */
+            line(516, 84, 452, by + 30, '#475569', 6);
+            line(532, 96, 458, by + 44, '#64748b', 6);
+            label('Mẩu Na nóng chảy', nx, 66, nx, ny - 18, 'center');
+            label('Chậu nước + phenolphtalein', 310, TABLE - 176, 250, by + 52, 'center');
+            label('Kẹp gắp', 540, 72, 508, 92);
+        }
+        function sceneSugarAcid() {
+            caption('H₂SO₄ đặc than hóa đường: khối than đen phồng lên');
+            var bx = 216, bw = 188, bh = 150, by = TABLE - bh;
+            beaker(bx, by, bw, bh, 0.3, 'rgba(254,249,195,.9)', 'rgba(250,204,21,.8)', 0);
+            /* cột than phồng */
+            var ch = 26 + R * 138;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(bx + 34, TABLE - 40);
+            ctx.bezierCurveTo(bx + 26, TABLE - 40 - ch * 0.6, bx + 62, TABLE - 44 - ch, bx + bw / 2, TABLE - 48 - ch);
+            ctx.bezierCurveTo(bx + bw - 62, TABLE - 44 - ch, bx + bw - 26, TABLE - 40 - ch * 0.6, bx + bw - 34, TABLE - 40);
+            ctx.closePath();
+            var cg = ctx.createLinearGradient(bx, TABLE - ch, bx + bw, TABLE);
+            cg.addColorStop(0, '#44403c'); cg.addColorStop(0.5, '#1c1917'); cg.addColorStop(1, '#292524');
+            ctx.fillStyle = cg; ctx.fill();
+            ctx.clip();
+            for (var i = 0; i < 42; i++) {
+                ctx.fillStyle = i % 3 ? 'rgba(87,83,78,.8)' : 'rgba(0,0,0,.9)';
+                ctx.beginPath();
+                ctx.arc(bx + 40 + rnd(i * 7) * (bw - 80), TABLE - 46 - rnd(i * 13) * ch, 3 + rnd(i) * 6, 0, 7); ctx.fill();
+            }
+            ctx.restore();
+            steam(310, TABLE - 56 - ch, Math.round(4 + R * 9), 80);
+            /* chai acid rót */
+            ctx.save(); ctx.translate(452, 128); ctx.rotate(-0.72);
+            ctx.fillStyle = 'rgba(254,249,195,.85)';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(-30, -58, 60, 104, 10); else ctx.rect(-30, -58, 60, 104);
+            ctx.fill(); glassStroke();
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(-30, -58, 60, 22);
+            txt('H₂SO₄', 0, 2, 14, '#991b1b'); txt('đặc', 0, 22, 11, '#991b1b');
+            ctx.restore();
+            ctx.strokeStyle = 'rgba(250,204,21,.9)'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(414, 158); ctx.quadraticCurveTo(372, 196, 336, TABLE - 60 - ch * 0.7); ctx.stroke();
+            label('Khối than xốp phồng lên', 150, 96, 262, TABLE - 70 - ch * 0.7, 'center');
+            label('Cốc chứa đường', 310, TABLE - 196, 250, by + 60, 'center');
+            label('Chai H₂SO₄ đặc', 516, 74, 478, 104);
+        }
+        function sceneSoap() {
+            caption('Xà phòng hóa: đun dầu với NaOH, thêm NaCl tách xà phòng');
+            tripod(252, TABLE - 58);
+            alcoholLamp(252, TABLE, 0.75);
+            beaker(162, TABLE - 216, 180, 158, 0.66, 'rgba(254,249,195,.92)', 'rgba(245,158,11,.85)', Math.round(6 + R * 16));
+            var sx = 252 + Math.sin(t * 2.2) * 30;
+            line(sx + 40, TABLE - 292, sx, TABLE - 92, 'rgba(100,140,180,.95)', 6);
+            steam(252, TABLE - 212, 7, 90);
+            /* lớp xà phòng nổi */
+            ctx.save();
+            ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + R * 0.6) + ')';
+            ctx.beginPath(); ctx.ellipse(252, TABLE - 216 + 158 * 0.34, 82, 13 + R * 9, 0, 0, 7); ctx.fill();
+            for (var i = 0; i < 12; i++) {
+                ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.6;
+                ctx.beginPath(); ctx.arc(196 + rnd(i * 7) * 112, TABLE - 164 + (rnd(i * 3) - 0.5) * 16, 4 + rnd(i) * 6, 0, 7); ctx.stroke();
+            }
+            ctx.restore();
+            /* bánh xà phòng thành phẩm */
+            ctx.save(); shadow(486, 110);
+            var g = ctx.createLinearGradient(436, TABLE - 66, 536, TABLE);
+            g.addColorStop(0, '#fbcfe8'); g.addColorStop(1, '#ec4899');
+            ctx.fillStyle = g; ctx.strokeStyle = '#be185d'; ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(436, TABLE - 62, 100, 52, 16); else ctx.rect(436, TABLE - 62, 100, 52);
+            ctx.fill(); ctx.stroke();
+            txt('XÀ PHÒNG', 486, TABLE - 36, 13, '#fff');
+            ctx.restore();
+            label('Cốc dầu ăn + NaOH đun nóng', 252, 52, 252, TABLE - 196, 'center');
+            label('Đũa khuấy', 372, TABLE - 300, sx + 36, TABLE - 282);
+            label('Lớp xà phòng tách ra', 92, TABLE - 196, 196, TABLE - 166, 'right');
+            label('Đèn cồn', 130, TABLE - 30, 222, TABLE - 24, 'right');
+            label('Bánh xà phòng', 486, TABLE - 92, 486, TABLE - 64, 'center');
+        }
+        /* ---------- cảnh Vật lí ---------- */
+        function sceneFreeFall() {
+            caption('Rơi tự do: cổng quang điện đo thời gian rơi');
+            stand(120, 56);
+            clampArm(120, 92, 238);
+            ruler(150, 92, 216, true);
+            photogate(258, TABLE - 66);
+            photogate(258, 190);
+            var prog = (t * 0.55) % 1.25;
+            var by = 104 + Math.min(1, prog) * Math.min(1, prog) * (TABLE - 128);
+            ctx.save();
+            ctx.strokeStyle = 'rgba(100,116,139,.35)'; ctx.lineWidth = 3;
+            for (var i = 1; i <= 3; i++) {
+                ctx.beginPath(); ctx.arc(258, by - i * 20 * Math.min(1, prog), 15, 0, 7); ctx.stroke();
+            }
+            var g = ctx.createRadialGradient(252, by - 6, 3, 258, by, 17);
+            g.addColorStop(0, '#f8fafc'); g.addColorStop(0.55, '#94a3b8'); g.addColorStop(1, '#475569');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(258, by, 16, 0, 7); ctx.fill();
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.stroke();
+            ctx.restore();
+            ctx.fillStyle = '#fbbf24'; ctx.fillRect(206, TABLE - 16, 104, 16);
+            txt('đệm xốp', 258, TABLE + 18, 11, '#92400e');
+            stopwatch(448, 150, 'đồng hồ đo t');
+            wire([[282, 150], [380, 140], [424, 140]], '#334155', false);
+            arrow(356, 104, 356, TABLE - 30, '#2563eb', 3);
+            txt('h', 372, 210, 15, '#2563eb');
+            arrow(258, by + 24, 258, by + 52, '#dc2626', 3);
+            txt('g', 276, by + 40, 14, '#dc2626');
+            label('Giá đỡ + kẹp thả vật', 120, 40, 190, 92, 'center');
+            label('Thước đo độ cao', 92, 196, 146, 210, 'right');
+            label('Cổng quang điện', 392, TABLE - 110, 284, TABLE - 104);
+            label('Vật rơi', 330, 84, 272, 108);
+        }
+        function sceneTrackCart(opts) {
+            caption(opts.caption);
+            track(56, 564, TABLE - 22);
+            ruler(70, TABLE + 18, 470, false);
+            if (opts.two) {
+                var ph = (t * 0.42) % 1;
+                var x1 = ph < 0.45 ? lerp(150, 282, ph / 0.45) : lerp(282, 420, (ph - 0.45) / 0.55);
+                var x2 = ph < 0.45 ? 374 : lerp(374, 512, (ph - 0.45) / 0.55);
+                cart(x1, TABLE - 22, '#fca5a5', 'm₁');
+                cart(x2, TABLE - 22, '#93c5fd', 'm₂');
+                arrow(x1 - 66, TABLE - 84, x1 - 16, TABLE - 84, '#dc2626', 3.4);
+                txt('v₁', x1 - 42, TABLE - 100, 14, '#dc2626');
+                if (ph >= 0.45) { arrow(x2 + 16, TABLE - 84, x2 + 58, TABLE - 84, '#2563eb', 3.4); txt('v', x2 + 38, TABLE - 100, 14, '#2563eb'); }
+                label('Xe 1 chuyển động', 150, 92, 150, TABLE - 62, 'center');
+                label('Xe 2 đứng yên rồi dính vào', 452, 92, 452, TABLE - 62, 'center');
+            } else {
+                var cx2 = 120 + ((t * 62) % 400);
+                cart(cx2, TABLE - 22, '#fca5a5', opts.cartText || 'xe');
+                arrow(cx2 - 84, TABLE - 84, cx2 - 54, TABLE - 84, '#dc2626', 3.4);
+                txt('v', cx2 - 70, TABLE - 102, 14, '#dc2626');
+                [210, 410].forEach(function (gx) { photogate(gx, TABLE - 22); });
+                stopwatch(516, 108, 'đo thời gian');
+                label('Máng khí / đường ray', 160, TABLE - 150, 160, TABLE - 4, 'center');
+                label('Cổng quang điện', 410, TABLE - 150, 410, TABLE - 84, 'center');
+                label('Thước đo quãng đường', 310, TABLE - 196, 310, TABLE + 14, 'center');
+            }
+        }
+        function sceneProjectile() {
+            caption('Ném ngang: quỹ đạo parabol, tầm xa L = v₀√(2h/g)');
+            /* máng cong trên bàn */
+            ctx.save();
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(66, TABLE - 196, 16, 196);
+            ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(82, TABLE - 196);
+            ctx.quadraticCurveTo(92, TABLE - 118, 196, TABLE - 112); ctx.stroke();
+            ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 3.4;
+            ctx.beginPath(); ctx.moveTo(82, TABLE - 200);
+            ctx.quadraticCurveTo(92, TABLE - 122, 196, TABLE - 116); ctx.stroke();
+            ctx.restore();
+            ruler(120, TABLE - 196, 100, true);
+            var L = 150 + R * 230;
+            ctx.save(); ctx.strokeStyle = 'rgba(37,99,235,.55)'; ctx.lineWidth = 2.6; ctx.setLineDash([7, 6]);
+            ctx.beginPath();
+            for (var i = 0; i <= 40; i++) {
+                var k = i / 40;
+                var px = 200 + L * k, py = TABLE - 112 + (112 - 14) * k * k;
+                i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+            }
+            ctx.stroke(); ctx.restore();
+            var prog = (t * 0.6) % 1.2;
+            var kk = Math.min(1, prog);
+            var bx = prog < 0.18 ? lerp(96, 200, prog / 0.18) : 200 + L * kk;
+            var by = prog < 0.18 ? lerp(TABLE - 206, TABLE - 124, Math.pow(prog / 0.18, 1.6)) : TABLE - 124 + 98 * kk * kk;
+            var g = ctx.createRadialGradient(bx - 4, by - 5, 2, bx, by, 14);
+            g.addColorStop(0, '#fecaca'); g.addColorStop(1, '#dc2626');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, 13, 0, 7); ctx.fill();
+            ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 2; ctx.stroke();
+            /* giấy than hứng điểm rơi */
+            ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+            ctx.fillRect(200 + L - 52, TABLE - 8, 104, 8); ctx.strokeRect(200 + L - 52, TABLE - 8, 104, 8);
+            ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(200 + L, TABLE - 5, 4.4, 0, 7); ctx.fill();
+            arrow(200, TABLE + 24, 200 + L, TABLE + 24, '#16a34a', 3);
+            txt('tầm xa L', 200 + L / 2, TABLE + 34, 12, '#166534');
+            arrow(200, TABLE - 112, 248, TABLE - 112, '#dc2626', 3.4);
+            txt('v₀', 228, TABLE - 130, 14, '#dc2626');
+            label('Máng cong', 96, TABLE - 248, 100, TABLE - 196, 'center');
+            label('Viên bi', bx, by - 44, bx, by - 14, 'center');
+            label('Giấy than đánh dấu điểm rơi', 200 + L, TABLE - 52, 200 + L, TABLE - 10, 'center');
+            label('Độ cao h', 66, TABLE - 120, 116, TABLE - 140, 'right');
+        }
+        function sceneFriction() {
+            caption('Ma sát trượt: kéo đều, lực kế chỉ F = μmg');
+            ctx.fillStyle = '#d6c7b2'; ctx.fillRect(56, TABLE - 8, 508, 10);
+            ctx.strokeStyle = 'rgba(120,90,50,.6)'; ctx.lineWidth = 1.4;
+            for (var px = 66; px < 556; px += 22) line(px, TABLE + 2, px - 8, TABLE + 12, 'rgba(120,90,50,.6)', 1.4);
+            var bx = 210 + Math.sin(t * 0.8) * 26;
+            massBlock(bx, TABLE - 74, 104, 66, 'khối gỗ m', '#d6a35c');
+            massBlock(bx, TABLE - 116, 62, 42, 'quả cân', '#93c5fd');
+            /* lực kế lò xo ngang */
+            var fx = bx + 118, fy = TABLE - 48;
+            line(bx + 52, fy, fx - 44, fy, '#334155', 3);
+            ctx.save();
+            ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(fx - 44, fy - 17, 96, 34, 9); else ctx.rect(fx - 44, fy - 17, 96, 34);
+            ctx.fill(); ctx.stroke();
+            springCoil(fx - 34, fy, 1, 0);
+            ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.4; ctx.beginPath();
+            for (var i = 0; i < 8; i++) ctx.lineTo(fx - 34 + i * 8, fy + (i % 2 ? 8 : -8));
+            ctx.stroke();
+            txt((0.5 + R * 4.5).toFixed(1).replace('.', ',') + ' N', fx + 24, fy, 12.5, '#dc2626');
+            ctx.restore();
+            /* tay kéo + mũi tên lực */
+            arrow(fx + 58, fy, fx + 118, fy, '#dc2626', 4);
+            txt('F kéo', fx + 88, fy - 22, 13, '#dc2626');
+            arrow(bx - 52, TABLE - 22, bx - 112, TABLE - 22, '#b45309', 4);
+            txt('F ma sát', bx - 84, TABLE - 44, 12.5, '#b45309');
+            arrow(bx, TABLE - 8, bx, TABLE + 26, '#2563eb', 3);
+            label('Mặt phẳng ngang', 110, TABLE - 130, 110, TABLE - 12, 'center');
+            label('Lực kế', fx + 4, fy - 52, fx + 4, fy - 18, 'center');
+        }
+        function sceneSpringStand(opts) {
+            caption(opts.caption);
+            stand(150, 52);
+            clampArm(150, 84, 292);
+            ruler(330, 84, 190, true);
+            var stretch = opts.oscillate ? 118 + Math.sin(t * (2.2 + R * 2.6)) * 34 : 92 + R * 96;
+            springCoil(292, 84, stretch, 17);
+            var my = 84 + stretch;
+            line(292, my, 292, my + 16, '#475569', 4);
+            massBlock(292, my + 16, 76, 54, opts.massText || 'm', '#93c5fd');
+            if (opts.oscillate) {
+                line(238, 84 + 118 + 70, 386, 84 + 118 + 70, '#16a34a', 2, [7, 5]);
+                txt('VTCB', 402, 84 + 118 + 70, 11.5, '#166534');
+                arrow(292, my + 86, 292, my + 86 + Math.cos(t * (2.2 + R * 2.6)) * 30, '#dc2626', 3.4);
+                stopwatch(500, 150, 'đo chu kì T');
+            } else {
+                arrow(356, 84, 356, my + 16, '#2563eb', 3);
+                txt('Δl', 374, (84 + my) / 2, 14, '#2563eb');
+                massBlock(470, TABLE - 52, 64, 52, 'quả cân', '#fca5a5');
+                massBlock(470, TABLE - 96, 52, 44, '', '#93c5fd');
+                label('Bộ quả cân', 470, TABLE - 128, 470, TABLE - 92, 'center');
+            }
+            label('Giá đỡ + kẹp', 150, 36, 210, 84, 'center');
+            label('Lò xo', 226, 140, 274, 150, 'right');
+            label('Thước đo độ dãn', 392, 96, 338, 130);
+            label('Quả nặng', 292, my + 96, 292, my + 70, 'center');
+        }
+        function sceneForceTable() {
+            caption('Tổng hợp lực: hợp lực là đường chéo hình bình hành');
+            shadow(310, 360);
+            ctx.save();
+            ctx.fillStyle = '#e7f1fd'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.6;
+            ctx.beginPath(); ctx.ellipse(310, 214, 196, 128, 0, 0, 7); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = 'rgba(100,116,139,.45)'; ctx.lineWidth = 1.2;
+            for (var a = 0; a < 12; a++) {
+                var ang = a / 12 * Math.PI * 2;
+                line(310, 214, 310 + Math.cos(ang) * 192, 214 + Math.sin(ang) * 124, 'rgba(100,116,139,.4)', 1.2);
+            }
+            ctx.restore();
+            var cx2 = 310, cy = 214;
+            var ang = (1 - R) * 2.4 + 0.25;
+            var f1 = [cx2 + 128, cy - 66];
+            var f2 = [cx2 + Math.cos(-ang) * 128, cy + Math.sin(-ang) * 86];
+            var sum = [f1[0] + f2[0] - cx2, f1[1] + f2[1] - cy];
+            line(f1[0], f1[1], sum[0], sum[1], '#94a3b8', 2, [6, 5]);
+            line(f2[0], f2[1], sum[0], sum[1], '#94a3b8', 2, [6, 5]);
+            arrow(cx2, cy, f1[0], f1[1], '#dc2626', 4); txt('F₁', f1[0] + 14, f1[1] - 8, 15, '#dc2626');
+            arrow(cx2, cy, f2[0], f2[1], '#2563eb', 4); txt('F₂', f2[0] + 14, f2[1] + 8, 15, '#2563eb');
+            arrow(cx2, cy, sum[0], sum[1], '#16a34a', 4.6); txt('F hợp', sum[0] + 26, sum[1], 14, '#166534');
+            ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(cx2, cy, 7, 0, 7); ctx.fill();
+            [f1, f2].forEach(function (p, i) {
+                ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(Math.atan2(p[1] - cy, p[0] - cx2));
+                ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+                ctx.fillRect(4, -11, 52, 22); ctx.strokeRect(4, -11, 52, 22);
+                txt('lực kế', 30, 0, 10, '#334155');
+                ctx.restore();
+            });
+            label('Bảng lực + thước đo góc', 310, 56, 310, 96, 'center');
+            label('Điểm đồng quy', 214, 286, cx2 - 8, cy + 8, 'right');
+        }
+        function sceneLever() {
+            caption('Đòn bẩy cân bằng: F₁d₁ = F₂d₂');
+            var tilt = (R - 0.5) * 0.22 + Math.sin(t * 1.6) * 0.012;
+            ctx.save(); ctx.translate(310, 176); ctx.rotate(tilt);
+            ctx.fillStyle = '#b08968'; ctx.fillRect(-238, -9, 476, 18);
+            ctx.strokeStyle = '#7f5539'; ctx.lineWidth = 2.2; ctx.strokeRect(-238, -9, 476, 18);
+            ctx.strokeStyle = 'rgba(90,55,25,.7)'; ctx.lineWidth = 1.4;
+            for (var m = -220; m <= 220; m += 22) line(m, -9, m, m % 110 === 0 ? 6 : -1, 'rgba(90,55,25,.7)', 1.4);
+            ctx.restore();
+            /* điểm tựa */
+            ctx.fillStyle = '#475569';
+            ctx.beginPath(); ctx.moveTo(310, 176); ctx.lineTo(268, TABLE); ctx.lineTo(352, TABLE); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(310, 176, 9, 0, 7); ctx.fill();
+            var d1 = 90 + R * 110;
+            var lx = 310 - d1 * Math.cos(tilt), ly = 176 - d1 * Math.sin(tilt) * -1;
+            ly = 176 + Math.sin(tilt) * -d1;
+            var rx = 310 + 118 * Math.cos(tilt), ry = 176 + Math.sin(tilt) * 118;
+            line(lx, ly + 9, lx, ly + 40, '#334155', 3);
+            massBlock(lx, ly + 40, 58, 48, 'F₁=2N', '#93c5fd');
+            line(rx, ry + 9, rx, ry + 40, '#334155', 3);
+            massBlock(rx, ry + 40, 66, 56, 'F₂=4N', '#fca5a5');
+            arrow(310 - d1, 128, 310, 128, '#2563eb', 2.6); txt('d₁', 310 - d1 / 2, 112, 14, '#2563eb');
+            arrow(310, 128, rx, 128, '#dc2626', 2.6); txt('d₂', (310 + rx) / 2, 112, 14, '#dc2626');
+            label('Thanh đòn bẩy có vạch chia', 310, 62, 310, 168, 'center');
+            label('Điểm tựa', 310, TABLE - 44, 310, TABLE - 70, 'center');
+        }
+        function sceneStairs() {
+            caption('Công suất người chạy cầu thang: P = mgh/t');
+            ctx.save();
+            ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+            for (var i = 0; i < 7; i++) {
+                var sx = 110 + i * 56, sy = TABLE - i * 34;
+                ctx.fillRect(sx, sy - 34, 56, 34 + i * 0);
+                ctx.strokeRect(sx, sy - 34, 56, 34);
+                ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx, sy - 34, 56, 7); ctx.fillStyle = '#cbd5e1';
+            }
+            ctx.restore();
+            var prog = (t * 0.32) % 1;
+            var step = prog * 6.4;
+            var px = 138 + step * 56, py = TABLE - Math.floor(step) * 34 - 34;
+            var bounce = Math.abs(Math.sin(t * 9)) * 7;
+            ctx.save(); ctx.translate(px, py - bounce);
+            ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.arc(0, -58, 11, 0, 7); ctx.fillStyle = '#fcd9b8'; ctx.fill(); ctx.stroke();
+            line(0, -47, 4, -18, '#2563eb', 6);
+            line(4, -18, -12 + Math.sin(t * 9) * 13, 0, '#1e3a8a', 5);
+            line(4, -18, 16 - Math.sin(t * 9) * 13, -4, '#1e3a8a', 5);
+            line(1, -40, -16 - Math.sin(t * 9) * 10, -24, '#2563eb', 5);
+            line(1, -40, 18 + Math.sin(t * 9) * 10, -28, '#2563eb', 5);
+            ctx.restore();
+            ruler(86, TABLE - 204, 204, true);
+            arrow(520, TABLE - 204, 520, TABLE, '#16a34a', 3);
+            txt('h', 538, TABLE - 102, 15, '#166534');
+            stopwatch(556, 104, 'đo thời gian t');
+            balance(120, TABLE + 2, 'm kg');
+            label('Cầu thang', 310, 52, 330, TABLE - 150, 'center');
+            label('Thước đo chiều cao', 60, TABLE - 226, 84, TABLE - 190, 'right');
+        }
+        function sceneIncline() {
+            caption('Mặt phẳng nghiêng / ròng rọc: kéo vật lên tốn lực nhỏ hơn trọng lượng');
+            var x1 = 96, y1 = TABLE, x2 = 452, y2 = TABLE - 196;
+            ctx.save();
+            ctx.fillStyle = '#d6c7b2';
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x2, y1); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = '#92400e'; ctx.lineWidth = 3; ctx.stroke();
+            ctx.restore();
+            var k = 0.3 + R * 0.45 + Math.sin(t * 1.1) * 0.03;
+            var bx = lerp(x1, x2, k), by = lerp(y1, y2, k);
+            var ang = Math.atan2(y2 - y1, x2 - x1);
+            ctx.save(); ctx.translate(bx, by); ctx.rotate(ang);
+            massBlock(0, -58, 84, 58, 'vật nặng', '#93c5fd');
+            ctx.restore();
+            /* ròng rọc đỉnh + dây + lực kế */
+            ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(x2 + 8, y2 - 8, 19, 0, 7); ctx.fill();
+            ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(x2 + 8, y2 - 8, 8, 0, 7); ctx.fill();
+            line(bx + 30, by - 44, x2 + 2, y2 - 22, '#334155', 3);
+            line(x2 + 26, y2 - 8, x2 + 26, y2 + 92, '#334155', 3);
+            massBlock(x2 + 26, y2 + 92, 56, 48, 'F', '#fca5a5');
+            arrow(bx, by - 66, bx + Math.cos(ang) * 74, by - 66 + Math.sin(ang) * 74, '#dc2626', 3.6);
+            txt('F kéo', bx + 62, by - 96, 13, '#dc2626');
+            arrow(bx, by - 20, bx, by + 34, '#2563eb', 3.4);
+            txt('P = mg', bx + 34, by + 22, 12.5, '#2563eb');
+            ruler(110, TABLE + 20, 330, false);
+            label('Mặt phẳng nghiêng', 220, TABLE - 44, 240, TABLE - 84, 'center');
+            label('Ròng rọc', x2 + 52, y2 - 44, x2 + 20, y2 - 16);
+            label('Lực kéo / quả cân', x2 + 26, y2 + 162, x2 + 26, y2 + 140, 'center');
+        }
+        function scenePendulum() {
+            caption('Con lắc đơn: T = 2π√(L/g), đo thời gian 10 dao động');
+            stand(150, 52);
+            clampArm(150, 76, 320);
+            ruler(356, 76, 216, true);
+            var T = 1.4 + R * 1.6;
+            var th = 0.5 * Math.cos(2 * Math.PI * t / T);
+            var L = 216, px = 320 + Math.sin(th) * L, py = 76 + Math.cos(th) * L;
+            ctx.save(); ctx.strokeStyle = 'rgba(100,116,139,.4)'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+            ctx.beginPath(); ctx.arc(320, 76, L, Math.PI / 2 - 0.5, Math.PI / 2 + 0.5); ctx.stroke();
+            ctx.restore();
+            line(320, 76, px, py, '#334155', 2.6);
+            var g = ctx.createRadialGradient(px - 6, py - 7, 3, px, py, 22);
+            g.addColorStop(0, '#f8fafc'); g.addColorStop(0.55, '#94a3b8'); g.addColorStop(1, '#475569');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 21, 0, 7); ctx.fill();
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.2; ctx.stroke();
+            line(320, 76, 320, 76 + L, '#94a3b8', 1.6, [5, 5]);
+            txt('α', 336, 116, 14, '#dc2626');
+            stopwatch(508, 168, 'đo 10 chu kì');
+            label('Giá đỡ + kẹp', 150, 36, 230, 76, 'center');
+            label('Dây treo dài L', 238, 170, 300, 180, 'right');
+            label('Quả nặng', px, py + 44, px, py + 22, 'center');
+            label('Thước đo L', 420, 92, 362, 140);
+        }
+        function sceneStandingWave() {
+            caption('Sóng dừng trên dây: nút đứng yên, bụng dao động mạnh');
+            stand(96, 78);
+            /* máy phát tần số */
+            shadow(150, 110);
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(104, TABLE - 86, 96, 62, 10); else ctx.rect(104, TABLE - 86, 96, 62);
+            ctx.fill();
+            ctx.fillStyle = '#dcfce7'; ctx.fillRect(116, TABLE - 76, 52, 24);
+            txt((10 + R * 40).toFixed(0) + ' Hz', 142, TABLE - 63, 12.5, '#166534');
+            ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(184, TABLE - 64, 9, 0, 7); ctx.fill();
+            line(150, TABLE - 86, 150, 196, '#475569', 6);
+            ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(150, 196, 8, 0, 7); ctx.fill();
+            stand(540, 120);
+            clampArm(540, 196, 492);
+            var x1 = 150, x2 = 492, y = 196, loops = 2 + Math.round(R * 3);
+            ctx.save(); ctx.strokeStyle = 'rgba(37,99,235,.3)'; ctx.lineWidth = 2.4;
+            [-1, 1].forEach(function (s) {
+                ctx.beginPath();
+                for (var px = x1; px <= x2; px += 4) {
+                    var py = y + s * 58 * Math.abs(Math.sin(Math.PI * loops * (px - x1) / (x2 - x1)));
+                    px === x1 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+            });
+            ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 4; ctx.beginPath();
+            for (px = x1; px <= x2; px += 4) {
+                var py2 = y + 58 * Math.sin(Math.PI * loops * (px - x1) / (x2 - x1)) * Math.cos(t * 7);
+                px === x1 ? ctx.moveTo(px, py2) : ctx.lineTo(px, py2);
+            }
+            ctx.stroke(); ctx.restore();
+            for (var n = 0; n <= loops; n++) {
+                var nx = x1 + (x2 - x1) * n / loops;
+                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(nx, y, 5.4, 0, 7); ctx.fill();
+                if (n === 1) txt('nút', nx, y + 24, 11.5, '#dc2626');
+                if (n < loops) txt('bụng', x1 + (x2 - x1) * (n + 0.5) / loops, y - 76, 11.5, '#2563eb');
+            }
+            ruler(170, TABLE + 18, 300, false);
+            label('Máy phát tần số', 150, TABLE - 116, 150, TABLE - 88, 'center');
+            label('Dây đàn hồi', 320, 96, 320, 150, 'center');
+            label('Đầu cố định', 540, 150, 500, 190, 'center');
+        }
+        function sceneResonance() {
+            caption('Cộng hưởng âm: âm thoa trên miệng ống, cột khí kêu to nhất');
+            /* ống cộng hưởng trong bình nước */
+            beaker(216, TABLE - 150, 188, 150, 0.62, 'rgba(186,230,253,.9)', 'rgba(56,189,248,.85)', 0);
+            var tubeX = 310, waterY = TABLE - 150 + 150 * 0.38;
+            var colH = 60 + R * 92;
+            ctx.save();
+            ctx.fillStyle = 'rgba(224,242,254,.4)'; ctx.fillRect(tubeX - 27, 108, 54, TABLE - 130);
+            ctx.strokeStyle = GLASS; ctx.lineWidth = 2.6; ctx.strokeRect(tubeX - 27, 108, 54, TABLE - 130);
+            ctx.fillStyle = 'rgba(56,189,248,.8)';
+            ctx.fillRect(tubeX - 24, TABLE - 22 - colH * 0.4, 48, colH * 0.4);
+            ctx.restore();
+            /* sóng âm trong cột khí */
+            ctx.save(); ctx.strokeStyle = 'rgba(37,99,235,.75)'; ctx.lineWidth = 2.6; ctx.beginPath();
+            for (var py = 116; py < TABLE - 30; py += 4) {
+                var px = tubeX + Math.sin((py - 116) / 26 - t * 8) * 15 * Math.sin((py - 116) / (TABLE - 146) * Math.PI);
+                py === 116 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+            }
+            ctx.stroke(); ctx.restore();
+            /* âm thoa */
+            ctx.save(); ctx.translate(tubeX, 96);
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+            var vib = Math.sin(t * 42) * 2.2;
+            line(-17 + vib, -52, -17, 6, '#475569', 7);
+            line(17 - vib, -52, 17, 6, '#475569', 7);
+            ctx.beginPath(); ctx.arc(0, 6, 17, 0, Math.PI); ctx.stroke();
+            line(0, 22, 0, 40, '#334155', 7);
+            ctx.restore();
+            for (var i = 0; i < 3; i++) {
+                ctx.save(); ctx.strokeStyle = 'rgba(37,99,235,' + (0.65 - i * 0.18) + ')'; ctx.lineWidth = 2.6;
+                ctx.beginPath(); ctx.arc(tubeX, 66, 34 + i * 20 + Math.sin(t * 6) * 3, -0.7, 0.7); ctx.stroke();
+                ctx.beginPath(); ctx.arc(tubeX, 66, 34 + i * 20 + Math.sin(t * 6) * 3, Math.PI - 0.7, Math.PI + 0.7); ctx.stroke();
+                ctx.restore();
+            }
+            ruler(438, 108, 210, true);
+            label('Âm thoa', tubeX, 30, tubeX, 52, 'center');
+            label('Ống cộng hưởng', 168, 140, 282, 170, 'right');
+            label('Bình nước nâng/hạ cột khí', 310, TABLE - 186, 250, waterY + 26, 'center');
+            label('Thước đo chiều dài cột khí', 520, 120, 444, 170);
+        }
+        function sceneCircuitBasic(opts) {
+            caption(opts.caption);
+            var bat = batteryPack(120, TABLE - 42, opts.volts || '6V');
+            /* vòng mạch chữ nhật */
+            wire([[96, TABLE - 72], [96, 118], [470, 118]], '#dc2626', true);
+            wire([[470, 118], [524, 118], [524, TABLE - 72], [144, TABLE - 72]], '#1e293b', true);
+            /* khóa K */
+            ctx.fillStyle = '#334155';
+            ctx.beginPath(); ctx.arc(210, 118, 5, 0, 7); ctx.fill();
+            ctx.beginPath(); ctx.arc(252, 118, 5, 0, 7); ctx.fill();
+            line(210, 118, 248, 96, '#334155', 4.4);
+            txt('khóa K', 231, 82, 11.5, '#334155');
+            if (opts.resistors) {
+                resistorBox(340, 118, 'R₁ = 10 Ω');
+                resistorBox(470, 118, 'R₂ = 20 Ω');
+                meterDial(524, 216, 38, 0.2 + R * 0.7, 'A', 'ampe kế');
+                meterDial(340, 216, 38, 0.25 + R * 0.65, 'V', 'vôn kế');
+                wire([[306, 118], [306, 196], [306, 216]], '#2563eb', false);
+                wire([[374, 216], [374, 118]], '#2563eb', false);
+                label('Mắc nối tiếp / song song', 405, 62, 405, 104, 'center');
+            } else if (opts.bulb) {
+                bulbLamp(404, 118, 0.25 + R * 0.75);
+                label('Bóng đèn', 404, 62, 404, 92, 'center');
+                meterDial(524, 216, 38, 0.2 + R * 0.75, 'A', 'ampe kế');
+                meterDial(300, 216, 38, 0.3 + R * 0.6, 'V', 'vôn kế');
+                wire([[378, 118], [278, 196]], '#2563eb', false);
+                wire([[430, 118], [322, 196]], '#2563eb', false);
+                stopwatch(150, 196, 'đo thời gian');
+            } else {
+                resistorBox(356, 118, 'điện trở R');
+                /* biến trở */
+                ctx.save();
+                ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2.4;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(428, 100, 84, 36, 7); else ctx.rect(428, 100, 84, 36);
+                ctx.fill(); ctx.stroke();
+                ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.6; ctx.beginPath();
+                for (var i = 0; i < 9; i++) ctx.lineTo(436 + i * 8.6, 118 + (i % 2 ? 9 : -9));
+                ctx.stroke();
+                var sx = 436 + R * 66;
+                arrow(sx, 88, sx, 104, '#dc2626', 3.4);
+                txt('biến trở', 470, 152, 11.5, '#92400e');
+                ctx.restore();
+                meterDial(524, 222, 38, 0.15 + R * 0.8, 'A', 'ampe kế nối tiếp');
+                meterDial(356, 222, 38, 0.2 + R * 0.7, 'V', 'vôn kế song song');
+                wire([[322, 118], [322, 202]], '#2563eb', false);
+                wire([[390, 202], [390, 118]], '#2563eb', false);
+            }
+            label('Nguồn điện', 120, TABLE - 108, 120, TABLE - 78, 'center');
+            label('Dây nối', 150, 150, 100, 170, 'right');
+        }
+        function sceneCapacitor() {
+            caption('Tụ điện: hai bản kim loại tích điện trái dấu');
+            var bat = batteryPack(110, TABLE - 42, '12V');
+            /* hai bản tụ */
+            var px = 330, py = 176;
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(px - 66, py - 78, 13, 156);
+            ctx.fillStyle = '#2563eb'; ctx.fillRect(px + 53, py - 78, 13, 156);
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+            ctx.strokeRect(px - 66, py - 78, 13, 156); ctx.strokeRect(px + 53, py - 78, 13, 156);
+            for (var i = 0; i < 7; i++) {
+                var yy = py - 62 + i * 21;
+                txt('+', px - 38, yy, 16, '#dc2626');
+                txt('−', px + 38, yy, 16, '#2563eb');
+                arrow(px - 24, yy, px + 24, yy, 'rgba(100,116,139,.65)', 2);
+            }
+            txt('điện trường E', px, py + 104, 12.5, '#475569');
+            wire([[86, TABLE - 72], [86, py - 40], [px - 66, py - 40]], '#dc2626', true);
+            wire([[px + 66, py - 40], [500, py - 40], [500, TABLE - 72], [134, TABLE - 72]], '#1e293b', true);
+            meterDial(500, 216, 38, 0.2 + R * 0.7, 'V', 'vôn kế');
+            label('Bản tụ (+)', px - 66, py - 108, px - 60, py - 78, 'center');
+            label('Bản tụ (−)', px + 66, py - 108, px + 60, py - 78, 'center');
+            label('Lớp điện môi', px, 52, px, py - 60, 'center');
+            label('Nguồn nạp điện', 110, TABLE - 108, 110, TABLE - 78, 'center');
+        }
+        function sceneOersted() {
+            caption('Oersted: dòng điện làm kim nam châm lệch khỏi hướng Bắc');
+            /* dây dẫn thẳng đứng xuyên bàn */
+            ctx.fillStyle = '#b45309'; ctx.fillRect(304, 58, 12, TABLE - 58);
+            ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2; ctx.strokeRect(304, 58, 12, TABLE - 58);
+            arrow(310, 150, 310, 96, '#dc2626', 4);
+            txt('I', 332, 120, 16, '#dc2626');
+            /* đường sức tròn */
+            [58, 96, 134].forEach(function (rr, idx) {
+                ctx.save(); ctx.strokeStyle = 'rgba(37,99,235,' + (0.75 - idx * 0.18) + ')'; ctx.lineWidth = 2.6;
+                ctx.beginPath(); ctx.ellipse(310, 222, rr, rr * 0.42, 0, 0, 7); ctx.stroke();
+                var a = t * 1.4 + idx;
+                var ex = 310 + Math.cos(a) * rr, ey = 222 + Math.sin(a) * rr * 0.42;
+                ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(ex, ey, 4, 0, 7); ctx.fill();
+                ctx.restore();
+            });
+            /* la bàn */
+            [[196, 252], [424, 252], [310, 308]].forEach(function (p, idx) {
+                ctx.save(); shadow(p[0], 74);
+                ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.4;
+                ctx.beginPath(); ctx.arc(p[0], p[1], 34, 0, 7); ctx.fill(); ctx.stroke();
+                txt('B', p[0], p[1] - 24, 11, '#64748b');
+                var base = idx === 0 ? Math.PI / 2 : idx === 1 ? -Math.PI / 2 : Math.PI;
+                var ang = lerp(-Math.PI / 2, base, R) + Math.sin(t * 3 + idx) * 0.04;
+                ctx.translate(p[0], p[1]); ctx.rotate(ang);
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath(); ctx.moveTo(24, 0); ctx.lineTo(-6, -6); ctx.lineTo(-6, 6); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#2563eb';
+                ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(6, -6); ctx.lineTo(6, 6); ctx.closePath(); ctx.fill();
+                ctx.restore();
+            });
+            var bat = batteryPack(512, TABLE - 42, '');
+            wire([[316, 66], [512, 66], [512, TABLE - 72]], '#dc2626', true);
+            wire([[304, TABLE - 20], [140, TABLE - 20], [140, TABLE - 66], [488, TABLE - 66]], '#1e293b', true);
+            label('Dây dẫn thẳng có dòng điện', 310, 36, 310, 60, 'center');
+            label('Kim nam châm lệch', 140, 196, 176, 232, 'center');
+            label('Đường sức từ tròn', 470, 160, 430, 196);
+            label('Nguồn + biến trở', 512, TABLE - 108, 512, TABLE - 78, 'center');
+        }
+        function sceneMagneticForce() {
+            caption('Lực từ lên dây dẫn: F = BIl, dây bị đẩy lệch');
+            /* nam châm chữ U */
+            ctx.save(); shadow(310, 300);
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(196, 128, 228, 44);
+            ctx.fillStyle = '#2563eb'; ctx.fillRect(196, 128, 52, 150); ctx.fillRect(372, 128, 52, 150);
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2.4;
+            ctx.strokeRect(196, 128, 228, 44); ctx.strokeRect(196, 128, 52, 150); ctx.strokeRect(372, 128, 52, 150);
+            txt('N', 222, 252, 17, '#fff'); txt('S', 398, 252, 17, '#fff');
+            ctx.restore();
+            for (var i = 0; i < 5; i++) {
+                var yy = 196 + i * 20;
+                arrow(254, yy, 366, yy, 'rgba(37,99,235,.55)', 2.4);
+            }
+            txt('B', 310, 188, 14, '#2563eb');
+            /* dây treo đu đưa */
+            var swing = Math.sin(t * 2.2) * 8 + R * 44;
+            line(262, 76, 262 + swing * 0.4, 238, '#334155', 2.6);
+            line(358, 76, 358 + swing * 0.4, 238, '#334155', 2.6);
+            ctx.fillStyle = '#b45309';
+            ctx.fillRect(252 + swing * 0.4, 232, 116, 13);
+            ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2; ctx.strokeRect(252 + swing * 0.4, 232, 116, 13);
+            txt('dây dẫn', 310 + swing * 0.4, 262, 11.5, '#92400e');
+            arrow(310 + swing * 0.4, 224, 310 + swing * 0.4 + 56, 224, '#dc2626', 4);
+            txt('F', 386 + swing * 0.4, 212, 15, '#dc2626');
+            txt('I ⊙', 310 + swing * 0.4, 206, 13, '#b45309');
+            stand(150, 60); clampArm(150, 76, 262);
+            var bat = batteryPack(512, TABLE - 42, '');
+            wire([[358, 76], [512, 76], [512, TABLE - 72]], '#dc2626', true);
+            label('Nam châm chữ U', 310, 96, 310, 128, 'center');
+            label('Dây dẫn treo tự do', 150, 150, 252 + swing * 0.4, 232, 'center');
+            label('Nguồn điện', 512, TABLE - 108, 512, TABLE - 78, 'center');
+        }
+        function sceneInduction() {
+            caption('Cảm ứng điện từ: nam châm chuyển động → điện kế lệch');
+            coilSpring(330, 196, 150, 128, 7);
+            ctx.fillStyle = 'rgba(254,243,199,.35)';
+            ctx.beginPath(); ctx.ellipse(330, 196, 82, 70, 0, 0, 7); ctx.fill();
+            var mx = 150 + (0.5 + 0.5 * Math.sin(t * 1.8)) * (70 + R * 60);
+            barMagnet(mx, 196, 128, 42, 0);
+            arrow(mx + 76, 150, mx + 116, 150, '#dc2626', 3.4);
+            arrow(mx + 116, 242, mx + 76, 242, '#2563eb', 3.4);
+            meterDial(512, 196, 42, 0.5 + Math.cos(t * 1.8) * (0.18 + R * 0.3), 'mA', 'điện kế nhạy');
+            wire([[398, 150], [470, 150], [486, 168]], '#b45309', true);
+            wire([[398, 242], [470, 242], [486, 224]], '#b45309', true);
+            stand(330, 84); clampArm(330, 110, 330);
+            line(330, 110, 330, 128, '#475569', 5);
+            label('Nam châm thẳng đưa ra/vào', 150, 96, 150, 168, 'center');
+            label('Cuộn dây', 330, 84, 330, 128, 'center');
+            label('Điện kế lệch hai phía', 512, 112, 512, 152, 'center');
+            txt('từ thông biến thiên → dòng cảm ứng', 310, TABLE - 18, 12.5, '#1e3a8a');
+        }
+        function sceneRefraction() {
+            caption('Khúc xạ: tia sáng gãy khúc tại mặt phân cách');
+            /* bản bán trụ */
+            ctx.save(); shadow(310, 260);
+            var g = ctx.createLinearGradient(190, 120, 430, 300);
+            g.addColorStop(0, 'rgba(186,230,253,.75)'); g.addColorStop(1, 'rgba(56,189,248,.55)');
+            ctx.beginPath(); ctx.arc(310, 218, 122, Math.PI, 0); ctx.closePath();
+            ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.8; ctx.stroke();
+            ctx.restore();
+            line(120, 218, 500, 218, '#64748b', 2, [7, 5]);
+            line(310, 84, 310, 322, '#94a3b8', 2, [7, 5]);
+            txt('pháp tuyến', 356, 96, 11.5, '#64748b');
+            var inc = 0.35 + R * 0.75;
+            var sx = 310 - Math.sin(inc) * 190, sy = 218 - Math.cos(inc) * 190;
+            rayLine(sx, sy, 310, 218, '#f59e0b');
+            var refr = Math.asin(Math.sin(inc) / 1.5);
+            rayLine(310, 218, 310 + Math.sin(refr) * 150, 218 + Math.cos(refr) * 96, '#dc2626');
+            rayLine(310, 218, 310 + Math.sin(inc) * 170, 218 - Math.cos(inc) * 120, 'rgba(100,116,139,.55)');
+            lightBox(sx - 26, sy - 6, '#fde047');
+            /* thước đo góc */
+            ctx.save(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(310, 218, 158, Math.PI, 0); ctx.stroke();
+            for (var a = 0; a <= 18; a++) {
+                var ang = Math.PI + a / 18 * Math.PI;
+                line(310 + Math.cos(ang) * 148, 218 + Math.sin(ang) * 148,
+                     310 + Math.cos(ang) * 160, 218 + Math.sin(ang) * 160, '#94a3b8', 1.6);
+            }
+            ctx.restore();
+            txt('i', 310 - Math.sin(inc / 2) * 74, 218 - Math.cos(inc / 2) * 74, 15, '#b45309');
+            txt('r', 310 + Math.sin(refr / 2) * 64, 218 + Math.cos(refr / 2) * 54, 15, '#dc2626');
+            label('Bản thủy tinh bán trụ', 310, TABLE - 28, 310, 300, 'center');
+            label('Tia tới', sx + 10, sy - 52, sx + 44, sy + 30, 'center');
+            label('Tia khúc xạ', 452, 300, 386, 282);
+        }
+        function sceneLens() {
+            caption('Thấu kính hội tụ: vật AB cho ảnh thật A′B′ trên màn');
+            line(56, 216, 574, 216, '#94a3b8', 2, [8, 6]);
+            txt('trục chính', 560, 202, 11, '#64748b');
+            /* giá quang học */
+            ctx.fillStyle = '#cbd5e1'; ctx.fillRect(56, TABLE - 26, 518, 12);
+            ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.strokeRect(56, TABLE - 26, 518, 12);
+            ruler(70, TABLE + 14, 470, false);
+            var lensX = 320, axisY = 216;
+            convexLens(lensX, axisY, 168);
+            /* vật sáng AB */
+            var objX = 150, objH = 78;
+            ctx.save();
+            var og = ctx.createRadialGradient(objX, axisY - objH, 2, objX, axisY - objH, 30);
+            og.addColorStop(0, 'rgba(253,224,71,.95)'); og.addColorStop(1, 'rgba(253,224,71,0)');
+            ctx.fillStyle = og; ctx.beginPath(); ctx.arc(objX, axisY - objH, 30, 0, 7); ctx.fill();
+            ctx.restore();
+            arrow(objX, axisY, objX, axisY - objH, '#dc2626', 4.4);
+            txt('B', objX - 14, axisY - objH, 14, '#dc2626'); txt('A', objX - 14, axisY + 14, 14, '#dc2626');
+            line(objX, axisY, objX, TABLE - 26, '#475569', 5);
+            /* ảnh */
+            var imgX = 452 + R * 60, imgH = objH * (0.55 + R * 0.5);
+            screenBoard(imgX + 26, axisY, 190, 0.55);
+            arrow(imgX, axisY, imgX, axisY + imgH, '#16a34a', 4.4);
+            txt("B′", imgX + 16, axisY + imgH, 14, '#166534'); txt("A′", imgX + 16, axisY - 14, 14, '#166534');
+            /* tia sáng */
+            rayLine(objX, axisY - objH, lensX, axisY - objH, '#f59e0b');
+            rayLine(lensX, axisY - objH, imgX, axisY + imgH, '#f59e0b');
+            rayLine(objX, axisY - objH, imgX, axisY + imgH, '#38bdf8');
+            rayLine(objX, axisY - objH, lensX, axisY + 44, '#a78bfa');
+            rayLine(lensX, axisY + 44, imgX, axisY + imgH, '#a78bfa');
+            [[lensX - 104, 'F'], [lensX + 104, "F′"], [lensX, 'O']].forEach(function (p) {
+                ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.arc(p[0], axisY, 4.4, 0, 7); ctx.fill();
+                txt(p[1], p[0], axisY + 20, 13, '#1e3a8a');
+            });
+            label('Vật sáng AB', objX, 84, objX, axisY - objH - 16, 'center');
+            label('Thấu kính hội tụ f = 10 cm', lensX, 84, lensX, axisY - 84, 'center');
+            label('Màn hứng ảnh', imgX + 26, 84, imgX + 26, axisY - 84, 'center');
+            label('Giá quang học có thước', 310, TABLE - 52, 310, TABLE - 28, 'center');
+        }
+        function scenePrism(opts) {
+            caption(opts.caption);
+            lightBox(96, 168, '#ffffff');
+            rayLine(132, 168, 272, 184, '#f8fafc');
+            /* lăng kính */
+            ctx.save(); shadow(320, 170);
+            var g = ctx.createLinearGradient(252, 96, 388, 272);
+            g.addColorStop(0, 'rgba(224,242,254,.92)'); g.addColorStop(1, 'rgba(125,211,252,.55)');
+            ctx.beginPath(); ctx.moveTo(320, 92); ctx.lineTo(252, 272); ctx.lineTo(388, 272); ctx.closePath();
+            ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3; ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(320, 104); ctx.lineTo(272, 252); ctx.stroke();
+            ctx.restore();
+            line(320, 272, 320, TABLE - 20, '#475569', 6);
+            ctx.fillStyle = '#334155'; ctx.fillRect(282, TABLE - 20, 76, 10);
+            var colors = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#6366f1', '#a855f7'];
+            if (opts.spectrum) {
+                colors.forEach(function (c, i) {
+                    if (opts.lines && i % 2 === 1) return;
+                    rayLine(356, 212, 548, 150 + i * 26 + R * 22, c);
+                });
+                screenBoard(556, 216, 216, 0.35);
+                colors.forEach(function (c, i) {
+                    if (opts.lines && i % 2 === 1) { return; }
+                    ctx.fillStyle = c; ctx.fillRect(549, 142 + i * 26 + R * 22, 14, opts.lines ? 7 : 24);
+                });
+                txt(opts.lines ? 'vạch sáng riêng' : 'dải màu liên tục', 556, 84, 12, '#334155');
+            }
+            label('Ánh sáng trắng', 150, 112, 190, 162, 'center');
+            label('Lăng kính thủy tinh', 320, 58, 320, 96, 'center');
+            label(opts.screenLabel || 'Màn hứng quang phổ', 556, TABLE - 44, 556, 300, 'center');
+            if (opts.lampLabel) label(opts.lampLabel, 96, 226, 96, 198, 'center');
+        }
+        function sceneGasLaw(opts) {
+            caption(opts.caption);
+            if (opts.charles) {
+                /* ống khí trong chậu nước nóng */
+                beaker(150, TABLE - 150, 300, 150, 0.76, 'rgba(254,215,170,.9)', 'rgba(249,115,22,.7)', Math.round(6 + R * 16));
+                steam(300, TABLE - 154, 8, 150);
+                alcoholLamp(300, TABLE + 2, 0.5 + R * 0.5);
+                var tx = 300;
+                ctx.save();
+                ctx.fillStyle = 'rgba(224,242,254,.4)'; ctx.fillRect(tx - 24, 74, 48, TABLE - 96);
+                ctx.strokeStyle = GLASS; ctx.lineWidth = 2.6; ctx.strokeRect(tx - 24, 74, 48, TABLE - 96);
+                var dropY = 120 + R * 110;
+                ctx.fillStyle = '#475569'; ctx.fillRect(tx - 21, dropY, 42, 13);
+                for (var i = 0; i < 16; i++) {
+                    var my = 86 + ((rnd(i * 7) + t * 0.14) % 1) * (dropY - 96);
+                    ctx.fillStyle = '#dc2626'; ctx.beginPath();
+                    ctx.arc(tx + (rnd(i * 3) - 0.5) * 34, my, 4.2, 0, 7); ctx.fill();
+                }
+                ctx.restore();
+                thermometer(396, 84, TABLE - 44, 0.25 + R * 0.7);
+                ruler(448, 84, 210, true);
+                label('Ống thủy tinh chứa khí', 196, 96, 274, 130, 'right');
+                label('Giọt thủy ngân chặn khí', 300, 48, tx, dropY, 'center');
+                label('Chậu nước nóng', 180, TABLE - 186, 210, TABLE - 104, 'center');
+                label('Nhiệt kế', 452, 76, 402, 120);
+                label('Thước đo chiều dài cột khí', 540, 150, 454, 190, 'center');
+            } else {
+                var px = syringe(96, 196, 330, 0.18 + R * 0.62, 24);
+                meterDial(512, 150, 44, 0.85 - R * 0.62, 'atm', 'áp kế');
+                wire([[426, 170], [486, 150]], '#475569', false);
+                thermometer(160, 262, TABLE - 16, 0.55, '#2563eb');
+                txt('T không đổi', 214, TABLE - 44, 12.5, '#2563eb');
+                label('Xi lanh kín chứa khí', 240, 116, 220, 160, 'center');
+                label('Pít-tông nén khí', px + 8, 116, px + 8, 156, 'center');
+                label('Thước đo thể tích', 240, 262, 240, 234, 'center');
+                label('Áp kế', 512, 78, 512, 104, 'center');
+            }
+        }
+        function sceneCalorimeter(opts) {
+            caption(opts.caption);
+            calorimeter(268, TABLE, 196, 168, 0.7, 'rgba(186,230,253,.92)', 'rgba(56,189,248,.85)', opts.bubbles || 0);
+            thermometer(330, 66, TABLE - 44, 0.3 + R * 0.65);
+            var sx = 232 + Math.sin(t * 2.4) * 24;
+            line(sx + 36, 84, sx, TABLE - 40, 'rgba(100,140,180,.95)', 6);
+            if (opts.ice) {
+                solidChunks(268, TABLE - 118, 5, 'rgba(224,242,254,.96)', R * 0.7);
+                label('Nước đá đang tan', 268, 108, 268, TABLE - 122, 'center');
+            }
+            if (opts.metal) {
+                ctx.save(); ctx.translate(452, 128); ctx.rotate(0.5);
+                ctx.fillStyle = '#94a3b8'; ctx.fillRect(-26, -20, 52, 40);
+                ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.4; ctx.strokeRect(-26, -20, 52, 40);
+                txt('kim loại', 0, 0, 11, '#1e293b');
+                ctx.restore();
+                line(420, 96, 330, 150, '#475569', 4);
+                steam(452, 96, 6, 36);
+                label('Miếng kim loại nóng', 486, 76, 462, 110, 'center');
+            }
+            if (opts.heater) {
+                wire([[196, TABLE - 120], [120, TABLE - 120], [120, TABLE - 66]], '#dc2626', true);
+                var bat = batteryPack(120, TABLE - 34, '');
+                label('Dây nung + nguồn', 110, TABLE - 156, 150, TABLE - 116, 'center');
+            }
+            balance(500, TABLE, 'm g');
+            label('Nhiệt lượng kế cách nhiệt', 268, 40, 220, TABLE - 150, 'center');
+            label('Nhiệt kế', 386, 66, 336, 110);
+            label('Que khuấy', sx + 62, 76, sx + 32, 92);
+            label('Cân đo khối lượng', 500, TABLE - 66, 500, TABLE - 38, 'center');
+        }
+        function sceneRLC() {
+            caption('Mạch RLC nối tiếp: cộng hưởng khi I cực đại');
+            var bat = batteryPack(104, TABLE - 42, '~');
+            txt('máy phát tần số', 104, TABLE - 104, 11.5, '#334155');
+            wire([[80, TABLE - 72], [80, 122], [196, 122]], '#dc2626', true);
+            resistorBox(232, 122, 'R');
+            /* cuộn cảm */
+            coilSpring(330, 122, 92, 44, 5);
+            txt('cuộn cảm L', 330, 162, 11.5, '#92400e');
+            /* tụ điện */
+            line(376, 122, 424, 122, '#334155', 3);
+            ctx.fillStyle = '#2563eb'; ctx.fillRect(424, 92, 8, 60); ctx.fillRect(442, 92, 8, 60);
+            line(450, 122, 524, 122, '#334155', 3);
+            txt('tụ điện C', 437, 162, 11.5, '#2563eb');
+            wire([[524, 122], [524, TABLE - 72], [128, TABLE - 72]], '#1e293b', true);
+            meterDial(524, 222, 38, Math.exp(-Math.pow(R - 0.5, 2) * 14), 'A', 'ampe kế');
+            /* đồ thị cộng hưởng */
+            ctx.save();
+            ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.strokeStyle = '#bfdbfe'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(196, 196, 216, 118, 10); else ctx.rect(196, 196, 216, 118);
+            ctx.fill(); ctx.stroke();
+            line(216, 300, 396, 300, '#64748b', 2); line(216, 300, 216, 210, '#64748b', 2);
+            txt('f', 402, 300, 12, '#64748b'); txt('I', 206, 208, 12, '#64748b');
+            ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 3; ctx.beginPath();
+            for (var px = 0; px <= 168; px += 4) {
+                var k = px / 168;
+                var py = 300 - Math.exp(-Math.pow(k - 0.5, 2) * 16) * 78;
+                px === 0 ? ctx.moveTo(216 + px, py) : ctx.lineTo(216 + px, py);
+            }
+            ctx.stroke();
+            var mx = 216 + R * 168, my = 300 - Math.exp(-Math.pow(R - 0.5, 2) * 16) * 78;
+            ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(mx, my, 5.4, 0, 7); ctx.fill();
+            txt('cộng hưởng', 304, 212, 11.5, '#991b1b');
+            ctx.restore();
+            label('Nguồn xoay chiều', 104, TABLE - 132, 104, TABLE - 104, 'center');
+        }
+        function sceneTransformer() {
+            caption('Máy biến áp: hai cuộn dây trên lõi thép, U₂/U₁ = N₂/N₁');
+            /* lõi thép chữ nhật */
+            ctx.save(); shadow(310, 330);
+            ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(176, 96, 268, 196, 14); else ctx.rect(176, 96, 268, 196);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#f5faff';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(228, 140, 164, 108, 10); else ctx.rect(228, 140, 164, 108);
+            ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = 'rgba(100,116,139,.5)'; ctx.lineWidth = 1.4;
+            for (var i = 0; i < 5; i++) {
+                line(184 + i * 7, 100, 184 + i * 7, 288, 'rgba(100,116,139,.45)', 1.4);
+                line(408 + i * 7, 100, 408 + i * 7, 288, 'rgba(100,116,139,.45)', 1.4);
+            }
+            ctx.restore();
+            /* cuộn sơ cấp ít vòng, thứ cấp nhiều vòng */
+            coilSpring(202, 196, 58, 168, 5);
+            coilSpring(418, 196, 58, 168, 11);
+            for (var b = 0; b < 6; b++) {
+                var prog = (b / 6 + t * 0.3) % 1;
+                ctx.strokeStyle = 'rgba(37,99,235,' + (0.75 - prog * 0.5) + ')'; ctx.lineWidth = 2.6;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(196 + prog * 14, 116 + prog * 10, 228 - prog * 28, 156 - prog * 20, 12);
+                ctx.stroke();
+            }
+            var bat = batteryPack(92, TABLE - 42, '~');
+            wire([[92, TABLE - 72], [92, 150], [176, 150]], '#dc2626', true);
+            wire([[176, 244], [120, 244], [120, TABLE - 72]], '#1e293b', true);
+            meterDial(92, 196, 34, 0.45, 'V', 'U₁');
+            meterDial(528, 196, 34, 0.25 + R * 0.65, 'V', 'U₂');
+            wire([[444, 150], [512, 150], [512, 168]], '#dc2626', true);
+            wire([[444, 244], [544, 244], [544, 224]], '#1e293b', true);
+            bulbLamp(528, 292, 0.3 + R * 0.7);
+            label('Cuộn sơ cấp N₁ vòng', 202, 66, 202, 112, 'center');
+            label('Cuộn thứ cấp N₂ vòng', 418, 66, 418, 112, 'center');
+            label('Lõi thép', 310, 316, 310, 292, 'center');
+            label('Nguồn xoay chiều', 92, TABLE - 104, 92, TABLE - 78, 'center');
+        }
+        function sceneYoung() {
+            caption('Giao thoa Young: hai khe sáng cho hệ vân trên màn');
+            lightBox(84, 196, '#f87171');
+            rayLine(120, 196, 252, 196, '#ef4444');
+            /* màn chắn khe đôi */
+            ctx.fillStyle = '#334155'; ctx.fillRect(252, 84, 14, 224);
+            ctx.fillStyle = '#f5faff';
+            ctx.fillRect(252, 176, 14, 9); ctx.fillRect(252, 208, 14, 9);
+            txt('khe S₁', 232, 180, 11.5, '#334155'); txt('khe S₂', 232, 214, 11.5, '#334155');
+            for (var i = -4; i <= 4; i++) {
+                var yy = 196 + i * (17 + R * 13);
+                rayLine(266, 180, 536, yy, 'rgba(239,68,68,.55)');
+                rayLine(266, 212, 536, yy, 'rgba(239,68,68,.35)');
+            }
+            screenBoard(544, 196, 236, 0.3);
+            for (i = -4; i <= 4; i++) {
+                var y2 = 196 + i * (17 + R * 13);
+                var bright = 1 - Math.abs(i) * 0.16;
+                ctx.fillStyle = 'rgba(220,38,38,' + bright + ')';
+                ctx.fillRect(537, y2 - 5, 14, 10);
+            }
+            ruler(300, TABLE + 16, 220, false);
+            label('Nguồn laser', 84, 132, 84, 166, 'center');
+            label('Màn chắn hai khe', 259, 56, 259, 88, 'center');
+            label('Màn hứng vân giao thoa', 500, 64, 540, 92, 'center');
+            txt('khoảng vân i = λD/a', 402, 330, 12.5, '#991b1b');
+        }
+        function scenePhotoelectric() {
+            caption('Quang điện: photon UV bật electron khỏi cathode');
+            /* đèn UV */
+            lightBox(96, 128, '#a78bfa');
+            txt('đèn UV', 96, 176, 11.5, '#6d28d9');
+            for (var i = 0; i < 4; i++) {
+                rayLine(132, 112 + i * 11, 286, 150 + i * 16, '#8b5cf6');
+            }
+            /* tế bào quang điện */
+            ctx.save(); shadow(356, 190);
+            ctx.beginPath(); ctx.arc(356, 196, 86, 0, 7); ctx.clip();
+            ctx.fillStyle = 'rgba(224,242,254,.4)'; ctx.fillRect(266, 106, 180, 180);
+            ctx.restore();
+            ctx.beginPath(); ctx.arc(356, 196, 86, 0, 7); glassStroke();
+            /* cathode cong + anode */
+            ctx.save(); ctx.strokeStyle = '#b45309'; ctx.lineWidth = 9;
+            ctx.beginPath(); ctx.arc(392, 196, 62, Math.PI * 0.62, Math.PI * 1.38); ctx.stroke();
+            ctx.restore();
+            line(392, 150, 392, 242, '#475569', 6);
+            txt('K', 316, 140, 14, '#b45309'); txt('A', 406, 140, 14, '#475569');
+            for (i = 0; i < 9; i++) {
+                var prog = (rnd(i * 7) + t * (0.35 + R * 0.5)) % 1;
+                var ex = lerp(330, 388, prog), ey = 150 + rnd(i * 3) * 92 + Math.sin(t * 6 + i) * 4;
+                ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(ex, ey, 4.2, 0, 7); ctx.fill();
+                txt('e⁻', ex, ey - 11, 9.5, '#2563eb');
+            }
+            meterDial(524, 250, 38, 0.15 + R * 0.8, 'µA', 'điện kế');
+            var bat = batteryPack(140, TABLE - 42, '');
+            wire([[356, 282], [356, TABLE - 20], [164, TABLE - 20]], '#1e293b', true);
+            wire([[392, 242], [392, 306], [506, 288]], '#dc2626', true);
+            label('Tế bào quang điện chân không', 356, 76, 356, 112, 'center');
+            label('Cathode K', 262, 120, 306, 150, 'right');
+            label('Anode A', 452, 120, 398, 150);
+            label('Nguồn điện', 140, TABLE - 104, 140, TABLE - 78, 'center');
+        }
+        function sceneRadioactive() {
+            caption('Phóng xạ: số hạt nhân còn lại giảm theo chu kì bán rã');
+            var remain = Math.pow(0.5, R * 6);
+            var cols = 8, rows = 7, total = cols * rows;
+            var alive = Math.round(total * remain);
+            shadow(190, 250);
+            ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.strokeStyle = '#bfdbfe'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(64, 84, 252, 226, 12); else ctx.rect(64, 84, 252, 226);
+            ctx.fill(); ctx.stroke();
+            for (var i = 0; i < total; i++) {
+                var gx = 92 + (i % cols) * 28, gy = 112 + Math.floor(i / cols) * 28;
+                var on = i < alive;
+                ctx.fillStyle = on ? '#7c3aed' : '#cbd5e1';
+                ctx.beginPath(); ctx.arc(gx, gy, 9.5, 0, 7); ctx.fill();
+                ctx.fillStyle = on ? '#ddd6fe' : '#f1f5f9';
+                ctx.beginPath(); ctx.arc(gx - 3, gy - 3, 3.4, 0, 7); ctx.fill();
+            }
+            txt('Còn ' + alive + '/' + total + ' hạt (' + Math.round(remain * 100) + '%)', 190, 330, 13, '#5b21b6');
+            ['α', 'β', 'γ'].forEach(function (s, i) {
+                var prog = (t * 0.5 + i * 0.33) % 1;
+                var ex = 330 + prog * 66, ey = 140 + i * 52 - prog * 22;
+                ctx.fillStyle = ['#dc2626', '#2563eb', '#16a34a'][i];
+                ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 7); ctx.fill();
+                txt('tia ' + s, ex + 22, ey, 11.5, ['#dc2626', '#2563eb', '#16a34a'][i]);
+            });
+            /* đồ thị N(t) */
+            ctx.save();
+            ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.strokeStyle = '#bfdbfe'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(404, 120, 178, 190, 10); else ctx.rect(404, 120, 178, 190);
+            ctx.fill(); ctx.stroke();
+            line(428, 286, 566, 286, '#64748b', 2); line(428, 286, 428, 140, '#64748b', 2);
+            txt('t', 572, 286, 12, '#64748b'); txt('N', 418, 134, 12, '#64748b');
+            ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 3.2; ctx.beginPath();
+            for (var px = 0; px <= 132; px += 4) {
+                var py = 286 - Math.pow(0.5, px / 132 * 6) * 136;
+                px === 0 ? ctx.moveTo(428 + px, py) : ctx.lineTo(428 + px, py);
+            }
+            ctx.stroke();
+            var mx = 428 + R * 132, my = 286 - remain * 136;
+            line(mx, 286, mx, my, '#94a3b8', 1.6, [5, 4]);
+            line(428, my, mx, my, '#94a3b8', 1.6, [5, 4]);
+            ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(mx, my, 5.6, 0, 7); ctx.fill();
+            txt('N = N₀(1/2)^(t/T)', 493, 104, 12, '#5b21b6');
+            ctx.restore();
+            label('Hạt nhân chưa phân rã', 190, 56, 150, 92, 'center');
+        }
+        /* ---------- chọn cảnh theo từng thí nghiệm ---------- */
+        var SCENES = {
+            'hoa11-chung-cat': sceneDistillation,
+            'hoa10-pha-dung-dich': scenePrepareSolution,
+            'hoa10-chi-thi': sceneIndicator,
+            'hoa10-zn-hcl': function () {
+                sceneTestTubeReaction({ caption: 'Zn + HCl: bọt khí H₂ sủi, thử bằng que đóm', cTop: 'rgba(186,230,253,.9)', cBot: 'rgba(56,189,248,.85)', bubbles: Math.round(6 + R * 22), solid: '#94a3b8', steam: true, mainLabel: 'Ống nghiệm: Zn + HCl', sideLabel: 'Ống HCl dự phòng', side2Label: 'Ống nước cất' });
+                line(392, 120, 292, TABLE - 230, '#b45309', 5);
+                ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(288, TABLE - 232, 7 + Math.sin(t * 12) * 2, 0, 7); ctx.fill();
+                label('Que đóm đang cháy: H₂ nổ nhỏ', 452, 104, 392, 122);
+            },
+            'hoa10-dieu-che-o2': function () {
+                sceneGasCollect({ caption: 'Điều chế O₂: đun KMnO₄, thu khí bằng cách đẩy nước', cTop: 'rgba(216,180,254,.9)', cBot: 'rgba(126,34,206,.9)', solid: '#581c87', gas: 'O₂', tubeLabel: 'Ống nghiệm chịu nhiệt: KMnO₄' });
+            },
+            'hoa10-nhan-biet-halide': function () {
+                sceneTestTubeReaction({ caption: 'AgNO₃ nhận biết Cl⁻/Br⁻/I⁻: kết tủa khác màu', cTop: 'rgba(254,249,195,.92)', cBot: 'rgba(250,204,21,.85)', precip: 'rgba(234,179,8,.92)', dropperColor: 'rgba(148,163,184,.95)', dropperLabel: 'Nhỏ AgNO₃', mainLabel: 'Ống I⁻: AgI vàng đậm', sideLabel: 'Cl⁻: AgCl trắng', side2Label: 'Br⁻: AgBr vàng nhạt', sideTop: 'rgba(248,250,252,.95)', sideBot: 'rgba(226,232,240,.95)', side2Top: 'rgba(254,249,195,.9)', side2Bot: 'rgba(253,224,71,.8)' });
+            },
+            'hoa10-cl2-tay-mau': function () {
+                caption('Cl₂ tẩy màu: giấy màu ẩm nhạt dần trong bình khí chlorine');
+                var bx = 196, bw = 228, bh = 216, by = TABLE - bh;
+                beaker(bx, by, bw, bh, 0.9, 'rgba(190,242,100,' + (0.35 + R * 0.4) + ')', 'rgba(101,163,13,' + (0.3 + R * 0.45) + ')', 4);
+                ctx.fillStyle = '#475569'; ctx.fillRect(bx - 8, by - 14, bw + 16, 14);
+                /* giấy màu treo */
+                line(310, by, 310, by + 44, '#64748b', 3);
+                ctx.fillStyle = mix('#ec4899', '#f8fafc', R);
+                ctx.fillRect(272, by + 44, 76, 104);
+                ctx.strokeStyle = '#be185d'; ctx.lineWidth = 2.2; ctx.strokeRect(272, by + 44, 76, 104);
+                txt('giấy màu', 310, by + 96, 12, mix('#ffffff', '#94a3b8', R));
+                for (var i = 0; i < 14; i++) {
+                    ctx.fillStyle = 'rgba(132,204,22,.75)';
+                    ctx.beginPath();
+                    ctx.arc(bx + 24 + ((rnd(i * 7) + t * 0.05) % 1) * (bw - 48), by + 30 + rnd(i * 3) * (bh - 60), 4.4, 0, 7); ctx.fill();
+                }
+                label('Bình kín chứa khí Cl₂', 310, 52, 310, by - 12, 'center');
+                label('Giấy màu ẩm mất màu dần', 486, 150, 356, by + 80);
+                label('Nắp đậy kín (Cl₂ độc)', 120, by - 34, bx + 30, by - 8, 'center');
+            },
+            'hoa10-toc-do-nhiet-do': function () {
+                sceneBeakerReaction({ caption: 'Tốc độ phản ứng: nhiệt độ cao, dung dịch nhanh đục', cTop: mix('#e0f2fe', '#fef9c3', R), cBot: mix('#7dd3fc', '#fde047', R), frac: 0.72, bubbles: Math.round(3 + R * 14), thermo: true, steam: R > 0.4, mainLabel: 'Na₂S₂O₃ + HCl: lưu huỳnh kết tủa', precip: 'rgba(250,204,21,.9)' });
+                txt('✚', 291, TABLE - 128, 30, 'rgba(30,41,59,' + (1 - R * 0.85) + ')');
+                label('Dấu chữ thập bị che mờ', 128, TABLE - 150, 250, TABLE - 128, 'right');
+                stopwatch(516, 130, 'bấm giờ độ đục');
+            },
+            'hoa11-can-bang-no2': sceneNO2Equilibrium,
+            'hoa11-ph': scenePHMeter,
+            'hoa11-chuan-do': sceneTitration,
+            'hoa11-nh3-hcl': function () {
+                caption('NH₃ + HCl: khói trắng NH₄Cl giữa hai đầu đũa');
+                beaker(96, TABLE - 118, 128, 118, 0.62, 'rgba(186,230,253,.9)', 'rgba(56,189,248,.85)', 3);
+                beaker(396, TABLE - 118, 128, 118, 0.62, 'rgba(254,215,170,.9)', 'rgba(249,115,22,.8)', 3);
+                line(196, 108, 286, 196, 'rgba(100,140,180,.95)', 7);
+                line(424, 108, 334, 196, 'rgba(100,140,180,.95)', 7);
+                steam(310, 210, Math.round(6 + R * 12), 46);
+                ctx.save();
+                for (var i = 0; i < 22; i++) {
+                    var prog = (rnd(i * 7) + t * 0.3) % 1;
+                    ctx.fillStyle = 'rgba(255,255,255,' + (0.85 * (1 - prog)) + ')';
+                    ctx.beginPath();
+                    ctx.arc(310 + (rnd(i * 3) - 0.5) * 90, 206 - prog * 74, 5 + prog * 13, 0, 7); ctx.fill();
+                }
+                ctx.restore();
+                label('Cốc NH₃ đặc', 160, TABLE - 152, 160, TABLE - 92, 'center');
+                label('Cốc HCl đặc', 460, TABLE - 152, 460, TABLE - 92, 'center');
+                label('Đũa thủy tinh nhúng dung dịch', 170, 84, 220, 140, 'center');
+                label('Khói trắng NH₄Cl', 310, 104, 310, 176, 'center');
+            },
+            'hoa11-hno3-cu': function () {
+                sceneTestTubeReaction({ caption: 'Cu + HNO₃ đặc: khí NO₂ nâu đỏ, dung dịch xanh lam', cTop: mix('#bae6fd', '#93c5fd', R), cBot: mix('#38bdf8', '#2563eb', R), bubbles: Math.round(6 + R * 20), solid: '#c2410c', steam: true, mainLabel: 'Ống nghiệm: Cu + HNO₃ đặc', sideLabel: 'Ống HNO₃ dự phòng' });
+                ctx.save();
+                for (var i = 0; i < 12; i++) {
+                    var prog = (rnd(i * 7) + t * 0.4) % 1;
+                    ctx.fillStyle = 'rgba(146,64,14,' + (0.55 * (1 - prog)) + ')';
+                    ctx.beginPath(); ctx.arc(250 + (rnd(i * 3) - 0.5) * 56, TABLE - 224 - prog * 66, 6 + prog * 13, 0, 7); ctx.fill();
+                }
+                ctx.restore();
+                label('Khí NO₂ nâu đỏ (tủ hút!)', 420, 92, 282, TABLE - 250);
+            },
+            'hoa11-h2so4-duong': sceneSugarAcid,
+            'hoa11-so2-tay-mau': function () {
+                sceneTestTubeReaction({ caption: 'SO₂ làm mất màu nước bromine', cTop: mix('#fdba74', '#e0f2fe', R), cBot: mix('#ea580c', '#7dd3fc', R), bubbles: Math.round(6 + R * 16), gasIn: 'Khí SO₂ dẫn vào', mainLabel: 'Nước bromine mất màu dần', sideLabel: 'Ống nước Br₂ gốc', sideTop: 'rgba(253,186,116,.95)', sideBot: 'rgba(234,88,12,.9)' });
+            },
+            'hoa11-co2-voi': function () {
+                sceneTestTubeReaction({ caption: 'CO₂ + nước vôi trong: đục trắng, dư CO₂ trong lại', cTop: mix('#e0f2fe', '#f8fafc', Math.sin(R * Math.PI)), cBot: mix('#7dd3fc', '#e2e8f0', Math.sin(R * Math.PI)), bubbles: Math.round(6 + R * 16), precip: 'rgba(248,250,252,.95)', gasIn: 'Khí CO₂ sục vào', mainLabel: 'Nước vôi trong Ca(OH)₂', sideLabel: 'Ống nước vôi gốc' });
+            },
+            'hoa11-methane-chay': function () { sceneBurningGas({ caption: 'Đốt CH₄: lửa xanh, hơi nước đọng, CO₂ làm đục nước vôi', gas: 'CH₄', limewater: true }); },
+            'hoa11-ethene-br2': function () {
+                sceneTestTubeReaction({ caption: 'Ethylene + Br₂: phản ứng cộng làm mất màu bromine', cTop: mix('#fdba74', '#e0f2fe', R), cBot: mix('#ea580c', '#7dd3fc', R), bubbles: Math.round(6 + R * 16), gasIn: 'Khí C₂H₄ dẫn vào', mainLabel: 'Nước bromine mất màu', sideLabel: 'Ống nước Br₂ gốc', sideTop: 'rgba(253,186,116,.95)', sideBot: 'rgba(234,88,12,.9)' });
+            },
+            'hoa11-ethyne-agno3': function () {
+                sceneTestTubeReaction({ caption: 'Acetylene + AgNO₃/NH₃: kết tủa vàng nhạt Ag₂C₂', cTop: 'rgba(254,249,195,.92)', cBot: 'rgba(253,224,71,.85)', bubbles: Math.round(5 + R * 12), precip: 'rgba(234,179,8,.94)', gasIn: 'Khí C₂H₂ dẫn vào', mainLabel: 'Dung dịch AgNO₃/NH₃', sideLabel: 'Ống thuốc thử gốc' });
+            },
+            'hoa11-phenol-br2': function () {
+                sceneTestTubeReaction({ caption: 'Phenol + nước bromine: kết tủa trắng tribromophenol', cTop: mix('#fdba74', '#f8fafc', R), cBot: mix('#ea580c', '#e2e8f0', R), precip: 'rgba(248,250,252,.96)', dropperColor: 'rgba(234,88,12,.92)', dropperLabel: 'Nhỏ nước bromine', mainLabel: 'Dung dịch phenol', sideLabel: 'Ống phenol gốc' });
+            },
+            'hoa12-ester-hoa': function () {
+                caption('Ester hóa: đun hồi lưu, ester thơm tách lớp trên nước lạnh');
+                stand(96, 66);
+                var fx = 206, fy = 244;
+                alcoholLamp(fx, TABLE, 0.4 + R * 0.6);
+                tripod(fx, TABLE - 62);
+                roundFlask(fx, fy, 54, 66, 0.5, 'rgba(254,249,195,.9)', 'rgba(245,158,11,.85)', Math.round(4 + R * 18));
+                clampArm(96, 150, fx - 12); clampJaw(fx, 150, 28);
+                /* ống sinh hàn hồi lưu thẳng đứng */
+                ctx.save();
+                ctx.fillStyle = 'rgba(186,230,253,.65)'; ctx.fillRect(fx - 17, 58, 34, 104);
+                ctx.strokeStyle = GLASS; ctx.lineWidth = 2.4; ctx.strokeRect(fx - 17, 58, 34, 104);
+                ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(fx - 6, 52, 12, 118);
+                ctx.strokeRect(fx - 6, 52, 12, 118);
+                for (var i = 0; i < 8; i++) {
+                    var prog = (rnd(i * 7) + t * 0.4) % 1;
+                    ctx.fillStyle = 'rgba(56,189,248,.85)';
+                    ctx.beginPath(); ctx.arc(fx + (rnd(i * 3) - 0.5) * 7, 66 + prog * 92, 2.6, 0, 7); ctx.fill();
+                }
+                ctx.restore();
+                arrow(fx + 34, 150, fx + 20, 138, '#0284c7', 3);
+                arrow(fx + 20, 72, fx + 36, 60, '#0284c7', 3);
+                label('Nước vào', fx + 76, 146, fx + 34, 148);
+                label('Nước ra', fx + 76, 56, fx + 34, 64);
+                label('Ống sinh hàn hồi lưu', fx - 24, 84, fx - 16, 110, 'right');
+                label('Bình cầu: acid + alcohol + H₂SO₄ đặc', fx, 36, fx, 58, 'center');
+                /* cốc nước lạnh hứng ester */
+                beaker(416, TABLE - 116, 128, 116, 0.7, 'rgba(186,230,253,.92)', 'rgba(56,189,248,.85)', 0);
+                ctx.fillStyle = 'rgba(253,224,71,' + (0.35 + R * 0.6) + ')';
+                ctx.beginPath(); ctx.ellipse(480, TABLE - 116 + 116 * 0.3, 56, 9 + R * 5, 0, 0, 7); ctx.fill();
+                label('Cốc nước lạnh: lớp ester thơm nổi', 480, TABLE - 152, 480, TABLE - 84, 'center');
+                label('Đèn cồn đun cách thủy', 96, TABLE - 30, 176, TABLE - 24, 'right');
+            },
+            'hoa12-xa-phong': sceneSoap,
+            'hoa12-trang-bac': sceneSilverMirror,
+            'hoa12-tinh-bot-iot': function () {
+                sceneTestTubeReaction({ caption: 'Tinh bột + iodine: xanh tím, đun nóng mất màu', cTop: mix('#312e81', '#e0f2fe', Math.max(0, R - 0.55) * 2), cBot: mix('#1e1b4b', '#7dd3fc', Math.max(0, R - 0.55) * 2), dropperColor: 'rgba(146,64,14,.92)', dropperLabel: 'Nhỏ dung dịch iodine', mainLabel: 'Hồ tinh bột + I₂', sideLabel: 'Ống hồ tinh bột', heat: true, steam: R > 0.55 });
+            },
+            'hoa12-biuret': function () {
+                sceneTestTubeReaction({ caption: 'Biuret: protein + Cu²⁺/kiềm cho màu tím', cTop: mix('#bae6fd', '#d8b4fe', R), cBot: mix('#38bdf8', '#9333ea', R), dropperColor: 'rgba(37,99,235,.92)', dropperLabel: 'Nhỏ CuSO₄ loãng', mainLabel: 'Lòng trắng trứng + NaOH', sideLabel: 'Ống protein gốc', sideTop: 'rgba(254,249,195,.92)', sideBot: 'rgba(250,204,21,.8)' });
+            },
+            'hoa12-na-nuoc': sceneSodiumWater,
+            'hoa12-al-naoh': function () {
+                sceneTestTubeReaction({ caption: 'Al + NaOH: bọt khí H₂, lá nhôm tan dần', cTop: 'rgba(186,230,253,.9)', cBot: 'rgba(56,189,248,.85)', bubbles: Math.round(6 + R * 22), solid: '#cbd5e1', steam: true, mainLabel: 'Ống nghiệm: Al + NaOH', sideLabel: 'Ống NaOH dự phòng' });
+            },
+            'hoa12-fe-cuso4': sceneCopperNail,
+            'hoa12-dien-phan-cuso4': sceneElectrolysis,
+            'hoa12-pin-zn-cu': sceneDaniell,
+            'hoa12-phuc-cu-nh3': function () {
+                sceneTestTubeReaction({ caption: 'Cu²⁺ + NH₃ dư: phức xanh lam đậm [Cu(NH₃)₄]²⁺', cTop: mix('#93c5fd', '#1d4ed8', R), cBot: mix('#3b82f6', '#172554', R), precip: R < 0.45 ? 'rgba(147,197,253,.9)' : 'rgba(147,197,253,0)', dropperColor: 'rgba(186,230,253,.95)', dropperLabel: 'Nhỏ NH₃ từ từ → dư', mainLabel: 'Dung dịch CuSO₄', sideLabel: 'Ống CuSO₄ gốc' });
+            },
+            'hoa12-cromat': sceneChromate,
+            'hoa12-an-mon': sceneCorrosion,
+            'hoa12-nhiet-phan-caco3': function () {
+                sceneGasCollect({ caption: 'Nung CaCO₃: CO₂ thoát ra làm đục nước vôi', cTop: 'rgba(248,250,252,.95)', cBot: 'rgba(203,213,225,.95)', solid: '#f8fafc', gas: 'CO₂', tubeLabel: 'Ống nghiệm chịu nhiệt: CaCO₃', heat: 1 });
+            },
+            'li10-roi-tu-do': sceneFreeFall,
+            'li10-thang-deu': function () { sceneTrackCart({ caption: 'Chuyển động thẳng đều: quãng đường mỗi giây bằng nhau', cartText: 'xe' }); },
+            'li10-nem-ngang': sceneProjectile,
+            'li10-ma-sat': sceneFriction,
+            'li10-hooke': function () { sceneSpringStand({ caption: 'Định luật Hooke: độ dãn tỉ lệ với lực treo', massText: 'quả cân' }); },
+            'li10-hop-luc': sceneForceTable,
+            'li10-moment': sceneLever,
+            'li10-dong-luong': function () { sceneTrackCart({ caption: 'Va chạm mềm: động lượng hệ được bảo toàn', two: true }); },
+            'li10-cong-suat': sceneStairs,
+            'li10-rong-roc': sceneIncline,
+            'li11-lo-xo-dao-dong': function () { sceneSpringStand({ caption: 'Con lắc lò xo dao động quanh vị trí cân bằng', oscillate: true, massText: 'm' }); },
+            'li11-con-lac-don': scenePendulum,
+            'li11-song-dung': sceneStandingWave,
+            'li11-song-am': sceneResonance,
+            'li11-tu-dien': sceneCapacitor,
+            'li11-ohm': function () { sceneCircuitBasic({ caption: 'Định luật Ohm: đo U, I khi thay đổi biến trở' }); },
+            'li11-mac-noi-tiep': function () { sceneCircuitBasic({ caption: 'Hai điện trở mắc nối tiếp / song song', resistors: true }); },
+            'li11-cong-suat-dien': function () { sceneCircuitBasic({ caption: 'Công suất điện: P = UI, đèn sáng theo công suất', bulb: true }); },
+            'li11-tu-truong-day': sceneOersted,
+            'li11-luc-tu': sceneMagneticForce,
+            'li11-cam-ung': sceneInduction,
+            'li11-khuc-xa': sceneRefraction,
+            'li11-thau-kinh': sceneLens,
+            'li11-lang-kinh': function () { scenePrism({ caption: 'Tán sắc: lăng kính tách ánh sáng trắng thành dải màu', spectrum: true }); },
+            'li12-boyle': function () { sceneGasLaw({ caption: 'Boyle đẳng nhiệt: nén thể tích, áp suất tăng' }); },
+            'li12-charles': function () { sceneGasLaw({ caption: 'Charles đẳng áp: đun nóng, cột khí dài ra', charles: true }); },
+            'li12-nhiet-dung': function () { sceneCalorimeter({ caption: 'Nhiệt dung riêng: kim loại nóng truyền nhiệt cho nước', metal: true }); },
+            'li12-nong-chay': function () { sceneCalorimeter({ caption: 'Nhiệt nóng chảy: nước đá tan ở 0 °C trong nhiệt lượng kế', ice: true, heater: true }); },
+            'li12-rlc': sceneRLC,
+            'li12-bien-ap': sceneTransformer,
+            'li12-giao-thoa': sceneYoung,
+            'li12-quang-dien': scenePhotoelectric,
+            'li12-phong-xa': sceneRadioactive,
+            'li12-quang-pho': function () { scenePrism({ caption: 'Quang phổ vạch: mỗi nguyên tố cho vạch sáng riêng', spectrum: true, lines: true, lampLabel: 'Đèn hơi nguyên tố', screenLabel: 'Màn quang phổ vạch' }); }
+        };
+        var scene = SCENES[itemId];
+        if (scene) { scene(); return; }
+        /* dự phòng theo kind (thí nghiệm thêm sau này) */
+        if (kind === 'circuit') sceneCircuitBasic({ caption: 'Mạch điện thí nghiệm', bulb: true });
+        else if (kind === 'lens') sceneLens();
+        else if (kind === 'magnet') sceneInduction();
+        else if (kind === 'spring') sceneSpringStand({ caption: 'Lò xo thí nghiệm', oscillate: true });
+        else if (kind === 'pendulum') scenePendulum();
+        else if (kind === 'wave') sceneStandingWave();
+        else if (kind === 'drop') sceneFreeFall();
+        else if (kind === 'gas') sceneGasLaw({ caption: 'Khí lí tưởng trong xi lanh' });
+        else if (kind === 'electrolysis') sceneElectrolysis();
+        else if (kind === 'crystal') sceneSilverMirror();
+        else if (kind === 'flame') sceneBeakerReaction({ caption: 'Đun nóng chất trong cốc', cTop: 'rgba(254,215,170,.92)', cBot: 'rgba(249,115,22,.85)', bubbles: Math.round(6 + R * 18), steam: true, mainLabel: 'Cốc đun trên đèn cồn' });
+        else sceneBeakerReaction({ caption: 'Phản ứng trong cốc thủy tinh', cTop: 'rgba(186,230,253,.92)', cBot: 'rgba(56,189,248,.85)', bubbles: Math.round(4 + R * 14), dropperColor: 'rgba(56,189,248,.9)', mainLabel: 'Cốc chứa dung dịch', stir: true });
     }
-
-
-    /* ---------- Tác dụng của từng dụng cụ / hóa chất ----------
-       Từ điển tra theo từ khóa (khớp chuỗi con, mục đặc thù đứng trước mục chung).
-       Món không có trong từ điển dùng tác dụng chung theo ngữ cảnh, không để trống. */
     var APPARATUS_ROLES = [
+        ['ống sinh hàn', 'Làm lạnh hơi chất lỏng bằng nước chảy trong áo ống: hơi ngưng tụ thành giọt chảy xuống bình hứng. Nước vào đầu dưới, ra đầu trên để áo nước luôn đầy.'],
+        ['bình cầu đáy tròn', 'Chứa hỗn hợp cần chưng cất/đun hồi lưu; đáy tròn chịu nhiệt đều, cổ bình nối với nhiệt kế và ống sinh hàn.'],
+        ['bình hứng', 'Hứng chất lỏng tinh khiết ngưng tụ từ ống sinh hàn chảy xuống.'],
+        ['đá bọt', 'Tạo mầm sôi nhỏ đều, chống hiện tượng sôi bùng bắn chất lỏng ra ngoài.'],
+        ['giá đỡ và kẹp', 'Giữ cố định bình cầu, ống sinh hàn đúng vị trí, tránh đổ vỡ khi đun.'],
         ['mô phỏng máy tính', 'Thay thế thí nghiệm thật nguy hiểm/không làm được ở trường, cho phép thay đổi thông số và quan sát kết quả an toàn.'],
         ['xúc xắc', 'Tượng trưng cho hạt nhân: mỗi lượt gieo, mặt quy ước xuất hiện nghĩa là hạt nhân đã phân rã.'],
         ['thuốc thử tollens', 'Chứa phức bạc [Ag(NH₃)₂]⁺: bị aldehyde (glucose) khử thành bạc kim loại bám thành ống — thuốc thử nhận biết nhóm –CHO.'],
