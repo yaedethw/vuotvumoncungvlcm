@@ -8,21 +8,21 @@
     }
     window.VLCM_LAB_CATALOG = [
         {id:'hoa10-pha-dung-dich',name:'Pha dung dịch NaCl có nồng độ xác định',subject:'Hóa học',grade:'10',kind:'beaker',apparatus:'Cân, cốc thủy tinh, bình định mức 250 mL, đũa thủy tinh.',principle:'Nồng độ mol C = n/V; khối lượng cần cân m = C·V·M (M NaCl = 58,5 g/mol).',steps:'Cân NaCl → hòa tan trong ít nước cất → chuyển vào bình định mức → thêm nước tới vạch 250 mL → lắc đều',observation:'Muối tan hết tạo dung dịch trong suốt, không màu.',safety:'Không dùng nước máy; đọc vạch định mức ngang tầm mắt.',param:{label:'Nồng độ cần pha',min:0.1,max:2,step:0.1,value:0.5,unit:'mol/L'},result:function(v){return `Cần cân <b>${f(v*0.25*58.5)} g NaCl</b> cho 250 mL dung dịch ${f(v,1)} mol/L.`;}},
-        {id:'hoa10-chi-thi',name:'Nhận biết acid – base bằng chất chỉ thị',subject:'Hóa học',grade:'10',kind:'color',apparatus:'Ống nghiệm, quỳ tím, phenolphtalein, dung dịch HCl và NaOH loãng.',principle:'Quỳ tím hóa đỏ trong acid, hóa xanh trong base; phenolphtalein hóa hồng trong base.',steps:'Nhỏ dung dịch vào ống nghiệm → thêm vài giọt chỉ thị → quan sát màu',observation:'Acid làm quỳ đỏ, base làm quỳ xanh và phenolphtalein hồng.',safety:'HCl, NaOH gây ăn mòn; đeo kính bảo hộ.',param:{label:'pH của dung dịch',min:0,max:14,step:1,value:7,unit:''},result:function(v){return `pH = ${v}: dung dịch <b>${v<7?'có tính acid':v>7?'có tính base':'trung tính'}</b>, quỳ tím ${v<7?'hóa đỏ':v>7?'hóa xanh':'không đổi màu'}.`;}},
+        {id:'hoa10-chi-thi',name:'Nhận biết acid – base bằng chất chỉ thị',subject:'Hóa học',grade:'10',kind:'color',variants:[{id:'acid',label:'Dung dịch acid'},{id:'trung',label:'Trung tính'},{id:'base',label:'Dung dịch base'}],apparatus:'Ống nghiệm, quỳ tím, phenolphtalein, dung dịch HCl và NaOH loãng.',principle:'Quỳ tím hóa đỏ trong acid, hóa xanh trong base; phenolphtalein hóa hồng trong base.',steps:'Nhỏ dung dịch vào ống nghiệm → thêm vài giọt chỉ thị → quan sát màu',observation:'Acid làm quỳ đỏ, base làm quỳ xanh và phenolphtalein hồng.',safety:'HCl, NaOH gây ăn mòn; đeo kính bảo hộ.',param:{label:'pH của dung dịch',min:0,max:14,step:1,value:7,unit:''},result:function(v){return `pH = ${v}: dung dịch <b>${v<7?'có tính acid':v>7?'có tính base':'trung tính'}</b>, quỳ tím ${v<7?'hóa đỏ':v>7?'hóa xanh':'không đổi màu'}.`;}},
         {id:'hoa10-zn-hcl',name:'Kẽm tác dụng với acid hydrochloric',subject:'Hóa học',grade:'10',kind:'bubbles',apparatus:'Ống nghiệm, viên kẽm, dung dịch HCl 1M, que đóm.',principle:'Zn + 2HCl → ZnCl₂ + H₂↑; 1 mol Zn tạo 1 mol H₂ (24,79 L ở đkc).',steps:'Cho Zn vào ống nghiệm → rót HCl → quan sát bọt khí → đưa que đóm đang cháy tới miệng ống',observation:'Bọt khí sủi mạnh, kẽm tan dần; khí H₂ cháy với tiếng nổ nhỏ.',safety:'H₂ dễ cháy nổ; không dùng lượng lớn, tránh xa ngọn lửa khi thu khí.',param:{label:'Khối lượng Zn',min:0.65,max:6.5,step:0.65,value:1.3,unit:'g'},result:function(v){return `${f(v)} g Zn tạo <b>${f(v/65*24.79)} L H₂</b> ở điều kiện chuẩn.`;}},
         {id:'hoa10-dieu-che-o2',name:'Điều chế oxygen từ KMnO₄',subject:'Hóa học',grade:'10',kind:'bubbles',apparatus:'Ống nghiệm chịu nhiệt, KMnO₄, đèn cồn, chậu nước, ống dẫn khí.',principle:'2KMnO₄ →(t°) K₂MnO₄ + MnO₂ + O₂↑; 2 mol KMnO₄ tạo 1 mol O₂.',steps:'Cho KMnO₄ vào ống nghiệm → đun nóng → thu khí bằng cách đẩy nước → thử bằng que đóm còn tàn đỏ',observation:'Khí không màu thoát ra; que đóm bùng cháy trở lại.',safety:'Ống nghiệm nóng gây bỏng; rút ống dẫn khỏi nước trước khi tắt đèn.',param:{label:'Khối lượng KMnO₄',min:1.58,max:15.8,step:1.58,value:3.16,unit:'g'},result:function(v){return `${f(v)} g KMnO₄ tạo <b>${f(v/158/2*24.79)} L O₂</b> ở điều kiện chuẩn.`;}},
-        {id:'hoa10-nhan-biet-halide',name:'Nhận biết ion Cl⁻, Br⁻, I⁻ bằng AgNO₃',subject:'Hóa học',grade:'10',kind:'beaker',apparatus:'Ống nghiệm, dung dịch NaCl, NaBr, NaI, AgNO₃, HNO₃ loãng.',principle:'Ag⁺ + X⁻ → AgX↓: AgCl trắng, AgBr vàng nhạt, AgI vàng đậm.',steps:'Rót từng dung dịch muối vào ống nghiệm → nhỏ AgNO₃ → quan sát màu kết tủa',observation:'Kết tủa trắng (Cl⁻), vàng nhạt (Br⁻), vàng đậm (I⁻).',safety:'AgNO₃ làm đen da; tránh tiếp xúc trực tiếp.',param:{label:'Thể tích NaCl 0,1M',min:5,max:50,step:5,value:25,unit:'mL'},result:function(v){return `Kết tủa AgCl tạo thành: <b>${f(v/1000*0.1*143.5,3)} g</b>.`;}},
+        {id:'hoa10-nhan-biet-halide',name:'Nhận biết ion Cl⁻, Br⁻, I⁻ bằng AgNO₃',subject:'Hóa học',grade:'10',kind:'beaker',variants:[{id:'cl',label:'Ion Cl⁻'},{id:'br',label:'Ion Br⁻'},{id:'i',label:'Ion I⁻'}],apparatus:'Ống nghiệm, dung dịch NaCl, NaBr, NaI, AgNO₃, HNO₃ loãng.',principle:'Ag⁺ + X⁻ → AgX↓: AgCl trắng, AgBr vàng nhạt, AgI vàng đậm.',steps:'Rót từng dung dịch muối vào ống nghiệm → nhỏ AgNO₃ → quan sát màu kết tủa',observation:'Kết tủa trắng (Cl⁻), vàng nhạt (Br⁻), vàng đậm (I⁻).',safety:'AgNO₃ làm đen da; tránh tiếp xúc trực tiếp.',param:{label:'Thể tích NaCl 0,1M',min:5,max:50,step:5,value:25,unit:'mL'},result:function(v){return `Kết tủa AgCl tạo thành: <b>${f(v/1000*0.1*143.5,3)} g</b>.`;}},
         {id:'hoa10-cl2-tay-mau',name:'Tính tẩy màu của nước chlorine',subject:'Hóa học',grade:'10',kind:'color',apparatus:'Bình chứa khí Cl₂, giấy màu ẩm, nước cất.',principle:'Cl₂ + H₂O ⇌ HCl + HClO; HClO có tính oxi hóa mạnh làm mất màu chất hữu cơ.',steps:'Đưa giấy màu ẩm vào bình Cl₂ → quan sát sau vài phút',observation:'Giấy màu nhạt dần rồi mất màu.',safety:'Cl₂ rất độc; chỉ làm trong tủ hút, lượng nhỏ.',param:{label:'Thời gian tiếp xúc',min:1,max:10,step:1,value:5,unit:'phút'},result:function(v){return `Sau ${v} phút, màu giấy <b>${v<3?'nhạt đi rõ rệt':'gần như mất hẳn'}</b> do HClO oxi hóa chất màu.`;}},
         {id:'hoa10-toc-do-nhiet-do',name:'Ảnh hưởng của nhiệt độ đến tốc độ phản ứng',subject:'Hóa học',grade:'10',kind:'beaker',apparatus:'Cốc thủy tinh, dung dịch Na₂S₂O₃, HCl loãng, nhiệt kế, đồng hồ bấm giờ.',principle:'Nhiệt độ tăng làm tăng số va chạm hiệu quả; thường tăng 10 °C tốc độ tăng khoảng 2–4 lần.',steps:'Trộn Na₂S₂O₃ với HCl ở các nhiệt độ khác nhau → bấm giờ đến khi dung dịch đục che mất dấu chữ thập',observation:'Nhiệt độ càng cao, dung dịch càng nhanh đục do lưu huỳnh kết tủa.',safety:'SO₂ sinh ra gây khó thở; làm nơi thoáng khí.',param:{label:'Nhiệt độ dung dịch',min:20,max:60,step:5,value:30,unit:'°C'},result:function(v){return `Ở ${v} °C, tốc độ phản ứng gấp khoảng <b>${f(Math.pow(2,(v-20)/10),1)} lần</b> so với 20 °C (quy tắc gần đúng).`;}},
-        {id:'hoa11-can-bang-no2',name:'Cân bằng hóa học NO₂ ⇌ N₂O₄',subject:'Hóa học',grade:'11',kind:'gas',apparatus:'Ống thủy tinh kín chứa NO₂, cốc nước đá, cốc nước nóng.',principle:'2NO₂ (nâu đỏ) ⇌ N₂O₄ (không màu); phản ứng thuận tỏa nhiệt nên làm lạnh cân bằng chuyển dịch sang phải.',steps:'Ngâm ống vào nước đá → quan sát màu → ngâm vào nước nóng → quan sát lại',observation:'Lạnh: màu nâu nhạt dần; nóng: màu nâu đậm trở lại.',safety:'NO₂ độc; ống phải kín, không mở nắp.',param:{label:'Nhiệt độ ống khí',min:0,max:80,step:10,value:20,unit:'°C'},result:function(v){return `Ở ${v} °C màu nâu <b>${v<20?'rất nhạt (nhiều N₂O₄)':v>50?'đậm (nhiều NO₂)':'trung bình'}</b>.`;}},
+        {id:'hoa11-can-bang-no2',name:'Cân bằng hóa học NO₂ ⇌ N₂O₄',subject:'Hóa học',grade:'11',kind:'gas',variants:[{id:'lanh',label:'❄️ Làm lạnh'},{id:'nong',label:'🔥 Đun nóng'}],apparatus:'Ống thủy tinh kín chứa NO₂, cốc nước đá, cốc nước nóng.',principle:'2NO₂ (nâu đỏ) ⇌ N₂O₄ (không màu); phản ứng thuận tỏa nhiệt nên làm lạnh cân bằng chuyển dịch sang phải.',steps:'Ngâm ống vào nước đá → quan sát màu → ngâm vào nước nóng → quan sát lại',observation:'Lạnh: màu nâu nhạt dần; nóng: màu nâu đậm trở lại.',safety:'NO₂ độc; ống phải kín, không mở nắp.',param:{label:'Nhiệt độ ống khí',min:0,max:80,step:10,value:20,unit:'°C'},result:function(v){return `Ở ${v} °C màu nâu <b>${v<20?'rất nhạt (nhiều N₂O₄)':v>50?'đậm (nhiều NO₂)':'trung bình'}</b>.`;}},
         {id:'hoa11-ph',name:'Đo pH của dung dịch acid mạnh',subject:'Hóa học',grade:'11',kind:'color',apparatus:'Máy đo pH hoặc giấy pH, dung dịch HCl các nồng độ.',principle:'pH = −log[H⁺]; pha loãng 10 lần thì pH tăng 1 đơn vị.',steps:'Nhúng giấy pH / điện cực vào dung dịch → đọc giá trị → pha loãng và đo lại',observation:'Nồng độ acid càng nhỏ, pH càng gần 7.',safety:'Rửa điện cực bằng nước cất sau mỗi lần đo.',param:{label:'Nồng độ HCl',min:0.001,max:0.1,step:0.001,value:0.01,unit:'mol/L'},result:function(v){return `pH = −log(${v}) = <b>${f(-Math.log10(v))}</b>.`;}},
-        {id:'hoa11-chuan-do',name:'Chuẩn độ HCl bằng NaOH',subject:'Hóa học',grade:'11',kind:'beaker',apparatus:'Buret, bình tam giác, pipet 25 mL, phenolphtalein.',principle:'Tại điểm tương đương n(HCl) = n(NaOH); phenolphtalein chuyển hồng nhạt.',steps:'Pipet 25 mL HCl vào bình tam giác → thêm chỉ thị → nhỏ NaOH từ buret, lắc đều → dừng khi hồng nhạt bền',observation:'Dung dịch từ không màu chuyển hồng nhạt tại điểm cuối.',safety:'Đọc buret ngang tầm mắt; gần điểm cuối nhỏ từng giọt.',param:{label:'Thể tích NaOH 0,1M đã dùng',min:0,max:50,step:0.5,value:25,unit:'mL'},result:function(v){return `Nồng độ HCl tính được: <b>${f(v*0.1/25,3)} mol/L</b> (25 mL mẫu).`;}},
+        {id:'hoa11-chuan-do',name:'Chuẩn độ HCl bằng NaOH',subject:'Hóa học',grade:'11',kind:'beaker',variants:[{id:'chua',label:'Chưa tới điểm cuối'},{id:'qua',label:'Qua điểm cuối'}],apparatus:'Buret, bình tam giác, pipet 25 mL, phenolphtalein.',principle:'Tại điểm tương đương n(HCl) = n(NaOH); phenolphtalein chuyển hồng nhạt.',steps:'Pipet 25 mL HCl vào bình tam giác → thêm chỉ thị → nhỏ NaOH từ buret, lắc đều → dừng khi hồng nhạt bền',observation:'Dung dịch từ không màu chuyển hồng nhạt tại điểm cuối.',safety:'Đọc buret ngang tầm mắt; gần điểm cuối nhỏ từng giọt.',param:{label:'Thể tích NaOH 0,1M đã dùng',min:0,max:50,step:0.5,value:25,unit:'mL'},result:function(v){return `Nồng độ HCl tính được: <b>${f(v*0.1/25,3)} mol/L</b> (25 mL mẫu).`;}},
         {id:'hoa11-chung-cat',name:'Chưng cất tách hỗn hợp lỏng',subject:'Hóa học',grade:'11',kind:'flame',apparatus:'Bình cầu đáy tròn, ống sinh hàn, nhiệt kế, đèn cồn, giá đỡ và kẹp, bình hứng (bình tam giác), đá bọt.',principle:'Các chất lỏng có nhiệt độ sôi khác nhau: chất sôi thấp bay hơi trước, hơi qua ống sinh hàn ngưng tụ thành chất lỏng tinh khiết chảy vào bình hứng. Nước làm mát vào ở đầu dưới, ra ở đầu trên của sinh hàn để áo nước luôn đầy.',steps:'Cho hỗn hợp X + đá bọt vào bình cầu → lắp nhiệt kế bầu ngang miệng ống nhánh → đun sôi nhẹ → hơi ngưng tụ trong sinh hàn → hứng chất lỏng Y, giữ nhiệt kế ổn định ở nhiệt độ sôi của chất cần tách',observation:'Hỗn hợp sôi, hơi bay sang sinh hàn ngưng thành giọt chảy xuống bình hứng; nhiệt kế giữ nguyên ở nhiệt độ sôi của chất tinh khiết (vd ethanol 78,3 °C).',safety:'Đá bọt chống sôi bùng; không chưng cất cạn bình; chất dễ cháy phải đun cách thủy, xa ngọn lửa trực tiếp.',param:{label:'Nhiệt độ bình cầu',min:60,max:110,step:1,value:78,unit:'°C'},result:function(v){return v<78?'Ở '+v+' °C hỗn hợp <b>chưa sôi</b>, chưa có chất lỏng ngưng tụ ở bình hứng.':v<=82?'Ở '+v+' °C ethanol sôi (78,3 °C): <b>hơi ethanol ngưng tụ chảy vào bình hứng</b>, nhiệt kế giữ ổn định.':'Ở '+v+' °C đã quá nhiệt độ sôi của ethanol: <b>nước bắt đầu bay hơi lẫn vào</b>, chất hứng kém tinh khiết.';}},
         {id:'hoa11-nh3-hcl',name:'Ammonia tác dụng với hydrogen chloride',subject:'Hóa học',grade:'11',kind:'bubbles',apparatus:'Hai đũa thủy tinh, dung dịch NH₃ đặc, HCl đặc.',principle:'NH₃ + HCl → NH₄Cl; khói trắng là các hạt muối NH₄Cl rất nhỏ.',steps:'Nhúng hai đũa vào hai dung dịch → đưa lại gần nhau (không chạm) → quan sát',observation:'Khói trắng xuất hiện giữa hai đầu đũa.',safety:'NH₃ và HCl đặc bốc khói gây kích ứng; làm trong tủ hút.',param:{label:'Khoảng cách hai đũa',min:1,max:10,step:1,value:3,unit:'cm'},result:function(v){return `Ở khoảng cách ${v} cm, khói trắng NH₄Cl <b>${v<=5?'xuất hiện rõ':'khó quan sát, cần đưa gần hơn'}</b>.`;}},
         {id:'hoa11-hno3-cu',name:'Đồng tác dụng với nitric acid đặc',subject:'Hóa học',grade:'11',kind:'bubbles',apparatus:'Ống nghiệm, mảnh đồng, HNO₃ đặc, tủ hút.',principle:'Cu + 4HNO₃(đặc) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O.',steps:'Cho đồng vào ống nghiệm → rót HNO₃ đặc trong tủ hút → quan sát khí và màu dung dịch',observation:'Khí nâu đỏ NO₂ thoát ra, dung dịch chuyển xanh lam.',safety:'NO₂ rất độc; bắt buộc làm trong tủ hút.',param:{label:'Khối lượng Cu',min:0.64,max:6.4,step:0.64,value:1.28,unit:'g'},result:function(v){return `${f(v)} g Cu tạo <b>${f(v/64*2*24.79)} L NO₂</b> ở điều kiện chuẩn.`;}},
         {id:'hoa11-h2so4-duong',name:'Sulfuric acid đặc với đường',subject:'Hóa học',grade:'11',kind:'flame',apparatus:'Cốc thủy tinh, đường saccharose, H₂SO₄ đặc.',principle:'H₂SO₄ đặc hút nước mạnh, than hóa đường; một phần C bị oxi hóa tạo CO₂, SO₂ làm khối than phồng lên.',steps:'Cho đường vào cốc → rót H₂SO₄ đặc → quan sát',observation:'Đường chuyển đen, khối than phồng xốp dâng lên, tỏa nhiều nhiệt.',safety:'H₂SO₄ đặc cực kì ăn mòn; đeo kính, găng tay, không chạm vào cốc nóng.',param:{label:'Khối lượng đường',min:5,max:50,step:5,value:20,unit:'g'},result:function(v){return `${f(v)} g saccharose chứa khoảng <b>${f(v*144/342,1)} g carbon</b> bị than hóa.`;}},
         {id:'hoa11-so2-tay-mau',name:'Sulfur dioxide làm mất màu nước bromine',subject:'Hóa học',grade:'11',kind:'color',apparatus:'Ống nghiệm, nước bromine, khí SO₂.',principle:'SO₂ + Br₂ + 2H₂O → H₂SO₄ + 2HBr; SO₂ thể hiện tính khử.',steps:'Sục SO₂ vào nước bromine → quan sát màu',observation:'Nước bromine từ vàng cam mất màu dần.',safety:'SO₂, Br₂ độc và ăn mòn; làm trong tủ hút.',param:{label:'Thể tích nước Br₂ 0,01M',min:10,max:100,step:10,value:50,unit:'mL'},result:function(v){return `Cần <b>${f(v/1000*0.01*24.79*1000,1)} mL SO₂</b> ở đkc để làm mất màu hoàn toàn.`;}},
-        {id:'hoa11-co2-voi',name:'Carbon dioxide với nước vôi trong',subject:'Hóa học',grade:'11',kind:'beaker',apparatus:'Ống nghiệm, nước vôi trong Ca(OH)₂, ống dẫn khí CO₂.',principle:'CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O; dư CO₂ kết tủa tan thành Ca(HCO₃)₂.',steps:'Sục CO₂ từ từ vào nước vôi → quan sát đục → sục tiếp dư → quan sát trong lại',observation:'Nước vôi đục trắng, sục CO₂ dư thì trong trở lại.',safety:'Không sục quá mạnh làm bắn dung dịch kiềm.',param:{label:'Thể tích CO₂ (đkc)',min:0.1,max:2,step:0.1,value:0.5,unit:'L'},result:function(v){return `Lượng CaCO₃ tối đa tạo thành: <b>${f(v/24.79*100)} g</b> (nếu Ca(OH)₂ dư).`;}},
+        {id:'hoa11-co2-voi',name:'Carbon dioxide với nước vôi trong',subject:'Hóa học',grade:'11',kind:'beaker',variants:[{id:'it',label:'Sục ít CO₂'},{id:'du',label:'Sục dư CO₂'}],apparatus:'Ống nghiệm, nước vôi trong Ca(OH)₂, ống dẫn khí CO₂.',principle:'CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O; dư CO₂ kết tủa tan thành Ca(HCO₃)₂.',steps:'Sục CO₂ từ từ vào nước vôi → quan sát đục → sục tiếp dư → quan sát trong lại',observation:'Nước vôi đục trắng, sục CO₂ dư thì trong trở lại.',safety:'Không sục quá mạnh làm bắn dung dịch kiềm.',param:{label:'Thể tích CO₂ (đkc)',min:0.1,max:2,step:0.1,value:0.5,unit:'L'},result:function(v){return `Lượng CaCO₃ tối đa tạo thành: <b>${f(v/24.79*100)} g</b> (nếu Ca(OH)₂ dư).`;}},
         {id:'hoa11-methane-chay',name:'Đốt cháy methane',subject:'Hóa học',grade:'11',kind:'flame',apparatus:'Bình chứa CH₄, que đóm, nước vôi trong.',principle:'CH₄ + 2O₂ → CO₂ + 2H₂O; sản phẩm làm đục nước vôi.',steps:'Đốt khí CH₄ ở đầu ống dẫn → úp cốc lạnh phía trên ngọn lửa → dẫn khí vào nước vôi',observation:'Ngọn lửa xanh nhạt, cốc đọng hơi nước, nước vôi đục.',safety:'CH₄ dễ cháy nổ khi trộn với không khí; kiểm tra rò rỉ.',param:{label:'Thể tích CH₄ (đkc)',min:0.5,max:5,step:0.5,value:1,unit:'L'},result:function(v){return `Đốt ${f(v,1)} L CH₄ cần <b>${f(v*2,1)} L O₂</b> và tạo ${f(v,1)} L CO₂ (cùng điều kiện).`;}},
         {id:'hoa11-ethene-br2',name:'Ethylene làm mất màu nước bromine',subject:'Hóa học',grade:'11',kind:'color',apparatus:'Ống nghiệm, nước bromine, khí C₂H₄.',principle:'C₂H₄ + Br₂ → C₂H₄Br₂ (phản ứng cộng vào liên kết đôi).',steps:'Sục C₂H₄ vào nước bromine → lắc nhẹ → quan sát',observation:'Nước bromine mất màu vàng cam.',safety:'Br₂ ăn mòn, độc; tránh hít hơi bromine.',param:{label:'Thể tích C₂H₄ (đkc)',min:0.1,max:1,step:0.1,value:0.25,unit:'L'},result:function(v){return `${f(v)} L C₂H₄ phản ứng vừa đủ với <b>${f(v/24.79*160)} g Br₂</b>.`;}},
         {id:'hoa11-ethyne-agno3',name:'Acetylene với AgNO₃/NH₃',subject:'Hóa học',grade:'11',kind:'beaker',apparatus:'Ống nghiệm, khí C₂H₂, dung dịch AgNO₃ trong NH₃.',principle:'C₂H₂ + 2AgNO₃ + 2NH₃ → Ag₂C₂↓ + 2NH₄NO₃ (alk-1-yne có phản ứng thế H đầu mạch).',steps:'Sục C₂H₂ vào dung dịch thuốc thử → quan sát kết tủa',observation:'Kết tủa vàng nhạt Ag₂C₂ xuất hiện.',safety:'Ag₂C₂ khô dễ nổ; hủy bằng acid loãng sau thí nghiệm, không để khô.',param:{label:'Thể tích C₂H₂ (đkc)',min:0.1,max:1,step:0.1,value:0.5,unit:'L'},result:function(v){return `Kết tủa Ag₂C₂ tạo thành: <b>${f(v/24.79*240)} g</b>.`;}},
@@ -30,16 +30,16 @@
         {id:'hoa12-ester-hoa',name:'Phản ứng ester hóa',subject:'Hóa học',grade:'12',kind:'flame',apparatus:'Ống nghiệm, ethanol, acetic acid, H₂SO₄ đặc, đèn cồn, cốc nước lạnh.',principle:'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O (xúc tác H₂SO₄ đặc, đun nóng).',steps:'Trộn acid + alcohol + vài giọt H₂SO₄ đặc → đun cách thủy → rót vào nước lạnh',observation:'Lớp chất lỏng nhẹ nổi trên mặt nước, mùi thơm trái cây.',safety:'H₂SO₄ đặc ăn mòn; đun cách thủy, không đun trực tiếp.',param:{label:'Thể tích ethanol',min:2,max:20,step:2,value:10,unit:'mL'},result:function(v){return `${v} mL ethanol (≈${f(v*0.789/46,3)} mol) tạo tối đa <b>${f(v*0.789/46*88,1)} g ethyl acetate</b> nếu hiệu suất 100%.`;}},
         {id:'hoa12-xa-phong',name:'Xà phòng hóa chất béo',subject:'Hóa học',grade:'12',kind:'beaker',apparatus:'Cốc thủy tinh, dầu ăn, dung dịch NaOH, bếp đun, NaCl bão hòa.',principle:'Chất béo + 3NaOH → glycerol + 3 muối sodium của acid béo (xà phòng).',steps:'Đun dầu với NaOH, khuấy đều → thêm NaCl bão hòa → lọc lấy xà phòng',observation:'Hỗn hợp sánh lại; xà phòng tách thành lớp rắn nổi lên.',safety:'NaOH nóng gây bỏng; khuấy tránh bắn.',param:{label:'Khối lượng dầu (tristearin)',min:8.9,max:89,step:8.9,value:17.8,unit:'g'},result:function(v){return `${f(v,1)} g tristearin cần <b>${f(v/890*3*40)} g NaOH</b> để xà phòng hóa hoàn toàn.`;}},
         {id:'hoa12-trang-bac',name:'Glucose tráng bạc (Tollens)',subject:'Hóa học',grade:'12',kind:'crystal',apparatus:'Ống nghiệm sạch, dung dịch glucose, thuốc thử Tollens, nồi nước ấm.',principle:'Aldehyde trong glucose khử Ag⁺ thành Ag kim loại bám thành ống nghiệm.',steps:'Trộn glucose với thuốc thử Tollens → ngâm nước ấm 60 °C → quan sát thành ống',observation:'Lớp bạc sáng bóng bám đều thành ống nghiệm.',safety:'Thuốc thử Tollens để lâu dễ nổ; pha mới và hủy ngay sau dùng.',param:{label:'Khối lượng glucose',min:0.9,max:9,step:0.9,value:1.8,unit:'g'},result:function(v){return `${f(v,1)} g glucose tạo tối đa <b>${f(v/180*2*108)} g Ag</b>.`;}},
-        {id:'hoa12-tinh-bot-iot',name:'Tinh bột với iodine',subject:'Hóa học',grade:'12',kind:'color',apparatus:'Ống nghiệm, hồ tinh bột, dung dịch iodine, đèn cồn.',principle:'Iodine chui vào xoắn amylose tạo phức màu xanh tím; đun nóng phức bị phá vỡ.',steps:'Nhỏ iodine vào hồ tinh bột → quan sát → đun nóng → để nguội',observation:'Xanh tím đậm; đun nóng mất màu, nguội màu trở lại.',safety:'Cẩn thận ống nghiệm nóng.',param:{label:'Nồng độ hồ tinh bột',min:0.1,max:2,step:0.1,value:1,unit:'g/100mL'},result:function(v){return `Ở nồng độ ${f(v,1)} g/100 mL, màu xanh tím <b>${v<0.3?'nhạt':'đậm và rõ'}</b>.`;}},
+        {id:'hoa12-tinh-bot-iot',name:'Tinh bột với iodine',subject:'Hóa học',grade:'12',kind:'color',variants:[{id:'thuong',label:'Nhiệt độ thường'},{id:'dun',label:'🔥 Đun nóng'},{id:'nguoi',label:'❄️ Để nguội'}],apparatus:'Ống nghiệm, hồ tinh bột, dung dịch iodine, đèn cồn.',principle:'Iodine chui vào xoắn amylose tạo phức màu xanh tím; đun nóng phức bị phá vỡ.',steps:'Nhỏ iodine vào hồ tinh bột → quan sát → đun nóng → để nguội',observation:'Xanh tím đậm; đun nóng mất màu, nguội màu trở lại.',safety:'Cẩn thận ống nghiệm nóng.',param:{label:'Nồng độ hồ tinh bột',min:0.1,max:2,step:0.1,value:1,unit:'g/100mL'},result:function(v){return `Ở nồng độ ${f(v,1)} g/100 mL, màu xanh tím <b>${v<0.3?'nhạt':'đậm và rõ'}</b>.`;}},
         {id:'hoa12-biuret',name:'Nhận biết protein bằng phản ứng biuret',subject:'Hóa học',grade:'12',kind:'color',apparatus:'Ống nghiệm, lòng trắng trứng, NaOH, CuSO₄ loãng.',principle:'Liên kết peptide tạo phức với Cu²⁺ trong môi trường kiềm cho màu tím.',steps:'Thêm NaOH vào dung dịch protein → nhỏ vài giọt CuSO₄ → lắc nhẹ',observation:'Dung dịch chuyển màu tím đặc trưng.',safety:'NaOH ăn mòn; không nhỏ thừa CuSO₄ gây màu xanh che mất màu tím.',param:{label:'Thể tích lòng trắng trứng',min:1,max:10,step:1,value:5,unit:'mL'},result:function(v){return `${v} mL lòng trắng trứng chứa khoảng <b>${f(v*0.11,2)} g protein</b> cho phản ứng màu tím.`;}},
         {id:'hoa12-na-nuoc',name:'Sodium tác dụng với nước',subject:'Hóa học',grade:'12',kind:'bubbles',apparatus:'Chậu nước, mẩu Na nhỏ, phenolphtalein, kẹp gắp.',principle:'2Na + 2H₂O → 2NaOH + H₂↑; phản ứng tỏa nhiệt mạnh.',steps:'Thả mẩu Na nhỏ vào chậu nước có phenolphtalein → quan sát',observation:'Na nóng chảy thành giọt tròn chạy trên mặt nước, sủi bọt, nước hóa hồng.',safety:'Na phản ứng dữ dội, dễ cháy; chỉ dùng mẩu rất nhỏ, đeo kính bảo hộ.',param:{label:'Khối lượng Na',min:0.23,max:2.3,step:0.23,value:0.46,unit:'g'},result:function(v){return `${f(v)} g Na tạo <b>${f(v/23/2*24.79)} L H₂</b> ở đkc và ${f(v/23*40)} g NaOH.`;}},
         {id:'hoa12-al-naoh',name:'Nhôm tác dụng với dung dịch NaOH',subject:'Hóa học',grade:'12',kind:'bubbles',apparatus:'Ống nghiệm, lá nhôm, dung dịch NaOH.',principle:'2Al + 2NaOH + 2H₂O → 2NaAlO₂ + 3H₂↑ (Al là kim loại lưỡng tính).',steps:'Cho lá Al vào NaOH → quan sát bọt khí và lá nhôm tan dần',observation:'Bọt khí H₂ thoát ra, nhôm tan tạo dung dịch trong.',safety:'H₂ dễ cháy; NaOH ăn mòn.',param:{label:'Khối lượng Al',min:0.27,max:2.7,step:0.27,value:0.54,unit:'g'},result:function(v){return `${f(v)} g Al tạo <b>${f(v/27*1.5*24.79)} L H₂</b> ở điều kiện chuẩn.`;}},
         {id:'hoa12-fe-cuso4',name:'Sắt đẩy đồng khỏi dung dịch CuSO₄',subject:'Hóa học',grade:'12',kind:'crystal',apparatus:'Cốc thủy tinh, đinh sắt sạch, dung dịch CuSO₄.',principle:'Fe + CuSO₄ → FeSO₄ + Cu; Fe hoạt động hóa học mạnh hơn Cu.',steps:'Ngâm đinh sắt vào CuSO₄ → quan sát sau 10–15 phút',observation:'Lớp đồng đỏ bám trên đinh, màu xanh lam của dung dịch nhạt dần.',safety:'Rửa tay sau thí nghiệm; muối đồng độc với thủy sinh.',param:{label:'Khối lượng Fe phản ứng',min:0.56,max:5.6,step:0.56,value:1.12,unit:'g'},result:function(v){return `${f(v)} g Fe đẩy ra <b>${f(v/56*64)} g Cu</b>.`;}},
         {id:'hoa12-dien-phan-cuso4',name:'Điện phân dung dịch CuSO₄',subject:'Hóa học',grade:'12',kind:'electrolysis',apparatus:'Bình điện phân, điện cực graphite, nguồn điện một chiều, dung dịch CuSO₄.',principle:'Cathode: Cu²⁺ + 2e⁻ → Cu; anode: 2H₂O → O₂ + 4H⁺ + 4e⁻.',steps:'Lắp mạch điện phân → đóng điện → quan sát hai điện cực',observation:'Đồng đỏ bám ở cathode, bọt khí O₂ ở anode, màu xanh nhạt dần.',safety:'Không để hai điện cực chạm nhau gây chập mạch.',param:{label:'Cường độ dòng điện',min:0.5,max:5,step:0.5,value:2,unit:'A'},result:function(v){return `Điện phân 30 phút với I = ${f(v,1)} A thu được <b>${f(v*1800/(2*96500)*64)} g Cu</b> (định luật Faraday).`;}},
         {id:'hoa12-pin-zn-cu',name:'Pin điện hóa Zn – Cu (Daniell)',subject:'Hóa học',grade:'12',kind:'circuit',apparatus:'Cốc ZnSO₄, cốc CuSO₄, lá Zn, lá Cu, cầu muối, vôn kế.',principle:'Zn bị oxi hóa ở anode, Cu²⁺ bị khử ở cathode; E°pin ≈ 1,10 V.',steps:'Nhúng lá Zn vào ZnSO₄, lá Cu vào CuSO₄ → nối cầu muối → đo hiệu điện thế',observation:'Vôn kế chỉ khoảng 1,1 V; lá Zn mòn dần, Cu bám thêm lên lá Cu.',safety:'Tránh đổ dung dịch muối kim loại ra môi trường.',param:{label:'Số pin mắc nối tiếp',min:1,max:5,step:1,value:1,unit:'pin'},result:function(v){return `${v} pin Daniell mắc nối tiếp cho hiệu điện thế khoảng <b>${f(v*1.1)} V</b>.`;}},
-        {id:'hoa12-phuc-cu-nh3',name:'Tạo phức tetraamminecopper(II)',subject:'Hóa học',grade:'12',kind:'color',apparatus:'Ống nghiệm, dung dịch CuSO₄, dung dịch NH₃.',principle:'Cu²⁺ + 4NH₃ → [Cu(NH₃)₄]²⁺ màu xanh lam đậm; ít NH₃ tạo kết tủa Cu(OH)₂ trước.',steps:'Nhỏ NH₃ từ từ vào CuSO₄ → quan sát kết tủa → nhỏ dư NH₃',observation:'Kết tủa xanh nhạt xuất hiện rồi tan thành dung dịch xanh lam đậm.',safety:'NH₃ bốc hơi kích ứng; làm nơi thoáng khí.',param:{label:'Thể tích NH₃ 1M (cho 25 mL CuSO₄ 0,1M)',min:0,max:20,step:1,value:10,unit:'mL'},result:function(v){return `Cần tối thiểu <b>10 mL NH₃ 1M</b> để tạo phức hoàn toàn; bạn đang dùng ${v} mL → ${v<10?'chưa đủ, còn kết tủa':'đủ/dư, dung dịch xanh lam đậm'}.`;}},
-        {id:'hoa12-cromat',name:'Cân bằng chromate – dichromate',subject:'Hóa học',grade:'12',kind:'color',apparatus:'Ống nghiệm, dung dịch K₂CrO₄, HCl loãng, NaOH loãng.',principle:'2CrO₄²⁻ (vàng) + 2H⁺ ⇌ Cr₂O₇²⁻ (da cam) + H₂O.',steps:'Nhỏ acid vào dung dịch chromate → quan sát → nhỏ base trở lại',observation:'Acid: vàng → da cam; base: da cam → vàng.',safety:'Hợp chất Cr(VI) độc, gây ung thư; đeo găng tay, thu gom chất thải riêng.',param:{label:'pH dung dịch',min:1,max:13,step:1,value:7,unit:''},result:function(v){return `Ở pH = ${v}, dung dịch chủ yếu chứa <b>${v<6?'Cr₂O₇²⁻ màu da cam':'CrO₄²⁻ màu vàng'}</b>.`;}},
-        {id:'hoa12-an-mon',name:'Ăn mòn điện hóa của sắt',subject:'Hóa học',grade:'12',kind:'beaker',apparatus:'Đĩa petri, đinh sắt, dung dịch NaCl, K₃[Fe(CN)₆], phenolphtalein.',principle:'Fe bị oxi hóa thành Fe²⁺ ở anode; O₂ bị khử tạo OH⁻ ở cathode trong môi trường điện li.',steps:'Đặt đinh sắt trong agar chứa NaCl + chất chỉ thị → quan sát sau vài phút',observation:'Vùng xanh đậm (Fe²⁺) quanh thân đinh, vùng hồng (OH⁻) ở đầu/mũi đinh.',safety:'Rửa tay sau khi tiếp xúc muối sắt.',param:{label:'Nồng độ NaCl',min:0.1,max:3,step:0.1,value:1,unit:'%'},result:function(v){return `Nồng độ NaCl ${f(v,1)}%: ăn mòn <b>${v<0.5?'chậm':v<2?'rõ rệt':'rất nhanh'}</b> do độ dẫn điện của môi trường tăng.`;}},
+        {id:'hoa12-phuc-cu-nh3',name:'Tạo phức tetraamminecopper(II)',subject:'Hóa học',grade:'12',kind:'color',variants:[{id:'it',label:'Nhỏ ít NH₃'},{id:'du',label:'NH₃ dư'}],apparatus:'Ống nghiệm, dung dịch CuSO₄, dung dịch NH₃.',principle:'Cu²⁺ + 4NH₃ → [Cu(NH₃)₄]²⁺ màu xanh lam đậm; ít NH₃ tạo kết tủa Cu(OH)₂ trước.',steps:'Nhỏ NH₃ từ từ vào CuSO₄ → quan sát kết tủa → nhỏ dư NH₃',observation:'Kết tủa xanh nhạt xuất hiện rồi tan thành dung dịch xanh lam đậm.',safety:'NH₃ bốc hơi kích ứng; làm nơi thoáng khí.',param:{label:'Thể tích NH₃ 1M (cho 25 mL CuSO₄ 0,1M)',min:0,max:20,step:1,value:10,unit:'mL'},result:function(v){return `Cần tối thiểu <b>10 mL NH₃ 1M</b> để tạo phức hoàn toàn; bạn đang dùng ${v} mL → ${v<10?'chưa đủ, còn kết tủa':'đủ/dư, dung dịch xanh lam đậm'}.`;}},
+        {id:'hoa12-cromat',name:'Cân bằng chromate – dichromate',subject:'Hóa học',grade:'12',kind:'color',variants:[{id:'base',label:'Thêm base: vàng'},{id:'acid',label:'Thêm acid: da cam'}],apparatus:'Ống nghiệm, dung dịch K₂CrO₄, HCl loãng, NaOH loãng.',principle:'2CrO₄²⁻ (vàng) + 2H⁺ ⇌ Cr₂O₇²⁻ (da cam) + H₂O.',steps:'Nhỏ acid vào dung dịch chromate → quan sát → nhỏ base trở lại',observation:'Acid: vàng → da cam; base: da cam → vàng.',safety:'Hợp chất Cr(VI) độc, gây ung thư; đeo găng tay, thu gom chất thải riêng.',param:{label:'pH dung dịch',min:1,max:13,step:1,value:7,unit:''},result:function(v){return `Ở pH = ${v}, dung dịch chủ yếu chứa <b>${v<6?'Cr₂O₇²⁻ màu da cam':'CrO₄²⁻ màu vàng'}</b>.`;}},
+        {id:'hoa12-an-mon',name:'Ăn mòn điện hóa của sắt',subject:'Hóa học',grade:'12',kind:'beaker',variants:[{id:'nacl',label:'Môi trường NaCl'},{id:'nuoc',label:'Nước cất'}],apparatus:'Đĩa petri, đinh sắt, dung dịch NaCl, K₃[Fe(CN)₆], phenolphtalein.',principle:'Fe bị oxi hóa thành Fe²⁺ ở anode; O₂ bị khử tạo OH⁻ ở cathode trong môi trường điện li.',steps:'Đặt đinh sắt trong agar chứa NaCl + chất chỉ thị → quan sát sau vài phút',observation:'Vùng xanh đậm (Fe²⁺) quanh thân đinh, vùng hồng (OH⁻) ở đầu/mũi đinh.',safety:'Rửa tay sau khi tiếp xúc muối sắt.',param:{label:'Nồng độ NaCl',min:0.1,max:3,step:0.1,value:1,unit:'%'},result:function(v){return `Nồng độ NaCl ${f(v,1)}%: ăn mòn <b>${v<0.5?'chậm':v<2?'rõ rệt':'rất nhanh'}</b> do độ dẫn điện của môi trường tăng.`;}},
         {id:'hoa12-nhiet-phan-caco3',name:'Nhiệt phân calcium carbonate',subject:'Hóa học',grade:'12',kind:'flame',apparatus:'Ống nghiệm chịu nhiệt, CaCO₃, đèn cồn, nước vôi trong.',principle:'CaCO₃ →(t° cao) CaO + CO₂↑.',steps:'Đun mạnh CaCO₃ → dẫn khí vào nước vôi trong',observation:'Nước vôi đục do CO₂; chất rắn còn lại là CaO.',safety:'CaO + nước tỏa nhiệt, gây bỏng; ống nghiệm rất nóng.',param:{label:'Khối lượng CaCO₃',min:1,max:10,step:1,value:5,unit:'g'},result:function(v){return `Nung ${f(v,1)} g CaCO₃ thu được <b>${f(v*56/100)} g CaO</b> và ${f(v/100*24.79)} L CO₂ ở đkc.`;}},
         {id:'li10-roi-tu-do',name:'Đo gia tốc rơi tự do',subject:'Vật lí',grade:'10',kind:'drop',apparatus:'Giá đỡ, vật rơi, cổng quang điện, đồng hồ đo thời gian.',principle:'Vật rơi tự do: h = ½gt² nên g = 2h/t² ≈ 9,8 m/s².',steps:'Thả vật từ độ cao h → đo thời gian rơi → tính g → lặp lại nhiều lần lấy trung bình',observation:'Thời gian rơi tăng theo căn bậc hai của độ cao.',safety:'Đệm xốp dưới điểm rơi, tránh vật rơi vào chân.',param:{label:'Độ cao thả vật',min:0.2,max:2,step:0.1,value:1,unit:'m'},result:function(v){return `Thời gian rơi lí thuyết: <b>${f(Math.sqrt(2*v/9.8),3)} s</b>; vận tốc chạm đất ${f(Math.sqrt(2*9.8*v),1)} m/s.`;}},
         {id:'li10-thang-deu',name:'Chuyển động thẳng đều trên máng nghiêng nhẹ',subject:'Vật lí',grade:'10',kind:'wave',apparatus:'Máng khí / xe lăn, thước, đồng hồ bấm giờ.',principle:'Chuyển động thẳng đều: v = s/t không đổi theo thời gian.',steps:'Đẩy xe nhẹ → đo quãng đường trong các khoảng thời gian bằng nhau',observation:'Quãng đường đi được trong mỗi giây gần bằng nhau.',safety:'Giữ máng sạch để giảm ma sát.',param:{label:'Quãng đường xe đi',min:0.5,max:5,step:0.5,value:2,unit:'m'},result:function(v){return `Nếu xe đi ${f(v,1)} m trong 4 s thì vận tốc <b>${f(v/4)} m/s</b>.`;}},
@@ -57,7 +57,7 @@
         {id:'li11-song-am',name:'Đo tốc độ truyền âm bằng ống cộng hưởng',subject:'Vật lí',grade:'11',kind:'wave',apparatus:'Ống cộng hưởng, âm thoa, thước, bình nước.',principle:'Cộng hưởng khi cột khí dài λ/4, 3λ/4...; v = λf ≈ 343 m/s ở 20 °C.',steps:'Gõ âm thoa đặt miệng ống → hạ mực nước đến khi nghe to nhất → đo chiều dài cột khí',observation:'Âm thanh to rõ tại các vị trí cộng hưởng.',safety:'Gõ âm thoa nhẹ, tránh làm vỡ ống thủy tinh.',param:{label:'Tần số âm thoa',min:256,max:1024,step:64,value:440,unit:'Hz'},result:function(v){return `Bước sóng λ = 343/${v} = <b>${f(343/v,3)} m</b>; cột khí cộng hưởng đầu tiên dài ${f(343/v/4*100,1)} cm.`;}},
         {id:'li11-tu-dien',name:'Tụ điện và điện dung',subject:'Vật lí',grade:'11',kind:'circuit',apparatus:'Tụ điện, nguồn, vôn kế, điện kế / cảm biến điện tích.',principle:'Điện dung C = Q/U; năng lượng W = ½CU².',steps:'Nạp điện cho tụ ở các hiệu điện thế khác nhau → đo điện tích → vẽ đồ thị Q–U',observation:'Điện tích tỉ lệ thuận với hiệu điện thế.',safety:'Xả điện tụ trước khi tháo mạch.',param:{label:'Hiệu điện thế nạp (C = 100 µF)',min:1,max:12,step:1,value:6,unit:'V'},result:function(v){return `Điện tích Q = CU = <b>${f(100*v,0)} µC</b>; năng lượng W = ${f(0.5*100e-6*v*v*1000,2)} mJ.`;}},
         {id:'li11-ohm',name:'Định luật Ohm',subject:'Vật lí',grade:'11',kind:'circuit',apparatus:'Nguồn, điện trở, ampe kế, vôn kế, biến trở.',principle:'I = U/R; đồ thị I–U là đường thẳng qua gốc tọa độ.',steps:'Thay đổi U bằng biến trở → ghi cặp giá trị U, I → vẽ đồ thị',observation:'Cường độ dòng điện tỉ lệ thuận với hiệu điện thế.',safety:'Không vượt quá giới hạn đo của ampe kế.',param:{label:'Hiệu điện thế (R = 10 Ω)',min:1,max:12,step:1,value:6,unit:'V'},result:function(v){return `Cường độ dòng điện I = ${v}/10 = <b>${f(v/10)} A</b>.`;}},
-        {id:'li11-mac-noi-tiep',name:'Điện trở mắc nối tiếp và song song',subject:'Vật lí',grade:'11',kind:'circuit',apparatus:'Hai điện trở 10 Ω và 20 Ω, nguồn, ampe kế, vôn kế.',principle:'Nối tiếp: R = R₁+R₂; song song: 1/R = 1/R₁+1/R₂.',steps:'Mắc nối tiếp đo R tương đương → mắc song song đo lại → so sánh lí thuyết',observation:'Nối tiếp điện trở lớn hơn từng cái; song song nhỏ hơn điện trở nhỏ nhất.',safety:'Kiểm tra mạch trước khi đóng điện.',param:{label:'Hiệu điện thế nguồn',min:2,max:12,step:1,value:6,unit:'V'},result:function(v){return `Nối tiếp: I = <b>${f(v/30,3)} A</b>; song song: I = <b>${f(v/(20/3),3)} A</b> (R₁=10 Ω, R₂=20 Ω).`;}},
+        {id:'li11-mac-noi-tiep',name:'Điện trở mắc nối tiếp và song song',subject:'Vật lí',grade:'11',kind:'circuit',variants:[{id:'nt',label:'Mắc nối tiếp'},{id:'ss',label:'Mắc song song'}],apparatus:'Hai điện trở 10 Ω và 20 Ω, nguồn, ampe kế, vôn kế.',principle:'Nối tiếp: R = R₁+R₂; song song: 1/R = 1/R₁+1/R₂.',steps:'Mắc nối tiếp đo R tương đương → mắc song song đo lại → so sánh lí thuyết',observation:'Nối tiếp điện trở lớn hơn từng cái; song song nhỏ hơn điện trở nhỏ nhất.',safety:'Kiểm tra mạch trước khi đóng điện.',param:{label:'Hiệu điện thế nguồn',min:2,max:12,step:1,value:6,unit:'V'},result:function(v){return `Nối tiếp: I = <b>${f(v/30,3)} A</b>; song song: I = <b>${f(v/(20/3),3)} A</b> (R₁=10 Ω, R₂=20 Ω).`;}},
         {id:'li11-cong-suat-dien',name:'Công suất và điện năng tiêu thụ',subject:'Vật lí',grade:'11',kind:'circuit',apparatus:'Bóng đèn, nguồn, ampe kế, vôn kế, đồng hồ.',principle:'P = UI; điện năng A = Pt (1 kWh = 3,6·10⁶ J).',steps:'Mắc đèn với ampe kế nối tiếp, vôn kế song song → đọc U, I → tính P',observation:'Đèn sáng mạnh hơn khi công suất lớn hơn.',safety:'Không chạm vào bóng đèn nóng.',param:{label:'Thời gian thắp đèn (P = 60 W)',min:0.5,max:10,step:0.5,value:2,unit:'giờ'},result:function(v){return `Điện năng tiêu thụ: <b>${f(60*v/1000,3)} kWh</b>.`;}},
         {id:'li11-tu-truong-day',name:'Từ trường của dòng điện thẳng (thí nghiệm Oersted)',subject:'Vật lí',grade:'11',kind:'magnet',apparatus:'Dây dẫn thẳng, kim nam châm, nguồn điện, biến trở.',principle:'Dòng điện sinh ra từ trường; đường sức là các đường tròn quanh dây, chiều theo quy tắc nắm tay phải.',steps:'Đặt kim nam châm dưới dây song song → đóng điện → quan sát kim lệch',observation:'Kim nam châm lệch khỏi hướng Bắc – Nam khi có dòng điện.',safety:'Dòng điện lớn làm dây nóng; đóng điện trong thời gian ngắn.',param:{label:'Cường độ dòng điện',min:1,max:10,step:1,value:5,unit:'A'},result:function(v){return `Cảm ứng từ cách dây 2 cm: B = 2·10⁻⁷·I/r = <b>${f(2e-7*v/0.02*1e6,0)} µT</b>.`;}},
         {id:'li11-luc-tu',name:'Lực từ tác dụng lên dây dẫn mang dòng điện',subject:'Vật lí',grade:'11',kind:'magnet',apparatus:'Nam châm chữ U, dây dẫn treo, nguồn điện.',principle:'F = BIl·sinα; chiều lực theo quy tắc bàn tay trái.',steps:'Đặt dây giữa hai cực nam châm → cho dòng điện chạy → quan sát dây bị đẩy',observation:'Dây lệch về một phía; đảo chiều dòng điện thì lệch ngược lại.',safety:'Cố định nam châm chắc chắn.',param:{label:'Cường độ dòng điện (B = 0,1 T, l = 0,1 m)',min:1,max:10,step:1,value:4,unit:'A'},result:function(v){return `Lực từ F = BIl = <b>${f(0.1*v*0.1,3)} N</b> (dây vuông góc đường sức).`;}},
@@ -75,29 +75,39 @@
         {id:'li12-quang-dien',name:'Hiện tượng quang điện',subject:'Vật lí',grade:'12',kind:'circuit',apparatus:'Tế bào quang điện, đèn UV, nguồn, điện kế.',principle:'Electron bật ra khi hf ≥ A (công thoát); tăng cường độ sáng làm tăng dòng quang điện bão hòa.',steps:'Chiếu UV vào cathode → đo dòng quang điện → chắn sáng / đổi bước sóng',observation:'Có dòng điện khi chiếu sáng đủ ngắn bước sóng; tắt sáng dòng mất ngay.',safety:'UV gây hại mắt và da; che chắn nguồn UV.',param:{label:'Bước sóng ánh sáng (A = 2,3 eV)',min:300,max:700,step:10,value:400,unit:'nm'},result:function(v){return `Năng lượng photon E = 1240/${v} = <b>${f(1240/v)} eV</b> → ${1240/v>=2.3?'gây được quang điện':'không gây quang điện (E < A)'}.`;}},
         {id:'li12-phong-xa',name:'Định luật phóng xạ và chu kì bán rã (mô phỏng)',subject:'Vật lí',grade:'12',kind:'crystal',apparatus:'Mô phỏng máy tính / xúc xắc tượng trưng hạt nhân, đồng hồ.',principle:'Số hạt còn lại N = N₀·(1/2)^(t/T); sau mỗi chu kì bán rã còn một nửa.',steps:'Gieo xúc xắc tượng trưng phân rã qua nhiều lượt → đếm số hạt còn lại → vẽ đồ thị',observation:'Số hạt giảm theo hàm mũ, không bao giờ về đúng 0 trong mô hình lí tưởng.',safety:'Không dùng nguồn phóng xạ thật ở trường phổ thông; chỉ mô phỏng.',param:{label:'Số chu kì bán rã đã qua',min:0,max:6,step:1,value:2,unit:'chu kì'},result:function(v){return `Phần hạt nhân còn lại: <b>${f(100*Math.pow(0.5,v),2)}%</b> so với ban đầu.`;}},
         {id:'li12-quang-pho',name:'Quang phổ vạch của nguyên tố',subject:'Vật lí',grade:'12',kind:'lens',apparatus:'Đèn hơi sodium / hydrogen, máy quang phổ, lăng kính.',principle:'Mỗi nguyên tố phát quang phổ vạch đặc trưng riêng (Na: vạch vàng 589 nm).',steps:'Đốt muối kim loại / bật đèn hơi → quan sát vạch màu qua máy quang phổ',observation:'Các vạch màu rời rạc trên nền tối, vị trí đặc trưng cho nguyên tố.',safety:'Không nhìn lâu vào đèn sáng mạnh.',param:{label:'Bước sóng vạch sáng',min:400,max:700,step:10,value:589,unit:'nm'},result:function(v){return `Vạch ${v} nm thuộc vùng <b>${v<450?'tím–lam':v<520?'lam–lục':v<600?'vàng–cam':'đỏ'}</b> của quang phổ nhìn thấy.`;}},
-        {id:'hoa12-glucose-cuoh2',name:'Glucose + Cu(OH)₂: lạnh tạo phức, đun nóng tạo Cu₂O đỏ gạch',subject:'Hóa học',grade:'12',kind:'flame',apparatus:'Hai ống nghiệm, dung dịch glucose, dung dịch CuSO₄, dung dịch NaOH, đèn cồn, kẹp ống nghiệm.',principle:'Ở nhiệt độ thường glucose hòa tan Cu(OH)₂ tạo phức xanh lam trong suốt (nhiều nhóm –OH kề nhau); đun nóng, nhóm –CHO khử Cu(OH)₂ thành kết tủa Cu₂O đỏ gạch.',steps:'Tạo Cu(OH)₂ từ CuSO₄ + NaOH trong 2 ống → thêm glucose, lắc: cả hai xanh lam trong → đun nóng một ống → quan sát kết tủa đỏ gạch',observation:'Ống lạnh: dung dịch xanh lam trong suốt. Ống đun: xuất hiện kết tủa đỏ gạch Cu₂O lắng xuống đáy.',safety:'NaOH ăn mòn; đun ống nghiệm hướng miệng ra xa người, kẹp chắc tay.',param:{label:'Khối lượng glucose (ống đun nóng)',min:0.9,max:9,step:0.9,value:1.8,unit:'g'},result:function(v){return `${f(v,1)} g glucose khử tạo tối đa khoảng <b>${f(v/180*143)} g Cu₂O</b> đỏ gạch khi đun nóng với Cu(OH)₂ dư.`;}},
-        {id:'hoa12-saccharose-thuy-phan',name:'Thủy phân saccharose rồi tráng bạc',subject:'Hóa học',grade:'12',kind:'flame',apparatus:'Ống nghiệm, dung dịch saccharose, dung dịch H₂SO₄ loãng, dung dịch NaOH, thuốc thử Tollens, đèn cồn.',principle:'Saccharose không có nhóm –CHO nên không tráng bạc; thủy phân trong acid tạo glucose + fructose, trung hòa rồi cho tác dụng Tollens sẽ tráng bạc.',steps:'Đun saccharose với H₂SO₄ loãng vài phút → để nguội, trung hòa bằng NaOH → thêm thuốc thử Tollens → ngâm nước ấm',observation:'Trước thủy phân: không tráng bạc. Sau thủy phân: lớp bạc sáng bám thành ống nghiệm.',safety:'Acid/base ăn mòn; thuốc thử Tollens pha mới, hủy ngay sau dùng.',param:{label:'Khối lượng saccharose',min:1.71,max:17.1,step:1.71,value:3.42,unit:'g'},result:function(v){return `${f(v)} g saccharose thủy phân cho ${f(v/342*180)} g glucose, tạo tối đa <b>${f(v/342*2*108)} g Ag</b> khi tráng bạc.`;}},
+        {id:'hoa12-glucose-cuoh2',name:'Glucose + Cu(OH)₂',subject:'Hóa học',grade:'12',kind:'flame',variants:[{id:'thuong',label:'Nhiệt độ thường'},{id:'dun',label:'🔥 Đun nóng'}],apparatus:'Ống nghiệm, dung dịch glucose, dung dịch CuSO₄, dung dịch NaOH, đèn cồn, kẹp ống nghiệm.',principle:'Ở nhiệt độ thường glucose hòa tan Cu(OH)₂ tạo phức xanh lam trong suốt (nhiều nhóm –OH kề nhau); đun nóng, nhóm –CHO khử Cu(OH)₂ thành kết tủa Cu₂O đỏ gạch.',steps:'Tạo Cu(OH)₂ từ CuSO₄ + NaOH → thêm glucose, lắc: dung dịch xanh lam trong → bấm nút Đun nóng (đun ống trên đèn cồn) → quan sát kết tủa đỏ gạch',observation:'Nhiệt độ thường: dung dịch xanh lam trong suốt. Đun nóng: xuất hiện kết tủa đỏ gạch Cu₂O lắng xuống đáy.',safety:'NaOH ăn mòn; đun ống nghiệm hướng miệng ra xa người, kẹp chắc tay.',param:{label:'Khối lượng glucose',min:0.9,max:9,step:0.9,value:1.8,unit:'g'},result:function(v){return `${f(v,1)} g glucose khử tạo tối đa khoảng <b>${f(v/180*143)} g Cu₂O</b> đỏ gạch khi đun nóng với Cu(OH)₂ dư.`;}},
+        {id:'hoa12-saccharose-thuy-phan',name:'Thủy phân saccharose rồi tráng bạc',subject:'Hóa học',grade:'12',kind:'flame',variants:[{id:'chua',label:'Chưa thủy phân'},{id:'sau',label:'Đã thủy phân'}],apparatus:'Ống nghiệm, dung dịch saccharose, dung dịch H₂SO₄ loãng, dung dịch NaOH, thuốc thử Tollens, đèn cồn.',principle:'Saccharose không có nhóm –CHO nên không tráng bạc; thủy phân trong acid tạo glucose + fructose, trung hòa rồi cho tác dụng Tollens sẽ tráng bạc.',steps:'Đun saccharose với H₂SO₄ loãng vài phút → để nguội, trung hòa bằng NaOH → thêm thuốc thử Tollens → ngâm nước ấm',observation:'Trước thủy phân: không tráng bạc. Sau thủy phân: lớp bạc sáng bám thành ống nghiệm.',safety:'Acid/base ăn mòn; thuốc thử Tollens pha mới, hủy ngay sau dùng.',param:{label:'Khối lượng saccharose',min:1.71,max:17.1,step:1.71,value:3.42,unit:'g'},result:function(v){return `${f(v)} g saccharose thủy phân cho ${f(v/342*180)} g glucose, tạo tối đa <b>${f(v/342*2*108)} g Ag</b> khi tráng bạc.`;}},
         {id:'hoa12-aniline-br2',name:'Aniline tác dụng với nước bromine',subject:'Hóa học',grade:'12',kind:'beaker',apparatus:'Ống nghiệm, dung dịch aniline, nước bromine.',principle:'Nhóm –NH₂ hoạt hóa mạnh vòng benzene: aniline + 3Br₂ → 2,4,6-tribromoaniline↓ trắng + 3HBr.',steps:'Nhỏ nước bromine vào dung dịch aniline → lắc nhẹ → quan sát',observation:'Nước bromine mất màu, kết tủa trắng xuất hiện ngay.',safety:'Aniline và bromine đều độc; làm lượng nhỏ, tránh hít hơi.',param:{label:'Khối lượng aniline',min:0.465,max:4.65,step:0.465,value:0.93,unit:'g'},result:function(v){return `${f(v)} g aniline cần <b>${f(v/93*3*160)} g Br₂</b> và tạo ${f(v/93*330)} g kết tủa trắng.`;}},
-        {id:'hoa12-nhan-biet-fe',name:'Nhận biết Fe²⁺ và Fe³⁺ bằng NaOH / KSCN',subject:'Hóa học',grade:'12',kind:'color',apparatus:'Ống nghiệm, dung dịch FeSO₄, dung dịch FeCl₃, dung dịch NaOH, dung dịch KSCN.',principle:'Fe²⁺ + 2OH⁻ → Fe(OH)₂↓ trắng xanh, hóa nâu trong không khí; Fe³⁺ + 3OH⁻ → Fe(OH)₃↓ nâu đỏ; Fe³⁺ + SCN⁻ → phức đỏ máu.',steps:'Nhỏ NaOH vào hai ống Fe²⁺, Fe³⁺ → quan sát màu kết tủa → nhỏ KSCN vào ống Fe³⁺',observation:'Fe(OH)₂ trắng xanh chuyển nâu; Fe(OH)₃ nâu đỏ; KSCN cho màu đỏ máu với Fe³⁺.',safety:'Muối sắt làm ố da/quần áo; rửa tay sau thí nghiệm.',param:{label:'Thể tích FeCl₃ 0,1M',min:5,max:50,step:5,value:20,unit:'mL'},result:function(v){return `Kết tủa Fe(OH)₃ tạo thành: <b>${f(v/1000*0.1*107,3)} g</b>.`;}},
-        {id:'hoa12-aloh3-luong-tinh',name:'Tính lưỡng tính của Al(OH)₃ với acid và base',subject:'Hóa học',grade:'12',kind:'beaker',apparatus:'Ống nghiệm, dung dịch AlCl₃, dung dịch NaOH, dung dịch HCl.',principle:'Al(OH)₃ kết tủa keo trắng tan trong cả acid: Al(OH)₃ + 3HCl → AlCl₃ + 3H₂O và base mạnh: Al(OH)₃ + NaOH → Na[Al(OH)₄].',steps:'Tạo kết tủa Al(OH)₃ bằng NaOH vừa đủ → chia 2 ống → nhỏ HCl vào ống 1, NaOH dư vào ống 2',observation:'Kết tủa keo trắng tan trong cả hai ống, dung dịch trong trở lại.',safety:'HCl, NaOH ăn mòn; nhỏ từ từ từng giọt.',param:{label:'Khối lượng Al(OH)₃',min:0.78,max:7.8,step:0.78,value:1.56,unit:'g'},result:function(v){return `${f(v)} g Al(OH)₃ cần <b>${f(v/78*3*36.5)} g HCl</b> hoặc ${f(v/78*40)} g NaOH để tan hết.`;}},
+        {id:'hoa12-nhan-biet-fe',name:'Nhận biết Fe²⁺ và Fe³⁺ bằng NaOH / KSCN',subject:'Hóa học',grade:'12',kind:'color',variants:[{id:'fe2',label:'Ống Fe²⁺ + NaOH'},{id:'fe3',label:'Ống Fe³⁺ + NaOH'},{id:'kscn',label:'Fe³⁺ + KSCN'}],apparatus:'Ống nghiệm, dung dịch FeSO₄, dung dịch FeCl₃, dung dịch NaOH, dung dịch KSCN.',principle:'Fe²⁺ + 2OH⁻ → Fe(OH)₂↓ trắng xanh, hóa nâu trong không khí; Fe³⁺ + 3OH⁻ → Fe(OH)₃↓ nâu đỏ; Fe³⁺ + SCN⁻ → phức đỏ máu.',steps:'Chọn ống Fe²⁺ hoặc Fe³⁺, nhỏ NaOH → quan sát màu kết tủa → chọn Fe³⁺ + KSCN để thấy màu đỏ máu',observation:'Fe(OH)₂ trắng xanh chuyển nâu; Fe(OH)₃ nâu đỏ; KSCN cho màu đỏ máu với Fe³⁺.',safety:'Muối sắt làm ố da/quần áo; rửa tay sau thí nghiệm.',param:{label:'Thể tích FeCl₃ 0,1M',min:5,max:50,step:5,value:20,unit:'mL'},result:function(v){return `Kết tủa Fe(OH)₃ tạo thành: <b>${f(v/1000*0.1*107,3)} g</b>.`;}},
+        {id:'hoa12-aloh3-luong-tinh',name:'Tính lưỡng tính của Al(OH)₃ với acid và base',subject:'Hóa học',grade:'12',kind:'beaker',variants:[{id:'acid',label:'Thêm HCl'},{id:'base',label:'Thêm NaOH dư'}],apparatus:'Ống nghiệm, dung dịch AlCl₃, dung dịch NaOH, dung dịch HCl.',principle:'Al(OH)₃ kết tủa keo trắng tan trong cả acid: Al(OH)₃ + 3HCl → AlCl₃ + 3H₂O và base mạnh: Al(OH)₃ + NaOH → Na[Al(OH)₄].',steps:'Tạo kết tủa Al(OH)₃ bằng NaOH vừa đủ → bấm Thêm HCl hoặc Thêm NaOH dư → quan sát kết tủa tan',observation:'Kết tủa keo trắng tan trong cả hai ống, dung dịch trong trở lại.',safety:'HCl, NaOH ăn mòn; nhỏ từ từ từng giọt.',param:{label:'Khối lượng Al(OH)₃',min:0.78,max:7.8,step:0.78,value:1.56,unit:'g'},result:function(v){return `${f(v)} g Al(OH)₃ cần <b>${f(v/78*3*36.5)} g HCl</b> hoặc ${f(v/78*40)} g NaOH để tan hết.`;}},
         {id:'hoa11-nhan-biet-nh4',name:'Nhận biết ion NH₄⁺ bằng NaOH đun nóng',subject:'Hóa học',grade:'11',kind:'bubbles',apparatus:'Ống nghiệm, dung dịch NH₄Cl, dung dịch NaOH, giấy quỳ tím ẩm, đèn cồn.',principle:'NH₄⁺ + OH⁻ →(t°) NH₃↑ + H₂O; khí NH₃ làm quỳ tím ẩm hóa xanh.',steps:'Cho NH₄Cl + NaOH vào ống nghiệm → đun nhẹ → đưa giấy quỳ tím ẩm lên miệng ống',observation:'Khí mùi khai thoát ra, giấy quỳ tím ẩm chuyển xanh.',safety:'NH₃ kích ứng đường hô hấp; không ngửi trực tiếp miệng ống.',param:{label:'Khối lượng NH₄Cl',min:0.535,max:5.35,step:0.535,value:1.07,unit:'g'},result:function(v){return `${f(v)} g NH₄Cl tạo <b>${f(v/53.5*24.79)} L NH₃</b> ở điều kiện chuẩn.`;}},
         {id:'hoa11-nhan-biet-so4',name:'Nhận biết ion SO₄²⁻ bằng BaCl₂',subject:'Hóa học',grade:'11',kind:'beaker',apparatus:'Ống nghiệm, dung dịch Na₂SO₄, dung dịch BaCl₂, dung dịch HCl loãng.',principle:'Ba²⁺ + SO₄²⁻ → BaSO₄↓ trắng, không tan trong acid loãng (phân biệt với BaCO₃, BaSO₃).',steps:'Nhỏ BaCl₂ vào dung dịch chứa SO₄²⁻ → quan sát kết tủa → nhỏ HCl loãng kiểm tra độ tan',observation:'Kết tủa trắng BaSO₄ xuất hiện và không tan trong HCl loãng.',safety:'Muối barium tan có độc; không nếm, rửa tay sau thí nghiệm.',param:{label:'Thể tích Na₂SO₄ 0,1M',min:10,max:100,step:10,value:50,unit:'mL'},result:function(v){return `Kết tủa BaSO₄ tạo thành: <b>${f(v/1000*0.1*233,3)} g</b>.`;}},
         {id:'hoa12-dien-phan-nacl',name:'Điện phân dung dịch NaCl có màng ngăn',subject:'Hóa học',grade:'12',kind:'electrolysis',apparatus:'Bình điện phân có màng ngăn, điện cực graphite, dung dịch NaCl bão hòa, nguồn điện một chiều, giấy quỳ tím.',principle:'Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻; anode: 2Cl⁻ → Cl₂ + 2e⁻. Màng ngăn không cho Cl₂ gặp NaOH tạo thành.',steps:'Lắp bình điện phân có màng ngăn → đóng điện → thử khí hai cực và quỳ tím phía cathode',observation:'Bọt H₂ ở cathode, khí Cl₂ vàng lục ở anode, dung dịch phía cathode làm quỳ hóa xanh (NaOH).',safety:'Cl₂ rất độc; chỉ mô phỏng/làm trong tủ hút, lượng nhỏ.',param:{label:'Cường độ dòng điện (30 phút)',min:0.5,max:5,step:0.5,value:2,unit:'A'},result:function(v){return `Sau 30 phút thu được <b>${f(v*1800/(2*96500)*40)} g NaOH</b> và ${f(v*1800/(2*96500)*24.79)} L Cl₂ ở đkc.`;}},
         {id:'hoa12-cao-nuoc',name:'Calcium oxide tác dụng với nước (tôi vôi)',subject:'Hóa học',grade:'12',kind:'flame',apparatus:'Cốc thủy tinh, vôi sống CaO, nước cất, nhiệt kế, phenolphtalein.',principle:'CaO + H₂O → Ca(OH)₂, phản ứng tỏa nhiều nhiệt; dung dịch thu được có tính base mạnh.',steps:'Cho CaO vào cốc → rót nước từ từ → đo nhiệt độ → nhỏ phenolphtalein',observation:'Hỗn hợp sôi sủi, bốc hơi, nhiệt độ tăng mạnh; phenolphtalein hóa hồng.',safety:'CaO và Ca(OH)₂ gây bỏng da/mắt; đeo kính, không chạm tay ướt vào vôi sống.',param:{label:'Khối lượng CaO',min:5.6,max:56,step:5.6,value:11.2,unit:'g'},result:function(v){return `${f(v,1)} g CaO cần ${f(v/56*18)} g nước và tạo <b>${f(v/56*74)} g Ca(OH)₂</b>.`;}},
         {id:'hoa10-dieu-che-hcl',name:'Điều chế và thử tính chất khí HCl',subject:'Hóa học',grade:'10',kind:'bubbles',apparatus:'Ống nghiệm chịu nhiệt, NaCl rắn, dung dịch H₂SO₄ đặc, đèn cồn, giấy quỳ tím ẩm, bình thu khí.',principle:'NaCl + H₂SO₄(đặc) →(t°) NaHSO₄ + HCl↑; khí HCl tan nhiều trong nước tạo dung dịch acid mạnh.',steps:'Đun nhẹ NaCl với H₂SO₄ đặc → dẫn khí HCl vào bình thu → đưa quỳ tím ẩm vào miệng bình',observation:'Khí không màu bốc khói trong không khí ẩm, làm quỳ tím ẩm hóa đỏ.',safety:'HCl và H₂SO₄ đặc ăn mòn mạnh, khí độc; bắt buộc tủ hút.',param:{label:'Khối lượng NaCl',min:0.585,max:5.85,step:0.585,value:1.17,unit:'g'},result:function(v){return `${f(v)} g NaCl tạo <b>${f(v/58.5*24.79)} L HCl</b> ở điều kiện chuẩn.`;}},
         {id:'hoa12-nhiet-nhom',name:'Phản ứng nhiệt nhôm (Al khử Fe₂O₃)',subject:'Hóa học',grade:'12',kind:'flame',apparatus:'Chén sứ chịu nhiệt, bột Al, bột Fe₂O₃, dây magnesium mồi lửa, cát khô.',principle:'2Al + Fe₂O₃ →(t° cao) Al₂O₃ + 2Fe; phản ứng tỏa nhiệt rất mạnh, sắt nóng chảy.',steps:'Trộn bột Al + Fe₂O₃ trong chén trên cát → mồi lửa bằng dây Mg → quan sát từ xa',observation:'Phản ứng cháy sáng chói, tia lửa bắn, sắt nóng chảy đóng thành cục kim loại.',safety:'Rất nguy hiểm: chỉ xem mô phỏng/video, tuyệt đối không tự làm tại nhà.',param:{label:'Khối lượng Fe₂O₃',min:16,max:160,step:16,value:32,unit:'g'},result:function(v){return `${f(v,1)} g Fe₂O₃ cần ${f(v/160*54)} g Al và tạo <b>${f(v/160*112)} g Fe</b> nóng chảy.`;}},
-        {id:'hoa12-bao-ve-zn',name:'Bảo vệ sắt khỏi ăn mòn bằng kẽm (anode hi sinh)',subject:'Hóa học',grade:'12',kind:'beaker',apparatus:'Hai đĩa petri chứa agar + NaCl + chất chỉ thị, đinh sắt, lá kẽm quấn đinh, K₃[Fe(CN)₆], phenolphtalein.',principle:'Zn hoạt động mạnh hơn Fe nên bị oxi hóa thay sắt (anode hi sinh); sắt được bảo vệ không tạo Fe²⁺.',steps:'Đặt đinh sắt trần và đinh quấn Zn vào hai đĩa agar chỉ thị → quan sát màu sau vài phút',observation:'Đinh trần xuất hiện vùng xanh (Fe²⁺); đinh quấn Zn không có vùng xanh, Zn bị ăn mòn thay.',safety:'Rửa tay sau khi tiếp xúc muối sắt/kẽm.',param:{label:'Thời gian quan sát',min:1,max:30,step:1,value:10,unit:'phút'},result:function(v){return `Sau ${v} phút, đinh trần <b>${v<5?'bắt đầu xuất hiện vùng xanh Fe²⁺':'vùng xanh lan rộng, sắt đang bị ăn mòn'}</b>; đinh quấn Zn vẫn được bảo vệ.`;}},
-        {id:'hoa12-amino-acid-chi-thi',name:'Tính acid – base của amino acid với chỉ thị',subject:'Hóa học',grade:'12',kind:'color',apparatus:'Ống nghiệm, dung dịch glycine, dung dịch lysine, dung dịch glutamic acid, giấy quỳ tím.',principle:'Amino acid lưỡng tính; lysine (dư –NH₂) làm quỳ hóa xanh, glutamic acid (dư –COOH) làm quỳ hóa đỏ, glycine gần trung tính.',steps:'Nhúng quỳ tím vào ba dung dịch amino acid → so màu',observation:'Lysine: quỳ xanh; glutamic acid: quỳ đỏ; glycine: quỳ gần như không đổi màu.',safety:'Chỉ dùng dung dịch loãng; rửa tay sau thí nghiệm.',param:{label:'pH dung dịch amino acid',min:1,max:13,step:1,value:7,unit:''},result:function(v){return `pH = ${v}: dung dịch <b>${v<7?'có tính acid, quỳ hóa đỏ':v>7?'có tính base, quỳ hóa xanh':'gần trung tính, quỳ không đổi màu'}</b>.`;}},
+        {id:'hoa12-bao-ve-zn',name:'Bảo vệ sắt khỏi ăn mòn bằng kẽm (anode hi sinh)',subject:'Hóa học',grade:'12',kind:'beaker',variants:[{id:'tran',label:'Đinh sắt trần'},{id:'zn',label:'Đinh quấn Zn'}],apparatus:'Đĩa petri chứa agar + NaCl + chất chỉ thị, đinh sắt, lá kẽm quấn đinh, K₃[Fe(CN)₆], phenolphtalein.',principle:'Zn hoạt động mạnh hơn Fe nên bị oxi hóa thay sắt (anode hi sinh); sắt được bảo vệ không tạo Fe²⁺.',steps:'Đặt đinh sắt vào đĩa agar chỉ thị → quan sát đinh trần, rồi bấm Đinh quấn Zn để so sánh',observation:'Đinh trần xuất hiện vùng xanh (Fe²⁺); đinh quấn Zn không có vùng xanh, Zn bị ăn mòn thay.',safety:'Rửa tay sau khi tiếp xúc muối sắt/kẽm.',param:{label:'Thời gian quan sát',min:1,max:30,step:1,value:10,unit:'phút'},result:function(v){return `Sau ${v} phút, đinh trần <b>${v<5?'bắt đầu xuất hiện vùng xanh Fe²⁺':'vùng xanh lan rộng, sắt đang bị ăn mòn'}</b>; đinh quấn Zn vẫn được bảo vệ.`;}},
+        {id:'hoa12-amino-acid-chi-thi',name:'Tính acid – base của amino acid với chỉ thị',subject:'Hóa học',grade:'12',kind:'color',variants:[{id:'glu',label:'Glutamic acid'},{id:'gly',label:'Glycine'},{id:'lys',label:'Lysine'}],apparatus:'Ống nghiệm, dung dịch glycine, dung dịch lysine, dung dịch glutamic acid, giấy quỳ tím.',principle:'Amino acid lưỡng tính; lysine (dư –NH₂) làm quỳ hóa xanh, glutamic acid (dư –COOH) làm quỳ hóa đỏ, glycine gần trung tính.',steps:'Nhúng quỳ tím vào ba dung dịch amino acid → so màu',observation:'Lysine: quỳ xanh; glutamic acid: quỳ đỏ; glycine: quỳ gần như không đổi màu.',safety:'Chỉ dùng dung dịch loãng; rửa tay sau thí nghiệm.',param:{label:'pH dung dịch amino acid',min:1,max:13,step:1,value:7,unit:''},result:function(v){return `pH = ${v}: dung dịch <b>${v<7?'có tính acid, quỳ hóa đỏ':v>7?'có tính base, quỳ hóa xanh':'gần trung tính, quỳ không đổi màu'}</b>.`;}},
 
         {id:'li11-suat-dien-dong',name:'Đo suất điện động và điện trở trong của nguồn',subject:'Vật lí',grade:'11',kind:'circuit',apparatus:'Pin, biến trở, ampe kế, vôn kế, khóa K, dây nối.',principle:'Hiệu điện thế mạch ngoài U = E − Ir; vẽ đồ thị U–I, giao điểm trục U là E, độ dốc là −r.',steps:'Thay đổi biến trở → ghi các cặp U, I → vẽ đồ thị U theo I → suy ra E và r',observation:'U giảm tuyến tính khi I tăng do sụt áp trên điện trở trong.',safety:'Không đoản mạch pin; chọn thang đo phù hợp.',param:{label:'Cường độ dòng điện (E = 6 V, r = 1 Ω)',min:0,max:3,step:0.1,value:1,unit:'A'},result:function(v){return `Hiệu điện thế mạch ngoài U = 6 − ${f(v,1)}·1 = <b>${f(6-v,1)} V</b>.`;} },
         {id:'li11-dien-tro-suat',name:'Đo điện trở suất của dây dẫn kim loại',subject:'Vật lí',grade:'11',kind:'circuit',apparatus:'Dây hợp kim dài, thước đo chiều dài, panme đo đường kính, ampe kế, vôn kế, nguồn điện.',principle:'R = ρl/S nên ρ = RS/l, với S = πd²/4.',steps:'Đo l và d của dây → đo U, I tính R → tính điện trở suất ρ',observation:'Điện trở tăng tỉ lệ với chiều dài dây, giảm khi tiết diện lớn.',safety:'Dòng điện nhỏ để dây không nóng làm thay đổi điện trở.',param:{label:'Chiều dài dây (R = 10 Ω, d = 0,5 mm)',min:0.5,max:5,step:0.1,value:2,unit:'m'},result:function(v){return `Điện trở suất ρ = RS/l ≈ <b>${f(10*Math.PI*Math.pow(0.25e-3,2)/v*1e6,2)}·10⁻⁶ Ω·m</b>.`;} },
         {id:'li11-luc-lorentz',name:'Lực Lorentz: electron chuyển động tròn trong từ trường',subject:'Vật lí',grade:'11',kind:'magnet',apparatus:'Ống tia điện tử / mô phỏng, nam châm điện, nguồn cao áp.',principle:'Lực Lorentz f = |q|vBsinα luôn vuông góc vận tốc, làm hạt chuyển động tròn bán kính R = mv/(|q|B).',steps:'Cho electron bay vuông góc đường sức từ → quan sát quỹ đạo cong tròn → tăng B',observation:'Quỹ đạo là đường tròn; B càng mạnh bán kính càng nhỏ.',safety:'Nguồn cao áp nguy hiểm; ở trường phổ thông chủ yếu mô phỏng.',param:{label:'Cảm ứng từ B (v = 2·10⁶ m/s)',min:0.1,max:2,step:0.1,value:0.5,unit:'mT'},result:function(v){return `Bán kính quỹ đạo electron R = mv/(eB) ≈ <b>${f(9.11e-31*2e6/(1.6e-19*v*1e-3)*100,1)} cm</b>.`;} },
-        {id:'li11-tu-cam',name:'Hiện tượng tự cảm khi đóng/ngắt mạch cuộn dây',subject:'Vật lí',grade:'11',kind:'circuit',apparatus:'Cuộn dây nhiều vòng, bóng đèn, pin, khóa K, điện trở.',principle:'Suất điện động tự cảm e = −LΔI/Δt chống lại sự thay đổi dòng điện qua cuộn dây.',steps:'Đóng khóa: quan sát đèn sáng chậm → ngắt khóa: quan sát đèn lóe sáng rồi tắt',observation:'Đèn nhánh cuộn dây sáng/tắt chậm hơn đèn nhánh điện trở; khi ngắt có thể lóe sáng.',safety:'Không ngắt mạch cuộn dây lớn đột ngột gần mặt; tia lửa điện ở khóa.',param:{label:'Độ tự cảm L (ΔI = 1 A trong 0,1 s)',min:0.1,max:2,step:0.1,value:0.5,unit:'H'},result:function(v){return `Suất điện động tự cảm |e| = L·ΔI/Δt = <b>${f(v*1/0.1,1)} V</b>.`;} },
+        {id:'li11-tu-cam',name:'Hiện tượng tự cảm khi đóng/ngắt mạch cuộn dây',subject:'Vật lí',grade:'11',kind:'circuit',variants:[{id:'dong',label:'Đóng mạch'},{id:'ngat',label:'Ngắt mạch'}],apparatus:'Cuộn dây nhiều vòng, bóng đèn, pin, khóa K, điện trở.',principle:'Suất điện động tự cảm e = −LΔI/Δt chống lại sự thay đổi dòng điện qua cuộn dây.',steps:'Đóng khóa: quan sát đèn sáng chậm → ngắt khóa: quan sát đèn lóe sáng rồi tắt',observation:'Đèn nhánh cuộn dây sáng/tắt chậm hơn đèn nhánh điện trở; khi ngắt có thể lóe sáng.',safety:'Không ngắt mạch cuộn dây lớn đột ngột gần mặt; tia lửa điện ở khóa.',param:{label:'Độ tự cảm L (ΔI = 1 A trong 0,1 s)',min:0.1,max:2,step:0.1,value:0.5,unit:'H'},result:function(v){return `Suất điện động tự cảm |e| = L·ΔI/Δt = <b>${f(v*1/0.1,1)} V</b>.`;} },
         {id:'li11-chiet-suat',name:'Đo chiết suất của nước bằng tia laser',subject:'Vật lí',grade:'11',kind:'lens',apparatus:'Bể nước trong suốt, nguồn laser, thước đo góc, màn hứng.',principle:'Định luật khúc xạ: sin i = n sin r (ánh sáng từ không khí vào nước).',steps:'Chiếu laser xiên vào mặt nước → đo góc tới i và góc khúc xạ r → tính n = sin i/sin r',observation:'Tia sáng gãy khúc về phía pháp tuyến khi vào nước.',safety:'Tuyệt đối không nhìn trực tiếp tia laser.',param:{label:'Góc tới i (n nước = 1,33)',min:10,max:80,step:5,value:45,unit:'°'},result:function(v){return `Góc khúc xạ r = arcsin(sin${v}°/1,33) = <b>${f(Math.asin(Math.sin(v*Math.PI/180)/1.33)*180/Math.PI,1)}°</b>.`;} },
         {id:'li11-cong-huong-co',name:'Dao động cưỡng bức và cộng hưởng cơ',subject:'Vật lí',grade:'11',kind:'spring',apparatus:'Con lắc lò xo, động cơ rung có tần số điều chỉnh, thước đo biên độ.',principle:'Biên độ dao động cưỡng bức cực đại khi tần số ngoại lực bằng tần số riêng (cộng hưởng).',steps:'Tăng dần tần số rung → ghi biên độ → tìm tần số cho biên độ lớn nhất',observation:'Biên độ tăng vọt khi tần số rung trùng tần số riêng của hệ.',safety:'Cố định giá đỡ chắc, tránh biên độ quá lớn làm rơi quả nặng.',param:{label:'Tần số ngoại lực (f riêng = 2 Hz)',min:0.5,max:4,step:0.1,value:2,unit:'Hz'},result:function(v){return `f = ${f(v,1)} Hz: biên độ <b>${Math.abs(v-2)<0.15?'cực đại — cộng hưởng!':Math.abs(v-2)<0.7?'khá lớn, gần cộng hưởng':'nhỏ, xa cộng hưởng'}</b>.`;} },
         {id:'li10-ap-suat-chat-long',name:'Áp suất chất lỏng theo độ sâu',subject:'Vật lí',grade:'10',kind:'beaker',apparatus:'Bình nước cao, ống chữ U chứa nước màu, đầu dò màng cao su, thước đo độ sâu.',principle:'Áp suất chất lỏng p = p₀ + ρgh: càng sâu áp suất càng lớn.',steps:'Đưa đầu dò xuống các độ sâu khác nhau → đọc chênh lệch mực nước trong ống chữ U',observation:'Càng xuống sâu, chênh lệch mực nước càng lớn.',safety:'Giữ đầu dò thẳng đứng, tránh nước vào ống khí.',param:{label:'Độ sâu đầu dò',min:0.1,max:1,step:0.05,value:0.4,unit:'m'},result:function(v){return `Áp suất dư do cột nước: ρgh = <b>${f(1000*9.8*v,0)} Pa</b> (chưa kể áp suất khí quyển).`;} },
         {id:'li10-archimedes',name:'Lực đẩy Archimedes',subject:'Vật lí',grade:'10',kind:'spring',apparatus:'Lực kế, quả nặng kim loại, cốc nước, cốc hứng nước tràn.',principle:'Lực đẩy F = ρgV phần chất lỏng bị chiếm chỗ; số chỉ lực kế giảm khi vật nhúng trong nước.',steps:'Treo vật vào lực kế đọc P → nhúng ngập trong nước đọc P′ → so sánh thể tích nước tràn',observation:'Số chỉ lực kế giảm đúng bằng trọng lượng nước tràn ra.',safety:'Nhúng từ từ, tránh bắn nước vào lực kế.',param:{label:'Thể tích phần vật chìm',min:10,max:200,step:10,value:80,unit:'cm³'},result:function(v){return `Lực đẩy Archimedes F = ρgV = <b>${f(1000*9.8*v*1e-6)} N</b>.`;} },
-        {id:'li12-can-bang-nhiet',name:'Cân bằng nhiệt khi trộn nước nóng – lạnh',subject:'Vật lí',grade:'12',kind:'flame',apparatus:'Nhiệt lượng kế, hai cốc nước nóng/lạnh, nhiệt kế, cân.',principle:'Nhiệt lượng tỏa ra bằng nhiệt lượng thu vào: m₁c(t₁−t) = m₂c(t−t₂).',steps:'Đo khối lượng và nhiệt độ hai phần nước → trộn trong nhiệt lượng kế → đo nhiệt độ cân bằng',observation:'Nhiệt độ cân bằng nằm giữa hai nhiệt độ ban đầu, gần phía phần nước nhiều hơn.',safety:'Cẩn thận nước nóng gây bỏng; khuấy nhẹ đều.',param:{label:'Khối lượng nước nóng 80 °C (200 g nước 20 °C)',min:50,max:500,step:50,value:200,unit:'g'},result:function(v){return `Nhiệt độ cân bằng t = (${v}·80 + 200·20)/(${v}+200) = <b>${f((v*80+200*20)/(v+200),1)} °C</b>.`;} }
+        {id:'li12-can-bang-nhiet',name:'Cân bằng nhiệt khi trộn nước nóng – lạnh',subject:'Vật lí',grade:'12',kind:'flame',apparatus:'Nhiệt lượng kế, hai cốc nước nóng/lạnh, nhiệt kế, cân.',principle:'Nhiệt lượng tỏa ra bằng nhiệt lượng thu vào: m₁c(t₁−t) = m₂c(t−t₂).',steps:'Đo khối lượng và nhiệt độ hai phần nước → trộn trong nhiệt lượng kế → đo nhiệt độ cân bằng',observation:'Nhiệt độ cân bằng nằm giữa hai nhiệt độ ban đầu, gần phía phần nước nhiều hơn.',safety:'Cẩn thận nước nóng gây bỏng; khuấy nhẹ đều.',param:{label:'Khối lượng nước nóng 80 °C (200 g nước 20 °C)',min:50,max:500,step:50,value:200,unit:'g'},result:function(v){return `Nhiệt độ cân bằng t = (${v}·80 + 200·20)/(${v}+200) = <b>${f((v*80+200*20)/(v+200),1)} °C</b>.`;} },
+        {id:'li10-nem-xien',name:'Chuyển động ném xiên (góc ném và tầm xa)',subject:'Vật lí',grade:'10',kind:'drop',apparatus:'Súng lò xo bắn bi có thước đo góc, viên bi thép, giấy than, thước dây, giá đỡ.',principle:'Ném xiên với v₀, góc α (bắn và rơi cùng mức): tầm xa L = v₀²sin2α/g, độ cao cực đại H = (v₀sinα)²/(2g); L lớn nhất khi α = 45°.',steps:'Đặt súng ở góc α → bắn bi → đánh dấu điểm rơi trên giấy than → đo tầm xa L → đổi góc và lặp lại',observation:'Bi vẽ quỹ đạo parabol; tăng α từ 15° tới 45° tầm xa tăng, quá 45° tầm xa giảm dần dù bi bay cao hơn.',safety:'Chắn khu vực bi rơi, không hướng súng về phía người.',param:{label:'Góc ném α (v₀ = 10 m/s, g = 10 m/s²)',min:15,max:75,step:5,value:45,unit:'°'},result:function(v){var a=v*Math.PI/180;return `α = ${v}°: tầm xa <b>L = ${f(10*Math.sin(2*a))} m</b>, độ cao cực đại H = ${f(5*Math.sin(a)*Math.sin(a))} m, thời gian bay t = ${f(2*Math.sin(a))} s.`;}},
+        {id:'hoa11-ethanol-na',name:'Ethanol tác dụng với sodium',subject:'Hóa học',grade:'11',kind:'bubbles',apparatus:'Ống nghiệm khô, ethanol tuyệt đối, mẩu Na nhỏ, kẹp gắp, que đóm.',principle:'2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂↑: nguyên tử H của nhóm –OH bị Na thế, chứng tỏ H trong –OH linh động (nhưng kém H của nước).',steps:'Rót ethanol tuyệt đối vào ống nghiệm khô → dùng kẹp thả mẩu Na nhỏ vào → quan sát bọt khí → đưa que đóm đang cháy tới miệng ống',observation:'Bọt khí H₂ thoát ra đều, mẩu Na tan dần (êm hơn Na + nước nhiều); khí cháy với tiếng nổ nhỏ.',safety:'Ethanol dễ cháy, Na phản ứng mạnh với nước: ống phải khô, lượng Na thật nhỏ, tránh xa ngọn lửa trừ lúc thử khí.',param:{label:'Khối lượng Na',min:0.23,max:2.3,step:0.23,value:0.46,unit:'g'},result:function(v){return `${f(v)} g Na (ethanol dư) tạo <b>${f(v/23/2*24.79)} L H₂</b> ở điều kiện chuẩn.`;}},
+        {id:'hoa11-glycerol-cuoh2',name:'Glycerol hòa tan Cu(OH)₂ tạo phức xanh lam',subject:'Hóa học',grade:'11',kind:'color',apparatus:'Ống nghiệm, glycerol, dung dịch CuSO₄, dung dịch NaOH, ống nhỏ giọt.',principle:'Glycerol là polyalcohol có các nhóm –OH kề nhau: hòa tan kết tủa Cu(OH)₂ tạo phức đồng glycerate xanh lam đậm, trong suốt — phản ứng nhận biết polyalcohol.',steps:'Tạo Cu(OH)₂ từ CuSO₄ + NaOH trong hai ống → một ống để đối chứng → nhỏ glycerol vào ống còn lại, lắc nhẹ',observation:'Ống đối chứng: kết tủa xanh nhạt lơ lửng. Ống thêm glycerol: kết tủa tan hết thành dung dịch xanh lam đậm trong suốt.',safety:'NaOH ăn mòn; đeo kính bảo hộ, rửa tay sau thí nghiệm.',param:{label:'Khối lượng Cu(OH)₂ cần hòa tan',min:0.49,max:4.9,step:0.49,value:0.98,unit:'g'},result:function(v){var g=v*184/98;return `${f(v)} g Cu(OH)₂ cần tối thiểu khoảng <b>${f(g)} g glycerol (≈ ${f(g/1.26)} mL)</b> theo tỉ lệ 1 Cu(OH)₂ : 2 glycerol.`;}},
+        {id:'hoa10-thang-hoa-iodine',name:'Thăng hoa của iodine',subject:'Hóa học',grade:'10',kind:'crystal',apparatus:'Cốc thủy tinh, tinh thể iodine, mặt kính đồng hồ chứa nước đá, đèn cồn, kẹp gắp.',principle:'Iodine thăng hoa: I₂ (rắn) → I₂ (hơi tím) khi đun nhẹ và ngưng tụ thẳng thành tinh thể rắn trên bề mặt lạnh, không qua trạng thái lỏng (ở áp suất thường).',steps:'Cho vài tinh thể iodine vào cốc → đậy mặt kính đồng hồ chứa nước đá lên miệng cốc → đun nhẹ bằng đèn cồn → quan sát hơi tím và tinh thể bám dưới mặt kính',observation:'Hơi màu tím bốc lên lấp đầy cốc; mặt dưới kính lạnh xuất hiện tinh thể iodine đen tím lấp lánh.',safety:'Hơi iodine độc, kích ứng mắt và đường hô hấp: đun nhẹ, làm trong tủ hút, không hít trực tiếp.',param:{label:'Khối lượng iodine',min:0.5,max:5,step:0.5,value:2,unit:'g'},result:function(v){return `${f(v,1)} g iodine = <b>${f(v/254,3)} mol I₂</b>; càng nhiều iodine, hơi tím càng đậm và lớp tinh thể ngưng tụ càng dày.`;}},
+        {id:'hoa11-benzene-br2',name:'Benzene không làm mất màu nước bromine (so với alkene)',subject:'Hóa học',grade:'11',kind:'color',apparatus:'Hai ống nghiệm, benzene, nước bromine, dung dịch hex-1-ene (đối chứng alkene), ống nhỏ giọt.',principle:'Vòng benzene bền nhờ hệ electron π liên hợp: không cộng Br₂ (khi không có xúc tác FeBr₃) nên màu cam còn nguyên; alkene có liên kết đôi C=C cộng Br₂ làm mất màu ngay.',steps:'Cho benzene vào ống 1, hex-1-ene vào ống 2 → nhỏ cùng lượng nước bromine vào hai ống → lắc nhẹ, so sánh màu',observation:'Ống benzene: màu cam của Br₂ vẫn còn (lớp benzene nhẹ nổi trên). Ống alkene: mất màu cam nhanh chóng.',safety:'Benzene độc, gây ung thư; bromine ăn mòn: giáo viên biểu diễn lượng nhỏ trong tủ hút, học sinh không tự làm.',param:{label:'Thể tích nước bromine 0,05 mol/L mỗi ống',min:1,max:10,step:1,value:4,unit:'mL'},result:function(v){return `${v} mL nước Br₂ 0,05M chứa ${f(0.05*v)} mmol Br₂: ống benzene <b>giữ nguyên màu cam</b>, ống alkene mất màu khi có ít nhất <b>${f(4.2*v)} mg hex-1-ene</b> cộng hết Br₂.`;}},
+        {id:'li10-newton-2',name:'Định luật II Newton (xe lăn và quả cân treo)',subject:'Vật lí',grade:'10',kind:'wave',apparatus:'Xe lăn, máng khí, ròng rọc, quả cân treo, cổng quang điện, cân.',principle:'Hệ xe (M) + quả cân treo (m): gia tốc a = mg/(M + m) (g = 10 m/s²); tăng lực kéo thì a tăng, tăng khối lượng hệ thì a giảm — kiểm chứng a = F/m.',steps:'Cân xe M → nối xe qua ròng rọc với quả cân m → thả hệ, cổng quang điện đo vận tốc tại hai vị trí → tính a và so với mg/(M + m)',observation:'Xe chuyển động nhanh dần đều; quả cân càng nặng xe tăng tốc càng rõ, quãng đường đi được trong các khoảng thời gian bằng nhau tăng dần.',safety:'Đỡ quả cân khi rơi hết hành trình, tránh kẹp tay vào ròng rọc.',param:{label:'Khối lượng quả cân treo (xe M = 1 kg)',min:50,max:500,step:50,value:200,unit:'g'},result:function(v){var F=v/1000*10;return `Lực kéo F = ${f(F,1)} N, gia tốc hệ <b>a = ${f(F/(1+v/1000))} m/s²</b> (M = 1 kg, g = 10 m/s²).`;}},
+        {id:'li10-bao-toan-co-nang',name:'Bảo toàn cơ năng của con lắc đơn',subject:'Vật lí',grade:'10',kind:'pendulum',apparatus:'Con lắc đơn (dây treo, quả nặng), giá đỡ, thước đo góc, cổng quang điện ở vị trí thấp nhất.',principle:'Bỏ qua ma sát: cơ năng bảo toàn mgh = ½mv²max, với h = L(1 − cosα) là độ cao thả so với vị trí thấp nhất; v_max = √(2gh) không phụ thuộc khối lượng quả nặng.',steps:'Đo chiều dài dây L → kéo quả nặng lệch góc α rồi thả không vận tốc đầu → cổng quang điện đo v tại vị trí thấp nhất → so với √(2gL(1 − cosα))',observation:'Quả nặng nhanh nhất ở vị trí thấp nhất, chậm dần khi lên cao; góc thả càng lớn tốc độ cực đại càng lớn.',safety:'Giữ khoảng trống cho quả nặng dao động, dây treo chắc chắn.',param:{label:'Góc thả α (L = 1 m, g = 10 m/s²)',min:10,max:60,step:5,value:30,unit:'°'},result:function(v){var h=1-Math.cos(v*Math.PI/180);return `α = ${v}°: độ cao thả h = ${f(h,3)} m, tốc độ cực đại <b>v_max = ${f(Math.sqrt(20*h))} m/s</b> ở vị trí thấp nhất.`;}},
+        {id:'li11-giao-thoa-song-nuoc',name:'Giao thoa sóng nước hai nguồn',subject:'Vật lí',grade:'11',kind:'wave',apparatus:'Khay nước trong suốt, hai nguồn rung S₁ S₂ gắn cần rung, máy phát tần số, đèn chiếu sáng, thước.',principle:'Hai nguồn kết hợp cùng tần số: điểm cực đại khi d₂ − d₁ = kλ, cực tiểu khi d₂ − d₁ = (k + ½)λ; bước sóng λ = v/f.',steps:'Đổ nước mỏng vào khay → cho hai đầu rung chạm mặt nước, bật máy phát tần số → chiếu đèn quan sát hệ gợn sóng → đo λ và đổi tần số',observation:'Mặt nước xuất hiện các đường gợn cực đại xen kẽ vùng yên (cực tiểu) dạng hyperbol; tần số càng cao các gợn càng sít nhau.',safety:'Giữ máy phát tần số khô, tránh nước bắn vào thiết bị điện.',param:{label:'Tần số rung f (v sóng nước ≈ 0,30 m/s)',min:5,max:25,step:1,value:10,unit:'Hz'},result:function(v){return `f = ${v} Hz: bước sóng <b>λ = v/f = ${f(30/v,1)} cm</b>; hai gợn cực đại liên tiếp cách nhau khoảng λ/2 = ${f(15/v,1)} cm dọc đường nối hai nguồn.`;}},
+        {id:'li11-may-phat-dien',name:'Máy phát điện xoay chiều đơn giản',subject:'Vật lí',grade:'11',kind:'magnet',apparatus:'Khung dây quay, nam châm chữ U, tay quay, vòng trượt và chổi quét, bóng đèn.',principle:'Khung dây N vòng quay đều trong từ trường B: suất điện động e = E₀sin(ωt) với E₀ = NBSω; quay càng nhanh điện áp càng lớn và đèn nhấp nháy càng nhanh.',steps:'Quay tay quay đều → quan sát bóng đèn sáng nhấp nháy → quay nhanh dần và so độ sáng/tần số nhấp nháy',observation:'Đèn sáng tối luân phiên theo chiều dòng điện đổi dấu mỗi nửa vòng quay; quay nhanh đèn sáng hơn, nhấp nháy nhanh hơn.',safety:'Quay đều tay, tránh kẹp tay vào tay quay và chổi quét.',param:{label:'Tần số quay khung dây (N = 100 vòng, B = 0,1 T, S = 0,01 m²)',min:1,max:10,step:1,value:5,unit:'vòng/s'},result:function(v){var E0=100*0.1*0.01*2*Math.PI*v;return `Quay ${v} vòng/s: E₀ = NBSω = <b>${f(E0)} V</b>, giá trị hiệu dụng E = ${f(E0/Math.SQRT2)} V, dòng điện đổi chiều ${2*v} lần mỗi giây.`;}},
+        {id:'li12-dang-tich',name:'Quá trình đẳng tích (p/T không đổi)',subject:'Vật lí',grade:'12',kind:'gas',apparatus:'Bình thủy tinh kín thể tích không đổi, áp kế, nhiệt kế, chậu nước nóng, đèn cồn.',principle:'Thể tích không đổi: p/T = hằng số (định luật Charles/Gay-Lussac dạng đẳng tích, T tính bằng Kelvin); đun nóng khí trong bình kín làm áp suất tăng tỉ lệ với nhiệt độ tuyệt đối.',steps:'Ghi áp suất và nhiệt độ ban đầu → đun chậu nước nóng dần → ghi p, T ở các nhiệt độ khác nhau → kiểm tra p/T không đổi',observation:'Kim áp kế tăng dần khi nước nóng lên dù thể tích bình không đổi; các phân tử khí chuyển động nhanh hơn, va chạm thành bình mạnh hơn.',safety:'Không đun quá nóng bình kín (áp suất tăng gây nổ vỡ); cẩn thận nước nóng gây bỏng.',param:{label:'Nhiệt độ khí (p₁ = 1 atm ở 300 K)',min:300,max:450,step:10,value:360,unit:'K'},result:function(v){var pp=v/300;return `T = ${v} K, V không đổi: <b>p = ${f(pp)} atm ≈ ${f(pp*101.3,1)} kPa</b> (p/T = 1/300 atm/K).`;}}
     ];
 
     function noAccent(s) {
@@ -193,12 +203,22 @@
        hiện tượng chạy trong bộ dụng cụ và đổi theo ratio thanh trượt. */
     var vlabHotspots = [];      /* điểm nóng của khung hình mới nhất */
     var vlabSelected = null;    /* {text} bộ phận đang được bấm chọn */
-    function draw(ctx, W, H, kind, t, ratio, itemId) {
+    function draw(ctx, W, H, kind, t, ratio, itemId, variant) {
         vlabHotspots = [];
         var placedLabels = [];
         var TABLE = H - 40;
         ratio = Math.max(0, Math.min(1, ratio));
         var R = ratio;
+        /* Biến thể hiện tượng (nút bấm): vAmt(id) = mức hiện diện 0..1 của biến thể,
+           nội suy mượt từ biến thể cũ sang mới trong ~0,65s khi học sinh bấm nút. */
+        var VAR = variant ? variant.id : null;
+        function vAmt(id) {
+            if (!variant) return 0;
+            var cur = variant.id === id ? 1 : 0;
+            var prev = variant.prevId === id ? 1 : 0;
+            var k = variant.k === undefined ? 1 : Math.max(0, Math.min(1, variant.k));
+            return prev + (cur - prev) * k;
+        }
         function rnd(n) { var v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }
         function lerp(a, b, k) { return a + (b - a) * k; }
         function mix(c1, c2, k) {
@@ -1020,10 +1040,10 @@
             label('Chậu nước', 540, TABLE - 96, 520, TABLE - 44);
         }
         function sceneTitration() {
-            caption('Chuẩn độ: nhỏ NaOH từ buret, lắc đều bình tam giác');
+            caption(vAmt('qua') > 0.5 ? 'Qua điểm cuối: phenolphtalein hồng nhạt bền' : 'Chưa tới điểm cuối: dung dịch chưa đổi màu');
             stand(150, 52);
             clampArm(150, 118, 262); clampJaw(278, 118, 24);
-            var pink = Math.max(0, (R - 0.42) / 0.58);
+            var pink = VAR ? vAmt('qua') * (0.55 + R * 0.45) : Math.max(0, (R - 0.42) / 0.58);
             burette(278, 58, 196, 0.92 - R * 0.8, 'rgba(125,211,252,.9)', 252);
             erlenmeyer(278, TABLE, 128, 116, 0.62,
                 mix('#bae6fd', '#f9a8d4', pink), mix('#38bdf8', '#ec4899', pink), Math.round(pink * 6));
@@ -1057,23 +1077,28 @@
             ctx.fillStyle = 'rgba(0,0,0,.18)';
             [168, 250, 332].forEach(function (hx) { ctx.beginPath(); ctx.ellipse(hx, TABLE - 90, 24, 5, 0, 0, 7); ctx.fill(); });
             ctx.restore();
-            testTube(168, TABLE - 196, 42, 150, 0.5, opts.sideTop || 'rgba(186,230,253,.85)', opts.sideBot || 'rgba(125,211,252,.85)', 0);
-            testTube(332, TABLE - 196, 42, 150, 0.5, opts.side2Top || opts.sideTop || 'rgba(254,249,195,.9)', opts.side2Bot || 'rgba(250,204,21,.8)', 0);
+            if (!opts.single) {
+                testTube(168, TABLE - 196, 42, 150, 0.5, opts.sideTop || 'rgba(186,230,253,.85)', opts.sideBot || 'rgba(125,211,252,.85)', 0);
+                testTube(332, TABLE - 196, 42, 150, 0.5, opts.side2Top || opts.sideTop || 'rgba(254,249,195,.9)', opts.side2Bot || 'rgba(250,204,21,.8)', 0);
+            }
             testTube(250, TABLE - 212, 50, 168, opts.frac === undefined ? 0.58 : opts.frac, opts.cTop, opts.cBot, opts.bubbles || 0);
-            if (opts.precip) precipitate(250, TABLE - 48, 40, R, opts.precip);
+            if (opts.precip) precipitate(250, TABLE - 48, 40, opts.precipAmt === undefined ? R : opts.precipAmt, opts.precip);
             if (opts.solid) solidChunks(250, TABLE - 48, 3, opts.solid, R * 0.6);
             if (opts.dropperColor) dropper(250, TABLE - 292, opts.dropperColor, TABLE - 196);
             if (opts.gasIn) {
                 gasTube([[408, 84], [300, 84], [258, TABLE - 196]], 0.22);
                 label(opts.gasIn, 452, 66, 400, 84);
             }
-            if (opts.heat) { alcoholLamp(486, TABLE, 0.8); label('Đèn cồn', 512, TABLE - 66, 496, TABLE - 30); }
+            if (opts.heat) {
+                var ha = opts.heatAlpha === undefined ? 1 : opts.heatAlpha;
+                if (ha > 0.02) { ctx.save(); ctx.globalAlpha = ha; alcoholLamp(486, TABLE, 0.8); ctx.restore(); label('Đèn cồn', 512, TABLE - 66, 496, TABLE - 30); }
+            }
             if (opts.steam) steam(250, TABLE - 216, Math.round(3 + R * 8), 34);
             label(opts.mainLabel, 250, 40, 250, TABLE - 196, 'center');
             if (opts.dropperLabel) label(opts.dropperLabel, 318, TABLE - 316, 262, TABLE - 300);
             label('Giá ống nghiệm', 108, TABLE - 122, 150, TABLE - 92);
-            if (opts.sideLabel) label(opts.sideLabel, 60, TABLE - 232, 152, TABLE - 180);
-            if (opts.side2Label) label(opts.side2Label, 392, TABLE - 232, 348, TABLE - 180);
+            if (opts.sideLabel && !opts.single) label(opts.sideLabel, 60, TABLE - 232, 152, TABLE - 180);
+            if (opts.side2Label && !opts.single) label(opts.side2Label, 392, TABLE - 232, 348, TABLE - 180);
         }
         function sceneBeakerReaction(opts) {
             caption(opts.caption);
@@ -1284,23 +1309,23 @@
             label('Vạch định mức', 524, TABLE - 196, 468, TABLE - 190);
         }
         function sceneIndicator() {
-            caption('Chất chỉ thị đổi màu theo môi trường acid – base');
-            var cols = [['#fca5a5', '#dc2626', 'HCl: quỳ đỏ'], ['#e9d5ff', '#a855f7', 'Trung tính'], ['#93c5fd', '#2563eb', 'NaOH: quỳ xanh']];
-            cols.forEach(function (c, i) {
-                var x = 150 + i * 160;
-                testTube(x, TABLE - 208, 52, 168, 0.6, c[0], c[1], 0);
-                /* giấy quỳ nhúng */
-                ctx.save(); ctx.translate(x + 16, TABLE - 238); ctx.rotate(0.28);
-                ctx.fillStyle = c[1]; ctx.fillRect(-6, 0, 12, 76);
-                ctx.fillStyle = '#f8fafc'; ctx.fillRect(-6, 0, 12, 22);
-                ctx.restore();
-                txt(c[2], x, TABLE + 22, 12, '#334155');
-            });
-            var phX = 150 + R * 320;
-            arrow(phX, 66, phX, 104, '#dc2626', 3);
-            txt('pH tăng →', 310, 52, 13, '#1e3a8a');
-            label('Giấy quỳ tím', 486, TABLE - 262, 486, TABLE - 222, 'center');
-            label('Ống nghiệm', 84, TABLE - 160, 128, TABLE - 140, 'right');
+            var aAcid = vAmt('acid'), aBase = vAmt('base');
+            caption(aBase > 0.5 ? 'Dung dịch base: quỳ tím hóa xanh, phenolphtalein hồng'
+                    : aAcid > 0.5 ? 'Dung dịch acid: quỳ tím hóa đỏ'
+                    : 'Trung tính: quỳ tím không đổi màu');
+            var cTop = mix(mix('#e9d5ff', '#fca5a5', aAcid), '#93c5fd', aBase);
+            var cBot = mix(mix('#a855f7', '#dc2626', aAcid), '#2563eb', aBase);
+            testTube(292, TABLE - 224, 56, 184, 0.6, cTop, cBot, 0);
+            /* giấy quỳ nhúng đổi màu theo nút */
+            ctx.save(); ctx.translate(310, TABLE - 262); ctx.rotate(0.24);
+            ctx.fillStyle = cBot; ctx.fillRect(-7, 0, 14, 92);
+            ctx.fillStyle = '#f8fafc'; ctx.fillRect(-7, 0, 14, 26);
+            ctx.restore();
+            dropper(196, 84, aBase > 0.5 ? 'rgba(37,99,235,.9)' : 'rgba(220,38,38,.9)', TABLE - 224);
+            txt(aBase > 0.5 ? 'quỳ xanh' : aAcid > 0.5 ? 'quỳ đỏ' : 'quỳ tím', 292, TABLE + 24, 13.5, cBot);
+            label('Giấy quỳ tím', 430, TABLE - 262, 330, TABLE - 238, 'center');
+            label('Ống nghiệm dung dịch thử', 150, TABLE - 160, 262, TABLE - 140, 'right');
+            label(aBase > 0.5 ? 'Nhỏ NaOH loãng' : 'Nhỏ HCl loãng', 196, 56, 204, 76, 'center');
         }
         function scenePHMeter() {
             caption('Đo pH: điện cực nhúng vào dung dịch, máy hiện số');
@@ -1330,24 +1355,35 @@
             label('Máy đo pH', 488, TABLE - 228, 488, TABLE - 198, 'center');
         }
         function sceneNO2Equilibrium() {
-            caption('Cân bằng NO₂ ⇌ N₂O₄: lạnh nhạt màu, nóng đậm màu nâu');
-            /* cốc nước đá trái, cốc nước nóng phải, ống kín giữa */
-            beaker(84, TABLE - 118, 132, 118, 0.78, 'rgba(186,230,253,.95)', 'rgba(125,211,252,.9)', 0);
-            solidChunks(150, TABLE - 66, 5, 'rgba(224,242,254,.95)', 0);
-            beaker(404, TABLE - 118, 132, 118, 0.78, 'rgba(254,215,170,.9)', 'rgba(249,115,22,.75)', Math.round(4 + R * 14));
-            steam(470, TABLE - 122, Math.round(3 + R * 8), 70);
-            alcoholLamp(470, TABLE + 2, 0.4 + R * 0.6);
+            var hot = vAmt('nong');
+            caption(hot > 0.5 ? 'Đun nóng: cân bằng dịch trái, màu nâu đậm (nhiều NO₂)'
+                              : 'Làm lạnh: cân bằng dịch phải, màu nhạt (nhiều N₂O₄)');
             var tubeX = 310;
+            /* cốc ngâm đổi dần nước đá <-> nước nóng theo nút */
+            if (hot < 0.98) {
+                ctx.save(); ctx.globalAlpha = 1 - hot;
+                beaker(196, TABLE - 118, 228, 118, 0.78, 'rgba(186,230,253,.95)', 'rgba(125,211,252,.9)', 0);
+                solidChunks(310, TABLE - 66, 6, 'rgba(224,242,254,.95)', 0);
+                ctx.restore();
+            }
+            if (hot > 0.02) {
+                ctx.save(); ctx.globalAlpha = hot;
+                beaker(196, TABLE - 118, 228, 118, 0.78, 'rgba(254,215,170,.9)', 'rgba(249,115,22,.75)', Math.round(4 + R * 14));
+                alcoholLamp(310, TABLE + 30, 0.4 + R * 0.6);
+                ctx.restore();
+                steam(310, TABLE - 122, Math.round(hot * (3 + R * 8)), 90);
+            }
+            txt(hot > 0.5 ? 'cốc nước nóng' : 'cốc nước đá', 310, TABLE + 24, 13, hot > 0.5 ? '#c2410c' : '#0284c7');
             ctx.save();
             ctx.beginPath();
             ctx.moveTo(tubeX - 30, 96); ctx.lineTo(tubeX - 30, TABLE - 58);
             ctx.arc(tubeX, TABLE - 58, 30, Math.PI, 0, true);
             ctx.lineTo(tubeX + 30, 96); ctx.closePath(); ctx.clip();
-            ctx.fillStyle = mix('#fef3c7', '#92400e', R); ctx.fillRect(tubeX - 30, 96, 60, TABLE - 140);
+            ctx.fillStyle = mix('#fef3c7', '#92400e', 0.12 + hot * 0.88); ctx.fillRect(tubeX - 30, 96, 60, TABLE - 140);
             for (var i = 0; i < 20; i++) {
-                ctx.fillStyle = 'rgba(120,53,15,' + (0.25 + R * 0.6) + ')';
+                ctx.fillStyle = 'rgba(120,53,15,' + (0.15 + hot * 0.7) + ')';
                 ctx.beginPath();
-                ctx.arc(tubeX + (rnd(i * 7) - 0.5) * 44, 116 + ((rnd(i * 3) + t * 0.05) % 1) * (TABLE - 196), 4.4, 0, 7); ctx.fill();
+                ctx.arc(tubeX + (rnd(i * 7) - 0.5) * 44, 116 + ((rnd(i * 3) + t * (0.02 + hot * 0.08)) % 1) * (TABLE - 196), 4.4, 0, 7); ctx.fill();
             }
             ctx.restore();
             ctx.beginPath();
@@ -1355,37 +1391,37 @@
             ctx.arc(tubeX, TABLE - 58, 30, Math.PI, 0, true);
             ctx.lineTo(tubeX + 30, 96); glassStroke();
             ctx.fillStyle = '#b45309'; ctx.fillRect(tubeX - 34, 82, 68, 16);
-            arrow(216, 150, 272, 150, '#0284c7', 3);
-            arrow(404, 150, 348, 150, '#ea580c', 3);
-            label('Cốc nước đá: nhạt màu', 150, TABLE - 152, 150, TABLE - 104, 'center');
-            label('Ống kín chứa NO₂', tubeX, 52, tubeX, 88, 'center');
-            label('Cốc nước nóng: đậm màu', 470, TABLE - 152, 470, TABLE - 104, 'center');
+            label('Ống kín chứa NO₂ ⇌ N₂O₄', tubeX, 52, tubeX, 88, 'center');
+            label(hot > 0.5 ? 'Cốc nước nóng: đậm màu' : 'Cốc nước đá: nhạt màu', 150, TABLE - 152, 250, TABLE - 104, 'center');
         }
         function sceneChromate() {
             caption('Chromate ⇌ dichromate: acid hóa cam, base hóa vàng');
-            var col = mix('#facc15', '#ea580c', R);
+            var col = mix('#facc15', '#ea580c', VAR ? vAmt('acid') : R);
             sceneBeakerReaction({
                 caption: 'Chromate ⇌ dichromate: thêm acid → da cam, thêm base → vàng',
-                cTop: col, cBot: mix('#eab308', '#c2410c', R), frac: 0.68,
-                dropperColor: R > 0.5 ? 'rgba(220,38,38,.9)' : 'rgba(37,99,235,.9)',
-                dropperLabel: R > 0.5 ? 'Nhỏ HCl' : 'Nhỏ NaOH',
-                mainLabel: R > 0.5 ? 'Cr₂O₇²⁻ da cam' : 'CrO₄²⁻ vàng',
+                cTop: col, cBot: mix('#eab308', '#c2410c', VAR ? vAmt('acid') : R), frac: 0.68,
+                dropperColor: (VAR ? vAmt('acid') : R) > 0.5 ? 'rgba(220,38,38,.9)' : 'rgba(37,99,235,.9)',
+                dropperLabel: (VAR ? vAmt('acid') : R) > 0.5 ? 'Nhỏ HCl' : 'Nhỏ NaOH',
+                mainLabel: (VAR ? vAmt('acid') : R) > 0.5 ? 'Cr₂O₇²⁻ da cam' : 'CrO₄²⁻ vàng',
                 stir: true
             });
         }
         function sceneCorrosion() {
-            caption('Ăn mòn điện hóa: Fe²⁺ xanh đậm, OH⁻ làm hồng phenolphtalein');
+            var corr = VAR ? (0.12 + vAmt('nacl') * 0.88) : 1;
+            var RR = R * corr;
+            caption(VAR && vAmt('nacl') < 0.5 ? 'Nước cất: ăn mòn rất chậm, gần như không đổi màu'
+                                              : 'Ăn mòn điện hóa: Fe²⁺ xanh đậm, OH⁻ làm hồng phenolphtalein');
             shadow(310, 380);
             ctx.save();
             ctx.beginPath(); ctx.ellipse(310, TABLE - 66, 196, 92, 0, 0, 7); ctx.clip();
             ctx.fillStyle = 'rgba(254,249,195,.85)'; ctx.fillRect(104, TABLE - 168, 412, 204);
-            var blue = ctx.createRadialGradient(310, TABLE - 66, 8, 310, TABLE - 66, 120 + R * 60);
-            blue.addColorStop(0, 'rgba(29,78,216,' + (0.35 + R * 0.55) + ')');
+            var blue = ctx.createRadialGradient(310, TABLE - 66, 8, 310, TABLE - 66, 120 + RR * 60);
+            blue.addColorStop(0, 'rgba(29,78,216,' + (0.35 + RR * 0.55) + ')');
             blue.addColorStop(1, 'rgba(29,78,216,0)');
             ctx.fillStyle = blue; ctx.fillRect(104, TABLE - 168, 412, 204);
             [[150, TABLE - 66], [470, TABLE - 66]].forEach(function (p) {
-                var pink = ctx.createRadialGradient(p[0], p[1], 4, p[0], p[1], 52 + R * 40);
-                pink.addColorStop(0, 'rgba(236,72,153,' + (0.3 + R * 0.6) + ')');
+                var pink = ctx.createRadialGradient(p[0], p[1], 4, p[0], p[1], 52 + RR * 40);
+                pink.addColorStop(0, 'rgba(236,72,153,' + (0.3 + RR * 0.6) + ')');
                 pink.addColorStop(1, 'rgba(236,72,153,0)');
                 ctx.fillStyle = pink; ctx.fillRect(p[0] - 100, p[1] - 100, 200, 200);
             });
@@ -1396,7 +1432,7 @@
             ctx.fillStyle = '#64748b'; ctx.fillRect(-150, -7, 300, 14);
             ctx.fillStyle = '#475569'; ctx.fillRect(-166, -15, 18, 30);
             ctx.beginPath(); ctx.moveTo(150, -7); ctx.lineTo(176, 0); ctx.lineTo(150, 7); ctx.closePath(); ctx.fill();
-            ctx.fillStyle = 'rgba(194,65,12,' + (0.2 + R * 0.7) + ')';
+            ctx.fillStyle = 'rgba(194,65,12,' + (0.2 + RR * 0.7) + ')';
             for (var i = 0; i < 22; i++) {
                 ctx.beginPath(); ctx.arc((rnd(i * 7) - 0.5) * 280, (rnd(i * 3) - 0.5) * 12, 2.8, 0, 7); ctx.fill();
             }
@@ -1834,7 +1870,7 @@
                 ctx.stroke();
             });
             ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 4; ctx.beginPath();
-            for (px = x1; px <= x2; px += 4) {
+            for (var px = x1; px <= x2; px += 4) {
                 var py2 = y + 58 * Math.sin(Math.PI * loops * (px - x1) / (x2 - x1)) * Math.cos(t * 7);
                 px === x1 ? ctx.moveTo(px, py2) : ctx.lineTo(px, py2);
             }
@@ -1903,15 +1939,24 @@
             line(210, 118, 248, 96, '#334155', 4.4);
             txt('khóa K', 231, 82, 11.5, '#334155');
             if (opts.resistors) {
+                var par = opts.parallel || 0;
                 resistorBox(340, 118, 'R₁ = 10 Ω');
-                resistorBox(470, 118, 'R₂ = 20 Ω');
+                resistorBox(470, 118 - par * 0, 'R₂ = 20 Ω');
+                if (par > 0.02) {
+                    /* nhánh song song hiện dần: dây vòng qua R2 xuống nhánh dưới */
+                    ctx.save(); ctx.globalAlpha = par;
+                    wire([[306, 118], [306, 168], [524, 168], [524, 118]], '#16a34a', true);
+                    txt('nhánh song song', 415, 186, 12, '#166534');
+                    ctx.restore();
+                }
+                if (par < 0.98) txt('nối tiếp: I qua cả R₁, R₂', 405, 186, 12, '#475569');
                 meterDial(524, 216, 38, 0.2 + R * 0.7, 'A', 'ampe kế');
                 meterDial(340, 216, 38, 0.25 + R * 0.65, 'V', 'vôn kế');
                 wire([[306, 118], [306, 196], [306, 216]], '#2563eb', false);
                 wire([[374, 216], [374, 118]], '#2563eb', false);
-                label('Mắc nối tiếp / song song', 405, 62, 405, 104, 'center');
+                label(par > 0.5 ? 'Mắc song song' : 'Mắc nối tiếp', 405, 62, 405, 104, 'center');
             } else if (opts.bulb) {
-                bulbLamp(404, 118, 0.25 + R * 0.75);
+                bulbLamp(404, 118, opts.bulbGlow === undefined ? 0.25 + R * 0.75 : opts.bulbGlow);
                 label('Bóng đèn', 404, 62, 404, 92, 'center');
                 meterDial(524, 216, 38, 0.2 + R * 0.75, 'A', 'ampe kế');
                 meterDial(300, 216, 38, 0.3 + R * 0.6, 'V', 'vôn kế');
@@ -2421,30 +2466,35 @@
             label('Hạt nhân chưa phân rã', 190, 56, 150, 92, 'center');
         }
         function sceneGlucoseCuOH2() {
-            caption('Glucose + Cu(OH)₂: lạnh xanh lam phức, đun nóng đỏ gạch Cu₂O');
-            /* giá hai ống nghiệm so sánh */
-            shadow(310, 360);
-            ctx.fillStyle = '#a16207';
-            ctx.fillRect(118, TABLE - 92, 384, 12); ctx.fillRect(118, TABLE - 14, 384, 12);
-            ctx.fillRect(122, TABLE - 92, 10, 92); ctx.fillRect(488, TABLE - 92, 10, 92);
-            /* ống trái nhiệt độ thường: xanh lam trong suốt */
-            testTube(208, TABLE - 226, 54, 182, 0.62, mix('#93c5fd', '#2563eb', R), mix('#3b82f6', '#172554', R), 0);
-            txt('nhiệt độ thường', 208, TABLE - 248, 13, '#1d4ed8');
-            /* ống phải đun nóng: đỏ gạch lắng */
-            testTube(412, TABLE - 226, 54, 182, 0.62, mix('#93c5fd', '#fdba74', R), mix('#2563eb', '#c2410c', R), Math.round(4 + R * 16));
-            precipitate(412, TABLE - 50, 44, R, 'rgba(185,28,28,.95)');
-            steam(412, TABLE - 232, Math.round(3 + R * 8), 36);
-            txt('đun nóng', 412, TABLE - 248, 13, '#b91c1c');
-            alcoholLamp(412, TABLE + 30, 0.45 + R * 0.55);
-            /* ống nhỏ giọt NaOH + cốc CuSO4 */
-            dropper(208, 66, 'rgba(186,230,253,.95)', TABLE - 226);
-            beaker(512, TABLE - 78, 84, 78, 0.62, 'rgba(147,197,253,.92)', 'rgba(29,78,216,.88)', 0);
-            label('Ống lạnh: phức xanh lam trong suốt', 208, 52, 208, TABLE - 170, 'center');
-            label('Ống đun: kết tủa Cu₂O đỏ gạch', 412, 52, 412, TABLE - 62, 'center');
-            label('Nhỏ NaOH tạo Cu(OH)₂', 300, 60, 224, 76);
-            label('Đèn cồn', 470, TABLE + 6, 436, TABLE + 22);
-            label('Cốc CuSO₄', 554, TABLE - 104, 548, TABLE - 52, 'center');
-            label('Giá ống nghiệm', 118, TABLE - 118, 150, TABLE - 90);
+            var heat = vAmt('dun');
+            caption(heat > 0.5 ? 'Đun nóng: kết tủa Cu₂O đỏ gạch lắng xuống'
+                               : 'Nhiệt độ thường: phức xanh lam trong suốt');
+            shadow(300, 320);
+            /* giá đỡ + kẹp giữ một ống nghiệm duy nhất */
+            stand(150, 58);
+            clampArm(150, 128, 262); clampJaw(292, 128, 34);
+            var tx = 292;
+            testTube(tx, TABLE - 252, 58, 196, 0.62,
+                mix(mix('#93c5fd', '#2563eb', R), '#fdba74', heat * (0.35 + R * 0.65)),
+                mix(mix('#3b82f6', '#172554', R), '#c2410c', heat * (0.35 + R * 0.65)),
+                Math.round(heat * (4 + R * 16)));
+            if (heat > 0.02) precipitate(tx, TABLE - 60, 48, heat * (0.25 + R * 0.75), 'rgba(185,28,28,.95)');
+            if (heat > 0.02) steam(tx, TABLE - 258, Math.round(heat * (3 + R * 8)), 36);
+            txt(heat > 0.5 ? 'đun nóng' : 'nhiệt độ thường', tx, TABLE - 278, 13.5, heat > 0.5 ? '#b91c1c' : '#1d4ed8');
+            /* đèn cồn hiện dần khi bấm Đun nóng */
+            if (heat > 0.02) {
+                ctx.save(); ctx.globalAlpha = heat;
+                alcoholLamp(tx, TABLE + 34, 0.45 + R * 0.55);
+                ctx.restore();
+                label('Đèn cồn đun nóng', tx + 86, TABLE + 2, tx + 26, TABLE + 18);
+            }
+            dropper(tx - 92, 74, 'rgba(186,230,253,.95)', TABLE - 252);
+            beaker(492, TABLE - 86, 92, 86, 0.62, 'rgba(147,197,253,.92)', 'rgba(29,78,216,.88)', 0);
+            label(heat > 0.5 ? 'Kết tủa Cu₂O đỏ gạch' : 'Phức glucose–Cu(OH)₂ xanh lam trong suốt',
+                  tx, 44, tx, TABLE - 120, 'center');
+            label('Nhỏ NaOH tạo Cu(OH)₂', 356, 60, tx - 76, 84);
+            label('Cốc CuSO₄', 538, TABLE - 112, 532, TABLE - 56, 'center');
+            label('Kẹp ống nghiệm', 196, 104, 252, 126);
         }
         function sceneElectrolysisNaCl() {
             caption('Điện phân NaCl có màng ngăn: H₂ + NaOH | Cl₂');
@@ -2507,36 +2557,36 @@
             label('Chậu cát khô an toàn', 150, TABLE - 52, 196, TABLE - 20, 'right');
         }
         function sceneProtectZn() {
-            caption('Anode hi sinh: Zn bị ăn mòn thay, sắt được bảo vệ');
-            [176, 444].forEach(function (cx, idx) {
-                shadow(cx, 220);
-                ctx.save();
-                ctx.beginPath(); ctx.ellipse(cx, TABLE - 52, 112, 54, 0, 0, 7); ctx.clip();
-                ctx.fillStyle = 'rgba(254,249,195,.85)'; ctx.fillRect(cx - 112, TABLE - 106, 224, 108);
-                if (idx === 0) {
-                    ctx.fillStyle = 'rgba(37,99,235,' + (0.2 + R * 0.65) + ')';
-                    ctx.beginPath(); ctx.ellipse(cx, TABLE - 52, 34 + R * 44, 18 + R * 24, 0, 0, 7); ctx.fill();
-                } else {
-                    ctx.fillStyle = 'rgba(236,72,153,' + (0.15 + R * 0.4) + ')';
-                    ctx.beginPath(); ctx.ellipse(cx + 34, TABLE - 52, 40, 20, 0, 0, 7); ctx.fill();
-                }
+            var zn = vAmt('zn');
+            caption(zn > 0.5 ? 'Đinh quấn Zn: kẽm bị ăn mòn thay, sắt được bảo vệ'
+                             : 'Đinh sắt trần: vùng xanh Fe²⁺, sắt đang bị ăn mòn');
+            var cx = 310;
+            shadow(cx, 340);
+            ctx.save();
+            ctx.beginPath(); ctx.ellipse(cx, TABLE - 62, 176, 84, 0, 0, 7); ctx.clip();
+            ctx.fillStyle = 'rgba(254,249,195,.85)'; ctx.fillRect(cx - 176, TABLE - 146, 352, 168);
+            /* vùng xanh Fe2+ mờ dần khi quấn Zn; vùng hồng nhẹ xuất hiện */
+            ctx.fillStyle = 'rgba(37,99,235,' + ((0.2 + R * 0.65) * (1 - zn)) + ')';
+            ctx.beginPath(); ctx.ellipse(cx, TABLE - 62, 44 + R * 58, 24 + R * 32, 0, 0, 7); ctx.fill();
+            ctx.fillStyle = 'rgba(236,72,153,' + ((0.15 + R * 0.4) * zn) + ')';
+            ctx.beginPath(); ctx.ellipse(cx + 52, TABLE - 62, 58, 30, 0, 0, 7); ctx.fill();
+            ctx.restore();
+            ctx.beginPath(); ctx.ellipse(cx, TABLE - 62, 176, 84, 0, 0, 7); glassStroke();
+            ctx.save(); ctx.translate(cx, TABLE - 66); ctx.rotate(-0.1);
+            ctx.fillStyle = '#64748b'; ctx.fillRect(-96, -7, 192, 14);
+            ctx.beginPath(); ctx.arc(-102, 0, 14, 0, 7); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(96, -7); ctx.lineTo(122, 0); ctx.lineTo(96, 7); ctx.closePath(); ctx.fill();
+            if (zn > 0.02) {
+                ctx.save(); ctx.globalAlpha = zn; ctx.fillStyle = '#cbd5e1';
+                for (var k = 0; k < 6; k++) ctx.fillRect(-66 + k * 24, -12, 15, 24);
                 ctx.restore();
-                ctx.beginPath(); ctx.ellipse(cx, TABLE - 52, 112, 54, 0, 0, 7); glassStroke();
-                /* đinh sắt nằm ngang */
-                ctx.save(); ctx.translate(cx, TABLE - 56); ctx.rotate(-0.12);
-                ctx.fillStyle = '#64748b'; ctx.fillRect(-62, -6, 124, 12);
-                ctx.beginPath(); ctx.arc(-66, 0, 11, 0, 7); ctx.fill();
-                ctx.beginPath(); ctx.moveTo(62, -6); ctx.lineTo(80, 0); ctx.lineTo(62, 6); ctx.closePath(); ctx.fill();
-                if (idx === 1) {
-                    ctx.fillStyle = '#cbd5e1';
-                    for (var k = 0; k < 5; k++) ctx.fillRect(-44 + k * 18, -10, 11, 20);
-                }
-                ctx.restore();
-                txt(idx === 0 ? 'đinh sắt trần: bị ăn mòn' : 'đinh quấn Zn: được bảo vệ', cx, TABLE - 136, 13, idx === 0 ? '#b91c1c' : '#166534');
-            });
-            label('Đĩa agar + NaCl + chỉ thị', 176, 66, 176, TABLE - 104, 'center');
-            label('Vùng xanh Fe²⁺', 176, TABLE - 168, 176, TABLE - 58, 'center');
-            label('Lá kẽm anode hi sinh', 444, 66, 444, TABLE - 66, 'center');
+            }
+            ctx.restore();
+            txt(zn > 0.5 ? 'đinh quấn Zn: được bảo vệ' : 'đinh sắt trần: bị ăn mòn',
+                cx, TABLE - 176, 14, zn > 0.5 ? '#166534' : '#b91c1c');
+            label('Đĩa agar + NaCl + chỉ thị', cx, 62, cx, TABLE - 140, 'center');
+            if (zn > 0.5) label('Lá kẽm anode hi sinh', cx, TABLE - 208, cx, TABLE - 76, 'center');
+            else label('Vùng xanh Fe²⁺: sắt bị ăn mòn', cx, TABLE - 208, cx, TABLE - 70, 'center');
         }
         function sceneLorentz() {
             caption('Lực Lorentz: electron bay tròn trong từ trường đều');
@@ -2659,6 +2709,428 @@
             label('Cốc nước', 451, TABLE - 186, 451, TABLE - 118, 'center');
             label('Cốc hứng nước tràn', 575, TABLE - 88, 575, TABLE - 52, 'center');
         }
+        function sceneNemXien() {
+            caption('Ném xiên: L = v₀²sin2α/g, xa nhất khi α = 45°');
+            var ang = (15 + R * 60) * Math.PI / 180;
+            var px0 = 118, py0 = TABLE - 36;
+            /* giá đỡ + súng lò xo nghiêng theo góc ném */
+            shadow(px0, 130);
+            ctx.fillStyle = '#475569'; ctx.fillRect(px0 - 52, TABLE - 10, 116, 10);
+            line(px0 - 34, TABLE - 10, px0, py0, '#475569', 7);
+            line(px0 + 40, TABLE - 10, px0, py0, '#475569', 7);
+            ctx.save(); ctx.translate(px0, py0); ctx.rotate(-ang);
+            var bg2 = ctx.createLinearGradient(0, -13, 0, 13);
+            bg2.addColorStop(0, '#93c5fd'); bg2.addColorStop(1, '#2563eb');
+            ctx.fillStyle = bg2; ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(-16, -13, 88, 26, 8); else ctx.rect(-16, -13, 88, 26);
+            ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3; ctx.beginPath();
+            for (var ci = 0; ci < 7; ci++) ctx.lineTo(-6 + ci * 9, ci % 2 ? 7 : -7);
+            ctx.stroke();
+            ctx.fillStyle = '#1e293b'; ctx.fillRect(64, -15, 10, 30);
+            ctx.restore();
+            /* vòng chia độ góc ném */
+            ctx.save(); ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.arc(px0, py0, 80, -ang, 0); ctx.stroke();
+            for (var ti = 0; ti <= 6; ti++) {
+                var ta = ang * ti / 6;
+                line(px0 + Math.cos(ta) * 73, py0 - Math.sin(ta) * 73, px0 + Math.cos(ta) * 87, py0 - Math.sin(ta) * 87, '#b45309', 2);
+            }
+            ctx.restore();
+            line(px0, py0, px0 + 74, py0, '#94a3b8', 1.8, [5, 4]);
+            txt('α = ' + Math.round(15 + R * 60) + '°', px0 + 132, py0 - 16, 14, '#b45309');
+            /* quỹ đạo parabol tới giấy than */
+            var mx = px0 + Math.cos(ang) * 76, my = py0 - Math.sin(ang) * 76;
+            var Lpx = 110 + Math.sin(2 * ang) * 258, Hpx = 26 + Math.pow(Math.sin(ang), 2) * 168;
+            var lx = mx + Lpx, gy = TABLE - 13;
+            function traj(k) { return [mx + Lpx * k, (1 - k) * my + k * gy - 4 * Hpx * k * (1 - k)]; }
+            ctx.save(); ctx.strokeStyle = 'rgba(37,99,235,.55)'; ctx.lineWidth = 2.6; ctx.setLineDash([7, 6]);
+            ctx.beginPath();
+            for (var i = 0; i <= 44; i++) { var pp = traj(i / 44); i ? ctx.lineTo(pp[0], pp[1]) : ctx.moveTo(pp[0], pp[1]); }
+            ctx.stroke(); ctx.restore();
+            var prog = Math.min(1, (t * 0.5) % 1.25), bp = traj(prog);
+            var grd = ctx.createRadialGradient(bp[0] - 4, bp[1] - 5, 2, bp[0], bp[1], 14);
+            grd.addColorStop(0, '#fecaca'); grd.addColorStop(1, '#dc2626');
+            ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(bp[0], bp[1], 13, 0, 7); ctx.fill();
+            ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 2; ctx.stroke();
+            arrow(mx, my, mx + Math.cos(ang) * 56, my - Math.sin(ang) * 56, '#dc2626', 3.4);
+            txt('v₀', mx + Math.cos(ang) * 68, my - Math.sin(ang) * 68 - 8, 15, '#dc2626');
+            ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+            ctx.fillRect(lx - 52, TABLE - 8, 104, 8); ctx.strokeRect(lx - 52, TABLE - 8, 104, 8);
+            ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(lx, TABLE - 5, 4.4, 0, 7); ctx.fill();
+            arrow(mx, TABLE + 24, lx, TABLE + 24, '#16a34a', 3);
+            txt('tầm xa L', (mx + lx) / 2, TABLE + 34, 12.5, '#166534');
+            label('Súng lò xo bắn bi', px0, py0 - 70, px0 - 6, py0 - 8, 'center');
+            label('Vòng chia độ góc α', px0 + 80, py0 - 96, px0 + Math.cos(ang * 0.22) * 80, py0 - Math.sin(ang * 0.22) * 80, 'center');
+            label('Viên bi thép', bp[0], bp[1] - 46, bp[0], bp[1] - 15, 'center');
+            label('Giấy than hứng điểm rơi', lx, TABLE - 52, lx, TABLE - 10, 'center');
+            label('Thước dây đo tầm xa', (mx + lx) / 2, TABLE - 30, (mx + lx) / 2, TABLE + 22, 'center');
+        }
+        function tubeRack(x1, x2) {
+            shadow((x1 + x2) / 2, x2 - x1 + 60);
+            ctx.fillStyle = '#a16207';
+            ctx.fillRect(x1, TABLE - 92, x2 - x1, 12); ctx.fillRect(x1, TABLE - 14, x2 - x1, 12);
+            ctx.fillRect(x1 + 4, TABLE - 92, 10, 92); ctx.fillRect(x2 - 14, TABLE - 92, 10, 92);
+        }
+        function sceneEthanolNa() {
+            caption('Ethanol + Na: bọt khí H₂, Na tan dần (êm hơn với nước)');
+            tubeRack(150, 420);
+            testTube(285, TABLE - 238, 58, 192, 0.6, 'rgba(224,242,254,.85)', 'rgba(186,230,253,.8)', Math.round(6 + R * 20));
+            solidChunks(285, TABLE - 52, 2, '#cbd5e1', R * 0.8);
+            txt('C₂H₅OH + Na', 285, TABLE - 262, 13.5, '#92400e');
+            /* que đóm cháy ở miệng ống: H2 nổ nhỏ */
+            line(404, 80, 304, TABLE - 248, '#b45309', 5);
+            var fl = 12 + Math.sin(t * 13) * 3;
+            ctx.fillStyle = 'rgba(249,115,22,.9)'; ctx.beginPath(); ctx.arc(298, TABLE - 250, fl, 0, 7); ctx.fill();
+            ctx.fillStyle = 'rgba(96,165,250,.9)'; ctx.beginPath(); ctx.arc(298, TABLE - 248, fl * 0.5, 0, 7); ctx.fill();
+            /* chai ethanol tuyệt đối bên trái */
+            shadow(104, 84);
+            ctx.fillStyle = 'rgba(186,230,253,.55)'; ctx.strokeStyle = GLASS; ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(68, TABLE - 128, 72, 128, 10); else ctx.rect(68, TABLE - 128, 72, 128);
+            ctx.fill(); ctx.stroke();
+            ctx.fillRect(92, TABLE - 158, 24, 32); ctx.strokeRect(92, TABLE - 158, 24, 32);
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(90, TABLE - 170, 28, 13);
+            ctx.fillStyle = '#fff'; ctx.fillRect(76, TABLE - 104, 56, 52);
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.6; ctx.strokeRect(76, TABLE - 104, 56, 52);
+            txt('ethanol', 104, TABLE - 88, 11.5, '#1e3a8a');
+            txt('C₂H₅OH', 104, TABLE - 70, 12, '#1e3a8a');
+            /* kẹp gắp giữ mẩu Na dự phòng bên phải */
+            line(478, 120, 528, 196, '#475569', 5); line(506, 112, 528, 196, '#475569', 5);
+            ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(512, 192, 32, 26, 6); else ctx.rect(512, 192, 32, 26);
+            ctx.fill(); ctx.stroke();
+            txt('Na', 528, 206, 12, '#334155');
+            label('Ống nghiệm khô: ethanol + Na', 285, 52, 285, TABLE - 160, 'center');
+            label('Mẩu Na nhỏ đang tan', 360, TABLE - 70, 292, TABLE - 58);
+            label('Que đóm đang cháy', 462, 72, 400, 84);
+            label('Bình ethanol tuyệt đối', 104, TABLE - 196, 104, TABLE - 150, 'center');
+            label('Kẹp gắp', 500, 84, 492, 128, 'center');
+        }
+        function sceneGlycerolCuOH2() {
+            caption('Glycerol + Cu(OH)₂: phức xanh lam đậm');
+            tubeRack(108, 512);
+            testTube(202, TABLE - 232, 56, 186, 0.58, 'rgba(186,230,253,.92)', 'rgba(125,211,252,.9)', 0);
+            precipitate(202, TABLE - 50, 46, 0.85, 'rgba(96,165,250,.95)');
+            txt('đối chứng', 202, TABLE - 256, 13, '#0369a1');
+            txt('Cu(OH)₂ kết tủa', 202, TABLE - 122, 12, '#1d4ed8');
+            testTube(418, TABLE - 232, 56, 186, 0.58, mix('#93c5fd', '#1d4ed8', R), mix('#3b82f6', '#172554', R), Math.round(2 + R * 6));
+            txt('xanh lam trong suốt', 418, TABLE - 122, 12, '#fff');
+            dropper(418, 92, 'rgba(254,249,195,.95)', TABLE - 232);
+            /* chai glycerol ở giữa */
+            shadow(310, 76);
+            ctx.fillStyle = 'rgba(254,249,195,.6)'; ctx.strokeStyle = GLASS; ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(278, TABLE - 104, 64, 104, 10); else ctx.rect(278, TABLE - 104, 64, 104);
+            ctx.fill(); ctx.stroke();
+            ctx.fillRect(298, TABLE - 130, 24, 28); ctx.strokeRect(298, TABLE - 130, 24, 28);
+            ctx.fillStyle = '#fff'; ctx.fillRect(282, TABLE - 82, 56, 40);
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.6; ctx.strokeRect(282, TABLE - 82, 56, 40);
+            txt('glycerol', 310, TABLE - 62, 10.5, '#92400e');
+            label('Ống đối chứng Cu(OH)₂', 202, 52, 202, TABLE - 170, 'center');
+            label('Ống + glycerol: phức xanh lam đậm', 418, 52, 418, TABLE - 160, 'center');
+            label('Ống nhỏ giọt glycerol', 504, 92, 430, 92);
+            label('Bình glycerol', 310, TABLE - 156, 310, TABLE - 116, 'center');
+            label('Giá ống nghiệm', 128, TABLE - 118, 150, TABLE - 90);
+        }
+        function sceneIodineSublimation() {
+            caption('Thăng hoa iodine: rắn → hơi tím → tinh thể trên kính lạnh');
+            alcoholLamp(300, TABLE + 34, 0.35 + R * 0.5);
+            tripod(300, TABLE - 66);
+            beaker(188, TABLE - 196, 224, 130, 0, 'rgba(224,242,254,.4)', 'rgba(186,230,253,.4)', 0);
+            solidChunks(300, TABLE - 72, 5, '#312e81', R * 0.45);
+            /* hơi iodine tím bốc lên */
+            ctx.save();
+            for (var i = 0; i < 16; i++) {
+                var prog = (rnd(i * 7) + t * 0.22) % 1;
+                ctx.fillStyle = 'rgba(126,34,206,' + (0.1 + R * 0.34) * (1 - prog * 0.55) + ')';
+                ctx.beginPath();
+                ctx.arc(300 + (rnd(i * 3) - 0.5) * 150 + Math.sin(t * 2 + i) * 8, TABLE - 84 - prog * 96, 13 + prog * 22, 0, 7);
+                ctx.fill();
+            }
+            ctx.restore();
+            txt('hơi I₂ tím', 300, TABLE - 138, 14, '#6b21a8');
+            /* mặt kính đồng hồ + nước đá trên miệng cốc */
+            ctx.save();
+            ctx.fillStyle = 'rgba(224,242,254,.75)'; ctx.strokeStyle = GLASS; ctx.lineWidth = 2.6;
+            ctx.beginPath(); ctx.ellipse(300, TABLE - 198, 118, 20, 0, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+            for (var c = 0; c < 5; c++) {
+                var cx = 238 + c * 32, cy = TABLE - 222 - (c % 2) * 8;
+                ctx.fillStyle = 'rgba(186,230,253,.95)'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(cx - 13, cy - 11, 26, 22, 6); else ctx.rect(cx - 13, cy - 11, 26, 22);
+                ctx.fill(); ctx.stroke();
+            }
+            /* tinh thể ngưng tụ mặt dưới kính */
+            for (var k = 0; k < 26; k++) {
+                ctx.fillStyle = 'rgba(49,46,129,.95)';
+                ctx.beginPath();
+                ctx.arc(216 + rnd(k * 3) * 168, TABLE - 196 + rnd(k * 7) * 7, 1.8 + rnd(k) * 2.2, 0, 7);
+                ctx.fill();
+            }
+            ctx.restore();
+            label('Tinh thể iodine', 150, TABLE - 60, 268, TABLE - 76, 'right');
+            label('Hơi iodine tím', 452, TABLE - 150, 368, TABLE - 140);
+            label('Mặt kính đồng hồ chứa nước đá', 300, 52, 300, TABLE - 214, 'center');
+            label('Cốc thủy tinh', 140, TABLE - 170, 196, TABLE - 150, 'right');
+            label('Đèn cồn đun nhẹ', 452, TABLE - 26, 336, TABLE + 6);
+        }
+        function sceneBenzeneBr2() {
+            caption('Benzene giữ màu Br₂, alkene mất màu');
+            tubeRack(108, 512);
+            testTube(202, TABLE - 232, 56, 186, 0.58, 'rgba(253,186,116,.95)', 'rgba(234,88,12,.92)', 0);
+            ctx.fillStyle = 'rgba(194,65,12,.85)';
+            ctx.fillRect(178, TABLE - 232 + 186 * 0.42, 48, 16);
+            txt('benzene', 202, TABLE - 256, 13.5, '#9a3412');
+            txt('màu cam còn nguyên', 202, TABLE - 122, 12, '#fff');
+            testTube(418, TABLE - 232, 56, 186, 0.58, mix('#fdba74', '#e0f2fe', R), mix('#ea580c', '#bae6fd', R), Math.round(2 + R * 6));
+            txt('hex-1-ene (alkene)', 418, TABLE - 256, 13.5, '#0369a1');
+            txt('mất màu cam', 418, TABLE - 122, 12.5, mix('#ffffff', '#0369a1', R));
+            dropper(310, 98, 'rgba(234,88,12,.95)', TABLE - 190);
+            label('Ống benzene + Br₂', 202, 52, 202, TABLE - 170, 'center');
+            label('Ống hex-1-ene + Br₂', 418, 52, 418, TABLE - 170, 'center');
+            label('Ống nhỏ giọt nước bromine', 452, 98, 322, 98);
+            label('Giá ống nghiệm', 128, TABLE - 118, 150, TABLE - 90);
+        }
+        function sceneNewton2() {
+            caption('Định luật II Newton: a = mg/(M + m), xe nhanh dần đều');
+            track(46, 500, TABLE - 22);
+            ruler(60, TABLE + 18, 420, false);
+            var prog = (t * 0.42) % 1;
+            var cx = 116 + 290 * prog * prog;
+            cart(cx, TABLE - 22, '#fca5a5', 'xe M');
+            arrow(cx - 20, TABLE - 96, cx + 44, TABLE - 96, '#dc2626', 4);
+            txt('F kéo', cx + 12, TABLE - 114, 13, '#dc2626');
+            txt('a', cx + 58, TABLE - 96, 15, '#dc2626');
+            [232, 412].forEach(function (gx) { photogate(gx, TABLE - 22); });
+            /* ròng rọc cuối máng + quả cân treo */
+            var pulX = 516, pulY = TABLE - 94;
+            line(cx + 46, TABLE - 44, pulX, pulY - 16, '#334155', 2.6);
+            ctx.save();
+            ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.6;
+            ctx.beginPath(); ctx.arc(pulX, pulY, 19, 0, 7); ctx.fill(); ctx.stroke();
+            for (var sp = 0; sp < 4; sp++) {
+                var sa = sp * Math.PI / 4 + t * 2;
+                line(pulX - Math.cos(sa) * 16, pulY - Math.sin(sa) * 16, pulX + Math.cos(sa) * 16, pulY + Math.sin(sa) * 16, '#64748b', 2.2);
+            }
+            ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(pulX, pulY, 4, 0, 7); ctx.fill();
+            ctx.restore();
+            line(pulX, TABLE - 10, pulX, pulY + 19, '#475569', 6);
+            var hangY = pulY + 30 + 42 * prog * prog;
+            line(pulX + 17, pulY, pulX + 17, hangY, '#334155', 2.6);
+            massBlock(pulX + 17, hangY, 58, 42, 'm treo', '#93c5fd');
+            label('Xe lăn khối lượng M', cx, 92, cx - 34, TABLE - 56, 'center');
+            label('Máng khí / đường ray', 120, TABLE - 150, 120, TABLE - 6, 'center');
+            label('Cổng quang điện đo vận tốc', 412, TABLE - 150, 412, TABLE - 84, 'center');
+            label('Ròng rọc đổi hướng lực', pulX, 84, pulX, pulY - 22, 'center');
+            label('Quả cân treo tạo lực kéo', pulX + 17, TABLE - 196, pulX - 6, hangY + 8, 'center');
+        }
+        function scenePendulumEnergy() {
+            caption('Bảo toàn cơ năng: mgh = ½mv²max');
+            stand(138, 52);
+            clampArm(138, 76, 330);
+            var pivX = 330, pivY = 76, L = 210;
+            var aMax = (10 + R * 50) * Math.PI / 180;
+            var th = aMax * Math.cos(2 * Math.PI * t / 2.1);
+            var bx = pivX + Math.sin(th) * L, by = pivY + Math.cos(th) * L;
+            ctx.save(); ctx.strokeStyle = 'rgba(100,116,139,.45)'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+            ctx.beginPath(); ctx.arc(pivX, pivY, L, Math.PI / 2 - aMax, Math.PI / 2 + aMax); ctx.stroke();
+            ctx.restore();
+            line(pivX, pivY, pivX, pivY + L, '#94a3b8', 1.8, [5, 5]);
+            /* vòng chia độ tại điểm treo */
+            ctx.save(); ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.arc(pivX, pivY, 56, Math.PI / 2 - aMax, Math.PI / 2 + aMax); ctx.stroke();
+            ctx.restore();
+            txt('α = ' + Math.round(10 + R * 50) + '°', pivX + 92, pivY + 40, 13.5, '#b45309');
+            line(pivX, pivY, bx, by, '#334155', 2.6);
+            var grd = ctx.createRadialGradient(bx - 6, by - 7, 3, bx, by, 22);
+            grd.addColorStop(0, '#f8fafc'); grd.addColorStop(0.55, '#94a3b8'); grd.addColorStop(1, '#475569');
+            ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(bx, by, 21, 0, 7); ctx.fill();
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.2; ctx.stroke();
+            txt('m', bx, by, 13, '#fff');
+            /* mốc độ cao h */
+            var yRel = pivY + Math.cos(aMax) * L, yLow = pivY + L;
+            line(pivX + Math.sin(aMax) * L, yRel, 528, yRel, '#16a34a', 1.8, [6, 5]);
+            line(pivX, yLow, 528, yLow, '#16a34a', 1.8, [6, 5]);
+            arrow(516, yRel, 516, yLow, '#16a34a', 3);
+            arrow(516, yLow, 516, yRel, '#16a34a', 3);
+            txt('h', 540, (yRel + yLow) / 2, 15, '#166534');
+            /* cổng quang điện hai trụ ở điểm thấp nhất */
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(pivX - 44, TABLE - 82, 7, 60); ctx.fillRect(pivX + 37, TABLE - 82, 7, 60);
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(pivX - 40, yLow, 3.6, 0, 7); ctx.fill();
+            line(pivX - 37, yLow, pivX + 37, yLow, 'rgba(239,68,68,.75)', 2, [4, 3]);
+            txt('v_max', pivX, TABLE - 8, 13, '#dc2626');
+            label('Giá đỡ + kẹp', 138, 36, 230, 76, 'center');
+            label('Vòng chia độ góc thả α', pivX + 92, 52, pivX + 30, pivY + 30, 'center');
+            label('Sợi treo dài L', 238, 178, (pivX + bx) / 2, (pivY + by) / 2, 'right');
+            label('Quả nặng m', bx, by + 48, bx, by + 23, 'center');
+            label('Cổng quang điện ở điểm thấp nhất', 470, TABLE - 118, pivX - 40, TABLE - 78);
+        }
+        function sceneWaterInterference() {
+            caption('Giao thoa sóng nước hai nguồn S₁, S₂');
+            var tx = 66, ty = 88, tw = 488, th = 196;
+            shadow(tx + tw / 2, tw);
+            var wg = ctx.createLinearGradient(0, ty, 0, ty + th);
+            wg.addColorStop(0, '#bae6fd'); wg.addColorStop(1, '#38bdf8');
+            ctx.save();
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(tx, ty, tw, th, 14); else ctx.rect(tx, ty, tw, th);
+            ctx.fillStyle = wg; ctx.fill(); ctx.clip();
+            var s1 = [232, ty + th / 2], s2 = [388, ty + th / 2];
+            var lam = 46 - R * 24;
+            /* điểm cực đại: |d2-d1| là bội của lambda */
+            for (var gx = tx + 12; gx < tx + tw - 8; gx += 13) {
+                for (var gy = ty + 12; gy < ty + th - 8; gy += 13) {
+                    var dd = Math.abs(Math.hypot(gx - s2[0], gy - s2[1]) - Math.hypot(gx - s1[0], gy - s1[1]));
+                    var ph = dd / lam, frac = Math.abs(ph - Math.round(ph));
+                    if (frac < 0.09) {
+                        ctx.fillStyle = 'rgba(255,255,255,.85)';
+                        ctx.beginPath(); ctx.arc(gx, gy, 3.1, 0, 7); ctx.fill();
+                    }
+                }
+            }
+            [s1, s2].forEach(function (sp) {
+                for (var ri = 0; ri < 7; ri++) {
+                    var rr = ((t * 34 + ri * lam) % (lam * 7));
+                    ctx.strokeStyle = 'rgba(255,255,255,' + (0.75 * (1 - rr / (lam * 7))) + ')';
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath(); ctx.arc(sp[0], sp[1], rr, 0, 7); ctx.stroke();
+                }
+            });
+            ctx.restore();
+            ctx.strokeStyle = GLASS; ctx.lineWidth = 3;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(tx, ty, tw, th, 14); else ctx.rect(tx, ty, tw, th);
+            ctx.stroke();
+            /* cần rung: thanh ngang + hai đầu rung chạm nước */
+            line(232, 62, 388, 62, '#334155', 6);
+            ctx.fillStyle = '#1e40af';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(282, 44, 56, 30, 7); else ctx.rect(282, 44, 56, 30);
+            ctx.fill();
+            txt('rung', 310, 59, 11.5, '#fff');
+            [s1, s2].forEach(function (sp, idx) {
+                var bobY = Math.sin(t * (6 + R * 10) + idx * 0.0) * 3;
+                line(sp[0], 62, sp[0], sp[1] + bobY, '#334155', 4);
+                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(sp[0], sp[1] + bobY, 7, 0, 7); ctx.fill();
+                ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 2; ctx.stroke();
+            });
+            txt('S₁', s1[0], s1[1] - 22, 14, '#991b1b');
+            txt('S₂', s2[0], s2[1] - 22, 14, '#991b1b');
+            /* đèn chiếu + máy phát tần số */
+            ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(96, 58, 13, 0, 7); ctx.fill();
+            ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.2; ctx.stroke();
+            txt('💡', 96, 59, 13, '#fff');
+            ctx.save();
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(424, TABLE - 40, 140, 38, 8); else ctx.rect(424, TABLE - 40, 140, 38);
+            ctx.fill();
+            txt('f = ' + Math.round(5 + R * 20) + ' Hz', 494, TABLE - 21, 13.5, '#7dd3fc');
+            ctx.restore();
+            wire([[338, 58], [560, 58], [560, TABLE - 40]], '#334155', false);
+            ruler(76, TABLE - 22, 300, false);
+            label('Khay nước trong suốt', 140, ty + 30, 110, ty + 60, 'center');
+            label('Hai đầu rung S₁ và S₂', 310, ty + th - 26, s1[0], s1[1] + 10, 'center');
+            label('Cần rung', 310, 30, 310, 46, 'center');
+            label('Đèn chiếu sáng', 150, 52, 104, 54);
+            label('Máy phát tần số', 494, TABLE - 58, 494, TABLE - 38, 'center');
+        }
+        function sceneGenerator() {
+            caption('Máy phát điện xoay chiều: e = E₀sin(ωt), đèn nhấp nháy');
+            var cx = 302, cy = 188;
+            /* nam châm chữ U: cực N trên, S dưới, gông bên trái */
+            shadow(cx, 300);
+            ctx.fillStyle = '#64748b'; ctx.fillRect(138, 66, 34, 244);
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(138, 66, 300, 40);
+            ctx.fillStyle = '#2563eb'; ctx.fillRect(138, 270, 300, 40);
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2.4;
+            ctx.strokeRect(138, 66, 300, 40); ctx.strokeRect(138, 270, 300, 40); ctx.strokeRect(138, 66, 34, 244);
+            txt('N', 392, 86, 19, '#fff'); txt('S', 392, 290, 19, '#fff');
+            /* khung dây quay quanh trục ngang */
+            var om = 2 * Math.PI * (0.35 + R * 1.15);
+            var ca = Math.cos(om * t), sa = Math.sin(om * t);
+            var hw = 16 + Math.abs(ca) * 104, hh = 76;
+            line(196, cy, 548, cy, '#475569', 5);
+            ctx.save(); ctx.strokeStyle = '#b45309'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+            for (var turn = 0; turn < 3; turn++) {
+                var inset = turn * 7;
+                ctx.beginPath();
+                ctx.moveTo(cx - hw + inset, cy - hh + inset);
+                ctx.lineTo(cx + hw - inset, cy - hh + inset);
+                ctx.lineTo(cx + hw - inset, cy + hh - inset);
+                ctx.lineTo(cx - hw + inset, cy + hh - inset);
+                ctx.closePath(); ctx.stroke();
+            }
+            ctx.restore();
+            txt('N vòng', cx, cy - hh + 20, 12.5, '#92400e');
+            /* vòng trượt + chổi quét trên trục */
+            [452, 476].forEach(function (rx) {
+                ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.2;
+                ctx.beginPath(); ctx.arc(rx, cy, 13, 0, 7); ctx.fill(); ctx.stroke();
+                line(rx, cy - 30, rx, cy - 13, '#334155', 5);
+            });
+            /* tay quay */
+            var crankA = om * t;
+            ctx.save(); ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.arc(536, cy, 30, 0, 7); ctx.stroke(); ctx.restore();
+            line(536, cy, 536 + Math.cos(crankA) * 30, cy + Math.sin(crankA) * 30, '#334155', 5);
+            ctx.fillStyle = '#dc2626'; ctx.beginPath();
+            ctx.arc(536 + Math.cos(crankA) * 30, cy + Math.sin(crankA) * 30, 8, 0, 7); ctx.fill();
+            /* bóng đèn + đồ thị e-t */
+            var glow = Math.abs(sa) * (0.25 + R * 0.75);
+            bulbLamp(528, 292, glow);
+            wire([[452, cy - 30], [452, 250], [508, 278]], '#b45309', glow > 0.35);
+            wire([[476, cy - 30], [476, 236], [548, 278]], '#334155', glow > 0.35);
+            ctx.save(); ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.8;
+            line(56, 326, 216, 326, '#64748b', 1.8); line(56, 308, 56, 344, '#64748b', 1.8);
+            ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.6; ctx.beginPath();
+            for (var gi = 0; gi <= 48; gi++) {
+                var gx2 = 56 + gi * 3.3, gy2 = 326 - Math.sin(gi / 48 * Math.PI * 4 + om * t) * (6 + R * 8);
+                gi ? ctx.lineTo(gx2, gy2) : ctx.moveTo(gx2, gy2);
+            }
+            ctx.stroke(); ctx.restore();
+            txt('e–t', 232, 326, 12.5, '#991b1b');
+            label('Nam châm chữ U', 288, 46, 288, 68, 'center');
+            label('Khung quay N vòng', cx, 128, cx, cy - hh + 6, 'center');
+            label('Vòng trượt và chổi quét', 464, 128, 464, cy - 28, 'center');
+            label('Tay quay', 536, 128, 536, cy - 32, 'center');
+            label('Bóng đèn nhấp nháy', 528, TABLE - 8, 528, 316, 'center');
+        }
+        function sceneIsochoric() {
+            caption('Đẳng tích: V không đổi, p/T = hằng số');
+            beaker(150, TABLE - 148, 320, 148, 0.8, 'rgba(254,215,170,.92)', 'rgba(249,115,22,.75)', Math.round(5 + R * 16));
+            steam(310, TABLE - 154, Math.round(3 + R * 8), 170);
+            alcoholLamp(310, TABLE + 34, 0.4 + R * 0.55);
+            var fx = 310, fy = TABLE - 116;
+            roundFlask(fx, fy, 60, 52, 0, 'rgba(224,242,254,.3)', 'rgba(186,230,253,.3)', 0);
+            /* phân tử khí trong bình kín: nóng hơn chạy nhanh hơn */
+            ctx.save();
+            ctx.beginPath(); ctx.arc(fx, fy, 56, 0, 7); ctx.clip();
+            for (var i = 0; i < 20; i++) {
+                var span = 96;
+                var mx = fx - 48 + Math.abs(((rnd(i * 7) * 200 + t * (30 + R * 90) * (0.7 + rnd(i))) % (span * 2)) - span);
+                var my = fy - 48 + Math.abs(((rnd(i * 13) * 200 + t * (26 + R * 80) * (0.7 + rnd(i * 3))) % (span * 2)) - span);
+                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(mx, my, 4.4, 0, 7); ctx.fill();
+                ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(mx - 1.4, my - 1.4, 1.5, 0, 7); ctx.fill();
+            }
+            ctx.restore();
+            /* nắp kín + ống nối áp kế */
+            ctx.fillStyle = '#334155'; ctx.fillRect(fx - 17, fy - 118, 34, 16);
+            wire([[fx + 14, fy - 110], [470, fy - 110], [496, 150]], '#475569', false);
+            meterDial(528, 138, 44, 0.22 + R * 0.66, 'atm', 'áp kế');
+            thermometer(112, 92, TABLE - 58, 0.28 + R * 0.66);
+            txt('V không đổi', 216, TABLE - 30, 13.5, '#1e3a8a');
+            txt('T = ' + Math.round(300 + R * 150) + ' K', 112, 70, 13, '#b91c1c');
+            label('Bình kín thể tích không đổi', fx, 52, fx, fy - 112, 'center');
+            label('Áp kế đo áp suất khí', 528, 72, 528, 96, 'center');
+            label('Nhiệt kế', 150, 92, 116, 120);
+            label('Chậu nước nóng', 196, TABLE - 176, 216, TABLE - 104, 'center');
+            label('Đèn cồn', 452, TABLE - 26, 344, TABLE + 8);
+        }
         /* ---------- chọn cảnh theo từng thí nghiệm ---------- */
         var SCENES = {
             'hoa11-chung-cat': sceneDistillation,
@@ -2674,7 +3146,9 @@
                 sceneGasCollect({ caption: 'Điều chế O₂: đun KMnO₄, thu khí bằng cách đẩy nước', cTop: 'rgba(216,180,254,.9)', cBot: 'rgba(126,34,206,.9)', solid: '#581c87', gas: 'O₂', tubeLabel: 'Ống nghiệm chịu nhiệt: KMnO₄' });
             },
             'hoa10-nhan-biet-halide': function () {
-                sceneTestTubeReaction({ caption: 'AgNO₃ nhận biết Cl⁻/Br⁻/I⁻: kết tủa khác màu', cTop: 'rgba(254,249,195,.92)', cBot: 'rgba(250,204,21,.85)', precip: 'rgba(234,179,8,.92)', dropperColor: 'rgba(148,163,184,.95)', dropperLabel: 'Nhỏ AgNO₃', mainLabel: 'Ống I⁻: AgI vàng đậm', sideLabel: 'Cl⁻: AgCl trắng', side2Label: 'Br⁻: AgBr vàng nhạt', sideTop: 'rgba(248,250,252,.95)', sideBot: 'rgba(226,232,240,.95)', side2Top: 'rgba(254,249,195,.9)', side2Bot: 'rgba(253,224,71,.8)' });
+                var aBr = vAmt('br'), aI = vAmt('i');
+                var pCol = mix(mix('#f8fafc', '#fde68a', aBr), '#eab308', aI);
+                sceneTestTubeReaction({ single: true, caption: aI > 0.5 ? 'Ion I⁻ + AgNO₃: kết tủa AgI vàng đậm' : aBr > 0.5 ? 'Ion Br⁻ + AgNO₃: kết tủa AgBr vàng nhạt' : 'Ion Cl⁻ + AgNO₃: kết tủa AgCl trắng', cTop: mix(mix('#f8fafc', '#fef9c3', aBr), '#fef08a', aI), cBot: mix(mix('#e2e8f0', '#fde68a', aBr), '#facc15', aI), precip: pCol, precipAmt: 0.3 + R * 0.7, dropperColor: 'rgba(148,163,184,.95)', dropperLabel: 'Nhỏ AgNO₃', mainLabel: aI > 0.5 ? 'Kết tủa AgI vàng đậm' : aBr > 0.5 ? 'Kết tủa AgBr vàng nhạt' : 'Kết tủa AgCl trắng' });
             },
             'hoa10-cl2-tay-mau': function () {
                 caption('Cl₂ tẩy màu: giấy màu ẩm nhạt dần trong bình khí chlorine');
@@ -2741,7 +3215,8 @@
                 sceneTestTubeReaction({ caption: 'SO₂ làm mất màu nước bromine', cTop: mix('#fdba74', '#e0f2fe', R), cBot: mix('#ea580c', '#7dd3fc', R), bubbles: Math.round(6 + R * 16), gasIn: 'Khí SO₂ dẫn vào', mainLabel: 'Nước bromine mất màu dần', sideLabel: 'Ống nước Br₂ gốc', sideTop: 'rgba(253,186,116,.95)', sideBot: 'rgba(234,88,12,.9)' });
             },
             'hoa11-co2-voi': function () {
-                sceneTestTubeReaction({ caption: 'CO₂ + nước vôi trong: đục trắng, dư CO₂ trong lại', cTop: mix('#e0f2fe', '#f8fafc', Math.sin(R * Math.PI)), cBot: mix('#7dd3fc', '#e2e8f0', Math.sin(R * Math.PI)), bubbles: Math.round(6 + R * 16), precip: 'rgba(248,250,252,.95)', gasIn: 'Khí CO₂ sục vào', mainLabel: 'Nước vôi trong Ca(OH)₂', sideLabel: 'Ống nước vôi gốc' });
+                var cloud = VAR ? vAmt('it') : Math.sin(R * Math.PI);
+                sceneTestTubeReaction({ single: true, caption: vAmt('du') > 0.5 ? 'Sục dư CO₂: kết tủa tan, dung dịch trong trở lại' : 'Sục ít CO₂: nước vôi đục trắng CaCO₃', cTop: mix('#e0f2fe', '#f8fafc', cloud), cBot: mix('#7dd3fc', '#e2e8f0', cloud), bubbles: Math.round(6 + R * 16), precip: 'rgba(248,250,252,.95)', precipAmt: cloud * (0.3 + R * 0.7), gasIn: 'Khí CO₂ sục vào', mainLabel: vAmt('du') > 0.5 ? 'Ca(HCO₃)₂ tan: trong trở lại' : 'Kết tủa CaCO₃ đục trắng' });
             },
             'hoa11-methane-chay': function () { sceneBurningGas({ caption: 'Đốt CH₄: lửa xanh, hơi nước đọng, CO₂ làm đục nước vôi', gas: 'CH₄', limewater: true }); },
             'hoa11-ethene-br2': function () {
@@ -2789,7 +3264,8 @@
             'hoa12-xa-phong': sceneSoap,
             'hoa12-trang-bac': sceneSilverMirror,
             'hoa12-tinh-bot-iot': function () {
-                sceneTestTubeReaction({ caption: 'Tinh bột + iodine: xanh tím, đun nóng mất màu', cTop: mix('#312e81', '#e0f2fe', Math.max(0, R - 0.55) * 2), cBot: mix('#1e1b4b', '#7dd3fc', Math.max(0, R - 0.55) * 2), dropperColor: 'rgba(146,64,14,.92)', dropperLabel: 'Nhỏ dung dịch iodine', mainLabel: 'Hồ tinh bột + I₂', sideLabel: 'Ống hồ tinh bột', heat: true, steam: R > 0.55 });
+                var hot = vAmt('dun');
+                sceneTestTubeReaction({ single: true, caption: hot > 0.5 ? 'Đun nóng: phức tinh bột–iodine bị phá, mất màu xanh tím' : vAmt('nguoi') > 0.5 ? 'Để nguội: màu xanh tím trở lại' : 'Nhiệt độ thường: tinh bột + iodine xanh tím đậm', cTop: mix('#312e81', '#e0f2fe', hot), cBot: mix('#1e1b4b', '#7dd3fc', hot), dropperColor: 'rgba(146,64,14,.92)', dropperLabel: 'Nhỏ dung dịch iodine', mainLabel: hot > 0.5 ? 'Hồ tinh bột đã mất màu' : 'Phức tinh bột–I₂ xanh tím', heat: hot > 0.02, heatAlpha: hot, steam: hot > 0.3 });
             },
             'hoa12-biuret': function () {
                 sceneTestTubeReaction({ caption: 'Biuret: protein + Cu²⁺/kiềm cho màu tím', cTop: mix('#bae6fd', '#d8b4fe', R), cBot: mix('#38bdf8', '#9333ea', R), dropperColor: 'rgba(37,99,235,.92)', dropperLabel: 'Nhỏ CuSO₄ loãng', mainLabel: 'Lòng trắng trứng + NaOH', sideLabel: 'Ống protein gốc', sideTop: 'rgba(254,249,195,.92)', sideBot: 'rgba(250,204,21,.8)' });
@@ -2802,7 +3278,8 @@
             'hoa12-dien-phan-cuso4': sceneElectrolysis,
             'hoa12-pin-zn-cu': sceneDaniell,
             'hoa12-phuc-cu-nh3': function () {
-                sceneTestTubeReaction({ caption: 'Cu²⁺ + NH₃ dư: phức xanh lam đậm [Cu(NH₃)₄]²⁺', cTop: mix('#93c5fd', '#1d4ed8', R), cBot: mix('#3b82f6', '#172554', R), precip: R < 0.45 ? 'rgba(147,197,253,.9)' : 'rgba(147,197,253,0)', dropperColor: 'rgba(186,230,253,.95)', dropperLabel: 'Nhỏ NH₃ từ từ → dư', mainLabel: 'Dung dịch CuSO₄', sideLabel: 'Ống CuSO₄ gốc' });
+                var du = VAR ? vAmt('du') : R;
+                sceneTestTubeReaction({ single: true, caption: du > 0.5 ? 'NH₃ dư: kết tủa tan, phức [Cu(NH₃)₄]²⁺ xanh lam đậm' : 'Nhỏ ít NH₃: kết tủa Cu(OH)₂ xanh nhạt', cTop: mix('#93c5fd', '#1d4ed8', du), cBot: mix('#3b82f6', '#172554', du), precip: 'rgba(147,197,253,.92)', precipAmt: (1 - du) * (0.3 + R * 0.7), dropperColor: 'rgba(186,230,253,.95)', dropperLabel: 'Nhỏ dung dịch NH₃', mainLabel: du > 0.5 ? 'Phức [Cu(NH₃)₄]²⁺ xanh lam đậm' : 'Kết tủa Cu(OH)₂ xanh nhạt' });
             },
             'hoa12-cromat': sceneChromate,
             'hoa12-an-mon': sceneCorrosion,
@@ -2825,7 +3302,10 @@
             'li11-song-am': sceneResonance,
             'li11-tu-dien': sceneCapacitor,
             'li11-ohm': function () { sceneCircuitBasic({ caption: 'Định luật Ohm: đo U, I khi thay đổi biến trở' }); },
-            'li11-mac-noi-tiep': function () { sceneCircuitBasic({ caption: 'Hai điện trở mắc nối tiếp / song song', resistors: true }); },
+            'li11-mac-noi-tiep': function () {
+                var ss = vAmt('ss');
+                sceneCircuitBasic({ caption: ss > 0.5 ? 'Mắc song song: 1/R = 1/R₁ + 1/R₂, dòng tổng lớn hơn' : 'Mắc nối tiếp: R = R₁ + R₂, cùng một dòng điện', resistors: true, parallel: ss });
+            },
             'li11-cong-suat-dien': function () { sceneCircuitBasic({ caption: 'Công suất điện: P = UI, đèn sáng theo công suất', bulb: true }); },
             'li11-tu-truong-day': sceneOersted,
             'li11-luc-tu': sceneMagneticForce,
@@ -2845,16 +3325,22 @@
             'li12-quang-pho': function () { scenePrism({ caption: 'Quang phổ vạch: mỗi nguyên tố cho vạch sáng riêng', spectrum: true, lines: true, lampLabel: 'Đèn hơi nguyên tố', screenLabel: 'Màn quang phổ vạch' }); },
             'hoa12-glucose-cuoh2': sceneGlucoseCuOH2,
             'hoa12-saccharose-thuy-phan': function () {
-                sceneTestTubeReaction({ caption: 'Saccharose thủy phân rồi tráng bạc', cTop: mix('#e0f2fe', '#fde68a', R), cBot: mix('#7dd3fc', '#f59e0b', R), bubbles: Math.round(4 + R * 14), dropperColor: 'rgba(186,230,253,.95)', dropperLabel: 'Nhỏ H₂SO₄ loãng, đun rồi trung hòa', mainLabel: 'Saccharose + acid loãng', sideLabel: 'Ống saccharose chưa thủy phân', heat: true, steam: R > 0.4 });
+                var sau = vAmt('sau');
+                sceneTestTubeReaction({ single: true, caption: sau > 0.5 ? 'Đã thủy phân + Tollens: lớp bạc sáng bám thành ống' : 'Chưa thủy phân: saccharose không tráng bạc', cTop: mix('#e0f2fe', '#fde68a', sau), cBot: mix('#7dd3fc', '#d97706', sau), bubbles: Math.round(sau * (4 + R * 14)), precip: 'rgba(203,213,225,.95)', precipAmt: sau * (0.3 + R * 0.7), dropperColor: 'rgba(186,230,253,.95)', dropperLabel: sau > 0.5 ? 'Thêm thuốc thử Tollens' : 'Nhỏ H₂SO₄ loãng, đun thủy phân', mainLabel: sau > 0.5 ? 'Glucose + fructose: tráng bạc' : 'Saccharose: không có –CHO', heat: sau < 0.98, heatAlpha: 1 - sau, steam: sau < 0.6 });
             },
             'hoa12-aniline-br2': function () {
                 sceneTestTubeReaction({ caption: 'Aniline + nước bromine: kết tủa trắng ngay', cTop: mix('#fdba74', '#f8fafc', R), cBot: mix('#ea580c', '#e2e8f0', R), precip: 'rgba(248,250,252,.97)', dropperColor: 'rgba(234,88,12,.92)', dropperLabel: 'Nhỏ nước bromine', mainLabel: 'Dung dịch aniline', sideLabel: 'Ống aniline gốc' });
             },
             'hoa12-nhan-biet-fe': function () {
-                sceneTestTubeReaction({ caption: 'Fe²⁺ trắng xanh hóa nâu, Fe³⁺ nâu đỏ / đỏ máu KSCN', cTop: mix('#dcfce7', '#fecaca', R), cBot: mix('#86efac', '#b91c1c', R), precip: 'rgba(185,28,28,.92)', dropperColor: 'rgba(186,230,253,.95)', dropperLabel: 'Nhỏ NaOH / KSCN', mainLabel: 'Ống Fe³⁺', sideLabel: 'Fe²⁺: Fe(OH)₂ trắng xanh', sideTop: 'rgba(220,252,231,.95)', sideBot: 'rgba(134,239,172,.9)', side2Label: 'Fe³⁺ + KSCN đỏ máu', side2Top: 'rgba(254,202,202,.95)', side2Bot: 'rgba(185,28,28,.92)' });
+                var a3 = vAmt('fe3'), aK = vAmt('kscn');
+                var cTop = mix(mix('#dcfce7', '#fecaca', a3), '#fca5a5', aK);
+                var cBot = mix(mix('#86efac', '#b45309', a3), '#991b1b', aK);
+                var pCol = mix(mix('#bbf7d0', '#92400e', a3), '#991b1b', aK);
+                sceneTestTubeReaction({ single: true, caption: aK > 0.5 ? 'Fe³⁺ + KSCN: phức đỏ máu đặc trưng' : a3 > 0.5 ? 'Fe³⁺ + NaOH: kết tủa Fe(OH)₃ nâu đỏ' : 'Fe²⁺ + NaOH: Fe(OH)₂ trắng xanh, hóa nâu trong không khí', cTop: cTop, cBot: cBot, precip: pCol, precipAmt: (1 - aK * 0.85) * (0.3 + R * 0.7), dropperColor: 'rgba(186,230,253,.95)', dropperLabel: aK > 0.5 ? 'Nhỏ dung dịch KSCN' : 'Nhỏ dung dịch NaOH', mainLabel: aK > 0.5 ? 'Phức Fe–SCN đỏ máu' : a3 > 0.5 ? 'Kết tủa Fe(OH)₃ nâu đỏ' : 'Kết tủa Fe(OH)₂ trắng xanh' });
             },
             'hoa12-aloh3-luong-tinh': function () {
-                sceneTestTubeReaction({ caption: 'Al(OH)₃ lưỡng tính: tan trong cả acid và base', cTop: mix('#f8fafc', '#e0f2fe', R), cBot: mix('#e2e8f0', '#7dd3fc', R), precip: 'rgba(248,250,252,' + (0.95 - R * 0.9) + ')', dropperColor: 'rgba(186,230,253,.95)', dropperLabel: 'Nhỏ HCl / NaOH dư', mainLabel: 'Kết tủa Al(OH)₃ keo trắng', sideLabel: 'Ống + HCl: tan', side2Label: 'Ống + NaOH: tan' });
+                var base = vAmt('base');
+                sceneTestTubeReaction({ single: true, caption: base > 0.5 ? 'Thêm NaOH dư: Al(OH)₃ tan thành Na[Al(OH)₄], trong trở lại' : 'Thêm HCl: Al(OH)₃ tan thành AlCl₃, trong trở lại', cTop: mix('#f8fafc', '#e0f2fe', R), cBot: mix('#e2e8f0', '#7dd3fc', R), precip: 'rgba(248,250,252,.96)', precipAmt: Math.max(0, 1 - R * 1.15), dropperColor: base > 0.5 ? 'rgba(37,99,235,.9)' : 'rgba(220,38,38,.9)', dropperLabel: base > 0.5 ? 'Nhỏ NaOH dư' : 'Nhỏ dung dịch HCl', mainLabel: 'Kết tủa Al(OH)₃ keo trắng tan dần' });
             },
             'hoa11-nhan-biet-nh4': function () {
                 sceneTestTubeReaction({ caption: 'NH₄⁺ + NaOH đun nóng: NH₃ làm quỳ ẩm hóa xanh', cTop: 'rgba(186,230,253,.9)', cBot: 'rgba(56,189,248,.85)', bubbles: Math.round(6 + R * 18), steam: true, heat: true, mainLabel: 'NH₄Cl + NaOH đun nhẹ', sideLabel: 'Ống NH₄Cl gốc' });
@@ -2875,7 +3361,15 @@
             'hoa12-nhiet-nhom': sceneThermite,
             'hoa12-bao-ve-zn': sceneProtectZn,
             'hoa12-amino-acid-chi-thi': function () {
-                sceneTestTubeReaction({ caption: 'Amino acid: lysine quỳ xanh, glutamic quỳ đỏ', cTop: 'rgba(254,249,195,.92)', cBot: 'rgba(250,204,21,.85)', mainLabel: 'Glycine: quỳ không đổi', sideLabel: 'Glutamic acid: quỳ đỏ', sideTop: 'rgba(254,202,202,.95)', sideBot: 'rgba(248,113,113,.9)', side2Label: 'Lysine: quỳ xanh', side2Top: 'rgba(191,219,254,.95)', side2Bot: 'rgba(59,130,246,.9)' });
+                var aGly = vAmt('gly'), aLys = vAmt('lys');
+                var cTop = mix(mix('#fecaca', '#fef9c3', aGly), '#bfdbfe', aLys);
+                var cBot = mix(mix('#f87171', '#facc15', aGly), '#3b82f6', aLys);
+                sceneTestTubeReaction({ single: true, caption: aLys > 0.5 ? 'Lysine (dư –NH₂): quỳ tím hóa xanh' : aGly > 0.5 ? 'Glycine: gần trung tính, quỳ không đổi màu' : 'Glutamic acid (dư –COOH): quỳ tím hóa đỏ', cTop: cTop, cBot: cBot, mainLabel: aLys > 0.5 ? 'Dung dịch lysine: quỳ xanh' : aGly > 0.5 ? 'Dung dịch glycine: quỳ tím' : 'Dung dịch glutamic acid: quỳ đỏ' });
+                ctx.save(); ctx.translate(266, TABLE - 268); ctx.rotate(0.24);
+                ctx.fillStyle = cBot; ctx.fillRect(-7, 0, 14, 86);
+                ctx.fillStyle = '#f8fafc'; ctx.fillRect(-7, 0, 14, 24);
+                ctx.restore();
+                label('Giấy quỳ tím', 392, TABLE - 272, 282, TABLE - 244, 'center');
             },
             'li11-suat-dien-dong': function () { sceneCircuitBasic({ caption: 'Đo E và r: U = E − Ir khi thay đổi biến trở' }); },
             'li11-dien-tro-suat': function () {
@@ -2886,7 +3380,8 @@
             },
             'li11-luc-lorentz': sceneLorentz,
             'li11-tu-cam': function () {
-                sceneCircuitBasic({ caption: 'Tự cảm: đèn nhánh cuộn dây sáng/tắt chậm', bulb: true });
+                var ngat = vAmt('ngat');
+                sceneCircuitBasic({ caption: ngat > 0.5 ? 'Ngắt mạch: cuộn dây phóng điện, đèn lóe sáng rồi tắt chậm' : 'Đóng mạch: đèn nhánh cuộn dây sáng lên chậm do tự cảm', bulb: true, bulbGlow: ngat > 0.5 ? Math.max(0.15, 1 - R * 0.8) : 0.25 + R * 0.75 });
                 coilSpring(250, 196, 110, 44, 7);
                 label('Cuộn dây tự cảm L', 250, 252, 250, 222, 'center');
             },
@@ -2895,6 +3390,16 @@
             'li10-ap-suat-chat-long': sceneLiquidPressure,
             'li10-archimedes': sceneArchimedes,
             'li12-can-bang-nhiet': function () { sceneCalorimeter({ caption: 'Cân bằng nhiệt: trộn nước nóng và nước lạnh', bubbles: Math.round(3 + R * 8) }); },
+            'li10-nem-xien': sceneNemXien,
+            'hoa11-ethanol-na': sceneEthanolNa,
+            'hoa11-glycerol-cuoh2': sceneGlycerolCuOH2,
+            'hoa10-thang-hoa-iodine': sceneIodineSublimation,
+            'hoa11-benzene-br2': sceneBenzeneBr2,
+            'li10-newton-2': sceneNewton2,
+            'li10-bao-toan-co-nang': scenePendulumEnergy,
+            'li11-giao-thoa-song-nuoc': sceneWaterInterference,
+            'li11-may-phat-dien': sceneGenerator,
+            'li12-dang-tich': sceneIsochoric,
         };
         var scene = SCENES[itemId];
         if (scene) scene();
@@ -3009,6 +3514,35 @@
         }
     }
     var APPARATUS_ROLES = [
+        ['súng lò xo', 'Bắn viên bi với vận tốc đầu v₀ gần như không đổi ở góc ném α chỉnh được, để khảo sát tầm xa theo góc ném.'],
+        ['viên bi thép', 'Vật ném: chuyển động theo quỹ đạo parabol dưới tác dụng của trọng lực, in dấu điểm rơi lên giấy than.'],
+        ['vòng chia độ', 'Đọc chính xác góc ném α / góc thả của con lắc theo độ, để đối chiếu với công thức tính toán.'],
+        ['thước dây', 'Đo tầm xa từ điểm bắn tới dấu điểm rơi trên giấy than.'],
+        ['ethanol tuyệt đối', 'Alcohol gần như không chứa nước: phản ứng với Na giải phóng H₂, chứng tỏ H của nhóm –OH linh động.'],
+        ['glycerol', 'Polyalcohol có 3 nhóm –OH kề nhau: tạo phức xanh lam đậm với Cu(OH)₂ — thuốc thử nhận biết polyalcohol.'],
+        ['cu(oh)₂', 'Kết tủa xanh nhạt tạo từ CuSO₄ + NaOH; tan trong glycerol/glucose tạo phức xanh lam, đun nóng với chất khử cho Cu₂O đỏ gạch.'],
+        ['ống nhỏ giọt', 'Nhỏ từng giọt thuốc thử (glycerol, nước bromine…) vào ống nghiệm, kiểm soát lượng thêm vào.'],
+        ['tinh thể iodine', 'I₂ rắn màu đen tím: thăng hoa thành hơi tím khi đun nhẹ, ngưng tụ lại thành tinh thể trên bề mặt lạnh.'],
+        ['hơi iodine', 'Hơi I₂ màu tím đặc trưng, sinh ra do thăng hoa và ngưng tụ thẳng thành rắn trên kính lạnh.'],
+        ['mặt kính đồng hồ', 'Đậy miệng cốc và chứa nước đá làm bề mặt lạnh để hơi iodine ngưng tụ thành tinh thể ở mặt dưới.'],
+        ['benzene', 'Hydrocarbon thơm vòng bền: không cộng Br₂ khi không có xúc tác, nên không làm mất màu nước bromine.'],
+        ['hex-1-ene', 'Alkene đối chứng có liên kết đôi C=C: cộng Br₂ làm mất màu nước bromine ngay, khác hẳn benzene.'],
+        ['giá ống nghiệm', 'Giữ các ống nghiệm đứng thẳng, xếp cạnh nhau để so sánh hiện tượng giữa các ống.'],
+        ['quả cân treo', 'Tạo lực kéo mg qua ròng rọc cho xe lăn; thay đổi m để khảo sát định luật II Newton.'],
+        ['ròng rọc', 'Đổi hướng lực kéo từ phương ngang của xe sang phương thẳng đứng của quả cân treo, giảm ma sát cho dây nối.'],
+        ['sợi treo', 'Treo quả nặng tạo con lắc đơn; chiều dài L của sợi quyết định độ cao thả h = L(1 − cosα).'],
+        ['khay nước', 'Chứa lớp nước mỏng trong suốt để quan sát gợn sóng giao thoa từ phía trên.'],
+        ['đầu rung', 'Hai đầu rung chạm mặt nước tạo hai nguồn sóng kết hợp cùng tần số S₁, S₂.'],
+        ['cần rung', 'Truyền dao động từ máy phát tần số tới hai đầu rung, đảm bảo hai nguồn dao động cùng tần số, cùng pha.'],
+        ['đèn chiếu', 'Chiếu sáng mặt nước để các gợn cực đại/cực tiểu hiện rõ khi quan sát.'],
+        ['khung dây quay', 'Khung N vòng dây quay trong từ trường của nam châm: từ thông biến thiên sinh suất điện động xoay chiều.'],
+        ['khung quay', 'Khung dây quay đều giữa hai cực nam châm: nơi suất điện động cảm ứng xoay chiều được tạo ra.'],
+        ['tay quay', 'Quay khung dây bằng tay; quay càng nhanh suất điện động càng lớn, đèn càng sáng và nhấp nháy càng nhanh.'],
+        ['vòng trượt', 'Hai vòng kim loại quay cùng trục khung dây, đưa dòng điện xoay chiều ra mạch ngoài mà dây không bị xoắn.'],
+        ['chổi quét', 'Chổi than tỳ lên vòng trượt, lấy điện từ khung quay ra bóng đèn/mạch ngoài.'],
+        ['bình thủy tinh kín', 'Chứa khí với thể tích cố định: đun nóng chỉ làm áp suất tăng, khảo sát quá trình đẳng tích p/T = hằng số.'],
+        ['bình kín', 'Bình chứa khí thể tích không đổi, nối với áp kế để đo áp suất khi nhiệt độ thay đổi.'],
+        ['chậu nước nóng', 'Truyền nhiệt đều cho bình khí qua lớp nước, giúp nhiệt độ khí ổn định và đo được bằng nhiệt kế.'],
         ['ống sinh hàn', 'Làm lạnh hơi chất lỏng bằng nước chảy trong áo ống: hơi ngưng tụ thành giọt chảy xuống bình hứng. Nước vào đầu dưới, ra đầu trên để áo nước luôn đầy.'],
         ['bình cầu đáy tròn', 'Chứa hỗn hợp cần chưng cất/đun hồi lưu; đáy tròn chịu nhiệt đều, cổ bình nối với nhiệt kế và ống sinh hàn.'],
         ['bình hứng', 'Hứng chất lỏng tinh khiết ngưng tụ từ ống sinh hàn chảy xuống.'],
@@ -3238,8 +3772,18 @@
     window.openLabCatalogItem = function (item, bodyEl) {
         if (!item || !bodyEl) return;
         var p = item.param;
+        var variantBtns = (item.variants && item.variants.length)
+            ? '<div class="vlab-variants" role="group" aria-label="Chọn hiện tượng" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 12px 4px">' +
+              item.variants.map(function (v, i) {
+                  return '<button type="button" class="vlab-variant-btn" data-variant="' + v.id + '" style="' +
+                      'border:2px solid #bfdbfe;background:#eff6ff;color:#1e3a8a;font-weight:800;border-radius:999px;' +
+                      'padding:9px 16px;cursor:pointer;font-size:15px;transition:all .25s cubic-bezier(.22,1,.36,1)">' +
+                      v.label + '</button>';
+              }).join('') + '</div>'
+            : '';
         bodyEl.innerHTML =
-            '<div class="vlab-stage" style="flex-direction:column"><canvas width="620" height="380" aria-label="Mô phỏng ' + item.name + '"></canvas>' +
+            '<div class="vlab-stage" style="flex-direction:column">' + variantBtns +
+            '<canvas width="620" height="380" aria-label="Mô phỏng ' + item.name + '"></canvas>' +
             '<div style="padding:8px 12px;font-weight:700;color:#1d4ed8;font-size:15px;text-align:center">👆 Bấm vào các chấm xanh để xem tên và tác dụng của từng bộ phận</div></div>' +
             '<div class="vlab-controls">' +
                 '<h3 class="vlab-item-title">' + (item.subject === 'Hóa học' ? '🧪 ' : '⚛️ ') + item.name +
@@ -3264,6 +3808,33 @@
         if (window.vlabAnimateMenus) window.vlabAnimateMenus(bodyEl);
         var canvas = bodyEl.querySelector('canvas');
         vlabSelected = null; vlabHotspots = [];
+        var variantId = item.variants && item.variants.length ? item.variants[0].id : null;
+        var prevVariantId = variantId, variantAt = 0;
+        function paintVariantBtns() {
+            bodyEl.querySelectorAll('.vlab-variant-btn').forEach(function (b) {
+                var on = b.dataset.variant === variantId;
+                b.style.background = on ? 'linear-gradient(120deg,#1d4ed8,#0ea5e9)' : '#eff6ff';
+                b.style.color = on ? '#fff' : '#1e3a8a';
+                b.style.borderColor = on ? '#1d4ed8' : '#bfdbfe';
+                b.style.boxShadow = on ? '0 6px 16px rgba(37,99,235,.35)' : 'none';
+                b.style.transform = on ? 'scale(1.05)' : 'scale(1)';
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        }
+        bodyEl.querySelectorAll('.vlab-variant-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                if (b.dataset.variant === variantId) return;
+                prevVariantId = variantId;
+                variantId = b.dataset.variant;
+                variantAt = performance.now();
+                paintVariantBtns();
+                if (b.animate) b.animate(
+                    [{ transform: 'scale(0.92)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1.05)' }],
+                    { duration: 380, easing: 'cubic-bezier(.22,1.2,.36,1)' });
+                vlabSelected = null;
+            });
+        });
+        paintVariantBtns();
         function canvasPos(e) {
             var r = canvas.getBoundingClientRect();
             var cx = (e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX);
@@ -3308,8 +3879,11 @@
         var start = performance.now();
         (function loop() {
             if (!canvas.isConnected) return; /* canvas đã bị gỡ: dừng animation */
+            var vk = variantAt ? Math.min(1, (performance.now() - variantAt) / 650) : 1;
+            vk = 1 - Math.pow(1 - vk, 3); /* ease-out cho chuyển cảnh mượt */
             draw(canvas.getContext('2d'), canvas.width, canvas.height,
-                 item.kind, (performance.now() - start) / 1000, ratio(), item.id);
+                 item.kind, (performance.now() - start) / 1000, ratio(), item.id,
+                 variantId ? { id: variantId, prevId: prevVariantId, k: vk } : null);
             requestAnimationFrame(loop);
         })();
     };
