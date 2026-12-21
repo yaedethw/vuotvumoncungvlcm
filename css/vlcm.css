@@ -4130,14 +4130,15 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
 /* Kết quả ghép đề TSA: trắng tinh, phủ Noel/toolbox. */
 #view-exam-result.tsa-combo-result-white { z-index: 140; background: #ffffff; }
 
-/* === Bìa thẻ đề: nền động + ánh kim lấp lánh ===
-   Gradient chảy chậm (background-position), tia sáng quét qua và hạt
-   kim tuyến nhấp nháy bằng background-image chấm nhỏ. Chỉ dùng
-   transform/opacity/background-position nên hàng chục thẻ vẫn mượt. */
+/* === Bìa thẻ đề: ánh kim nhẹ, chỉ chạy khi hover/focus ===
+   Mặc định mọi thẻ đứng yên (gradient tĩnh + hạt kim tuyến tĩnh rất
+   nhẹ) để hàng chục thẻ không cùng chạy animation làm nóng CPU.
+   Chỉ thẻ đang hover/chạm/focus mới chảy gradient, quét tia sáng và
+   nhấp nháy; thẻ ngoài màn hình không chạy gì cả. */
 .vlcm-cover {
-  background-size: 220% 220% !important;
-  animation: vlcmCoverFlow 14s ease-in-out infinite alternate;
-  animation-delay: var(--vlcm-cover-delay, 0s);
+  background-size: 160% 160% !important;
+  background-position: 30% 40%;
+  contain: paint;
 }
 @keyframes vlcmCoverFlow {
   0% { background-position: 0% 30%; }
@@ -4148,8 +4149,7 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
   position: absolute; inset: -20% -60%;
   background: linear-gradient(115deg, transparent 42%, rgba(255,215,130,.28) 48%, rgba(255,255,255,.55) 50%, rgba(255,215,130,.28) 52%, transparent 58%);
   transform: translateX(-70%);
-  animation: vlcmCoverShine 5.5s ease-in-out infinite;
-  animation-delay: var(--vlcm-cover-delay, 0s);
+  opacity: 0;
   pointer-events: none;
 }
 @keyframes vlcmCoverShine {
@@ -4165,8 +4165,7 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
     radial-gradient(rgba(255,205,90,.85) 1px, transparent 1.6px);
   background-size: 90px 70px, 60px 55px, 130px 95px;
   background-position: 0 0, 25px 18px, 55px 40px;
-  animation: vlcmCoverSparkle 3.2s ease-in-out infinite alternate;
-  animation-delay: var(--vlcm-cover-delay, 0s);
+  opacity: .35;
   pointer-events: none;
 }
 @keyframes vlcmCoverSparkle {
@@ -4174,9 +4173,22 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
   50% { opacity: .95; }
   100% { opacity: .4; background-position: 14px -10px, 12px 30px, 70px 26px; }
 }
-.vlcm-exam-card:hover .vlcm-cover { animation-duration: 6s; }
-.vlcm-exam-card:hover .vlcm-cover-shine { animation-duration: 2.2s; }
-.vlcm-exam-card:hover .vlcm-cover-sparkles { animation-duration: 1.4s; }
+/* Chỉ thẻ đang tương tác mới chạy hiệu ứng (tối đa 1 thẻ cùng lúc). */
+.vlcm-exam-card:hover .vlcm-cover,
+.vlcm-exam-card:focus-within .vlcm-cover,
+.vlcm-exam-card:active .vlcm-cover {
+  animation: vlcmCoverFlow 6s ease-in-out infinite alternate;
+}
+.vlcm-exam-card:hover .vlcm-cover-shine,
+.vlcm-exam-card:focus-within .vlcm-cover-shine,
+.vlcm-exam-card:active .vlcm-cover-shine {
+  animation: vlcmCoverShine 2.2s ease-in-out infinite;
+}
+.vlcm-exam-card:hover .vlcm-cover-sparkles,
+.vlcm-exam-card:focus-within .vlcm-cover-sparkles,
+.vlcm-exam-card:active .vlcm-cover-sparkles {
+  animation: vlcmCoverSparkle 1.4s ease-in-out infinite alternate;
+}
 @media (prefers-reduced-motion: reduce) {
   .vlcm-cover, .vlcm-cover-shine, .vlcm-cover-sparkles { animation: none !important; }
   .vlcm-cover-shine { display: none; }
