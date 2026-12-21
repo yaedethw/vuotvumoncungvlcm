@@ -798,7 +798,7 @@
                 backdrop.classList.add('hidden');
             }
 
-            const views = ['view-home', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-campfire', 'view-documents', 'view-settings', 'view-history', 'view-weakness', 'view-daily'];
+            const views = ['view-home', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-campfire', 'view-documents', 'view-settings', 'view-history', 'view-weakness', 'view-daily', 'view-khao-thi'];
             
             if (viewName !== 'campfire' && typeof closeCampfire === 'function') closeCampfire();
             views.forEach(v => {
@@ -891,8 +891,13 @@
             } else if (viewName === 'daily') {
                 targetView = document.getElementById('view-daily');
                 targetView.classList.add('block');
-                document.getElementById('nav-daily').classList.add('active');
+                const navDaily = document.getElementById('nav-daily'); if (navDaily) navDaily.classList.add('active');
                 if (typeof renderDailyChallenge === 'function') renderDailyChallenge();
+            } else if (viewName === 'khao-thi') {
+                targetView = document.getElementById('view-khao-thi');
+                targetView.classList.add('block');
+                const navKt = document.getElementById('nav-khao-thi'); if (navKt) navKt.classList.add('active');
+                if (typeof renderKhaoThi === 'function') renderKhaoThi();
             } else if (viewName === 'history') {
                 targetView = document.getElementById('view-history');
                 targetView.classList.add('block');

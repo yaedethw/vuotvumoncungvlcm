@@ -3,7 +3,7 @@
             const examInfo = examsMeta.find(e => e.id === examId);
             if(!examInfo) return alert("Không tìm thấy dữ liệu đề thi!");
             // Đề trả phí: chưa mua gói phòng luyện thì mở cửa hàng thay vì vào thi
-            if (examInfo.isVip && !isVipUnlocked('practice-' + String(examInfo.type || '').toLowerCase())) { openShopModal('practice-' + String(examInfo.type || '').toLowerCase(), null, examId); return; }
+            if (examInfo.isVip && !(window.__vlcmMockExam && window.__vlcmMockExam.examId === examId) && !isVipUnlocked('practice-' + String(examInfo.type || '').toLowerCase())) { openShopModal('practice-' + String(examInfo.type || '').toLowerCase(), null, examId); return; }
             // Chỉ tải câu hỏi của đúng đề này (~36 KB) thay vì cả kho đề.
             if (typeof ensureExamQuestions === 'function') await ensureExamQuestions(examId);
 
@@ -23,8 +23,13 @@
             window.__vlcmHomeworkMode = false;
             currentExamId = examId;
             if (typeof refreshExamFullscreenRecordingToggle === 'function') refreshExamFullscreenRecordingToggle();
-            currentExamTime = examInfo.time; 
+            currentExamTime = examInfo.time;
             totalExamTime = examInfo.time * 60;
+            // Khảo thí: giáo viên đặt thời lượng riêng cho kỳ thi
+            if (window.__vlcmMockExam && window.__vlcmMockExam.examId === examId && Number(window.__vlcmMockExam.durationMin) > 0) {
+                currentExamTime = Number(window.__vlcmMockExam.durationMin);
+                totalExamTime = currentExamTime * 60;
+            }
             currentExamType = examInfo.type;
             userAnswers = {};
             markedQuestions = new Set();
@@ -2789,10 +2794,24 @@ function openSubmitModal() {
                 if (typeof persistExamHistoryToFirebase === 'function') persistExamHistoryToFirebase();
 
                 }
+                // Khảo thí (đề đơn HSA/THPT): ghi điểm vào bảng xếp hạng kỳ thi
+                if (window.__vlcmMockExam && !window.__vlcmMockExam.combo && typeof vlcmMockExamRecordResult === 'function') {
+                    vlcmMockExamRecordResult({ score: result.score, correct: result.correct, total: result.total, timeSec: timeSpent });
+                }
                 // Bài thi ghép 3 môn: chuyển môn tiếp theo / hiện kết quả tổ hợp
                 // thay cho bảng kết quả một môn.
                 if (typeof handleTsaComboPartSubmitted === 'function' && handleTsaComboPartSubmitted(result)) {
                     return;
+                }
+                // Khảo thí TSA ghép 3 phần: nộp phần cuối xong mới ghi tổng điểm
+                if (window.__vlcmMockExam && window.__vlcmMockExam.combo && window.__tsaComboResult && typeof vlcmMockExamRecordResult === 'function') {
+                    const comboParts = window.__tsaComboResult.parts || [];
+                    vlcmMockExamRecordResult({
+                        score: window.__tsaComboResult.totalScore,
+                        correct: comboParts.reduce((a, p) => a + (p.correct || 0), 0),
+                        total: comboParts.reduce((a, p) => a + (p.total || 0), 0),
+                        timeSec: Math.max(0, Math.round((Date.now() - (window.__vlcmMockExam.startedAt || Date.now())) / 1000))
+                    });
                 }
                 if (typeof handleComboPartSubmitted === 'function' && handleComboPartSubmitted(result)) {
                     return;

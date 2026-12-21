@@ -912,7 +912,7 @@
             return location.pathname + '?ghepde=1&token=' + encodeURIComponent(token);
         }
         function startTsaCombo() {
-            if (typeof isVipUnlocked === 'function' && !isVipUnlocked('practice-tsa')) {
+            if (typeof isVipUnlocked === 'function' && !window.__vlcmMockExamPending && !isVipUnlocked('practice-tsa')) {
                 closeTsaComboModal();
                 if (typeof openShopModal === 'function') openShopModal('practice-tsa', null, null);
                 return;
@@ -925,6 +925,7 @@
             try {
                 localStorage.setItem(TSA_COMBO_HANDOFF_KEY, JSON.stringify({
                     token, examIds, mode: tsaComboMode, ts: Date.now(),
+                    mockExam: window.__vlcmMockExamPending || null,
                     email: currentSessionEmail,
                     user: (typeof vlcmStripSecrets === 'function' ? vlcmStripSecrets(currentUser) : currentUser)
                 }));
@@ -979,6 +980,7 @@
             if (appView) { appView.classList.replace('hidden', 'flex'); appView.classList.remove('hidden'); }
             if (typeof renderExamLists === 'function') renderExamLists();
             if (typeof switchView === 'function') switchView('home');
+            if (data.mockExam) window.__vlcmMockExam = Object.assign({}, data.mockExam, { combo: true, startedAt: Date.now() });
             tsaComboMode = data.mode === 'choose' ? 'choose' : 'random';
             TSA_COMBO_PARTS.forEach((part, i) => { tsaComboPicks[part.key] = data.examIds[i]; });
             tsaComboSession = {

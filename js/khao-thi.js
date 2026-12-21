@@ -1,0 +1,508 @@
+// ============================================================
+// KHẢO THÍ — ĐẠI HỘI THI THỬ TOÀN QUỐC VLCM
+// Giáo viên tạo kỳ khảo thí (chọn đề từ ngân hàng TSA ghép 3 phần /
+// HSA / THPT, lịch đăng ký + giờ thi), học sinh đăng ký, đến giờ vào
+// thi bằng cơ chế thi hiện có, nộp bài ghi điểm vào bảng xếp hạng
+// toàn quốc của kỳ đó.
+// Dữ liệu Firebase: mockExams/<id> {thông tin kỳ, registrations,
+// results}; đăng ký quan tâm khi chưa có kỳ: mockExamInterest.
+// Rules hiện tại đang mở; database.rules.json đã bổ sung nhánh
+// mockExams/mockExamInterest cho đợt khóa bảo mật sau này.
+// Giới hạn: chấm điểm phía client như toàn bộ web tĩnh — học sinh
+// sửa localStorage/Firebase trực tiếp thì không chặn được nếu Rules
+// còn mở; kết quả chỉ ghi lần nộp đầu tiên để hạn chế cày lại.
+// ============================================================
+(function () {
+    'use strict';
+
+    var LS_CACHE = 'vlcm_mock_exams_cache';
+    var state = { exams: null, selectedId: null, loading: false, timer: null, editingId: null, formOpen: false };
+
+    function esc(s) {
+        return typeof escapeHtml === 'function' ? escapeHtml(s == null ? '' : String(s))
+            : String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+            });
+    }
+    function user() { return (typeof currentUser !== 'undefined' && currentUser) ? currentUser : null; }
+    function email() { return (typeof currentSessionEmail !== 'undefined' && currentSessionEmail) || (user() && user().email) || ''; }
+    function myKey() {
+        var e = email();
+        return typeof vlcmSafeKey === 'function' ? vlcmSafeKey(e) : e.replace(/[.#$\[\]]/g, '_');
+    }
+    function isTeacher() {
+        var u = user();
+        return email().toLowerCase() === 'trhuyvan270809@gmail.com' ||
+            !!(u && (u.isAdmin || u.role === 'admin' || u.role === 'teacher'));
+    }
+    function toast(msg) { if (typeof showToast === 'function') showToast(msg); else alert(msg); }
+    function fb(path) { return FIREBASE_DB_URL + '/' + path + '.json'; }
+    function fbFetch(path, opts) {
+        if (typeof FIREBASE_DB_URL === 'undefined' || FIREBASE_DB_URL.includes('DAN_LINK')) return Promise.reject(new Error('no-firebase'));
+        return fetch(fb(path), opts || {}).then(function (r) {
+            if (!r.ok) throw new Error('firebase-' + r.status);
+            return r.json().catch(function () { return null; });
+        });
+    }
+    function examTitle(id) {
+        var m = (typeof examsMeta !== 'undefined' ? examsMeta : []).find(function (e) { return e.id === id; });
+        return m ? m.title : (id || '—');
+    }
+    function fmtDT(ts) {
+        if (!ts) return '—';
+        var d = new Date(ts);
+        return d.toLocaleDateString('vi-VN') + ' ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    }
+    function toLocalInput(ts) {
+        if (!ts) return '';
+        var d = new Date(ts), p = function (n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+    }
+    function fmtDuration(sec) {
+        sec = Math.max(0, Math.round(sec || 0));
+        var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+        return (h ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+    // Đếm ngược dạng "2 ngày 03:04:05" / "03:04:05"
+    function fmtCountdown(ms) {
+        if (ms <= 0) return '00:00:00';
+        var sec = Math.floor(ms / 1000);
+        var d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600),
+            m = Math.floor((sec % 3600) / 60), s = sec % 60;
+        var p = function (n) { return String(n).padStart(2, '0'); };
+        return (d ? d + ' ngày ' : '') + p(h) + ':' + p(m) + ':' + p(s);
+    }
+    function typeLabel(t) {
+        return t === 'TSA_COMBO' ? 'TSA ghép 3 phần' : t === 'HSA' ? 'HSA' : 'THPT';
+    }
+    // Giai đoạn của kỳ thi theo thời gian hiện tại
+    function phaseOf(ex, now) {
+        now = now || Date.now();
+        if (!ex) return 'none';
+        if (now < (ex.regStart || 0)) return 'upcoming';       // chưa mở đăng ký
+        if (now < (ex.examStart || 0)) return 'registering';   // đang đăng ký / chờ thi
+        if (now <= (ex.examStart || 0) + ((ex.durationMin || 150) + 30) * 60000) return 'live'; // đang thi (+30p ân hạn vào muộn)
+        return 'finished';
+    }
+    function sortedExams() {
+        var list = Object.keys(state.exams || {}).map(function (id) {
+            return Object.assign({ id: id }, state.exams[id]);
+        }).filter(function (e) { return e && e.name; });
+        var rank = { live: 0, registering: 1, upcoming: 2, finished: 3 };
+        list.sort(function (a, b) {
+            var ra = rank[phaseOf(a)], rb = rank[phaseOf(b)];
+            if (ra !== rb) return ra - rb;
+            return (a.examStart || 0) - (b.examStart || 0);
+        });
+        return list;
+    }
+    function selectedExam() {
+        var list = sortedExams();
+        if (!list.length) return null;
+        return list.find(function (e) { return e.id === state.selectedId; }) || list[0];
+    }
+    function leaderboard(ex) {
+        return Object.keys(ex.results || {}).map(function (k) {
+            return Object.assign({ key: k }, ex.results[k]);
+        }).sort(function (a, b) {
+            if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
+            return (a.timeSec || 1e9) - (b.timeSec || 1e9);
+        }).slice(0, 50);
+    }
+
+    // ---------- tải dữ liệu ----------
+    function loadExams() {
+        if (state.loading) return Promise.resolve();
+        state.loading = true;
+        return fbFetch('mockExams').then(function (data) {
+            state.exams = data || {};
+            try { localStorage.setItem(LS_CACHE, JSON.stringify(state.exams)); } catch (e) {}
+        }).catch(function () {
+            // Mất mạng / Rules chặn: dùng bản lưu trên máy
+            try { state.exams = JSON.parse(localStorage.getItem(LS_CACHE) || '{}') || {}; }
+            catch (e) { state.exams = {}; }
+        }).then(function () { state.loading = false; });
+    }
+
+    // ---------- render ----------
+    window.renderKhaoThi = function () {
+        var box = document.getElementById('khao-thi-content');
+        if (!box) return;
+        if (!state.exams) {
+            box.innerHTML = '<div class="kt-loading">🏆 Đang tải thông tin khảo thí…</div>';
+            loadExams().then(function () { renderKhaoThi(); });
+            return;
+        }
+        renderPage(box);
+        startTicker();
+    };
+    function startTicker() {
+        if (state.timer) clearInterval(state.timer);
+        state.timer = setInterval(function () {
+            var view = document.getElementById('view-khao-thi');
+            if (!view || view.classList.contains('hidden')) { clearInterval(state.timer); state.timer = null; return; }
+            var ex = selectedExam();
+            var cd = document.getElementById('kt-countdown');
+            if (ex && cd) {
+                var now = Date.now();
+                var target = now < (ex.examStart || 0) ? ex.examStart : (ex.examStart || 0) + ((ex.durationMin || 150) + 30) * 60000;
+                cd.textContent = fmtCountdown(target - now);
+                // Đổi giai đoạn (tới giờ thi / hết giờ) thì vẽ lại để mở/khóa nút
+                if (cd.dataset.phase && cd.dataset.phase !== phaseOf(ex, now)) renderKhaoThi();
+            }
+        }, 1000);
+    }
+
+    function renderPage(box) {
+        var list = sortedExams();
+        var ex = selectedExam();
+        var html = '';
+        if (!ex) {
+            html += '<div class="kt-hero kt-hero-empty">'
+                + '<div class="kt-hero-badge">🏆 KHẢO THÍ VLCM</div>'
+                + '<h1>Sắp mở Đại hội Thi thử Toàn quốc</h1>'
+                + '<p>Thi thử cùng học sinh cả nước theo đúng giờ thi thật, có bảng xếp hạng toàn quốc và giải thưởng cho thí sinh xuất sắc. Kỳ khảo thí đầu tiên sẽ được công bố tại đây.</p>'
+                + (isTeacher() ? '' : '<button type="button" class="kt-btn kt-btn-gold" onclick="vlcmKhaoThiInterest()">🔔 Đăng ký nhận thông báo</button>')
+                + '</div>';
+        } else {
+            html += renderExamDetail(ex, list);
+        }
+        if (isTeacher()) html += renderTeacherPanel(ex);
+        box.innerHTML = html;
+    }
+
+    function renderExamDetail(ex, list) {
+        var now = Date.now();
+        var phase = phaseOf(ex, now);
+        var regs = ex.registrations || {};
+        var regCount = Object.keys(regs).length;
+        var myReg = regs[myKey()];
+        var myResult = (ex.results || {})[myKey()];
+        var phaseText = {
+            upcoming: '⏳ Sắp mở đăng ký',
+            registering: '📝 Đang mở đăng ký — chờ giờ thi',
+            live: '🔴 ĐANG THI',
+            finished: '✅ Đã kết thúc — xem bảng xếp hạng'
+        }[phase];
+        var cdLabel = phase === 'live' ? 'Thời gian còn lại để vào thi' : phase === 'finished' ? 'Kỳ thi đã kết thúc' : 'Đếm ngược tới giờ thi';
+        var cdTarget = now < (ex.examStart || 0) ? ex.examStart : (ex.examStart || 0) + ((ex.durationMin || 150) + 30) * 60000;
+
+        var html = '';
+        if (list.length > 1) {
+            html += '<div class="kt-exam-picker">' + list.map(function (e) {
+                return '<button type="button" class="kt-chip' + (e.id === ex.id ? ' active' : '') + '" onclick="vlcmKhaoThiSelect(\'' + esc(e.id) + '\')">'
+                    + esc(e.name) + '</button>';
+            }).join('') + '</div>';
+        }
+        html += '<div class="kt-hero">'
+            + '<div class="kt-hero-badge">🏆 ' + esc(typeLabel(ex.examType)) + ' · KHẢO THÍ TOÀN QUỐC</div>'
+            + '<h1>' + esc(ex.name) + '</h1>'
+            + '<p>' + esc(ex.description || 'Thi thử toàn quốc cùng VLCM — đúng giờ, đúng đề, xếp hạng công khai.') + '</p>'
+            + '<div class="kt-hero-stats">'
+            + '<div><b>' + regCount + '</b><span>thí sinh đã đăng ký</span></div>'
+            + '<div><b>' + (ex.durationMin || '—') + ' phút</b><span>thời gian làm bài</span></div>'
+            + '<div><b>' + esc(phaseText) + '</b><span>trạng thái</span></div>'
+            + '</div>'
+            + '<div class="kt-countdown-wrap"><span>' + cdLabel + '</span>'
+            + '<div id="kt-countdown" data-phase="' + phase + '" class="kt-countdown">' + fmtCountdown(cdTarget - now) + '</div></div>'
+            + '</div>';
+
+        // Lịch trình + thể lệ + giải thưởng
+        html += '<div class="kt-grid">'
+            + '<section class="kt-card"><h2>🗓️ Lịch trình</h2><ul class="kt-list">'
+            + '<li><span>Mở đăng ký</span><b>' + fmtDT(ex.regStart) + '</b></li>'
+            + '<li><span>Đóng đăng ký</span><b>' + fmtDT(ex.regEnd) + '</b></li>'
+            + '<li><span>Giờ bắt đầu thi</span><b>' + fmtDT(ex.examStart) + '</b></li>'
+            + '<li><span>Thời gian làm bài</span><b>' + (ex.durationMin || '—') + ' phút</b></li>'
+            + '<li><span>Đề thi</span><b>' + esc(examSummary(ex)) + '</b></li>'
+            + '</ul></section>'
+            + '<section class="kt-card"><h2>📜 Thể lệ</h2><div class="kt-text">' + esc(ex.rules || defaultRules()).replace(/\n/g, '<br>') + '</div></section>'
+            + '<section class="kt-card"><h2>🎁 Giải thưởng</h2><div class="kt-text">' + esc(ex.prizes || 'Giải thưởng sẽ được công bố trước giờ thi.').replace(/\n/g, '<br>') + '</div></section>'
+            + '</div>';
+
+        // Đăng ký / vào thi
+        html += '<section class="kt-card kt-action">';
+        if (myResult) {
+            html += '<h2>🎉 Bạn đã nộp bài</h2><p class="kt-text">Điểm của bạn: <b>' + esc(myResult.score) + '</b>'
+                + (myResult.total ? ' · Đúng ' + myResult.correct + '/' + myResult.total + ' câu' : '')
+                + ' · Thời gian ' + fmtDuration(myResult.timeSec) + '. Xem vị trí của bạn ở bảng xếp hạng bên dưới.</p>';
+        } else if (phase === 'live') {
+            if (myReg || isTeacher()) {
+                html += '<h2>🔴 Đã tới giờ thi!</h2><p class="kt-text">Bấm nút dưới đây để vào phòng thi. Bài nộp đầu tiên sẽ được tính xếp hạng.</p>'
+                    + '<button type="button" class="kt-btn kt-btn-red kt-btn-big" onclick="vlcmKhaoThiEnter()">▶️ Vào thi ngay</button>';
+            } else {
+                html += '<h2>🔴 Kỳ thi đang diễn ra</h2><p class="kt-text">Bạn chưa đăng ký kỳ này. Đăng ký nhanh ở dưới rồi vào thi luôn nhé.</p>'
+                    + registerFormHtml(ex);
+            }
+        } else if (phase === 'registering' || phase === 'upcoming') {
+            if (myReg) {
+                html += '<h2>✅ Bạn đã đăng ký</h2><p class="kt-text">Thí sinh: <b>' + esc(myReg.name || '') + '</b>'
+                    + (myReg.school ? ' · ' + esc(myReg.school) : '') + (myReg.province ? ' · ' + esc(myReg.province) : '')
+                    + '. Hẹn gặp bạn lúc <b>' + fmtDT(ex.examStart) + '</b> — nút Vào thi sẽ mở đúng giờ.</p>'
+                    + '<button type="button" class="kt-btn kt-btn-disabled" disabled>🔒 Vào thi (mở lúc ' + fmtDT(ex.examStart) + ')</button>';
+            } else if (phase === 'upcoming') {
+                html += '<h2>⏳ Chưa mở đăng ký</h2><p class="kt-text">Đăng ký mở lúc <b>' + fmtDT(ex.regStart) + '</b>. Bạn quay lại sau nhé.</p>';
+            } else if (now > (ex.regEnd || Infinity)) {
+                html += '<h2>📝 Đã đóng đăng ký</h2><p class="kt-text">Hẹn bạn ở kỳ khảo thí tiếp theo.</p>';
+            } else {
+                html += '<h2>📝 Đăng ký tham gia</h2>' + registerFormHtml(ex);
+            }
+            if (isTeacher() && !myResult) {
+                html += '<div class="kt-teacher-enter"><button type="button" class="kt-btn kt-btn-outline" onclick="vlcmKhaoThiEnter()">👩‍🏫 Vào thi thử (giáo viên, không chờ giờ)</button></div>';
+            }
+        } else {
+            html += '<h2>✅ Kỳ thi đã kết thúc</h2><p class="kt-text">Cảm ơn các thí sinh đã tham gia. Bảng xếp hạng toàn quốc ở bên dưới.</p>';
+        }
+        html += '</section>';
+
+        // Bảng xếp hạng
+        var board = leaderboard(ex);
+        if (phase === 'live' || phase === 'finished' || board.length) {
+            html += '<section class="kt-card"><h2>🏆 Bảng xếp hạng toàn quốc</h2>';
+            if (!board.length) {
+                html += '<p class="kt-text">Chưa có thí sinh nào nộp bài.</p>';
+            } else {
+                html += '<div class="kt-table-wrap"><table class="kt-table"><thead><tr>'
+                    + '<th>Hạng</th><th>Thí sinh</th><th>Trường / Tỉnh thành</th><th>Điểm</th><th>Đúng</th><th>Thời gian</th>'
+                    + '</tr></thead><tbody>'
+                    + board.map(function (r, i) {
+                        var medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
+                        return '<tr' + (r.key === myKey() ? ' class="kt-me"' : '') + '>'
+                            + '<td>' + medal + '</td><td><b>' + esc(r.name || 'Thí sinh') + '</b>' + (r.key === myKey() ? ' (bạn)' : '') + '</td>'
+                            + '<td>' + esc([r.school, r.province].filter(Boolean).join(' · ') || '—') + '</td>'
+                            + '<td><b>' + esc(r.score) + '</b></td>'
+                            + '<td>' + (r.total ? r.correct + '/' + r.total : '—') + '</td>'
+                            + '<td>' + fmtDuration(r.timeSec) + '</td></tr>';
+                    }).join('')
+                    + '</tbody></table></div>';
+            }
+            html += '</section>';
+        }
+        return html;
+    }
+    function examSummary(ex) {
+        if (ex.examType === 'TSA_COMBO') {
+            return 'Ghép 3 phần: ' + (ex.examIds || []).map(examTitle).join(' · ');
+        }
+        return examTitle(ex.examId);
+    }
+    function defaultRules() {
+        return '1. Thí sinh đăng ký trước giờ thi và vào thi đúng giờ; vào muộn quá 30 phút sẽ không được tính xếp hạng.\n'
+            + '2. Làm bài độc lập, không trao đổi đáp án trong lúc thi.\n'
+            + '3. Mỗi thí sinh chỉ tính kết quả lần nộp đầu tiên.\n'
+            + '4. Xếp hạng theo điểm cao trước; bằng điểm thì thời gian làm bài ít hơn xếp trên.';
+    }
+    function registerFormHtml(ex) {
+        var u = user() || {};
+        return '<form class="kt-form" onsubmit="return vlcmKhaoThiRegister(event)">'
+            + '<label>Họ và tên<input id="kt-reg-name" required maxlength="60" value="' + esc(u.name || '') + '" placeholder="Nguyễn Văn A"></label>'
+            + '<label>Trường<input id="kt-reg-school" maxlength="80" value="' + esc(u.school || '') + '" placeholder="THPT …"></label>'
+            + '<label>Lớp<input id="kt-reg-class" maxlength="20" value="' + esc(u.className || '') + '" placeholder="12A1"></label>'
+            + '<label>Tỉnh / Thành phố<input id="kt-reg-province" maxlength="40" placeholder="Hà Nội"></label>'
+            + '<button type="submit" class="kt-btn kt-btn-gold kt-btn-big">📝 Đăng ký tham gia</button>'
+            + '</form>';
+    }
+
+    // ---------- giáo viên ----------
+    function examOptions(type, category, selected) {
+        return (typeof examsMeta !== 'undefined' ? examsMeta : [])
+            .filter(function (e) { return e.type === type && (!category || e.category === category) && !e.hideFromList; })
+            .map(function (e) {
+                return '<option value="' + esc(e.id) + '"' + (e.id === selected ? ' selected' : '') + '>'
+                    + esc(e.title) + ' · ' + e.questionsCount + ' câu · ' + e.time + ' phút</option>';
+            }).join('');
+    }
+    function renderTeacherPanel(ex) {
+        var editing = state.editingId && state.exams[state.editingId]
+            ? Object.assign({ id: state.editingId }, state.exams[state.editingId]) : null;
+        var d = editing || {
+            name: 'Đại hội Thi thử Toàn quốc VLCM', examType: 'TSA_COMBO', examIds: [], examId: '',
+            durationMin: 150, description: '', prizes: '', rules: defaultRules()
+        };
+        var ids = d.examIds || [];
+        var html = '<section class="kt-card kt-teacher"><h2>👩‍🏫 Quản trị khảo thí (giáo viên)</h2>'
+            + '<div class="kt-teacher-actions">'
+            + '<button type="button" class="kt-btn kt-btn-outline" onclick="vlcmKhaoThiNewForm()">➕ Tạo kỳ khảo thí mới</button>'
+            + (ex ? '<button type="button" class="kt-btn kt-btn-outline" onclick="vlcmKhaoThiEditForm()">✏️ Sửa kỳ đang xem</button>' : '')
+            + (editing ? '<button type="button" class="kt-btn kt-btn-danger" onclick="vlcmKhaoThiDelete()">🗑️ Xóa kỳ này</button>' : '')
+            + '</div>';
+        if (!state.formOpen && !editing) {
+            html += '<p class="kt-text">Bấm "Tạo kỳ khảo thí mới" để mở đại hội thi thử: chọn đề, đặt lịch đăng ký và giờ thi, học sinh sẽ đăng ký và thi đúng giờ.</p></section>';
+            return html;
+        }
+        html += '<form class="kt-form kt-form-teacher" onsubmit="return vlcmKhaoThiSave(event)">'
+            + '<label class="kt-wide">Tên kỳ khảo thí<input id="kt-f-name" required maxlength="120" value="' + esc(d.name) + '"></label>'
+            + '<label>Loại đề<select id="kt-f-type" onchange="vlcmKhaoThiTypeChange()">'
+            + '<option value="TSA_COMBO"' + (d.examType === 'TSA_COMBO' ? ' selected' : '') + '>TSA ghép 3 phần</option>'
+            + '<option value="HSA"' + (d.examType === 'HSA' ? ' selected' : '') + '>HSA</option>'
+            + '<option value="THPT"' + (d.examType === 'THPT' ? ' selected' : '') + '>THPT</option></select></label>'
+            + '<label>Thời lượng làm bài (phút)<input id="kt-f-duration" type="number" min="10" max="300" value="' + (d.durationMin || 150) + '"></label>'
+            + '<div id="kt-f-exam-pickers" class="kt-wide">' + examPickersHtml(d.examType, ids, d.examId) + '</div>'
+            + '<label>Mở đăng ký<input id="kt-f-reg-start" type="datetime-local" required value="' + toLocalInput(d.regStart) + '"></label>'
+            + '<label>Đóng đăng ký<input id="kt-f-reg-end" type="datetime-local" required value="' + toLocalInput(d.regEnd) + '"></label>'
+            + '<label>Giờ bắt đầu thi<input id="kt-f-exam-start" type="datetime-local" required value="' + toLocalInput(d.examStart) + '"></label>'
+            + '<label class="kt-wide">Giới thiệu<textarea id="kt-f-desc" rows="3" maxlength="1000" placeholder="Giới thiệu kỳ thi…">' + esc(d.description || '') + '</textarea></label>'
+            + '<label class="kt-wide">Thể lệ<textarea id="kt-f-rules" rows="5" maxlength="3000">' + esc(d.rules || defaultRules()) + '</textarea></label>'
+            + '<label class="kt-wide">Giải thưởng<textarea id="kt-f-prizes" rows="3" maxlength="1000" placeholder="🥇 Giải nhất: … (để trống thì hiện thông báo công bố sau)">' + esc(d.prizes || '') + '</textarea></label>'
+            + '<button type="submit" class="kt-btn kt-btn-red kt-btn-big">' + (editing ? '💾 Lưu thay đổi' : '🏆 Mở kỳ khảo thí') + '</button>'
+            + '</form></section>';
+        return html;
+    }
+    function examPickersHtml(type, ids, examId) {
+        if (type === 'TSA_COMBO') {
+            return '<div class="kt-pickers">'
+                + '<label>Phần 1 · Tư duy Toán học<select id="kt-f-exam-math">' + examOptions('TSA', 'math', ids[0]) + '</select></label>'
+                + '<label>Phần 2 · Tư duy Đọc hiểu<select id="kt-f-exam-reading">' + examOptions('TSA', 'reading', ids[1]) + '</select></label>'
+                + '<label>Phần 3 · Tư duy Khoa học<select id="kt-f-exam-science">' + examOptions('TSA', 'science', ids[2]) + '</select></label>'
+                + '</div>';
+        }
+        return '<label>Chọn đề<select id="kt-f-exam-single">' + examOptions(type, null, examId) + '</select></label>';
+    }
+
+    // ---------- hành động ----------
+    window.vlcmKhaoThiSelect = function (id) { state.selectedId = id; renderKhaoThi(); };
+    window.vlcmKhaoThiInterest = function () {
+        var u = user() || {};
+        fbFetch('mockExamInterest/' + encodeURIComponent(myKey()), {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: u.name || '', email: email(), at: Date.now() })
+        }).then(function () { toast('🔔 Đã đăng ký! Mở đại hội thi thử, VLCM sẽ thông báo cho bạn.'); })
+          .catch(function () { toast('Chưa gửi được đăng ký, bạn thử lại sau nhé.'); });
+    };
+    window.vlcmKhaoThiRegister = function (ev) {
+        ev.preventDefault();
+        var ex = selectedExam(); if (!ex) return false;
+        var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+        var reg = {
+            name: val('kt-reg-name') || (user() && user().name) || 'Thí sinh',
+            school: val('kt-reg-school'), className: val('kt-reg-class'),
+            province: val('kt-reg-province'), email: email(), at: Date.now()
+        };
+        fbFetch('mockExams/' + ex.id + '/registrations/' + encodeURIComponent(myKey()), {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reg)
+        }).then(function () {
+            if (!state.exams[ex.id].registrations) state.exams[ex.id].registrations = {};
+            state.exams[ex.id].registrations[myKey()] = reg;
+            toast('🎉 Đăng ký thành công! Hẹn bạn đúng giờ thi nhé.');
+            renderKhaoThi();
+        }).catch(function () { toast('Chưa đăng ký được, bạn kiểm tra mạng rồi thử lại nhé.'); });
+        return false;
+    };
+    window.vlcmKhaoThiEnter = function () {
+        var ex = selectedExam(); if (!ex) return;
+        var phase = phaseOf(ex);
+        if (phase !== 'live' && !isTeacher()) { toast('Chưa tới giờ thi, bạn chờ đếm ngược nhé.'); return; }
+        var reg = (ex.registrations || {})[myKey()] || {};
+        var mock = {
+            mockExamId: ex.id, examType: ex.examType, durationMin: ex.durationMin,
+            name: reg.name || (user() && user().name) || '', school: reg.school || '',
+            province: reg.province || '', startedAt: Date.now()
+        };
+        if (ex.examType === 'TSA_COMBO') {
+            // Ghép đề TSA mở tab trình duyệt mới như luồng ghép đề hiện tại;
+            // thông tin kỳ khảo thí đi theo handoff sang tab mới.
+            window.__vlcmMockExamPending = mock;
+            if (typeof setTsaComboPick === 'function') {
+                setTsaComboPick('math', ex.examIds[0]);
+                setTsaComboPick('reading', ex.examIds[1]);
+                setTsaComboPick('science', ex.examIds[2]);
+            }
+            if (typeof startTsaCombo === 'function') startTsaCombo();
+            else toast('Chưa mở được phòng thi, bạn tải lại trang nhé.');
+        } else {
+            mock.examId = ex.examId;
+            window.__vlcmMockExam = mock;
+            if (typeof openConfirmModal === 'function') openConfirmModal(ex.examId);
+        }
+    };
+    // exam.js gọi khi nộp bài: ghi kết quả lần đầu vào bảng xếp hạng
+    window.vlcmMockExamRecordResult = function (payload) {
+        var mock = window.__vlcmMockExam;
+        if (!mock || !mock.mockExamId) return;
+        window.__vlcmMockExam = null;
+        window.__vlcmMockExamPending = null;
+        var record = {
+            name: mock.name || (user() && user().name) || 'Thí sinh',
+            school: mock.school || '', province: mock.province || '',
+            email: email(), score: payload.score, correct: payload.correct,
+            total: payload.total, timeSec: payload.timeSec, at: Date.now()
+        };
+        var path = 'mockExams/' + mock.mockExamId + '/results/' + encodeURIComponent(myKey());
+        fbFetch(path).then(function (existing) {
+            if (existing) return null; // chỉ tính lần nộp đầu tiên
+            return fbFetch(path, {
+                method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(record)
+            });
+        }).then(function () {
+            state.exams = null; // tải lại khi mở trang Khảo thí để thấy xếp hạng mới
+            toast('🏆 Đã ghi điểm khảo thí của bạn vào bảng xếp hạng toàn quốc!');
+        }).catch(function () {
+            try { localStorage.setItem('vlcm_mock_result_pending', JSON.stringify({ path: path, record: record })); } catch (e) {}
+        });
+    };
+
+    window.vlcmKhaoThiNewForm = function () { state.editingId = null; state.formOpen = true; renderKhaoThi(); };
+    window.vlcmKhaoThiEditForm = function () {
+        var ex = selectedExam(); if (!ex) return;
+        state.editingId = ex.id; state.formOpen = true; renderKhaoThi();
+    };
+    window.vlcmKhaoThiTypeChange = function () {
+        var type = document.getElementById('kt-f-type').value;
+        var box = document.getElementById('kt-f-exam-pickers');
+        if (box) box.innerHTML = examPickersHtml(type, [], '');
+        var dur = document.getElementById('kt-f-duration');
+        if (dur) dur.value = type === 'TSA_COMBO' ? 150 : type === 'HSA' ? 75 : 90;
+    };
+    window.vlcmKhaoThiSave = function (ev) {
+        ev.preventDefault();
+        if (!isTeacher()) return false;
+        var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+        var ts = function (id) { var v = val(id); return v ? new Date(v).getTime() : 0; };
+        var type = val('kt-f-type');
+        var data = {
+            name: val('kt-f-name'), examType: type,
+            durationMin: Math.max(10, Math.min(300, parseInt(val('kt-f-duration'), 10) || 150)),
+            regStart: ts('kt-f-reg-start'), regEnd: ts('kt-f-reg-end'), examStart: ts('kt-f-exam-start'),
+            description: val('kt-f-desc'), rules: val('kt-f-rules'), prizes: val('kt-f-prizes'),
+            updatedAt: Date.now()
+        };
+        if (type === 'TSA_COMBO') {
+            data.examIds = [val('kt-f-exam-math'), val('kt-f-exam-reading'), val('kt-f-exam-science')];
+            data.examId = null;
+            if (data.examIds.some(function (id) { return !id; })) { toast('Bạn chọn đủ 3 đề cho 3 phần nhé.'); return false; }
+        } else {
+            data.examId = val('kt-f-exam-single');
+            data.examIds = null;
+            if (!data.examId) { toast('Bạn chọn đề thi nhé.'); return false; }
+        }
+        if (!data.name || !data.regStart || !data.regEnd || !data.examStart) { toast('Bạn điền đủ tên kỳ và lịch trình nhé.'); return false; }
+        if (data.regEnd < data.regStart || data.examStart < data.regStart) { toast('Lịch trình chưa hợp lí: đóng đăng ký/giờ thi phải sau lúc mở đăng ký.'); return false; }
+        var id = state.editingId || ('ky-' + Date.now().toString(36));
+        if (!state.editingId) data.createdAt = Date.now();
+        // PATCH để không xóa registrations/results đã có khi sửa kỳ
+        fbFetch('mockExams/' + id, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+        }).then(function () {
+            state.exams[id] = Object.assign({}, state.exams[id] || {}, data);
+            state.selectedId = id; state.editingId = null; state.formOpen = false;
+            try { localStorage.setItem(LS_CACHE, JSON.stringify(state.exams)); } catch (e) {}
+            toast('🏆 Đã mở kỳ khảo thí: ' + data.name);
+            renderKhaoThi();
+        }).catch(function () { toast('Chưa lưu được kỳ khảo thí, bạn kiểm tra mạng/quyền Firebase nhé.'); });
+        return false;
+    };
+    window.vlcmKhaoThiDelete = function () {
+        if (!isTeacher() || !state.editingId) return;
+        if (!confirm('Xóa kỳ khảo thí này cùng danh sách đăng ký và bảng xếp hạng?')) return;
+        var id = state.editingId;
+        fbFetch('mockExams/' + id, { method: 'DELETE' }).then(function () {
+            delete state.exams[id];
+            state.editingId = null; state.formOpen = false; state.selectedId = null;
+            toast('Đã xóa kỳ khảo thí.');
+            renderKhaoThi();
+        }).catch(function () { toast('Chưa xóa được, bạn thử lại nhé.'); });
+    };
+
+    // Cho stub kiểm tra logic
+    window.__vlcmKhaoThiTest = { phaseOf: phaseOf, fmtCountdown: fmtCountdown, leaderboard: leaderboard, sortedExams: sortedExams, state: state };
+})();
