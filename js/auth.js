@@ -213,6 +213,13 @@
                     });
                 } catch (e) { console.error('Lỗi lưu mật khẩu mới:', e); }
             }
+            // Mật khẩu đã đổi: phiên đã lưu của tài khoản này không còn
+            // hiệu lực, buộc đăng nhập lại bằng mật khẩu mới.
+            try {
+                const savedSession = (typeof vlcmReadSavedSession === 'function') ? vlcmReadSavedSession() : null;
+                if (savedSession && savedSession.email === fpEmail
+                    && typeof vlcmClearSavedSession === 'function') vlcmClearSavedSession();
+            } catch (e) {}
             document.getElementById('fp-step-3').classList.add('hidden');
             document.getElementById('fp-step-done').classList.remove('hidden');
         }
@@ -229,6 +236,94 @@
         } catch (e) {}
 
         
+        // --- KHÔI PHỤC PHIÊN ĐÃ LƯU KHI TẢI TRANG / MỞ TAB MỚI ---
+        // Chạy ngay khi DOM sẵn sàng, TRƯỚC handoff phòng luyện/ghép đề
+        // (hai cơ chế đó chờ 350ms): kể cả handoff lỗi hay hết hạn, tab
+        // mới vẫn đã đăng nhập và vào đúng phòng theo ?phongluyen=.
+        let vlcmSessionRestoreAttempted = false;
+        function vlcmRestoreSavedSession() {
+            if (vlcmSessionRestoreAttempted || currentUser || currentSessionEmail) return false;
+            vlcmSessionRestoreAttempted = true;
+            if (typeof vlcmReadSavedSession !== 'function') return false;
+            const saved = vlcmReadSavedSession();
+            if (!saved) return false;
+            // Ưu tiên hồ sơ đầy đủ đã có trên máy này (yaecute_users giữ
+            // savedAnswers để xem lại đáp án); phiên đã lưu là bản nhẹ.
+            let user = saved.user;
+            try {
+                const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}') || {};
+                const local = users[saved.email];
+                if (local && typeof local === 'object') {
+                    user = Object.assign({}, saved.user, local);
+                    const savedHist = Array.isArray(saved.user.examHistory) ? saved.user.examHistory : [];
+                    const localHist = Array.isArray(local.examHistory) ? local.examHistory : [];
+                    user.examHistory = localHist.length >= savedHist.length ? localHist : savedHist;
+                }
+            } catch (e) {}
+            currentSessionEmail = saved.email;
+            currentUser = (typeof vlcmStripSecrets === 'function')
+                ? vlcmStripSecrets(user) : Object.assign({}, user);
+            if (!Array.isArray(currentUser.examHistory)) currentUser.examHistory = [];
+            currentUser.balance = Math.max(0, Math.round(Number(currentUser.balance) || 0));
+            if (!Array.isArray(currentUser.walletHistory)) currentUser.walletHistory = [];
+            // Vào đúng phòng nếu URL có ?phongluyen=tsa|hsa|thpt, còn lại
+            // về trang chủ (ghép đề ?ghepde=1 sẽ tự chuyển sang sảnh thi).
+            let view = 'home';
+            try {
+                const room = new URLSearchParams(location.search).get('phongluyen');
+                const roomViews = { tsa: 'exam-list', hsa: 'exam-hsa-list', thpt: 'exam-school-list' };
+                if (room && roomViews[String(room).toLowerCase()]) view = roomViews[String(room).toLowerCase()];
+            } catch (e) {}
+            // Đã đăng nhập thì không mở xem trước khách #de-mau nữa.
+            try {
+                if (location.hash === '#de-mau' && window.history && window.history.replaceState) {
+                    window.history.replaceState(null, '', location.pathname + location.search);
+                }
+            } catch (e) {}
+            // Hiện giao diện TRƯỚC mọi đồng bộ phụ, mỗi hàm bọc try/catch
+            // riêng: một hàm phụ lỗi không kéo sập khôi phục đăng nhập.
+            const nameEl = document.getElementById('display-user-name');
+            if (nameEl) nameEl.textContent = currentUser.name || '';
+            const authView = document.getElementById('view-auth');
+            const appView = document.getElementById('app-container');
+            if (authView) { authView.classList.add('hidden'); authView.style.opacity = ''; }
+            if (appView) { appView.classList.replace('hidden', 'flex'); appView.classList.remove('hidden'); appView.style.opacity = ''; }
+            const safeCall = (fn) => { try { if (typeof fn === 'function') fn(); } catch (e) {} };
+            safeCall(() => { if (typeof switchView === 'function') switchView(view); });
+            safeCall(() => { if (typeof renderExamLists === 'function') renderExamLists(); });
+            safeCall(() => { if (typeof migrateLegacyDeviceScopes === 'function') migrateLegacyDeviceScopes(); });
+            safeCall(() => { if (typeof cacheAccountScopes === 'function' && typeof getVipScopes === 'function') cacheAccountScopes(getVipScopes()); });
+            safeCall(() => { if (typeof checkAndUpdateStreakOnLogin === 'function') checkAndUpdateStreakOnLogin(); });
+            safeCall(() => { if (typeof updateShopBadge === 'function') updateShopBadge(); });
+            safeCall(() => { if (typeof ensureCurrentUserSbd === 'function') ensureCurrentUserSbd(); });
+            safeCall(() => { if (typeof syncScoresFromHistory === 'function') syncScoresFromHistory(); });
+            safeCall(() => {
+                if (typeof loadMixedExamsForUser === 'function') {
+                    const mixed = loadMixedExamsForUser();
+                    if (mixed && typeof mixed.then === 'function') {
+                        mixed.then(() => { if (typeof filterTHPT === 'function') filterTHPT('math'); }).catch(() => {});
+                    }
+                }
+            });
+            safeCall(() => { if (typeof persistExamHistoryToFirebase === 'function') persistExamHistoryToFirebase(); });
+            safeCall(() => { if (typeof syncPublicScore === 'function') syncPublicScore(); });
+            safeCall(() => { if (typeof applyAppTheme === 'function') applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury'); });
+            safeCall(() => { if (typeof applyAppFont === 'function') applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam'); });
+            safeCall(() => { if (typeof renderUserAvatar === 'function') renderUserAvatar(); });
+            safeCall(() => { if (typeof refreshVlcmWalletBalance === 'function') refreshVlcmWalletBalance(); });
+            safeCall(() => { if (typeof loadCoursePrices === 'function') loadCoursePrices(true); });
+            safeCall(() => { if (typeof renderExamCountdown === 'function') renderExamCountdown(); });
+            safeCall(() => { if (typeof preloadExamQuestionsWhenIdle === 'function') preloadExamQuestionsWhenIdle(); });
+            // Làm mới bản phiên đã lưu (hồ sơ vừa gộp có thể mới hơn).
+            safeCall(() => { if (typeof vlcmSaveSession === 'function') vlcmSaveSession(); });
+            return true;
+        }
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', vlcmRestoreSavedSession);
+        } else {
+            setTimeout(vlcmRestoreSavedSession, 0);
+        }
+
         async function performRegister(event) {
             event.preventDefault();
             const termsBox = document.getElementById('reg-terms');
@@ -514,6 +609,9 @@
                 currentSessionEmail = email;
                 // Phiên đăng nhập không giữ mật khẩu/bản băm trong bộ nhớ.
                 currentUser = vlcmStripSecrets(userData);
+                // Lưu phiên bền trên máy này: tải lại trang/mở tab mới
+                // tự đăng nhập lại, không phụ thuộc handoff một lần.
+                if (typeof vlcmSaveSession === 'function') vlcmSaveSession();
                 if (!currentUser.examHistory) currentUser.examHistory = [];
                 currentUser.balance = Math.max(0, Math.round(Number(currentUser.balance) || 0));
                 if (!Array.isArray(currentUser.walletHistory)) currentUser.walletHistory = [];
@@ -571,6 +669,7 @@
             // tài khoản đăng nhập tiếp theo chỉ thấy quyền của chính nó.
             currentSessionEmail = null;
             currentUser = null;
+            if (typeof vlcmClearSavedSession === 'function') vlcmClearSavedSession();
             if (typeof vlcmClearAuthTokens === 'function') vlcmClearAuthTokens();
             if (typeof closeMoneyHub === 'function') closeMoneyHub();
             if (typeof updateShopBadge === 'function') updateShopBadge();

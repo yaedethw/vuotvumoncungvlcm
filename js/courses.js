@@ -814,32 +814,12 @@
                 + Math.floor(Math.random() * 1e12).toString(36);
         }
         function vlcmPracticeSafeUser() {
-            let copy;
-            if (typeof vlcmStripSecrets === 'function') copy = vlcmStripSecrets(currentUser);
-            else {
-                copy = Object.assign({}, currentUser || {});
-                delete copy.password;
-                delete copy.passwordHash;
-                delete copy.passwordSalt;
-                delete copy.passwordAlgo;
-            }
-            copy = Object.assign({}, copy || {});
-            // Hồ sơ lớn (lịch sử nhiều bài + avatar) nhân đôi sang
-            // localStorage dễ chạm quota làm handoff/restore thất bại:
-            // bỏ phần nặng không cần cho danh sách phòng ở tab mới.
-            if (typeof copy.avatar === 'string' && copy.avatar.length > 60000) delete copy.avatar;
-            if (Array.isArray(copy.examHistory)) {
-                copy.examHistory = copy.examHistory.map((entry) => {
-                    if (!entry || typeof entry !== 'object') return entry;
-                    const slim = Object.assign({}, entry);
-                    delete slim.savedAnswers;
-                    delete slim.topicStats;
-                    return slim;
-                });
-            }
-            if (Array.isArray(copy.walletHistory) && copy.walletHistory.length > 20) {
-                copy.walletHistory = copy.walletHistory.slice(0, 20);
-            }
+            if (typeof vlcmSlimUserForStorage === 'function') return vlcmSlimUserForStorage(currentUser);
+            const copy = Object.assign({}, currentUser || {});
+            delete copy.password;
+            delete copy.passwordHash;
+            delete copy.passwordSalt;
+            delete copy.passwordAlgo;
             return copy;
         }
         function openPracticeRoom(room, cardEl) {
@@ -851,6 +831,10 @@
             }
             const token = vlcmPracticeToken();
             const url = vlcmPracticeHandoffUrl(key, token);
+            // Lưu phiên bền TRƯỚC khi mở tab: học sinh đăng nhập từ bản
+            // cũ chưa có phiên đã lưu cũng được ghi ngay lúc bấm phòng,
+            // tab mới tự khôi phục đăng nhập kể cả khi handoff hỏng.
+            const sessionSaved = (typeof vlcmSaveSession === 'function') ? vlcmSaveSession() : false;
             try {
                 // Dọn bản ghi cũ hết hạn; mỗi token một bản ghi riêng để
                 // bấm nhanh nhiều phòng không ghi đè handoff của tab trước.
@@ -866,8 +850,12 @@
                     email: currentSessionEmail, user: vlcmPracticeSafeUser()
                 }));
             } catch (e) {
-                showToast('Trình duyệt chưa cho chuyển phiên sang tab mới, bạn thử lại nhé.');
-                return false;
+                // Handoff ghi hỏng (quota...) nhưng phiên bền đã lưu thì
+                // tab mới vẫn tự đăng nhập và vào đúng phòng theo URL.
+                if (!sessionSaved) {
+                    showToast('Trình duyệt chưa cho chuyển phiên sang tab mới, bạn thử lại nhé.');
+                    return false;
+                }
             }
             const fallback = document.getElementById('practice-popup-fallback');
             if (fallback) { fallback.classList.add('hidden'); fallback.innerHTML = ''; }
@@ -949,6 +937,12 @@
                 || !Number.isFinite(Number(data.ts)) || now - Number(data.ts) > 3 * 60 * 1000
                 || Number(data.ts) - now > 60 * 1000
                 || !data.user || typeof data.user !== 'object' || !data.email) {
+                // Handoff hỏng/hết hạn nhưng phiên bền đã khôi phục đăng
+                // nhập: vào thẳng phòng theo URL, không văng đăng nhập.
+                if (currentUser && currentSessionEmail) {
+                    try { switchView(room ? VLCM_PRACTICE_ROOMS[room].view : 'home'); } catch (e) {}
+                    return true;
+                }
                 showToast('Liên kết vào phòng luyện đã hết hạn, bạn quay lại tab cũ bấm chọn phòng lại nhé.');
                 return false;
             }
@@ -958,6 +952,7 @@
             if (!Array.isArray(currentUser.examHistory)) currentUser.examHistory = [];
             currentUser.balance = Math.max(0, Math.round(Number(currentUser.balance) || 0));
             if (!Array.isArray(currentUser.walletHistory)) currentUser.walletHistory = [];
+            if (typeof vlcmSaveSession === 'function') vlcmSaveSession();
             // Hiện giao diện phòng TRƯỚC mọi đồng bộ phụ: một hàm phụ
             // ném lỗi (vd ghi localStorage chạm quota vì hồ sơ lớn) không
             // được làm tab mới kẹt ở màn hình đăng nhập.

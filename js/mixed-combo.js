@@ -933,12 +933,19 @@
                 showToast('Chưa đủ đề để ghép TSA, bạn thử lại nhé.'); return;
             }
             const token = Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36);
+            // Lưu phiên bền trước: tab ghép đề tự khôi phục đăng nhập
+            // kể cả khi handoff một lần này ghi hỏng/hết hạn.
+            if (typeof vlcmSaveSession === 'function') vlcmSaveSession();
             try {
                 localStorage.setItem(TSA_COMBO_HANDOFF_KEY, JSON.stringify({
                     token, examIds, mode: fixedMode || tsaComboMode, ts: Date.now(),
                     mockExam: window.__vlcmMockExamPending || null,
                     email: currentSessionEmail,
-                    user: (typeof vlcmStripSecrets === 'function' ? vlcmStripSecrets(currentUser) : currentUser)
+                    // Hồ sơ làm nhẹ như phòng luyện: bản đầy đủ (lịch sử
+                    // + avatar) dễ chạm quota làm handoff ghi hỏng.
+                    user: (typeof vlcmSlimUserForStorage === 'function'
+                        ? vlcmSlimUserForStorage(currentUser)
+                        : (typeof vlcmStripSecrets === 'function' ? vlcmStripSecrets(currentUser) : currentUser))
                 }));
             } catch (e) {}
             const url = tsaComboHandoffUrl(token);
@@ -984,12 +991,16 @@
                 || !data.user || !data.email
                 || !Array.isArray(data.examIds) || data.examIds.length !== 3
                 || data.examIds.some(id => !examsMeta.find(e => e.id === id))) {
+                // Phiên bền đã khôi phục đăng nhập thì ở lại trong app,
+                // chỉ báo liên kết ghép đề hết hạn, không văng đăng nhập.
                 showToast('Liên kết ghép đề đã hết hạn, bạn quay lại tab cũ bấm Bắt đầu lại nhé.');
                 return;
             }
             currentSessionEmail = data.email;
-            currentUser = data.user;
-            if (!currentUser.examHistory) currentUser.examHistory = [];
+            currentUser = (typeof vlcmStripSecrets === 'function')
+                ? vlcmStripSecrets(data.user) : Object.assign({}, data.user);
+            if (!Array.isArray(currentUser.examHistory)) currentUser.examHistory = [];
+            if (typeof vlcmSaveSession === 'function') vlcmSaveSession();
             if (typeof migrateLegacyDeviceScopes === 'function') migrateLegacyDeviceScopes();
             if (typeof cacheAccountScopes === 'function' && typeof getVipScopes === 'function') cacheAccountScopes(getVipScopes());
             const nameEl = document.getElementById('display-user-name');

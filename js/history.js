@@ -82,6 +82,7 @@
                 });
                 localStorage.setItem('yaecute_users', JSON.stringify(users));
             } catch (e) { /* Máy đầy bộ nhớ: vẫn giữ trong phiên + Firebase */ }
+            if (typeof vlcmSaveSession === 'function') vlcmSaveSession();
         }
         function rehydrateExamHistoryFromLocal() {
             if (!currentUser || !currentSessionEmail) return normalizeExamHistoryList(currentUser && currentUser.examHistory);

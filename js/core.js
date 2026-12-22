@@ -18,6 +18,83 @@
         // --- CÁC BIẾN TOÀN CỤC ---
         let currentSessionEmail = null;
         let currentUser = null;
+
+        // --- PHIÊN ĐĂNG NHẬP BỀN TRÊN MÁY NÀY ---
+        // Trước đây phiên chỉ nằm trong bộ nhớ của từng tab: mở tab mới
+        // (phòng luyện/ghép đề) phải chuyển phiên một lần qua handoff,
+        // handoff lỗi/hết hạn là tab mới văng về sảnh đăng nhập. Nay lưu
+        // phiên (email + hồ sơ ĐÃ BỎ mật khẩu/bản băm, làm nhẹ) vào
+        // localStorage khi đăng nhập; tải trang/tab mới tự khôi phục.
+        // Đăng xuất xóa phiên đã lưu. Handoff token chỉ còn nhiệm vụ
+        // đưa vào đúng phòng/đề, không còn là điều kiện để được đăng nhập.
+        const VLCM_SESSION_KEY = 'vlcm_session_v1';
+        function vlcmSlimUserForStorage(user) {
+            let copy;
+            if (typeof vlcmStripSecrets === 'function') copy = vlcmStripSecrets(user);
+            else {
+                copy = Object.assign({}, user || {});
+                delete copy.password;
+                delete copy.passwordHash;
+                delete copy.passwordSalt;
+                delete copy.passwordAlgo;
+            }
+            copy = Object.assign({}, copy || {});
+            // Hồ sơ lớn (lịch sử nhiều bài + avatar) nhân đôi sang
+            // localStorage dễ chạm quota: bỏ phần nặng không cần cho
+            // việc khôi phục phiên/vào phòng ở tab mới.
+            if (typeof copy.avatar === 'string' && copy.avatar.length > 60000) delete copy.avatar;
+            if (Array.isArray(copy.examHistory)) {
+                copy.examHistory = copy.examHistory.map((entry) => {
+                    if (!entry || typeof entry !== 'object') return entry;
+                    const slim = Object.assign({}, entry);
+                    delete slim.savedAnswers;
+                    delete slim.topicStats;
+                    return slim;
+                });
+            }
+            if (Array.isArray(copy.walletHistory) && copy.walletHistory.length > 20) {
+                copy.walletHistory = copy.walletHistory.slice(0, 20);
+            }
+            return copy;
+        }
+        function vlcmSaveSession(email, user) {
+            const saveEmail = email || currentSessionEmail;
+            const saveUser = user || currentUser;
+            if (!saveEmail || !saveUser || typeof saveUser !== 'object') return false;
+            const slim = vlcmSlimUserForStorage(saveUser);
+            try {
+                localStorage.setItem(VLCM_SESSION_KEY, JSON.stringify({
+                    v: 1, email: saveEmail, user: slim, savedAt: Date.now()
+                }));
+                return true;
+            } catch (e) {
+                // Chạm quota: thử bản nhẹ hơn nữa (bỏ avatar, giữ 50 bài
+                // gần nhất) thay vì mất hẳn phiên.
+                try {
+                    const lighter = Object.assign({}, slim);
+                    delete lighter.avatar;
+                    if (Array.isArray(lighter.examHistory)) lighter.examHistory = lighter.examHistory.slice(0, 50);
+                    delete lighter.walletHistory;
+                    localStorage.setItem(VLCM_SESSION_KEY, JSON.stringify({
+                        v: 1, email: saveEmail, user: lighter, savedAt: Date.now()
+                    }));
+                    return true;
+                } catch (e2) { return false; }
+            }
+        }
+        function vlcmClearSavedSession() {
+            try { localStorage.removeItem(VLCM_SESSION_KEY); } catch (e) {}
+        }
+        function vlcmReadSavedSession() {
+            let data = null;
+            try { data = JSON.parse(localStorage.getItem(VLCM_SESSION_KEY) || 'null'); } catch (e) {}
+            if (!data || typeof data !== 'object'
+                || typeof data.email !== 'string' || !data.email.includes('@')
+                || !data.user || typeof data.user !== 'object' || Array.isArray(data.user)) {
+                return null;
+            }
+            return data;
+        }
         let currentExamId = null;
         let currentExamType = 'TSA'; 
         let userAnswers = {};
@@ -170,6 +247,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
         }
         function persistCurrentUserProfile() {
             if (!currentUser || !currentSessionEmail) return;
+            vlcmSaveSession();
             try {
                 const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}');
                 users[currentSessionEmail] = vlcmMergeLocalSecrets(users[currentSessionEmail], currentUser);
