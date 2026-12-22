@@ -821,7 +821,7 @@
             delete copy.passwordAlgo;
             return copy;
         }
-        function openPracticeRoom(room) {
+        function openPracticeRoom(room, cardEl) {
             const key = vlcmPracticeRoomKey(room);
             if (!key) { showToast('Phòng luyện này chưa sẵn sàng, bạn chọn phòng khác nhé.'); return false; }
             if (!currentUser || !currentSessionEmail) {
@@ -850,7 +850,49 @@
             }
             const fallback = document.getElementById('practice-popup-fallback');
             if (fallback) { fallback.classList.add('hidden'); fallback.innerHTML = ''; }
-            const win = window.open(url, '_blank');
+            // Chống popup-blocked: mở tab trống NGAY trong thao tác bấm
+            // (còn "user activation"), chạy animation trên thẻ ở tab cũ
+            // rồi mới điều hướng tab trống sang phòng luyện. Delay trước
+            // window.open sẽ bị trình duyệt chặn popup.
+            const win = window.open('', '_blank');
+            if (win && !win.closed) {
+                try {
+                    win.document.write('<!doctype html><title>VLCM — Đang mở phòng '
+                        + VLCM_PRACTICE_ROOMS[key].label + '…</title>'
+                        + '<body style="font-family:system-ui,sans-serif;display:flex;align-items:center;'
+                        + 'justify-content:center;min-height:100vh;margin:0;background:#0b1e4b;color:#fff">'
+                        + '<div style="text-align:center"><div style="font-size:40px;font-weight:900">VLCM</div>'
+                        + '<p style="font-size:18px;font-weight:700">Đang mở phòng '
+                        + VLCM_PRACTICE_ROOMS[key].label + '…</p></div></body>');
+                    win.document.close();
+                } catch (e) {}
+                const reduced = window.matchMedia
+                    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const card = cardEl && cardEl.classList && cardEl.classList.contains('vlcm-room-card')
+                    ? cardEl
+                    : document.querySelector('.vlcm-room-' + key);
+                const btn = card ? card.querySelector('.vlcm-practice-btn') : null;
+                const oldBtnHtml = btn ? btn.innerHTML : '';
+                if (!reduced && card) {
+                    card.classList.remove('vlcm-room-opening');
+                    void card.offsetWidth; // restart animation khi bấm lại
+                    card.classList.add('vlcm-room-opening');
+                }
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<span class="vlcm-room-spinner" aria-hidden="true"></span>'
+                        + 'Đang mở phòng ' + VLCM_PRACTICE_ROOMS[key].label + '…';
+                }
+                setTimeout(function () {
+                    try { win.opener = null; } catch (e) {}
+                    try { win.location.href = url; } catch (e) {}
+                    try { win.focus(); } catch (e) {}
+                    if (card) card.classList.remove('vlcm-room-opening');
+                    if (btn) { btn.disabled = false; btn.innerHTML = oldBtnHtml; }
+                }, reduced ? 0 : 620);
+                showToast('Đã mở phòng ' + VLCM_PRACTICE_ROOMS[key].label + ' ở tab mới nhé.');
+                return true;
+            }
             if (!win || win.closed) {
                 if (fallback) {
                     fallback.innerHTML = '<p>Trình duyệt đã chặn mở tab mới. Bạn bấm nút dưới đây để vào phòng '
@@ -865,10 +907,7 @@
                 }
                 return false;
             }
-            try { win.opener = null; } catch (e) {}
-            try { win.focus(); } catch (e) {}
-            showToast('Đã mở phòng ' + VLCM_PRACTICE_ROOMS[key].label + ' ở tab mới nhé.');
-            return true;
+            return false;
         }
         function vlcmPracticeRestoreFromHandoff() {
             let params;
