@@ -798,8 +798,9 @@
             return Object.prototype.hasOwnProperty.call(VLCM_PRACTICE_ROOMS, key) ? key : null;
         }
         function vlcmPracticeHandoffUrl(room, token) {
-            return location.pathname + '?phongluyen=' + encodeURIComponent(room)
+            const path = location.pathname + '?phongluyen=' + encodeURIComponent(room)
                 + '&token=' + encodeURIComponent(token);
+            try { return new URL(path, location.href).href; } catch (e) { return path; }
         }
         function vlcmPracticeToken() {
             try {
@@ -813,12 +814,32 @@
                 + Math.floor(Math.random() * 1e12).toString(36);
         }
         function vlcmPracticeSafeUser() {
-            if (typeof vlcmStripSecrets === 'function') return vlcmStripSecrets(currentUser);
-            const copy = Object.assign({}, currentUser || {});
-            delete copy.password;
-            delete copy.passwordHash;
-            delete copy.passwordSalt;
-            delete copy.passwordAlgo;
+            let copy;
+            if (typeof vlcmStripSecrets === 'function') copy = vlcmStripSecrets(currentUser);
+            else {
+                copy = Object.assign({}, currentUser || {});
+                delete copy.password;
+                delete copy.passwordHash;
+                delete copy.passwordSalt;
+                delete copy.passwordAlgo;
+            }
+            copy = Object.assign({}, copy || {});
+            // Hồ sơ lớn (lịch sử nhiều bài + avatar) nhân đôi sang
+            // localStorage dễ chạm quota làm handoff/restore thất bại:
+            // bỏ phần nặng không cần cho danh sách phòng ở tab mới.
+            if (typeof copy.avatar === 'string' && copy.avatar.length > 60000) delete copy.avatar;
+            if (Array.isArray(copy.examHistory)) {
+                copy.examHistory = copy.examHistory.map((entry) => {
+                    if (!entry || typeof entry !== 'object') return entry;
+                    const slim = Object.assign({}, entry);
+                    delete slim.savedAnswers;
+                    delete slim.topicStats;
+                    return slim;
+                });
+            }
+            if (Array.isArray(copy.walletHistory) && copy.walletHistory.length > 20) {
+                copy.walletHistory = copy.walletHistory.slice(0, 20);
+            }
             return copy;
         }
         function openPracticeRoom(room, cardEl) {
@@ -884,7 +905,6 @@
                         + 'Đang mở phòng ' + VLCM_PRACTICE_ROOMS[key].label + '…';
                 }
                 setTimeout(function () {
-                    try { win.opener = null; } catch (e) {}
                     try { win.location.href = url; } catch (e) {}
                     try { win.focus(); } catch (e) {}
                     if (card) card.classList.remove('vlcm-room-opening');
@@ -938,33 +958,39 @@
             if (!Array.isArray(currentUser.examHistory)) currentUser.examHistory = [];
             currentUser.balance = Math.max(0, Math.round(Number(currentUser.balance) || 0));
             if (!Array.isArray(currentUser.walletHistory)) currentUser.walletHistory = [];
-            if (typeof migrateLegacyDeviceScopes === 'function') migrateLegacyDeviceScopes();
-            if (typeof cacheAccountScopes === 'function' && typeof getVipScopes === 'function') cacheAccountScopes(getVipScopes());
-            if (typeof checkAndUpdateStreakOnLogin === 'function') checkAndUpdateStreakOnLogin();
-            if (typeof updateShopBadge === 'function') updateShopBadge();
-            if (typeof ensureCurrentUserSbd === 'function') ensureCurrentUserSbd();
-            if (typeof syncScoresFromHistory === 'function') syncScoresFromHistory();
-            if (typeof loadMixedExamsForUser === 'function') {
-                const mixed = loadMixedExamsForUser();
-                if (mixed && typeof mixed.then === 'function') {
-                    mixed.then(() => { if (typeof filterTHPT === 'function') filterTHPT('math'); }).catch(() => {});
-                }
-            }
-            if (typeof syncPublicScore === 'function') syncPublicScore();
+            // Hiện giao diện phòng TRƯỚC mọi đồng bộ phụ: một hàm phụ
+            // ném lỗi (vd ghi localStorage chạm quota vì hồ sơ lớn) không
+            // được làm tab mới kẹt ở màn hình đăng nhập.
             const nameEl = document.getElementById('display-user-name');
             if (nameEl) nameEl.textContent = currentUser.name || '';
-            if (typeof applyAppTheme === 'function') applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury');
-            if (typeof applyAppFont === 'function') applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
-            if (typeof renderUserAvatar === 'function') renderUserAvatar();
-            if (typeof refreshVlcmWalletBalance === 'function') refreshVlcmWalletBalance();
-            if (typeof loadCoursePrices === 'function') loadCoursePrices(true);
             const authView = document.getElementById('view-auth');
             const appView = document.getElementById('app-container');
-            if (authView) authView.classList.add('hidden');
-            if (appView) { appView.classList.replace('hidden', 'flex'); appView.classList.remove('hidden'); }
-            if (typeof renderExamLists === 'function') renderExamLists();
-            if (typeof preloadExamQuestionsWhenIdle === 'function') preloadExamQuestionsWhenIdle();
-            switchView(VLCM_PRACTICE_ROOMS[room].view);
+            if (authView) { authView.classList.add('hidden'); authView.style.opacity = ''; }
+            if (appView) { appView.classList.replace('hidden', 'flex'); appView.classList.remove('hidden'); appView.style.opacity = ''; }
+            const safeCall = (fn) => { try { if (typeof fn === 'function') fn(); } catch (e) {} };
+            safeCall(() => switchView(VLCM_PRACTICE_ROOMS[room].view));
+            safeCall(() => { if (typeof renderExamLists === 'function') renderExamLists(); });
+            safeCall(() => { if (typeof migrateLegacyDeviceScopes === 'function') migrateLegacyDeviceScopes(); });
+            safeCall(() => { if (typeof cacheAccountScopes === 'function' && typeof getVipScopes === 'function') cacheAccountScopes(getVipScopes()); });
+            safeCall(() => { if (typeof checkAndUpdateStreakOnLogin === 'function') checkAndUpdateStreakOnLogin(); });
+            safeCall(() => { if (typeof updateShopBadge === 'function') updateShopBadge(); });
+            safeCall(() => { if (typeof ensureCurrentUserSbd === 'function') ensureCurrentUserSbd(); });
+            safeCall(() => { if (typeof syncScoresFromHistory === 'function') syncScoresFromHistory(); });
+            safeCall(() => {
+                if (typeof loadMixedExamsForUser === 'function') {
+                    const mixed = loadMixedExamsForUser();
+                    if (mixed && typeof mixed.then === 'function') {
+                        mixed.then(() => { if (typeof filterTHPT === 'function') filterTHPT('math'); }).catch(() => {});
+                    }
+                }
+            });
+            safeCall(() => { if (typeof syncPublicScore === 'function') syncPublicScore(); });
+            safeCall(() => { if (typeof applyAppTheme === 'function') applyAppTheme(currentUser.theme || localStorage.getItem('vlcm_theme') || 'luxury'); });
+            safeCall(() => { if (typeof applyAppFont === 'function') applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam'); });
+            safeCall(() => { if (typeof renderUserAvatar === 'function') renderUserAvatar(); });
+            safeCall(() => { if (typeof refreshVlcmWalletBalance === 'function') refreshVlcmWalletBalance(); });
+            safeCall(() => { if (typeof loadCoursePrices === 'function') loadCoursePrices(true); });
+            safeCall(() => { if (typeof preloadExamQuestionsWhenIdle === 'function') preloadExamQuestionsWhenIdle(); });
             return true;
         }
         window.addEventListener('DOMContentLoaded', () => setTimeout(vlcmPracticeRestoreFromHandoff, 350));
