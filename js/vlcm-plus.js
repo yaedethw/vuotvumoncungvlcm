@@ -1102,8 +1102,8 @@
     };
 })();
 
-// Trang trí Noel toàn web: tuyết rơi, đèn dây, cây thông, ông già Noel
-(function () {
+// Trang trí Noel đã gỡ 23/12 theo yêu cầu Alice (vướng góc màn hình).
+(function () { return;
     function initNoel() {
         if (document.getElementById('vlcm-noel-snow')) return;
         var snow = document.createElement('div'); snow.id = 'vlcm-noel-snow';
