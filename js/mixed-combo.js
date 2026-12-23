@@ -1091,8 +1091,9 @@
                 s.index++;
                 s.awaitingNext = true;
                 // Giãn kíp: nộp xong một phần phải nghỉ 5 phút mới mở
-                // kíp phần tiếp theo (Alice chốt 23/12).
-                s.breakUntil = Date.now() + 5 * 60 * 1000;
+                // kíp phần tiếp theo — CHỈ khảo thí, luyện ghép thường
+                // không giãn (Alice chốt 23/12).
+                if (window.__vlcmMockExam && window.__vlcmMockExam.combo) s.breakUntil = Date.now() + 5 * 60 * 1000;
                 showTsaComboTransition(false);
                 return true;
             }
