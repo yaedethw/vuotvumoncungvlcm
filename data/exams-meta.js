@@ -206,6 +206,16 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: true,
     },
+    {
+        id: "tsa_toan_21",
+        type: "TSA",
+        category: "math",
+        title: "VLCMA021 - Tư Duy Toán Học",
+        questionsCount: 40,
+        time: 60,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
 
     // --- Tư duy Đọc hiểu ---
     {
@@ -309,6 +319,16 @@ const examsMeta = [
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
         isVip: true,
     },
+    {
+        id: "tsa_dochieu_21",
+        type: "TSA",
+        category: "reading",
+        title: "VLCMA021 - Tư Duy Đọc Hiểu",
+        questionsCount: 20,
+        time: 30,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
 
     // --- Tư duy Khoa học ---
     {
@@ -406,6 +426,16 @@ const examsMeta = [
         type: "TSA",
         category: "science",
         title: "VLCMA010 - Tư Duy Khoa Học",
+        questionsCount: 40,
+        time: 60,
+        img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
+        isVip: true,
+    },
+    {
+        id: "tsa_khoahoc_21",
+        type: "TSA",
+        category: "science",
+        title: "VLCMA021 - Tư Duy Khoa Học",
         questionsCount: 40,
         time: 60,
         img: "https://i.postimg.cc/FFbmqQ9X/A-nh-chu-p-ma-n-hi-nh-2026-10-14-004011.png",
