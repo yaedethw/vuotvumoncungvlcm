@@ -83,3 +83,35 @@
 .kt-table tr.kt-me td { background: #fef9c3; font-weight: 700; }
 @keyframes kt-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .kt-hero, .kt-card { animation: none; } }
+
+/* Thẻ xem điểm khảo thí — tối giản trắng viền mỏng */
+.kt-result-card {
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 1rem;
+    padding: 1.4rem 1.5rem 1.1rem; margin-bottom: 1.1rem; animation: kt-rise .5s ease both;
+}
+.kt-result-title { font-size: 1.2rem; font-weight: 800; color: #111827; margin: 0 0 1rem; }
+.kt-result-list { list-style: none; padding: 0; margin: 0; }
+.kt-result-list li {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: .55rem 0; font-size: 1rem;
+}
+.kt-result-list li > span:first-child { color: #6b7280; }
+.kt-result-list b { color: #111827; font-weight: 700; text-align: right; }
+.kt-result-badge {
+    background: #fef2f2; color: #dc2626; border: 1px solid #fecaca;
+    border-radius: 999px; padding: .25rem .9rem; font-size: .9rem; font-weight: 600; white-space: nowrap;
+}
+.kt-result-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    border-top: 1px solid #f3f4f6; margin-top: .8rem; padding-top: 1rem;
+}
+.kt-result-link {
+    background: none; border: none; cursor: pointer; padding: .4rem 0;
+    color: #dc2626; font-size: 1rem; font-weight: 600; font-family: inherit;
+}
+.kt-result-link:hover { text-decoration: underline; }
+.kt-result-status {
+    background: #22c55e; color: #fff; border-radius: .6rem;
+    padding: .65rem 1.6rem; font-size: 1rem; font-weight: 700; white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) { .kt-result-card { animation: none; } }

@@ -55,6 +55,11 @@
         var d = new Date(ts);
         return d.toLocaleDateString('vi-VN') + ' ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     }
+    function fmtD(ts) {
+        if (!ts) return '—';
+        var d = new Date(ts), p = function (n) { return String(n).padStart(2, '0'); };
+        return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
+    }
     function toLocalInput(ts) {
         if (!ts) return '';
         var d = new Date(ts), p = function (n) { return String(n).padStart(2, '0'); };
@@ -220,6 +225,22 @@
         box.innerHTML = html;
     }
 
+    // Thẻ xem điểm kiểu mẫu: trắng viền mỏng, nhãn xám trái / giá trị phải
+    function resultCardHtml(ex, myReg, myResult) {
+        if (!myReg && !myResult) return '';
+        return '<section class="kt-result-card">'
+            + '<h2 class="kt-result-title">' + esc(ex.name) + '</h2>'
+            + '<ul class="kt-result-list">'
+            + '<li><span>Hình thức thi:</span><span class="kt-result-badge">Thi thử trực tuyến VLCM</span></li>'
+            + '<li><span>Thời gian đăng ký:</span><b>' + fmtD(ex.regStart) + ' - ' + fmtD(ex.regEnd) + '</b></li>'
+            + '<li><span>Thời gian thi:</span><b>' + fmtDT(ex.examStart) + '</b></li>'
+            + '<li><span>Công bố điểm IRT:</span><b>' + (ex.resultReleaseAt ? fmtDT(ex.resultReleaseAt) : 'Chưa công bố') + '</b></li>'
+            + '</ul>'
+            + '<div class="kt-result-foot">'
+            + '<button type="button" class="kt-result-link" onclick="vlcmKhaoThiViewResult()">Xem kết quả</button>'
+            + '<span class="kt-result-status">' + (myResult ? 'Đã nộp bài' : 'Đã đăng ký') + '</span>'
+            + '</div></section>';
+    }
     function renderExamDetail(ex, list) {
         var now = Date.now();
         var phase = phaseOf(ex, now);
@@ -256,6 +277,8 @@
             + '<div id="kt-countdown" data-phase="' + phase + '" class="kt-countdown">' + fmtCountdown(cdTarget - now) + '</div></div>'
             + '</div>';
 
+        html += resultCardHtml(ex, myReg, myResult);
+
         // Lịch trình + thể lệ + giải thưởng
         html += '<div class="kt-grid">'
             + '<section class="kt-card"><h2>🗓️ Lịch trình</h2><ul class="kt-list">'
@@ -271,7 +294,7 @@
             + '</div>';
 
         // Đăng ký / vào thi
-        html += '<section class="kt-card kt-action">';
+        html += '<section class="kt-card kt-action" id="kt-my-result">';
         if (myResult && !resultsReleased(ex) && !isTeacher()) {
             html += '<h2>🎉 Bạn đã nộp bài</h2><p class="kt-text">Bài thi của bạn đang chờ chấm IRT. '
                 + esc(releaseText(ex)) + '</p>';
@@ -311,7 +334,7 @@
         // Bảng xếp hạng
         var board = leaderboard(ex);
         if (phase === 'live' || phase === 'finished' || board.length) {
-            html += '<section class="kt-card"><h2>🏆 Bảng xếp hạng toàn quốc</h2>';
+            html += '<section class="kt-card" id="kt-leaderboard"><h2>🏆 Bảng xếp hạng toàn quốc</h2>';
             if (!board.length) {
                 html += '<p class="kt-text">Chưa có thí sinh nào nộp bài.</p>';
             } else if (!resultsReleased(ex) && !isTeacher()) {
@@ -427,6 +450,15 @@
     }
 
     // ---------- hành động ----------
+    window.vlcmKhaoThiViewResult = function () {
+        var ex = selectedExam(); if (!ex) return;
+        if (!resultsReleased(ex) && !isTeacher()) {
+            toast('⏳ Bài thi đang chờ chấm IRT. ' + releaseText(ex));
+            return;
+        }
+        var el = document.getElementById('kt-my-result') || document.getElementById('kt-leaderboard');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
     window.vlcmKhaoThiSelect = function (id) { state.selectedId = id; renderKhaoThi(); };
     window.vlcmKhaoThiInterest = function () {
         // Chưa đăng nhập thì khóa rỗng: PUT vào .../interest/.json sẽ
