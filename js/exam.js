@@ -2841,6 +2841,8 @@ function openSubmitModal() {
                     hsaCombo: currentExamType === 'HSA' ? (hsaSelectedCombo || null) : null,
                     score: result.score,
                     scoreScale: result.scoreScale || null,
+                    mockExamId: (window.__vlcmMockExam && !window.__vlcmMockExam.teacherTrial) ? window.__vlcmMockExam.mockExamId : null,
+                    resultReleaseAt: (window.__vlcmMockExam && !window.__vlcmMockExam.teacherTrial) ? (window.__vlcmMockExam.resultReleaseAt || 0) : null,
                     total: result.total,
                     correct: result.correct,
                     partStats: historyPartStats,
@@ -2863,6 +2865,11 @@ function openSubmitModal() {
                 if (typeof persistExamHistoryToFirebase === 'function') persistExamHistoryToFirebase();
 
                 }
+                // Khảo thí chờ chấm IRT: chưa tới ngày công bố thì màn hình
+                // kết quả không hiện điểm/số câu đúng/xem đáp án.
+                const mockAwaitingIrt = typeof vlcmMockResultHidden === 'function' && vlcmMockResultHidden(window.__vlcmMockExam);
+                const mockReleaseAt = window.__vlcmMockExam ? (window.__vlcmMockExam.resultReleaseAt || 0) : 0;
+                window.__vlcmResultAwaitingIrt = !!mockAwaitingIrt;
                 // Khảo thí (đề đơn HSA/THPT): ghi điểm vào bảng xếp hạng kỳ thi
                 if (window.__vlcmMockExam && !window.__vlcmMockExam.combo && typeof vlcmMockExamRecordResult === 'function') {
                     vlcmMockExamRecordResult({ score: result.score, correct: result.correct, total: result.total, timeSec: timeSpent });
@@ -3082,12 +3089,31 @@ function openSubmitModal() {
                     }
                 }
 
+                const awaitingReviewBtn = document.getElementById('result-review-btn');
+                if (mockAwaitingIrt) {
+                    document.getElementById('result-score-title').innerText = 'Chờ chấm IRT';
+                    document.getElementById('result-score-sub').innerText = 'ĐÃ NỘP BÀI THÀNH CÔNG';
+                    document.getElementById('result-score-value').innerText = '—';
+                    document.getElementById('result-score-max').innerText = '';
+                    document.getElementById('result-exam-type-badge').innerText = mockReleaseAt
+                        ? 'Điểm sẽ được công bố vào ' + new Date(mockReleaseAt).toLocaleDateString('vi-VN') + ' ' + new Date(mockReleaseAt).toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'}) + ' sau khi chấm IRT'
+                        : 'Điểm sẽ được công bố sau khi chấm IRT (giáo viên sẽ thông báo ngày công bố)';
+                    document.getElementById('result-parts-box').classList.add('hidden');
+                    document.getElementById('result-tsa-sections').classList.add('hidden');
+                    const awaitingHsaDetail = document.getElementById('hsa-detail-box');
+                    if (awaitingHsaDetail) awaitingHsaDetail.classList.add('hidden');
+                    if (awaitingReviewBtn) awaitingReviewBtn.classList.add('hidden');
+                } else if (awaitingReviewBtn) {
+                    awaitingReviewBtn.classList.remove('hidden');
+                }
+
                 if (!window.__vlcmHomeworkMode) lastActiveViewBeforeExam = currentExamType === 'THPT' ? 'exam-school-list' : (currentExamType === 'HSA' ? 'exam-hsa-list' : 'exam-list');
             }
         }
 
         function closeResultAndGoHome() {
             window.__vlcmHomeworkMode = false;
+            window.__vlcmResultAwaitingIrt = false;
             setExamMode(false);
             exitExamFullscreen();
             document.getElementById('view-exam-result').classList.add('hidden');
@@ -3120,6 +3146,10 @@ function openSubmitModal() {
         }
 
         function openReviewExam() {
+            if (window.__vlcmResultAwaitingIrt) {
+                if (typeof showToast === 'function') showToast('Bài khảo thí đang chờ chấm IRT, chưa xem được đáp án nhé.');
+                return;
+            }
             if (window.__tsaComboResult && typeof tsaComboReview !== 'undefined' && tsaComboReview && currentExamId === tsaComboReview.parts[2].examId && !window.__tsaComboReviewOpened) {
                 window.__tsaComboReviewOpened = true;
                 if (typeof openTsaComboReviewPart === 'function') { openTsaComboReviewPart(0); return; }
@@ -3152,6 +3182,20 @@ function openSubmitModal() {
             window.__tsaComboResult = null; window.__tsaComboReviewOpened = false;
             const hist = currentUser.examHistory.find(h => Number(h.id) === Number(historyId));
             if (!hist) return;
+            const histTeacher = (typeof currentSessionEmail !== 'undefined' && String(currentSessionEmail || '').toLowerCase() === 'trhuyvan270809@gmail.com')
+                || !!(currentUser && (currentUser.isAdmin || currentUser.role === 'admin' || currentUser.role === 'teacher'));
+            let histReleaseAt = hist.resultReleaseAt || 0;
+            if (!histReleaseAt && hist.mockExamId) {
+                try {
+                    const cachedExams = JSON.parse(localStorage.getItem('vlcm_mock_exams_cache') || '{}') || {};
+                    histReleaseAt = (cachedExams[hist.mockExamId] && cachedExams[hist.mockExamId].resultReleaseAt) || 0;
+                } catch (e) {}
+            }
+            if (hist.mockExamId && !histTeacher && !(histReleaseAt && Date.now() >= histReleaseAt)) {
+                if (typeof showToast === 'function') showToast('Bài khảo thí đang chờ chấm IRT, chưa xem được đáp án nhé.');
+                return;
+            }
+            window.__vlcmResultAwaitingIrt = false;
             currentExamId = hist.examId;
             currentExamType = hist.type;
             userAnswers = hist.savedAnswers || {};

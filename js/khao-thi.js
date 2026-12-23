@@ -60,10 +60,25 @@
         var d = new Date(ts), p = function (n) { return String(n).padStart(2, '0'); };
         return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
     }
-    function dateTimeFields(id, label, ts) {
+    function dateTimeFields(id, label, ts, required) {
         var v = toLocalInput(ts), date = v ? v.slice(0, 10) : '', time = v ? v.slice(11) : '';
-        return '<label>' + label + '<span style="display:flex;gap:6px"><input id="' + id + '-date" type="date" required value="' + date + '" style="flex:1"><input id="' + id + '-time" type="text" required inputmode="numeric" placeholder="19:00" pattern="[0-9]{1,2}:[0-9]{2}" title="Giờ 24h, ví dụ 19:00" value="' + time + '" style="width:84px"></span></label>';
+        var req = required === false ? '' : ' required';
+        return '<label>' + label + '<span style="display:flex;gap:6px"><input id="' + id + '-date" type="date"' + req + ' value="' + date + '" style="flex:1"><input id="' + id + '-time" type="text"' + req + ' inputmode="numeric" placeholder="19:00" pattern="[0-9]{1,2}:[0-9]{2}" title="Giờ 24h, ví dụ 19:00" value="' + time + '" style="width:84px"></span></label>';
     }
+    // Điểm khảo thí chỉ công bố sau khi chấm IRT: chưa đặt ngày hoặc
+    // chưa tới ngày thì học sinh không thấy điểm/xếp hạng (giáo viên vẫn thấy).
+    function resultsReleased(ex, now) {
+        return !!(ex && ex.resultReleaseAt && (now || Date.now()) >= ex.resultReleaseAt);
+    }
+    function releaseText(ex) {
+        return ex && ex.resultReleaseAt
+            ? 'Điểm sẽ được công bố vào ' + fmtDT(ex.resultReleaseAt) + ' sau khi chấm IRT.'
+            : 'Điểm sẽ được công bố sau khi chấm IRT (giáo viên sẽ thông báo ngày công bố).';
+    }
+    window.vlcmMockResultHidden = function (mock) {
+        return !!(mock && mock.mockExamId && !mock.teacherTrial && !isTeacher() &&
+            !(mock.resultReleaseAt && Date.now() >= mock.resultReleaseAt));
+    };
     function fmtDuration(sec) {
         sec = Math.max(0, Math.round(sec || 0));
         var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
@@ -247,6 +262,7 @@
             + '<li><span>Mở đăng ký</span><b>' + fmtDT(ex.regStart) + '</b></li>'
             + '<li><span>Đóng đăng ký</span><b>' + fmtDT(ex.regEnd) + '</b></li>'
             + '<li><span>Giờ bắt đầu thi</span><b>' + fmtDT(ex.examStart) + '</b></li>'
+            + '<li><span>Công bố điểm (chấm IRT)</span><b>' + (ex.resultReleaseAt ? fmtDT(ex.resultReleaseAt) : 'Giáo viên thông báo sau') + '</b></li>'
             + '<li><span>Thời gian làm bài</span><b>' + (ex.durationMin || '—') + ' phút</b></li>'
             + '<li><span>Đề thi</span><b>' + esc(examSummary(ex)) + '</b></li>'
             + '</ul></section>'
@@ -256,7 +272,10 @@
 
         // Đăng ký / vào thi
         html += '<section class="kt-card kt-action">';
-        if (myResult) {
+        if (myResult && !resultsReleased(ex) && !isTeacher()) {
+            html += '<h2>🎉 Bạn đã nộp bài</h2><p class="kt-text">Bài thi của bạn đang chờ chấm IRT. '
+                + esc(releaseText(ex)) + '</p>';
+        } else if (myResult) {
             html += '<h2>🎉 Bạn đã nộp bài</h2><p class="kt-text">Điểm của bạn: <b>' + esc(myResult.score) + '</b>'
                 + (myResult.total ? ' · Đúng ' + myResult.correct + '/' + myResult.total + ' câu' : '')
                 + ' · Thời gian ' + fmtDuration(myResult.timeSec) + '. Xem vị trí của bạn ở bảng xếp hạng bên dưới.</p>';
@@ -295,6 +314,19 @@
             html += '<section class="kt-card"><h2>🏆 Bảng xếp hạng toàn quốc</h2>';
             if (!board.length) {
                 html += '<p class="kt-text">Chưa có thí sinh nào nộp bài.</p>';
+            } else if (!resultsReleased(ex) && !isTeacher()) {
+                var submitted = board.slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+                html += '<p class="kt-text">⏳ Chờ chấm IRT. ' + esc(releaseText(ex)) + '</p>'
+                    + '<div class="kt-table-wrap"><table class="kt-table"><thead><tr>'
+                    + '<th>Thí sinh</th><th>Trường / Tỉnh thành</th><th>Điểm</th>'
+                    + '</tr></thead><tbody>'
+                    + submitted.map(function (r) {
+                        return '<tr' + (r.key === myKey() ? ' class="kt-me"' : '') + '>'
+                            + '<td><b>' + esc(r.name || 'Thí sinh') + '</b>' + (r.key === myKey() ? ' (bạn)' : '') + '</td>'
+                            + '<td>' + esc([r.school, r.province].filter(Boolean).join(' · ') || '—') + '</td>'
+                            + '<td>Chờ chấm IRT</td></tr>';
+                    }).join('')
+                    + '</tbody></table></div>';
             } else {
                 html += '<div class="kt-table-wrap"><table class="kt-table"><thead><tr>'
                     + '<th>Hạng</th><th>Thí sinh</th><th>Trường / Tỉnh thành</th><th>Điểm</th><th>Đúng</th><th>Thời gian</th>'
@@ -375,6 +407,7 @@
             + dateTimeFields('kt-f-reg-start', 'Mở đăng ký', d.regStart)
             + dateTimeFields('kt-f-reg-end', 'Đóng đăng ký', d.regEnd)
             + dateTimeFields('kt-f-exam-start', 'Giờ bắt đầu thi', d.examStart)
+            + dateTimeFields('kt-f-result-release', 'Công bố điểm IRT (để trống = chưa công bố)', d.resultReleaseAt, false)
             + '<label class="kt-wide">Giới thiệu<textarea id="kt-f-desc" rows="3" maxlength="1000" placeholder="Giới thiệu kỳ thi…">' + esc(d.description || '') + '</textarea></label>'
             + '<label class="kt-wide">Thể lệ<textarea id="kt-f-rules" rows="5" maxlength="3000">' + esc(d.rules || defaultRules()) + '</textarea></label>'
             + '<label class="kt-wide">Giải thưởng<textarea id="kt-f-prizes" rows="3" maxlength="1000" placeholder="🥇 Giải nhất: … (để trống thì hiện thông báo công bố sau)">' + esc(d.prizes || '') + '</textarea></label>'
@@ -434,7 +467,8 @@
         var mock = {
             mockExamId: ex.id, examType: ex.examType, durationMin: ex.durationMin,
             name: reg.name || (user() && user().name) || '', school: reg.school || '',
-            province: reg.province || '', startedAt: Date.now(), teacherTrial: isTeacher() && phase !== 'live'
+            province: reg.province || '', startedAt: Date.now(), teacherTrial: isTeacher() && phase !== 'live',
+            resultReleaseAt: ex.resultReleaseAt || 0
         };
         if (ex.examType === 'TSA_COMBO') {
             if (!Array.isArray(ex.examIds) || ex.examIds.length !== 3 || ex.examIds.some(function (id) { return !id; })) {
@@ -481,7 +515,9 @@
             state.exams = null; // tải lại khi mở trang Khảo thí để thấy xếp hạng mới
             toast(alreadyRecorded
                 ? '🏆 Bảng xếp hạng giữ kết quả lần nộp đầu tiên của bạn nhé.'
-                : '🏆 Đã ghi điểm khảo thí của bạn vào bảng xếp hạng toàn quốc!');
+                : (mock.resultReleaseAt && Date.now() >= mock.resultReleaseAt)
+                    ? '🏆 Đã ghi điểm khảo thí của bạn vào bảng xếp hạng toàn quốc!'
+                    : '🎉 Đã nộp bài! Điểm sẽ được công bố sau khi chấm IRT.');
         }).catch(function () {
             try { localStorage.setItem('vlcm_mock_result_pending', JSON.stringify({ path: path, record: record })); } catch (e) {}
         });
@@ -509,6 +545,7 @@
             name: val('kt-f-name'), examType: type,
             durationMin: Math.max(10, Math.min(300, parseInt(val('kt-f-duration'), 10) || 150)),
             regStart: ts('kt-f-reg-start'), regEnd: ts('kt-f-reg-end'), examStart: ts('kt-f-exam-start'),
+            resultReleaseAt: ts('kt-f-result-release') || 0,
             description: val('kt-f-desc'), rules: val('kt-f-rules'), prizes: val('kt-f-prizes'),
             updatedAt: Date.now()
         };
@@ -524,6 +561,7 @@
         if (!data.name || !data.regStart || !data.regEnd || !data.examStart) { toast('Bạn điền đủ tên kỳ và lịch trình nhé.'); return false; }
         if (data.regEnd < data.regStart || data.examStart < data.regStart) { toast('Lịch trình chưa hợp lí: đóng đăng ký/giờ thi phải sau lúc mở đăng ký.'); return false; }
         if (data.examStart < data.regEnd) { toast('Lịch trình chưa hợp lí: giờ thi đang trước lúc đóng đăng ký. Bạn đặt đóng đăng ký trước giờ thi nhé.'); return false; }
+        if (data.resultReleaseAt && data.resultReleaseAt < data.examStart) { toast('Ngày công bố điểm IRT phải sau giờ bắt đầu thi nhé.'); return false; }
         var id = state.editingId || ('ky-' + Date.now().toString(36));
         if (!state.editingId) data.createdAt = Date.now();
         // PATCH để không xóa registrations/results đã có khi sửa kỳ
@@ -551,5 +589,5 @@
     };
 
     // Cho stub kiểm tra logic
-    window.__vlcmKhaoThiTest = { phaseOf: phaseOf, fmtCountdown: fmtCountdown, leaderboard: leaderboard, sortedExams: sortedExams, state: state };
+    window.__vlcmKhaoThiTest = { phaseOf: phaseOf, fmtCountdown: fmtCountdown, leaderboard: leaderboard, sortedExams: sortedExams, resultsReleased: resultsReleased, state: state };
 })();

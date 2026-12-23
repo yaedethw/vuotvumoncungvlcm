@@ -214,6 +214,30 @@
             ]
         };
 
+        // Bài khảo thí chờ chấm IRT: chưa tới ngày công bố thì lịch sử
+        // không hiện điểm/số câu đúng/xem đáp án (giáo viên vẫn thấy).
+        let irtReleaseCache = null, irtReleaseCacheAt = 0;
+        function irtReleaseAt(hist) {
+            if (!hist) return 0;
+            if (hist.resultReleaseAt) return hist.resultReleaseAt;
+            if (!hist.mockExamId) return 0;
+            if (!irtReleaseCache || Date.now() - irtReleaseCacheAt > 5000) {
+                try { irtReleaseCache = JSON.parse(localStorage.getItem('vlcm_mock_exams_cache') || '{}') || {}; }
+                catch (e) { irtReleaseCache = {}; }
+                irtReleaseCacheAt = Date.now();
+            }
+            const ex = irtReleaseCache[hist.mockExamId];
+            return (ex && ex.resultReleaseAt) || 0;
+        }
+        function isAwaitingIrtHistoryEntry(hist) {
+            if (!hist || !hist.mockExamId) return false;
+            const teacher = (typeof currentSessionEmail !== 'undefined' && String(currentSessionEmail || '').toLowerCase() === 'trhuyvan270809@gmail.com')
+                || (typeof currentUser !== 'undefined' && currentUser && (currentUser.isAdmin || currentUser.role === 'admin' || currentUser.role === 'teacher'));
+            if (teacher) return false;
+            const releaseAt = irtReleaseAt(hist);
+            return !(releaseAt && Date.now() >= releaseAt);
+        }
+
         function classifyHistoryEntry(hist) {
             const meta = (typeof examsMeta !== 'undefined' ? examsMeta : []).find(e => e.id === hist.examId) || {};
             const examId = String(hist.examId || meta.id || '').toLowerCase();
@@ -477,6 +501,7 @@
             const eligible = classified.filter(entry => {
                 if (assessmentEntryPercent(entry) === null) return false;
                 if (typeof isPendingComboHistoryEntry === 'function' && isPendingComboHistoryEntry(entry, user)) return false;
+                if (isAwaitingIrtHistoryEntry(entry)) return false;
                 return true;
             });
             const pendingCount = classified.length - eligible.length;
@@ -851,9 +876,12 @@
                     const correct = Math.min(total, Math.max(0, Math.round(Number(hist.correct) || 0)));
                     const accuracy = total > 0 ? ((correct / total) * 100).toFixed(1).replace(/\.0$/, '') : '0';
                     const progressPercent = total > 0 ? Math.max(0, Math.min(100, (correct / total) * 100)) : 0;
-                    const comboPending = typeof isPendingComboHistoryEntry === 'function' && isPendingComboHistoryEntry(hist, currentUser);
+                    const awaitingIrt = isAwaitingIrtHistoryEntry(hist);
+                    const comboPending = awaitingIrt || (typeof isPendingComboHistoryEntry === 'function' && isPendingComboHistoryEntry(hist, currentUser));
                     const scoreThemeClass = 'history-score-' + String(hist.historyType || 'thpt').toLowerCase();
-                    const scoreDisplay = comboPending
+                    const scoreDisplay = awaitingIrt
+                        ? `<span class="history-score ${scoreThemeClass}">Chờ chấm IRT</span>`
+                        : comboPending
                         ? `<span class="history-score ${scoreThemeClass}">Đang chấm</span>`
                         : hist.historyType === 'THPT'
                         ? `<span class="history-score ${scoreThemeClass}">${Number(hist.score || 0).toFixed(2)}</span><span class="history-score-unit">/ 10 điểm</span>`
@@ -868,14 +896,14 @@
                                 <div class="history-row-meta">
                                     ${hist.date ? `<span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(hist.date)}</span>` : ''}
                                     ${hist.timeSpent ? `<span><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(hist.timeSpent)}</span>` : ''}
-                                    ${comboPending ? '<span><i class="fa-solid fa-hourglass-half mr-1"></i>Đang chấm điểm, tra cứu sau 15 phút</span>' : `<span><i class="fa-solid fa-bullseye mr-1"></i>Độ chính xác ${accuracy}%</span>`}
+                                    ${awaitingIrt ? `<span><i class="fa-solid fa-hourglass-half mr-1"></i>${irtReleaseAt(hist) ? 'Công bố điểm ' + new Date(irtReleaseAt(hist)).toLocaleDateString('vi-VN') + ' ' + new Date(irtReleaseAt(hist)).toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'}) : 'Chờ chấm IRT, giáo viên thông báo ngày công bố'}</span>` : comboPending ? '<span><i class="fa-solid fa-hourglass-half mr-1"></i>Đang chấm điểm, tra cứu sau 15 phút</span>' : `<span><i class="fa-solid fa-bullseye mr-1"></i>Độ chính xác ${accuracy}%</span>`}
                                 </div>
                                 ${comboPending ? '' : `<div class="history-progress" role="img" aria-label="Đúng ${correct} trên ${total} câu"><span class="history-progress-fill history-progress-${hist.historyType.toLowerCase()}" style="width:${progressPercent}%"></span></div>`}
                             </div>
                             <div class="history-row-actions flex items-center gap-4 shrink-0">
                                 <div class="text-right">
                                     <div>${scoreDisplay}</div>
-                                    <div class="history-correct">${comboPending ? 'Chưa có điểm' : correct + '/' + total + ' câu đúng'}</div>
+                                    <div class="history-correct">${awaitingIrt ? 'Chưa công bố điểm' : comboPending ? 'Chưa có điểm' : correct + '/' + total + ' câu đúng'}</div>
                                 </div>
                                 ${comboPending ? '' : `<button type="button" onclick="openReviewFromHistory(${Number(hist.id) || 0})" class="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg text-xs transition-colors whitespace-nowrap">
                                     Xem đáp án
