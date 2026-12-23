@@ -61,6 +61,7 @@
             const saveEmail = email || currentSessionEmail;
             const saveUser = user || currentUser;
             if (!saveEmail || !saveUser || typeof saveUser !== 'object') return false;
+            try { localStorage.removeItem('vlcm_logged_out'); } catch (e) {}
             const slim = vlcmSlimUserForStorage(saveUser);
             try {
                 localStorage.setItem(VLCM_SESSION_KEY, JSON.stringify({
@@ -84,6 +85,7 @@
         }
         function vlcmClearSavedSession() {
             try { localStorage.removeItem(VLCM_SESSION_KEY); } catch (e) {}
+            try { localStorage.setItem('vlcm_logged_out', '1'); } catch (e) {}
         }
         function vlcmReadSavedSession() {
             let data = null;

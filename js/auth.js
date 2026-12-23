@@ -245,7 +245,28 @@
             if (vlcmSessionRestoreAttempted || currentUser || currentSessionEmail) return false;
             vlcmSessionRestoreAttempted = true;
             if (typeof vlcmReadSavedSession !== 'function') return false;
-            const saved = vlcmReadSavedSession();
+            let saved = vlcmReadSavedSession();
+            if (!saved) {
+                // Dự phòng: phiên đã lưu ghi hỏng (quota...) nhưng tab này
+                // mở từ cú bấm phòng luyện/ghép đề ở tab đã đăng nhập, và
+                // hồ sơ trên máy này còn đó -> khôi phục từ hồ sơ đó.
+                // Đăng xuất chủ động đặt cờ vlcm_logged_out nên không bị
+                // tự đăng nhập lại.
+                try {
+                    const params = new URLSearchParams(location.search);
+                    const fromRoomClick = params.has('phongluyen') || params.has('ghepde');
+                    const loggedOut = localStorage.getItem('vlcm_logged_out') === '1';
+                    const rememberEmail = localStorage.getItem('vlcm_remember_email') || '';
+                    if (fromRoomClick && !loggedOut && rememberEmail) {
+                        const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}') || {};
+                        const local = users[rememberEmail];
+                        if (local && typeof local === 'object') {
+                            saved = { email: rememberEmail, user: local };
+                            if (typeof vlcmSaveSession === 'function') vlcmSaveSession(rememberEmail, local);
+                        }
+                    }
+                } catch (e) {}
+            }
             if (!saved) return false;
             // Ưu tiên hồ sơ đầy đủ đã có trên máy này (yaecute_users giữ
             // savedAnswers để xem lại đáp án); phiên đã lưu là bản nhẹ.
