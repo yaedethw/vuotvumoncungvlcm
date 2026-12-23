@@ -149,7 +149,7 @@
  },
  {
   "id": 12,
-  "content": "Một vườn thú ghi lại tuổi thọ (theo đơn vị năm) của $20$ con hổ và thu được kết quả như bảng dưới đây.<br><table border=\"1\" cellspacing=\"0\" cellpadding=\"4\"><tr><td>Tuổi thọ</td><td>$[14;15)$</td><td>$[15;16)$</td><td>$[16;17)$</td><td>$[17;18)$</td><td>$[18;19)$</td></tr><tr><td>Số con hổ</td><td>1</td><td>3</td><td>8</td><td>6</td><td>2</td></tr></table><br>Tứ phân vị thứ ba thuộc nhóm nào?",
+  "content": "Một vườn thú ghi lại tuổi thọ (theo đơn vị năm) của $20$ con hổ và thu được kết quả như bảng dưới đây.<br><img src='file/tsa12-cau12.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Tứ phân vị thứ ba thuộc nhóm nào?",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -482,7 +482,7 @@
  },
  {
   "id": 39,
-  "content": "Ở hình vẽ bên các số được sắp xếp theo một quy luật nhất định. Ta thấy rằng số $9$ nằm ở hàng thứ $3$ tính từ trên xuống và cột thứ $2$ tính từ trái sang, nên ta biểu diễn $\\mathcal S(3,2)=9$.<br><table border=\"1\" cellspacing=\"0\" cellpadding=\"4\"><tr><td>1</td><td>2</td><td>6</td><td>7</td><td>15</td><td>16</td><td></td></tr><tr><td>3</td><td>5</td><td>8</td><td>14</td><td>17</td><td></td><td></td></tr><tr><td>4</td><td>9</td><td>13</td><td>18</td><td></td><td></td><td></td></tr><tr><td>10</td><td>12</td><td>19</td><td></td><td></td><td></td><td></td></tr><tr><td>11</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br>Khi đó<br>1) $\\mathcal S(5,4)$ bằng [1];<br>2) $\\mathcal S(12,1)$ bằng [2];<br>3) Biết rằng $\\mathcal S(a,b)=144$, giá trị của $ab$ bằng [3].",
+  "content": "Ở hình vẽ bên các số được sắp xếp theo một quy luật nhất định. Ta thấy rằng số $9$ nằm ở hàng thứ $3$ tính từ trên xuống và cột thứ $2$ tính từ trái sang, nên ta biểu diễn $\\mathcal S(3,2)=9$.<br><img src='file/tsa12-cau39.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Khi đó<br>1) $\\mathcal S(5,4)$ bằng [1];<br>2) $\\mathcal S(12,1)$ bằng [2];<br>3) Biết rằng $\\mathcal S(a,b)=144$, giá trị của $ab$ bằng [3].",
   "explanation": "",
   "type": "drag_drop",
   "choices": [

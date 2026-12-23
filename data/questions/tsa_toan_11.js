@@ -75,7 +75,7 @@
  },
  {
   "id": 7,
-  "content": "Bảng dưới đây biểu diễn mẫu số liệu ghép nhóm về số tiền (đơn vị: nghìn đồng) mà 60 khách hàng mua sách ở một cửa hàng trong một ngày.<table><tr><th>Nhóm</th><td>[40; 50)</td><td>[50; 60)</td><td>[60; 70)</td><td>[70; 80)</td><td>[80; 90)</td></tr><tr><th>Tần số</th><td>3</td><td>6</td><td>19</td><td>23</td><td>9</td></tr></table>Nhóm chứa mốt của mẫu số liệu ghép nhóm trên là?",
+  "content": "Bảng dưới đây biểu diễn mẫu số liệu ghép nhóm về số tiền (đơn vị: nghìn đồng) mà 60 khách hàng mua sách ở một cửa hàng trong một ngày.<br><img src='file/tsa11-cau07.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Nhóm chứa mốt của mẫu số liệu ghép nhóm trên là?",
   "explanation": "",
   "type": "multiple_choice",
   "options": [

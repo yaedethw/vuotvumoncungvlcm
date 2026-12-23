@@ -399,7 +399,7 @@
  },
  {
   "id": 32,
-  "content": "Cho lưới ô vuông có kích thước $5\\times5$, có tất cả .......... hình vuông trong lưới này.",
+  "content": "Cho lưới ô vuông có kích thước $5\\times5$, có tất cả .......... hình vuông trong lưới này.<br><img src='file/tsa20-cau32.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "fill_blank",
   "options": [],

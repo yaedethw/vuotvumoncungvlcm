@@ -288,7 +288,7 @@
  },
  {
   "id": 23,
-  "content": "Thầy Đức viết lên bảng $7$ chữ số theo thứ tự $1,\\ 1,\\ 2,\\ 2,\\ 2,\\ 2,\\ 3$. Thầy yêu cầu một học sinh chèn một số dấu nhân $(\\times)$ vào giữa các chữ số đó sao cho tích của các số thu được bằng $2024$. Số dấu $(\\times)$ cần điền là ............",
+  "content": "Thầy Đức viết lên bảng $7$ chữ số như hình bên dưới.<br><table class='mx-auto my-4 border-collapse text-center'><tr><td class='border border-gray-300 px-3 py-2'>1</td><td class='border border-gray-300 px-3 py-2'>1</td><td class='border border-gray-300 px-3 py-2'>2</td><td class='border border-gray-300 px-3 py-2'>2</td><td class='border border-gray-300 px-3 py-2'>2</td><td class='border border-gray-300 px-3 py-2'>2</td><td class='border border-gray-300 px-3 py-2'>3</td></tr></table>Thầy yêu cầu một học sinh chèn một số dấu nhân $(\\times)$ vào giữa các chữ số đó sao cho tích của các số thu được bằng $2024$. Số dấu $(\\times)$ cần điền là ............",
   "explanation": "",
   "type": "fill_blank",
   "options": [],
@@ -434,7 +434,7 @@
  },
  {
   "id": 35,
-  "content": "Số nguyên dương nhỏ nhất $N$ thỏa mãn đúng $8$ trong $9$ điều kiện sau là ............ : $N$ chia hết cho $2$; $N$ chia hết cho $5$; $N$ chia hết cho $8$; $N$ chia hết cho $3$; $N$ chia hết cho $6$; $N$ chia hết cho $9$; $N$ chia hết cho $4$; $N$ chia hết cho $7$; $N$ chia hết cho $10$.",
+  "content": "Số nguyên dương nhỏ nhất $N$ thỏa mãn đúng $8$ trong $9$ điều kiện sau là ............ :<br><table class='w-full max-w-xl mx-auto my-4 border-collapse text-center'><tr><td class='border border-gray-300 px-3 py-2'>○ $N$ chia hết cho $2$;</td><td class='border border-gray-300 px-3 py-2'>○ $N$ chia hết cho $5$;</td><td class='border border-gray-300 px-3 py-2'>○ $N$ chia hết cho $8$;</td></tr><tr><td class='border border-gray-300 px-3 py-2'>○ $N$ chia hết cho $3$;</td><td class='border border-gray-300 px-3 py-2'>○ $N$ chia hết cho $6$;</td><td class='border border-gray-300 px-3 py-2'>○ $N$ chia hết cho $9$;</td></tr><tr><td class='border border-gray-300 px-3 py-2'>○ $N$ chia hết cho $4$;</td><td class='border border-gray-300 px-3 py-2'>○ $N$ chia hết cho $7$;</td><td class='border border-gray-300 px-3 py-2'>○ $N$ chia hết cho $10$.</td></tr></table>",
   "explanation": "",
   "type": "fill_blank",
   "options": [],
