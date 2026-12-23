@@ -4418,3 +4418,9 @@ body:not(.theme-light) .vlcm-room-card{background:#152a4e;color:#f1f5f9;border-c
 body:not(.theme-light) .vlcm-room-sub{color:#94a3b8}
 body:not(.theme-light) .vlcm-room-facts{color:#cbd5e1}
 body.theme-light .vlcm-practice-hero{background:#fff!important}
+
+/* Chữ đậm trong Phòng luyện không được trắng trên nền sáng (v296) */
+.vlcm-practice-desc strong{color:inherit!important}
+.vlcm-practice-stats strong{color:#dc2626!important}
+body:not(.theme-light) .vlcm-practice-stats strong{color:#fbbf24!important}
+.vlcm-room-facts strong{color:inherit!important}
