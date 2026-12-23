@@ -141,7 +141,7 @@
 .kt-modal-score-row { display: flex; gap: 1.6rem; align-items: flex-start; }
 .kt-modal-score { text-align: center; flex: none; }
 .kt-modal-score span { display: block; font-weight: 500; color: #111827; }
-.kt-modal-score b { display: block; font-size: 2.6rem; font-weight: 600; color: #dc2626; line-height: 1.15; }
+.kt-modal-score b { display: block; font-size: 2.6rem; font-weight: 400; color: #dc2626; line-height: 1.15; font-family: Georgia, "Times New Roman", serif; }
 .kt-modal-parts { font-size: 1rem; color: #374151; line-height: 1.7; }
 .kt-modal-parts b { color: #111827; font-weight: 500; }
 .kt-modal-wait { font-size: 1rem; color: #374151; line-height: 1.65; margin: 0; }
