@@ -28,8 +28,8 @@
  },
  {
   "id": 3,
-  "content": "Bất phương trình $\\log_3 x<2$ có tập nghiệm là",
-  "explanation": "Điều kiện: $x>0$.\nVới cơ số $3>1$, $\\log_3x<2\\iff x<3^2=9$.\nKết hợp điều kiện được $0<x<9$, tập nghiệm là $(0;9)$.\nKết luận: chọn D.",
+  "content": "Bất phương trình $\\log_3 x&lt;2$ có tập nghiệm là",
+  "explanation": "Điều kiện: $x>0$.\nVới cơ số $3>1$, $\\log_3x&lt;2\\iff x&lt;3^2=9$.\nKết hợp điều kiện được $0&lt;x&lt;9$, tập nghiệm là $(0;9)$.\nKết luận: chọn D.",
   "type": "multiple_choice",
   "options": [
    "A. $(0;8)$",
@@ -42,13 +42,13 @@
  {
   "id": 4,
   "content": "Cho hàm số $f(x)$ và $g(x)$ liên tục và đồng biến trên $\\mathbb{R}$. Biết rằng $f(x)$ luôn nhận giá trị dương còn $g(x)$ luôn nhận giá trị âm. Xét tính đúng/sai của các mệnh đề sau:",
-  "explanation": "Xét một ví dụ cụ thể thỏa giả thiết: $f(x)=e^{2x}>0$ và $g(x)=-e^{-x}<0$, cả hai đều liên tục và đồng biến trên $\\mathbb{R}$ (vì $g'(x)=e^{-x}>0$).\na) Sai: $g(x)<0$ nên $\\ln[g(x)]$ không xác định, vế phải không có nghĩa (dù vế trái $\\ln[g(x)]^{2k}$ xác định vì $[g(x)]^{2k}>0$). Công thức đúng phải là $\\ln[g(x)]^{2k}=2k\\ln|g(x)|$.\nb) Sai: với ví dụ trên $\\dfrac{f(x)}{g(x)}=\\dfrac{e^{2x}}{-e^{-x}}=-e^{3x}$ là hàm nghịch biến.\nc) Sai: với ví dụ trên $f(x)g(x)=-e^{x}$ là hàm nghịch biến, không đồng biến.\nKết luận: a) Sai; b) Sai; c) Sai.",
+  "explanation": "Xét một ví dụ cụ thể thỏa giả thiết: $f(x)=e^{2x}>0$ và $g(x)=-e^{-x}&lt;0$, cả hai đều liên tục và đồng biến trên $\\mathbb{R}$ (vì $g'(x)=e^{-x}>0$).\na) Sai: $g(x)&lt;0$ nên $\\ln[g(x)]$ không xác định, vế phải không có nghĩa (dù vế trái $\\ln[g(x)]^{2k}$ xác định vì $[g(x)]^{2k}>0$). Công thức đúng phải là $\\ln[g(x)]^{2k}=2k\\ln|g(x)|$.\nb) Sai: với ví dụ trên $\\dfrac{f(x)}{g(x)}=\\dfrac{e^{2x}}{-e^{-x}}=-e^{3x}$ là hàm nghịch biến.\nc) Sai: với ví dụ trên $f(x)g(x)=-e^{x}$ là hàm nghịch biến, không đồng biến.\nKết luận: a) Sai; b) Sai; c) Sai.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Với mọi số nguyên dương $k$ ta luôn có $\\ln[g(x)]^{2k}=2k\\ln[g(x)]$.",
-   "b) Hàm số $y=\\dfrac{f(x)}{g(x)}$ là một hàm đồng biến trên $\\mathbb{R}$.",
-   "c) Hàm số $y=f(x)g(x)$ là một hàm đồng biến trên $\\mathbb{R}$."
+   "Với mọi số nguyên dương $k$ ta luôn có $\\ln[g(x)]^{2k}=2k\\ln[g(x)]$.",
+   "Hàm số $y=\\dfrac{f(x)}{g(x)}$ là một hàm đồng biến trên $\\mathbb{R}$.",
+   "Hàm số $y=f(x)g(x)$ là một hàm đồng biến trên $\\mathbb{R}$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -202,7 +202,7 @@
  {
   "id": 16,
   "content": "Hình vẽ bên là một phần của đồ thị hàm số nào?<br><img src='file/tsa15-cau16.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
-  "explanation": "Từ đồ thị: khi $x<0$ hàm hằng bằng $-1$; đồ thị cắt trục hoành tại $x=1$ và khi $x\\to+\\infty$ thì $y\\to1$.\nKiểm tra phương án A: $y=\\dfrac{x-1}{|x|+1}$. Với $x<0$: $y=\\dfrac{x-1}{-x+1}=-1$ (hằng). Với $x\\ge0$: $y=\\dfrac{x-1}{x+1}$, bằng $0$ tại $x=1$ và tiến tới $1$ khi $x\\to+\\infty$. Đúng với đồ thị.\nCác phương án khác không thỏa: B không hằng khi $x<0$; C bằng $0$ tại $x=0$; D bằng $0$ tại $x=-1$ và âm khi $x$ lớn.\nKết luận: chọn A.",
+  "explanation": "Từ đồ thị: khi $x&lt;0$ hàm hằng bằng $-1$; đồ thị cắt trục hoành tại $x=1$ và khi $x\\to+\\infty$ thì $y\\to1$.\nKiểm tra phương án A: $y=\\dfrac{x-1}{|x|+1}$. Với $x&lt;0$: $y=\\dfrac{x-1}{-x+1}=-1$ (hằng). Với $x\\ge0$: $y=\\dfrac{x-1}{x+1}$, bằng $0$ tại $x=1$ và tiến tới $1$ khi $x\\to+\\infty$. Đúng với đồ thị.\nCác phương án khác không thỏa: B không hằng khi $x&lt;0$; C bằng $0$ tại $x=0$; D bằng $0$ tại $x=-1$ và âm khi $x$ lớn.\nKết luận: chọn A.",
   "type": "multiple_choice",
   "options": [
    "A. $y=\\dfrac{x-1}{|x|+1}$",
@@ -262,11 +262,11 @@
  {
   "id": 21,
   "content": "Cho tam giác $ABC$ không là tam giác vuông. Kết quả nào dưới đây là sai?",
-  "explanation": "$A,B,C$ là ba góc của tam giác nên $0<A,B,C<\\pi$, do đó $\\sin A,\\sin B,\\sin C>0$ và $\\sin A\\sin B\\sin C>0$. Mệnh đề B khẳng định tích này âm nên sai.\nCác mệnh đề còn lại đúng vì $\\dfrac A2,\\dfrac B2,\\dfrac C2$ là góc nhọn nên cosin, tang của chúng đều dương, và $\\sin A+\\sin B+\\sin C>0$.\nKết luận: chọn B.",
+  "explanation": "$A,B,C$ là ba góc của tam giác nên $0&lt;A,B,C&lt;\\pi$, do đó $\\sin A,\\sin B,\\sin C>0$ và $\\sin A\\sin B\\sin C>0$. Mệnh đề B khẳng định tích này âm nên sai.\nCác mệnh đề còn lại đúng vì $\\dfrac A2,\\dfrac B2,\\dfrac C2$ là góc nhọn nên cosin, tang của chúng đều dương, và $\\sin A+\\sin B+\\sin C>0$.\nKết luận: chọn B.",
   "type": "multiple_choice",
   "options": [
    "A. $\\cos\\dfrac A2\\cdot\\cos\\dfrac B2\\cdot\\cos\\dfrac C2>0$",
-   "B. $\\sin A\\cdot\\sin B\\cdot\\sin C<0$",
+   "B. $\\sin A\\cdot\\sin B\\cdot\\sin C&lt;0$",
    "C. $\\tan\\dfrac A2+\\tan\\dfrac B2+\\tan\\dfrac C2>0$",
    "D. $\\sin A+\\sin B+\\sin C>0$"
   ],
@@ -309,14 +309,14 @@
  {
   "id": 25,
   "content": "Cho hàm số bậc ba $y=f(x)$ có đồ thị như hình vẽ bên.<br><img src='file/tsa15-cau25.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau:",
-  "explanation": "Từ đồ thị: hàm bậc ba có cực đại tại $x\\approx0{,}4$ với giá trị khoảng $-0{,}6$, cực tiểu tại $x=2$ với giá trị khoảng $-1{,}7$, cắt trục tung tại $(0;-1)$ và cắt trục hoành tại $x=3$.\na) Đúng: đồ thị có một điểm cực đại và một điểm cực tiểu.\nb) Đúng: giao điểm với trục tung là $(0;-1)$.\nc) Sai: $g(x)=\\dfrac{1}{f(x)+1}$ có tiệm cận đứng tại các nghiệm của $f(x)=-1$. Đường thẳng $y=-1$ cắt đồ thị tại $3$ điểm ($x=0$, một điểm trong $(0{,}4;2)$, một điểm trong $(2;3)$) nên có $3$ tiệm cận đứng; thêm tiệm cận ngang $y=0$ khi $x\\to\\pm\\infty$. Tổng cộng $4$ đường tiệm cận, không phải $3$.\nd) Sai: $f(x)<0$ khi $x<3$ và $f(x)>0$ khi $x>3$, nên $x^2f(x)\\le0$ khi $x\\le3$ và $x^2f(x)$ tăng từ $0$ đến $+\\infty$ khi $x>3$ (cả $x^2$ và $f(x)$ đều tăng, dương). Phương trình $x^2f(x)=2025$ có đúng $1$ nghiệm, không phải $2$.\nKết luận: a) Đúng; b) Đúng; c) Sai; d) Sai.",
+  "explanation": "Từ đồ thị: hàm bậc ba có cực đại tại $x\\approx0{,}4$ với giá trị khoảng $-0{,}6$, cực tiểu tại $x=2$ với giá trị khoảng $-1{,}7$, cắt trục tung tại $(0;-1)$ và cắt trục hoành tại $x=3$.\na) Đúng: đồ thị có một điểm cực đại và một điểm cực tiểu.\nb) Đúng: giao điểm với trục tung là $(0;-1)$.\nc) Sai: $g(x)=\\dfrac{1}{f(x)+1}$ có tiệm cận đứng tại các nghiệm của $f(x)=-1$. Đường thẳng $y=-1$ cắt đồ thị tại $3$ điểm ($x=0$, một điểm trong $(0{,}4;2)$, một điểm trong $(2;3)$) nên có $3$ tiệm cận đứng; thêm tiệm cận ngang $y=0$ khi $x\\to\\pm\\infty$. Tổng cộng $4$ đường tiệm cận, không phải $3$.\nd) Sai: $f(x)&lt;0$ khi $x&lt;3$ và $f(x)>0$ khi $x>3$, nên $x^2f(x)\\le0$ khi $x\\le3$ và $x^2f(x)$ tăng từ $0$ đến $+\\infty$ khi $x>3$ (cả $x^2$ và $f(x)$ đều tăng, dương). Phương trình $x^2f(x)=2025$ có đúng $1$ nghiệm, không phải $2$.\nKết luận: a) Đúng; b) Đúng; c) Sai; d) Sai.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Hàm số $f(x)$ có hai điểm cực trị.",
-   "b) Giao điểm của đồ thị hàm số với trục tung là điểm có tọa độ $(0;-1)$.",
-   "c) Đồ thị hàm số $g(x)=\\dfrac{1}{f(x)+1}$ có tất cả 3 đường tiệm cận.",
-   "d) Phương trình $x^2\\cdot f(x)-2025=0$ có tất cả 2 nghiệm thực phân biệt."
+   "Hàm số $f(x)$ có hai điểm cực trị.",
+   "Giao điểm của đồ thị hàm số với trục tung là điểm có tọa độ $(0;-1)$.",
+   "Đồ thị hàm số $g(x)=\\dfrac{1}{f(x)+1}$ có tất cả 3 đường tiệm cận.",
+   "Phương trình $x^2\\cdot f(x)-2025=0$ có tất cả 2 nghiệm thực phân biệt."
   ],
   "correctAnswer": {
    "0": "true",
@@ -328,7 +328,7 @@
  {
   "id": 26,
   "type": "drag_drop",
-  "content": "Cho hình chóp $SABCD$ có đáy $ABCD$ là hình vuông cạnh bằng 1. Tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với đáy $(ABCD)$. Khoảng cách $d$ từ $A$ đến $(SCD)$ là [1].",
+  "content": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh bằng 1. Tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với đáy $(ABCD)$. Khoảng cách $d$ từ $A$ đến $(SCD)$ là [1].",
   "choices": [
    "$d=\\sqrt2$",
    "$d=1$",
@@ -418,7 +418,7 @@
  {
   "id": 34,
   "content": "Với mỗi số tự nhiên $n$, xét phương trình $\\sin(\\pi x)=\\dfrac{(-1)^{n+1}}{n}$. Gọi $f(n)$ là tổng tất cả các nghiệm thực của phương trình trên đoạn $[0;4]$. Tính $\\sum\\limits_{i=1}^{5}f(i)$.",
-  "explanation": "Trên $[0;4]$, đồ thị $y=\\sin(\\pi x)$ gồm hai chu kì. Với $0<|c|<1$, phương trình $\\sin(\\pi x)=c$ có $4$ nghiệm: hai nghiệm trong một khoảng độ dài $1$ đối xứng qua tâm khoảng, hai nghiệm còn lại ở khoảng cách đó $2$ đơn vị.\n$n=1$: $\\sin(\\pi x)=1$ có nghiệm $x=\\dfrac12,\\dfrac52$, tổng $f(1)=3$.\n$n=2$: $\\sin(\\pi x)=-\\dfrac12$ có $4$ nghiệm $\\dfrac76,\\dfrac{11}{6},\\dfrac{19}{6},\\dfrac{23}{6}$, tổng $f(2)=10$.\n$n=3,5$: $\\sin(\\pi x)=\\dfrac13$ (hoặc $\\dfrac15$) có hai nghiệm trong $[0;1]$ tổng bằng $1$ và hai nghiệm trong $[2;3]$ tổng bằng $5$, nên $f(3)=f(5)=6$.\n$n=4$: $\\sin(\\pi x)=-\\dfrac14$ có hai nghiệm trong $[1;2]$ tổng bằng $3$ và hai nghiệm trong $[3;4]$ tổng bằng $7$, nên $f(4)=10$.\nVậy $\\sum_{i=1}^{5}f(i)=3+10+6+10+6=35$.\nKết luận: chọn C.",
+  "explanation": "Trên $[0;4]$, đồ thị $y=\\sin(\\pi x)$ gồm hai chu kì. Với $0&lt;|c|&lt;1$, phương trình $\\sin(\\pi x)=c$ có $4$ nghiệm: hai nghiệm trong một khoảng độ dài $1$ đối xứng qua tâm khoảng, hai nghiệm còn lại ở khoảng cách đó $2$ đơn vị.\n$n=1$: $\\sin(\\pi x)=1$ có nghiệm $x=\\dfrac12,\\dfrac52$, tổng $f(1)=3$.\n$n=2$: $\\sin(\\pi x)=-\\dfrac12$ có $4$ nghiệm $\\dfrac76,\\dfrac{11}{6},\\dfrac{19}{6},\\dfrac{23}{6}$, tổng $f(2)=10$.\n$n=3,5$: $\\sin(\\pi x)=\\dfrac13$ (hoặc $\\dfrac15$) có hai nghiệm trong $[0;1]$ tổng bằng $1$ và hai nghiệm trong $[2;3]$ tổng bằng $5$, nên $f(3)=f(5)=6$.\n$n=4$: $\\sin(\\pi x)=-\\dfrac14$ có hai nghiệm trong $[1;2]$ tổng bằng $3$ và hai nghiệm trong $[3;4]$ tổng bằng $7$, nên $f(4)=10$.\nVậy $\\sum_{i=1}^{5}f(i)=3+10+6+10+6=35$.\nKết luận: chọn C.",
   "type": "multiple_choice",
   "options": [
    "A. 34",
@@ -455,13 +455,13 @@
  {
   "id": 37,
   "content": "Cho hàm bậc ba $f(x)$ có giá trị cực đại bằng 1 như hình vẽ. Đặt $g(x)=\\int_x^{x+2}f(t)\\,dt$. Hàm số $g(x)$ có điểm cực đại $x=\\alpha$ và điểm cực tiểu $x=\\beta$.<br><img src='file/tsa15-cau37.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau:",
-  "explanation": "Từ đồ thị, $f$ là hàm bậc ba có ba nghiệm $0,2,6$ và hệ số cao nhất dương, nên $f(x)=kx(x-2)(x-6)$ với $k>0$; giá trị cực đại bằng $1$.\n$g'(x)=f(x+2)-f(x)=k\\left[(x+2)x(x-4)-x(x-2)(x-6)\\right]=2kx(3x-10)$.\n$g'$ đổi dấu $+$ sang $-$ tại $x=0$ và $-$ sang $+$ tại $x=\\dfrac{10}{3}$, nên điểm cực đại $\\alpha=0$, điểm cực tiểu $\\beta=\\dfrac{10}{3}$.\na) Đúng: $\\alpha=0$.\nb) Sai: $g(0)=\\int_0^2f(t)\\,dt=k\\cdot\\dfrac{20}{3}$. Nếu $x_m$ là điểm cực đại của $f$ thì $1=f(x_m)=kx_m(2-x_m)(6-x_m)\\le k\\cdot1\\cdot6$ (vì $x_m(2-x_m)\\le1$), nên $k\\ge\\dfrac16$ và $g(0)\\ge\\dfrac{10}{9}>1$. Mặt khác $g(\\beta)=\\int_{10/3}^{16/3}f(t)\\,dt<0$ vì $f<0$ trên $(2;6)$, và $g(x)\\to-\\infty$ khi $x\\to-\\infty$, $g(x)\\to+\\infty$ khi $x\\to+\\infty$. Hàm $g$ tăng, rồi giảm, rồi tăng qua mức $1$ nên phương trình $g(x)=1$ có $3$ nghiệm phân biệt, không phải $2$.\nc) Đúng: tính trực tiếp, $g(\\alpha)=g(0)=\\dfrac{20k}{3}$, $g(\\beta)=g\\left(\\dfrac{10}{3}\\right)=-\\dfrac{820k}{27}$, nên $g(\\alpha)+g(\\beta)=\\dfrac{180k-820k}{27}=-\\dfrac{640k}{27}$. Còn $2f(\\beta)=2k\\cdot\\dfrac{10}{3}\\cdot\\dfrac{4}{3}\\cdot\\left(-\\dfrac{8}{3}\\right)=-\\dfrac{640k}{27}$. Hai vế bằng nhau.\nKết luận: a) Đúng; b) Sai; c) Đúng.",
+  "explanation": "Từ đồ thị, $f$ là hàm bậc ba có ba nghiệm $0,2,6$ và hệ số cao nhất dương, nên $f(x)=kx(x-2)(x-6)$ với $k>0$; giá trị cực đại bằng $1$.\n$g'(x)=f(x+2)-f(x)=k\\left[(x+2)x(x-4)-x(x-2)(x-6)\\right]=2kx(3x-10)$.\n$g'$ đổi dấu $+$ sang $-$ tại $x=0$ và $-$ sang $+$ tại $x=\\dfrac{10}{3}$, nên điểm cực đại $\\alpha=0$, điểm cực tiểu $\\beta=\\dfrac{10}{3}$.\na) Đúng: $\\alpha=0$.\nb) Sai: $g(0)=\\int_0^2f(t)\\,dt=k\\cdot\\dfrac{20}{3}$. Nếu $x_m$ là điểm cực đại của $f$ thì $1=f(x_m)=kx_m(2-x_m)(6-x_m)\\le k\\cdot1\\cdot6$ (vì $x_m(2-x_m)\\le1$), nên $k\\ge\\dfrac16$ và $g(0)\\ge\\dfrac{10}{9}>1$. Mặt khác $g(\\beta)=\\int_{10/3}^{16/3}f(t)\\,dt&lt;0$ vì $f&lt;0$ trên $(2;6)$, và $g(x)\\to-\\infty$ khi $x\\to-\\infty$, $g(x)\\to+\\infty$ khi $x\\to+\\infty$. Hàm $g$ tăng, rồi giảm, rồi tăng qua mức $1$ nên phương trình $g(x)=1$ có $3$ nghiệm phân biệt, không phải $2$.\nc) Đúng: tính trực tiếp, $g(\\alpha)=g(0)=\\dfrac{20k}{3}$, $g(\\beta)=g\\left(\\dfrac{10}{3}\\right)=-\\dfrac{820k}{27}$, nên $g(\\alpha)+g(\\beta)=\\dfrac{180k-820k}{27}=-\\dfrac{640k}{27}$. Còn $2f(\\beta)=2k\\cdot\\dfrac{10}{3}\\cdot\\dfrac{4}{3}\\cdot\\left(-\\dfrac{8}{3}\\right)=-\\dfrac{640k}{27}$. Hai vế bằng nhau.\nKết luận: a) Đúng; b) Sai; c) Đúng.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Ta có $\\alpha=0$.",
-   "b) Ta có $g(x)=1$ có hai nghiệm thực phân biệt.",
-   "c) Ta có $g(\\alpha)+g(\\beta)=2f(\\beta)$."
+   "Ta có $\\alpha=0$.",
+   "Ta có $g(x)=1$ có hai nghiệm thực phân biệt.",
+   "Ta có $g(\\alpha)+g(\\beta)=2f(\\beta)$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -504,10 +504,10 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Ta có $a_{11}=211$ và $a_{16}=1112$.",
-   "b) Trong dãy $\\{a_n\\}$ có 8 số có 4 chữ số mà chữ số hàng nghìn bằng 1.",
-   "c) Nếu $a_n=21121$ thì $n=49$.",
-   "d) Số dư của $S_{2025}$ khi chia cho 3 bằng 1."
+   "Ta có $a_{11}=211$ và $a_{16}=1112$.",
+   "Trong dãy $\\{a_n\\}$ có 8 số có 4 chữ số mà chữ số hàng nghìn bằng 1.",
+   "Nếu $a_n=21121$ thì $n=49$.",
+   "Số dư của $S_{2025}$ khi chia cho 3 bằng 1."
   ],
   "correctAnswer": {
    "0": "true",

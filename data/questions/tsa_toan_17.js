@@ -35,10 +35,10 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) $\\int f'(x)\\,dx=f(x)+c$.",
-   "b) $\\int [f(x)-g(x)]\\,dx=\\int f(x)\\,dx-\\int g(x)\\,dx$.",
-   "c) $\\int kf(x)\\,dx=k\\int f(x)\\,dx$ với mọi $k\\in\\mathbb{R}$.",
-   "d) $\\int [f(x)+g(x)]\\,dx=\\int f(x)\\,dx+\\int g(x)\\,dx$."
+   "$\\int f'(x)\\,dx=f(x)+c$.",
+   "$\\int [f(x)-g(x)]\\,dx=\\int f(x)\\,dx-\\int g(x)\\,dx$.",
+   "$\\int kf(x)\\,dx=k\\int f(x)\\,dx$ với mọi $k\\in\\mathbb{R}$.",
+   "$\\int [f(x)+g(x)]\\,dx=\\int f(x)\\,dx+\\int g(x)\\,dx$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -62,8 +62,8 @@
  },
  {
   "id": 5,
-  "content": "Cho hàm số $y=x^{2025}+\\sqrt{2026x}$. Có bao nhiêu giá trị nguyên của $x$ để $f(22x)>f(x^2)$?",
-  "explanation": "Điều kiện xác định: $2026x\\ge0$, tức $x\\ge0$. Trên $[0;+\\infty)$, $f(x)=x^{2025}+\\sqrt{2026x}$ là tổng của hai hàm đồng biến nên $f$ đồng biến.\nVì vậy $f(22x)>f(x^2)\\iff 22x>x^2\\iff x(22-x)>0\\iff 0<x<22$ (kèm điều kiện $x\\ge0$).\nCác số nguyên thỏa mãn là $1,2,\\ldots,21$: có $21$ giá trị.\nChọn D.",
+  "content": "Cho hàm số $f(x)=x^{2025}+\\sqrt{2026x}$. Có bao nhiêu giá trị nguyên của $x$ để $f(22x)>f(x^2)$?",
+  "explanation": "Điều kiện xác định: $2026x\\ge0$, tức $x\\ge0$. Trên $[0;+\\infty)$, $f(x)=x^{2025}+\\sqrt{2026x}$ là tổng của hai hàm đồng biến nên $f$ đồng biến.\nVì vậy $f(22x)>f(x^2)\\iff 22x>x^2\\iff x(22-x)>0\\iff 0\\lt x<22$ (kèm điều kiện $x\\ge0$).\nCác số nguyên thỏa mãn là $1,2,\\ldots,21$: có $21$ giá trị.\nChọn D.",
   "type": "multiple_choice",
   "options": [
    "A. $22$",
@@ -143,13 +143,13 @@
  {
   "id": 11,
   "content": "Cho phương trình $9^x-3^{x+1}+2m-1=0$ (1). Xét tính đúng/sai của các mệnh đề sau.",
-  "explanation": "a) Sai: hàm lũy thừa với số mũ $\\dfrac15$ xác định khi $9^x-3^{x+1}>0\\iff3^{2x}>3^{x+1}\\iff2x>x+1\\iff x>1$, nên tập xác định là $(1;+\\infty)$, không phải $(0;+\\infty)$.\nb) Đúng: khi $m=\\dfrac12$ thì $2m-1=0$; đặt $t=3^x>0$, phương trình (1) thành $t^2-3t=0$.\nc) Sai: với $t=3^x>0$, (1) thành $t^2-3t+2m-1=0$. Hai nghiệm $x$ phân biệt tương ứng với hai nghiệm $t$ dương phân biệt, cần $\\Delta=13-8m>0$, tổng hai nghiệm $3>0$ và tích $2m-1>0$, tức $\\dfrac12<m<\\dfrac{13}8$. Chỉ có một giá trị nguyên $m=1$, không phải hai.\nKết luận: a) Sai, b) Đúng, c) Sai.",
+  "explanation": "a) Sai: hàm lũy thừa với số mũ $\\dfrac15$ xác định khi $9^x-3^{x+1}>0\\iff3^{2x}>3^{x+1}\\iff2x>x+1\\iff x>1$, nên tập xác định là $(1;+\\infty)$, không phải $(0;+\\infty)$.\nb) Đúng: khi $m=\\dfrac12$ thì $2m-1=0$; đặt $t=3^x>0$, phương trình (1) thành $t^2-3t=0$.\nc) Sai: với $t=3^x>0$, (1) thành $t^2-3t+2m-1=0$. Hai nghiệm $x$ phân biệt tương ứng với hai nghiệm $t$ dương phân biệt, cần $\\Delta=13-8m>0$, tổng hai nghiệm $3>0$ và tích $2m-1>0$, tức $\\dfrac12\\lt m<\\dfrac{13}8$. Chỉ có một giá trị nguyên $m=1$, không phải hai.\nKết luận: a) Sai, b) Đúng, c) Sai.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Tập xác định của hàm số $y=(9^x-3^{x+1})^{\\frac15}$ là $\\mathscr{D}=(0;+\\infty)$.",
-   "b) Khi $m=\\dfrac12$, đặt $t=3^x$ ($t>0$) thì (1) trở thành $t^2-3t=0$.",
-   "c) Có hai giá trị $m$ nguyên để phương trình (1) có hai nghiệm phân biệt."
+   "Tập xác định của hàm số $y=(9^x-3^{x+1})^{\\frac15}$ là $\\mathscr{D}=(0;+\\infty)$.",
+   "Khi $m=\\dfrac12$, đặt $t=3^x$ ($t>0$) thì (1) trở thành $t^2-3t=0$.",
+   "Có hai giá trị $m$ nguyên để phương trình (1) có hai nghiệm phân biệt."
   ],
   "correctAnswer": {
    "0": "false",
@@ -173,11 +173,11 @@
  {
   "id": 13,
   "content": "Hai chất điểm $P$ và $Q$ có đồ thị chuyển động như hình vẽ.<br><img src='file/tsa17-cau13.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Ta gọi $v_P$ và $v_Q$ lần lượt là vận tốc tại thời điểm hai chất điểm $P$ và $Q$ gặp nhau lần đầu tiên. Hãy so sánh $v_P$ và $v_Q$.",
-  "explanation": "Trên đồ thị quãng đường – thời gian, vận tốc tại một thời điểm là hệ số góc của tiếp tuyến tại điểm đó. Chất điểm $P$ chuyển động theo đường thẳng, $Q$ theo đường cong.\nTại điểm gặp nhau đầu tiên, đường cong của $Q$ dốc hơn hẳn đường thẳng của $P$, tức tiếp tuyến của $Q$ có hệ số góc lớn hơn. Vậy $v_P<v_Q$.\nChọn B.",
+  "explanation": "Trên đồ thị quãng đường – thời gian, vận tốc tại một thời điểm là hệ số góc của tiếp tuyến tại điểm đó. Chất điểm $P$ chuyển động theo đường thẳng, $Q$ theo đường cong.\nTại điểm gặp nhau đầu tiên, đường cong của $Q$ dốc hơn hẳn đường thẳng của $P$, tức tiếp tuyến của $Q$ có hệ số góc lớn hơn. Vậy $v_P\\lt v_Q$.\nChọn B.",
   "type": "multiple_choice",
   "options": [
    "A. $v_P=v_Q$",
-   "B. $v_P<v_Q$",
+   "B. $v_P\\lt v_Q$",
    "C. $v_P>v_Q$",
    "D. Chưa đủ giả thiết để kết luận"
   ],
@@ -265,8 +265,8 @@
  },
  {
   "id": 20,
-  "content": "Hiện nay, giá tiền điện sinh hoạt của $1$ kWh điện sẽ được tính theo bậc lũy tiến. Có tổng cộng $6$ bậc, mức sử dụng càng nhiều thì giá tiền $1$ kWh sẽ càng cao. Cụ thể:<br><img src='file/tsa17-cau20.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Gọi $x$ là lượng điện tiêu thụ (đơn vị kWh) và $y$ là số tiền phải trả tương ứng (đơn vị nghìn đồng). Công thức mô tả sự phụ thuộc của $y$ vào $x$ khi $200<x\\le 300$ là",
-  "explanation": "Khi $200<x\\le300$, tiền điện gồm: $50$ kWh bậc 1, $50$ kWh bậc 2, $100$ kWh bậc 3 và $(x-200)$ kWh bậc 4. Đổi giá sang nghìn đồng/kWh:\n$y=50\\cdot1{,}806+50\\cdot1{,}866+100\\cdot2{,}167+2{,}729(x-200)=400{,}3+2{,}729x-545{,}8=2{,}729x-145{,}5$.\nChọn D.",
+  "content": "Hiện nay, giá tiền điện sinh hoạt của $1$ kWh điện sẽ được tính theo bậc lũy tiến. Có tổng cộng $6$ bậc, mức sử dụng càng nhiều thì giá tiền $1$ kWh sẽ càng cao. Cụ thể:<br><img src='file/tsa17-cau20.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Gọi $x$ là lượng điện tiêu thụ (đơn vị kWh) và $y$ là số tiền phải trả tương ứng (đơn vị nghìn đồng). Công thức mô tả sự phụ thuộc của $y$ vào $x$ khi $200\\lt x\\le 300$ là",
+  "explanation": "Khi $200\\lt x\\le300$, tiền điện gồm: $50$ kWh bậc 1, $50$ kWh bậc 2, $100$ kWh bậc 3 và $(x-200)$ kWh bậc 4. Đổi giá sang nghìn đồng/kWh:\n$y=50\\cdot1{,}806+50\\cdot1{,}866+100\\cdot2{,}167+2{,}729(x-200)=400{,}3+2{,}729x-545{,}8=2{,}729x-145{,}5$.\nChọn D.",
   "type": "multiple_choice",
   "options": [
    "A. $y=2{,}729x+400{,}3$",
@@ -283,10 +283,10 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Dãy số $(u_n)$ có số hạng thứ $10$ là $u_{10}=\\dfrac9{u_9}=1$.",
-   "b) Dãy số $(u_n)$ là dãy không tăng không giảm.",
-   "c) Dãy số $(u_n)$ là dãy bị chặn.",
-   "d) Dãy số $(u_n)$ là cấp số nhân với công bội $q=1$."
+   "Dãy số $(u_n)$ có số hạng thứ $10$ là $u_{10}=\\dfrac9{u_9}=1$.",
+   "Dãy số $(u_n)$ là dãy không tăng không giảm.",
+   "Dãy số $(u_n)$ là dãy bị chặn.",
+   "Dãy số $(u_n)$ là cấp số nhân với công bội $q=1$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -356,9 +356,9 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Hoành độ của điểm $B$ là một số nguyên.",
-   "b) Trung điểm của đoạn thẳng $OB$ có tọa độ $\\left(\\dfrac{12}{5};1\\right)$.",
-   "c) Đoạn thẳng $AB$ có độ dài bằng $\\dfrac{\\sqrt{61}}5$."
+   "Hoành độ của điểm $B$ là một số nguyên.",
+   "Trung điểm của đoạn thẳng $OB$ có tọa độ $\\left(\\dfrac{12}{5};1\\right)$.",
+   "Đoạn thẳng $AB$ có độ dài bằng $\\dfrac{\\sqrt{61}}5$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -396,8 +396,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Khai triển của $P(x)$ có $12$ số hạng.",
-   "b) Tổng hệ số của các hạng tử có số mũ lẻ trong khai triển của $P(x)$ là $312$."
+   "Khai triển của $P(x)$ có $12$ số hạng.",
+   "Tổng hệ số của các hạng tử có số mũ lẻ trong khai triển của $P(x)$ là $312$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -411,9 +411,9 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Ta có $f(-3)=1$.",
-   "b) Khi $x>0$ thì $f(x)=x$.",
-   "c) Tồn tại giá trị của $a$ để hàm số $f(x)$ liên tục tại $x=0$."
+   "Ta có $f(-3)=1$.",
+   "Khi $x>0$ thì $f(x)=x$.",
+   "Tồn tại giá trị của $a$ để hàm số $f(x)$ liên tục tại $x=0$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -432,13 +432,13 @@
  {
   "id": 32,
   "content": "Hàm số $y=f(x)$ liên tục trên $\\mathbb{R}$. Với mọi $x$ thỏa mãn $|x|\\ne 1$, đạo hàm $f'(x)$ được cho bởi $f'(x)=\\begin{cases}x^2,&\\text{nếu }|x|<1;\\\\-1,&\\text{nếu }|x|>1.\\end{cases}$ Xét tính đúng/sai của các mệnh đề sau.",
-  "explanation": "a) Đúng: khi $x<-1$ thì $f'(x)=-1<0$; khi $-1<x<1$ thì $f'(x)=x^2\\ge0$ và $f'>0$ trừ tại $x=0$. Vậy $f'$ đổi dấu từ âm sang dương qua $x=-1$, hàm số đạt cực tiểu (cực trị) tại $x=-1$.\nb) Sai: trên $(-1;1)$, $f'(x)=x^2$ nên $f(x)=\\dfrac{x^3}{3}+C$; do đó $f(1)-f(0)=\\dfrac13$ còn $f(-1)-f(0)=-\\dfrac13$, tức $f(1)\\ne f(-1)$, hàm số không chẵn.\nc) Đúng: nếu $f(0)=0$ thì $f(1)=f(0)+\\int_0^1x^2\\,dx=\\dfrac13>0$ (dùng tính liên tục tại $x=1$).\nKết luận: a) Đúng, b) Sai, c) Đúng.",
+  "explanation": "a) Đúng: khi $x<-1$ thì $f'(x)=-1<0$; khi $-1\\lt x<1$ thì $f'(x)=x^2\\ge0$ và $f'>0$ trừ tại $x=0$. Vậy $f'$ đổi dấu từ âm sang dương qua $x=-1$, hàm số đạt cực tiểu (cực trị) tại $x=-1$.\nb) Sai: trên $(-1;1)$, $f'(x)=x^2$ nên $f(x)=\\dfrac{x^3}{3}+C$; do đó $f(1)-f(0)=\\dfrac13$ còn $f(-1)-f(0)=-\\dfrac13$, tức $f(1)\\ne f(-1)$, hàm số không chẵn.\nc) Đúng: nếu $f(0)=0$ thì $f(1)=f(0)+\\int_0^1x^2\\,dx=\\dfrac13>0$ (dùng tính liên tục tại $x=1$).\nKết luận: a) Đúng, b) Sai, c) Đúng.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Hàm số $y=f(x)$ đạt cực trị tại $x=-1$.",
-   "b) Với mọi số thực $x$, ta có $f(x)=f(-x)$.",
-   "c) Nếu $f(0)=0$ thì $f(1)>0$."
+   "Hàm số $y=f(x)$ đạt cực trị tại $x=-1$.",
+   "Với mọi số thực $x$, ta có $f(x)=f(-x)$.",
+   "Nếu $f(0)=0$ thì $f(1)>0$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -467,12 +467,12 @@
   "correctAnswer": [
    "$-2$"
   ],
-  "explanation": "Khi $x\\to+\\infty$, $\\dfrac{\\sqrt{a+bx}-\\sqrt2}{x-2}\\to0$, nên đường thẳng $y=0$ luôn là tiệm cận ngang.\nĐường thẳng $x=2$ là tiệm cận đứng trừ khi tử số cũng bằng $0$ tại $x=2$, tức $a+2b=2$, khi đó giới hạn tại $x=2$ hữu hạn (điểm gián đoạn bỏ được). Để đồ thị có đúng một tiệm cận, cần $a+2b=2$ với $a,b>0$, suy ra $0<b<1$ và $a+1=3-2b\\in(1;3)$.\nTa chứng minh $\\log_{a+1}\\dfrac b2\\le-2$, tức (cơ số lớn hơn $1$) $\\dfrac b2\\le(a+1)^{-2}=(3-2b)^{-2}$, hay $b(3-2b)^2\\le2$. Thật vậy, theo AM–GM: $4b(3-2b)^2\\le\\left(\\dfrac{4b+(3-2b)+(3-2b)}{3}\\right)^3=2^3=8$. Đẳng thức khi $4b=3-2b$, tức $b=\\dfrac12$, $a=1$.\nVậy giá trị lớn nhất của $P$ là $-2$.\nKéo vào ô [1] số $-2$."
+  "explanation": "Khi $x\\to+\\infty$, $\\dfrac{\\sqrt{a+bx}-\\sqrt2}{x-2}\\to0$, nên đường thẳng $y=0$ luôn là tiệm cận ngang.\nĐường thẳng $x=2$ là tiệm cận đứng trừ khi tử số cũng bằng $0$ tại $x=2$, tức $a+2b=2$, khi đó giới hạn tại $x=2$ hữu hạn (điểm gián đoạn bỏ được). Để đồ thị có đúng một tiệm cận, cần $a+2b=2$ với $a,b>0$, suy ra $0\\lt b<1$ và $a+1=3-2b\\in(1;3)$.\nTa chứng minh $\\log_{a+1}\\dfrac b2\\le-2$, tức (cơ số lớn hơn $1$) $\\dfrac b2\\le(a+1)^{-2}=(3-2b)^{-2}$, hay $b(3-2b)^2\\le2$. Thật vậy, theo AM–GM: $4b(3-2b)^2\\le\\left(\\dfrac{4b+(3-2b)+(3-2b)}{3}\\right)^3=2^3=8$. Đẳng thức khi $4b=3-2b$, tức $b=\\dfrac12$, $a=1$.\nVậy giá trị lớn nhất của $P$ là $-2$.\nKéo vào ô [1] số $-2$."
  },
  {
   "id": 35,
   "content": "Cho hàm số $y=f(x)$ liên tục trên $\\mathbb{R}$ và có đồ thị $f'(x)$ như hình vẽ.<br><img src='file/tsa17-cau35.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Biết rằng $f(a)\\cdot f(b)<0$, hỏi đồ thị hàm số $y=f(x)$ cắt trục hoành tại bao nhiêu điểm?",
-  "explanation": "Từ đồ thị $f'(x)$: $f'$ âm trên $(-\\infty;a)$, dương trên $(a;b)$, âm trên $(b;c)$, dương trên $(c;+\\infty)$. Do đó $f$ giảm, rồi tăng, rồi giảm, rồi tăng; $f$ đạt cực tiểu tại $a$ và $c$, cực đại tại $b$. Khi $x\\to\\pm\\infty$, $f(x)\\to+\\infty$.\nVì $f(a)$ là giá trị cực tiểu, $f(b)$ là giá trị cực đại và $f(a)\\cdot f(b)<0$ nên $f(a)<0<f(b)$.\nHơn nữa, diện tích phần đồ thị $f'$ nằm dưới trục hoành trên $(b;c)$ lớn hơn diện tích phần nằm trên trục hoành trên $(a;b)$ (phần lõm rộng và sâu hơn phần lồi), nên $f(c)=f(b)+\\int_b^cf'(x)\\,dx<f(a)<0$.\nVậy $f$ đổi dấu trên mỗi khoảng $(-\\infty;a)$, $(a;b)$, $(b;c)$, $(c;+\\infty)$ và đơn điệu trên từng khoảng, nên đồ thị $y=f(x)$ cắt trục hoành đúng $4$ điểm.\nChọn A.",
+  "explanation": "Từ đồ thị $f'(x)$: $f'$ âm trên $(-\\infty;a)$, dương trên $(a;b)$, âm trên $(b;c)$, dương trên $(c;+\\infty)$. Do đó $f$ giảm, rồi tăng, rồi giảm, rồi tăng; $f$ đạt cực tiểu tại $a$ và $c$, cực đại tại $b$. Khi $x\\to\\pm\\infty$, $f(x)\\to+\\infty$.\nVì $f(a)$ là giá trị cực tiểu, $f(b)$ là giá trị cực đại và $f(a)\\cdot f(b)<0$ nên $f(a)<0\\lt f(b)$.\nHơn nữa, diện tích phần đồ thị $f'$ nằm dưới trục hoành trên $(b;c)$ lớn hơn diện tích phần nằm trên trục hoành trên $(a;b)$ (phần lõm rộng và sâu hơn phần lồi), nên $f(c)=f(b)+\\int_b^cf'(x)\\,dx\\lt f(a)<0$.\nVậy $f$ đổi dấu trên mỗi khoảng $(-\\infty;a)$, $(a;b)$, $(b;c)$, $(c;+\\infty)$ và đơn điệu trên từng khoảng, nên đồ thị $y=f(x)$ cắt trục hoành đúng $4$ điểm.\nChọn A.",
   "type": "multiple_choice",
   "options": [
    "A. $4$",
@@ -517,8 +517,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Khi $OO'=\\dfrac52$ thì thể tích cái lều là lớn nhất.",
-   "b) Khi thể tích cái lều lớn nhất thì góc giữa mặt bên của hình chóp và mặt bên của hình lăng trụ bằng $30^\\circ$."
+   "Khi $OO'=\\dfrac52$ thì thể tích cái lều là lớn nhất.",
+   "Khi thể tích cái lều lớn nhất thì góc giữa mặt bên của hình chóp và mặt bên của hình lăng trụ bằng $30^\\circ$."
   ],
   "correctAnswer": {
    "0": "false",

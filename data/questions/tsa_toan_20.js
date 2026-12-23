@@ -20,8 +20,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) a) Ta có $M$ chia hết cho $3$.",
-   "b) b) Số chữ số $0$ ở tận cùng của $M$ bằng $10$."
+   "Ta có $M$ chia hết cho $3$.",
+   "Số chữ số $0$ ở tận cùng của $M$ bằng $10$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -60,12 +60,12 @@
   "content": "Biết $4^{x_1}=5,\\ 5^{x_2}=6,\\ 6^{x_3}=7,\\ \\ldots,\\ 63^{x_{60}}=64$, khi đó $x_1\\cdot x_2\\cdot x_3\\cdots x_{60}$ bằng [1].",
   "choices": [
    "$\\dfrac52$",
-   "4",
+   "$4$",
    "$\\dfrac32$",
-   "3"
+   "$3$"
   ],
   "correctAnswer": [
-   "3"
+   "$3$"
   ],
   "explanation": "Từ $4^{x_1}=5$ ta có $x_1=\\log_4 5$; tương tự $x_2=\\log_5 6$, $x_3=\\log_6 7$, ..., $x_{60}=\\log_{63}64$. Nhân lại và đổi về cùng cơ số, các thừa số triệt tiêu liên tiếp: $x_1x_2\\cdots x_{60}=\\log_4 5\\cdot\\log_5 6\\cdots\\log_{63}64=\\log_4 64=3$ (vì $4^3=64$). Kéo thả số <b>3</b> vào ô."
  },
@@ -145,7 +145,7 @@
  {
   "id": 12,
   "content": "Cho hàm số $f(x)$ có bảng biến thiên như sau<br><img src='file/tsa20-cau12.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét $g(x)=f^2(x)-4f(x)$. Số nghiệm thực phân biệt của phương trình $g'(x)=0$ là",
-  "explanation": "$g'(x)=2f(x)f'(x)-4f'(x)=2f'(x)\\big(f(x)-2\\big)$. Vậy $g'(x)=0\\iff f'(x)=0$ hoặc $f(x)=2$.<br>• $f'(x)=0$ tại $x=0$ và $x=2$ (bảng biến thiên): $2$ nghiệm.<br>• Đường thẳng $y=2$ cắt đồ thị $f$ tại $3$ điểm: một điểm trên nhánh giảm từ $+\\infty$ xuống $1$ ($x<0$), một điểm trên nhánh tăng từ $1$ lên $5$ ($0<x<2$), một điểm trên nhánh giảm từ $5$ xuống $-\\infty$ ($x>2$).<br>Các nghiệm này khác $0$ và $2$ vì $f(0)=1$, $f(2)=5$. Tổng cộng $2+3=5$ nghiệm thực phân biệt. Chọn C.",
+  "explanation": "$g'(x)=2f(x)f'(x)-4f'(x)=2f'(x)\\big(f(x)-2\\big)$. Vậy $g'(x)=0\\iff f'(x)=0$ hoặc $f(x)=2$.<br>• $f'(x)=0$ tại $x=0$ và $x=2$ (bảng biến thiên): $2$ nghiệm.<br>• Đường thẳng $y=2$ cắt đồ thị $f$ tại $3$ điểm: một điểm trên nhánh giảm từ $+\\infty$ xuống $1$ ($x<0$), một điểm trên nhánh tăng từ $1$ lên $5$ ($0\\lt x<2$), một điểm trên nhánh giảm từ $5$ xuống $-\\infty$ ($x>2$).<br>Các nghiệm này khác $0$ và $2$ vì $f(0)=1$, $f(2)=5$. Tổng cộng $2+3=5$ nghiệm thực phân biệt. Chọn C.",
   "type": "multiple_choice",
   "options": [
    "A. 3.",
@@ -158,7 +158,7 @@
  {
   "id": 13,
   "type": "drag_drop",
-  "content": "Cho hình chóp cụt tứ giác đều $ABCD.A'B'C'D'$ có cạnh đáy lớn $40$ cm, cạnh đáy nhỏ $15$ cm và cạnh bên $50$ cm. Độ dài đường cao hình chóp cụt đó có thể viết được dưới dạng $\\dfrac{a\\sqrt b}{c}$, với $c$ là số nguyên tố và $b$ có đúng hai ước nguyên tố và $a$ nguyên dương. Giá trị của $a+b+c$ bằng [1].<br><img src='file/tsa20-cau13.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "content": "Cho hình chóp cụt tứ giác đều $ABCD.A'B'C'D'$ có cạnh đáy lớn $40$ cm, cạnh đáy nhỏ $15$ cm và cạnh bên $50$ cm.<br><img src='file/tsa20-cau13.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Độ dài đường cao hình chóp cụt đó có thể viết được dưới dạng $\\dfrac{a\\sqrt b}{c}$, với $c$ là số nguyên tố và $b$ có đúng hai ước nguyên tố và $a$ nguyên dương. Giá trị của $a+b+c$ bằng [1].",
   "choices": [
    "41",
    "40",
@@ -220,12 +220,12 @@
  {
   "id": 18,
   "content": "Cho hàm số $y=\\dfrac{2}{x^2+2mx-2m+3}$, với $m$ là tham số, có đồ thị $(C)$. Xét tính đúng/sai của các mệnh đề sau:",
-  "explanation": "a) Khi $x\\to\\pm\\infty$, $y=\\dfrac{2}{x^2+2mx-2m+3}\\to 0$ nên $(C)$ có đúng $1$ đường tiệm cận ngang $y=0$: <b>Đúng</b>.<br>b) Để $(C)$ có đúng $1$ đường tiệm cận (chính là tiệm cận ngang) thì không được có tiệm cận đứng, tức mẫu số $x^2+2mx-2m+3$ vô nghiệm: $\\Delta'=m^2+2m-3=(m+3)(m-1)<0\\iff -3<m<1$. Không có giá trị nguyên dương nào của $m$ thỏa mãn, chứ không phải $3$ giá trị: <b>Sai</b>.",
+  "explanation": "a) Khi $x\\to\\pm\\infty$, $y=\\dfrac{2}{x^2+2mx-2m+3}\\to 0$ nên $(C)$ có đúng $1$ đường tiệm cận ngang $y=0$: <b>Đúng</b>.<br>b) Để $(C)$ có đúng $1$ đường tiệm cận (chính là tiệm cận ngang) thì không được có tiệm cận đứng, tức mẫu số $x^2+2mx-2m+3$ vô nghiệm: $\\Delta'=m^2+2m-3=(m+3)(m-1)<0\\iff -3\\lt m<1$. Không có giá trị nguyên dương nào của $m$ thỏa mãn, chứ không phải $3$ giá trị: <b>Sai</b>.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) a) $(C)$ có $1$ đường tiệm cận ngang.",
-   "b) b) Có $3$ giá trị nguyên dương của $m$ để $(C)$ có đúng $1$ đường tiệm cận."
+   "$(C)$ có $1$ đường tiệm cận ngang.",
+   "Có $3$ giá trị nguyên dương của $m$ để $(C)$ có đúng $1$ đường tiệm cận."
   ],
   "correctAnswer": {
    "0": "true",
@@ -319,8 +319,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) a) Tổng các nghiệm của (1) trên $[-\\pi;3\\pi]$ là $45\\pi$.",
-   "b) b) Có $22$ điểm biểu diễn họ nghiệm của (1) trên đường tròn lượng giác."
+   "Tổng các nghiệm của (1) trên $[-\\pi;3\\pi]$ là $45\\pi$.",
+   "Có $22$ điểm biểu diễn họ nghiệm của (1) trên đường tròn lượng giác."
   ],
   "correctAnswer": {
    "0": "true",
@@ -376,8 +376,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) a) Hai đồ thị của hai hàm số đã cho cắt nhau tại $2$ điểm phân biệt.",
-   "b) b) Giá trị $I=\\int_0^2\\min\\{f(x);g(x)\\}\\,\\mathrm dx$ bằng $2$."
+   "Hai đồ thị của hai hàm số đã cho cắt nhau tại $2$ điểm phân biệt.",
+   "Giá trị $I=\\int_0^2\\min\\{f(x);g(x)\\}\\,\\mathrm dx$ bằng $2$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -399,7 +399,7 @@
  },
  {
   "id": 32,
-  "content": "Cho lưới ô vuông có kích thước $5\\times5$, có tất cả .......... hình vuông trong lưới này.<br><img src='file/tsa20-cau32.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "content": "Cho lưới ô vuông có kích thước $5\\times5$ như hình vẽ.<br><img src='file/tsa20-cau32.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Có tất cả .......... hình vuông trong lưới này.",
   "explanation": "Hình vuông có các cạnh nằm trên lưới: cạnh dài $k$ ô ($k=1,\\dots,5$) có $(6-k)^2$ vị trí. Tổng số hình vuông: $5^2+4^2+3^2+2^2+1^2=25+16+9+4+1=$ <b>55</b>.",
   "type": "fill_blank",
   "options": [],
@@ -412,8 +412,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) a) Ta có $S_{3618}$ chia hết cho $4$.",
-   "b) b) Ta có $S_{36}=5200$."
+   "Ta có $S_{3618}$ chia hết cho $4$.",
+   "Ta có $S_{36}=5200$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -458,7 +458,7 @@
  },
  {
   "id": 37,
-  "content": "Cho một mạng lưới được nối với nhau tạo thành dạng các hình vuông như hình bên phải. Số đường đi ngắn nhất từ $A$ đến $B$ là ..........<br><img src='file/tsa20-cau37.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "content": "Cho một mạng lưới được nối với nhau tạo thành dạng các hình vuông như hình bên phải.<br><img src='file/tsa20-cau37.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Số đường đi ngắn nhất từ $A$ đến $B$ là ..........",
   "explanation": "Đường đi ngắn nhất từ $A$ (góc trên-trái) đến $B$ (góc dưới-phải) gồm $5$ bước sang phải và $5$ bước xuống, tổng $10$ bước, và chỉ đi dọc các cạnh của lưới. Đếm số cách tới mỗi nút lưới bằng quy hoạch động (số cách tới một nút bằng tổng số cách tới nút bên trái và nút phía trên, nếu cạnh tương ứng tồn tại). Hàng trên cùng và cột trái nhất của phần lưới đều có $1$ cách; hàng thứ hai có $1,2,3,4,5,6$ cách. Từ hàng thứ ba, lưới chỉ còn ở phía phải: các nút ở cột thứ tư, thứ năm, thứ sáu có số cách lần lượt là $4,9,15$; xuống hàng tiếp theo cột thứ năm, thứ sáu có $9,24$; hàng tiếp theo $9,33$; hàng cuối $9$ và tại $B$ là $9+33=$ <b>42</b> đường đi ngắn nhất.",
   "type": "fill_blank",
   "options": [],
@@ -474,7 +474,7 @@
  },
  {
   "id": 39,
-  "content": "Thầy Đức có làm một bài tập để cho con trai của mình tập tô, thầy chuẩn bị một tờ giấy gồm các ô vuông nhỏ có viết rải rác các số $1$ và $2$, quan sát hình bên phải. Thầy yêu cầu con trai của mình vẽ một đường bao một nét dọc theo các cạnh của các ô vuông nhỏ sao cho tất cả các số $1$ nằm bên trong đường bao và tất cả các số $2$ nằm bên ngoài đường bao. Tuy nhiên, đường bao không được chạm hoặc dính vào chính nó trên đường đi. Hình dưới đây mô tả $2$ cách vẽ thỏa mãn. Khi đó số cách mà con trai thầy Đức có thể vẽ là ..........<br><img src='file/tsa20-cau39.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "content": "Thầy Đức có làm một bài tập để cho con trai của mình tập tô, thầy chuẩn bị một tờ giấy gồm các ô vuông nhỏ có viết rải rác các số $1$ và $2$, quan sát hình bên phải. Thầy yêu cầu con trai của mình vẽ một đường bao một nét dọc theo các cạnh của các ô vuông nhỏ sao cho tất cả các số $1$ nằm bên trong đường bao và tất cả các số $2$ nằm bên ngoài đường bao. Tuy nhiên, đường bao không được chạm hoặc dính vào chính nó trên đường đi. Hình dưới đây mô tả $2$ cách vẽ thỏa mãn.<br><img src='file/tsa20-cau39.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Khi đó số cách mà con trai thầy Đức có thể vẽ là ..........",
   "explanation": "Đường bao chia các ô thành phần trong (chứa mọi ô $1$, không chứa ô $2$) và phần ngoài; các ô trống có thể ở trong hoặc ngoài, nhưng phần trong phải là một miền liên thông theo cạnh, phần ngoài cũng vậy, và đường bao không tự chạm (không có đỉnh nào mà hai ô trong nằm chéo nhau). Sáu ô trống: góc trên-trái, góc trên-phải, ô giữa hàng hai, ô cuối hàng hai, ô thứ hai hàng cuối, góc dưới-phải.<br>• Ô trống góc dưới-phải kề cạnh với hai ô $2$ nên nếu nằm trong sẽ bị cô lập (chỉ chạm phần trong tại một điểm) — bắt buộc nằm ngoài.<br>• Ô trống góc trên-phải kề cạnh với một ô $2$ và ô trống cuối hàng hai; nếu nó nằm trong mà ô dưới nó nằm ngoài thì nó bị cô lập — vậy hoặc cả hai cùng ngoài, hoặc ô dưới trong (ô trên tùy ý): $3$ khả năng cho cặp này.<br>• Ba ô trống còn lại (góc trên-trái, giữa hàng hai, thứ hai hàng cuối) mỗi ô đều kề cạnh với vùng các ô $1$ và việc đặt chúng trong hay ngoài đều không tạo lỗ, không làm mất liên thông và không tạo điểm tự chạm: mỗi ô $2$ khả năng độc lập.<br>Tổng số cách vẽ: $3\\cdot2^3=$ <b>24</b>.",
   "type": "fill_blank",
   "options": [],
@@ -483,7 +483,7 @@
  {
   "id": 40,
   "content": "Số cách chọn ra $3$ phần tử từ $\\{10^1+1,10^2+1,10^3+1,10^4+1,10^5+1,10^6+1,10^7+1\\}$ sao cho tích của $3$ số được chọn chỉ chứa các chữ số $0$ và $1$ là ..........",
-  "explanation": "Chọn ba số $10^a+1<10^b+1<10^c+1$ với $1\\le a<b<c\\le7$. Tích bằng $10^{a+b+c}+10^{a+b}+10^{a+c}+10^{b+c}+10^a+10^b+10^c+1$, là tổng của $8$ lũy thừa của $10$ với các số mũ $0,a,b,c,a+b,a+c,b+c,a+b+c$. Tích chỉ chứa các chữ số $0$ và $1$ khi và chỉ khi $8$ số mũ này đôi một khác nhau (nếu hai số mũ trùng nhau, chữ số tại vị trí đó ít nhất bằng $2$). Trong các số mũ, sự trùng nhau duy nhất có thể xảy ra là $a+b=c$ (các cặp còn lại luôn có thứ tự nghiêm ngặt). Vậy điều kiện là $c\\ne a+b$. Tổng số cách chọn là $\\binom{7}{3}=35$; số bộ $(a,b,c)$ với $a<b$, $a+b=c\\le7$ là $9$ bộ: $(1,2,3),(1,3,4),(1,4,5),(1,5,6),(1,6,7),(2,3,5),(2,4,6),(2,5,7),(3,4,7)$. Số cách thỏa mãn: $35-9=$ <b>26</b>.",
+  "explanation": "Chọn ba số $10^a+1<10^b+1<10^c+1$ với $1\\le a\\lt b\\lt c\\le7$. Tích bằng $10^{a+b+c}+10^{a+b}+10^{a+c}+10^{b+c}+10^a+10^b+10^c+1$, là tổng của $8$ lũy thừa của $10$ với các số mũ $0,a,b,c,a+b,a+c,b+c,a+b+c$. Tích chỉ chứa các chữ số $0$ và $1$ khi và chỉ khi $8$ số mũ này đôi một khác nhau (nếu hai số mũ trùng nhau, chữ số tại vị trí đó ít nhất bằng $2$). Trong các số mũ, sự trùng nhau duy nhất có thể xảy ra là $a+b=c$ (các cặp còn lại luôn có thứ tự nghiêm ngặt). Vậy điều kiện là $c\\ne a+b$. Tổng số cách chọn là $\\binom{7}{3}=35$; số bộ $(a,b,c)$ với $a\\lt b$, $a+b=c\\le7$ là $9$ bộ: $(1,2,3),(1,3,4),(1,4,5),(1,5,6),(1,6,7),(2,3,5),(2,4,6),(2,5,7),(3,4,7)$. Số cách thỏa mãn: $35-9=$ <b>26</b>.",
   "type": "fill_blank",
   "options": [],
   "correctAnswer": "26"

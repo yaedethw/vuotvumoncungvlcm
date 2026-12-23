@@ -415,9 +415,9 @@
   "content": "Cho dãy số $(u_n)$ xác định bởi $\\begin{cases}u_1=2\\\\u_{n+1}=3u_n-5,\\ \\forall n\\ge1\\end{cases}$<br>Xét tính đúng/sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "1) Dãy $(u_n)$ là một cấp số cộng.",
-   "2) Đặt $v_n=u_n+\\alpha$. Dãy số $(v_n)$ là một cấp số nhân khi và chỉ khi $\\alpha=\\dfrac{5}{2}$.",
-   "3) Công thức số hạng tổng quát của $(u_n)$ là $\\dfrac{-3^{n-1}+5}{2}$."
+   "Dãy $(u_n)$ là một cấp số cộng.",
+   "Đặt $v_n=u_n+\\alpha$. Dãy số $(v_n)$ là một cấp số nhân khi và chỉ khi $\\alpha=\\dfrac{5}{2}$.",
+   "Công thức số hạng tổng quát của $(u_n)$ là $\\dfrac{-3^{n-1}+5}{2}$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -527,9 +527,9 @@
   "content": "Có ba chiếc hộp đựng bút màu.<br>Hộp 1: Có 20 cây bút chì màu đỏ và 5 cây bút chì màu xanh.<br>Hộp 2: Có 15 cây bút chì màu đỏ và 10 cây bút chì màu xanh.<br>Hộp 3: Có 10 cây bút chì màu đỏ và 15 cây bút chì màu xanh.<br>Bạn Thanh chọn ngẫu nhiên một hộp, từ hộp đó lấy ra ngẫu nhiên một cây bút chì.<br>Xét tính đúng sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "1) Xác suất để bạn Thanh chọn hộp 3 là $\\dfrac{1}{3}$.",
-   "2) Xác suất để cây bút chì bạn Thanh lấy ra có màu đỏ là $\\dfrac{3}{5}$.",
-   "3) Giả sử cây bút chì bạn Thanh lấy ra có màu đỏ. Xác suất để cây bút chì đó thuộc hộp 3 là $\\dfrac{4}{9}$."
+   "Xác suất để bạn Thanh chọn hộp 3 là $\\dfrac{1}{3}$.",
+   "Xác suất để cây bút chì bạn Thanh lấy ra có màu đỏ là $\\dfrac{3}{5}$.",
+   "Giả sử cây bút chì bạn Thanh lấy ra có màu đỏ. Xác suất để cây bút chì đó thuộc hộp 3 là $\\dfrac{4}{9}$."
   ],
   "correctAnswer": {
    "0": "true",

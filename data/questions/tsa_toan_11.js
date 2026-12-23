@@ -199,13 +199,13 @@
  },
  {
   "id": 16,
-  "content": "Cho $0<a<\\dfrac\\pi2$, $\\dfrac\\pi2<b<\\pi$ và $\\tan a=3$, $\\tan b=-2$. Xét tính đúng/sai của các mệnh đề sau:",
-  "explanation": "a) $\\tan(a+b)=\\dfrac{\\tan a+\\tan b}{1-\\tan a\\tan b}=\\dfrac{3-2}{1-3\\cdot(-2)}=\\dfrac17\\ne-1$. Mệnh đề a) sai.\nb) Vì $0<a<\\dfrac\\pi2$ và $\\tan a=3$ nên $\\sin a=\\dfrac{3}{\\sqrt{10}}$, $\\cos a=\\dfrac{1}{\\sqrt{10}}$. Vì $\\dfrac\\pi2<b<\\pi$ và $\\tan b=-2$ nên $\\sin b=\\dfrac{2}{\\sqrt5}$, $\\cos b=-\\dfrac{1}{\\sqrt5}$.\nDo đó $\\sin(a-b)=\\sin a\\cos b-\\cos a\\sin b=\\dfrac{3}{\\sqrt{10}}\\cdot\\left(-\\dfrac1{\\sqrt5}\\right)-\\dfrac1{\\sqrt{10}}\\cdot\\dfrac2{\\sqrt5}=-\\dfrac5{\\sqrt{50}}=-\\dfrac{\\sqrt2}{2}$. Mệnh đề b) đúng.\nKết luận: a) Sai, b) Đúng.",
+  "content": "Cho $0&lt;a&lt;\\dfrac\\pi2$, $\\dfrac\\pi2&lt;b&lt;\\pi$ và $\\tan a=3$, $\\tan b=-2$. Xét tính đúng/sai của các mệnh đề sau:",
+  "explanation": "a) $\\tan(a+b)=\\dfrac{\\tan a+\\tan b}{1-\\tan a\\tan b}=\\dfrac{3-2}{1-3\\cdot(-2)}=\\dfrac17\\ne-1$. Mệnh đề a) sai.\nb) Vì $0&lt;a&lt;\\dfrac\\pi2$ và $\\tan a=3$ nên $\\sin a=\\dfrac{3}{\\sqrt{10}}$, $\\cos a=\\dfrac{1}{\\sqrt{10}}$. Vì $\\dfrac\\pi2&lt;b&lt;\\pi$ và $\\tan b=-2$ nên $\\sin b=\\dfrac{2}{\\sqrt5}$, $\\cos b=-\\dfrac{1}{\\sqrt5}$.\nDo đó $\\sin(a-b)=\\sin a\\cos b-\\cos a\\sin b=\\dfrac{3}{\\sqrt{10}}\\cdot\\left(-\\dfrac1{\\sqrt5}\\right)-\\dfrac1{\\sqrt{10}}\\cdot\\dfrac2{\\sqrt5}=-\\dfrac5{\\sqrt{50}}=-\\dfrac{\\sqrt2}{2}$. Mệnh đề b) đúng.\nKết luận: a) Sai, b) Đúng.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) $\\tan(a+b)=-1$",
-   "b) $\\sin(a-b)=-\\dfrac{\\sqrt2}{2}$"
+   "$\\tan(a+b)=-1$",
+   "$\\sin(a-b)=-\\dfrac{\\sqrt2}{2}$"
   ],
   "correctAnswer": {
    "0": "false",
@@ -282,12 +282,12 @@
  {
   "id": 22,
   "content": "Cho hàm số $f(x)=3^{2x}-2\\cdot3^x$ có đồ thị như hình vẽ bên.<br><img src='file/tsa11-cau22.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau:",
-  "explanation": "Viết $f(x)=3^{2x}-2\\cdot3^x=(3^x-1)^2-1$.\na) $f(x)\\ge-1$ với mọi $x$, và dấu bằng xảy ra khi $3^x=1\\iff x=0$. Vậy bất phương trình $f(x)\\ge-1$ có nghiệm duy nhất $x=0$. Mệnh đề a) đúng.\nb) $f(x)\\ge0\\iff3^x(3^x-2)\\ge0\\iff3^x\\ge2\\iff x\\ge\\log_3 2$. Tập nghiệm là $[\\log_3 2;+\\infty)$, không phải $(-\\infty;\\log_3 2)$. Mệnh đề b) sai.\nKết luận: a) Đúng, b) Sai.",
+  "explanation": "Viết $f(x)=3^{2x}-2\\cdot3^x=(3^x-1)^2-1$.\na) $f(x)\\ge-1$ với mọi $x$, và dấu bằng xảy ra khi $3^x=1\\iff x=0$. Vậy phương trình $f(x)=-1$ có nghiệm duy nhất $x=0$ (còn bất phương trình $f(x)\\ge-1$ đúng với mọi $x$). Mệnh đề a) đúng.\nb) $f(x)\\ge0\\iff3^x(3^x-2)\\ge0\\iff3^x\\ge2\\iff x\\ge\\log_3 2$. Tập nghiệm là $[\\log_3 2;+\\infty)$, không phải $(-\\infty;\\log_3 2)$. Mệnh đề b) sai.\nKết luận: a) Đúng, b) Sai.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Bất phương trình $f(x)\\ge-1$ có nghiệm duy nhất.",
-   "b) Bất phương trình $f(x)\\ge0$ có tập nghiệm là $(-\\infty;\\log_3 2)$."
+   "Phương trình $f(x)=-1$ có nghiệm duy nhất.",
+   "Bất phương trình $f(x)\\ge0$ có tập nghiệm là $(-\\infty;\\log_3 2)$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -323,7 +323,7 @@
  {
   "id": 25,
   "content": "Miền tam giác $ABC$ kể cả ba cạnh sau đây là miền nghiệm của hệ bất phương trình nào trong bốn hệ bất phương trình dưới đây?<br><img src='file/tsa11-cau25.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
-  "explanation": "Ba đường thẳng biên là: trục $Oy$: $x=0$; đường thẳng qua $B(0;2)$ và điểm $\\left(\\dfrac52;0\\right)$: $\\dfrac{x}{5/2}+\\dfrac{y}{2}=1$, tức là $4x+5y=10$; đường thẳng qua $C\\left(0;-\\dfrac52\\right)$ và điểm $(2;0)$: $5x-4y=10$.\nMiền tam giác nằm phía chứa gốc tọa độ $O(0;0)$ đối với hai đường thẳng sau và ở phía $x\\ge0$, kể cả biên, nên hệ bất phương trình là $\\begin{cases}x\\ge0\\\\5x-4y\\le10\\\\4x+5y\\le10\\end{cases}$.\nChọn D.",
+  "explanation": "Ba đường thẳng biên là: trục $Oy$: $x=0$; đường thẳng qua $B(0;2)$ và điểm $\\left(\\dfrac52;0\\right)$: $\\dfrac{x}{5/2}+\\dfrac{y}{2}=1$, tức là $4x+5y=10$; đường thẳng qua $C\\left(0;-\\dfrac52\\right)$ và điểm $\\left(\\dfrac52;0\\right)$: $5x-4y=10$.\nMiền tam giác nằm phía chứa gốc tọa độ $O(0;0)$ đối với hai đường thẳng sau và ở phía $x\\ge0$, kể cả biên, nên hệ bất phương trình là $\\begin{cases}x\\ge0\\\\5x-4y\\le10\\\\4x+5y\\le10\\end{cases}$.\nChọn D.",
   "type": "multiple_choice",
   "options": [
    "A. $\\begin{cases}x\\ge0\\\\4x-5y\\le10\\\\5x+4y\\le10\\end{cases}$",
@@ -363,8 +363,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Ta có $d(B,(SAC))=\\dfrac{\\sqrt3}{3}$.",
-   "b) Thể tích khối chóp $S.ABC$ bằng $\\dfrac{2\\sqrt{57}}{19}$."
+   "Ta có $d(B,(SAC))=\\dfrac{\\sqrt3}{3}$.",
+   "Thể tích khối chóp $S.ABC$ bằng $\\dfrac{2\\sqrt{57}}{19}$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -397,7 +397,7 @@
  },
  {
   "id": 32,
-  "content": "Hình vẽ bên phải là hình triển khai của một hình lập phương có độ dài mỗi cạnh là $6$. Khi gấp hình triển khai này lại thành hình lập phương và cắt toàn bộ khối đó bằng một mặt phẳng, ta thu được mặt cắt như hình vẽ (thiết diện đi qua các đỉnh hoặc trung điểm của các cạnh hình lập phương). Trong hai khối đa diện thu được sau khi cắt, thể tích của khối nhỏ hơn là [1].<br><img src='file/tsa11-cau32.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "content": "Hình vẽ dưới đây là hình triển khai của một hình lập phương có độ dài mỗi cạnh là $6$. Khi gấp hình triển khai này lại thành hình lập phương và cắt toàn bộ khối đó bằng một mặt phẳng, ta thu được mặt cắt như hình vẽ (thiết diện đi qua các đỉnh hoặc trung điểm của các cạnh hình lập phương). Trong hai khối đa diện thu được sau khi cắt, thể tích của khối nhỏ hơn là [1].<br><img src='file/tsa11-cau32.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "<div class='vlcm-figure' style='text-align:center;margin:6px 0 12px'><svg viewBox='0 0 320 250' width='320' height='250' style='max-width:100%;height:auto'><polygon points='245,40 70,80 130,200 218,180' fill='rgba(217,119,6,.25)' stroke='#d97706' stroke-width='2.5'/><g fill='none' stroke='#1e3a8a' stroke-width='2'><rect x='70' y='80' width='120' height='120'/><rect x='125' y='40' width='120' height='120'/><line x1='70' y1='80' x2='125' y2='40'/><line x1='190' y1='80' x2='245' y2='40'/><line x1='190' y1='200' x2='245' y2='160'/><line x1='70' y1='200' x2='125' y2='160' stroke-dasharray='5 4'/></g><circle cx='245' cy='40' r='3.2' fill='#d97706'/><text x='250' y='38' font-size='14' font-weight='700'>P1</text><circle cx='70' cy='80' r='3.2' fill='#d97706'/><text x='38' y='78' font-size='14' font-weight='700'>P2</text><circle cx='130' cy='200' r='3.2' fill='#d97706'/><text x='122' y='220' font-size='14' font-weight='700'>P3</text><circle cx='218' cy='180' r='3.2' fill='#d97706'/><text x='224' y='198' font-size='14' font-weight='700'>P4</text><circle cx='190' cy='80' r='3.2' fill='#1e3a8a'/><text x='196' y='76' font-size='14' font-weight='700'>F</text></svg><div style='font-size:13px;color:#475569'>Thiết diện là tứ giác P1P2P3P4; khối nhỏ chứa đỉnh F.</div></div>Gấp hình triển khai lại và đặt hình lập phương vào hệ tọa độ $0\\le x,y,z\\le6$ sao cho ô ở giữa hình triển khai là mặt trước $z=6$, ô phía trên là mặt trên $y=6$, ô phía dưới là mặt đáy $y=0$ và ô kề bên phải là mặt phải $x=6$.\nKhi đó bốn đoạn đỏ nối thành tứ giác thiết diện $P_1P_2P_3P_4$ với $P_1(6;6;0)$, $P_2(0;6;6)$, $P_3(3;0;6)$, $P_4(6;0;3)$ (hai đỉnh và hai trung điểm của cạnh). Bốn điểm này cùng nằm trên mặt phẳng $2x+y+2z=18$.\nKhối nhỏ hơn là khối chứa đỉnh $F(6;6;6)$, nằm phía $2x+y+2z\\ge18$. Với mỗi $(x,z)$ trong hình vuông $0\\le x,z\\le6$, chiều cao theo phương $y$ của khối này là $h=\\min\\{6;\\,2(x+z)-12\\}$ khi $x+z\\ge6$, và bằng $0$ khi $x+z<6$.\nĐặt $s=x+z$; phần của hình vuông có $x+z$ nằm giữa $s$ và $s+ds$ có diện tích $(12-s)\\,ds$ với $6\\le s\\le12$. Do đó thể tích khối nhỏ là\n$V=\\int_{6}^{9}(2s-12)(12-s)\\,ds+\\int_{9}^{12}6(12-s)\\,ds=36+27=63$.\nKéo thả vào ô [1]: $63$.",
   "type": "drag_drop",
   "choices": [
@@ -412,8 +412,8 @@
  },
  {
   "id": 33,
-  "content": "Cho $S=\\{1,2,\\ldots,9\\}$, chọn $8$ số từ $S$ để điền vào các ô bên phải. Biết rằng nếu $2$ ô cạnh nhau theo hàng ngang thì ô bên phải mang số lớn hơn, còn nếu $2$ ô cạnh nhau theo hàng dọc thì ô ở dưới sẽ mang số lớn hơn. Số cách điền là [1].<br><img src='file/tsa11-cau33.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
-  "explanation": "Gọi các ô là $A,B,C,D,E,F$ ở hàng trên và $G,H$ ở hàng dưới như hình vẽ; các điều kiện là $A<B<C<D<E<F$, $A<G<H$ và $B<H$.\nChọn $8$ số trong $9$ số có $9$ cách (bỏ đi một số). Với $8$ số đã chọn, thứ tự tương đối của chúng phải là một cách điền tăng dần theo hàng và cột của hình gồm hàng $6$ ô và hàng $2$ ô. Theo công thức móc (hook-length), số cách như vậy là $\\dfrac{8!}{7\\cdot6\\cdot4\\cdot3\\cdot2\\cdot1\\cdot2\\cdot1}=\\dfrac{40320}{2016}=20$, trong đó các số ở mẫu là độ dài móc của từng ô.\nVậy tổng số cách điền là $9\\cdot20=180$.\nKéo thả vào ô [1]: $180$.",
+  "content": "Cho $S=\\{1,2,\\ldots,9\\}$, chọn $8$ số từ $S$ để điền vào các ô dưới đây. Biết rằng nếu $2$ ô cạnh nhau theo hàng ngang thì ô bên phải mang số lớn hơn, còn nếu $2$ ô cạnh nhau theo hàng dọc thì ô ở dưới sẽ mang số lớn hơn. Số cách điền là [1].<br><img src='file/tsa11-cau33.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "explanation": "Gọi các ô là $A,B,C,D,E,F$ ở hàng trên và $G,H$ ở hàng dưới như hình vẽ; các điều kiện là $A&lt;B&lt;C&lt;D&lt;E&lt;F$, $A&lt;G&lt;H$ và $B&lt;H$.\nChọn $8$ số trong $9$ số có $9$ cách (bỏ đi một số). Với $8$ số đã chọn, thứ tự tương đối của chúng phải là một cách điền tăng dần theo hàng và cột của hình gồm hàng $6$ ô và hàng $2$ ô. Theo công thức móc (hook-length), số cách như vậy là $\\dfrac{8!}{7\\cdot6\\cdot4\\cdot3\\cdot2\\cdot1\\cdot2\\cdot1}=\\dfrac{40320}{2016}=20$, trong đó các số ở mẫu là độ dài móc của từng ô.\nVậy tổng số cách điền là $9\\cdot20=180$.\nKéo thả vào ô [1]: $180$.",
   "type": "drag_drop",
   "choices": [
    "$180$",
@@ -448,7 +448,7 @@
  },
  {
   "id": 36,
-  "content": "Sáu mặt cầu có bán kính bằng $1$ được đặt bên trong một hình trụ thành hai tầng, như hình vẽ bên phải. Mỗi tầng gồm ba mặt cầu tiếp xúc đôi một với nhau, và mỗi mặt cầu ở tầng trên tiếp xúc với hai mặt cầu ở tầng dưới. Thành hình trụ tiếp xúc với cả sáu mặt cầu và mỗi đáy của hình trụ tiếp xúc với ba mặt cầu của một tầng. Khi đó<br><img src='file/tsa11-cau36.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>1) Chiều cao của hình trụ là [1];<br>2) Bán kính của hình trụ là [2].",
+  "content": "Sáu mặt cầu có bán kính bằng $1$ được đặt bên trong một hình trụ thành hai tầng, như hình vẽ dưới đây. Mỗi tầng gồm ba mặt cầu tiếp xúc đôi một với nhau, và mỗi mặt cầu ở tầng trên tiếp xúc với hai mặt cầu ở tầng dưới. Thành hình trụ tiếp xúc với cả sáu mặt cầu và mỗi đáy của hình trụ tiếp xúc với ba mặt cầu của một tầng. Khi đó<br><img src='file/tsa11-cau36.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>1) Chiều cao của hình trụ là [1];<br>2) Bán kính của hình trụ là [2].",
   "explanation": "<div class='vlcm-figure' style='text-align:center;margin:6px 0 12px'><svg viewBox='0 0 340 250' width='340' height='250' style='max-width:100%;height:auto'><circle cx='160' cy='120' r='98' fill='rgba(37,99,235,.05)' stroke='#1e3a8a' stroke-width='2'/><g fill='rgba(37,99,235,.18)' stroke='#2563eb' stroke-width='2'><circle cx='160' cy='69' r='44'/><circle cx='116' cy='146' r='44'/><circle cx='204' cy='146' r='44'/></g><g fill='rgba(217,119,6,.15)' stroke='#d97706' stroke-width='2' stroke-dasharray='6 4'><circle cx='204' cy='95' r='44'/><circle cx='116' cy='95' r='44'/><circle cx='160' cy='171' r='44'/></g><g fill='#0f172a'><circle cx='160' cy='120' r='3'/><circle cx='160' cy='69' r='3'/><circle cx='204' cy='95' r='3'/></g><line x1='160' y1='120' x2='160' y2='69' stroke='#0f172a' stroke-width='1.5'/><line x1='160' y1='69' x2='204' y2='95' stroke='#d97706' stroke-width='2'/><text x='150' y='112' font-size='13' font-weight='700'>O</text><text x='275' y='80' font-size='13' font-weight='600' fill='#2563eb'>tầng dưới</text><text x='275' y='170' font-size='13' font-weight='600' fill='#d97706'>tầng trên</text></svg><div style='font-size:13px;color:#475569'>Nhìn từ trên xuống: hai tam giác tâm lệch nhau 60°.</div></div>Tâm của ba mặt cầu ở mỗi tầng tạo thành một tam giác đều cạnh $2$ (các mặt cầu tiếp xúc đôi một), nên khoảng cách từ trục hình trụ tới mỗi tâm là bán kính đường tròn ngoại tiếp $\\dfrac{2}{\\sqrt3}$.\n2) Bán kính hình trụ bằng khoảng cách đó cộng với bán kính mặt cầu: $R=1+\\dfrac{2}{\\sqrt3}$.\nHai tam giác tâm ở hai tầng lệch nhau $60^\\circ$ (mỗi mặt cầu tầng trên tiếp xúc với hai mặt cầu tầng dưới), nên hình chiếu ngang của đoạn nối tâm một mặt cầu tầng trên với tâm một mặt cầu tầng dưới mà nó tiếp xúc có độ dài bằng $\\dfrac{2}{\\sqrt3}$ (dây cung $60^\\circ$ của đường tròn bán kính $\\dfrac{2}{\\sqrt3}$). Vì khoảng cách hai tâm bằng $2$, khoảng cách theo chiều cao giữa hai tầng tâm là $\\sqrt{2^2-\\dfrac43}=\\sqrt{\\dfrac83}$.\n1) Chiều cao hình trụ bằng $1+\\sqrt{\\dfrac83}+1=2+\\sqrt{\\dfrac83}$ (cộng bán kính ở đáy và ở đỉnh).\nKéo thả: ô [1] là $2+\\sqrt{\\dfrac83}$, ô [2] là $1+\\dfrac{2}{\\sqrt3}$.",
   "type": "drag_drop",
   "choices": [

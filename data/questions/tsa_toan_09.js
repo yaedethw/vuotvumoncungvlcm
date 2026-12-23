@@ -63,9 +63,9 @@
   "content": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông, $SA \\perp (ABCD)$.<img src='file/vlcma-toan09-cau05.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) Đường thẳng $BC$ vuông góc với $(SAB)$.",
-   "b) Đường thẳng $BD$ vuông góc với $(SAC)$.",
-   "c) Đường thẳng $AC$ vuông góc với $(SBD)$."
+   "Đường thẳng $BC$ vuông góc với $(SAB)$.",
+   "Đường thẳng $BD$ vuông góc với $(SAC)$.",
+   "Đường thẳng $AC$ vuông góc với $(SBD)$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -151,8 +151,8 @@
   "content": "Cho hình hộp $ABCD.A'B'C'D'$, gọi $d$ là ảnh của đường thẳng $BD'$ qua phép chiếu song song trên mặt phẳng $(A'B'C'D')$ theo phương của đường thẳng $DC'$. Đường thẳng $d$ cắt đường thẳng $A'B'$ tại điểm $M$. Xét tính đúng sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) $BM \\parallel DC'$.",
-   "b) $\\dfrac{MB'}{MA'}=\\dfrac{1}{2}$."
+   "$BM \\parallel DC'$.",
+   "$\\dfrac{MB'}{MA'}=\\dfrac{1}{2}$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -166,8 +166,8 @@
   "content": "Cho hàm số $y=f(x)$ xác định trên $\\mathbb{R}$ và đạo hàm $f'(x)$ có bảng xét dấu như sau:<img src='file/vlcma-toan09-cau13.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Đặt $g(x)=f(x+2)+1$. Xét tính đúng sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) $g'(x)=f'(x+2)$.",
-   "b) Phương trình $g'(x)=0$ có $2$ nghiệm phân biệt."
+   "$g'(x)=f'(x+2)$.",
+   "Phương trình $g'(x)=0$ có $2$ nghiệm phân biệt."
   ],
   "correctAnswer": {
    "0": "true",
@@ -259,10 +259,10 @@
   "content": "Cho hàm số $f(x)=\\sin 2x-\\cot x$. Xét tính đúng sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) Hàm số $f(x)$ có tập xác định là $\\{x \\in \\mathbb{R} \\mid x \\ne k\\pi,\\ k \\in \\mathbb{Z}\\}$.",
-   "b) Hàm số $f(x)$ tuần hoàn với chu kỳ cơ bản $2\\pi$.",
-   "c) Hàm số $f(x)$ là hàm số lẻ.",
-   "d) Đồ thị hàm số $f(x)$ đối xứng qua trục tung."
+   "Hàm số $f(x)$ có tập xác định là $\\{x \\in \\mathbb{R} \\mid x \\ne k\\pi,\\ k \\in \\mathbb{Z}\\}$.",
+   "Hàm số $f(x)$ tuần hoàn với chu kỳ cơ bản $2\\pi$.",
+   "Hàm số $f(x)$ là hàm số lẻ.",
+   "Đồ thị hàm số $f(x)$ đối xứng qua trục tung."
   ],
   "correctAnswer": {
    "0": "true",
@@ -291,9 +291,9 @@
   "content": "Cho khai triển $(2-x^2)^5$. Xét tính đúng sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) Hệ số của $x^8$ trong khai triển trên là $C_5^1$.",
-   "b) Tổng các hệ số trong khai triển trên là $2^5$.",
-   "c) Tổng các giá trị tuyệt đối của các hệ số trong khai triển trên là $243$."
+   "Hệ số của $x^8$ trong khai triển trên là $C_5^1$.",
+   "Tổng các hệ số trong khai triển trên là $2^5$.",
+   "Tổng các giá trị tuyệt đối của các hệ số trong khai triển trên là $243$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -358,9 +358,9 @@
   "content": "Người ta muốn gò một cái thùng bằng tôn dạng hình trụ không nắp, có đáy là hình tròn và đựng đầy được $32$ lít nước. Gọi bán kính của đường tròn đáy thùng là $x$ (dm), chiều cao của thùng là $h$ (dm). Xét tính đúng sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) Thể tích của thùng là $V=x^2 \\cdot h$ (dm$^3$).",
-   "b) Tổng diện tích xung quanh và diện tích đáy của thùng là $S=2\\pi x h+\\pi x^2$ (dm$^2$).",
-   "c) Để làm được cái thùng mà tốn ít nguyên liệu nhất thì bán kính đáy của thùng là $4$ dm."
+   "Thể tích của thùng là $V=x^2 \\cdot h$ (dm$^3$).",
+   "Tổng diện tích xung quanh và diện tích đáy của thùng là $S=2\\pi x h+\\pi x^2$ (dm$^2$).",
+   "Để làm được cái thùng mà tốn ít nguyên liệu nhất thì bán kính đáy của thùng là $4$ dm."
   ],
   "correctAnswer": {
    "0": "false",
@@ -445,9 +445,9 @@
   "content": "Cho hàm số $y=\\dfrac{x^2+mx+2}{x-1}$ có đồ thị $(C_m)$ (với $m$ là tham số). Xét tính đúng sai cho các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) Với $m=-2$, đồ thị hàm số $(C_m)$ có hai điểm cực trị $A, B$ thỏa mãn $AB=2\\sqrt{5}$.",
-   "b) Gọi $S$ là tập hợp tất cả các giá trị nguyên của tham số $m$ để đồ thị hàm số $(C_m)$ có hai điểm cực trị $A, B$ nằm về cùng một phía của trục tung. Khi đó $S$ có $2$ phần tử.",
-   "c) Đường tiệm cận xiên của đồ thị hàm số $(C_m)$ tạo với hai trục tọa độ một tam giác cân với mọi giá trị của $m$."
+   "Với $m=-2$, đồ thị hàm số $(C_m)$ có hai điểm cực trị $A, B$ thỏa mãn $AB=2\\sqrt{5}$.",
+   "Gọi $S$ là tập hợp tất cả các giá trị nguyên của tham số $m$ để đồ thị hàm số $(C_m)$ có hai điểm cực trị $A, B$ nằm về cùng một phía của trục tung. Khi đó $S$ có $2$ phần tử.",
+   "Đường tiệm cận xiên của đồ thị hàm số $(C_m)$ tạo với hai trục tọa độ một tam giác cân với mọi giá trị của $m$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -482,9 +482,9 @@
   "content": "Cho đồ thị hàm số $f(x)=ax^3+bx^2+cx+d$, $(a \\ne 0)$ như hình vẽ.<img src='file/vlcma-toan09-cau35.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng sai cho các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) Điểm cực đại của đồ thị hàm số là $M(-1;2)$.",
-   "b) Tập nghiệm của bất phương trình $f'(3-2x) \\le 0$ có đúng $3$ số nguyên.",
-   "c) $\\max_{[0;3]} f(x)=18$."
+   "Điểm cực đại của đồ thị hàm số là $M(-1;2)$.",
+   "Tập nghiệm của bất phương trình $f'(3-2x) \\le 0$ có đúng $3$ số nguyên.",
+   "$\\max_{[0;3]} f(x)=18$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -531,9 +531,9 @@
   "content": "Trong không gian $Oxyz$, cho bốn điểm $A(1;-1;2)$, $B(-1;1;2)$, $C(1;2;1)$ và $D(9;3;-2)$. Xét tính đúng sai cho các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) $ABCD$ là hình thang.",
-   "b) Nếu hai đường thẳng $AB$ và $CD$ cắt nhau tại $E$ thì $AE=3BE$.",
-   "c) Nếu hai đường thẳng $AB$ và $CD$ cắt nhau tại $E(a;b;c)$ thì $a+b+c=6$."
+   "$ABCD$ là hình thang.",
+   "Nếu hai đường thẳng $AB$ và $CD$ cắt nhau tại $E$ thì $AE=3BE$.",
+   "Nếu hai đường thẳng $AB$ và $CD$ cắt nhau tại $E(a;b;c)$ thì $a+b+c=6$."
   ],
   "correctAnswer": {
    "0": "true",

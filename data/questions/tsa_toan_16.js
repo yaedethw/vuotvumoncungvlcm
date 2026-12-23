@@ -50,7 +50,7 @@
    "A. $\\begin{cases}x-2y\\ge0\\\\x+3y\\ge-2\\end{cases}$",
    "B. $\\begin{cases}x-2y\\le0\\\\x+3y\\le-2\\end{cases}$",
    "C. $\\begin{cases}x-2y\\le0\\\\x+3y\\ge-2\\end{cases}$",
-   "D. $\\begin{cases}x-2y<0\\\\x+3y>-2\\end{cases}$"
+   "D. $\\begin{cases}x-2y&lt;0\\\\x+3y>-2\\end{cases}$"
   ],
   "correctAnswer": "C"
  },
@@ -74,10 +74,10 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Hàm số có hai điểm cực tiểu và một điểm cực đại.",
-   "b) Tiếp tuyến của đồ thị tại điểm có hoành độ $x=x_0$ song song với $Ox$.",
-   "c) Đồ thị hàm số $y=\\log_2\\left(\\dfrac{x-x_0}{(f(x))^2}\\right)$ có $2$ đường tiệm cận đứng.",
-   "d) Phương trình $f(x)=0$ có $3$ nghiệm phân biệt."
+   "Hàm số có hai điểm cực tiểu và một điểm cực đại.",
+   "Tiếp tuyến của đồ thị tại điểm có hoành độ $x=x_0$ song song với $Ox$.",
+   "Đồ thị hàm số $y=\\log_2\\left(\\dfrac{x-x_0}{(f(x))^2}\\right)$ có $2$ đường tiệm cận đứng.",
+   "Phương trình $f(x)=0$ có $3$ nghiệm phân biệt."
   ],
   "correctAnswer": {
    "0": "false",
@@ -89,7 +89,7 @@
  {
   "id": 7,
   "content": "Với $a\\ne0$ là số thực tùy ý, $\\log_9 a^2$ bằng",
-  "explanation": "$\\log_9 a^2=\\dfrac{\\log_3 a^2}{\\log_3 9}=\\dfrac{2\\log_3|a|}{2}=\\log_3|a|$. Chú ý phải có $|a|$ vì $a$ có thể âm (chỉ biết $a\\ne0$), nên $\\log_3 a$ hay $2\\log_9 a$ không xác định khi $a<0$.\nChọn A.",
+  "explanation": "$\\log_9 a^2=\\dfrac{\\log_3 a^2}{\\log_3 9}=\\dfrac{2\\log_3|a|}{2}=\\log_3|a|$. Chú ý phải có $|a|$ vì $a$ có thể âm (chỉ biết $a\\ne0$), nên $\\log_3 a$ hay $2\\log_9 a$ không xác định khi $a&lt;0$.\nChọn A.",
   "type": "multiple_choice",
   "options": [
    "A. $\\log_3|a|$",
@@ -173,9 +173,9 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Hàm số trên là hàm số chẵn.",
-   "b) Giá trị nhỏ nhất của hàm số trên là $0$.",
-   "c) Phương trình $f(x)=0$ có $3$ nghiệm trên đoạn $[0;2\\pi]$."
+   "Hàm số trên là hàm số chẵn.",
+   "Giá trị nhỏ nhất của hàm số trên là $0$.",
+   "Phương trình $f(x)=0$ có $3$ nghiệm trên đoạn $[0;2\\pi]$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -307,7 +307,7 @@
   "correctAnswer": [
    "$-15$"
   ],
-  "explanation": "Hàm số xác định trên $(-\\infty;-2)$ khi $mx+4m+10>0$ với mọi $x<-2$.\nNếu $m>0$, khi $x\\to-\\infty$ biểu thức $\\to-\\infty$, không thỏa mãn. Nếu $m=0$, biểu thức bằng $10>0$, thỏa mãn. Nếu $m<0$, biểu thức giảm khi $x$ tăng, tiến tới $2m+10$ khi $x\\to-2^-$; cần $2m+10\\ge0$ (dấu bằng vẫn được vì $x<-2$ chặt nên biểu thức vẫn dương), tức $m\\ge-5$.\nVậy $m\\in[-5;0]$, các giá trị nguyên là $-5,-4,-3,-2,-1,0$, tổng bằng $-15$.\nÔ 1: $-15$."
+  "explanation": "Hàm số xác định trên $(-\\infty;-2)$ khi $mx+4m+10>0$ với mọi $x&lt;-2$.\nNếu $m>0$, khi $x\\to-\\infty$ biểu thức $\\to-\\infty$, không thỏa mãn. Nếu $m=0$, biểu thức bằng $10>0$, thỏa mãn. Nếu $m&lt;0$, biểu thức giảm khi $x$ tăng, tiến tới $2m+10$ khi $x\\to-2^-$; cần $2m+10\\ge0$ (dấu bằng vẫn được vì $x&lt;-2$ chặt nên biểu thức vẫn dương), tức $m\\ge-5$.\nVậy $m\\in[-5;0]$, các giá trị nguyên là $-5,-4,-3,-2,-1,0$, tổng bằng $-15$.\nÔ 1: $-15$."
  },
  {
   "id": 24,
@@ -333,13 +333,13 @@
  {
   "id": 26,
   "content": "Cho hàm đa thức $y=f(x)$ có đồ thị như hình vẽ bên.<br><img src='file/tsa16-cau26.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau.",
-  "explanation": "Đọc đồ thị: $f$ có $4$ điểm cực trị (cực tiểu, cực đại, cực tiểu chạm trục hoành, cực đại), cắt trục hoành tại $3$ điểm đơn và chạm trục hoành tại $1$ điểm (nghiệm kép, cũng là điểm cực tiểu); nghiệm dương duy nhất nhỏ hơn $1$.\na) Đúng. Lấy $|f|$ lật phần đồ thị dưới trục hoành lên trên: $4$ điểm cực trị cũ vẫn là cực trị của $|f|$, và $3$ nghiệm đơn trở thành $3$ điểm cực tiểu dạng góc nhọn của $|f|$ (nghiệm kép đã là một trong $4$ cực trị cũ). Tổng cộng $4+3=7$ điểm cực trị.\nb) Đúng. Trên nửa trục $x>0$, $f$ chỉ có một điểm cực đại; đồ thị $y=f(|x|)$ đối xứng qua trục $Oy$ nên có hai điểm cực đại đối xứng nhau, và tại $x=0$ có một điểm cực tiểu dạng góc nhọn (vì $f$ đang tăng ngay bên phải $0$). Tổng cộng $3$ điểm cực trị.\nc) Sai. Đặt $g(x)=(x-1)(x-2)\\cdots(x-2026)f(x)$. Các nghiệm phân biệt của $g$ gồm $2026$ nghiệm $1,2,\\ldots,2026$ và $4$ nghiệm phân biệt của $f$ (không trùng với các số $1,\\ldots,2026$ vì nghiệm dương của $f$ nhỏ hơn $1$), tổng cộng $2030$ nghiệm phân biệt. Giữa hai nghiệm phân biệt liên tiếp có đúng một điểm cực trị theo định lí Rolle: $2029$ điểm; cộng thêm điểm nghiệm kép của $f$ (tại đó $g$ chạm trục hoành và là cực trị) được $2030$ điểm cực trị, không phải $2031$.\nKết luận: a) Đúng, b) Đúng, c) Sai.",
+  "explanation": "Đọc đồ thị: $f$ có $4$ điểm cực trị (cực tiểu, cực đại, cực tiểu chạm trục hoành, cực đại), cắt trục hoành tại $3$ điểm đơn (hai điểm có hoành độ âm và điểm $x=1$) và chạm trục hoành tại $1$ điểm có hoành độ âm (nghiệm kép, cũng là điểm cực tiểu).\na) Đúng. Lấy $|f|$ lật phần đồ thị dưới trục hoành lên trên: $4$ điểm cực trị cũ vẫn là cực trị của $|f|$, và $3$ nghiệm đơn trở thành $3$ điểm cực tiểu dạng góc nhọn của $|f|$ (nghiệm kép đã là một trong $4$ cực trị cũ). Tổng cộng $4+3=7$ điểm cực trị.\nb) Đúng. Trên nửa trục $x>0$, $f$ chỉ có một điểm cực đại; đồ thị $y=f(|x|)$ đối xứng qua trục $Oy$ nên có hai điểm cực đại đối xứng nhau, và tại $x=0$ có một điểm cực tiểu dạng góc nhọn (vì $f$ đang tăng ngay bên phải $0$). Tổng cộng $3$ điểm cực trị.\nc) Sai. Đặt $g(x)=(x-1)(x-2)\\cdots(x-2026)f(x)$. Các nghiệm phân biệt của $g$ gồm $2026$ nghiệm $1,2,\\ldots,2026$ và $3$ nghiệm âm phân biệt của $f$ (nghiệm dương $x=1$ của $f$ trùng với thừa số $(x-1)$ nên $x=1$ là nghiệm kép của $g$; $f$ còn một nghiệm kép âm), tổng cộng $2029$ nghiệm phân biệt. Giữa hai nghiệm phân biệt liên tiếp có đúng một điểm cực trị theo định lí Rolle: $2028$ điểm; cộng thêm hai điểm nghiệm kép $x=1$ và nghiệm kép âm của $f$ (tại đó $g$ chạm trục hoành và là cực trị) được $2030$ điểm cực trị, không phải $2031$.\nKết luận: a) Đúng, b) Đúng, c) Sai.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Hàm số $y=2026|f(x)|+2025$ có $7$ điểm cực trị.",
-   "b) Hàm số $y=f(|x|)+2026$ có $3$ điểm cực trị.",
-   "c) Hàm số $y=(x-1)(x-2)\\cdots(x-2026)\\cdot f(x)$ có $2031$ điểm cực trị."
+   "Hàm số $y=2026|f(x)|+2025$ có $7$ điểm cực trị.",
+   "Hàm số $y=f(|x|)+2026$ có $3$ điểm cực trị.",
+   "Hàm số $y=(x-1)(x-2)\\cdots(x-2026)\\cdot f(x)$ có $2031$ điểm cực trị."
   ],
   "correctAnswer": {
    "0": "true",
@@ -424,8 +424,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Chữ số ở vị trí thứ $2024$ tính từ bên phải sang là $8$.",
-   "b) Chữ số ở vị trí thứ $2028$ tính từ bên phải sang là $9$."
+   "Chữ số ở vị trí thứ $2024$ tính từ bên phải sang là $8$.",
+   "Chữ số ở vị trí thứ $2028$ tính từ bên phải sang là $9$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -445,7 +445,7 @@
   "correctAnswer": [
    "$88$"
   ],
-  "explanation": "Đặt $P(p;2^p)$, $Q(q;2^q)$; từ hình vẽ $0<p<q$ và hệ số góc $k=\\dfrac{2^q-2^p}{q-p}>0$. Các đường thẳng có hệ số góc $-k$ nên độ dài đoạn trên chúng tỉ lệ với hình chiếu ngang (hệ số $\\sqrt{1+k^2}$ chung).\nĐường thẳng qua $P$ cắt $Ox$ tại $A$ với $x_A=p+\\dfrac{2^p}{k}$. Vì $AB=4PB$ và hình chiếu ngang của $PB$ là $p$, hình chiếu ngang của $AB$ là $x_A$, nên $x_A=4p$, tức $\\dfrac{2^p}{k}=3p$ (1).\nĐường thẳng qua $Q$ cắt $Ox$ tại $C$ với hình chiếu ngang của $CQ$ là $\\dfrac{2^q}{k}$. Vì $CQ=3AB$ nên $\\dfrac{2^q}{k}=3x_A=12p$ (2).\nTừ (1) $k=\\dfrac{2^p}{3p}$; thay vào (2): $2^q=12pk=4\\cdot2^p=2^{p+2}$, nên $q=p+2$. Khi đó $k=\\dfrac{2^{p+2}-2^p}{2}=\\dfrac{3\\cdot2^p}{2}$. So với $k=\\dfrac{2^p}{3p}$ được $\\dfrac1{3p}=\\dfrac32$, nên $p=\\dfrac29$, $q=\\dfrac{20}9$.\nVậy $36(x_P+x_Q)=36\\cdot\\dfrac{22}9=88$.\nÔ 1: $88$."
+  "explanation": "Đặt $P(p;2^p)$, $Q(q;2^q)$; từ hình vẽ $0&lt;p&lt;q$ và hệ số góc $k=\\dfrac{2^q-2^p}{q-p}>0$. Các đường thẳng có hệ số góc $-k$ nên độ dài đoạn trên chúng tỉ lệ với hình chiếu ngang (hệ số $\\sqrt{1+k^2}$ chung).\nĐường thẳng qua $P$ cắt $Ox$ tại $A$ với $x_A=p+\\dfrac{2^p}{k}$. Vì $AB=4PB$ và hình chiếu ngang của $PB$ là $p$, hình chiếu ngang của $AB$ là $x_A$, nên $x_A=4p$, tức $\\dfrac{2^p}{k}=3p$ (1).\nĐường thẳng qua $Q$ cắt $Ox$ tại $C$ với hình chiếu ngang của $CQ$ là $\\dfrac{2^q}{k}$. Vì $CQ=3AB$ nên $\\dfrac{2^q}{k}=3x_A=12p$ (2).\nTừ (1) $k=\\dfrac{2^p}{3p}$; thay vào (2): $2^q=12pk=4\\cdot2^p=2^{p+2}$, nên $q=p+2$. Khi đó $k=\\dfrac{2^{p+2}-2^p}{2}=\\dfrac{3\\cdot2^p}{2}$. So với $k=\\dfrac{2^p}{3p}$ được $\\dfrac1{3p}=\\dfrac32$, nên $p=\\dfrac29$, $q=\\dfrac{20}9$.\nVậy $36(x_P+x_Q)=36\\cdot\\dfrac{22}9=88$.\nÔ 1: $88$."
  },
  {
   "id": 35,
@@ -494,7 +494,7 @@
  {
   "id": 39,
   "content": "Cho hàm số $f(x)=(x-1)|x-a|$ có giá trị cực đại bằng $1$. Biết rằng $\\int_0^4 f(x)\\,dx$ có thể viết được dưới dạng phân số tối giản $\\dfrac{m}{n}$. Giá trị $m+n$ bằng ______.",
-  "explanation": "Xét $f(x)=(x-1)|x-a|$.\nNếu $a<1$: tại $x=a$, đạo hàm trái bằng $1-a>0$ và đạo hàm phải bằng $a-1<0$, nên $x=a$ là điểm cực đại với giá trị $f(a)=0$; cực trị còn lại là cực tiểu. Giá trị cực đại bằng $0\\ne1$, loại. Nếu $a=1$, $f(x)=(x-1)|x-1|$ đơn điệu tăng, không có cực đại, loại.\nNếu $a>1$: trên $x<a$, $f(x)=(x-1)(a-x)$ là parabol lõm có đỉnh tại $x=\\dfrac{a+1}{2}\\in(1;a)$, là điểm cực đại với giá trị $f\\left(\\dfrac{a+1}{2}\\right)=\\left(\\dfrac{a-1}{2}\\right)^2$. Đặt bằng $1$ được $a-1=2$, tức $a=3$.\nKhi đó $\\int_0^4(x-1)|x-3|dx=\\int_0^3(x-1)(3-x)dx+\\int_3^4(x-1)(x-3)dx$. Tích phân đầu: $\\int_0^3(-x^2+4x-3)dx=\\left[-\\dfrac{x^3}{3}+2x^2-3x\\right]_0^3=0$. Tích phân sau: $\\int_3^4(x^2-4x+3)dx=\\left[\\dfrac{x^3}{3}-2x^2+3x\\right]_3^4=\\dfrac43$.\nVậy tích phân bằng $\\dfrac43$, $m+n=4+3=7$.\nĐáp án điền: $7$.",
+  "explanation": "Xét $f(x)=(x-1)|x-a|$.\nNếu $a&lt;1$: tại $x=a$, đạo hàm trái bằng $1-a>0$ và đạo hàm phải bằng $a-1&lt;0$, nên $x=a$ là điểm cực đại với giá trị $f(a)=0$; cực trị còn lại là cực tiểu. Giá trị cực đại bằng $0\\ne1$, loại. Nếu $a=1$, $f(x)=(x-1)|x-1|$ đơn điệu tăng, không có cực đại, loại.\nNếu $a>1$: trên $x&lt;a$, $f(x)=(x-1)(a-x)$ là parabol lõm có đỉnh tại $x=\\dfrac{a+1}{2}\\in(1;a)$, là điểm cực đại với giá trị $f\\left(\\dfrac{a+1}{2}\\right)=\\left(\\dfrac{a-1}{2}\\right)^2$. Đặt bằng $1$ được $a-1=2$, tức $a=3$.\nKhi đó $\\int_0^4(x-1)|x-3|dx=\\int_0^3(x-1)(3-x)dx+\\int_3^4(x-1)(x-3)dx$. Tích phân đầu: $\\int_0^3(-x^2+4x-3)dx=\\left[-\\dfrac{x^3}{3}+2x^2-3x\\right]_0^3=0$. Tích phân sau: $\\int_3^4(x^2-4x+3)dx=\\left[\\dfrac{x^3}{3}-2x^2+3x\\right]_3^4=\\dfrac43$.\nVậy tích phân bằng $\\dfrac43$, $m+n=4+3=7$.\nĐáp án điền: $7$.",
   "type": "fill_blank",
   "options": [],
   "correctAnswer": "7"
@@ -506,8 +506,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Tổng diện tích toàn phần của $3$ khối nón bằng $130\\pi$.",
-   "b) Biết rằng bán kính quả cầu có thể viết được dưới dạng $\\dfrac{a\\sqrt b}{c}$ với $b$ là số nguyên tố đồng thời $\\dfrac{a}{c}$ là phân số tối giản. Giá trị của $a+b+c$ bằng $32$."
+   "Tổng diện tích toàn phần của $3$ khối nón bằng $130\\pi$.",
+   "Biết rằng bán kính quả cầu có thể viết được dưới dạng $\\dfrac{a\\sqrt b}{c}$ với $b$ là số nguyên tố đồng thời $\\dfrac{a}{c}$ là phân số tối giản. Giá trị của $a+b+c$ bằng $32$."
   ],
   "correctAnswer": {
    "0": "false",

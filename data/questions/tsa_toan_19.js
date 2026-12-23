@@ -111,8 +111,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Giá trị cực tiểu của hàm số là $1$.",
-   "b) Ta có $\\min\\limits_{[-\\sqrt3;\\sqrt5)}y=-2$."
+   "Giá trị cực tiểu của hàm số là $1$.",
+   "Ta có $\\min\\limits_{[-\\sqrt3;\\sqrt5)}y=-2$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -121,7 +121,7 @@
  },
  {
   "id": 10,
-  "content": "Chu kì của hàm số $y=\\sin\\left(\\dfrac25x\\right)\\cdot\\cos\\left(\\dfrac25x\\right)$ là $T=\\dfrac{a\\pi}{b}$, với $a,b$ là các số nguyên tố. Giá trị của biểu thức $a+b$ bằng ............",
+  "content": "Chu kì của hàm số $y=\\sin\\left(\\dfrac25x\\right)\\cdot\\cos\\left(\\dfrac25x\\right)$ là $T=\\dfrac{a\\pi}{b}$, với $a,b$ là các số nguyên tố. Giá trị của biểu thức $a+b$ bằng ...........",
   "explanation": "$y=\\sin\\dfrac{2x}{5}\\cos\\dfrac{2x}{5}=\\dfrac12\\sin\\dfrac{4x}{5}$.\nChu kì $T=\\dfrac{2\\pi}{4/5}=\\dfrac{5\\pi}{2}$, nên $a=5$, $b=2$ (đều là số nguyên tố) và $a+b=7$.\nĐáp án điền: 7.",
   "type": "fill_blank",
   "options": [],
@@ -156,7 +156,7 @@
  {
   "id": 13,
   "type": "drag_drop",
-  "content": "Trên đường tròn lượng giác, ta lấy điểm $M$ sao cho góc lượng giác $(OA;OM)$ có số đo $\\alpha+k2\\pi$ như hình bên. Khi đó, giá trị của $\\tan\\alpha$ là [1].<br><img src='file/tsa19-cau13.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "content": "Trên đường tròn lượng giác, ta lấy điểm $M$ sao cho góc lượng giác $(OA;OM)$ có số đo $\\alpha+k2\\pi$ như hình bên.<br><img src='file/tsa19-cau13.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Khi đó, giá trị của $\\tan\\alpha$ là [1].",
   "choices": [
    "$-\\dfrac{\\sqrt{11}}{4}$",
    "$-\\dfrac{\\sqrt{11}}{\\sqrt5}$",
@@ -196,7 +196,7 @@
  },
  {
   "id": 16,
-  "content": "Số giá trị nguyên $x\\le 10$ là nghiệm của bất phương trình $\\left(\\dfrac13\\right)^{\\sqrt{x+2}}\\ge 3^{-x}$ bằng ............",
+  "content": "Số giá trị nguyên $x\\le 10$ là nghiệm của bất phương trình $\\left(\\dfrac13\\right)^{\\sqrt{x+2}}\\ge 3^{-x}$ bằng ...........",
   "explanation": "Điều kiện $x\\ge-2$. Bất phương trình tương đương $3^{-\\sqrt{x+2}}\\ge3^{-x}$, tức $-\\sqrt{x+2}\\ge-x$, hay $x\\ge\\sqrt{x+2}$.\nVế phải không âm nên $x\\ge0$; bình phương hai vế: $x^2\\ge x+2\\iff x\\ge2$ (kết hợp $x\\ge0$).\nSố nguyên $x\\le10$ thỏa mãn là $x=2,3,\\ldots,10$: có $9$ số.\nĐáp án điền: 9.",
   "type": "fill_blank",
   "options": [],
@@ -222,8 +222,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Nếu $a=0$ thì $L=-1$.",
-   "b) Có $2$ giá trị của $a$ để $L=0$."
+   "Nếu $a=0$ thì $L=-1$.",
+   "Có $2$ giá trị của $a$ để $L=0$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -245,8 +245,8 @@
  },
  {
   "id": 20,
-  "content": "Số giờ có ánh sáng mặt trời của một thành phố $X$ ở vĩ độ $40^\\circ$ bắc trong ngày thứ $t$ của một năm không nhuận được cho bởi hàm số $d(t)=3\\sin\\left(\\dfrac{\\pi}{182}(t-80)\\right)+12$, $t\\in\\mathbb Z$, $0<t\\le365$. Vào ngày nào trong năm thì thành phố $X$ có nhiều giờ có ánh sáng mặt trời nhất?",
-  "explanation": "$d(t)$ lớn nhất khi $\\sin\\left(\\dfrac{\\pi}{182}(t-80)\\right)=1$, tức $\\dfrac{\\pi}{182}(t-80)=\\dfrac{\\pi}{2}+2k\\pi$.\nSuy ra $t-80=91+364k$, $t=171+364k$. Với $0<t\\le365$ chỉ có $t=171$.\nChọn A.",
+  "content": "Số giờ có ánh sáng mặt trời của một thành phố $X$ ở vĩ độ $40^\\circ$ bắc trong ngày thứ $t$ của một năm không nhuận được cho bởi hàm số $d(t)=3\\sin\\left(\\dfrac{\\pi}{182}(t-80)\\right)+12$, $t\\in\\mathbb Z$, $0\\lt t\\le365$. Vào ngày nào trong năm thì thành phố $X$ có nhiều giờ có ánh sáng mặt trời nhất?",
+  "explanation": "$d(t)$ lớn nhất khi $\\sin\\left(\\dfrac{\\pi}{182}(t-80)\\right)=1$, tức $\\dfrac{\\pi}{182}(t-80)=\\dfrac{\\pi}{2}+2k\\pi$.\nSuy ra $t-80=91+364k$, $t=171+364k$. Với $0\\lt t\\le365$ chỉ có $t=171$.\nChọn A.",
   "type": "multiple_choice",
   "options": [
    "A. 171.",
@@ -263,9 +263,9 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Đường thẳng $SG$ vuông góc với mặt phẳng $(ABC)$.",
-   "b) Góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ là $\\widehat{SMA}$.",
-   "c) Giá trị góc $\\alpha$ giữa hai mặt phẳng $(SBC)$ và $(ABC)$ bằng $60^\\circ$."
+   "Đường thẳng $SG$ vuông góc với mặt phẳng $(ABC)$.",
+   "Góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ là $\\widehat{SMA}$.",
+   "Giá trị góc $\\alpha$ giữa hai mặt phẳng $(SBC)$ và $(ABC)$ bằng $60^\\circ$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -282,13 +282,13 @@
    "A. $a>0$.",
    "B. $a<-1$.",
    "C. $a<0$.",
-   "D. $-1<a<0$."
+   "D. $-1\\lt a<0$."
   ],
   "correctAnswer": "C"
  },
  {
   "id": 23,
-  "content": "Thầy Đức viết lên bảng $7$ chữ số như hình bên dưới.<br><table class='mx-auto my-4 border-collapse text-center'><tr><td class='border border-gray-300 px-3 py-2'>1</td><td class='border border-gray-300 px-3 py-2'>1</td><td class='border border-gray-300 px-3 py-2'>2</td><td class='border border-gray-300 px-3 py-2'>2</td><td class='border border-gray-300 px-3 py-2'>2</td><td class='border border-gray-300 px-3 py-2'>2</td><td class='border border-gray-300 px-3 py-2'>3</td></tr></table>Thầy yêu cầu một học sinh chèn một số dấu nhân $(\\times)$ vào giữa các chữ số đó sao cho tích của các số thu được bằng $2024$. Số dấu $(\\times)$ cần điền là ............",
+  "content": "Thầy Đức viết lên bảng $7$ chữ số như hình bên dưới.<br><table class='mx-auto my-4 border-collapse text-center'><tr><td class='border border-gray-300 px-3 py-2'>1</td><td class='border border-gray-300 px-3 py-2'>1</td><td class='border border-gray-300 px-3 py-2'>2</td><td class='border border-gray-300 px-3 py-2'>2</td><td class='border border-gray-300 px-3 py-2'>2</td><td class='border border-gray-300 px-3 py-2'>2</td><td class='border border-gray-300 px-3 py-2'>3</td></tr></table>Thầy yêu cầu một học sinh chèn một số dấu nhân $(\\times)$ vào giữa các chữ số đó sao cho tích của các số thu được bằng $2024$. Số dấu $(\\times)$ cần điền là ...........",
   "explanation": "$2024=2^3\\cdot11\\cdot23$. Khối số cuối cùng chứa chữ số $3$ phải là ước của $2024$: các khả năng $3$, $23$, $223$, $2223$ chỉ có $23$ chia hết $2024$, nên khối cuối là $23$ và phần còn lại $11222$ có tích $2024:23=88$.\nKhối đầu tiên là $1$, $11$ hoặc $\\ge112>88$. Nếu là $1$ thì tiếp tục buộc khối sau là $1$ và còn $222$ phải có tích $88$, nhưng các cách tách $222$ cho tích $222$, $44$, $44$, $8$ đều khác $88$. Vậy khối đầu là $11$, phần giữa $222$ có tích $88:11=8=2\\cdot2\\cdot2$.\nTa được $11\\times2\\times2\\times2\\times23=2024$, cần $4$ dấu nhân.\nĐáp án điền: 4.",
   "type": "fill_blank",
   "options": [],
@@ -301,8 +301,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Đồ thị hàm số có một đường tiệm cận đứng.",
-   "b) Đồ thị hàm số $y'$ cắt đường thẳng $x=1$ tại điểm $\\left(1;\\dfrac14\\log_2 e^9\\right)$."
+   "Đồ thị hàm số có một đường tiệm cận đứng.",
+   "Đồ thị hàm số $y'$ cắt đường thẳng $x=1$ tại điểm $\\left(1;\\dfrac14\\log_2 e^9\\right)$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -325,7 +325,7 @@
  {
   "id": 26,
   "type": "drag_drop",
-  "content": "Thầy Đức điền các số nguyên vào mỗi hình tròn trong sơ đồ ở hình bên sao cho tổng các số ghi trên ba hình tròn tiếp xúc với nhau thì luôn bằng nhau. Ở hình bên đã được ghi một vài số trước, khi đó tổng tất cả các số ở hàng giữa bằng [1].<br><img src='file/tsa19-cau26.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "content": "Thầy Đức điền các số nguyên vào mỗi hình tròn trong sơ đồ ở hình bên sao cho tổng các số ghi trên ba hình tròn tiếp xúc với nhau thì luôn bằng nhau.<br><img src='file/tsa19-cau26.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Ở hình bên đã được ghi một vài số trước, khi đó tổng tất cả các số ở hàng giữa bằng [1].",
   "choices": [
    "3",
    "8",
@@ -339,7 +339,7 @@
  },
  {
   "id": 27,
-  "content": "Cho hàm số $f(x)=\\begin{cases}\\dfrac{\\sqrt x-1}{x-1}&\\text{khi }x>1\\\\ax+3&\\text{khi }x\\le1\\end{cases}$. Giá trị của $-2a$ để hàm số $f(x)$ liên tục tại điểm $x_0=1$ bằng ............",
+  "content": "Cho hàm số $f(x)=\\begin{cases}\\dfrac{\\sqrt x-1}{x-1}&\\text{khi }x>1\\\\ax+3&\\text{khi }x\\le1\\end{cases}$. Giá trị của $-2a$ để hàm số $f(x)$ liên tục tại điểm $x_0=1$ bằng ...........",
   "explanation": "Khi $x>1$: $\\dfrac{\\sqrt x-1}{x-1}=\\dfrac{1}{\\sqrt x+1}\\to\\dfrac12$ khi $x\\to1^+$.\n$f(1)=a+3$. Liên tục tại $x_0=1$ khi $a+3=\\dfrac12$, tức $a=-\\dfrac52$, nên $-2a=5$.\nĐáp án điền: 5.",
   "type": "fill_blank",
   "options": [],
@@ -352,8 +352,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Ta có $\\dfrac{SB'}{SB}+\\dfrac{SC'}{SC}+\\dfrac{SD'}{SD}=\\dfrac43$.",
-   "b) Khoảng cách từ $B'$ đến mặt phẳng $(SCD)$ bằng $\\dfrac{4\\sqrt3}{9}a$."
+   "Ta có $\\dfrac{SB'}{SB}+\\dfrac{SC'}{SC}+\\dfrac{SD'}{SD}=\\dfrac43$.",
+   "Khoảng cách từ $B'$ đến mặt phẳng $(SCD)$ bằng $\\dfrac{4\\sqrt3}{9}a$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -375,7 +375,7 @@
  },
  {
   "id": 30,
-  "content": "Trong tam giác $ABC$ ta có $\\cos A+\\cos(B+C)+\\tan\\dfrac{A+B}{2}=k\\cot\\dfrac{C}{2}$. Khi đó $k$ bằng ............",
+  "content": "Trong tam giác $ABC$ ta có $\\cos A+\\cos(B+C)+\\tan\\dfrac{A+B}{2}=k\\cot\\dfrac{C}{2}$. Khi đó $k$ bằng ...........",
   "explanation": "$B+C=\\pi-A$ nên $\\cos(B+C)=-\\cos A$, hai số hạng đầu triệt tiêu nhau.\n$\\dfrac{A+B}{2}=\\dfrac{\\pi-C}{2}=\\dfrac{\\pi}{2}-\\dfrac{C}{2}$ nên $\\tan\\dfrac{A+B}{2}=\\cot\\dfrac{C}{2}$.\nVậy vế trái bằng $\\cot\\dfrac{C}{2}$, suy ra $k=1$.\nĐáp án điền: 1.",
   "type": "fill_blank",
   "options": [],
@@ -401,8 +401,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Ta có $T_4=2d$.",
-   "b) Dãy số $\\{T_{2n}\\}$ là một cấp số cộng."
+   "Ta có $T_4=2d$.",
+   "Dãy số $\\{T_{2n}\\}$ là một cấp số cộng."
   ],
   "correctAnswer": {
    "0": "false",
@@ -411,7 +411,7 @@
  },
  {
   "id": 33,
-  "content": "Cho các số thực dương $a$, $b$ thỏa mãn $\\sqrt{\\log a}+\\sqrt{\\log b}+\\log\\sqrt a+\\log\\sqrt b=100$ và $\\sqrt{\\log a}$, $\\sqrt{\\log b}$, $\\log\\sqrt a$, $\\log\\sqrt b$ đều là các số nguyên dương. Giá trị của $\\log(ab)$ bằng ............",
+  "content": "Cho các số thực dương $a$, $b$ thỏa mãn $\\sqrt{\\log a}+\\sqrt{\\log b}+\\log\\sqrt a+\\log\\sqrt b=100$ và $\\sqrt{\\log a}$, $\\sqrt{\\log b}$, $\\log\\sqrt a$, $\\log\\sqrt b$ đều là các số nguyên dương. Giá trị của $\\log(ab)$ bằng ...........",
   "explanation": "Đặt $x=\\sqrt{\\log a}$, $y=\\sqrt{\\log b}$ là các số nguyên dương. Khi đó $\\log\\sqrt a=\\dfrac{x^2}{2}$ và $\\log\\sqrt b=\\dfrac{y^2}{2}$ là số nguyên dương nên $x$, $y$ chẵn; đặt $x=2u$, $y=2v$ với $u,v\\ge1$.\nPhương trình thành $2u+2v+2u^2+2v^2=100$, tức $(u^2+u)+(v^2+v)=50$. Các giá trị $u^2+u$ với $u=1,2,3,4,5,6$ là $2,6,12,20,30,42$; chỉ có $20+30=50$ nên $\\{u,v\\}=\\{4,5\\}$, $\\{x,y\\}=\\{8,10\\}$.\n$\\log(ab)=\\log a+\\log b=x^2+y^2=64+100=164$.\nĐáp án điền: 164.",
   "type": "fill_blank",
   "options": [],
@@ -420,7 +420,7 @@
  {
   "id": 34,
   "type": "drag_drop",
-  "content": "Gọi $P$ là một điểm bắt đầu chuyển động từ gốc tọa độ trên trục số. Với vị trí $f(t)$ của điểm $P$ tại thời điểm $t$, đồ thị của hàm bậc hai $y=f'(t)$ được cho như trong hình bên phải. Gọi $d$ là quãng đường mà điểm $P$ chuyển động theo chiều ngược lại so với hướng chuyển động ban đầu của nó. Giá trị của $12d$ bằng [1].<br><img src='file/tsa19-cau34.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "content": "Gọi $P$ là một điểm bắt đầu chuyển động từ gốc tọa độ trên trục số. Với vị trí $f(t)$ của điểm $P$ tại thời điểm $t$, đồ thị của hàm bậc hai $y=f'(t)$ được cho như trong hình bên phải.<br><img src='file/tsa19-cau34.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Gọi $d$ là quãng đường mà điểm $P$ chuyển động theo chiều ngược lại so với hướng chuyển động ban đầu của nó. Giá trị của $12d$ bằng [1].",
   "choices": [
    "18",
    "16",
@@ -430,7 +430,7 @@
   "correctAnswer": [
    "16"
   ],
-  "explanation": "Đồ thị $y=f'(t)$ là parabol cắt trục hoành tại $t=1$, $t=3$ và $f'(0)=3$ nên $f'(t)=(t-1)(t-3)=t^2-4t+3$.\nBan đầu $f'(0)=3>0$, điểm $P$ chuyển động theo chiều dương; nó chuyển động ngược lại khi $f'(t)<0$, tức $1<t<3$.\nQuãng đường ngược chiều $d=-\\int_1^3(t^2-4t+3)\\,dt=-\\left[\\dfrac{t^3}{3}-2t^2+3t\\right]_1^3=-\\left(0-\\dfrac43\\right)=\\dfrac43$.\nVậy $12d=16$. Ô kéo thả: 16."
+  "explanation": "Đồ thị $y=f'(t)$ là parabol cắt trục hoành tại $t=1$, $t=3$ và $f'(0)=3$ nên $f'(t)=(t-1)(t-3)=t^2-4t+3$.\nBan đầu $f'(0)=3>0$, điểm $P$ chuyển động theo chiều dương; nó chuyển động ngược lại khi $f'(t)<0$, tức $1\\lt t<3$.\nQuãng đường ngược chiều $d=-\\int_1^3(t^2-4t+3)\\,dt=-\\left[\\dfrac{t^3}{3}-2t^2+3t\\right]_1^3=-\\left(0-\\dfrac43\\right)=\\dfrac43$.\nVậy $12d=16$. Ô kéo thả: 16."
  },
  {
   "id": 35,
@@ -443,12 +443,12 @@
  {
   "id": 36,
   "content": "Cho dãy số nguyên dương $a_1,a_2,\\ldots,a_{10}$ thỏa mãn $a_1=20$, $a_{10}=30$ và với mọi số nguyên $n\\in[1;8]$ thì $(-1)^n a_{n+1}<(-1)^n a_n<(-1)^n a_{n+2}$. Xét tính đúng/sai của các mệnh đề sau.",
-  "explanation": "Với $n$ lẻ, bất đẳng thức cho $a_{n+1}>a_n>a_{n+2}$; với $n$ chẵn cho $a_{n+1}<a_n<a_{n+2}$. Gộp lại: $a_1>a_3>a_5>a_7>a_9$, $a_2<a_4<a_6<a_8<a_{10}$ và $a_2>a_1$; do đó mọi số hạng chẵn đều lớn hơn mọi số hạng lẻ.\na) Sai: $a_3<a_1$ nên dãy không tăng.\nb) Đúng: chọn $a_3>a_5>a_7>a_9$ là $4$ số nguyên dương phân biệt nhỏ hơn $a_1=20$: $\\binom{19}{4}=3876$ cách. Chọn $a_2<a_4<a_6<a_8$ là $4$ số phân biệt trong $\\{21,\\ldots,29\\}$: $\\binom{9}{4}=126$ cách. Hai lựa chọn độc lập nên có $3876\\cdot126=488376$ dãy.\nVậy a) Sai, b) Đúng.",
+  "explanation": "Với $n$ lẻ, bất đẳng thức cho $a_{n+1}>a_n>a_{n+2}$; với $n$ chẵn cho $a_{n+1}\\lt a_n\\lt a_{n+2}$. Gộp lại: $a_1>a_3>a_5>a_7>a_9$, $a_2\\lt a_4\\lt a_6\\lt a_8\\lt a_{10}$ và $a_2>a_1$; do đó mọi số hạng chẵn đều lớn hơn mọi số hạng lẻ.\na) Sai: $a_3\\lt a_1$ nên dãy không tăng.\nb) Đúng: chọn $a_3>a_5>a_7>a_9$ là $4$ số nguyên dương phân biệt nhỏ hơn $a_1=20$: $\\binom{19}{4}=3876$ cách. Chọn $a_2\\lt a_4\\lt a_6\\lt a_8$ là $4$ số phân biệt trong $\\{21,\\ldots,29\\}$: $\\binom{9}{4}=126$ cách. Hai lựa chọn độc lập nên có $3876\\cdot126=488376$ dãy.\nVậy a) Sai, b) Đúng.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Dãy đã cho là dãy tăng.",
-   "b) Số dãy thỏa mãn yêu cầu bài toán là $488376$."
+   "Dãy đã cho là dãy tăng.",
+   "Số dãy thỏa mãn yêu cầu bài toán là $488376$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -471,7 +471,7 @@
  {
   "id": 38,
   "type": "drag_drop",
-  "content": "Thầy Đức có một máy tính điện tử, nhưng do bị hỏng nên máy tính sẽ chỉ hiển thị được các đoạn ngang như mô tả ở bảng dưới đây. Như ở hình 1, khi màn hình hiển thị số tự nhiên có hai chữ số $A$, ta lần lượt nhấn các nút $\\times$, $5$, $=$ thì màn hình hiển thị một số có ba chữ số như ở hình 2. Tổng của tất cả các giá trị có thể có của $A$ là [1].<br><img src='file/tsa19-cau38.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "content": "Thầy Đức có một máy tính điện tử, nhưng do bị hỏng nên máy tính sẽ chỉ hiển thị được các đoạn ngang như mô tả ở bảng dưới đây. Như ở hình 1, khi màn hình hiển thị số tự nhiên có hai chữ số $A$, ta lần lượt nhấn các nút $\\times$, $5$, $=$ thì màn hình hiển thị một số có ba chữ số như ở hình 2.<br><img src='file/tsa19-cau38.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Tổng của tất cả các giá trị có thể có của $A$ là [1].",
   "choices": [
    "179",
    "165",
@@ -485,7 +485,7 @@
  },
  {
   "id": 39,
-  "content": "Cho lăng trụ đứng $ABC.EFG$ (các cạnh bên là $AE$, $BF$, $CG$) có $\\widehat{ABC}=90^\\circ$, $AB=6$, $BC=BF=\\sqrt2$. Gọi $M$ là một điểm di động trên $CF$, biết rằng giá trị nhỏ nhất của $EM+MB$ có thể viết được dưới dạng $a\\sqrt b$, với $a$, $b$ là các số nguyên tố. Giá trị của $a+b$ bằng ............",
+  "content": "Cho lăng trụ đứng $ABC.EFG$ (các cạnh bên là $AE$, $BF$, $CG$) có $\\widehat{ABC}=90^\\circ$, $AB=6$, $BC=BF=\\sqrt2$. Gọi $M$ là một điểm di động trên $CF$, biết rằng giá trị nhỏ nhất của $EM+MB$ có thể viết được dưới dạng $a\\sqrt b$, với $a$, $b$ là các số nguyên tố. Giá trị của $a+b$ bằng ...........",
   "explanation": "<div class=\"vlcm-figure\" style=\"text-align:center;margin:6px 0 12px\"><svg viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" style=\"max-width:100%;height:auto\"><polygon points=\"88,206 232,206 232,112 88,112\" fill=\"rgba(37,99,235,.08)\" stroke=\"none\"/><text x=\"102\" y=\"172\" font-size=\"14\" fill=\"#0f172a\">6</text><text x=\"150\" y=\"224\" font-size=\"14\" fill=\"#0f172a\">√2</text><text x=\"60\" y=\"162\" font-size=\"14\" fill=\"#d97706\">√2</text><line x1=\"88\" y1=\"206\" x2=\"232\" y2=\"206\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"232\" y1=\"206\" x2=\"168\" y2=\"144\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"168\" y1=\"144\" x2=\"88\" y2=\"206\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"112\" x2=\"232\" y2=\"112\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"232\" y1=\"112\" x2=\"168\" y2=\"50\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"168\" y1=\"50\" x2=\"88\" y2=\"112\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"88\" y1=\"206\" x2=\"88\" y2=\"112\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"232\" y1=\"206\" x2=\"232\" y2=\"112\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"168\" y1=\"144\" x2=\"168\" y2=\"50\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"232\" y1=\"206\" x2=\"88\" y2=\"112\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"168\" y1=\"50\" x2=\"150\" y2=\"152\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"152\" x2=\"88\" y2=\"206\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"88\" cy=\"206\" r=\"3.2\" fill=\"#d97706\"/><text x=\"72\" y=\"216\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">B</text><circle cx=\"232\" cy=\"206\" r=\"3.2\" fill=\"#d97706\"/><text x=\"240\" y=\"216\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">C</text><circle cx=\"168\" cy=\"144\" r=\"3.2\" fill=\"#d97706\"/><text x=\"148\" y=\"142\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">A</text><circle cx=\"88\" cy=\"112\" r=\"3.2\" fill=\"#d97706\"/><text x=\"72\" y=\"110\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">F</text><circle cx=\"232\" cy=\"112\" r=\"3.2\" fill=\"#d97706\"/><text x=\"240\" y=\"110\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">G</text><circle cx=\"168\" cy=\"50\" r=\"3.2\" fill=\"#d97706\"/><text x=\"164\" y=\"42\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">E</text><circle cx=\"150\" cy=\"152\" r=\"3.2\" fill=\"#d97706\"/><text x=\"160\" y=\"154\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">M</text></svg></div>Đặt $x=CM$ ($0\\le x\\le CF=2$). Tam giác $BCF$ vuông cân tại $B$ ($BC=BF=\\sqrt2$, $BF\\perp BC$ vì lăng trụ đứng) nên hình chiếu của $B$ lên $CF$ là trung điểm $H$ của $CF$, với $CH=1$, $BH=1$; do đó $MB=\\sqrt{(x-1)^2+1}$.\n$EF\\parallel AB$ nên $EF=6$ và $EF\\perp CF$ (vì $CF$ nằm trong mặt phẳng $(BCGF)$ còn $EF\\parallel AB\\perp(BCGF)$), nên $ME=\\sqrt{(x-2)^2+36}$.\nTheo bất đẳng thức Minkowski: $EM+MB=\\sqrt{(2-x)^2+6^2}+\\sqrt{(x-1)^2+1^2}\\ge\\sqrt{\\big((2-x)+(x-1)\\big)^2+(6+1)^2}=\\sqrt{50}=5\\sqrt2$, dấu bằng khi $\\dfrac{2-x}{6}=\\dfrac{x-1}{1}$, tức $x=\\dfrac87\\in[0;2]$.\nGiá trị nhỏ nhất là $5\\sqrt2$ nên $a=5$, $b=2$ và $a+b=7$.\nĐáp án điền: 7.",
   "type": "fill_blank",
   "options": [],
@@ -494,12 +494,12 @@
  {
   "id": 40,
   "content": "Gieo một con xúc xắc cân đối và đồng chất ba lần, các số xuất hiện lần lượt là $a$, $b$, $c$. Xét đa thức $f(x)=(x^2-ax+b)(x-c)$. Xét tính đúng/sai của các mệnh đề sau.",
-  "explanation": "$f(x)=0$ luôn có nghiệm $x=c$; số nghiệm thực phân biệt còn phụ thuộc vào tam thức $x^2-ax+b$ với biệt thức $\\Delta=a^2-4b$.\na) Đúng: đúng một nghiệm thực khi $\\Delta<0$, hoặc $\\Delta=0$ và nghiệm kép $\\dfrac{a}{2}=c$. Đếm $\\Delta<0$: $a=1$ có $6$ giá trị $b$; $a=2$ có $5$; $a=3$ có $4$; $a=4$ có $2$; $a=5,6$ có $0$; tổng $17$ cặp $(a,b)$, với $6$ giá trị $c$ được $102$ bộ. Trường hợp $\\Delta=0$, $\\dfrac{a}{2}=c$: $(a,b,c)=(2,1,1)$ và $(4,4,2)$, thêm $2$ bộ. Xác suất là $\\dfrac{104}{216}=\\dfrac{13}{27}$.\nb) Đúng: cần tam thức có hai nghiệm tự nhiên phân biệt $r<s$, khác $c$, với $r+s=a\\le6$, $rs=b\\le6$. Các cặp $(r,s)$ thỏa mãn: $(1,2),(1,3),(1,4),(1,5),(2,3)$, tức $5$ cặp $(a,b)$. Mỗi cặp có $4$ cách chọn $c\\in\\{1,\\ldots,6\\}\\setminus\\{r,s\\}$, được $20$ bộ. Xác suất là $\\dfrac{20}{216}=\\dfrac{5}{54}$.\nVậy a) Đúng, b) Đúng.",
+  "explanation": "$f(x)=0$ luôn có nghiệm $x=c$; số nghiệm thực phân biệt còn phụ thuộc vào tam thức $x^2-ax+b$ với biệt thức $\\Delta=a^2-4b$.\na) Đúng: đúng một nghiệm thực khi $\\Delta<0$, hoặc $\\Delta=0$ và nghiệm kép $\\dfrac{a}{2}=c$. Đếm $\\Delta<0$: $a=1$ có $6$ giá trị $b$; $a=2$ có $5$; $a=3$ có $4$; $a=4$ có $2$; $a=5,6$ có $0$; tổng $17$ cặp $(a,b)$, với $6$ giá trị $c$ được $102$ bộ. Trường hợp $\\Delta=0$, $\\dfrac{a}{2}=c$: $(a,b,c)=(2,1,1)$ và $(4,4,2)$, thêm $2$ bộ. Xác suất là $\\dfrac{104}{216}=\\dfrac{13}{27}$.\nb) Đúng: cần tam thức có hai nghiệm tự nhiên phân biệt $r\\lt s$, khác $c$, với $r+s=a\\le6$, $rs=b\\le6$. Các cặp $(r,s)$ thỏa mãn: $(1,2),(1,3),(1,4),(1,5),(2,3)$, tức $5$ cặp $(a,b)$. Mỗi cặp có $4$ cách chọn $c\\in\\{1,\\ldots,6\\}\\setminus\\{r,s\\}$, được $20$ bộ. Xác suất là $\\dfrac{20}{216}=\\dfrac{5}{54}$.\nVậy a) Đúng, b) Đúng.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Xác suất để phương trình $f(x)=0$ có đúng $1$ nghiệm thực là $\\dfrac{13}{27}$.",
-   "b) Xác suất để phương trình $f(x)=0$ có đúng $3$ nghiệm tự nhiên là $\\dfrac{5}{54}$."
+   "Xác suất để phương trình $f(x)=0$ có đúng $1$ nghiệm thực là $\\dfrac{13}{27}$.",
+   "Xác suất để phương trình $f(x)=0$ có đúng $3$ nghiệm tự nhiên là $\\dfrac{5}{54}$."
   ],
   "correctAnswer": {
    "0": "true",

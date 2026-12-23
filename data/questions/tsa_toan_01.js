@@ -35,10 +35,10 @@
   "content": "Cho hình chóp $S.ABCD$ có đáy là hình vuông $ABCD$, cạnh bên $SA$ vuông góc với mặt phẳng đáy.<br><img src='https://i.postimg.cc/KjTsW1PT/3.png' class='mt-4 mb-4 w-full max-w-xs mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng sai của các khẳng định sau:",
   "options": [],
   "propositions": [
-   "a) $BC\\perp SA$.",
-   "b) $SC\\perp SA$.",
-   "c) $SC\\perp SB$.",
-   "d) $BC\\perp SB$."
+   "$BC\\perp SA$.",
+   "$SC\\perp SA$.",
+   "$SC\\perp SB$.",
+   "$BC\\perp SB$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -54,8 +54,8 @@
   "content": "Cho $a, b$ là hai số dương khác $1$. Xét tính đúng sai của các khẳng định sau:",
   "options": [],
   "propositions": [
-   "a) $a^{\\log_a b}=ab$.",
-   "b) $\\log_a b=\\frac{1}{\\log_b a}$."
+   "$a^{\\log_a b}=ab$.",
+   "$\\log_a b=\\frac{1}{\\log_b a}$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -69,9 +69,9 @@
   "content": "Từ xa xưa, các nhà triết học cho rằng vật chất được tạo thành từ 5 nguyên tố cơ bản tương ứng với 5 khối đa diện lồi đều của Plato:<br><img src='https://i.postimg.cc/hPFYd0ns/5.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng sai của các khẳng định sau:",
   "options": [],
   "propositions": [
-   "a) Khối bát diện đều có số đỉnh là $8$.",
-   "b) Khối lập phương có số mặt là $6$.",
-   "c) Khối hai mươi mặt đều có số cạnh là $20$."
+   "Khối bát diện đều có số đỉnh là $8$.",
+   "Khối lập phương có số mặt là $6$.",
+   "Khối hai mươi mặt đều có số cạnh là $20$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -120,9 +120,9 @@
   "content": "Cho $\\lim u_n=-\\infty$ và $\\lim v_n=L$ với $L>0$. Xét tính đúng sai của các khẳng định sau:",
   "options": [],
   "propositions": [
-   "a) $\\lim(u_n v_n)=-\\infty$.",
-   "b) $\\lim\\frac{v_n}{u_n}=0$.",
-   "c) $\\lim\\frac{u_n}{v_n}=+\\infty$."
+   "$\\lim(u_n v_n)=-\\infty$.",
+   "$\\lim\\frac{v_n}{u_n}=0$.",
+   "$\\lim\\frac{u_n}{v_n}=+\\infty$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -255,9 +255,9 @@
   "content": "Vận tốc (đơn vị: km/h) của $20$ ô tô khi đi qua một trạm kiểm tra tốc độ được thống kê theo thứ tự không giảm:<br>$42; 43; 43; 46; 46; 47; 48; 50; 50; 52; 54; 54; 55; 55; 56; 57; 58; 60; 62; 62$.<br>Xét tính đúng sai của các khẳng định sau:",
   "options": [],
   "propositions": [
-   "a) Khoảng biến thiên của mẫu số liệu là $20$.",
-   "b) Khoảng tứ phân vị của mẫu số liệu là $53$.",
-   "c) Độ lệch chuẩn của mẫu số liệu (làm tròn đến hàng phần trăm) là $6,12$."
+   "Khoảng biến thiên của mẫu số liệu là $20$.",
+   "Khoảng tứ phân vị của mẫu số liệu là $53$.",
+   "Độ lệch chuẩn của mẫu số liệu (làm tròn đến hàng phần trăm) là $6,12$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -293,7 +293,7 @@
    "D. $2023$."
   ],
   "correctAnswer": "B",
-  "explanation": "Hàm số xác định trên $\\mathbb{R}$ khi $x^2-2x-m+1=(x-1)^2-m>0$ với mọi $x$, tức $-m>0$ hay $m<0$.\nCác số nguyên $m\\in[-2025;2025]$ thỏa mãn là $-2025,-2024,\\dots,-1$, gồm $2025$ số.\nChọn B."
+  "explanation": "Hàm số xác định trên $\\mathbb{R}$ khi $x^2-2x-m+1=(x-1)^2-m>0$ với mọi $x$, tức $-m>0$ hay $m&lt;0$.\nCác số nguyên $m\\in[-2025;2025]$ thỏa mãn là $-2025,-2024,\\dots,-1$, gồm $2025$ số.\nChọn B."
  },
  {
   "id": 23,
@@ -301,9 +301,9 @@
   "content": "Cho phương trình $25^x-m\\cdot 5^{x+1}+7m^2-7=0$. Đặt $5^x=t$ ($t>0$). Gọi $S$ là tập hợp tất cả các giá trị nguyên của tham số $m$ để phương trình đã cho có hai nghiệm phân biệt. Xét tính đúng sai của các khẳng định sau:",
   "options": [],
   "propositions": [
-   "a) Phương trình đã cho tương đương $t^2-5mt+7m^2-7=0$ (*).",
-   "b) Với mỗi nghiệm $t$ dương của phương trình (*) cho ta một nghiệm $x$ của phương trình ban đầu.",
-   "c) Tổng tất cả các phần tử của $S$ bằng $0$."
+   "Phương trình đã cho tương đương $t^2-5mt+7m^2-7=0$ (*).",
+   "Với mỗi nghiệm $t$ dương của phương trình (*) cho ta một nghiệm $x$ của phương trình ban đầu.",
+   "Tổng tất cả các phần tử của $S$ bằng $0$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -326,8 +326,8 @@
   "content": "Xét tính đúng sai của các khẳng định sau:",
   "options": [],
   "propositions": [
-   "a) Diện tích của hình phẳng được giới hạn bởi đường cong $y=3x^2+1$, trục hoành và hai đường thẳng $x=0, x=2$ là $10$ (đơn vị diện tích).",
-   "b) Cho hình phẳng $D$ giới hạn bởi đường cong $y=\\sqrt{x^2+1}$, trục hoành và các đường thẳng $x=0, x=1$. Khối tròn xoay được tạo thành khi quay $D$ quanh $Ox$ có thể tích là $V=\\frac{4}{3}$ (đơn vị thể tích)."
+   "Diện tích của hình phẳng được giới hạn bởi đường cong $y=3x^2+1$, trục hoành và hai đường thẳng $x=0, x=2$ là $10$ (đơn vị diện tích).",
+   "Cho hình phẳng $D$ giới hạn bởi đường cong $y=\\sqrt{x^2+1}$, trục hoành và các đường thẳng $x=0, x=1$. Khối tròn xoay được tạo thành khi quay $D$ quanh $Ox$ có thể tích là $V=\\frac{4}{3}$ (đơn vị thể tích)."
   ],
   "correctAnswer": {
    "0": "true",
@@ -341,9 +341,9 @@
   "content": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $B(2;-1)$, phương trình đường thẳng chứa đường cao $AH: x+2y+10=0$, phương trình đường thẳng chứa trung tuyến $CM: 3x-2y+5=0$. Xét tính đúng sai của các khẳng định sau:",
   "options": [],
   "propositions": [
-   "a) Phương trình đường thẳng $BC: 2x-y-5=0$.",
-   "b) Tọa độ của điểm $C$ là $(-15;-25)$.",
-   "c) Tọa độ của điểm $A$ là $\\left(-7;-\\frac{3}{2}\\right)$."
+   "Phương trình đường thẳng $BC: 2x-y-5=0$.",
+   "Tọa độ của điểm $C$ là $(-15;-25)$.",
+   "Tọa độ của điểm $A$ là $\\left(-7;-\\frac{3}{2}\\right)$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -358,8 +358,8 @@
   "content": "Một chiếc hộp kín chứa $2$ quả bóng đỏ và $18$ quả bóng vàng có cùng kích thước. Ba bạn Nhi, Phương, Quân lần lượt chọn ngẫu nhiên một quả bóng từ hộp và không hoàn trả lại. Người nào lấy được quả bóng đỏ trước là người thắng cuộc. Xét tính đúng sai của các khẳng định sau:",
   "options": [],
   "propositions": [
-   "a) Trong một lần chơi, người chơi đầu tiên có xác suất thắng lớn nhất.",
-   "b) Trong một lần chơi, xác suất thắng của người chơi thứ hai là $0,09$."
+   "Trong một lần chơi, người chơi đầu tiên có xác suất thắng lớn nhất.",
+   "Trong một lần chơi, xác suất thắng của người chơi thứ hai là $0,09$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -394,9 +394,9 @@
   "content": "Chi phí để sản xuất $x$ cuốn sách được cho bởi $C(x)=0,0001x^2-0,2x+10000$ (đơn vị: vạn đồng). Mỗi cuốn sách khi phát hành có thêm chi phí là $5000$ đồng. Gọi $T(x)$ là tổng chi phí và $M(x)=\\frac{T(x)}{x}$ là chi phí trung bình để sản xuất và phát hành $x$ cuốn sách (biết $1$ vạn đồng $= 10\\,000$ đồng). Mỗi phát biểu sau đây là đúng hay sai?",
   "options": [],
   "propositions": [
-   "a) Sản xuất $1000$ cuốn sách sẽ tiết kiệm chi phí sản xuất nhất.",
-   "b) $M(x)=\\frac{0,0001x^2+4,8x+10000}{x}$ (vạn đồng).",
-   "c) Chi phí trung bình để sản xuất và phát hành $x$ cuốn sách đạt giá trị nhỏ nhất là $23$ nghìn đồng/cuốn sách."
+   "Sản xuất $1000$ cuốn sách sẽ tiết kiệm chi phí sản xuất nhất.",
+   "$M(x)=\\frac{0,0001x^2+4,8x+10000}{x}$ (vạn đồng).",
+   "Chi phí trung bình để sản xuất và phát hành $x$ cuốn sách đạt giá trị nhỏ nhất là $23$ nghìn đồng/cuốn sách."
   ],
   "correctAnswer": {
    "0": "true",
@@ -440,29 +440,29 @@
   "content": "Với mỗi số nguyên dương $n$, đặt $u_n=\\frac{n}{\\sqrt{4n^4+1}}+\\frac{n}{\\sqrt{4n^4+2}}+\\dots+\\frac{n}{\\sqrt{4n^4+n}}$. Mỗi phát biểu sau đây là đúng hay sai?",
   "options": [],
   "propositions": [
-   "a) $\\lim_{n\\to+\\infty}\\frac{n}{\\sqrt{4n^4+1}}=0$.",
-   "b) $\\lim_{n\\to+\\infty}u_n=0$.",
-   "c) Tồn tại vô số số nguyên dương $n$ để $u_n>\\frac{10^{90}}{2\\cdot 10^{90}+1}$."
+   "$\\lim_{n\\to+\\infty}\\frac{n}{\\sqrt{4n^4+1}}=0$.",
+   "$\\lim_{n\\to+\\infty}u_n=0$.",
+   "Tồn tại vô số số nguyên dương $n$ để $u_n>\\frac{10^{90}}{2\\cdot 10^{90}+1}$."
   ],
   "correctAnswer": {
    "0": "true",
    "1": "false",
    "2": "true"
   },
-  "explanation": "a) Đúng: $\\dfrac{n}{\\sqrt{4n^4+1}}\\sim\\dfrac{1}{2n}\\to0$.\nb) Sai: mỗi số hạng của $u_n$ nằm giữa $\\dfrac{n}{\\sqrt{4n^4+n}}$ và $\\dfrac{n}{\\sqrt{4n^4+1}}$, nên $\\dfrac{n^2}{\\sqrt{4n^4+n}}\\le u_n\\le\\dfrac{n^2}{\\sqrt{4n^4+1}}$;\nhai đầu cùng tiến tới $\\dfrac12$, vậy $\\lim u_n=\\dfrac12\\ne0$.\nc) Đúng: $\\dfrac{10^{90}}{2\\cdot10^{90}+1}<\\dfrac12$ và $u_n\\to\\dfrac12$ nên $u_n$ vượt ngưỡng này với mọi $n$ đủ lớn, tức có vô số $n$ như vậy."
+  "explanation": "a) Đúng: $\\dfrac{n}{\\sqrt{4n^4+1}}\\sim\\dfrac{1}{2n}\\to0$.\nb) Sai: mỗi số hạng của $u_n$ nằm giữa $\\dfrac{n}{\\sqrt{4n^4+n}}$ và $\\dfrac{n}{\\sqrt{4n^4+1}}$, nên $\\dfrac{n^2}{\\sqrt{4n^4+n}}\\le u_n\\le\\dfrac{n^2}{\\sqrt{4n^4+1}}$;\nhai đầu cùng tiến tới $\\dfrac12$, vậy $\\lim u_n=\\dfrac12\\ne0$.\nc) Đúng: $\\dfrac{10^{90}}{2\\cdot10^{90}+1}&lt;\\dfrac12$ và $u_n\\to\\dfrac12$ nên $u_n$ vượt ngưỡng này với mọi $n$ đủ lớn, tức có vô số $n$ như vậy."
  },
  {
   "id": 34,
   "type": "multiple_choice",
   "content": "Cho hàm số $y=f(x)$ là hàm đa thức bậc bốn, có đồ thị $y=f'(x)$ như hình vẽ dưới đây.<br><img src='https://i.postimg.cc/dQCHwTC5/34.png' class='mt-4 mb-4 w-full max-w-xs mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Phương trình $f(x)=0$ có $4$ nghiệm thực phân biệt khi và chỉ khi",
   "options": [
-   "A. $f(0)<0$.",
-   "B. $f(0)<0&lt;f(n)$.",
+   "A. $f(0)&lt;0$.",
+   "B. $f(0)&lt;0&lt;f(n)$.",
    "C. $f(0)>0$.",
-   "D. $f(0)<0&lt;f(m)$."
+   "D. $f(0)&lt;0&lt;f(m)$."
   ],
   "correctAnswer": "D",
-  "explanation": "Từ đồ thị $y=f'(x)$, dấu của $f'$ cho biết các khoảng đồng biến, nghịch biến và các điểm cực trị của $f$.\nĐể đồ thị $y=f(x)$ cắt trục hoành tại $4$ điểm phân biệt, giá trị cực trị tại $x=0$ phải âm và giá trị cực trị tại $x=m$ phải dương (điều kiện ở cực trị còn lại tự động thỏa mãn theo hình vẽ).\nVậy điều kiện cần và đủ là $f(0)<0&lt;f(m)$.\nChọn D."
+  "explanation": "Từ đồ thị $y=f'(x)$, dấu của $f'$ cho biết các khoảng đồng biến, nghịch biến và các điểm cực trị của $f$.\nĐể đồ thị $y=f(x)$ cắt trục hoành tại $4$ điểm phân biệt, giá trị cực trị tại $x=0$ phải âm và giá trị cực trị tại $x=m$ phải dương (điều kiện ở cực trị còn lại tự động thỏa mãn theo hình vẽ).\nVậy điều kiện cần và đủ là $f(0)&lt;0&lt;f(m)$.\nChọn D."
  },
  {
   "id": 35,
@@ -500,10 +500,10 @@
   "content": "Trong không gian $Oxyz$, cho điểm $A(1;2;-3)$ và đường thẳng $d:\\frac{x-2}{1}=\\frac{y+1}{-2}=\\frac{z}{3}$. Gọi $(P)$ là mặt phẳng chứa đường thẳng $d$ sao cho khoảng cách từ điểm $A$ đến $(P)$ là lớn nhất. Gọi $H, K$ lần lượt là chân đường vuông góc kẻ từ $A$ xuống $d$ và $(P)$. Mỗi phát biểu sau đây là đúng hay sai?",
   "options": [],
   "propositions": [
-   "a) Tọa độ điểm $H$ là $\\left(\\frac{6}{7};\\frac{9}{7};\\frac{24}{7}\\right)$.",
-   "b) $AH\\le AK$.",
-   "c) Khoảng cách từ $A$ đến đường thẳng $d$ là $\\frac{\\sqrt{35}}{7}$.",
-   "d) Phương trình mặt phẳng $(P)$ là $x+5y+3z+3=0$."
+   "Tọa độ điểm $H$ là $\\left(\\frac{6}{7};\\frac{9}{7};\\frac{24}{7}\\right)$.",
+   "$AH\\le AK$.",
+   "Khoảng cách từ $A$ đến đường thẳng $d$ là $\\frac{\\sqrt{35}}{7}$.",
+   "Phương trình mặt phẳng $(P)$ là $x+5y+3z+3=0$."
   ],
   "correctAnswer": {
    "0": "false",

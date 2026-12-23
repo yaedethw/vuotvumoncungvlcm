@@ -135,20 +135,20 @@
  {
   "id": 11,
   "content": "Cho hai hàm số $y=\\log_a x$, $y=\\log_b x$ (với $a,b$ là hai số thực dương khác 1) có đồ thị lần lượt là $(C_1),(C_2)$ như hình vẽ. Khẳng định nào sau đây đúng?<br><img src='file/tsa13-cau11.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
-  "explanation": "Đồ thị $(C_1)$ của $y=\\log_a x$ đi lên nên hàm đồng biến, suy ra $a>1$.\nĐồ thị $(C_2)$ của $y=\\log_b x$ đi xuống nên hàm nghịch biến, suy ra $0<b<1$.\nVậy $0<b<1<a$.\nChọn B.",
+  "explanation": "Đồ thị $(C_1)$ của $y=\\log_a x$ đi lên nên hàm đồng biến, suy ra $a>1$.\nĐồ thị $(C_2)$ của $y=\\log_b x$ đi xuống nên hàm nghịch biến, suy ra $0&lt;b&lt;1$.\nVậy $0&lt;b&lt;1&lt;a$.\nChọn B.",
   "type": "multiple_choice",
   "options": [
-   "A. $0<b<a<1$",
-   "B. $0<b<1<a$",
-   "C. $0<a<1<b$",
-   "D. $0<a<b<1$"
+   "A. $0&lt;b&lt;a&lt;1$",
+   "B. $0&lt;b&lt;1&lt;a$",
+   "C. $0&lt;a&lt;1&lt;b$",
+   "D. $0&lt;a&lt;b&lt;1$"
   ],
   "correctAnswer": "B"
  },
  {
   "id": 12,
-  "content": "Cho các số thực $a<0<b$. Mệnh đề nào sau đây là sai?",
-  "explanation": "Vì $a<0$ nên $\\ln a$ không xác định; phương án D viết $\\ln\\sqrt{a^2b}=\\ln a+\\dfrac12\\ln b$ là sai (đúng phải là $\\ln|a|+\\dfrac12\\ln b$).\nBa phương án còn lại đều đúng vì các biểu thức trong logarit đều dương và dùng được tính chất $\\ln(x^2)=2\\ln|x|$.\nVậy mệnh đề sai là D.\nChọn D.",
+  "content": "Cho các số thực $a&lt;0&lt;b$. Mệnh đề nào sau đây là sai?",
+  "explanation": "Vì $a&lt;0$ nên $\\ln a$ không xác định; phương án D viết $\\ln\\sqrt{a^2b}=\\ln a+\\dfrac12\\ln b$ là sai (đúng phải là $\\ln|a|+\\dfrac12\\ln b$).\nBa phương án còn lại đều đúng vì các biểu thức trong logarit đều dương và dùng được tính chất $\\ln(x^2)=2\\ln|x|$.\nVậy mệnh đề sai là D.\nChọn D.",
   "type": "multiple_choice",
   "options": [
    "A. $\\ln(ab)^2=\\ln(a^2)+\\ln(b^2)$",
@@ -213,12 +213,12 @@
  {
   "id": 17,
   "content": "Cho hàm số $y=f(x)$ có đồ thị $y=f'(x)$ cắt trục $Ox$ tại ba điểm có hoành độ $a,b,c$ như hình vẽ. Xét tính đúng/sai của các mệnh đề sau:<br><img src='file/tsa13-cau17.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
-  "explanation": "a) Đúng. $f(c)+f(a)-2f(b)=[f(c)-f(b)]-[f(b)-f(a)]=\\int_b^c f'(x)\\,dx-\\int_a^b f'(x)\\,dx$.\nTrên $(b;c)$ đồ thị $f'$ nằm trên trục $Ox$ nên $\\int_b^c f'>0$; trên $(a;b)$ đồ thị $f'$ nằm dưới trục $Ox$ nên $\\int_a^b f'<0$. Do đó hiệu trên lớn hơn $0$.\nb) Sai. Số $b$ là một hoành độ dương nhỏ; đường thẳng ngang $y=b$ cắt đồ thị $y=f'(x)$ tại 3 điểm, trong đó một điểm có hoành độ âm (nhánh trái) và hai điểm có hoành độ dương. Vậy phương trình $f'(x)=b$ chỉ có 2 nghiệm thực dương, không phải 3.\nKết luận: a) Đúng, b) Sai.",
+  "explanation": "a) Đúng. $f(c)+f(a)-2f(b)=[f(c)-f(b)]-[f(b)-f(a)]=\\int_b^c f'(x)\\,dx-\\int_a^b f'(x)\\,dx$.\nTrên $(b;c)$ đồ thị $f'$ nằm trên trục $Ox$ nên $\\int_b^c f'>0$; trên $(a;b)$ đồ thị $f'$ nằm dưới trục $Ox$ nên $\\int_a^b f'&lt;0$. Do đó hiệu trên lớn hơn $0$.\nb) Sai. Số $b$ là một hoành độ dương nhỏ; đường thẳng ngang $y=b$ cắt đồ thị $y=f'(x)$ tại 3 điểm, trong đó một điểm có hoành độ âm (nhánh trái) và hai điểm có hoành độ dương. Vậy phương trình $f'(x)=b$ chỉ có 2 nghiệm thực dương, không phải 3.\nKết luận: a) Đúng, b) Sai.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) a) Ta có $f(c)+f(a)-2f(b)>0$.",
-   "b) b) Phương trình $f'(x)=b$ có 3 nghiệm thực dương."
+   "Ta có $f(c)+f(a)-2f(b)>0$.",
+   "Phương trình $f'(x)=b$ có 3 nghiệm thực dương."
   ],
   "correctAnswer": {
    "0": "true",
@@ -326,8 +326,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) a) Khoảng cách từ $A$ đến mặt phẳng $(SCD)$ bằng $\\dfrac{a\\sqrt2}{2}$.",
-   "b) b) Thể tích của khối chóp là $\\dfrac{a^3}{6}$."
+   "Khoảng cách từ $A$ đến mặt phẳng $(SCD)$ bằng $\\dfrac{a\\sqrt2}{2}$.",
+   "Thể tích của khối chóp là $\\dfrac{a^3}{6}$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -370,7 +370,7 @@
  },
  {
   "id": 30,
-  "content": "Cho $\\triangle ABC$ có kích thước như hình vẽ. Biết rằng diện tích lớn nhất của tam giác này có thể viết được dưới dạng $\\dfrac{a}{\\tan(b^\\circ)}$, trong đó $0<b<90$ đồng thời $a$ và $b$ là các số nguyên dương. Giá trị của $a+b$ bằng?<br><img src='file/tsa13-cau30.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "content": "Cho $\\triangle ABC$ có kích thước như hình vẽ. Biết rằng diện tích lớn nhất của tam giác này có thể viết được dưới dạng $\\dfrac{a}{\\tan(b^\\circ)}$, trong đó $0&lt;b&lt;90$ đồng thời $a$ và $b$ là các số nguyên dương. Giá trị của $a+b$ bằng?<br><img src='file/tsa13-cau30.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "Góc $\\widehat A=40^\\circ$ và cạnh đối diện $BC=10$ cố định, nên $A$ chạy trên cung chứa góc $40^\\circ$ dựng trên $BC$; diện tích lớn nhất khi $A$ ở vị trí cao nhất so với $BC$, tức tam giác cân tại $A$ ($AB=AC$).\nKhi đó đường cao từ $A$ xuống $BC$ thỏa mãn $\\tan20^\\circ=\\dfrac{5}{h}$ (nửa góc $A$ là $20^\\circ$, nửa cạnh $BC$ là $5$), nên $h=\\dfrac5{\\tan20^\\circ}$.\nDiện tích lớn nhất bằng $\\dfrac12\\cdot10\\cdot h=\\dfrac{25}{\\tan20^\\circ}$, tức $a=25$, $b=20$ và $a+b=45$.\nChọn D.",
   "type": "multiple_choice",
   "options": [
@@ -416,8 +416,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) a) Giá trị của $d=18+2\\sqrt{17}$.",
-   "b) b) Kéo dài chiều cao của khối trụ thành 370, khi đó nó có thể chứa tối đa 23 quả cầu."
+   "Giá trị của $d=18+2\\sqrt{17}$.",
+   "Kéo dài chiều cao của khối trụ thành 370, khi đó nó có thể chứa tối đa 23 quả cầu."
   ],
   "correctAnswer": {
    "0": "true",
@@ -427,7 +427,7 @@
  {
   "id": 34,
   "content": "Cho các số thực $x,y$ thoả mãn $y\\le1$ và $\\max\\{5;\\,9x+7y-20\\}\\le x^2+y^2\\le2x+8$. Gọi $M,m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của biểu thức $P=x-2y$. Tính $M-m$.",
-  "explanation": "Bất phương trình bên phải cho $(x-1)^2+y^2\\le9$: điểm $(x;y)$ nằm trong hình tròn tâm $(1;0)$ bán kính $3$. Ngoài ra $x^2+y^2\\ge5$ và $y\\le1$.\nGiá trị lớn nhất: theo Cauchy, $P=x-2y=1+(x-1)-2y\\le1+\\sqrt{1^2+(-2)^2}\\cdot\\sqrt{(x-1)^2+y^2}\\le1+3\\sqrt5$, đạt tại $(x;y)=\\left(1+\\dfrac3{\\sqrt5};-\\dfrac6{\\sqrt5}\\right)$, điểm này thỏa mãn $x^2+y^2\\ge5$, $9x+7y-20\\le x^2+y^2$ và $y\\le1$. Vậy $M=1+3\\sqrt5$.\nGiá trị nhỏ nhất: ta chứng minh $P\\ge0$. Giả sử $x<2y$.\nNếu $y\\ge0$ và $0\\le x<2y$ thì $x^2+y^2<5y^2\\le5$, trái với $x^2+y^2\\ge5$; nếu $y\\ge0$ và $x<0$ thì từ hình tròn $x\\ge-2$ và thực tế $(x-1)^2+y^2\\le9$ cùng $x^2+y^2\\ge5$ cho $x\\ge-\\dfrac32$, nên $x^2+y^2\\le\\dfrac94+1<5$, mâu thuẫn.\nNếu $y<0$ thì từ $x\\ge-2$ (hình tròn) và $x<2y$ suy ra $-1<y<0$, nên $x^2+y^2\\le4+y^2<5$, mâu thuẫn.\nVậy $m\\ge0$, và $P=0$ đạt tại $(x;y)=(2;1)$ (thỏa mãn $\\max\\{5;18+7-20\\}=5\\le5\\le12$). Nên $m=0$.\nDo đó $M-m=1+3\\sqrt5$.\nChọn C.",
+  "explanation": "Bất phương trình bên phải cho $(x-1)^2+y^2\\le9$: điểm $(x;y)$ nằm trong hình tròn tâm $(1;0)$ bán kính $3$. Ngoài ra $x^2+y^2\\ge5$ và $y\\le1$.\nGiá trị lớn nhất: theo Cauchy, $P=x-2y=1+(x-1)-2y\\le1+\\sqrt{1^2+(-2)^2}\\cdot\\sqrt{(x-1)^2+y^2}\\le1+3\\sqrt5$, đạt tại $(x;y)=\\left(1+\\dfrac3{\\sqrt5};-\\dfrac6{\\sqrt5}\\right)$, điểm này thỏa mãn $x^2+y^2\\ge5$, $9x+7y-20\\le x^2+y^2$ và $y\\le1$. Vậy $M=1+3\\sqrt5$.\nGiá trị nhỏ nhất: ta chứng minh $P\\ge0$. Giả sử $x&lt;2y$.\nNếu $y\\ge0$ và $0\\le x&lt;2y$ thì $x^2+y^2&lt;5y^2\\le5$, trái với $x^2+y^2\\ge5$; nếu $y\\ge0$ và $x&lt;0$ thì từ hình tròn $x\\ge-2$ và thực tế $(x-1)^2+y^2\\le9$ cùng $x^2+y^2\\ge5$ cho $x\\ge-\\dfrac32$, nên $x^2+y^2\\le\\dfrac94+1&lt;5$, mâu thuẫn.\nNếu $y&lt;0$ thì từ $x\\ge-2$ (hình tròn) và $x&lt;2y$ suy ra $-1&lt;y&lt;0$, nên $x^2+y^2\\le4+y^2&lt;5$, mâu thuẫn.\nVậy $m\\ge0$, và $P=0$ đạt tại $(x;y)=(2;1)$ (thỏa mãn $\\max\\{5;18+7-20\\}=5\\le5\\le12$). Nên $m=0$.\nDo đó $M-m=1+3\\sqrt5$.\nChọn C.",
   "type": "multiple_choice",
   "options": [
    "A. $2\\sqrt2$",
@@ -467,9 +467,9 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) a) Ta có $g'(0)=0$.",
-   "b) b) Với số dương $\\alpha$, nếu $g(\\alpha)=0$ thì phương trình $f(x)=0$ có ít nhất một nghiệm thực trong khoảng $(0,\\alpha)$.",
-   "c) c) Với số dương $\\beta$, nếu $f(\\beta)=g(\\beta)=0$ thì $\\int_\\beta^x tf(t)\\,dt\\ge0,\\ \\forall x\\in\\mathbb R$."
+   "Ta có $g'(0)=0$.",
+   "Với số dương $\\alpha$, nếu $g(\\alpha)=0$ thì phương trình $f(x)=0$ có ít nhất một nghiệm thực trong khoảng $(0,\\alpha)$.",
+   "Với số dương $\\beta$, nếu $f(\\beta)=g(\\beta)=0$ thì $\\int_\\beta^x tf(t)\\,dt\\ge0,\\ \\forall x\\in\\mathbb R$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -495,12 +495,12 @@
  {
   "id": 39,
   "content": "Với số nguyên dương $n$, cho dãy số $\\{a_n\\}$ thỏa mãn $\\begin{cases}a_1=4\\\\a_n^4=\\dfrac14a_1\\cdot a_2\\cdots a_{n+1}\\end{cases}$. Xét tính đúng/sai của các mệnh đề sau:",
-  "explanation": "Từ hệ thức, $a_{n+1}=\\dfrac{4a_n^4}{a_1a_2\\cdots a_n}>0$ nên dãy xác định duy nhất. Ta chứng minh $a_n=2^{n\\cdot2^n}$ bằng quy nạp: đúng với $n=1$ ($2^2=4$). Nếu đúng tới $n$ thì $a_{n+1}=\\dfrac{4a_n^4}{a_1\\cdots a_n}$ có số mũ $2+4\\cdot n2^n-\\sum_{i=1}^{n}i2^i=2+n2^{n+2}-\\left[(n-1)2^{n+1}+2\\right]=(n+1)2^{n+1}$, đúng công thức cho $n+1$.\na) Đúng. $a_{2026}=2^{2026\\cdot2^{2026}}$ có số mũ chẵn, mà $2\\equiv-1\\pmod3$ nên $a_{2026}\\equiv1\\pmod3$, số dư là $1$.\nb) Đúng. Số mũ $E=999\\cdot2^{999}$ thỏa mãn $E\\equiv45\\pmod{101}$ (vì $999\\equiv90\\pmod{101}$ và $2^{999}=2^{99}\\equiv51\\pmod{101}$ do $2^{100}\\equiv1$). Vì $2^{101}\\equiv1\\pmod{2^{101}-1}$ nên $a_{999}=2^E\\equiv2^{45}\\pmod{2^{101}-1}$, và $0<2^{45}<2^{101}-1$ nên số dư $r=2^{45}$, có $45+1=46$ ước dương.\nKết luận: a) Đúng, b) Đúng.",
+  "explanation": "Từ hệ thức, $a_{n+1}=\\dfrac{4a_n^4}{a_1a_2\\cdots a_n}>0$ nên dãy xác định duy nhất. Ta chứng minh $a_n=2^{n\\cdot2^n}$ bằng quy nạp: đúng với $n=1$ ($2^2=4$). Nếu đúng tới $n$ thì $a_{n+1}=\\dfrac{4a_n^4}{a_1\\cdots a_n}$ có số mũ $2+4\\cdot n2^n-\\sum_{i=1}^{n}i2^i=2+n2^{n+2}-\\left[(n-1)2^{n+1}+2\\right]=(n+1)2^{n+1}$, đúng công thức cho $n+1$.\na) Đúng. $a_{2026}=2^{2026\\cdot2^{2026}}$ có số mũ chẵn, mà $2\\equiv-1\\pmod3$ nên $a_{2026}\\equiv1\\pmod3$, số dư là $1$.\nb) Đúng. Số mũ $E=999\\cdot2^{999}$ thỏa mãn $E\\equiv45\\pmod{101}$ (vì $999\\equiv90\\pmod{101}$ và $2^{999}=2^{99}\\equiv51\\pmod{101}$ do $2^{100}\\equiv1$). Vì $2^{101}\\equiv1\\pmod{2^{101}-1}$ nên $a_{999}=2^E\\equiv2^{45}\\pmod{2^{101}-1}$, và $0&lt;2^{45}&lt;2^{101}-1$ nên số dư $r=2^{45}$, có $45+1=46$ ước dương.\nKết luận: a) Đúng, b) Đúng.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) a) Số dư khi lấy $a_{2026}$ chia cho 3 là 1.",
-   "b) b) Số dư khi lấy $a_{999}$ chia cho $(2^{101}-1)$ là $r$. Khi đó $r$ có 46 ước dương."
+   "Số dư khi lấy $a_{2026}$ chia cho 3 là 1.",
+   "Số dư khi lấy $a_{999}$ chia cho $(2^{101}-1)$ là $r$. Khi đó $r$ có 46 ước dương."
   ],
   "correctAnswer": {
    "0": "true",
@@ -509,7 +509,7 @@
  },
  {
   "id": 40,
-  "content": "Có bao nhiêu dãy số nguyên dương $1=x_0<x_1<\\cdots<x_{10}=10^5$ sao cho với mỗi $m=0,1,\\ldots,9$ thì $\\dfrac{x_{m+1}}{x_m}$ là một số nguyên tố?",
+  "content": "Có bao nhiêu dãy số nguyên dương $1=x_0&lt;x_1&lt;\\cdots&lt;x_{10}=10^5$ sao cho với mỗi $m=0,1,\\ldots,9$ thì $\\dfrac{x_{m+1}}{x_m}$ là một số nguyên tố?",
   "explanation": "Tích các tỉ số $\\dfrac{x_1}{x_0}\\cdot\\dfrac{x_2}{x_1}\\cdots\\dfrac{x_{10}}{x_9}=\\dfrac{x_{10}}{x_0}=10^5=2^5\\cdot5^5$.\nMỗi tỉ số là một số nguyên tố và có đúng 10 tỉ số, trong khi $2^5\\cdot5^5$ có đúng 10 thừa số nguyên tố kể cả bội; vậy mười tỉ số gồm năm số 2 và năm số 5.\nMỗi cách sắp xếp năm số 2 và năm số 5 cho một dãy, và ngược lại. Số dãy bằng $C_{10}^{5}=252$.\nChọn A.",
   "type": "multiple_choice",
   "options": [

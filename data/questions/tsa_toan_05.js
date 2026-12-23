@@ -109,8 +109,8 @@
   },
   "explanation": "Trên $\\left[-\\dfrac{\\pi}{2};0\\right]$ đồ thị đi lên, nhưng trên $\\left[0;\\dfrac{\\pi}{2}\\right]$ đồ thị đi xuống, nên hàm số không đồng biến trên cả đoạn $\\left[-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right]$: phát biểu 1 sai.\nĐồ thị đạt giá trị lớn nhất tại $x=0$, bằng 0 tại $x=\\pm\\dfrac{\\pi}{2}$ và nhỏ nhất tại $x=\\pm\\pi$, đúng với đồ thị $y=\\cos x$: phát biểu 2 đúng.\nKết luận: 1) Sai, 2) Đúng.",
   "propositions": [
-   "1) Hàm số đồng biến trên $\\left[-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right]$.",
-   "2) Đồ thị trên là đồ thị hàm số $y=\\cos x$."
+   "Hàm số đồng biến trên $\\left[-\\dfrac{\\pi}{2};\\dfrac{\\pi}{2}\\right]$.",
+   "Đồ thị trên là đồ thị hàm số $y=\\cos x$."
   ]
  },
  {
@@ -176,7 +176,7 @@
  {
   "id": 9214,
   "type": "multiple_choice",
-  "content": "Diện tích của hình thang $ABCD$ (được tô màu như hình vẽ) bằng với tích phân nào dưới đây?<br><img src='file/vlcma-toan05-cau14.png' class='mt-3 mb-3 w-full max-w-sm mx-auto rounded-lg border border-gray-200 shadow-sm'>",
+  "content": "Diện tích của hình thang $ABCD$ (được tô màu như hình vẽ, với $A(1;0)$, $B(1;1)$, $C(5;9)$, $D(5;0)$) bằng với tích phân nào dưới đây?<br><img src='file/vlcma-toan05-cau14.png' class='mt-3 mb-3 w-full max-w-sm mx-auto rounded-lg border border-gray-200 shadow-sm'>",
   "options": [
    "A. $\\int\\limits_1^5 (x+4)\\,\\mathrm{d}x$.",
    "B. $\\int\\limits_5^1 |2x-1|\\,\\mathrm{d}x$.",
@@ -211,9 +211,9 @@
   },
   "explanation": "Viết lại $u_n=\\dfrac{3n+1}{n+4}=3-\\dfrac{11}{n+4}$.\nKhi $n$ tăng, $\\dfrac{11}{n+4}$ giảm nên $u_n$ tăng: dãy tăng, phát biểu 1 sai.\nHiệu $u_{n+1}-u_n=\\dfrac{11}{(n+4)(n+5)}$ không phải hằng số nên dãy không phải cấp số cộng: phát biểu 2 sai.\nTa có $u_1=\\dfrac{4}{5}\\le u_n<3$ với mọi $n\\ge 1$, nên dãy bị chặn: phát biểu 3 đúng.\nKết luận: 1) Sai, 2) Sai, 3) Đúng.",
   "propositions": [
-   "1) Dãy $(u_n)$ là một dãy giảm.",
-   "2) Dãy $(u_n)$ là một cấp số cộng.",
-   "3) Dãy $(u_n)$ là dãy bị chặn."
+   "Dãy $(u_n)$ là một dãy giảm.",
+   "Dãy $(u_n)$ là một cấp số cộng.",
+   "Dãy $(u_n)$ là dãy bị chặn."
   ]
  },
  {

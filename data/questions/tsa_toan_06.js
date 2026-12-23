@@ -180,7 +180,7 @@
   "content": "Cho hàm số $f(x)=x^2-3ax+2a^2$, trong đó $a>0$ là tham số. Diện tích $S$ của hình phẳng giới hạn bởi đồ thị hàm số $f(x)$ và trục hoành trên đoạn $[0;3a]$ bằng",
   "options": [
    "A. $\\dfrac{3}{2}a^3$.",
-   "B. $\\dfrac{9}{6}a^3$.",
+   "B. $\\dfrac{5}{6}a^3$.",
    "C. $\\dfrac{7}{3}a^2$.",
    "D. $\\dfrac{11}{6}a^3$."
   ],
@@ -302,9 +302,9 @@
   "content": "Cho $M=2+2^2+2^3+2^4+\\ldots+2^{2024}$.<br>Xét tính đúng sai của các khẳng định sau:",
   "options": [],
   "propositions": [
-   "1) $M$ chia hết cho 3.",
-   "2) $M$ chia hết cho 4.",
-   "3) $M$ chia hết cho 15."
+   "$M$ chia hết cho 3.",
+   "$M$ chia hết cho 4.",
+   "$M$ chia hết cho 15."
   ],
   "correctAnswer": {
    "0": "true",
@@ -368,8 +368,8 @@
   "content": "Cho hàm số $y=f(x)$ xác định và liên tục trên $[0;+\\infty)$ thỏa mãn $\\int_0^1[f(x^2)]^2dx=2\\int_0^1xf(x^2)dx-\\dfrac{1}{3}$.<br>Xét tính đúng sai cho các phát biểu sau:",
   "options": [],
   "propositions": [
-   "1) $\\int_0^1x^2dx=\\dfrac{1}{3}$.",
-   "2) $f(4)=2$."
+   "$\\int_0^1x^2dx=\\dfrac{1}{3}$.",
+   "$f(4)=2$."
   ],
   "correctAnswer": {
    "0": "true",

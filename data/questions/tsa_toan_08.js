@@ -35,8 +35,8 @@
   "content": "Cho hàm số $y=f(x)$ liên tục trên $\\mathbb{R}$ và có bảng biến thiên như sau:<br><img src='file/vlcma-toan08-cau04.png' class='mt-4 mb-4 w-full max-w-sm mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "1) Hàm số $y=f(x)$ có hai điểm cực đại.",
-   "2) Giá trị cực đại của hàm số $y=f(x)$ bằng 2."
+   "Hàm số $y=f(x)$ có hai điểm cực đại.",
+   "Giá trị cực đại của hàm số $y=f(x)$ bằng 2."
   ],
   "correctAnswer": {
    "0": "false",
@@ -71,8 +71,8 @@
   "content": "Cho tam giác $ABC$ có $AB=4$ mét, $\\widehat{B}=70^\\circ$ và $\\widehat{C}=30^\\circ$.<br>Xét tính đúng/sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "1) $\\dfrac{BC}{\\sin A}=\\dfrac{AB}{\\sin C}$.",
-   "2) Độ dài cạnh $BC$ (làm tròn đến hàng phần chục) là $7,8$ mét."
+   "$\\dfrac{BC}{\\sin A}=\\dfrac{AB}{\\sin C}$.",
+   "Độ dài cạnh $BC$ (làm tròn đến hàng phần chục) là $7,8$ mét."
   ],
   "correctAnswer": {
    "0": "true",
@@ -137,10 +137,10 @@
   "content": "Cho phương trình $4\\sin x\\cos x=m$.<br>Xét tính đúng/sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "1) Khi $m=2$ thì $x=\\dfrac{\\pi}{4}$ là một nghiệm của phương trình.",
-   "2) Nếu phương trình có một nghiệm $x=\\dfrac{\\pi}{2}$ thì $m=4$.",
-   "3) Khi $m=-2$ thì tập nghiệm của phương trình là $\\left\\{\\dfrac{-\\pi}{4}+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}$.",
-   "4) Có đúng 3 giá trị $m$ nguyên để phương trình có nghiệm."
+   "Khi $m=2$ thì $x=\\dfrac{\\pi}{4}$ là một nghiệm của phương trình.",
+   "Nếu phương trình có một nghiệm $x=\\dfrac{\\pi}{2}$ thì $m=4$.",
+   "Khi $m=-2$ thì tập nghiệm của phương trình là $\\left\\{\\dfrac{-\\pi}{4}+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}$.",
+   "Có đúng 3 giá trị $m$ nguyên để phương trình có nghiệm."
   ],
   "correctAnswer": {
    "0": "true",
@@ -181,8 +181,8 @@
   "content": "Hằng ngày, bác Minh đều rèn luyện sức khỏe bằng cách đi bộ. Quãng đường đi bộ mỗi ngày (đơn vị: km) của bác Minh trong 30 ngày được cho bởi mẫu số liệu ghép nhóm sau:<br><table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;margin:8px 0'><tr><th>Quãng đường (km)</th><th>[2,4; 2,7)</th><th>[2,7; 3,0)</th><th>[3,0; 3,3)</th><th>[3,3; 3,6)</th><th>[3,6; 3,9)</th></tr><tr><td>Số ngày</td><td>5</td><td>8</td><td>7</td><td>6</td><td>4</td></tr></table>Xét tính đúng/sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "1) Khoảng biến thiên của mẫu số liệu ghép nhóm trên là $1,5$.",
-   "2) Nhóm chứa tứ phân vị thứ nhất là $[3,0;\\ 3,3)$."
+   "Khoảng biến thiên của mẫu số liệu ghép nhóm trên là $1,5$.",
+   "Nhóm chứa tứ phân vị thứ nhất là $[3,0;\\ 3,3)$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -253,10 +253,10 @@
   "content": "Xét tính đúng/sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "1) Nếu hàm số $f(x)$ có giới hạn trái bằng giới hạn phải khi $x$ tiến về một giá trị $x_0$ thì hàm số $f(x)$ liên tục tại $x_0$.",
-   "2) Tồn tại hàm số xác định trên $\\mathbb{R}$ và gián đoạn tại vô số điểm.",
-   "3) Nếu hàm số $f(x)$ liên tục trên khoảng $(-\\infty;2)$ và $(2;+\\infty)$ thì $f(x)$ liên tục trên $\\mathbb{R}$.",
-   "4) Hàm phân thức có tử thức chia hết cho mẫu thức có thể liên tục trên $\\mathbb{R}$, cũng có thể gián đoạn tại hữu hạn điểm."
+   "Nếu hàm số $f(x)$ có giới hạn trái bằng giới hạn phải khi $x$ tiến về một giá trị $x_0$ thì hàm số $f(x)$ liên tục tại $x_0$.",
+   "Tồn tại hàm số xác định trên $\\mathbb{R}$ và gián đoạn tại vô số điểm.",
+   "Nếu hàm số $f(x)$ liên tục trên khoảng $(-\\infty;2)$ và $(2;+\\infty)$ thì $f(x)$ liên tục trên $\\mathbb{R}$.",
+   "Hàm phân thức có tử thức chia hết cho mẫu thức có thể liên tục trên $\\mathbb{R}$, cũng có thể gián đoạn tại hữu hạn điểm."
   ],
   "correctAnswer": {
    "0": "false",
@@ -299,9 +299,9 @@
   "content": "Xét biểu thức $P=\\dfrac{e^{2x}+3e^x+11}{e^x+2}$ trong đó $x$ là số thực. Đặt $t=e^x$.<br>Xét tính đúng/sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "1) $P=f(t)=\\dfrac{t^2+3t+11}{t+2}$ với $t>0$.",
-   "2) Hàm số $y=f(t)=\\dfrac{t^2+3t+11}{t+2}$ đạt cực đại tại $t=1$.",
-   "3) Tồn tại số thực $x$ để $P<5$."
+   "$P=f(t)=\\dfrac{t^2+3t+11}{t+2}$ với $t>0$.",
+   "Hàm số $y=f(t)=\\dfrac{t^2+3t+11}{t+2}$ đạt cực đại tại $t=1$.",
+   "Tồn tại số thực $x$ để $P<5$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -369,9 +369,9 @@
   "content": "Biết $\\lim\\limits_{x\\to-\\infty}\\left(\\sqrt{4x^2+ax}+\\sqrt[3]{8x^3+2bx^2+3}\\right)=\\dfrac{7}{3}$, với $a$ và $b$ là các số nguyên dương.<br>Xét tính đúng/sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "1) $\\lim\\limits_{x\\to-\\infty}\\left(\\sqrt{4x^2+ax}+2x\\right)=\\dfrac{-a}{4}$.",
-   "2) $\\lim\\limits_{x\\to-\\infty}\\left(\\sqrt[3]{8x^3+2bx^2+3}-2x\\right)=\\dfrac{b}{2}$.",
-   "3) $3a+2b=28$."
+   "$\\lim\\limits_{x\\to-\\infty}\\left(\\sqrt{4x^2+ax}+2x\\right)=\\dfrac{-a}{4}$.",
+   "$\\lim\\limits_{x\\to-\\infty}\\left(\\sqrt[3]{8x^3+2bx^2+3}-2x\\right)=\\dfrac{b}{2}$.",
+   "$3a+2b=28$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -402,9 +402,9 @@
   "content": "Cho hàm số $y=\\dfrac{x^2+x-2}{x+1}$ có đồ thị $(C)$.<br>Các khẳng định sau là đúng hay sai?",
   "options": [],
   "propositions": [
-   "1) Hàm số đồng biến trên $\\mathbb{R}\\setminus\\{-1\\}$.",
-   "2) Đường thẳng $y=m$ luôn cắt đồ thị $(C)$ tại hai điểm phân biệt với $m$ là tham số.",
-   "3) Gọi $S$ là tập hợp tất cả các giá trị của $m$ để đường thẳng $y=m$ cắt đồ thị $(C)$ tại hai điểm phân biệt $A,B$ sao cho $OA\\perp OB$. Tích các phần tử của $S$ bằng 1."
+   "Hàm số đồng biến trên $\\mathbb{R}\\setminus\\{-1\\}$.",
+   "Đường thẳng $y=m$ luôn cắt đồ thị $(C)$ tại hai điểm phân biệt với $m$ là tham số.",
+   "Gọi $S$ là tập hợp tất cả các giá trị của $m$ để đường thẳng $y=m$ cắt đồ thị $(C)$ tại hai điểm phân biệt $A,B$ sao cho $OA\\perp OB$. Tích các phần tử của $S$ bằng 1."
   ],
   "correctAnswer": {
    "0": "false",
@@ -486,9 +486,9 @@
   "content": "Cho hàm số $f(x)=x^5+3x^3+1$. Gọi $X$ là tập hợp các giá trị của $x$ thỏa mãn phương trình $f\\left(\\sqrt[3]{f(x)+x}\\right)=x^3-x$ $(*)$.<br>Các khẳng định sau là đúng hay sai?",
   "options": [],
   "propositions": [
-   "1) Hàm số $g(x)=f(x)+x^3$ không đồng biến trên $\\mathbb{R}$.",
-   "2) Nếu $x\\in X$ và đặt $z=\\sqrt[3]{f(x)+x}$ thì $f(z)+z^3=f(x)+x^3$.",
-   "3) Tập $X$ có 5 phần tử."
+   "Hàm số $g(x)=f(x)+x^3$ không đồng biến trên $\\mathbb{R}$.",
+   "Nếu $x\\in X$ và đặt $z=\\sqrt[3]{f(x)+x}$ thì $f(z)+z^3=f(x)+x^3$.",
+   "Tập $X$ có 5 phần tử."
   ],
   "correctAnswer": {
    "0": "false",
@@ -503,10 +503,10 @@
   "content": "Một lớp học có $70\\%$ học sinh được điểm 8 giữa học kì môn Toán. Sau khi thi cuối học kì, $98\\%$ học sinh được điểm 8 giữa kì môn Toán đạt học lực loại giỏi và $60\\%$ học sinh không được điểm 8 giữa kì môn Toán cũng đạt học lực loại giỏi. Các kết quả (nếu có) làm tròn đến hàng phần mười.<br>Các khẳng định sau là đúng hay sai?",
   "options": [],
   "propositions": [
-   "1) Trong số các học sinh đạt học lực loại giỏi, tỉ lệ học sinh được điểm 8 giữa kì môn Toán là $98,0\\%$.",
-   "2) Trong số các học sinh đạt học lực loại giỏi, tỉ lệ học sinh không được điểm 8 môn Toán giữa kì là $79,2\\%$.",
-   "3) Tỉ lệ học sinh vừa được điểm 8 giữa kì môn Toán vừa đạt học lực loại giỏi là $68,6\\%$.",
-   "4) Trong số các học sinh không đạt học lực loại giỏi, tỉ lệ học sinh được điểm 8 giữa kì môn Toán là $2,0\\%$."
+   "Trong số các học sinh đạt học lực loại giỏi, tỉ lệ học sinh được điểm 8 giữa kì môn Toán là $98,0\\%$.",
+   "Trong số các học sinh đạt học lực loại giỏi, tỉ lệ học sinh không được điểm 8 môn Toán giữa kì là $79,2\\%$.",
+   "Tỉ lệ học sinh vừa được điểm 8 giữa kì môn Toán vừa đạt học lực loại giỏi là $68,6\\%$.",
+   "Trong số các học sinh không đạt học lực loại giỏi, tỉ lệ học sinh được điểm 8 giữa kì môn Toán là $2,0\\%$."
   ],
   "correctAnswer": {
    "0": "false",

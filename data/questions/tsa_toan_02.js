@@ -11,7 +11,7 @@
    "D. $-1$."
   ],
   "correctAnswer": "A",
-  "explanation": "Đặt $x_n$ là biểu thức có $n$ dấu căn.\nTa có $\\sqrt2&lt;x_n<2$ với mọi $n\\ge1$ (kiểm tra bằng quy nạp: nếu biểu thức trong căn ngoài cùng nhỏ hơn $2$ thì $x_n<\\sqrt{2+2}=2$).\nDo đó $[x_n]=1$.\nChọn A."
+  "explanation": "Đặt $x_n$ là biểu thức có $n$ dấu căn.\nTa có $\\sqrt2&lt;x_n&lt;2$ với mọi $n\\ge1$ (kiểm tra bằng quy nạp: nếu biểu thức trong căn ngoài cùng nhỏ hơn $2$ thì $x_n&lt;\\sqrt{2+2}=2$).\nDo đó $[x_n]=1$.\nChọn A."
  },
  {
   "id": 2,
@@ -48,14 +48,14 @@
   "content": "Cho hàm số $f(x)=x^3-\\frac{1}{2}x^2-4x$. Mỗi phát biểu sau đây là đúng hay sai?",
   "options": [],
   "propositions": [
-   "a) Đạo hàm của hàm số $y=f(x)$ tại $x=4$ là $f'(4)=3$.",
-   "b) Nghiệm của bất phương trình $f'(x)<0$ là $T=\\left(1;\\frac{4}{3}\\right)$."
+   "Đạo hàm của hàm số $y=f(x)$ tại $x=4$ là $f'(4)=3$.",
+   "Nghiệm của bất phương trình $f'(x)&lt;0$ là $T=\\left(1;\\frac{4}{3}\\right)$."
   ],
   "correctAnswer": {
    "0": "false",
    "1": "false"
   },
-  "explanation": "$f'(x)=3x^2-x-4$.\na) $f'(4)=3\\cdot16-4-4=40\\ne3$ nên a) Sai.\nb) $f'(x)<0\\iff3x^2-x-4<0\\iff-1&lt;x<\\dfrac43$, tức $T=\\left(-1;\\dfrac43\\right)$, không phải $\\left(1;\\dfrac43\\right)$ nên b) Sai."
+  "explanation": "$f'(x)=3x^2-x-4$.\na) $f'(4)=3\\cdot16-4-4=40\\ne3$ nên a) Sai.\nb) $f'(x)&lt;0\\iff3x^2-x-4&lt;0\\iff-1&lt;x&lt;\\dfrac43$, tức $T=\\left(-1;\\dfrac43\\right)$, không phải $\\left(1;\\dfrac43\\right)$ nên b) Sai."
  },
  {
   "id": 5,
@@ -100,9 +100,9 @@
   "content": "Một lớp học có $40$ học sinh, trong đó có $18$ học sinh tham gia môn bóng đá và $10$ học sinh tham gia môn bóng chuyền, trong đó có $6$ học sinh tham gia cả hai môn. Chọn ngẫu nhiên một học sinh, gọi $A$ là biến cố \"Chọn được học sinh tham gia bóng đá\", $B$ là biến cố \"Chọn được học sinh tham gia bóng chuyền\". Mỗi phát biểu sau đây là đúng hay sai?",
   "options": [],
   "propositions": [
-   "a) $P(A)=\\frac{9}{20}$.",
-   "b) $P(AB)=\\frac{7}{20}$.",
-   "c) Xác suất để học sinh được chọn có tham gia ít nhất một trong hai môn thể thao bằng $\\frac{13}{20}$."
+   "$P(A)=\\frac{9}{20}$.",
+   "$P(AB)=\\frac{7}{20}$.",
+   "Xác suất để học sinh được chọn có tham gia ít nhất một trong hai môn thể thao bằng $\\frac{13}{20}$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -133,7 +133,7 @@
    "$2$",
    "$4-2\\sqrt{6}$"
   ],
-  "explanation": "Điều kiện: $-4&lt;x<4$, $x\\ne-1$.\nTa có $\\log_4(x+1)^2=\\log_2|x+1|$, $\\log_{\\sqrt2}\\sqrt{4-x}=\\log_2(4-x)$ và $\\log_8(4+x)^3=\\log_2(4+x)$, nên phương trình thành $\\log_2|x+1|+2=\\log_2(16-x^2)$, tức $4|x+1|=16-x^2$.\nNếu $x\\ge-1$: $x^2+4x-12=0$, nhận $x=2$.\nNếu $x<-1$: $x^2-4x-20=0$, nhận $x=2-2\\sqrt6$.\nVậy có $2$ nghiệm, tổng bằng $4-2\\sqrt6$. [1] $=2$, [2] $=4-2\\sqrt6$."
+  "explanation": "Điều kiện: $-4&lt;x&lt;4$, $x\\ne-1$.\nTa có $\\log_4(x+1)^2=\\log_2|x+1|$, $\\log_{\\sqrt2}\\sqrt{4-x}=\\log_2(4-x)$ và $\\log_8(4+x)^3=\\log_2(4+x)$, nên phương trình thành $\\log_2|x+1|+2=\\log_2(16-x^2)$, tức $4|x+1|=16-x^2$.\nNếu $x\\ge-1$: $x^2+4x-12=0$, nhận $x=2$.\nNếu $x&lt;-1$: $x^2-4x-20=0$, nhận $x=2-2\\sqrt6$.\nVậy có $2$ nghiệm, tổng bằng $4-2\\sqrt6$. [1] $=2$, [2] $=4-2\\sqrt6$."
  },
  {
   "id": 11,
@@ -167,17 +167,17 @@
  {
   "id": 13,
   "type": "true_false",
-  "content": "Cho hàm số $y=f(x)=\\begin{cases} \\frac{\\sqrt{1-x}-\\sqrt{1+x}}{x} & \\text{khi } x<0 \\\\ m+\\frac{1-x}{1+x} & \\text{khi } x\\ge 0 \\end{cases}$. Mỗi phát biểu sau đây là đúng hay sai?",
+  "content": "Cho hàm số $y=f(x)=\\begin{cases} \\frac{\\sqrt{1-x}-\\sqrt{1+x}}{x} & \\text{khi } x&lt;0 \\\\ m+\\frac{1-x}{1+x} & \\text{khi } x\\ge 0 \\end{cases}$. Mỗi phát biểu sau đây là đúng hay sai?",
   "options": [],
   "propositions": [
-   "a) Hàm số $y=f(x)$ gián đoạn tại $x=0$ khi $m=-1$.",
-   "b) Hàm số $y=f(x)$ liên tục trên $\\mathbb{R}$ khi $m\\ne -2$."
+   "Hàm số $y=f(x)$ gián đoạn tại $x=0$ khi $m=-1$.",
+   "Hàm số $y=f(x)$ liên tục trên $\\mathbb{R}$ khi $m\\ne -2$."
   ],
   "correctAnswer": {
    "0": "true",
    "1": "false"
   },
-  "explanation": "Với $x<0$: $\\dfrac{\\sqrt{1-x}-\\sqrt{1+x}}{x}=\\dfrac{-2}{\\sqrt{1-x}+\\sqrt{1+x}}\\to-1$ khi $x\\to0^-$.\nMà $f(0)=m+1$, nên liên tục tại $0$ khi và chỉ khi $m+1=-1$, tức $m=-2$.\na) Khi $m=-1$ hàm gián đoạn tại $0$: đúng.\nb) Khẳng định liên tục trên $\\mathbb{R}$ khi $m\\ne-2$ là sai (chưa kể biểu thức nhánh trái chỉ xác định khi $x\\ge-1$)."
+  "explanation": "Với $x&lt;0$: $\\dfrac{\\sqrt{1-x}-\\sqrt{1+x}}{x}=\\dfrac{-2}{\\sqrt{1-x}+\\sqrt{1+x}}\\to-1$ khi $x\\to0^-$.\nMà $f(0)=m+1$, nên liên tục tại $0$ khi và chỉ khi $m+1=-1$, tức $m=-2$.\na) Khi $m=-1$ hàm gián đoạn tại $0$: đúng.\nb) Khẳng định liên tục trên $\\mathbb{R}$ khi $m\\ne-2$ là sai (chưa kể biểu thức nhánh trái chỉ xác định khi $x\\ge-1$)."
  },
  {
   "id": 14,
@@ -214,7 +214,7 @@
    "D. $103$."
   ],
   "correctAnswer": "C",
-  "explanation": "Từ $a_n-\\dfrac19=10\\left(a_{n-1}-\\dfrac19\\right)$ và $a_1=1$ suy ra $a_n=\\dfrac19+\\dfrac89\\cdot10^{\\,n-1}$.\nĐiều kiện $\\log a_n>100$ (cơ số $10$) thỏa lần đầu khi $n=102$: với $n=101$, $a_n<\\dfrac89\\cdot10^{100}+1<10^{100}$;\nvới $n=102$, $a_n>\\dfrac89\\cdot10^{101}>10^{100}$.\nChọn C."
+  "explanation": "Từ $a_n-\\dfrac19=10\\left(a_{n-1}-\\dfrac19\\right)$ và $a_1=1$ suy ra $a_n=\\dfrac19+\\dfrac89\\cdot10^{\\,n-1}$.\nĐiều kiện $\\log a_n>100$ (cơ số $10$) thỏa lần đầu khi $n=102$: với $n=101$, $a_n&lt;\\dfrac89\\cdot10^{100}+1&lt;10^{100}$;\nvới $n=102$, $a_n>\\dfrac89\\cdot10^{101}>10^{100}$.\nChọn C."
  },
  {
   "id": 17,
@@ -235,12 +235,12 @@
    "D. $6$."
   ],
   "correctAnswer": "D",
-  "explanation": "Vì $\\cos x+2>0$, bất đẳng thức $y<-2$ tương đương $1-m\\sin x<-2(\\cos x+2)$, tức $2\\cos x-m\\sin x+5<0$.\nGiá trị nhỏ nhất của $2\\cos x-m\\sin x$ là $-\\sqrt{m^2+4}$, nên tồn tại $x$ thỏa mãn khi $5-\\sqrt{m^2+4}<0\\iff m^2>21\\iff m\\ge5$ (với $m\\in[0;10]$).\nCác giá trị nguyên $m=5,6,7,8,9,10$: có $6$ giá trị.\nChọn D."
+  "explanation": "Vì $\\cos x+2>0$, bất đẳng thức $y&lt;-2$ tương đương $1-m\\sin x&lt;-2(\\cos x+2)$, tức $2\\cos x-m\\sin x+5&lt;0$.\nGiá trị nhỏ nhất của $2\\cos x-m\\sin x$ là $-\\sqrt{m^2+4}$, nên tồn tại $x$ thỏa mãn khi $5-\\sqrt{m^2+4}&lt;0\\iff m^2>21\\iff m\\ge5$ (với $m\\in[0;10]$).\nCác giá trị nguyên $m=5,6,7,8,9,10$: có $6$ giá trị.\nChọn D."
  },
  {
   "id": 19,
   "type": "drag_drop",
-  "content": "Người ta đo đường kính của $61$ cây gỗ được trồng sau $12$ năm (đơn vị: cm) và thu được bảng tần số ghép nhóm sau:<br><table class='w-full text-center border-collapse border border-gray-300 mt-2 mb-3 text-sm'><tr><th class='border border-gray-300 p-2'>Đường kính</th><td class='border border-gray-300 p-2'>[20;25)</td><td class='border border-gray-300 p-2'>[25;30)</td><td class='border border-gray-300 p-2'>[30;35)</td><td class='border border-gray-300 p-2'>[35;40)</td><td class='border border-gray-300 p-2'>[40;45)</td></tr><tr><th class='border border-gray-300 p-2'>Số cây</th><td class='border border-gray-300 p-2'>4</td><td class='border border-gray-300 p-2'>12</td><td class='border border-gray-300 p-2'>26</td><td class='border border-gray-300 p-2'>13</td><td class='border border-gray-300 p-2'>6</td></tr></table>- Tứ phân vị thứ nhất của mẫu số liệu ghép nhóm bằng [1].<br>- Tứ phân vị thứ hai của mẫu số liệu ghép nhóm bằng [2].<br>- Tứ phân vị thứ ba của mẫu số liệu ghép nhóm bằng [3]. <i>(Làm tròn đến chữ số thập phân thứ hai)</i>",
+  "content": "Người ta đo đường kính của $61$ cây gỗ được trồng sau $12$ năm (đơn vị: cm) và thu được bảng tần số ghép nhóm sau:<br><table class='w-full text-center border-collapse border border-gray-300 mt-2 mb-3 text-sm'><tr><th class='border border-gray-300 p-2'>Đường kính</th><td class='border border-gray-300 p-2'>[20;25)</td><td class='border border-gray-300 p-2'>[25;30)</td><td class='border border-gray-300 p-2'>[30;35)</td><td class='border border-gray-300 p-2'>[35;40)</td><td class='border border-gray-300 p-2'>[40;45)</td></tr><tr><th class='border border-gray-300 p-2'>Số cây</th><td class='border border-gray-300 p-2'>4</td><td class='border border-gray-300 p-2'>12</td><td class='border border-gray-300 p-2'>26</td><td class='border border-gray-300 p-2'>13</td><td class='border border-gray-300 p-2'>6</td></tr></table><br>- Tứ phân vị thứ nhất của mẫu số liệu ghép nhóm bằng [1].<br>- Tứ phân vị thứ hai của mẫu số liệu ghép nhóm bằng [2].<br>- Tứ phân vị thứ ba của mẫu số liệu ghép nhóm bằng [3]. <i>(Làm tròn đến chữ số thập phân thứ hai)</i>",
   "choices": [
    "$32,79$",
    "$29,69$",
@@ -297,9 +297,9 @@
   "content": "Cho hàm số $y=x^2\\cdot e^{-x}$. Mỗi phát biểu sau đây là đúng hay sai?",
   "options": [],
   "propositions": [
-   "a) Hàm số không có giá trị lớn nhất và giá trị nhỏ nhất.",
-   "b) Hàm số đạt cực đại tại $x=0$ và đạt cực tiểu tại $x=2$.",
-   "c) Giá trị nhỏ nhất của hàm số bằng $0$."
+   "Hàm số không có giá trị lớn nhất và giá trị nhỏ nhất.",
+   "Hàm số đạt cực đại tại $x=0$ và đạt cực tiểu tại $x=2$.",
+   "Giá trị nhỏ nhất của hàm số bằng $0$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -372,14 +372,14 @@
   "content": "Cho hàm số $y=x^4-4x^3+(m-2)x^2+8x+4$ có đồ thị $(C)$. Mỗi phát biểu sau đây là đúng hay sai?",
   "options": [],
   "propositions": [
-   "a) Với $m=2$ thì đồ thị hàm số $(C)$ đã cho cắt trục hoành tại $3$ điểm phân biệt.",
-   "b) Có tất cả $10$ giá trị nguyên của $m$ để đồ thị hàm số $(C)$ đã cho cắt trục hoành tại đúng hai điểm có hoành độ lớn hơn $1$."
+   "Với $m=2$ thì đồ thị hàm số $(C)$ đã cho cắt trục hoành tại $3$ điểm phân biệt.",
+   "Có tất cả $10$ giá trị nguyên của $m$ để đồ thị hàm số $(C)$ đã cho cắt trục hoành tại đúng hai điểm có hoành độ lớn hơn $1$."
   ],
   "correctAnswer": {
    "0": "false",
    "1": "false"
   },
-  "explanation": "Viết lại $y=(x^2-2x-2)^2+(m-2)x^2$.\na) Với $m=2$, $y=(x^2-2x-2)^2\\ge0$, bằng $0$ chỉ tại $x=1\\pm\\sqrt{3}$, tức đồ thị cắt trục hoành tại $2$ điểm phân biệt, không phải $3$: ý a) sai.\nb) Đặt $u=x-1$ thì $y=(u^2-3)^2+(m-2)(u+1)^2$; cần đúng hai nghiệm $u>0$.\nNếu $m\\ge2$ thì có tối đa một nghiệm $u>0$.\nNếu $m<2$, đặt $t=2-m>0$ thì $y=\\big[u^2-\\sqrt{t}(u+1)-3\\big]\\big[u^2+\\sqrt{t}(u+1)-3\\big]$;\nthừa số thứ nhất luôn có đúng một nghiệm dương, thừa số thứ hai có đúng một nghiệm dương khi và chỉ khi $t<9$.\nVậy cần $0<2-m<9$, tức $-7&lt;m<2$, có $8$ giá trị nguyên $m\\in\\{-6;\\dots;1\\}$, không phải $10$: ý b) sai."
+  "explanation": "Viết lại $y=(x^2-2x-2)^2+(m-2)x^2$.\na) Với $m=2$, $y=(x^2-2x-2)^2\\ge0$, bằng $0$ chỉ tại $x=1\\pm\\sqrt{3}$, tức đồ thị cắt trục hoành tại $2$ điểm phân biệt, không phải $3$: ý a) sai.\nb) Đặt $u=x-1$ thì $y=(u^2-3)^2+(m-2)(u+1)^2$; cần đúng hai nghiệm $u>0$.\nNếu $m\\ge2$ thì có tối đa một nghiệm $u>0$.\nNếu $m&lt;2$, đặt $t=2-m>0$ thì $y=\\big[u^2-\\sqrt{t}(u+1)-3\\big]\\big[u^2+\\sqrt{t}(u+1)-3\\big]$;\nthừa số thứ nhất luôn có đúng một nghiệm dương, thừa số thứ hai có đúng một nghiệm dương khi và chỉ khi $t&lt;9$.\nVậy cần $0&lt;2-m&lt;9$, tức $-7&lt;m&lt;2$, có $8$ giá trị nguyên $m\\in\\{-6;\\dots;1\\}$, không phải $10$: ý b) sai."
  },
  {
   "id": 30,
@@ -397,7 +397,7 @@
  {
   "id": 31,
   "type": "fill_blank",
-  "content": "Một người thống kê lại thời gian thực hiện các cuộc gọi điện thoại (đơn vị: giây) của người đó trong một tuần ở bảng sau:<br><table class='w-full text-center border-collapse border border-gray-300 mt-2 mb-3 text-sm'><tr><th class='border border-gray-300 p-2'>Thời gian</th><td class='border border-gray-300 p-2'>[0;60)</td><td class='border border-gray-300 p-2'>[60;120)</td><td class='border border-gray-300 p-2'>[120;180)</td><td class='border border-gray-300 p-2'>[180;240)</td><td class='border border-gray-300 p-2'>[240;300)</td><td class='border border-gray-300 p-2'>[300;360)</td></tr><tr><th class='border border-gray-300 p-2'>Số cuộc gọi</th><td class='border border-gray-300 p-2'>8</td><td class='border border-gray-300 p-2'>10</td><td class='border border-gray-300 p-2'>7</td><td class='border border-gray-300 p-2'>5</td><td class='border border-gray-300 p-2'>2</td><td class='border border-gray-300 p-2'>1</td></tr></table>Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên bằng ________.",
+  "content": "Một người thống kê lại thời gian thực hiện các cuộc gọi điện thoại (đơn vị: giây) của người đó trong một tuần ở bảng sau:<br><table class='w-full text-center border-collapse border border-gray-300 mt-2 mb-3 text-sm'><tr><th class='border border-gray-300 p-2'>Thời gian</th><td class='border border-gray-300 p-2'>[0;60)</td><td class='border border-gray-300 p-2'>[60;120)</td><td class='border border-gray-300 p-2'>[120;180)</td><td class='border border-gray-300 p-2'>[180;240)</td><td class='border border-gray-300 p-2'>[240;300)</td><td class='border border-gray-300 p-2'>[300;360)</td></tr><tr><th class='border border-gray-300 p-2'>Số cuộc gọi</th><td class='border border-gray-300 p-2'>8</td><td class='border border-gray-300 p-2'>10</td><td class='border border-gray-300 p-2'>7</td><td class='border border-gray-300 p-2'>5</td><td class='border border-gray-300 p-2'>2</td><td class='border border-gray-300 p-2'>1</td></tr></table><br>Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên bằng ________.",
   "options": [],
   "correctAnswer": "116,36",
   "explanation": "Mẫu có $n=8+10+7+5+2+1=33$ cuộc gọi.\nTứ phân vị thứ nhất nằm ở nhóm $[60;120)$: $Q_1=60+\\dfrac{33/4-8}{10}\\cdot60=61{,}5$.\nTứ phân vị thứ ba nằm ở nhóm $[120;180)$: $Q_3=120+\\dfrac{3\\cdot33/4-18}{7}\\cdot60=\\dfrac{1245}{7}\\approx177{,}86$.\nKhoảng tứ phân vị là $Q_3-Q_1=\\dfrac{1629}{14}\\approx116{,}36$."
@@ -429,9 +429,9 @@
   "content": "Cho hình chóp $S.ABCD$ có đáy là hình thoi tâm $O$, đường thẳng $SO$ vuông góc với mặt phẳng $(ABCD)$. Biết $AB=SB=a$, $SO=\\frac{a\\sqrt{6}}{3}$. Gọi $M$ là trung điểm của $SA$. Mỗi phát biểu sau đây là đúng hay sai?",
   "options": [],
   "propositions": [
-   "a) Góc giữa hai mặt phẳng $(SAB)$ và $(SAD)$ là góc $\\widehat{BMD}$.",
-   "b) Số đo góc $\\widehat{BMO}=60^\\circ$.",
-   "c) Số đo góc giữa hai mặt phẳng $(SAB)$ và $(SAD)$ là $60^\\circ$."
+   "Góc giữa hai mặt phẳng $(SAB)$ và $(SAD)$ là góc $\\widehat{BMD}$.",
+   "Số đo góc $\\widehat{BMO}=60^\\circ$.",
+   "Số đo góc giữa hai mặt phẳng $(SAB)$ và $(SAD)$ là $60^\\circ$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -480,7 +480,7 @@
   "content": "Một khối lập phương lớn tạo bởi $27$ khối lập phương đơn vị. Một mặt phẳng vuông góc với đường chéo của khối lập phương lớn tại trung điểm của nó. Mặt phẳng này cắt ngang (không đi qua đỉnh) ________ khối lập phương đơn vị.",
   "options": [],
   "correctAnswer": "19",
-  "explanation": "<div class=\"vlcm-figure\" style=\"text-align:center;margin:6px 0 12px\"><svg viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" style=\"max-width:100%;height:auto\"><polygon points=\"120,85 185,117 227,172 195,215 120,215 80,150\" fill=\"rgba(217,119,6,.13)\" stroke=\"#d97706\" stroke-width=\"2.5\"/><line x1=\"55\" y1=\"215\" x2=\"185\" y2=\"215\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"215\" x2=\"185\" y2=\"85\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"85\" x2=\"55\" y2=\"85\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"85\" x2=\"55\" y2=\"215\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"130\" y1=\"170\" x2=\"260\" y2=\"170\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"170\" x2=\"260\" y2=\"40\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"40\" x2=\"130\" y2=\"40\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"130\" y1=\"40\" x2=\"130\" y2=\"170\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"215\" x2=\"130\" y2=\"170\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"215\" x2=\"260\" y2=\"170\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"85\" x2=\"260\" y2=\"40\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"85\" x2=\"130\" y2=\"40\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"98.33333333333334\" y1=\"85\" x2=\"98.33333333333334\" y2=\"215\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"128.33333333333334\" x2=\"185\" y2=\"128.33333333333334\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"98.33333333333334\" y1=\"85\" x2=\"173.33333333333334\" y2=\"40\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"128.33333333333334\" x2=\"260\" y2=\"83.33333333333334\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"141.66666666666669\" y1=\"85\" x2=\"141.66666666666669\" y2=\"215\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"171.66666666666669\" x2=\"185\" y2=\"171.66666666666669\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"141.66666666666669\" y1=\"85\" x2=\"216.66666666666669\" y2=\"40\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"171.66666666666669\" x2=\"260\" y2=\"126.66666666666669\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"215\" x2=\"260\" y2=\"40\" stroke=\"#d97706\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><circle cx=\"157\" cy=\"150\" r=\"3.2\" fill=\"#d97706\"/><text x=\"165\" y=\"166\" font-size=\"12\" font-weight=\"700\" fill=\"#d97706\" text-anchor=\"start\">tâm</text><text x=\"160\" y=\"30\" font-size=\"14\" font-weight=\"700\" fill=\"#d97706\" text-anchor=\"middle\">x + y + z = 9/2</text><text x=\"160\" y=\"234\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">6 + 7 + 6 = 19 khối bị cắt</text></svg><div style=\"font-size:12.5px;color:#64748b;font-style:italic;margin-top:2px\">Hình minh họa: Mặt phẳng x+y+z=9/2 vuông góc đường chéo tại tâm, cắt 19 khối lập phương đơn vị</div></div>Đặt khối lập phương lớn là $[0;3]^3$; mặt phẳng vuông góc với đường chéo tại trung điểm của nó là $x+y+z=\\dfrac{9}{2}$.\nKhối lập phương đơn vị $[i;i+1]\\times[j;j+1]\\times[k;k+1]$ với $i,j,k\\in\\{0;1;2\\}$ bị mặt phẳng cắt qua phần trong khi và chỉ khi $i+j+k<\\dfrac{9}{2}&lt;i+j+k+3$, tức $i+j+k\\in\\{2;3;4\\}$.\nSố bộ $(i;j;k)$ có tổng bằng $2$ là $6$, tổng bằng $3$ là $7$, tổng bằng $4$ là $6$ (đối xứng với tổng $2$).\nTổng cộng có $6+7+6=19$ khối bị cắt ngang.<br><b>Cách thuần túy:</b> Xét tâm của mỗi khối lập phương đơn vị so với tâm khối lớn. Gọi độ lệch của tâm một khối nhỏ theo ba hướng cạnh là $i,j,k$, mỗi số thuộc $\\{-1;0;1\\}$ (đơn vị là cạnh khối nhỏ). Đường chéo khối lớn nghiêng như nhau đối với ba hướng cạnh, nên hình chiếu của độ lệch tâm lên hướng đường chéo tỉ lệ với $i+j+k$: khoảng cách có dấu từ tâm khối nhỏ tới mặt phẳng cắt bằng $\\dfrac{i+j+k}{\\sqrt3}$. Mặt phẳng cắt qua phần trong của khối nhỏ khi và chỉ khi khoảng cách này nhỏ hơn nửa bề rộng của khối nhỏ theo hướng đường chéo, tức $\\dfrac{\\sqrt3}{2}$; điều kiện là $|i+j+k|<\\dfrac32$, hay $i+j+k\\in\\{-1;0;1\\}$. Đếm theo loại vị trí: khối tâm $(0;0;0)$: $1$ khối; khối giữa mặt, loại $(\\pm1;0;0)$ và hoán vị: $6$ khối, tổng $\\pm1$; khối giữa cạnh, loại $(\\pm1;\\mp1;0)$ và hoán vị: $3$ cách chọn vị trí số $0$ nhân $2$ cách chọn dấu đối nhau được $6$ khối, tổng $0$; khối góc có hai dấu một loại, một dấu loại kia: $3$ cách chọn vị trí dấu thiểu số nhân $2$ cách chọn loại dấu được $6$ khối, tổng $\\pm1$. Tổng cộng $1+6+6+6=19$ khối bị cắt ngang."
+  "explanation": "<div class=\"vlcm-figure\" style=\"text-align:center;margin:6px 0 12px\"><svg viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" style=\"max-width:100%;height:auto\"><polygon points=\"120,85 185,117 227,172 195,215 120,215 80,150\" fill=\"rgba(217,119,6,.13)\" stroke=\"#d97706\" stroke-width=\"2.5\"/><line x1=\"55\" y1=\"215\" x2=\"185\" y2=\"215\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"215\" x2=\"185\" y2=\"85\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"85\" x2=\"55\" y2=\"85\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"85\" x2=\"55\" y2=\"215\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"130\" y1=\"170\" x2=\"260\" y2=\"170\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"170\" x2=\"260\" y2=\"40\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"40\" x2=\"130\" y2=\"40\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"130\" y1=\"40\" x2=\"130\" y2=\"170\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"215\" x2=\"130\" y2=\"170\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"215\" x2=\"260\" y2=\"170\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"85\" x2=\"260\" y2=\"40\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"85\" x2=\"130\" y2=\"40\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"98.33333333333334\" y1=\"85\" x2=\"98.33333333333334\" y2=\"215\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"128.33333333333334\" x2=\"185\" y2=\"128.33333333333334\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"98.33333333333334\" y1=\"85\" x2=\"173.33333333333334\" y2=\"40\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"128.33333333333334\" x2=\"260\" y2=\"83.33333333333334\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"141.66666666666669\" y1=\"85\" x2=\"141.66666666666669\" y2=\"215\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"171.66666666666669\" x2=\"185\" y2=\"171.66666666666669\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"141.66666666666669\" y1=\"85\" x2=\"216.66666666666669\" y2=\"40\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"171.66666666666669\" x2=\"260\" y2=\"126.66666666666669\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"215\" x2=\"260\" y2=\"40\" stroke=\"#d97706\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><circle cx=\"157\" cy=\"150\" r=\"3.2\" fill=\"#d97706\"/><text x=\"165\" y=\"166\" font-size=\"12\" font-weight=\"700\" fill=\"#d97706\" text-anchor=\"start\">tâm</text><text x=\"160\" y=\"30\" font-size=\"14\" font-weight=\"700\" fill=\"#d97706\" text-anchor=\"middle\">x + y + z = 9/2</text><text x=\"160\" y=\"234\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">6 + 7 + 6 = 19 khối bị cắt</text></svg><div style=\"font-size:12.5px;color:#64748b;font-style:italic;margin-top:2px\">Hình minh họa: Mặt phẳng x+y+z=9/2 vuông góc đường chéo tại tâm, cắt 19 khối lập phương đơn vị</div></div>Đặt khối lập phương lớn là $[0;3]^3$; mặt phẳng vuông góc với đường chéo tại trung điểm của nó là $x+y+z=\\dfrac{9}{2}$.\nKhối lập phương đơn vị $[i;i+1]\\times[j;j+1]\\times[k;k+1]$ với $i,j,k\\in\\{0;1;2\\}$ bị mặt phẳng cắt qua phần trong khi và chỉ khi $i+j+k&lt;\\dfrac{9}{2}&lt;i+j+k+3$, tức $i+j+k\\in\\{2;3;4\\}$.\nSố bộ $(i;j;k)$ có tổng bằng $2$ là $6$, tổng bằng $3$ là $7$, tổng bằng $4$ là $6$ (đối xứng với tổng $2$).\nTổng cộng có $6+7+6=19$ khối bị cắt ngang.<br><b>Cách thuần túy:</b> Xét tâm của mỗi khối lập phương đơn vị so với tâm khối lớn. Gọi độ lệch của tâm một khối nhỏ theo ba hướng cạnh là $i,j,k$, mỗi số thuộc $\\{-1;0;1\\}$ (đơn vị là cạnh khối nhỏ). Đường chéo khối lớn nghiêng như nhau đối với ba hướng cạnh, nên hình chiếu của độ lệch tâm lên hướng đường chéo tỉ lệ với $i+j+k$: khoảng cách có dấu từ tâm khối nhỏ tới mặt phẳng cắt bằng $\\dfrac{i+j+k}{\\sqrt3}$. Mặt phẳng cắt qua phần trong của khối nhỏ khi và chỉ khi khoảng cách này nhỏ hơn nửa bề rộng của khối nhỏ theo hướng đường chéo, tức $\\dfrac{\\sqrt3}{2}$; điều kiện là $|i+j+k|&lt;\\dfrac32$, hay $i+j+k\\in\\{-1;0;1\\}$. Đếm theo loại vị trí: khối tâm $(0;0;0)$: $1$ khối; khối giữa mặt, loại $(\\pm1;0;0)$ và hoán vị: $6$ khối, tổng $\\pm1$; khối giữa cạnh, loại $(\\pm1;\\mp1;0)$ và hoán vị: $3$ cách chọn vị trí số $0$ nhân $2$ cách chọn dấu đối nhau được $6$ khối, tổng $0$; khối góc có hai dấu một loại, một dấu loại kia: $3$ cách chọn vị trí dấu thiểu số nhân $2$ cách chọn loại dấu được $6$ khối, tổng $\\pm1$. Tổng cộng $1+6+6+6=19$ khối bị cắt ngang."
  },
  {
   "id": 39,
@@ -498,9 +498,9 @@
  {
   "id": 40,
   "type": "fill_blank",
-  "content": "Một cửa hàng điện máy có doanh số bán lẻ tivi mỗi năm là $2500$ chiếc. Chi phí lưu kho là $200$ nghìn đồng/chiếc/năm. Mỗi lần đặt hàng cần đặt cọc cố định $10$ triệu đồng và sau khi nhập hàng trả thêm $3$ triệu đồng/chiếc. Biết số lượng tivi trung bình trong kho bằng một nửa số tivi mỗi lần đặt. Cửa hàng nên đặt hàng nhà sản xuất [1] lần mỗi năm và mỗi lần đặt [2] chiếc tivi để chi phí hàng tồn kho là thấp nhất. <i>(Nhập các đáp án cách nhau bởi dấu \"; \")</i>",
+  "content": "Một cửa hàng điện máy có doanh số bán lẻ tivi mỗi năm là $2500$ chiếc. Chi phí lưu kho là $200$ nghìn đồng/chiếc/năm. Mỗi lần đặt hàng cần đặt cọc cố định $10$ triệu đồng và sau khi nhập hàng trả thêm $3$ triệu đồng/chiếc. Biết số lượng tivi trung bình trong kho bằng một nửa số tivi mỗi lần đặt. Cửa hàng nên đặt hàng nhà sản xuất ________ lần mỗi năm và mỗi lần đặt ________ chiếc tivi để chi phí hàng tồn kho là thấp nhất. <i>(Điền vào từng ô trống bên dưới theo thứ tự)</i>",
   "options": [],
   "correctAnswer": "5; 500",
-  "explanation": "Gọi $n$ là số lần đặt hàng mỗi năm, mỗi lần đặt $q=\\dfrac{2500}{n}$ chiếc.\nTiền trả theo số chiếc ($3$ triệu đồng/chiếc) là cố định theo năm nên không ảnh hưởng việc tối ưu.\nChi phí còn lại (triệu đồng) gồm phí cố định mỗi lần đặt $10n$ và chi phí lưu kho $\\dfrac{q}{2}\\cdot0{,}2=0{,}1q=\\dfrac{250}{n}$, tổng cộng $C(n)=10n+\\dfrac{250}{n}$.\nTheo bất đẳng thức AM–GM, $C(n)\\ge2\\sqrt{10n\\cdot\\dfrac{250}{n}}=100$, đạt dấu bằng khi $10n=\\dfrac{250}{n}$, tức $n=5$.\nKhi đó mỗi lần đặt $q=\\dfrac{2500}{5}=500$ chiếc.\nĐáp án: [1] $5$ lần mỗi năm; [2] $500$ chiếc mỗi lần."
+  "explanation": "Gọi $n$ là số lần đặt hàng mỗi năm, mỗi lần đặt $q=\\dfrac{2500}{n}$ chiếc.\nTiền trả theo số chiếc ($3$ triệu đồng/chiếc) là cố định theo năm nên không ảnh hưởng việc tối ưu.\nChi phí còn lại (triệu đồng) gồm phí cố định mỗi lần đặt $10n$ và chi phí lưu kho $\\dfrac{q}{2}\\cdot0{,}2=0{,}1q=\\dfrac{250}{n}$, tổng cộng $C(n)=10n+\\dfrac{250}{n}$.\nTheo bất đẳng thức AM–GM, $C(n)\\ge2\\sqrt{10n\\cdot\\dfrac{250}{n}}=100$, đạt dấu bằng khi $10n=\\dfrac{250}{n}$, tức $n=5$.\nKhi đó mỗi lần đặt $q=\\dfrac{2500}{5}=500$ chiếc.\nĐáp án: ô thứ nhất $5$ lần mỗi năm; ô thứ hai $500$ chiếc mỗi lần."
  }
 ];

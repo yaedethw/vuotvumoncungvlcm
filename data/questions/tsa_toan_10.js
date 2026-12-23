@@ -111,9 +111,9 @@
   "content": "Cho hàm số $f(x)$ liên tục trên $\\mathbb{R}$ và $\\int f(x)\\mathrm{d}x=x^2-x+C$. Gọi $F(x)$ là một nguyên hàm của $f(x^2)$ thỏa mãn $F(0)=1$.<br>Xét tính đúng sai cho các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) $f(x)=2x$.",
-   "b) $f(x^2)=2x^2-1$.",
-   "c) $F(x)=\\dfrac{2x^3}{3}-x+1$."
+   "$f(x)=2x$.",
+   "$f(x^2)=2x^2-1$.",
+   "$F(x)=\\dfrac{2x^3}{3}-x+1$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -149,9 +149,9 @@
   "content": "Cho hai hàm số $f(x)=\\sin^2x$ và $g(x)=\\sin2x$.<br>Xét tính đúng sai cho các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) $f(x)=\\dfrac{1}{2}+\\dfrac{1}{2}\\cos2x$.",
-   "b) Hàm số $f(x)$ là một nguyên hàm của $g(x)$.",
-   "c) $\\int\\limits_0^{\\pi/2}g(x)\\mathrm{d}x=1$."
+   "$f(x)=\\dfrac{1}{2}+\\dfrac{1}{2}\\cos2x$.",
+   "Hàm số $f(x)$ là một nguyên hàm của $g(x)$.",
+   "$\\int\\limits_0^{\\pi/2}g(x)\\mathrm{d}x=1$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -205,10 +205,10 @@
   "content": "Cho hàm số $f(x)=xe^{-x}$ và $F(x)=\\int f(x)\\mathrm{d}x$ với $F(0)=-1$.<br>Xét tính đúng sai cho các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) $F'(x)=xe^{-x}$.",
-   "b) Hàm số $F(x)$ có giá trị nhỏ nhất bằng $-1$.",
-   "c) Biết $F(x)=e^{-x}(ax+b)$, giá trị $a-3b$ bằng 4.",
-   "d) $\\int\\limits_{-1}^{0}f(x)\\mathrm{d}x=-1$."
+   "$F'(x)=xe^{-x}$.",
+   "Hàm số $F(x)$ có giá trị nhỏ nhất bằng $-1$.",
+   "Biết $F(x)=e^{-x}(ax+b)$, giá trị $a-3b$ bằng 4.",
+   "$\\int\\limits_{-1}^{0}f(x)\\mathrm{d}x=-1$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -251,10 +251,10 @@
   "content": "Cho hàm số $y=f(x)=x-\\sqrt{x^2+3x+3}$.<br>Xét tính đúng sai cho các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) Hàm số $f(x)$ xác định, liên tục trên toàn trục số.",
-   "b) Hàm số $f(x)$ đồng biến trên $\\mathbb{R}$.",
-   "c) Đồ thị hàm số $y=f(x)$ không có đường tiệm cận.",
-   "d) Đồ thị hàm số $y=f(x)$ có một điểm cực đại."
+   "Hàm số $f(x)$ xác định, liên tục trên toàn trục số.",
+   "Hàm số $f(x)$ đồng biến trên $\\mathbb{R}$.",
+   "Đồ thị hàm số $y=f(x)$ không có đường tiệm cận.",
+   "Đồ thị hàm số $y=f(x)$ có một điểm cực đại."
   ],
   "correctAnswer": {
    "0": "true",
@@ -346,9 +346,9 @@
   "content": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$ là trung điểm của $SC$ và $(\\alpha)$ là mặt phẳng chứa $AM$ và song song với $BD$. Mặt phẳng $(\\alpha)$ cắt $SB$, $SD$ lần lượt tại $E$, $F$.<br><img src='file/vlcma-toan10-cau27.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng sai cho các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) Giao tuyến của $(SAC)$ và $(SBD)$ là đường thẳng $SO$.",
-   "b) Giao điểm của $AM$ và $(SBD)$ là trung điểm của $AM$.",
-   "c) $EF=\\dfrac{2}{3}BD$."
+   "Giao tuyến của $(SAC)$ và $(SBD)$ là đường thẳng $SO$.",
+   "Giao điểm của $AM$ và $(SBD)$ là trung điểm của $AM$.",
+   "$EF=\\dfrac{2}{3}BD$."
   ],
   "correctAnswer": {
    "0": "true",
@@ -382,9 +382,9 @@
   "content": "Cho hàm số $f(x)=\\ln\\left[\\left(x+\\sqrt{x^2+1}\\right)^5\\right]+b\\sin x+2025$, trong đó $b$ là một hằng số dương.<br>Xét tính đúng sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) $f(-x)=5\\ln\\dfrac{1}{x+\\sqrt{x^2+1}}-b\\sin x+2025$ với mọi số thực $x$.",
-   "b) Tồn tại giá trị của $x$ sao cho $f(-x)+f(x)=2025$.",
-   "c) Nếu $f(\\log(\\log e))=2$ thì $f(\\log(\\ln10))$ bằng 4048."
+   "$f(-x)=5\\ln\\dfrac{1}{x+\\sqrt{x^2+1}}-b\\sin x+2025$ với mọi số thực $x$.",
+   "Tồn tại giá trị của $x$ sao cho $f(-x)+f(x)=2025$.",
+   "Nếu $f(\\log(\\log e))=2$ thì $f(\\log(\\ln10))$ bằng 4048."
   ],
   "correctAnswer": {
    "0": "true",
@@ -399,9 +399,9 @@
   "content": "Có $n$ cuốn sách xếp trên giá sách theo thứ tự từ 1 đến $n$. Người ta lấy $n$ cuốn sách này ra khỏi giá sách, sau đó xếp lại. Gọi $a_n$ là số cách xếp lại $n$ cuốn sách lên giá sao cho mỗi cuốn sách được xếp lại hoặc ở đúng vị trí ban đầu, hoặc ở vị trí bên cạnh vị trí ban đầu.<br>Xét tính đúng sai của mỗi phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) Số cách xếp 12 cuốn sách thỏa mãn bài toán, đồng thời cuốn sách thứ 12 ở đúng vị trí ban đầu bằng $a_{11}$.",
-   "b) Tồn tại số nguyên dương $n\\ge4$ sao cho $a_n&lt;a_{n-1}+a_{n-2}$.",
-   "c) Giá trị của $a_{12}$ bằng 231."
+   "Số cách xếp 12 cuốn sách thỏa mãn bài toán, đồng thời cuốn sách thứ 12 ở đúng vị trí ban đầu bằng $a_{11}$.",
+   "Tồn tại số nguyên dương $n\\ge4$ sao cho $a_n&lt;a_{n-1}+a_{n-2}$.",
+   "Giá trị của $a_{12}$ bằng 231."
   ],
   "correctAnswer": {
    "0": "true",
@@ -472,10 +472,10 @@
   "content": "Giả sử số lượng tế bào của một quần thể nấm tại môi trường nuôi cấy trong phòng thí nghiệm được mô hình hóa bởi hàm số $P(t)=\\dfrac{a}{b+e^{-0,75t}}$, với $a,b\\in\\mathbb{R}$ và $t$ là thời gian được tính bằng giờ. Đạo hàm của hàm số $y=P(t)$ biểu thị tốc độ sinh trưởng của quần thể nấm (tính bằng tế bào/giờ) tại thời điểm $t$ (giờ). Biết rằng tại thời điểm ban đầu $(t=0)$ thì quần thể nấm men có 20 tế bào và tốc độ sinh trưởng là 10 tế bào/giờ.<br>Xét tính đúng sai của các phát biểu sau:",
   "options": [],
   "propositions": [
-   "a) $P(0)=20$ và $P'(0)=10$.",
-   "b) $3a+40b=160$.",
-   "c) Tốc độ sinh trưởng của quần thể nấm đạt tối đa 12 tế bào/giờ.",
-   "d) Tại thời điểm tốc độ sinh trưởng đạt mức tối đa thì quần thể nấm men có 30 tế bào."
+   "$P(0)=20$ và $P'(0)=10$.",
+   "$3a+40b=160$.",
+   "Tốc độ sinh trưởng của quần thể nấm đạt tối đa 12 tế bào/giờ.",
+   "Tại thời điểm tốc độ sinh trưởng đạt mức tối đa thì quần thể nấm men có 30 tế bào."
   ],
   "correctAnswer": {
    "0": "true",

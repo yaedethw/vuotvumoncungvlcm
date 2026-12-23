@@ -16,11 +16,11 @@
  {
   "id": 2,
   "content": "Trong không gian $Oxyz$, tìm tất cả các giá trị của $m$ để phương trình $x^2+y^2+z^2-2x-2y-4z+m=0$ là phương trình của một mặt cầu.",
-  "explanation": "Viết lại phương trình: $(x-1)^2+(y-1)^2+(z-2)^2=1+1+4-m=6-m$.\nĐây là phương trình mặt cầu khi và chỉ khi vế phải dương: $6-m>0$, tức $m<6$ (khi đó tâm $(1;1;2)$, bán kính $\\sqrt{6-m}$).\nChọn B.",
+  "explanation": "Viết lại phương trình: $(x-1)^2+(y-1)^2+(z-2)^2=1+1+4-m=6-m$.\nĐây là phương trình mặt cầu khi và chỉ khi vế phải dương: $6-m>0$, tức $m&lt;6$ (khi đó tâm $(1;1;2)$, bán kính $\\sqrt{6-m}$).\nChọn B.",
   "type": "multiple_choice",
   "options": [
    "A. $m\\ge 6$",
-   "B. $m<6$",
+   "B. $m&lt;6$",
    "C. $m\\le 6$",
    "D. $m>6$"
   ],
@@ -83,12 +83,12 @@
  {
   "id": 7,
   "content": "Cho hàm số $y=\\cot(\\sin x)$ có đồ thị $(C)$. Xét tính đúng/sai của các mệnh đề sau:",
-  "explanation": "Tập xác định: $\\cot(\\sin x)$ xác định khi $\\sin x\\ne k\\pi$; vì $|\\sin x|\\le1$ nên chỉ cần $\\sin x\\ne0$, tập này đối xứng qua $0$.\na) $f(-x)=\\cot(\\sin(-x))=\\cot(-\\sin x)=-\\cot(\\sin x)=-f(x)$, nên $f$ là hàm lẻ, không phải hàm chẵn. Mệnh đề a) Sai.\nb) $\\cot(\\sin x)=0$ khi $\\sin x=\\dfrac\\pi2+k\\pi$, nhưng $|\\sin x|\\le1<\\dfrac\\pi2$ nên không có $x$ nào thỏa mãn; đồ thị không cắt trục hoành. Mệnh đề b) Đúng.\nVậy a) Sai, b) Đúng.",
+  "explanation": "Tập xác định: $\\cot(\\sin x)$ xác định khi $\\sin x\\ne k\\pi$; vì $|\\sin x|\\le1$ nên chỉ cần $\\sin x\\ne0$, tập này đối xứng qua $0$.\na) $f(-x)=\\cot(\\sin(-x))=\\cot(-\\sin x)=-\\cot(\\sin x)=-f(x)$, nên $f$ là hàm lẻ, không phải hàm chẵn. Mệnh đề a) Sai.\nb) $\\cot(\\sin x)=0$ khi $\\sin x=\\dfrac\\pi2+k\\pi$, nhưng $|\\sin x|\\le1&lt;\\dfrac\\pi2$ nên không có $x$ nào thỏa mãn; đồ thị không cắt trục hoành. Mệnh đề b) Đúng.\nVậy a) Sai, b) Đúng.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Hàm số đã cho là hàm số chẵn.",
-   "b) Số giao điểm của $(C)$ và trục hoành là $0$."
+   "Hàm số đã cho là hàm số chẵn.",
+   "Số giao điểm của $(C)$ và trục hoành là $0$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -125,8 +125,8 @@
  },
  {
   "id": 10,
-  "content": "Cho hàm số $y=f(x)$ liên tục trên $\\mathbb{R}$ thỏa mãn $\\begin{cases}f(x)<f(0),\\ \\forall x\\in(-1;1)\\setminus\\{0\\};\\\\f(x)>f(2),\\ \\forall x\\in(1;3)\\setminus\\{2\\}.\\end{cases}$ Phát biểu nào sau đây đúng? (Kí hiệu $x_{CT}$ là điểm cực tiểu, $x_{CĐ}$ là điểm cực đại.)",
-  "explanation": "Điều kiện thứ nhất nói $f(x)<f(0)$ với mọi $x$ gần $0$, $x\\ne0$: $x=0$ là điểm cực đại.\nĐiều kiện thứ hai nói $f(x)>f(2)$ với mọi $x$ gần $2$, $x\\ne2$: $x=2$ là điểm cực tiểu.\nVậy $x_{CT}=2$, $x_{CĐ}=0$.\nChọn B.",
+  "content": "Cho hàm số $y=f(x)$ liên tục trên $\\mathbb{R}$ thỏa mãn $\\begin{cases}f(x)&lt;f(0),\\ \\forall x\\in(-1;1)\\setminus\\{0\\};\\\\f(x)>f(2),\\ \\forall x\\in(1;3)\\setminus\\{2\\}.\\end{cases}$ Phát biểu nào sau đây đúng? (Kí hiệu $x_{CT}$ là điểm cực tiểu, $x_{CĐ}$ là điểm cực đại.)",
+  "explanation": "Điều kiện thứ nhất nói $f(x)&lt;f(0)$ với mọi $x$ gần $0$, $x\\ne0$: $x=0$ là điểm cực đại.\nĐiều kiện thứ hai nói $f(x)>f(2)$ với mọi $x$ gần $2$, $x\\ne2$: $x=2$ là điểm cực tiểu.\nVậy $x_{CT}=2$, $x_{CĐ}=0$.\nChọn B.",
   "type": "multiple_choice",
   "options": [
    "A. $x_{CT}=3,\\ x_{CĐ}=-1$",
@@ -232,13 +232,13 @@
  {
   "id": 18,
   "content": "Cho hàm số $f(x)=\\dfrac{2x^m-3x+2}{3x^n+5}$ với $m,n\\in\\mathbb{N}$. Xét tính đúng/sai của các mệnh đề sau:",
-  "explanation": "Xét bậc của tử và mẫu khi $x\\to+\\infty$:\na) $m=n=2$: $f(x)=\\dfrac{2x^2-3x+2}{3x^2+5}\\to\\dfrac23\\ne+\\infty$. Mệnh đề a) Sai.\nb) $m=2,n=3$: bậc tử nhỏ hơn bậc mẫu nên $f(x)\\to0$. Mệnh đề b) Đúng.\nc) $1<m<n$: bậc tử vẫn nhỏ hơn bậc mẫu nên $f(x)\\to0$, không phải $+\\infty$. Mệnh đề c) Sai.\nVậy a) Sai, b) Đúng, c) Sai.",
+  "explanation": "Xét bậc của tử và mẫu khi $x\\to+\\infty$:\na) $m=n=2$: $f(x)=\\dfrac{2x^2-3x+2}{3x^2+5}\\to\\dfrac23\\ne+\\infty$. Mệnh đề a) Sai.\nb) $m=2,n=3$: bậc tử nhỏ hơn bậc mẫu nên $f(x)\\to0$. Mệnh đề b) Đúng.\nc) $1&lt;m&lt;n$: bậc tử vẫn nhỏ hơn bậc mẫu nên $f(x)\\to0$, không phải $+\\infty$. Mệnh đề c) Sai.\nVậy a) Sai, b) Đúng, c) Sai.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Khi $m=n=2$ thì $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$.",
-   "b) Khi $m=2,n=3$ thì $\\lim\\limits_{x\\to+\\infty}f(x)=0$.",
-   "c) Khi $1<m<n$ thì $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$."
+   "Khi $m=n=2$ thì $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$.",
+   "Khi $m=2,n=3$ thì $\\lim\\limits_{x\\to+\\infty}f(x)=0$.",
+   "Khi $1&lt;m&lt;n$ thì $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -249,13 +249,13 @@
  {
   "id": 19,
   "content": "Phần không tô đậm trong hình vẽ bên (không kể các đường thẳng), biểu diễn tập nghiệm của hệ bất phương trình nào sau đây?<br><img src='file/tsa14-cau19.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
-  "explanation": "Hai đường thẳng biên: đường đi xuống qua $(-1;0)$, $(0;-1)$ có phương trình $x+y+1=0$; đường đi lên qua $(1;0)$, $\\left(0;-\\dfrac13\\right)$ có phương trình $x-3y-1=0$.\nPhần không tô đậm là miền trắng phía trên, chứa điểm thử $(0;1)$: tại điểm này $x-3y-1=-4<0$ và $x+y+1=2>0$.\nVậy hệ bất phương trình là $\\begin{cases}x-3y-1<0\\\\x+y+1>0\\end{cases}$ (không kể các đường thẳng nên dấu bất phương trình là dấu chặt).\nChọn B.",
+  "explanation": "Hai đường thẳng biên: đường đi xuống qua $(-1;0)$, $(0;-1)$ có phương trình $x+y+1=0$; đường đi lên qua $(1;0)$, $\\left(0;-\\dfrac13\\right)$ có phương trình $x-3y-1=0$.\nPhần không tô đậm là miền trắng phía trên, chứa điểm thử $(0;1)$: tại điểm này $x-3y-1=-4&lt;0$ và $x+y+1=2>0$.\nVậy hệ bất phương trình là $\\begin{cases}x-3y-1&lt;0\\\\x+y+1>0\\end{cases}$ (không kể các đường thẳng nên dấu bất phương trình là dấu chặt).\nChọn B.",
   "type": "multiple_choice",
   "options": [
    "A. $\\begin{cases}x-3y-1\\ge 0\\\\x+y+1>0\\end{cases}$",
-   "B. $\\begin{cases}x-3y-1<0\\\\x+y+1>0\\end{cases}$",
-   "C. $\\begin{cases}4x+3y-3<0\\\\2x-y+2>0\\end{cases}$",
-   "D. $\\begin{cases}x-3y-1<0\\\\x+y+1\\le 0\\end{cases}$"
+   "B. $\\begin{cases}x-3y-1&lt;0\\\\x+y+1>0\\end{cases}$",
+   "C. $\\begin{cases}4x+3y-3&lt;0\\\\2x-y+2>0\\end{cases}$",
+   "D. $\\begin{cases}x-3y-1&lt;0\\\\x+y+1\\le 0\\end{cases}$"
   ],
   "correctAnswer": "B"
  },
@@ -342,12 +342,12 @@
  {
   "id": 26,
   "content": "Cho phương trình $|\\sin x-\\cos x|+4\\sin 2x=1$. Xét tính đúng/sai của các mệnh đề sau:",
-  "explanation": "a) $t=|\\sin x-\\cos x|$ thì $t^2=(\\sin x-\\cos x)^2=1-2\\sin x\\cos x=1-\\sin2x$, nên $\\sin2x=1-t^2$.\nPhương trình trở thành $t+4(1-t^2)=1$, tức $-4t^2+t+3=0$, không phải $-2t^2+t-1=0$. Mệnh đề a) Sai.\nb) Với $x=\\dfrac{k\\pi}2$: $\\sin2x=\\sin k\\pi=0$ và $|\\sin x-\\cos x|=1$ (vì một trong hai số $\\sin x,\\cos x$ bằng $0$, số còn lại bằng $\\pm1$), nên vế trái bằng $1+0=1$. Đây là nghiệm. Mệnh đề b) Đúng.\nVậy a) Sai, b) Đúng.",
+  "explanation": "a) $t=|\\sin x-\\cos x|$ thì $t^2=(\\sin x-\\cos x)^2=1-2\\sin x\\cos x=1-\\sin2x$, nên $\\sin2x=1-t^2$.\nPhương trình trở thành $t+4(1-t^2)=1$, tức $-4t^2+t+3=0$, không phải $-2t^2+t-1=0$. Mệnh đề a) Sai.\nb) Từ $-4t^2+t+3=0$ được $t=1$ (loại $t=-\\dfrac34$ vì $t\\ge0$), tức $|\\sin x-\\cos x|=1$, tương đương $\\sin2x=0$, hay $x=\\dfrac{k\\pi}2$. Kiểm tra lại: với $x=\\dfrac{k\\pi}2$: $\\sin2x=\\sin k\\pi=0$ và $|\\sin x-\\cos x|=1$ (vì một trong hai số $\\sin x,\\cos x$ bằng $0$, số còn lại bằng $\\pm1$), nên vế trái bằng $1+0=1$. Đây là nghiệm. Mệnh đề b) Đúng.\nVậy a) Sai, b) Đúng.",
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Đặt $t=|\\sin x-\\cos x|$ thì phương trình trở thành $-2t^2+t-1=0$.",
-   "b) Phương trình có nghiệm là $x=\\dfrac{k\\pi}{2}$, $k\\in\\mathbb{Z}$."
+   "Đặt $t=|\\sin x-\\cos x|$ thì phương trình trở thành $-2t^2+t-1=0$.",
+   "Phương trình có nghiệm là $x=\\dfrac{k\\pi}{2}$, $k\\in\\mathbb{Z}$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -356,7 +356,7 @@
  },
  {
   "id": 27,
-  "content": "Cho hai số tự nhiên $x,y$ thỏa mãn $x\\log_{28}2+y\\log_{28}7=2$. Giá trị của $x+y$ là",
+  "content": "Cho hai số tự nhiên $x,y$ thỏa mãn $x\\log_{28}2+y\\log_{28}7=2$. Giá trị của $x+y$ là ......",
   "explanation": "$x\\log_{28}2+y\\log_{28}7=2\\iff\\log_{28}\\left(2^x\\cdot7^y\\right)=2\\iff2^x\\cdot7^y=28^2=2^4\\cdot7^2$.\nTheo tính duy nhất của phân tích thừa số nguyên tố: $x=4$, $y=2$.\nVậy $x+y=6$.\nĐáp án điền: $6$.",
   "type": "fill_blank",
   "options": [],
@@ -378,7 +378,7 @@
  {
   "id": 29,
   "type": "drag_drop",
-  "content": "Cho hàm số $f(x)$ nghịch biến trên $(0;+\\infty)$ và $f(1)=2025$. Khi đó tập nghiệm của bất phương trình $f(x)+\\log_{\\frac12}x<2025$ là [1].",
+  "content": "Cho hàm số $f(x)$ nghịch biến trên $(0;+\\infty)$ và $f(1)=2025$. Khi đó tập nghiệm của bất phương trình $f(x)+\\log_{\\frac12}x&lt;2025$ là [1].",
   "choices": [
    "$(0;1)$",
    "$[1;+\\infty)$",
@@ -388,7 +388,7 @@
   "correctAnswer": [
    "$(1;+\\infty)$"
   ],
-  "explanation": "Xét $g(x)=f(x)+\\log_{\\frac12}x$ trên $(0;+\\infty)$. Cả $f$ (giả thiết) và $\\log_{\\frac12}x$ (cơ số $\\dfrac12<1$) đều nghịch biến, nên $g$ nghịch biến.\n$g(1)=f(1)+0=2025$, do đó $g(x)<2025\\iff g(x)<g(1)\\iff x>1$.\nTập nghiệm là $(1;+\\infty)$.\nĐiền vào ô [1]: $(1;+\\infty)$."
+  "explanation": "Xét $g(x)=f(x)+\\log_{\\frac12}x$ trên $(0;+\\infty)$. Cả $f$ (giả thiết) và $\\log_{\\frac12}x$ (cơ số $\\dfrac12&lt;1$) đều nghịch biến, nên $g$ nghịch biến.\n$g(1)=f(1)+0=2025$, do đó $g(x)&lt;2025\\iff g(x)&lt;g(1)\\iff x>1$.\nTập nghiệm là $(1;+\\infty)$.\nĐiền vào ô [1]: $(1;+\\infty)$."
  },
  {
   "id": 30,
@@ -405,7 +405,7 @@
  },
  {
   "id": 31,
-  "content": "Cho $A,B,C,D$ là các chữ số duy nhất (đôi một khác nhau) thỏa mãn điều kiện $A\\times\\overline{BA}\\times\\overline{BA}=\\overline{CDC3}$. Khi đó giá trị của $A^2+B^2+C^2+D^2$ bằng",
+  "content": "Cho $A,B,C,D$ là các chữ số duy nhất (đôi một khác nhau) thỏa mãn điều kiện $A\\times\\overline{BA}\\times\\overline{BA}=\\overline{CDC3}$. Khi đó giá trị của $A^2+B^2+C^2+D^2$ bằng ......",
   "explanation": "Chữ số tận cùng của $A\\cdot\\overline{BA}^2$ là chữ số tận cùng của $A^3$, phải bằng $3$ nên $A=7$ (vì $7^3=343$).\nKhi đó $7\\cdot\\overline{B7}^2=\\overline{CDC3}$ với $B\\ne7$. Thử các giá trị của $B$ sao cho tích là số có $4$ chữ số dạng $\\overline{CDC3}$: chỉ $B=1$ thỏa mãn, vì $7\\cdot17^2=7\\cdot289=2023$, cho $C=2$, $D=0$ (bốn chữ số $7,1,2,0$ đôi một khác nhau).\nVậy $A^2+B^2+C^2+D^2=49+1+4+0=54$.\nĐáp án điền: $54$.",
   "type": "fill_blank",
   "options": [],
@@ -433,8 +433,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Ta có $\\ln f(3)=3e^9$.",
-   "b) Ta có $f(x)\\le xe^x+1$, $\\forall x\\in\\mathbb{R}$."
+   "Ta có $\\ln f(3)=3e^9$.",
+   "Ta có $f(x)\\le xe^x+1$, $\\forall x\\in\\mathbb{R}$."
   ],
   "correctAnswer": {
    "0": "false",
@@ -472,7 +472,7 @@
  {
   "id": 36,
   "content": "Một hộp có $9$ viên bi, mỗi viên được ghi một số khác nhau từ $1$ đến $9$. Từ hộp đó, lần lượt lấy ra $3$ viên bi, mỗi lần lấy ra $1$ viên và không hoàn lại viên bi đã lấy. Gọi các số ghi trên ba viên bi theo thứ tự lấy ra lần lượt là $a,b,c$. Xác suất để $|(a-b)(b-c)(c-a)|=2$ bằng",
-  "explanation": "Số cách lấy có thứ tự là $9\\cdot8\\cdot7=504$.\nĐặt $x<y<z$ là ba số đã lấy xếp tăng dần, với các hiệu $d_1=y-x\\ge1$, $d_2=z-y\\ge1$. Khi đó $|(a-b)(b-c)(c-a)|=d_1d_2(d_1+d_2)$ (tích ba hiệu đôi một, không phụ thuộc thứ tự lấy).\nĐiều kiện $d_1d_2(d_1+d_2)=2$ buộc $d_1=d_2=1$: ba số là ba số nguyên liên tiếp.\nCó $7$ bộ ba liên tiếp $\\{1,2,3\\},\\ldots,\\{7,8,9\\}$, mỗi bộ có $3!=6$ thứ tự lấy, tổng $42$ cách thuận lợi.\nXác suất bằng $\\dfrac{42}{504}=\\dfrac1{12}$.\nChọn B.",
+  "explanation": "Số cách lấy có thứ tự là $9\\cdot8\\cdot7=504$.\nĐặt $x&lt;y&lt;z$ là ba số đã lấy xếp tăng dần, với các hiệu $d_1=y-x\\ge1$, $d_2=z-y\\ge1$. Khi đó $|(a-b)(b-c)(c-a)|=d_1d_2(d_1+d_2)$ (tích ba hiệu đôi một, không phụ thuộc thứ tự lấy).\nĐiều kiện $d_1d_2(d_1+d_2)=2$ buộc $d_1=d_2=1$: ba số là ba số nguyên liên tiếp.\nCó $7$ bộ ba liên tiếp $\\{1,2,3\\},\\ldots,\\{7,8,9\\}$, mỗi bộ có $3!=6$ thứ tự lấy, tổng $42$ cách thuận lợi.\nXác suất bằng $\\dfrac{42}{504}=\\dfrac1{12}$.\nChọn B.",
   "type": "multiple_choice",
   "options": [
    "A. $\\dfrac{5}{48}$",
@@ -484,8 +484,8 @@
  },
  {
   "id": 37,
-  "content": "Cho các số thực $a_1,\\ldots,a_6$ và $b_1,\\ldots,b_6$. Số giao điểm lớn nhất giữa các đồ thị của các hàm số $y=\\big||x-a_i|+b_i\\big|$ với $i=1,\\ldots,6$ bằng",
-  "explanation": "Xét hai đồ thị bất kì (không trùng nhau trên một đoạn; nếu trùng nhau thì có vô số giao điểm, đề hiểu là đếm giao điểm phân biệt trong trường hợp hữu hạn). Đặt $g(x)=\\big||x-a_i|+b_i\\big|-\\big||x-a_j|+b_j\\big|$.\nMỗi hàm $\\big||x-a|+b\\big|$ là đường gấp khúc có hệ số góc lần lượt $-1,+1,-1,+1$ (khi $b<0$; khi $b\\ge0$ chỉ còn $-1,+1$), nên hệ số góc của $g$ chỉ nhận các giá trị $-2,0,2$, bằng $0$ ở hai đầu $x\\to\\pm\\infty$, và mỗi lần đổi hệ số góc nó thay đổi đúng $\\pm2$. Tổng số lần đổi hệ số góc của $g$ không quá $6$.\nMột \"đoạn đơn điệu\" của $g$ (nơi hệ số góc giữ nguyên dấu khác $0$) cần ít nhất $2$ lần đổi hệ số góc để chuyển sang đoạn đơn điệu tiếp theo có dấu ngược lại; với tối đa $6$ lần đổi, $g$ có tối đa $3$ đoạn đơn điệu, nên $g$ triệt tiêu tại tối đa $3$ điểm: hai đồ thị cắt nhau tối đa $3$ điểm.\nVới $6$ đồ thị có $C_6^2=15$ cặp, tổng số giao điểm tối đa là $15\\cdot3=45$.\nĐạt được $45$: chẳng hạn lấy $a_i=\\dfrac{i}{10}$, $b_i=-3-\\dfrac{i}{100}$ với $i=0,1,\\ldots,5$. Với $i<j$, hiệu hai hàm âm khi $x\\to-\\infty$, dương tại $x=a_i$, âm tại $x=a_j$, dương khi $x\\to+\\infty$ (kiểm tra trực tiếp từ công thức), nên mỗi cặp cắt nhau đúng $3$ điểm; nhiễu nhẹ các $b_i$ nếu cần để không có ba đồ thị đồng quy, được $45$ giao điểm phân biệt.\nĐáp án điền: $45$.",
+  "content": "Cho các số thực $a_1,\\ldots,a_6$ và $b_1,\\ldots,b_6$. Số giao điểm lớn nhất giữa các đồ thị của các hàm số $y=\\big||x-a_i|+b_i\\big|$ với $i=1,\\ldots,6$ bằng ......",
+  "explanation": "Xét hai đồ thị bất kì (không trùng nhau trên một đoạn; nếu trùng nhau thì có vô số giao điểm, đề hiểu là đếm giao điểm phân biệt trong trường hợp hữu hạn). Đặt $g(x)=\\big||x-a_i|+b_i\\big|-\\big||x-a_j|+b_j\\big|$.\nMỗi hàm $\\big||x-a|+b\\big|$ là đường gấp khúc có hệ số góc lần lượt $-1,+1,-1,+1$ (khi $b&lt;0$; khi $b\\ge0$ chỉ còn $-1,+1$), nên hệ số góc của $g$ chỉ nhận các giá trị $-2,0,2$, bằng $0$ ở hai đầu $x\\to\\pm\\infty$, và mỗi lần đổi hệ số góc nó thay đổi đúng $\\pm2$. Tổng số lần đổi hệ số góc của $g$ không quá $6$.\nMột \"đoạn đơn điệu\" của $g$ (nơi hệ số góc giữ nguyên dấu khác $0$) cần ít nhất $2$ lần đổi hệ số góc để chuyển sang đoạn đơn điệu tiếp theo có dấu ngược lại; với tối đa $6$ lần đổi, $g$ có tối đa $3$ đoạn đơn điệu, nên $g$ triệt tiêu tại tối đa $3$ điểm: hai đồ thị cắt nhau tối đa $3$ điểm.\nVới $6$ đồ thị có $C_6^2=15$ cặp, tổng số giao điểm tối đa là $15\\cdot3=45$.\nĐạt được $45$: chẳng hạn lấy $a_i=\\dfrac{i}{10}$, $b_i=-3-\\dfrac{i}{100}$ với $i=0,1,\\ldots,5$. Với $i&lt;j$, hiệu hai hàm âm khi $x\\to-\\infty$, dương tại $x=a_i$, âm tại $x=a_j$, dương khi $x\\to+\\infty$ (kiểm tra trực tiếp từ công thức), nên mỗi cặp cắt nhau đúng $3$ điểm; nhiễu nhẹ các $b_i$ nếu cần để không có ba đồ thị đồng quy, được $45$ giao điểm phân biệt.\nĐáp án điền: $45$.",
   "type": "fill_blank",
   "options": [],
   "correctAnswer": "45"
@@ -497,8 +497,8 @@
   "type": "true_false",
   "options": [],
   "propositions": [
-   "a) Số hạng thứ $4$ của nhóm thứ $12$ là $374$.",
-   "b) Số hạng đầu tiên lớn hơn $1000$ nằm trong nhóm thứ $19$ và là số hạng thứ $9$ trong nhóm đó."
+   "Số hạng thứ $4$ của nhóm thứ $12$ là $374$.",
+   "Số hạng đầu tiên lớn hơn $1000$ nằm trong nhóm thứ $19$ và là số hạng thứ $9$ trong nhóm đó."
   ],
   "correctAnswer": {
    "0": "true",
