@@ -316,7 +316,7 @@
     }
     function examSummary(ex) {
         if (ex.examType === 'TSA_COMBO') {
-            return 'Ghép 3 phần: ' + (ex.examIds || []).map(examTitle).join(' · ');
+            return 'Thi Thử TSA VLCM';
         }
         return examTitle(ex.examId);
     }
