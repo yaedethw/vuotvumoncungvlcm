@@ -184,7 +184,7 @@
             const loadingLabel = isWarmup ? 'Đang tải phần khởi động...' : 'Đang tải đề thi...';
             document.getElementById('tsa-confirm-body').innerHTML = `
                 <div class="tsa-confirm-brand">
-                    <img src="https://i.postimg.cc/Qd9TqDh7/vlcm.png" alt="VLCM" class="tsa-confirm-logo-img"><span class="tsa-confirm-logo">VLCM</span>
+                    <img src="https://i.postimg.cc/Qd9TqDh7/vlcm.png" alt="VLCM" class="tsa-confirm-logo-img"><span class="tsa-confirm-logo">[VLCM]</span>
                     <span class="tsa-confirm-brand-text"><span class="tsa-confirm-brand-red">Kì Thi Đánh Giá Tư Duy</span><br>Phòng Luyện Đề ĐGTD VLCM</span>
                 </div>
                 <h3 class="tsa-confirm-title">Xác nhận thông tin dự thi</h3>
@@ -342,7 +342,7 @@
             document.getElementById('tsa-warmup-body').innerHTML = `
             <div class="tsa-warm-screen">
                 <header class="tsa-warm-topbar">
-                    <div class="tsa-warm-brand"><span class="tsa-warm-logo">VLCM</span>
+                    <div class="tsa-warm-brand"><span class="tsa-warm-logo">[VLCM]</span>
                         <span class="tsa-warm-brand-text">ĐẠI HỌC BÁCH KHOA HÀ NỘI<br>BÀI THI ĐÁNH GIÁ TƯ DUY — TƯ DUY TOÁN HỌC</span></div>
                     <div class="tsa-warm-banner">🏃 PHẦN KHỞI ĐỘNG — KHÔNG TÍNH ĐIỂM</div>
                     <button type="button" class="tsa-warm-enter tsa-warm-enter-top" onclick="finishTsaWarmup()">Vào thi thật</button>
@@ -1345,7 +1345,7 @@
                 const stem = stems[index];
                 let questionHTML = `
                     <div id="question-${index + 1}" data-index="${index}" data-group="${examSplitLayout ? examQuestionPassageGroup[index] : 0}" class="exam-question-item flex items-start gap-4 mb-10 scroll-mt-6">
-                        <div class="flex items-center gap-2 shrink-0"><div class="exam-q-number w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">${index + 1}</div><span class="text-sm font-black tracking-wide text-blue-700">VLCM</span></div>
+                        <div class="flex items-center gap-2 shrink-0"><div class="exam-q-number w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">${index + 1}</div><span class="text-sm font-black tracking-wide text-blue-700">[VLCM]</span></div>
                         <span class="hsa-q-label hidden">Câu ${index + 1}</span>
                         <div class="pt-1 flex-1 text-lg text-gray-800 w-full min-w-0">
                             <div class="mb-4 leading-relaxed">${q.type === 'drag_drop' ? buildDragDropExamHTML(q, stem) : (q.type === 'fill_blank' ? fillBlankDisplayContent(q, stem) : stem)}</div>
@@ -3234,7 +3234,7 @@ function openSubmitModal() {
                 
                 let questionHTML = `
                     <div id="review-question-${index + 1}" data-group="${reviewSplitLayout ? reviewQuestionGroup[index] : 0}" class="review-question-item flex items-start gap-4 mb-8 scroll-mt-6 p-6 rounded-2xl border ${borderColor}">
-                        <div class="flex items-center gap-2 shrink-0"><div class="w-10 h-10 ${qColor} text-white rounded-full flex items-center justify-center font-bold text-lg shadow-sm">${index + 1}</div><span class="text-sm font-black tracking-wide text-blue-700">VLCM</span></div>
+                        <div class="flex items-center gap-2 shrink-0"><div class="w-10 h-10 ${qColor} text-white rounded-full flex items-center justify-center font-bold text-lg shadow-sm">${index + 1}</div><span class="text-sm font-black tracking-wide text-blue-700">[VLCM]</span></div>
                         <div class="pt-1 flex-1 text-lg text-gray-800 w-full">
                             <div class="mb-4 leading-relaxed font-medium">${q.type === 'drag_drop' ? buildDragDropReviewHTML(reviewSplitLayout ? {...q, content: reviewStems[index]} : q) : (q.type === 'fill_blank' ? fillBlankDisplayContent(reviewSplitLayout ? {...q, content: reviewStems[index]} : q) : (reviewSplitLayout ? reviewStems[index] : q.content))}</div>
                 `;
