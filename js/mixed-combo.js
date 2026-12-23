@@ -1090,6 +1090,9 @@
                 document.getElementById('view-active-exam').classList.add('hidden');
                 s.index++;
                 s.awaitingNext = true;
+                // Giãn kíp: nộp xong một phần phải nghỉ 5 phút mới mở
+                // kíp phần tiếp theo (Alice chốt 23/12).
+                s.breakUntil = Date.now() + 5 * 60 * 1000;
                 showTsaComboTransition(false);
                 return true;
             }

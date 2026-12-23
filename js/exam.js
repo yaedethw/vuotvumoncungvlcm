@@ -96,14 +96,25 @@
                 { key: 'science', name: 'TSA - Phần Tư duy Khoa học', code: 'KHOA_HOC_' + partNum(2), after: 'sau khi hoàn thành phần Đọc hiểu' }
             ];
             if (typeof activeIdx !== 'number') activeIdx = Math.max(0, parts.findIndex(p => p.key === examInfo.category));
+            const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
+            const breakLeft = sess && sess.breakUntil ? Math.max(0, sess.breakUntil - Date.now()) : 0;
+            const breakText = breakLeft > 0
+                ? 'Nghỉ giữa kíp, mở sau ' + Math.floor(breakLeft / 60000) + ':' + String(Math.floor(breakLeft / 1000) % 60).padStart(2, '0')
+                : '';
+            if (breakLeft > 0) {
+                clearTimeout(window.__tsaBreakTimer);
+                window.__tsaBreakTimer = setTimeout(() => renderTsaLobby(examInfo, activeIdx, examIds), 1000);
+            }
             const rows = parts.map((p, i) => {
                 const state = i < activeIdx ? 'done' : (i === activeIdx ? 'open' : 'wait');
-                const openText = state === 'open' ? 'Đang mở' : (state === 'done' ? 'Đã mở' : p.after);
-                const status = state === 'open' ? '<span class="tsa-st-open">Chưa thi</span>'
+                const resting = state === 'open' && breakLeft > 0;
+                const openText = resting ? breakText : (state === 'open' ? 'Đang mở' : (state === 'done' ? 'Đã mở' : p.after));
+                const status = resting ? '<span class="tsa-st-wait">Chờ mở kíp</span>'
+                    : state === 'open' ? '<span class="tsa-st-open">Chưa thi</span>'
                     : (state === 'done' ? '<span class="tsa-st-done">Đã hoàn thành</span>' : '<span class="tsa-st-wait">Chờ mở</span>');
-                const btn = state === 'open'
+                const btn = state === 'open' && !resting
                     ? `<button type="button" class="tsa-continue-btn is-open" onclick="tsaLobbyContinue()">Tiếp tục</button>`
-                    : `<button type="button" class="tsa-continue-btn" disabled>Tiếp tục</button>`;
+                    : `<button type="button" class="tsa-continue-btn" disabled>${resting ? breakText.replace('Nghỉ giữa kíp, mở sau ', 'Mở sau ') : 'Tiếp tục'}</button>`;
                 return `<div class="tsa-part-row">
                     <div class="tsa-part-info">
                         <div class="tsa-part-name" ${i === 0 && state === 'open' ? 'onclick="startTsaWarmup()" style="cursor:pointer" title="Bấm để khởi động trước khi thi"' : ''}>${i + 1}. ${p.name}</div>
@@ -135,6 +146,8 @@
             if (typeof refreshExamFullscreenRecordingToggle === 'function') refreshExamFullscreenRecordingToggle();
         }
         function tsaLobbyContinue() {
+            const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
+            if (sess && sess.breakUntil && Date.now() < sess.breakUntil) return;
             // Tiếp tục -> thẻ xác nhận thông tin, bấm Bắt đầu thi mới loading vào thi.
             // Khởi động là hàng riêng phía trên, giữ nguyên.
             renderTsaConfirmCard();
