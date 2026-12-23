@@ -130,7 +130,6 @@
                 <div class="tsa-info-grid">
                     <span>Họ tên</span><b>${tsaEsc(currentUser ? currentUser.name : '')}</b>
                     <span>Ngày sinh</span><b>${tsaEsc(dob)}</b>
-                    <span>Kíp thi</span><b>${tsaEsc(examInfo.title)}</b>
                     <span>Thời gian</span><b>150 phút</b>
                     <span>Mã định danh</span><b>${tsaEsc((currentUser && currentUser.sbd) || 'Chưa cập nhật')}</b>
                 </div>
@@ -190,7 +189,6 @@
                 <h3 class="tsa-confirm-title">Xác nhận thông tin dự thi</h3>
                 <div class="tsa-confirm-grid">
                     <span>Họ tên</span><b>${tsaEsc(currentUser ? currentUser.name : '')}</b>
-                    <span>Kíp thi</span><b>${tsaEsc(kipThi)}</b>
                     <span>Thời gian làm bài</span><b>${tsaEsc(thoiGian)}</b>
                 </div>
                 <p class="tsa-confirm-note">${tsaEsc(luuY)}</p>
