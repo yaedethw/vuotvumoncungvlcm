@@ -206,9 +206,9 @@
             if (sess && meta) renderTsaLobby(meta, sess.index, sess.examIds);
             else showConfirmCard('lobby');
         }
-        // Thanh load chậm như thi thật: ~3,6 giây, chạy nhanh đoạn đầu rồi
+        // Thanh load chậm như thi thật: ~6,5 giây, chạy nhanh đoạn đầu rồi
         // chậm dần đoạn cuối (ease-out), không bỏ qua được; Quay lại hủy.
-        const TSA_CONFIRM_LOAD_MS = 3600;
+        const TSA_CONFIRM_LOAD_MS = 6500;
         function runTsaConfirmLoading(loadingLabel, isReady, onDone) {
             if (tsaConfirmLoadingTimer) return false; // chống bấm đúp
             const startBtn = document.getElementById('tsa-confirm-start');

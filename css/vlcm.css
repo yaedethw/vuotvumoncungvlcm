@@ -4424,3 +4424,21 @@ body.theme-light .vlcm-practice-hero{background:#fff!important}
 .vlcm-practice-stats strong{color:#dc2626!important}
 body:not(.theme-light) .vlcm-practice-stats strong{color:#fbbf24!important}
 .vlcm-room-facts strong{color:inherit!important}
+
+/* Theme sáng: chữ trắng/vàng nhạt sót từ theme tối phải đọc được (v297) */
+body.theme-light #app-container main strong{color:inherit}
+body.theme-light #app-container main :not(button):not(a)>.text-white,
+body.theme-light #app-container main p.text-white,
+body.theme-light #app-container main span.text-white,
+body.theme-light #app-container main div.text-white,
+body.theme-light #app-container main h1.text-white,
+body.theme-light #app-container main h2.text-white,
+body.theme-light #app-container main h3.text-white{color:#1e293b!important}
+body.theme-light #app-container main .text-yellow-200,
+body.theme-light #app-container main .text-yellow-300,
+body.theme-light #app-container main .text-amber-200,
+body.theme-light #app-container main .text-amber-300{color:#b45309!important}
+body.theme-light #app-container main .text-slate-100,
+body.theme-light #app-container main .text-slate-200,
+body.theme-light #app-container main .text-gray-100,
+body.theme-light #app-container main .text-gray-200{color:#334155!important}
