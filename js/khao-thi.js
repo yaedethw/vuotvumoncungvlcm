@@ -81,7 +81,7 @@
             : 'Điểm sẽ được công bố sau khi chấm IRT (giáo viên sẽ thông báo ngày công bố).';
     }
     window.vlcmMockResultHidden = function (mock) {
-        return !!(mock && mock.mockExamId && !mock.teacherTrial && !isTeacher() &&
+        return !!(mock && mock.mockExamId &&
             !(mock.resultReleaseAt && Date.now() >= mock.resultReleaseAt));
     };
     function fmtDuration(sec) {
@@ -295,7 +295,7 @@
 
         // Đăng ký / vào thi
         html += '<section class="kt-card kt-action" id="kt-my-result">';
-        if (myResult && !resultsReleased(ex) && !isTeacher()) {
+        if (myResult && !resultsReleased(ex)) {
             html += '<h2>🎉 Bạn đã nộp bài</h2><p class="kt-text">Bài thi của bạn đang chờ chấm IRT. '
                 + esc(releaseText(ex)) + '</p>';
         } else if (myResult) {
@@ -337,7 +337,7 @@
             html += '<section class="kt-card" id="kt-leaderboard"><h2>🏆 Bảng xếp hạng toàn quốc</h2>';
             if (!board.length) {
                 html += '<p class="kt-text">Chưa có thí sinh nào nộp bài.</p>';
-            } else if (!resultsReleased(ex) && !isTeacher()) {
+            } else if (!resultsReleased(ex)) {
                 var submitted = board.slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
                 html += '<p class="kt-text">⏳ Chờ chấm IRT. ' + esc(releaseText(ex)) + '</p>'
                     + '<div class="kt-table-wrap"><table class="kt-table"><thead><tr>'
@@ -452,7 +452,7 @@
     // ---------- hành động ----------
     window.vlcmKhaoThiViewResult = function () {
         var ex = selectedExam(); if (!ex) return;
-        if (!resultsReleased(ex) && !isTeacher()) {
+        if (!resultsReleased(ex)) {
             toast('⏳ Bài thi đang chờ chấm IRT. ' + releaseText(ex));
             return;
         }
