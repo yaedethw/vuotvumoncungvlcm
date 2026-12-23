@@ -4480,3 +4480,9 @@ body:not(.theme-light) #view-home .home-stat,body:not(.theme-light) #view-home .
 #view-active-exam.tsa-lab #active-exam-title{font-size:16px!important;font-weight:600!important;color:#334155!important}
 #tsa-lab-code{color:#64748b!important;background:#f1f5f9;border-radius:999px;padding:3px 10px;font-size:12.5px!important;font-weight:700!important}
 .tsa-lab-logo-img{height:30px!important}
+
+/* Thanh trên phòng thi kiểu 4 đen trắng editorial (v321) */
+#view-active-exam.tsa-lab>header{background:#faf9f6!important;border-bottom:1px solid #e7e5de!important}
+.tsa-lab-logo-text{color:#141414!important;font-size:22px!important;letter-spacing:.5px}
+#view-active-exam.tsa-lab #active-exam-title{font-size:16px!important;font-weight:700!important;color:#141414!important}
+#tsa-lab-code{color:#5a5a5a!important;background:#fff;border:1px solid #e7e5de;border-radius:999px;padding:3px 10px;font-size:12.5px!important;font-weight:700!important}
