@@ -91,9 +91,9 @@
                 return m ? tsaExamNumber(m) : num;
             };
             const parts = [
-                { key: 'math', name: 'TSA - Phần Tư duy Toán học', code: 'TSAVLCM_TOAN_' + partNum(0), after: '' },
-                { key: 'reading', name: 'TSA - Phần Tư duy Đọc hiểu', code: 'TSAVLCM_DOC_HIEU_' + partNum(1), after: 'sau khi hoàn thành phần Toán học' },
-                { key: 'science', name: 'TSA - Phần Tư duy Khoa học', code: 'TSAVLCM_KHOA_HOC_' + partNum(2), after: 'sau khi hoàn thành phần Đọc hiểu' }
+                { key: 'math', name: 'TSA - Phần Tư duy Toán học', code: 'TSAVLCM_TOAN', after: '' },
+                { key: 'reading', name: 'TSA - Phần Tư duy Đọc hiểu', code: 'TSAVLCM_DOC_HIEU', after: 'sau khi hoàn thành phần Toán học' },
+                { key: 'science', name: 'TSA - Phần Tư duy Khoa học', code: 'TSAVLCM_KHOA_HOC', after: 'sau khi hoàn thành phần Đọc hiểu' }
             ];
             if (typeof activeIdx !== 'number') activeIdx = Math.max(0, parts.findIndex(p => p.key === examInfo.category));
             const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
