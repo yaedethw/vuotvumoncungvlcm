@@ -430,7 +430,7 @@
         var mock = {
             mockExamId: ex.id, examType: ex.examType, durationMin: ex.durationMin,
             name: reg.name || (user() && user().name) || '', school: reg.school || '',
-            province: reg.province || '', startedAt: Date.now()
+            province: reg.province || '', startedAt: Date.now(), teacherTrial: isTeacher() && phase !== 'live'
         };
         if (ex.examType === 'TSA_COMBO') {
             if (!Array.isArray(ex.examIds) || ex.examIds.length !== 3 || ex.examIds.some(function (id) { return !id; })) {
@@ -456,6 +456,7 @@
     window.vlcmMockExamRecordResult = function (payload) {
         var mock = window.__vlcmMockExam;
         if (!mock || !mock.mockExamId) return;
+        if (mock.teacherTrial) { window.__vlcmMockExam = null; window.__vlcmMockExamPending = null; return; }
         window.__vlcmMockExam = null;
         window.__vlcmMockExamPending = null;
         var record = {
