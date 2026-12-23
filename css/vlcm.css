@@ -4489,3 +4489,6 @@ body:not(.theme-light) #view-home .home-stat,body:not(.theme-light) #view-home .
 
 /* Ảnh câu hỏi vừa mắt, bấm phóng to (v322) */
 .exam-question-item img,.review-question-item img{max-width:min(440px,100%)!important;max-height:340px!important;width:auto;height:auto;object-fit:contain;display:block;margin:14px auto;border-radius:10px;cursor:zoom-in}
+
+.vlcm-room-card{position:relative;z-index:2;cursor:pointer}
+.vlcm-practice-btn{pointer-events:none}
