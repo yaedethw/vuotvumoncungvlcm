@@ -28,20 +28,22 @@
  },
  {
   "id": 3,
-  "content": "Cho $\\triangle ABC$ có $S=10\\sqrt3$, nửa chu vi $p=10$. Khi đó độ dài bán kính đường tròn nội tiếp $\\triangle ABC$ là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $r=\\sqrt3$",
-   "B. $r=3$",
-   "C. $r=2$",
-   "D. $r=\\sqrt2$"
+  "type": "drag_drop",
+  "content": "Cho $\\triangle ABC$ có $S=10\\sqrt3$, nửa chu vi $p=10$. Khi đó độ dài bán kính đường tròn nội tiếp $\\triangle ABC$ là [1].",
+  "choices": [
+   "$r=\\sqrt3$",
+   "$r=3$",
+   "$r=2$",
+   "$r=\\sqrt2$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$r=\\sqrt3$"
+  ],
+  "explanation": ""
  },
  {
   "id": 4,
-  "content": "Trong hình vẽ, hai đường thẳng lần lượt đi qua các điểm $(0;0),(2;1)$ và $(-2;0),\\left(0;-\\dfrac23\\right)$. Phần mặt phẳng không bị gạch (kể cả bờ), tức miền trắng phía trên bị giới hạn bởi hai đường thẳng đó, biểu diễn miền nghiệm của hệ bất phương trình nào sau đây?",
+  "content": "Trong hình vẽ dưới đây, phần mặt phẳng không bị gạch (kể cả bờ) biểu diễn miền nghiệm của hệ bất phương trình nào sau đây?<br><img src='file/tsa16-cau04.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -67,7 +69,7 @@
  },
  {
   "id": 6,
-  "content": "Cho hàm số $y=f(x)$ liên tục tại $x_0$ và có bảng biến thiên như sau ($x_0<0<x_2$):<br>\n<table border=\"1\" cellspacing=\"0\" cellpadding=\"4\"><tr><td>$x$</td><td>$-\\infty$</td><td>$x_0$</td><td></td><td>$0$</td><td></td><td>$x_2$</td><td></td><td>$+\\infty$</td></tr>\n<tr><td>$y'$</td><td colspan=\"2\">$-$</td><td>$+$</td><td>$0$</td><td>$-$</td><td></td><td colspan=\"2\">$+$</td></tr>\n<tr><td>$y$</td><td>$0$</td><td>$\\searrow$</td><td>$-1$</td><td>$\\nearrow\\ 0\\ \\searrow$</td><td></td><td>$-\\infty$</td><td>$-\\infty\\ \\nearrow$</td><td>$0$</td></tr></table>\nXét tính đúng/sai của các mệnh đề sau.",
+  "content": "Cho hàm số $y=f(x)$ liên tục tại $x_0$ và có bảng biến thiên như hình vẽ.<br><img src='file/tsa16-cau06.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau.",
   "explanation": "",
   "type": "true_false",
   "options": [],
@@ -112,20 +114,22 @@
  },
  {
   "id": 9,
-  "content": "Cho hình lăng trụ $ABC.A'B'C'$ có đường vuông góc chung của $AA'$ và $BC'$ là $AB$. Khi đó nhận xét sai là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $\\widehat{ABC'}=90^\\circ$",
-   "B. $\\widehat{A'B'B}=90^\\circ$",
-   "C. $\\widehat{ABC}=90^\\circ$",
-   "D. $\\widehat{A'C'B'}=90^\\circ$"
+  "type": "drag_drop",
+  "content": "Cho hình lăng trụ $ABC.A'B'C'$ có đường vuông góc chung của $AA'$ và $BC'$ là $AB$. Khi đó nhận xét sai là [1].",
+  "choices": [
+   "$\\widehat{ABC'}=90^\\circ$",
+   "$\\widehat{A'B'B}=90^\\circ$",
+   "$\\widehat{ABC}=90^\\circ$",
+   "$\\widehat{A'C'B'}=90^\\circ$"
   ],
-  "correctAnswer": "D"
+  "correctAnswer": [
+   "$\\widehat{A'C'B'}=90^\\circ$"
+  ],
+  "explanation": ""
  },
  {
   "id": 10,
-  "content": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $AB=AC=a$, $BC=a\\sqrt3$. Tính số đo của góc nhị diện $[B,SA,C]$.",
+  "content": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $AB=AC=a$, $BC=a\\sqrt3$. Tính số đo của góc nhị diện $[B,SA,C]$.<br><img src='file/tsa16-cau10.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -220,20 +224,22 @@
  },
  {
   "id": 17,
-  "content": "Cho hình lập phương $ABCD.HFGE$ có cạnh bằng $4$, có một hình trụ nằm bên trong hình lập phương này sao cho hai đường tròn đáy của nó nội tiếp với hai mặt đáy của hình lập phương (hình vẽ cho thấy hình trụ có chiều cao bằng cạnh hình lập phương). Khi trải mặt xung quanh của hình trụ này ra một mặt phẳng thì diện tích bề mặt thu được là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $8\\pi$",
-   "B. $32\\pi$",
-   "C. $16\\pi$",
-   "D. $4\\pi$"
+  "type": "drag_drop",
+  "content": "Cho hình lập phương $ABCD.HFGE$ có cạnh bằng $4$, có một hình trụ nằm bên trong hình lập phương này sao cho hai đường tròn đáy của nó nội tiếp với hai mặt đáy của hình lập phương, quan sát hình vẽ bên.<br><img src='file/tsa16-cau17.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Khi trải mặt xung quanh của hình trụ này ra một mặt phẳng thì diện tích bề mặt thu được là [1].",
+  "choices": [
+   "$8\\pi$",
+   "$32\\pi$",
+   "$16\\pi$",
+   "$4\\pi$"
   ],
-  "correctAnswer": "C"
+  "correctAnswer": [
+   "$16\\pi$"
+  ],
+  "explanation": ""
  },
  {
   "id": 18,
-  "content": "Hình vẽ cho góc $\\theta$ đo ngược chiều kim đồng hồ từ tia $Ox$ tới tia đi qua điểm $(4;-5)$. Giá trị $M=\\sqrt{41}\\cos\\theta-5\\cot\\theta$ bằng",
+  "content": "Cho hình vẽ bên. Giá trị $M=\\sqrt{41}\\cos\\theta-5\\cot\\theta$ bằng<br><img src='file/tsa16-cau18.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -267,16 +273,18 @@
  },
  {
   "id": 21,
-  "content": "Cho hàm số $y=f(x)$ liên tục trên $\\mathbb R$ và có đồ thị như hình vẽ: trên đoạn $[0;4]$, đồ thị nằm dưới trục hoành trên phần đầu tạo miền diện tích $S_1$, rồi nằm trên trục hoành tạo miền diện tích $S_2$ và cắt trục hoành tại $x=4$. Biết rằng các diện tích $S_1,S_2$ thỏa mãn $S_1=S_2=3$. Tích phân $\\int_0^4 f(x)\\,dx$ có giá trị bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $\\dfrac32$",
-   "B. $3$",
-   "C. $\\dfrac92$",
-   "D. $0$"
+  "type": "drag_drop",
+  "content": "Cho hàm số $y=f(x)$ liên tục trên $\\mathbb R$ và có đồ thị như hình vẽ bên. Biết rằng các diện tích $S_1,S_2$ thỏa mãn $S_1=S_2=3$.<br><img src='file/tsa16-cau21.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Tích phân $\\int_0^4 f(x)\\,dx$ có giá trị bằng [1].",
+  "choices": [
+   "$\\dfrac32$",
+   "$3$",
+   "$\\dfrac92$",
+   "$0$"
   ],
-  "correctAnswer": "D"
+  "correctAnswer": [
+   "$0$"
+  ],
+  "explanation": ""
  },
  {
   "id": 22,
@@ -288,20 +296,22 @@
  },
  {
   "id": 23,
-  "content": "Gọi $S$ là tập tất cả các giá trị nguyên của $m$ để hàm số $y=\\log_{2025}(mx+4m+10)$ xác định trên $(-\\infty;-2)$. Tổng tất cả các giá trị của $m$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $-36$",
-   "B. $-15$",
-   "C. $-20$",
-   "D. $-10$"
+  "type": "drag_drop",
+  "content": "Gọi $S$ là tập tất cả các giá trị nguyên của $m$ để hàm số $y=\\log_{2025}(mx+4m+10)$ xác định trên $(-\\infty;-2)$. Tổng tất cả các giá trị của $m$ bằng [1].",
+  "choices": [
+   "$-36$",
+   "$-15$",
+   "$-20$",
+   "$-10$"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "$-15$"
+  ],
+  "explanation": ""
  },
  {
   "id": 24,
-  "content": "Nhà thầy Đức có một chiếc đồng hồ bị hỏng, kim phút của chiếc đồng hồ này bị mất. Tính từ lúc gần nhất mà kim giờ ở vị trí số $4$, tại thời điểm mà thầy Đức nhìn đồng hồ và thấy kim giây ở vị trí số $12$ và góc giữa kim giờ và kim giây bằng $137^\\circ$, thời gian đã trôi qua bao nhiêu phút?",
+  "content": "Nhà thầy Đức có một chiếc đồng hồ bị hỏng, kim phút của chiếc đồng hồ này bị mất. Tính từ lúc gần nhất mà kim giờ ở vị trí số $4$, tại thời điểm mà thầy Đức nhìn đồng hồ và thấy kim giây ở vị trí số $12$ và góc giữa kim giờ và kim giây bằng $137^\\circ$, thời gian đã trôi qua bao nhiêu phút?<br><img src='file/tsa16-cau24.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -322,7 +332,7 @@
  },
  {
   "id": 26,
-  "content": "Cho hàm đa thức $y=f(x)$ có đồ thị như hình vẽ: đồ thị có $4$ điểm cực trị; cắt trục hoành tại hai điểm có hoành độ âm, tiếp xúc với trục hoành tại một điểm cực tiểu có hoành độ âm (giá trị cực tiểu bằng $0$), cắt trục tung tại điểm có tung độ dương, tăng trên khoảng từ $0$ tới điểm cực đại có hoành độ dương rồi giảm và cắt trục hoành tại $x=1$. Xét tính đúng/sai của các mệnh đề sau.",
+  "content": "Cho hàm đa thức $y=f(x)$ có đồ thị như hình vẽ bên.<br><img src='file/tsa16-cau26.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau.",
   "explanation": "",
   "type": "true_false",
   "options": [],
@@ -347,7 +357,7 @@
  },
  {
   "id": 28,
-  "content": "Trong mỗi ô vuông của một lưới $3\\times3$, thầy Đức chọn một trong hai đường chéo để đánh dấu. Có bao nhiêu cách thầy Đức có thể làm như vậy sao cho một con kiến có thể đi từ điểm $A$ (góc dưới bên trái của lưới) đến điểm $B$ (góc trên bên phải của lưới), chỉ sử dụng các đường chéo đã được thầy Đức đánh dấu?",
+  "content": "Trong mỗi ô vuông của một lưới $3\\times3$, thầy Đức chọn một trong hai đường chéo để đánh dấu. Có bao nhiêu cách thầy Đức có thể làm như vậy sao cho một con kiến có thể đi từ điểm $A$ đến điểm $B$, chỉ sử dụng các đường chéo đã được thầy Đức đánh dấu? Hình bên phải là một cách vẽ các đường chéo sao cho con kiến không thể đi từ $A$ đến $B$ được.<br><img src='file/tsa16-cau28.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -360,7 +370,7 @@
  },
  {
   "id": 29,
-  "content": "Cho $P$ là một đa giác lồi có $2025$ cạnh. Dựng $2025$ đường tròn có cùng bán kính, mỗi đường tròn có tâm đặt tại một đỉnh của $P$, sao cho không có hai đường tròn nào chồng lên nhau và mỗi đường tròn được miền trong đa giác chia làm $2$ phần. Gọi $a$ là diện tích phần nằm trong $P$ được các đường tròn che phủ và $A$ là tổng diện tích của toàn bộ $2025$ đường tròn. Giá trị của $\\dfrac{a}{A}$ có thể viết dưới dạng phân số tối giản $\\dfrac{m}{n}$. Giá trị của $m+n$ bằng ______.",
+  "content": "Cho $P$ là một đa giác lồi có $2025$ cạnh. Dựng $2025$ đường tròn có cùng bán kính, mỗi đường tròn có tâm đặt tại một đỉnh của $P$, sao cho không có hai đường tròn nào chồng lên nhau và mỗi đường tròn được miền trong đa giác chia làm $2$ phần. Gọi $a$ là diện tích phần nằm trong $P$ được các đường tròn che phủ và $A$ là tổng diện tích của toàn bộ $2025$ đường tròn. Dưới đây là ví dụ cho tam giác.<br><img src='file/tsa16-cau29.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Giá trị của $\\dfrac{a}{A}$ có thể viết dưới dạng phân số tối giản $\\dfrac{m}{n}$. Giá trị của $m+n$ bằng ______.",
   "explanation": "",
   "type": "fill_blank",
   "options": [],
@@ -368,16 +378,18 @@
  },
  {
   "id": 30,
-  "content": "Số bộ ba số nguyên dương có thứ tự $(a,b,c)$ thỏa mãn $\\left(a^b\\right)^c=2025^{2025}$ là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $270$",
-   "B. $135$",
-   "C. $405$",
-   "D. $540$"
+  "type": "drag_drop",
+  "content": "Số bộ ba số nguyên dương có thứ tự $(a,b,c)$ thỏa mãn $\\left(a^b\\right)^c=2025^{2025}$ là [1].",
+  "choices": [
+   "$270$",
+   "$135$",
+   "$405$",
+   "$540$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$270$"
+  ],
+  "explanation": ""
  },
  {
   "id": 31,
@@ -394,7 +406,7 @@
  },
  {
   "id": 32,
-  "content": "Một bức tường gồm $5$ hàng gạch: các hàng thứ $1,3,5$ (tính từ dưới lên) mỗi hàng có $5$ viên gạch thẳng hàng, các hàng thứ $2,4$ mỗi hàng có $4$ viên gạch lệch đi nửa viên so với hàng kề, sao cho mỗi viên ở hàng lệch chồng lên một phần của hai viên ở hàng kề. Hai viên gạch ở hai hàng kề nhau được gọi là kề nhau nếu chúng có một đoạn biên chung. Có bao nhiêu cách chọn ra $5$ viên gạch, mỗi hàng chọn đúng $1$ viên, sao cho bất kỳ hai viên gạch nào được chọn ở hai hàng kề nhau thì đều kề nhau?",
+  "content": "Trong hình vẽ dưới đây, có bao nhiêu cách chọn ra $5$ viên gạch, mỗi hàng chọn đúng $1$ viên, sao cho bất kỳ hai viên gạch nào được chọn ở hai hàng kề nhau thì đều kề nhau?<br><img src='file/tsa16-cau32.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -422,20 +434,22 @@
  },
  {
   "id": 34,
-  "content": "Cho hai điểm $P$ và $Q$ nằm trên đồ thị hàm số $y=2^x$. Gọi $k$ là hệ số góc của đường thẳng $PQ$. Đường thẳng có hệ số góc là $(-k)$ đi qua $P$, cắt trục $Ox,Oy$ lần lượt tại hai điểm $A$ và $B$. Đường thẳng có hệ số góc là $(-k)$ đi qua $Q$, cắt trục $Ox$ tại điểm $C$. Biết rằng $AB=4PB,\\quad CQ=3AB$. Giá trị của biểu thức $36(x_P+x_Q)$ bằng (trong đó $x_P$ là hoành độ điểm $P$ và $x_Q$ là hoành độ điểm $Q$)",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $36$",
-   "B. $72$",
-   "C. $88$",
-   "D. $54$"
+  "type": "drag_drop",
+  "content": "Cho hai điểm $P$ và $Q$ nằm trên đồ thị hàm số $y=2^x$. Gọi $k$ là hệ số góc của đường thẳng $PQ$. Đường thẳng có hệ số góc là $(-k)$ đi qua $P$, cắt trục $Ox,Oy$ lần lượt tại hai điểm $A$ và $B$. Đường thẳng có hệ số góc là $(-k)$ đi qua $Q$, cắt trục $Ox$ tại điểm $C$. Quan sát hình vẽ mô tả bên phải. Biết rằng $AB=4PB,\\quad CQ=3AB$.<br><img src='file/tsa16-cau34.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Giá trị của biểu thức $36(x_P+x_Q)$ bằng [1] (trong đó $x_P$ là hoành độ điểm $P$ và $x_Q$ là hoành độ điểm $Q$).",
+  "choices": [
+   "$36$",
+   "$72$",
+   "$88$",
+   "$54$"
   ],
-  "correctAnswer": "C"
+  "correctAnswer": [
+   "$88$"
+  ],
+  "explanation": ""
  },
  {
   "id": 35,
-  "content": "Thầy Đức điền các số tự nhiên bắt đầu từ $1$ vào một bảng có $10$ cột (hàng $1$ chứa $1$ đến $10$, hàng $2$ chứa $11$ đến $20$, v.v.). Tiếp theo thầy loại bỏ các số là bội của $3$ và bội của $4$ rồi sắp xếp các số còn lại theo thứ tự tăng dần để tạo thành dãy số $\\{a_n\\}:1,2,5,7,10,11,13,14,\\ldots$ Trong bảng ban đầu nếu $a_{2007}$ nằm ở hàng $i$, cột $j$, thì giá trị của $i+j$ bằng ______.",
+  "content": "Thầy Đức điền các số tự nhiên bắt đầu từ $1$ vào một bảng như hình vẽ bên dưới. Tiếp theo thầy loại bỏ các số là bội của $3$ và bội của $4$ rồi sắp xếp các số còn lại theo thứ tự tăng dần để tạo thành dãy số $\\{a_n\\}:1,2,5,7,10,11,13,14,\\ldots$<br><img src='file/tsa16-cau35.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Trong hình vẽ nếu $a_{2007}$ nằm ở hàng $i$, cột $j$, thì giá trị của $i+j$ bằng ______.",
   "explanation": "",
   "type": "fill_blank",
   "options": [],
@@ -443,20 +457,22 @@
  },
  {
   "id": 36,
-  "content": "Trong biểu thức sau mỗi dấu hỏi được thay thế ngẫu nhiên bởi dấu $+$ (cộng) hoặc dấu $-$ (trừ): $\\left(2\\ ?\\ 0\\ ?\\ 2\\ ?\\ 5\\right)\\left(2\\ ?\\ 0\\ ?\\ 2\\ ?\\ 5\\right)\\left(2\\ ?\\ 0\\ ?\\ 2\\ ?\\ 5\\right)\\left(2\\ ?\\ 0\\ ?\\ 2\\ ?\\ 5\\right)$. Xác suất để giá trị của biểu thức thu được bằng $2025$ có thể viết được dưới dạng phân số tối giản $\\dfrac{a}{b}$. Giá trị của $a+b$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $63$",
-   "B. $65$",
-   "C. $67$",
-   "D. $69$"
+  "type": "drag_drop",
+  "content": "Trong biểu thức sau mỗi dấu hỏi được thay thế ngẫu nhiên bởi dấu $+$ (cộng) hoặc dấu $-$ (trừ): $\\left(2\\ ?\\ 0\\ ?\\ 2\\ ?\\ 5\\right)\\left(2\\ ?\\ 0\\ ?\\ 2\\ ?\\ 5\\right)\\left(2\\ ?\\ 0\\ ?\\ 2\\ ?\\ 5\\right)\\left(2\\ ?\\ 0\\ ?\\ 2\\ ?\\ 5\\right)$. Xác suất để giá trị của biểu thức thu được bằng $2025$ có thể viết được dưới dạng phân số tối giản $\\dfrac{a}{b}$. Giá trị của $a+b$ bằng [1].",
+  "choices": [
+   "$63$",
+   "$65$",
+   "$67$",
+   "$69$"
   ],
-  "correctAnswer": "C"
+  "correctAnswer": [
+   "$67$"
+  ],
+  "explanation": ""
  },
  {
   "id": 37,
-  "content": "Bạn Hà gõ một số nào đó trên máy tính cầm tay và trên màn hình hiện ra một số có ba chữ số (hiển thị dạng các đoạn thẳng như đồng hồ điện tử cho các chữ số $0$ đến $9$). Bạn Đức, ngồi đối diện với bạn Hà và nhận thấy rằng từ góc nhìn của mình (lật ngược máy tính), con số đó là một số có ba chữ số và lớn hơn số mà bạn Hà đã gõ đúng $369$ đơn vị. Số mà bạn Hà đã gõ là ______.",
+  "content": "Bạn Hà gõ một số nào đó trên máy tính cầm tay và trên màn hình hiện ra một số có ba chữ số. Bạn Đức, ngồi đối diện với bạn Hà và nhận thấy rằng từ góc nhìn của mình (lật ngược máy tính), con số đó là một số có ba chữ số và lớn hơn số mà bạn Hà đã gõ đúng $369$ đơn vị. Hình vẽ dưới mô tả các số hiển thị trên màn hình máy tính của bạn Hà.<br><img src='file/tsa16-cau37.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Số mà bạn Hà đã gõ là ______.",
   "explanation": "",
   "type": "fill_blank",
   "options": [],
@@ -464,7 +480,7 @@
  },
  {
   "id": 38,
-  "content": "Trong không gian, cho hai mặt phẳng $(\\alpha)$ và $(\\beta)$ hợp với nhau một góc $60^\\circ$. Trên mặt phẳng $(\\alpha)$ lấy điểm $A$, gọi $A'$ là hình chiếu của $A$ lên mặt phẳng $(\\beta)$. Trên mặt phẳng $(\\beta)$ lấy điểm $B$, gọi $B'$ là hình chiếu của $B$ lên mặt phẳng $(\\alpha)$. Biết rằng $AA'=\\sqrt3,\\quad BB'=\\sqrt3,\\quad A'B'=\\sqrt2$. Thể tích của tứ diện $AA'B'B$ bằng bao nhiêu?",
+  "content": "Trong không gian, cho hai mặt phẳng $(\\alpha)$ và $(\\beta)$ hợp với nhau một góc $60^\\circ$. Trên mặt phẳng $(\\alpha)$ lấy điểm $A$, gọi $A'$ là hình chiếu của $A$ lên mặt phẳng $(\\beta)$. Trên mặt phẳng $(\\beta)$ lấy điểm $B$, gọi $B'$ là hình chiếu của $B$ lên mặt phẳng $(\\alpha)$. Biết rằng $AA'=\\sqrt3,\\quad BB'=\\sqrt3,\\quad A'B'=\\sqrt2$. Thể tích của tứ diện $AA'B'B$ bằng bao nhiêu?<br><img src='file/tsa16-cau38.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -485,7 +501,7 @@
  },
  {
   "id": 40,
-  "content": "Thầy Đức muốn thiết kế một chiếc bàn bằng cách sử dụng một tấm kính hình chữ nhật và ba trụ đỡ là ba khối nón giống hệt nhau có cùng bán kính bằng $5$. Các hình nón được đặt sao cho mặt đáy của chúng cùng nằm trên một mặt phẳng và tiếp xúc với nhau, đỉnh nón đỡ mặt dưới của tấm kính. Để trang trí cho chiếc bàn được đẹp hơn, thầy Đức muốn thiết kế một quả cầu đèn led bằng nhựa để đặt vào phần không gian ở dưới mặt kính đồng thời tiếp xúc với ba khối nón và tiếp xúc với cả mặt dưới của tấm kính. Biết rằng chiếc bàn có chiều cao bằng $12$ và giả sử rằng độ dày của tấm kính không đáng kể. Xét tính đúng/sai của các mệnh đề sau.",
+  "content": "Thầy Đức muốn thiết kế một chiếc bàn bằng cách sử dụng một tấm kính hình chữ nhật và ba trụ đỡ là ba khối nón giống hệt nhau có cùng bán kính bằng $5$. Các hình nón được đặt sao cho mặt đáy của chúng cùng nằm trên một mặt phẳng và tiếp xúc với nhau, đỉnh nón đỡ mặt dưới của tấm kính. Để trang trí cho chiếc bàn được đẹp hơn, thầy Đức muốn thiết kế một quả cầu đèn led bằng nhựa để đặt vào phần không gian ở dưới mặt kính đồng thời tiếp xúc với ba khối nón và tiếp xúc với cả mặt dưới của tấm kính. Biết rằng chiếc bàn có chiều cao bằng $12$ và giả sử rằng độ dày của tấm kính không đáng kể. Xét tính đúng/sai của các mệnh đề sau.<br><img src='file/tsa16-cau40.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "true_false",
   "options": [],

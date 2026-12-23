@@ -49,7 +49,7 @@
  },
  {
   "id": 5,
-  "content": "Cho hàm số $y=f(x)$ có đồ thị là đường cong trong hình vẽ: đồ thị đạt cực đại tại $x=-2$ và $x=2$ (giá trị cực đại bằng $3$), đạt cực tiểu tại $x=0$ (giá trị cực tiểu bằng $-1$). Hàm số đã cho nghịch biến trong khoảng nào dưới đây?",
+  "content": "Cho hàm số $y=f(x)$ có đồ thị là đường cong trong hình bên.<br><img src='file/tsa11-cau05.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Hàm số đã cho nghịch biến trong khoảng nào dưới đây?",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -101,16 +101,18 @@
  },
  {
   "id": 9,
-  "content": "Số mũ của $5$ trong phân tích thành thừa số nguyên tố của $(2025!)\\times(2026!)$ là ......",
+  "content": "Số mũ của $5$ trong phân tích thành thừa số nguyên tố của $(2025!)\\times(2026!)$ là [1].",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $1010$",
-   "B. $1011$",
-   "C. $1012$",
-   "D. $1009$"
+  "type": "drag_drop",
+  "choices": [
+   "$1010$",
+   "$1011$",
+   "$1012$",
+   "$1009$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$1010$"
+  ]
  },
  {
   "id": 10,
@@ -140,7 +142,7 @@
  },
  {
   "id": 12,
-  "content": "Bảng biến thiên bên dưới là bảng biến thiên của hàm số nào sau đây?<table><tr><th>$x$</th><td>$-\\infty$</td><td>$-1$</td><td>$+\\infty$</td></tr><tr><th>$y'$</th><td colspan='2'>$+$</td><td>$+$</td></tr><tr><th>$y$</th><td>$-1$ tăng tới $+\\infty$</td><td>$-\\infty$ tăng tới $-1$</td><td></td></tr></table>",
+  "content": "Bảng biến thiên bên dưới là bảng biến thiên của hàm số nào sau đây?<br><img src='file/tsa11-cau12.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -179,16 +181,21 @@
  },
  {
   "id": 15,
-  "content": "Số lượng của loại vi khuẩn $A$ trong một phòng thí nghiệm được tính theo công thức $S(t)=S(0)\\cdot 2^t$, trong đó $S(0)$ là số lượng vi khuẩn $A$ ban đầu, $S(t)$ là số lượng vi khuẩn $A$ có sau $t$ phút. Biết sau $3$ phút thì số lượng vi khuẩn $A$ là $625$ nghìn con. Số lượng vi khuẩn ban đầu và thời gian để số lượng vi khuẩn là $10$ triệu con lần lượt là",
+  "content": "Số lượng của loại vi khuẩn $A$ trong một phòng thí nghiệm được tính theo công thức $S(t)=S(0)\\cdot 2^t$, trong đó $S(0)$ là số lượng vi khuẩn $A$ ban đầu, $S(t)$ là số lượng vi khuẩn $A$ có sau $t$ phút. Biết sau $3$ phút thì số lượng vi khuẩn $A$ là $625$ nghìn con.<br>1) Số lượng vi khuẩn ban đầu bằng [1];<br>2) Sau [2] phút thì số lượng vi khuẩn là $10$ triệu con.",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $78125$ con và $7$ phút",
-   "B. $78215$ con và $6$ phút",
-   "C. $87215$ con và $5$ phút",
-   "D. $78125$ con và $6$ phút"
+  "type": "drag_drop",
+  "choices": [
+   "$87215$",
+   "$78215$",
+   "$78125$",
+   "$5$",
+   "$6$",
+   "$7$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$78125$",
+   "$7$"
+  ]
  },
  {
   "id": 16,
@@ -233,20 +240,22 @@
  },
  {
   "id": 19,
-  "content": "Cho hàm số $y=x^4-1$ có đồ thị là $(C)$. Tiếp tuyến của đồ thị $(C)$ tại điểm với hoành độ bằng $0$ có hệ số góc là ......",
+  "content": "Cho hàm số $y=x^4-1$ có đồ thị là $(C)$. Tiếp tuyến của đồ thị $(C)$ tại điểm với hoành độ bằng $0$ có hệ số góc là [1].",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $0$",
-   "B. $-1$",
-   "C. $4$",
-   "D. $1$"
+  "type": "drag_drop",
+  "choices": [
+   "$0$",
+   "$-1$",
+   "$4$",
+   "$1$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$0$"
+  ]
  },
  {
   "id": 20,
-  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau:<table><tr><th>$x$</th><td>$-\\infty$</td><td>$-1$</td><td>$3$</td><td>$+\\infty$</td></tr><tr><th>$f'(x)$</th><td>$+$</td><td>$0$</td><td>$-$</td><td>$0$</td><td>$+$</td></tr><tr><th>$f(x)$</th><td>$-\\infty$ tăng tới $4$</td><td></td><td>giảm tới $-2$</td><td></td><td>tăng tới $+\\infty$</td></tr></table>Số nghiệm của phương trình $f(x)-2=0$ là",
+  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như hình vẽ bên dưới.<br><img src='file/tsa11-cau20.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Số nghiệm của phương trình $f(x)-2=0$ là",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -272,7 +281,7 @@
  },
  {
   "id": 22,
-  "content": "Cho hàm số $f(x)=3^{2x}-2\\cdot3^x$ có đồ thị như hình vẽ (đồ thị đạt giá trị nhỏ nhất $-1$ tại $x=0$, cắt trục hoành tại $x=\\log_3 2$). Xét tính đúng/sai của các mệnh đề sau:",
+  "content": "Cho hàm số $f(x)=3^{2x}-2\\cdot3^x$ có đồ thị như hình vẽ bên.<br><img src='file/tsa11-cau22.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau:",
   "explanation": "",
   "type": "true_false",
   "options": [],
@@ -313,7 +322,7 @@
  },
  {
   "id": 25,
-  "content": "Miền tam giác $ABC$ kể cả ba cạnh, với $A\\left(\\dfrac52;0\\right)$, $B(0;2)$, $C\\left(0;-\\dfrac52\\right)$ (hình vẽ: phần không tô màu là tam giác $ABC$, các miền còn lại bị tô), là miền nghiệm của hệ bất phương trình nào trong bốn hệ bất phương trình dưới đây?",
+  "content": "Miền tam giác $ABC$ kể cả ba cạnh sau đây là miền nghiệm của hệ bất phương trình nào trong bốn hệ bất phương trình dưới đây?<br><img src='file/tsa11-cau25.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -326,16 +335,18 @@
  },
  {
   "id": 26,
-  "content": "Số nghiệm của phương trình $\\ln\\left(x-\\dfrac23\\right)\\ln\\left(x+\\dfrac23\\right)\\ln\\left(x+\\dfrac13\\right)\\ln\\left(x+\\dfrac16\\right)=0$ là ......",
+  "content": "Số nghiệm của phương trình $\\ln\\left(x-\\dfrac23\\right)\\ln\\left(x+\\dfrac23\\right)\\ln\\left(x+\\dfrac13\\right)\\ln\\left(x+\\dfrac16\\right)=0$ là [1].",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $4$",
-   "B. $2$",
-   "C. $1$",
-   "D. $3$"
+  "type": "drag_drop",
+  "choices": [
+   "$4$",
+   "$2$",
+   "$1$",
+   "$3$"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "$2$"
+  ]
  },
  {
   "id": 27,
@@ -347,7 +358,7 @@
  },
  {
   "id": 28,
-  "content": "Cho hình chóp $S.ABC$ có đáy là tam giác $ABC$ vuông tại $B$ có $AB=1$, $\\widehat{ACB}=30^\\circ$. Biết $SB$ vuông góc với mặt đáy và $SB=2$. Xét tính đúng/sai của các mệnh đề sau:",
+  "content": "Cho hình chóp $S.ABC$ có đáy là tam giác $ABC$ vuông tại $B$ có $AB=1$, $\\widehat{ACB}=30^\\circ$. Biết $SB$ vuông góc với mặt đáy và $SB=2$.<br><img src='file/tsa11-cau28.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau:",
   "explanation": "",
   "type": "true_false",
   "options": [],
@@ -362,7 +373,7 @@
  },
  {
   "id": 29,
-  "content": "Cho một bảng Led điện tử trong suốt có thể nhìn được từ phía sau và hiển thị được $4$ số nguyên (chữ số hiển thị theo kiểu bảy đoạn; ví dụ nhìn từ trước thấy $0202$ thì nhìn từ phía sau thấy $5050$). Khi đó nếu nhìn từ phía sau thì số có $4$ chữ số nhỏ nhất ta có thể thấy sao cho khi nhìn từ trước và sau đều giống nhau là ......",
+  "content": "Cho một bảng Led điện tử trong suốt có thể nhìn được từ phía sau và hiển thị được $4$ số nguyên.<br><img src='file/tsa11-cau29.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Khi đó nếu nhìn từ phía sau thì số có $4$ chữ số nhỏ nhất ta có thể thấy sao cho khi nhìn từ trước và sau đều giống nhau là ......",
   "explanation": "",
   "type": "fill_blank",
   "options": [],
@@ -386,29 +397,33 @@
  },
  {
   "id": 32,
-  "content": "Hình vẽ là hình triển khai của một hình lập phương có độ dài mỗi cạnh là $6$: hình triển khai gồm một hàng ngang $4$ ô vuông, một ô vuông gắn phía trên ô thứ hai của hàng ngang và một ô vuông gắn phía dưới ô thứ hai đó. Các đoạn thẳng đỏ nối: đỉnh trên bên phải của ô phía trên với đỉnh trên bên trái của ô thứ hai; đỉnh đó với trung điểm cạnh dưới của ô thứ hai; trung điểm đó với trung điểm cạnh phải của ô phía dưới; và trên ô thứ ba của hàng ngang, trung điểm cạnh dưới của ô với đỉnh trên bên phải của ô. Khi gấp hình triển khai này lại thành hình lập phương và cắt toàn bộ khối đó bằng một mặt phẳng, ta thu được mặt cắt như hình vẽ (thiết diện đi qua các đỉnh hoặc trung điểm của các cạnh hình lập phương). Trong hai khối đa diện thu được sau khi cắt, thể tích của khối nhỏ hơn là ......",
+  "content": "Hình vẽ bên phải là hình triển khai của một hình lập phương có độ dài mỗi cạnh là $6$. Khi gấp hình triển khai này lại thành hình lập phương và cắt toàn bộ khối đó bằng một mặt phẳng, ta thu được mặt cắt như hình vẽ (thiết diện đi qua các đỉnh hoặc trung điểm của các cạnh hình lập phương). Trong hai khối đa diện thu được sau khi cắt, thể tích của khối nhỏ hơn là [1].<br><img src='file/tsa11-cau32.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $69$",
-   "B. $63$",
-   "C. $36$",
-   "D. $96$"
+  "type": "drag_drop",
+  "choices": [
+   "$69$",
+   "$63$",
+   "$36$",
+   "$96$"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "$63$"
+  ]
  },
  {
   "id": 33,
-  "content": "Cho $S=\\{1,2,\\ldots,9\\}$, chọn $8$ số từ $S$ để điền vào các ô bên phải: hàng trên có $6$ ô $A,B,C,D,E,F$ theo thứ tự từ trái sang phải, hàng dưới có $2$ ô $G,H$ nằm dưới $A,B$. Biết rằng nếu $2$ ô cạnh nhau theo hàng ngang thì ô bên phải mang số lớn hơn, còn nếu $2$ ô cạnh nhau theo hàng dọc thì ô ở dưới sẽ mang số lớn hơn. Số cách điền là ......",
+  "content": "Cho $S=\\{1,2,\\ldots,9\\}$, chọn $8$ số từ $S$ để điền vào các ô bên phải. Biết rằng nếu $2$ ô cạnh nhau theo hàng ngang thì ô bên phải mang số lớn hơn, còn nếu $2$ ô cạnh nhau theo hàng dọc thì ô ở dưới sẽ mang số lớn hơn. Số cách điền là [1].<br><img src='file/tsa11-cau33.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $180$",
-   "B. $182$",
-   "C. $196$",
-   "D. $169$"
+  "type": "drag_drop",
+  "choices": [
+   "$180$",
+   "$182$",
+   "$196$",
+   "$169$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$180$"
+  ]
  },
  {
   "id": 34,
@@ -433,16 +448,19 @@
  },
  {
   "id": 36,
-  "content": "Sáu mặt cầu có bán kính bằng $1$ được đặt bên trong một hình trụ thành hai tầng, như hình vẽ. Mỗi tầng gồm ba mặt cầu tiếp xúc đôi một với nhau, và mỗi mặt cầu ở tầng trên tiếp xúc với hai mặt cầu ở tầng dưới. Thành hình trụ tiếp xúc với cả sáu mặt cầu và mỗi đáy của hình trụ tiếp xúc với ba mặt cầu của một tầng. Khi đó chiều cao của hình trụ và bán kính của hình trụ lần lượt là",
+  "content": "Sáu mặt cầu có bán kính bằng $1$ được đặt bên trong một hình trụ thành hai tầng, như hình vẽ bên phải. Mỗi tầng gồm ba mặt cầu tiếp xúc đôi một với nhau, và mỗi mặt cầu ở tầng trên tiếp xúc với hai mặt cầu ở tầng dưới. Thành hình trụ tiếp xúc với cả sáu mặt cầu và mỗi đáy của hình trụ tiếp xúc với ba mặt cầu của một tầng. Khi đó<br><img src='file/tsa11-cau36.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>1) Chiều cao của hình trụ là [1];<br>2) Bán kính của hình trụ là [2].",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $2+\\sqrt{\\dfrac83}$ và $1+\\dfrac{2}{\\sqrt3}$",
-   "B. $1+\\dfrac{2}{\\sqrt3}$ và $2+\\sqrt{\\dfrac83}$",
-   "C. $2+\\dfrac1{\\sqrt3}$ và $1+2\\sqrt{\\dfrac83}$",
-   "D. $1+2\\sqrt{\\dfrac83}$ và $2+\\dfrac1{\\sqrt3}$"
+  "type": "drag_drop",
+  "choices": [
+   "$1+\\dfrac{2}{\\sqrt3}$",
+   "$2+\\dfrac1{\\sqrt3}$",
+   "$2+\\sqrt{\\dfrac83}$",
+   "$1+2\\sqrt{\\dfrac83}$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$2+\\sqrt{\\dfrac83}$",
+   "$1+\\dfrac{2}{\\sqrt3}$"
+  ]
  },
  {
   "id": 37,
@@ -454,18 +472,20 @@
  },
  {
   "id": 38,
-  "content": "Cho đa thức $f(x)$ bậc $n$ thỏa mãn $f(0)=1$; $\\int_0^1f(x)\\,dx=2$ và $\\int_0^1xf(x)\\,dx=\\int_0^1x^2f(x)\\,dx=\\cdots=\\int_0^1x^nf(x)\\,dx=0$. Khi đó, giá trị của $\\int_0^1[f(x)]^2\\,dx$ bằng ......",
+  "content": "Cho đa thức $f(x)$ bậc $n$ thỏa mãn $f(0)=1$; $\\int_0^1f(x)\\,dx=2$ và $\\int_0^1xf(x)\\,dx=\\int_0^1x^2f(x)\\,dx=\\cdots=\\int_0^1x^nf(x)\\,dx=0$. Khi đó, giá trị của $\\int_0^1[f(x)]^2\\,dx$ bằng [1].",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $1$",
-   "B. $2$",
-   "C. $n$",
-   "D. $\\dfrac1{n+1}$",
-   "E. $\\dfrac1n$",
-   "F. $n+1$"
+  "type": "drag_drop",
+  "choices": [
+   "$1$",
+   "$2$",
+   "$n$",
+   "$\\dfrac1{n+1}$",
+   "$\\dfrac1n$",
+   "$n+1$"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "$2$"
+  ]
  },
  {
   "id": 39,
@@ -482,15 +502,17 @@
  },
  {
   "id": 40,
-  "content": "Thầy Đức chọn ngẫu nhiên ba ô vuông khác nhau $A,B,C$ từ một lưới vuông $3\\times3$. Xác suất để ô $C$ nằm bên trong hình chữ nhật có hai đỉnh đối diện là các ô $A$ và $B$ bằng ...... (Hình vẽ mô tả một số “hình chữ nhật có hai đỉnh đối diện là $A$ và $B$”: phần tô đậm gồm mọi ô nằm trong hình chữ nhật nhỏ nhất chứa cả hai ô $A$ và $B$.)",
+  "content": "Thầy Đức chọn ngẫu nhiên ba ô vuông khác nhau $A,B,C$ từ một lưới vuông $3\\times3$. Xác suất để ô $C$ nằm bên trong hình chữ nhật có hai đỉnh đối diện là các ô $A$ và $B$ bằng [1]. Hình vẽ bên dưới mô tả một số “hình chữ nhật có hai đỉnh đối diện là $A$ và $B$” (phần tô đậm).<br><img src='file/tsa11-cau40.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $\\dfrac{17}{63}$",
-   "B. $\\dfrac{46}{63}$",
-   "C. $\\dfrac15$",
-   "D. $\\dfrac{15}{63}$"
+  "type": "drag_drop",
+  "choices": [
+   "$\\dfrac{17}{63}$",
+   "$\\dfrac{46}{63}$",
+   "$\\dfrac15$",
+   "$\\dfrac{15}{63}$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$\\dfrac{17}{63}$"
+  ]
  }
 ];

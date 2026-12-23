@@ -97,20 +97,22 @@
  },
  {
   "id": 8,
-  "content": "Có 4 đường thẳng song song cắt 5 đường thẳng song song khác tạo thành những hình bình hành. Số hình bình hành được tạo thành là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 20",
-   "B. 9",
-   "C. 240",
-   "D. 60"
+  "type": "drag_drop",
+  "content": "Có 4 đường thẳng song song cắt 5 đường thẳng song song khác tạo thành những hình bình hành.<br><img src='file/tsa15-cau08.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Số hình bình hành được tạo thành là [1].",
+  "choices": [
+   "20",
+   "9",
+   "240",
+   "60"
   ],
-  "correctAnswer": "D"
+  "correctAnswer": [
+   "60"
+  ],
+  "explanation": ""
  },
  {
   "id": 9,
-  "content": "Cho hình lập phương $ABCD.A'B'C'D'$ (đáy $ABCD$, đáy trên $A'B'C'D'$ tương ứng). Véc-tơ nào dưới đây bằng với véc-tơ $\\overrightarrow{AC}$?",
+  "content": "Cho hình lập phương $ABCD.A'B'C'D'$. Véc-tơ nào dưới đây bằng với véc-tơ $\\overrightarrow{AC}$?<br><img src='file/tsa15-cau09.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -170,7 +172,7 @@
  },
  {
   "id": 14,
-  "content": "Cho hình chóp $S.ABCD$ có $SA\\perp(ABCD)$ và đồng thời đáy là hình chữ nhật. Khi đó tính chất nào sau đây là đúng?",
+  "content": "Cho hình chóp $S.ABCD$ có $SA\\perp(ABCD)$ và đồng thời đáy là hình chữ nhật. Khi đó tính chất nào sau đây là đúng?<br><img src='file/tsa15-cau14.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -183,20 +185,23 @@
  },
  {
   "id": 15,
-  "content": "Cho hàm số $y=f(x)$ và $y=g(x)$ có đồ thị như hình vẽ được mô tả như sau: $f$ là đường cong dạng chữ U (đi xuống rồi đi lên), $g$ là đường cong lượn sóng cắt trục hoành tại $a$, một điểm âm nhỏ, $b$ và $c$ (với $a<b<c$); trên $[a;b]$ đồ thị $g$ nằm trên trục hoành ở phần đầu và nằm dưới trục hoành ở phần sau, trên $[b;c]$ đồ thị $g$ nằm trên trục hoành. Phần màu hồng là phần giới hạn bởi đồ thị $g$ và trục hoành từ $a$ đến $b$; phần màu xám là phần giới hạn bởi đồ thị $g$ và trục hoành từ $b$ đến $c$. Cặp biểu thức nào lần lượt cho diện tích phần màu hồng và diện tích phần màu xám?",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $\\int_a^b |g(x)|\\,dx$ và $\\int_b^c g(x)\\,dx$",
-   "B. $\\int_a^b f(x)\\,dx$ và $\\int_b^c g(x)\\,dx$",
-   "C. $\\int_a^b |g(x)|\\,dx$ và $\\int_c^b g(x)\\,dx$",
-   "D. $\\int_a^b g(x)\\,dx$ và $\\int_b^c g(x)\\,dx$"
+  "type": "drag_drop",
+  "content": "Cho hàm số $y=f(x)$ và $y=g(x)$ có đồ thị như hình vẽ.<br><img src='file/tsa15-cau15.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>1) Diện tích phần màu hồng là [1].<br>2) Diện tích phần màu xám là [2].",
+  "choices": [
+   "$\\int_a^b |g(x)|\\,dx$",
+   "$\\int_b^c g(x)\\,dx$",
+   "$\\int_c^b g(x)\\,dx$",
+   "$\\int_a^b f(x)\\,dx$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$\\int_a^b |g(x)|\\,dx$",
+   "$\\int_b^c g(x)\\,dx$"
+  ],
+  "explanation": ""
  },
  {
   "id": 16,
-  "content": "Hình vẽ là một phần của đồ thị hàm số nào? Đồ thị được mô tả như sau: với $x\\le 0$ đồ thị là đường thẳng ngang $y=-1$; với $x>0$ đồ thị đi lên, cắt trục hoành tại $x=1$ và tiến dần tới đường thẳng $y=1$ khi $x\\to+\\infty$.",
+  "content": "Hình vẽ bên là một phần của đồ thị hàm số nào?<br><img src='file/tsa15-cau16.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -217,7 +222,7 @@
  },
  {
   "id": 18,
-  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau: khi $x$ tăng từ $-\\infty$ đến $-1$, $y'$ dương và $y$ tăng từ $3$ đến $+\\infty$; tại $x=-1$ hàm số nhận giá trị $4$ rồi giảm (với $y'$ âm) tới $-5$ tại $x=2$; khi $x$ tăng từ $2$ đến $+\\infty$, $y'$ dương và $y$ tăng từ $-5$ đến $+\\infty$. Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số bằng",
+  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau<br><img src='file/tsa15-cau18.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số bằng",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -230,7 +235,7 @@
  },
  {
   "id": 19,
-  "content": "Một đội 20 thợ thủ công được chia đều vào 5 tổ. Trong mỗi ngày, mỗi người thợ làm được 4 hoặc 5 sản phẩm. Sản phẩm mỗi tổ trong một ngày được thể hiện bằng biểu đồ cột: Tổ 1 làm 17 sản phẩm, Tổ 2 làm 19 sản phẩm, Tổ 3 làm 19 sản phẩm, Tổ 4 làm 21 sản phẩm, Tổ 5 làm 20 sản phẩm. Biết rằng có một tổ đã thống kê chưa đúng. Hỏi tổ đó là tổ nào?",
+  "content": "Một đội 20 thợ thủ công được chia đều vào 5 tổ. Trong mỗi ngày, mỗi người thợ làm được 4 hoặc 5 sản phẩm. Sản phẩm mỗi tổ trong một ngày được thể hiện bằng biểu đồ như hình vẽ bên. Biết rằng có một tổ đã thống kê chưa đúng. Hỏi tổ đó là tổ nào?<br><img src='file/tsa15-cau19.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -303,7 +308,7 @@
  },
  {
   "id": 25,
-  "content": "Cho hàm số bậc ba $y=f(x)$ có đồ thị như hình vẽ được mô tả như sau: đồ thị đi lên từ $-\\infty$, đạt cực đại tại một điểm có hoành độ dương nhỏ với giá trị cực đại âm nhưng lớn hơn $-1$ (khoảng $-0{,}6$), cắt trục tung tại điểm có tung độ $-1$, đạt cực tiểu tại $x=2$ với giá trị khoảng $-1{,}7$, rồi đi lên cắt trục hoành tại một điểm có hoành độ khoảng $2{,}8$ và tiến tới $+\\infty$. Xét tính đúng/sai của các mệnh đề sau:",
+  "content": "Cho hàm số bậc ba $y=f(x)$ có đồ thị như hình vẽ bên.<br><img src='file/tsa15-cau25.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau:",
   "explanation": "",
   "type": "true_false",
   "options": [],
@@ -322,16 +327,18 @@
  },
  {
   "id": 26,
-  "content": "Cho hình chóp $SABCD$ có đáy $ABCD$ là hình vuông cạnh bằng 1. Tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với đáy $(ABCD)$. Khoảng cách $d$ từ $A$ đến $(SCD)$ là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $d=\\sqrt2$",
-   "B. $d=1$",
-   "C. $d=\\dfrac{\\sqrt{21}}{7}$",
-   "D. $d=\\dfrac{2\\sqrt3}{3}$"
+  "type": "drag_drop",
+  "content": "Cho hình chóp $SABCD$ có đáy $ABCD$ là hình vuông cạnh bằng 1. Tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với đáy $(ABCD)$. Khoảng cách $d$ từ $A$ đến $(SCD)$ là [1].",
+  "choices": [
+   "$d=\\sqrt2$",
+   "$d=1$",
+   "$d=\\dfrac{\\sqrt{21}}{7}$",
+   "$d=\\dfrac{2\\sqrt3}{3}$"
   ],
-  "correctAnswer": "C"
+  "correctAnswer": [
+   "$d=\\dfrac{\\sqrt{21}}{7}$"
+  ],
+  "explanation": ""
  },
  {
   "id": 27,
@@ -356,16 +363,18 @@
  },
  {
   "id": 29,
-  "content": "Số giá trị nguyên của $m\\in[0;2024]$ để hàm số $y=\\sin\\left(\\dfrac{2x}{x^2+2x+m^2+3}\\right)$ có tập xác định là $\\mathcal{D}=\\mathbb{R}$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 2024",
-   "B. 1",
-   "C. 2025",
-   "D. 0"
+  "type": "drag_drop",
+  "content": "Số giá trị nguyên của $m\\in[0;2024]$ để hàm số $y=\\sin\\left(\\dfrac{2x}{x^2+2x+m^2+3}\\right)$ có tập xác định là $\\mathcal{D}=\\mathbb{R}$ bằng [1].",
+  "choices": [
+   "2024",
+   "1",
+   "2025",
+   "0"
   ],
-  "correctAnswer": "C"
+  "correctAnswer": [
+   "2025"
+  ],
+  "explanation": ""
  },
  {
   "id": 30,
@@ -385,16 +394,18 @@
  },
  {
   "id": 32,
-  "content": "Trên mặt phẳng tọa độ cho hai đường tròn có phương trình là $(C_1):(x-8)^2+(y-2)^2=4$, $(C_2):(x-3)^2+(y+4)^2=4$, và đường thẳng $y=x$. Điểm $A$ nằm trên đường tròn $(C_1)$, điểm $B$ nằm trên đường tròn $(C_2)$. Điểm $P$ nằm trên trục $Ox$, và điểm $Q$ nằm trên đường thẳng $y=x$. Giá trị nhỏ nhất của $AP+PQ+QB$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 8",
-   "B. 9",
-   "C. 10",
-   "D. 11"
+  "type": "drag_drop",
+  "content": "Trên mặt phẳng tọa độ cho hai đường tròn có phương trình là $(C_1):(x-8)^2+(y-2)^2=4$, $(C_2):(x-3)^2+(y+4)^2=4$, và đường thẳng $y=x$. Điểm $A$ nằm trên đường tròn $(C_1)$, điểm $B$ nằm trên đường tròn $(C_2)$. Điểm $P$ nằm trên trục $Ox$, và điểm $Q$ nằm trên đường thẳng $y=x$.<br><img src='file/tsa15-cau32.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Giá trị nhỏ nhất của $AP+PQ+QB$ bằng [1].",
+  "choices": [
+   "8",
+   "9",
+   "10",
+   "11"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "9"
+  ],
+  "explanation": ""
  },
  {
   "id": 33,
@@ -419,16 +430,19 @@
  },
  {
   "id": 35,
-  "content": "Người ta điền các số lẻ vào các ô vuông như hình, được mô tả như sau. Hình thứ 1 gồm một ô ghi số 1. Hình thứ 2 có dạng chữ U gồm hàng dưới ghi lần lượt $5$ (ô được tô màu, ở góc dưới bên trái), $3$, $5$ và phía trên hai ô ở hai đầu hàng dưới là hai ô ghi $3$ và $3$. Hình thứ 3 có dạng chữ U gồm hàng dưới ghi lần lượt $9$ (ô được tô màu, ở góc dưới bên trái), $7$, $5$, $7$, $9$; phía trên ô đầu và ô cuối của hàng dưới lần lượt là các cột ghi từ dưới lên $7,5$ và $7,5$. Các hình tiếp theo được tạo theo cùng quy luật. Cặp số nào lần lượt là số được tô màu ở hình thứ 20 và số hình vuông ghi số 109 tính từ hình thứ 1 đến hình thứ 50?",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $77$ và $90$",
-   "B. $77$ và $91$",
-   "C. $76$ và $90$",
-   "D. $90$ và $77$"
+  "type": "drag_drop",
+  "content": "Người ta điền các số lẻ vào các ô vuông như hình.<br><img src='file/tsa15-cau35.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>1) Số được tô màu ở hình thứ 20 là [1].<br>2) Từ hình thứ 1 đến hình thứ 50 số hình vuông ghi số 109 là [2].",
+  "choices": [
+   "$90$",
+   "$91$",
+   "$77$",
+   "$76$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$77$",
+   "$90$"
+  ],
+  "explanation": ""
  },
  {
   "id": 36,
@@ -440,7 +454,7 @@
  },
  {
   "id": 37,
-  "content": "Cho hàm bậc ba $f(x)$ có giá trị cực đại bằng 1 và đồ thị cắt trục hoành tại ba điểm có hoành độ $0$, $2$ và $6$ (đồ thị đi lên, đạt cực đại bằng 1 giữa $0$ và $2$, đi xuống cắt trục hoành tại $2$, đạt cực tiểu rồi đi lên cắt trục hoành tại $6$). Đặt $g(x)=\\int_x^{x+2}f(t)\\,dt$. Hàm số $g(x)$ có điểm cực đại $x=\\alpha$ và điểm cực tiểu $x=\\beta$. Xét tính đúng/sai của các mệnh đề sau:",
+  "content": "Cho hàm bậc ba $f(x)$ có giá trị cực đại bằng 1 như hình vẽ. Đặt $g(x)=\\int_x^{x+2}f(t)\\,dt$. Hàm số $g(x)$ có điểm cực đại $x=\\alpha$ và điểm cực tiểu $x=\\beta$.<br><img src='file/tsa15-cau37.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau:",
   "explanation": "",
   "type": "true_false",
   "options": [],
@@ -457,7 +471,7 @@
  },
  {
   "id": 38,
-  "content": "Trong trò chơi Minesweeper, con số ghi trên một ô cho biết số quả mìn nằm trong các ô có chung ít nhất một đỉnh với ô đó. Một ô có số thì không thể chứa mìn, còn các ô trống thì chưa xác định. Cấu hình gồm một lưới $3$ hàng $\\times$ $6$ cột, trong đó hàng giữa ghi lần lượt: ô trống, số $2$, ô trống, số $1$, ô trống, số $2$; các ô còn lại đều trống. Số cách đặt mìn cho cấu hình này bằng?",
+  "content": "Trong trò chơi Minesweeper, con số ghi trên một ô cho biết số quả mìn nằm trong các ô có chung ít nhất một đỉnh với ô đó. Một ô có số thì không thể chứa mìn, còn các ô trống thì chưa xác định. Số cách đặt mìn cho cấu hình bên bằng?<br><img src='file/tsa15-cau38.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -470,16 +484,18 @@
  },
  {
   "id": 39,
-  "content": "Cho tứ diện đều $ABCD$ có thể tích $320$. Lấy điểm $P$ trên cạnh $AB$, điểm $Q$ trên cạnh $BC$, điểm $R$ trên cạnh $CD$, và điểm $S$ trên cạnh $DA$ sao cho $AP:PB=BQ:QC=CR:RD=DS:SA=1:3$. Khi đó thể tích của tứ diện $PQRS$ là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 136",
-   "B. 100",
-   "C. 144",
-   "D. 121"
+  "type": "drag_drop",
+  "content": "Cho tứ diện đều $ABCD$ có thể tích $320$. Lấy điểm $P$ trên cạnh $AB$, điểm $Q$ trên cạnh $BC$, điểm $R$ trên cạnh $CD$, và điểm $S$ trên cạnh $DA$ sao cho $AP:PB=BQ:QC=CR:RD=DS:SA=1:3$.<br><img src='file/tsa15-cau39.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Khi đó thể tích của tứ diện $PQRS$ là [1].",
+  "choices": [
+   "136",
+   "100",
+   "144",
+   "121"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "100"
+  ],
+  "explanation": ""
  },
  {
   "id": 40,

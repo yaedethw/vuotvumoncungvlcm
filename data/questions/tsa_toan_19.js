@@ -28,7 +28,7 @@
  },
  {
   "id": 3,
-  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên:\n<table><tr><th>$x$</th><th>$-\\infty$</th><th></th><th>$-1$</th><th></th><th>$0$</th><th></th><th>$1$</th><th></th><th>$+\\infty$</th></tr>\n<tr><th>$y'$</th><th></th><th>$-$</th><th>$0$</th><th>$+$</th><th>$0$</th><th>$-$</th><th>$0$</th><th>$+$</th><th></th></tr>\n<tr><th>$y$</th><th>$+\\infty$</th><th>$\\searrow$</th><th>$1$</th><th>$\\nearrow$</th><th>$2$</th><th>$\\searrow$</th><th>$1$</th><th>$\\nearrow$</th><th>$+\\infty$</th></tr></table>\nSố nghiệm của phương trình $2f(x)-5=0$ là",
+  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như hình vẽ:<br><img src='file/tsa19-cau03.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Số nghiệm của phương trình $2f(x)-5=0$ là",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -106,7 +106,7 @@
  },
  {
   "id": 9,
-  "content": "Cho hàm số $y=f(x)$ xác định trên đoạn $[-\\sqrt3;\\sqrt5]$ và có bảng biến thiên như sau:\n<table><tr><th>$x$</th><th>$-\\sqrt3$</th><th></th><th>$-1$</th><th></th><th>$1$</th><th></th><th>$\\sqrt5$</th></tr>\n<tr><th>$y'$</th><th></th><th>$+$</th><th>$0$</th><th>$-$</th><th>$0$</th><th>$+$</th><th></th></tr>\n<tr><th>$y$</th><th>$0$</th><th>$\\nearrow$</th><th>$2$</th><th>$\\searrow$</th><th>$-2$</th><th>$\\nearrow$</th><th>$2\\sqrt5$</th></tr></table>\nXét tính đúng/sai của các mệnh đề sau.",
+  "content": "Cho hàm số $y=f(x)$ xác định trên đoạn $[-\\sqrt3;\\sqrt5]$ và có bảng biến thiên như hình vẽ<br><img src='file/tsa19-cau09.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau.",
   "explanation": "",
   "type": "true_false",
   "options": [],
@@ -155,16 +155,18 @@
  },
  {
   "id": 13,
-  "content": "Trên đường tròn lượng giác, ta lấy điểm $M$ sao cho góc lượng giác $(OA;OM)$ có số đo $\\alpha+k2\\pi$, trong đó $A(1;0)$ và $M\\left(\\dfrac{\\sqrt5}{4};-\\dfrac{\\sqrt{11}}{4}\\right)$. Khi đó, giá trị của $\\tan\\alpha$ là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $-\\dfrac{\\sqrt{11}}{4}$.",
-   "B. $-\\dfrac{\\sqrt{11}}{\\sqrt5}$.",
-   "C. $-\\dfrac{\\sqrt5}{\\sqrt{11}}$.",
-   "D. $\\dfrac{\\sqrt5}{4}$."
+  "type": "drag_drop",
+  "content": "Trên đường tròn lượng giác, ta lấy điểm $M$ sao cho góc lượng giác $(OA;OM)$ có số đo $\\alpha+k2\\pi$ như hình bên. Khi đó, giá trị của $\\tan\\alpha$ là [1].<br><img src='file/tsa19-cau13.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "choices": [
+   "$-\\dfrac{\\sqrt{11}}{4}$",
+   "$-\\dfrac{\\sqrt{11}}{\\sqrt5}$",
+   "$-\\dfrac{\\sqrt5}{\\sqrt{11}}$",
+   "$\\dfrac{\\sqrt5}{4}$"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "$-\\dfrac{\\sqrt{11}}{\\sqrt5}$"
+  ],
+  "explanation": ""
  },
  {
   "id": 14,
@@ -230,7 +232,7 @@
  },
  {
   "id": 19,
-  "content": "Trong mặt phẳng với hệ tọa độ $Oxy$, phần nửa mặt phẳng không tô đậm (kể cả bờ) trong hình vẽ là biểu diễn hình học tập nghiệm của hệ bất phương trình nào? Biết miền không tô đậm chứa gốc tọa độ $O$ và được giới hạn bởi ba đường thẳng: đường thẳng qua $(0;1)$ và $(1;0)$; đường thẳng qua $(-1;0)$ và $(2;-1)$; đường thẳng qua $(2;0)$ và $\\left(0;-\\dfrac23\\right)$.",
+  "content": "Trong mặt phẳng với hệ tọa độ $Oxy$, phần nửa mặt phẳng không tô đậm (kể cả bờ) trong hình vẽ dưới đây là biểu diễn hình học tập nghiệm của hệ bất phương trình nào?<br><img src='file/tsa19-cau19.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -322,16 +324,18 @@
  },
  {
   "id": 26,
-  "content": "Thầy Đức điền các số nguyên vào mỗi hình tròn trong sơ đồ sao cho tổng các số ghi trên ba hình tròn đôi một tiếp xúc với nhau thì luôn bằng nhau. Sơ đồ gồm ba hàng xếp so le: hàng trên có $4$ hình tròn (hình tròn thứ hai từ trái sang ghi số $4$), hàng giữa có $5$ hình tròn (hình tròn cuối cùng bên phải ghi số $2$), hàng dưới có $4$ hình tròn (hình tròn đầu tiên bên trái ghi số $1$); các hình tròn ở hàng trên và hàng dưới nằm so le với hàng giữa sao cho mỗi hình tròn tiếp xúc với các hình tròn kề nó. Khi đó tổng tất cả các số ở hàng giữa bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 3.",
-   "B. 8.",
-   "C. 13.",
-   "D. 18."
+  "type": "drag_drop",
+  "content": "Thầy Đức điền các số nguyên vào mỗi hình tròn trong sơ đồ ở hình bên sao cho tổng các số ghi trên ba hình tròn tiếp xúc với nhau thì luôn bằng nhau. Ở hình bên đã được ghi một vài số trước, khi đó tổng tất cả các số ở hàng giữa bằng [1].<br><img src='file/tsa19-cau26.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "choices": [
+   "3",
+   "8",
+   "13",
+   "18"
   ],
-  "correctAnswer": "C"
+  "correctAnswer": [
+   "13"
+  ],
+  "explanation": ""
  },
  {
   "id": 27,
@@ -379,7 +383,7 @@
  },
  {
   "id": 31,
-  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau:\n<table><tr><th>$x$</th><th>$-\\infty$</th><th></th><th>$1$</th><th></th><th>$+\\infty$</th></tr>\n<tr><th>$y'$</th><th></th><th>$+$</th><th></th><th>$+$</th><th></th></tr>\n<tr><th>$y$</th><th>$-1$</th><th>$\\nearrow$</th><th>$+\\infty$ (trái) / $-\\infty$ (phải)</th><th>$\\nearrow$</th><th>$-1$</th></tr></table>\nSố nghiệm của phương trình $f(x)-x^2+2x-1=0$ bằng bao nhiêu?",
+  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như hình bên. Số nghiệm của phương trình $f(x)-x^2+2x-1=0$ bằng bao nhiêu?<br><img src='file/tsa19-cau31.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -415,16 +419,18 @@
  },
  {
   "id": 34,
-  "content": "Gọi $P$ là một điểm bắt đầu chuyển động từ gốc tọa độ trên trục số. Với vị trí $f(t)$ của điểm $P$ tại thời điểm $t$, đồ thị của hàm bậc hai $y=f'(t)$ là một parabol cắt trục hoành tại $t=1$ và $t=3$, cắt trục tung tại điểm có tung độ bằng $3$. Gọi $d$ là quãng đường mà điểm $P$ chuyển động theo chiều ngược lại so với hướng chuyển động ban đầu của nó. Giá trị của $12d$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 18.",
-   "B. 16.",
-   "C. 15.",
-   "D. 12."
+  "type": "drag_drop",
+  "content": "Gọi $P$ là một điểm bắt đầu chuyển động từ gốc tọa độ trên trục số. Với vị trí $f(t)$ của điểm $P$ tại thời điểm $t$, đồ thị của hàm bậc hai $y=f'(t)$ được cho như trong hình bên phải. Gọi $d$ là quãng đường mà điểm $P$ chuyển động theo chiều ngược lại so với hướng chuyển động ban đầu của nó. Giá trị của $12d$ bằng [1].<br><img src='file/tsa19-cau34.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "choices": [
+   "18",
+   "16",
+   "15",
+   "12"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "16"
+  ],
+  "explanation": ""
  },
  {
   "id": 35,
@@ -464,16 +470,18 @@
  },
  {
   "id": 38,
-  "content": "Thầy Đức có một máy tính điện tử, nhưng do bị hỏng nên máy tính sẽ chỉ hiển thị được các đoạn ngang: với mỗi chữ số, chỉ các đoạn ngang (trên, giữa, dưới) mà chữ số đó có trong cách hiển thị bình thường mới sáng lên, các đoạn dọc không hiển thị. Khi màn hình hiển thị số tự nhiên có hai chữ số $A$ thì cả hai chữ số đều sáng cả ba đoạn ngang. Ta lần lượt nhấn các nút $\\times$, $5$, $=$ thì màn hình hiển thị một số có ba chữ số, cả ba chữ số của số này cũng đều sáng cả ba đoạn ngang. Tổng của tất cả các giá trị có thể có của $A$ là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 179.",
-   "B. 165.",
-   "C. 177.",
-   "D. 169."
+  "type": "drag_drop",
+  "content": "Thầy Đức có một máy tính điện tử, nhưng do bị hỏng nên máy tính sẽ chỉ hiển thị được các đoạn ngang như mô tả ở bảng dưới đây. Như ở hình 1, khi màn hình hiển thị số tự nhiên có hai chữ số $A$, ta lần lượt nhấn các nút $\\times$, $5$, $=$ thì màn hình hiển thị một số có ba chữ số như ở hình 2. Tổng của tất cả các giá trị có thể có của $A$ là [1].<br><img src='file/tsa19-cau38.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "choices": [
+   "179",
+   "165",
+   "177",
+   "169"
   ],
-  "correctAnswer": "C"
+  "correctAnswer": [
+   "177"
+  ],
+  "explanation": ""
  },
  {
   "id": 39,

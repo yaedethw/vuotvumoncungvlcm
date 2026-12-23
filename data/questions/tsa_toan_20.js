@@ -43,7 +43,7 @@
  },
  {
   "id": 4,
-  "content": "Cho hàm số $y=f(x)$ xác định trên $\\mathbb R\\setminus\\{0;2\\}$, liên tục trên mỗi khoảng xác định và có bảng biến thiên như sau: khi $x$ tăng từ $-\\infty$ đến $-1$, $f'(x)<0$, $f(x)$ giảm từ $0$ xuống $-2$; từ $-1$ đến $0$, $f'(x)>0$, $f(x)$ tăng từ $-2$ lên $+\\infty$; từ $0$ đến $1$, $f'(x)>0$, $f(x)$ tăng từ $-\\infty$ lên $2$; từ $1$ đến $2$, $f'(x)<0$, $f(x)$ giảm từ $2$ xuống $-\\infty$; từ $2$ đến $+\\infty$, $f'(x)>0$, $f(x)$ tăng từ $0$ lên $+\\infty$. Đồ thị hàm số $y=f(x)$ có bao nhiêu điểm cực trị?",
+  "content": "Cho hàm số $y=f(x)$ xác định trên $\\mathbb R\\setminus\\{0;2\\}$, liên tục trên mỗi khoảng xác định và có bảng biến thiên như hình vẽ dưới đây.<br><img src='file/tsa20-cau04.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Đồ thị hàm số $y=f(x)$ có bao nhiêu điểm cực trị?",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -56,16 +56,18 @@
  },
  {
   "id": 5,
-  "content": "Biết $4^{x_1}=5,\\ 5^{x_2}=6,\\ 6^{x_3}=7,\\ \\ldots,\\ 63^{x_{60}}=64$, khi đó $x_1\\cdot x_2\\cdot x_3\\cdots x_{60}$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $\\dfrac52$.",
-   "B. 4.",
-   "C. $\\dfrac32$.",
-   "D. 3."
+  "type": "drag_drop",
+  "content": "Biết $4^{x_1}=5,\\ 5^{x_2}=6,\\ 6^{x_3}=7,\\ \\ldots,\\ 63^{x_{60}}=64$, khi đó $x_1\\cdot x_2\\cdot x_3\\cdots x_{60}$ bằng [1].",
+  "choices": [
+   "$\\dfrac52$",
+   "4",
+   "$\\dfrac32$",
+   "3"
   ],
-  "correctAnswer": "D"
+  "correctAnswer": [
+   "3"
+  ],
+  "explanation": ""
  },
  {
   "id": 6,
@@ -142,7 +144,7 @@
  },
  {
   "id": 12,
-  "content": "Cho hàm số $f(x)$ có bảng biến thiên như sau: khi $x$ tăng từ $-\\infty$ đến $0$, $f'(x)<0$, $f(x)$ giảm từ $+\\infty$ xuống $1$; $f'(0)=0$; từ $0$ đến $2$, $f'(x)>0$, $f(x)$ tăng từ $1$ lên $5$; $f'(2)=0$; từ $2$ đến $+\\infty$, $f'(x)<0$, $f(x)$ giảm từ $5$ xuống $-\\infty$. Xét $g(x)=f^2(x)-4f(x)$. Số nghiệm thực phân biệt của phương trình $g'(x)=0$ là",
+  "content": "Cho hàm số $f(x)$ có bảng biến thiên như sau<br><img src='file/tsa20-cau12.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét $g(x)=f^2(x)-4f(x)$. Số nghiệm thực phân biệt của phương trình $g'(x)=0$ là",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -155,16 +157,18 @@
  },
  {
   "id": 13,
-  "content": "Cho hình chóp cụt tứ giác đều $ABCD.A'B'C'D'$ có cạnh đáy lớn $40$ cm, cạnh đáy nhỏ $15$ cm và cạnh bên $50$ cm. Độ dài đường cao hình chóp cụt đó có thể viết được dưới dạng $\\dfrac{a\\sqrt b}{c}$, với $c$ là số nguyên tố và $b$ có đúng hai ước nguyên tố và $a$ nguyên dương. Giá trị của $a+b+c$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 41.",
-   "B. 40.",
-   "C. 39.",
-   "D. 38."
+  "type": "drag_drop",
+  "content": "Cho hình chóp cụt tứ giác đều $ABCD.A'B'C'D'$ có cạnh đáy lớn $40$ cm, cạnh đáy nhỏ $15$ cm và cạnh bên $50$ cm. Độ dài đường cao hình chóp cụt đó có thể viết được dưới dạng $\\dfrac{a\\sqrt b}{c}$, với $c$ là số nguyên tố và $b$ có đúng hai ước nguyên tố và $a$ nguyên dương. Giá trị của $a+b+c$ bằng [1].<br><img src='file/tsa20-cau13.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "choices": [
+   "41",
+   "40",
+   "39",
+   "38"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "41"
+  ],
+  "explanation": ""
  },
  {
   "id": 14,
@@ -256,20 +260,22 @@
  },
  {
   "id": 21,
-  "content": "Từ các số $2,3,4,5,6$ có thể lập được .......... số tự nhiên bé hơn $500$. (Các chữ số có thể lặp lại.)",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 60.",
-   "B. 105.",
-   "C. 75.",
-   "D. 120."
+  "type": "drag_drop",
+  "content": "Từ các số $2,3,4,5,6$ có thể lập được [1] số tự nhiên bé hơn $500$. (Các chữ số có thể lặp lại.)",
+  "choices": [
+   "60",
+   "105",
+   "75",
+   "120"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "105"
+  ],
+  "explanation": ""
  },
  {
   "id": 22,
-  "content": "Phần không tô trong hình vẽ (không chứa biên) biểu diễn tập nghiệm của hệ bất phương trình nào trong các hệ bất phương trình sau? Hình vẽ gồm hai đường thẳng cắt nhau tại điểm $(1;1)$, một đường thẳng đi qua gốc tọa độ và điểm $(1;1)$, đường thẳng còn lại đi qua các điểm $(0;-1)$ và $(1;1)$; miền không tô là miền chứa điểm $(2;0)$.",
+  "content": "Phần không tô đậm trong hình vẽ dưới đây (không chứa biên), biểu diễn tập nghiệm của hệ bất phương trình nào trong các hệ bất phương trình sau?<br><img src='file/tsa20-cau22.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -401,7 +407,7 @@
  },
  {
   "id": 33,
-  "content": "Cho một lưới các hình tròn được đánh số theo quy luật như sau (các hàng từ trên xuống, các số trong mỗi hàng từ trái sang phải, hàng sau lệch sang phải so với hàng trước): hàng $1$: $1,2$; hàng $2$: $3,5,7$; hàng $3$: $4,6,8,10,12$; hàng $4$: $9,11,13,15,17$; hàng $5$: $14,16,18,20,22$; hàng $6$: $19,21,23,25$; hàng $7$: $24,26,28$; và lưới tiếp tục theo cùng quy luật. Ta kí hiệu $A_1,A_2,A_3,\\ldots,A_n,\\ldots$ là các ma trận (ma trận là một bảng gồm $m\\times n$ số thực được viết thành $m$ hàng và $n$ cột) biểu diễn các phần tử của lưới. Ví dụ $A_1=\\begin{pmatrix}1&2\\\\4&8\\end{pmatrix}$, $A_2=\\begin{pmatrix}3&7\\\\9&13\\end{pmatrix}$, $A_3=\\begin{pmatrix}8&12\\\\14&18\\end{pmatrix}$. Gọi $S_n$ là tổng các phần tử của $A_n$. Xét tính đúng/sai của các mệnh đề sau:",
+  "content": "Cho một lưới các hình tròn được đánh số theo quy luật như ở hình vẽ bên. Ta kí hiệu $A_1,A_2,A_3,\\ldots,A_n,\\ldots$ là các ma trận (ma trận là một bảng gồm $m\\times n$ số thực được viết thành $m$ hàng và $n$ cột) biểu diễn các phần tử của lưới. Ví dụ $A_1=\\begin{pmatrix}1&2\\\\4&8\\end{pmatrix}$, $A_2=\\begin{pmatrix}3&7\\\\9&13\\end{pmatrix}$, $A_3=\\begin{pmatrix}8&12\\\\14&18\\end{pmatrix}$. Gọi $S_n$ là tổng các phần tử của $A_n$. Xét tính đúng/sai của các mệnh đề sau:<br><img src='file/tsa20-cau33.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "true_false",
   "options": [],
@@ -437,20 +443,22 @@
  },
  {
   "id": 36,
-  "content": "Số hạng thứ $2026$ của dãy $1,1,3,1,3,5,1,3,5,7,1,3,5,7,9,1,3,5,7,9,11,\\ldots$ là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 15.",
-   "B. 9.",
-   "C. 19.",
-   "D. 11."
+  "type": "drag_drop",
+  "content": "Số hạng thứ $2026$ của dãy $1,1,3,1,3,5,1,3,5,7,1,3,5,7,9,1,3,5,7,9,11,\\ldots$ là [1].",
+  "choices": [
+   "15",
+   "9",
+   "19",
+   "11"
   ],
-  "correctAnswer": "C"
+  "correctAnswer": [
+   "19"
+  ],
+  "explanation": ""
  },
  {
   "id": 37,
-  "content": "Cho một mạng lưới được nối với nhau tạo thành dạng các hình vuông như sau: hàng trên cùng có $5$ ô vuông liên tiếp; hàng thứ hai có $2$ ô vuông nằm ngay dưới ô thứ tư và ô thứ năm của hàng trên cùng; hàng thứ ba, thứ tư và thứ năm mỗi hàng có $1$ ô vuông nằm ngay dưới ô vuông ở hàng trên (tức là cột ngoài cùng bên phải kéo dài xuống). Điểm $A$ là đỉnh trên-trái của ô vuông đầu tiên ở hàng trên cùng, điểm $B$ là đỉnh dưới-phải của ô vuông cuối cùng ở hàng thứ năm. Số đường đi ngắn nhất từ $A$ đến $B$ dọc theo các cạnh của mạng lưới là ..........",
+  "content": "Cho một mạng lưới được nối với nhau tạo thành dạng các hình vuông như hình bên phải. Số đường đi ngắn nhất từ $A$ đến $B$ là ..........<br><img src='file/tsa20-cau37.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "fill_blank",
   "options": [],
@@ -466,7 +474,7 @@
  },
  {
   "id": 39,
-  "content": "Một tờ giấy gồm các ô vuông nhỏ có viết rải rác các số $1$ và $2$ trong bảng $4\\times4$ sau (ô trống để trắng): hàng $1$: (trống), $2$, $2$, (trống); hàng $2$: $1$, (trống), $1$, (trống); hàng $3$: $1$, $1$, $1$, $2$; hàng $4$: $2$, (trống), $2$, (trống). Yêu cầu vẽ một đường bao một nét dọc theo các cạnh của các ô vuông nhỏ sao cho tất cả các số $1$ nằm bên trong đường bao và tất cả các số $2$ nằm bên ngoài đường bao. Tuy nhiên, đường bao không được chạm hoặc dính vào chính nó trên đường đi. Khi đó số cách có thể vẽ là ..........",
+  "content": "Thầy Đức có làm một bài tập để cho con trai của mình tập tô, thầy chuẩn bị một tờ giấy gồm các ô vuông nhỏ có viết rải rác các số $1$ và $2$, quan sát hình bên phải. Thầy yêu cầu con trai của mình vẽ một đường bao một nét dọc theo các cạnh của các ô vuông nhỏ sao cho tất cả các số $1$ nằm bên trong đường bao và tất cả các số $2$ nằm bên ngoài đường bao. Tuy nhiên, đường bao không được chạm hoặc dính vào chính nó trên đường đi. Hình dưới đây mô tả $2$ cách vẽ thỏa mãn. Khi đó số cách mà con trai thầy Đức có thể vẽ là ..........<br><img src='file/tsa20-cau39.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "fill_blank",
   "options": [],

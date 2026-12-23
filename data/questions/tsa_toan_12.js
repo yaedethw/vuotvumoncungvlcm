@@ -69,16 +69,18 @@
  },
  {
   "id": 6,
-  "content": "Thể tích của khối hộp chữ nhật có chiều rộng, chiều dài, chiều cao lần lượt là $3$; $4$; $5$ bằng",
+  "content": "Thể tích của khối hộp chữ nhật có chiều rộng, chiều dài, chiều cao lần lượt là $3$; $4$; $5$ bằng [1].",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 20",
-   "B. 60",
-   "C. 40",
-   "D. 10"
+  "type": "drag_drop",
+  "choices": [
+   "$20$",
+   "$60$",
+   "$40$",
+   "$10$"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "$60$"
+  ]
  },
  {
   "id": 7,
@@ -181,7 +183,7 @@
  },
  {
   "id": 15,
-  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau: khi $x$ tăng từ $-\\infty$ đến $-2$ hàm số không xác định (phần gạch chéo); trên $(-2;0)$, $y'>0$ và $y$ tăng từ $-\\infty$ đến $+\\infty$; tại $x=0$, $y=1$; trên $(0;+\\infty)$, $y'<0$ và $y$ giảm từ $1$ xuống $0$. Hỏi đồ thị của hàm số đã cho có bao nhiêu đường tiệm cận?",
+  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như hình vẽ dưới đây.<br><img src='file/tsa12-cau15.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Hỏi đồ thị của hàm số đã cho có bao nhiêu đường tiệm cận?",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -194,16 +196,18 @@
  },
  {
   "id": 16,
-  "content": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$. Khoảng cách giữa hai đường thẳng $BD$ và $A'C'$ là",
+  "content": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$. Khoảng cách giữa hai đường thẳng $BD$ và $A'C'$ là [1].",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $BB'$",
-   "B. $BA'$",
-   "C. $BD'$",
-   "D. $BC'$"
+  "type": "drag_drop",
+  "choices": [
+   "$BB'$",
+   "$BA'$",
+   "$BD'$",
+   "$BC'$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$BB'$"
+  ]
  },
  {
   "id": 17,
@@ -272,20 +276,22 @@
  },
  {
   "id": 22,
-  "content": "Tập giá trị của hàm số $y=\\log_3(-x^2+8x-7)$ có chứa bao nhiêu số nguyên dương?",
+  "content": "Tập giá trị của hàm số $y=\\log_3(-x^2+8x-7)$ có chứa [1] số nguyên dương.",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 2",
-   "B. 5",
-   "C. 8",
-   "D. 4"
+  "type": "drag_drop",
+  "choices": [
+   "$2$",
+   "$5$",
+   "$8$",
+   "$4$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$2$"
+  ]
  },
  {
   "id": 23,
-  "content": "Cho hàm số $y=\\dfrac{(a-1)x+b}{(c-1)x+d}$, $d<0$ có đồ thị như hình vẽ: đồ thị có tiệm cận đứng là đường thẳng $x=x_0$ với $x_0>0$ nhỏ, tiệm cận ngang là đường thẳng $y=y_0$ với $y_0>0$, nhánh trái nằm dưới trục hoành tại $x=0$ và đi xuống $-\\infty$ khi $x\\to x_0^-$, nhánh phải đi xuống từ $+\\infty$ khi $x\\to x_0^+$ và tiến tới tiệm cận ngang. Khẳng định nào dưới đây là đúng?",
+  "content": "Cho hàm số $y=\\dfrac{(a-1)x+b}{(c-1)x+d}$, $d<0$ có đồ thị như hình vẽ bên. Khẳng định nào dưới đây là đúng?<br><img src='file/tsa12-cau23.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -337,7 +343,7 @@
  },
  {
   "id": 27,
-  "content": "Saitama ở vị trí $A$ trên một lưới $4\\times4$ điểm (tạo thành $3\\times3$ ô vuông, $A$ là điểm góc dưới-trái, $B$ là điểm góc trên-phải) muốn di chuyển tới vị trí $B$; Saitama chỉ có thể di chuyển giữa các điểm kề nhau được nối bởi các đoạn thẳng. Tuy nhiên, Tatsumaki chặn hai trong số chín ô vuông để ngăn Saitama tới $B$ (Saitama không thể đi qua các đỉnh của những ô vuông mà Tatsumaki đã chọn). Khi đó số cách để Tatsumaki chặn hai ô vuông mà Saitama vẫn có thể đi từ $A$ tới $B$ là ..........",
+  "content": "Saitama ở vị trí $A$ trên một lưới $4\\times4$ muốn di chuyển tới vị trí $B$; Saitama chỉ có thể di chuyển giữa các điểm kề nhau được nối bởi các đoạn thẳng. Tuy nhiên, Tatsumaki chặn hai trong số chín ô vuông để ngăn Saitama tới $B$ (Saitama không thể đi qua các đỉnh của những ô vuông mà Tatsumaki đã chọn). Khi đó số cách để Tatsumaki chặn hai ô vuông mà Saitama vẫn có thể đi từ $A$ tới $B$ là (hình bên là một ví dụ minh họa về một cách chặn hai ô vuông) ......<br><img src='file/tsa12-cau27.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "fill_blank",
   "options": [],
@@ -345,16 +351,18 @@
  },
  {
   "id": 28,
-  "content": "Cho hàm số $f(x)$ thỏa mãn điều kiện $f(x)=\\dfrac{12}{7}x^2-2x\\int_1^2f(t)\\,dt+\\left(\\int_1^2f(t)\\,dt\\right)^2$. Khi đó giá trị của $10\\int_1^2f(x)\\,dx$ bằng",
+  "content": "Cho hàm số $f(x)$ thỏa mãn điều kiện $f(x)=\\dfrac{12}{7}x^2-2x\\int_1^2f(t)\\,dt+\\left(\\int_1^2f(t)\\,dt\\right)^2$. Khi đó giá trị của $10\\int_1^2f(x)\\,dx$ bằng [1].",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 20",
-   "B. 40",
-   "C. 30",
-   "D. 10"
+  "type": "drag_drop",
+  "choices": [
+   "$20$",
+   "$40$",
+   "$30$",
+   "$10$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$20$"
+  ]
  },
  {
   "id": 29,
@@ -366,7 +374,7 @@
  },
  {
   "id": 30,
-  "content": "Cho đồ thị hàm số $y=f(x)$ và hai điểm phân biệt $P$ và $Q$ như hình vẽ: $P$ có hoành độ $a$, $Q$ có hoành độ $b$ với $a<b$; trên $[a;b]$ đồ thị nằm phía trên trục hoành, giảm dần và lồi xuống (nằm dưới đoạn thẳng $PQ$), với $f(a)>f(b)>0$. Giả sử hàm số $F(x)$ thỏa mãn $F'(x)=f(x)$. Xét tính đúng/sai của các mệnh đề sau:",
+  "content": "Cho đồ thị hàm số $y=f(x)$ và hai điểm phân biệt $P$ và $Q$ như hình vẽ. Giả sử hàm số $F(x)$ thỏa mãn $F'(x)=f(x)$.<br><img src='file/tsa12-cau30.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau:",
   "explanation": "",
   "type": "true_false",
   "options": [],
@@ -399,20 +407,22 @@
  },
  {
   "id": 33,
-  "content": "Trên mặt phẳng tọa độ cho hình vuông $ABCD$ với các đỉnh $A(1,0)$, $B(3,0)$, $C(3,2)$, $D(1,2)$. Xét một hình vuông khác có độ dài mỗi cạnh bằng $2$, sao cho giao điểm của hai đường chéo của hình vuông này nằm trên đường tròn $x^2+y^2=1$. Diện tích lớn nhất của phần giao nhau bên trong của hai hình vuông là (biết tất cả các cạnh của các hình vuông đều song song với trục $Ox$ hoặc trục $Oy$)",
+  "content": "Trên mặt phẳng tọa độ cho hình vuông $ABCD$ với các đỉnh $A(1,0)$, $B(3,0)$, $C(3,2)$, $D(1,2)$. Xét một hình vuông khác có độ dài mỗi cạnh bằng $2$, sao cho giao điểm của hai đường chéo của hình vuông này nằm trên đường tròn $x^2+y^2=1$. Diện tích lớn nhất của phần giao nhau bên trong của hai hình vuông là [1] (biết tất cả các cạnh của các hình vuông đều song song với trục $Ox$ hoặc trục $Oy$).<br><img src='file/tsa12-cau33.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $\\dfrac{1+\\sqrt2}{2}$",
-   "B. $\\dfrac{2+\\sqrt2}{2}$",
-   "C. $\\dfrac{3\\sqrt3}{4}$",
-   "D. $\\dfrac{5\\sqrt2}{4}$"
+  "type": "drag_drop",
+  "choices": [
+   "$\\dfrac{1+\\sqrt2}{2}$",
+   "$\\dfrac{2+\\sqrt2}{2}$",
+   "$\\dfrac{3\\sqrt3}{4}$",
+   "$\\dfrac{5\\sqrt2}{4}$"
   ],
-  "correctAnswer": "C"
+  "correctAnswer": [
+   "$\\dfrac{3\\sqrt3}{4}$"
+  ]
  },
  {
   "id": 34,
-  "content": "Thiết diện giữa một mặt phẳng và một hình lập phương là một ngũ giác lồi $ABCDE$ thỏa mãn $AB=BC=10$, $CD=AE=8$, $DE=3$. Diện tích toàn phần của hình lập phương là?",
+  "content": "Thiết diện giữa một mặt phẳng và một hình lập phương là một ngũ giác lồi $ABCDE$ thỏa mãn $AB=BC=10$, $CD=AE=8$, $DE=3$. Diện tích toàn phần của hình lập phương là?<br><img src='file/tsa12-cau34.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -425,16 +435,19 @@
  },
  {
   "id": 35,
-  "content": "Cho một hình bát diện $SMNPQR$ có các đỉnh là tâm các mặt của một hình hộp chữ nhật có kích thước $8\\text{ cm}\\times8\\text{ cm}\\times6\\text{ cm}$ (chiều cao $6\\text{ cm}$), trong đó $R,S$ là tâm hai mặt đáy, $N,Q$ là tâm hai mặt bên đối diện cách nhau $8\\text{ cm}$, $M,P$ là tâm hai mặt bên đối diện còn lại cách nhau $8\\text{ cm}$. Gọi thể tích của khối bát diện $SMNPQR$ là $V_1$; thể tích của khối tròn xoay thu được khi ta quay khối bát diện $SMNPQR$ quanh $MP$ là $V_2$. Khi đó cặp $(V_1,V_2)$ bằng",
+  "content": "Cho một hình bát diện $SMNPQR$ có các đỉnh là tâm các mặt của một hình hộp chữ nhật có kích thước được mô tả như hình vẽ bên phải. Gọi thể tích của khối bát diện $SMNPQR$ là $V_1$; thể tích của khối tròn xoay thu được khi ta quay khối bát diện $SMNPQR$ quanh $MP$ là $V_2$. Khi đó<br><img src='file/tsa12-cau35.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>1) $V_1$ bằng [1];<br>2) $V_2$ bằng [2].",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $\\left(64;\\,128\\right)$",
-   "B. $\\left(64;\\,\\dfrac{128\\pi}{3}\\right)$",
-   "C. $\\left(128;\\,\\dfrac{128\\pi}{3}\\right)$",
-   "D. $\\left(64;\\,\\dfrac{124\\pi}{3}\\right)$"
+  "type": "drag_drop",
+  "choices": [
+   "$64$",
+   "$128$",
+   "$\\dfrac{128\\pi}{3}$",
+   "$\\dfrac{124\\pi}{3}$"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "$64$",
+   "$\\dfrac{128\\pi}{3}$"
+  ]
  },
  {
   "id": 36,
@@ -469,16 +482,22 @@
  },
  {
   "id": 39,
-  "content": "Ở hình vẽ bên các số được sắp xếp theo một quy luật nhất định (bảng dưới đây ghi các số ở những hàng đầu, hàng tính từ trên xuống, cột tính từ trái sang).<br><table border=\"1\" cellspacing=\"0\" cellpadding=\"4\"><tr><td>1</td><td>2</td><td>6</td><td>7</td><td>15</td><td>16</td><td></td></tr><tr><td>3</td><td>5</td><td>8</td><td>14</td><td>17</td><td></td><td></td></tr><tr><td>4</td><td>9</td><td>13</td><td>18</td><td></td><td></td><td></td></tr><tr><td>10</td><td>12</td><td>19</td><td></td><td></td><td></td><td></td></tr><tr><td>11</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br>Ta thấy rằng số $9$ nằm ở hàng thứ $3$ tính từ trên xuống và cột thứ $2$ tính từ trái sang, nên ta biểu diễn $\\mathcal S(3,2)=9$. Khi đó bộ ba $\\big(\\mathcal S(5,4),\\ \\mathcal S(12,1),\\ ab\\big)$, trong đó $\\mathcal S(a,b)=144$, bằng",
+  "content": "Ở hình vẽ bên các số được sắp xếp theo một quy luật nhất định. Ta thấy rằng số $9$ nằm ở hàng thứ $3$ tính từ trên xuống và cột thứ $2$ tính từ trái sang, nên ta biểu diễn $\\mathcal S(3,2)=9$.<br><table border=\"1\" cellspacing=\"0\" cellpadding=\"4\"><tr><td>1</td><td>2</td><td>6</td><td>7</td><td>15</td><td>16</td><td></td></tr><tr><td>3</td><td>5</td><td>8</td><td>14</td><td>17</td><td></td><td></td></tr><tr><td>4</td><td>9</td><td>13</td><td>18</td><td></td><td></td><td></td></tr><tr><td>10</td><td>12</td><td>19</td><td></td><td></td><td></td><td></td></tr><tr><td>11</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table><br>Khi đó<br>1) $\\mathcal S(5,4)$ bằng [1];<br>2) $\\mathcal S(12,1)$ bằng [2];<br>3) Biết rằng $\\mathcal S(a,b)=144$, giá trị của $ab$ bằng [3].",
   "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $(33;\\,78;\\,80)$",
-   "B. $(34;\\,78;\\,82)$",
-   "C. $(33;\\,80;\\,82)$",
-   "D. $(32;\\,78;\\,80)$"
+  "type": "drag_drop",
+  "choices": [
+   "$80$",
+   "$78$",
+   "$33$",
+   "$32$",
+   "$34$",
+   "$82$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$33$",
+   "$78$",
+   "$80$"
+  ]
  },
  {
   "id": 40,

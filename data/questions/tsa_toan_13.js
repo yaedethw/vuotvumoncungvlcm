@@ -80,7 +80,7 @@
  },
  {
   "id": 7,
-  "content": "Một máy tính xách tay đang mở gợi lên hình ảnh của một góc nhị diện. Ta gọi số đo góc nhị diện đó là độ mở của màn hình máy tính. Tính độ mở của màn hình máy tính theo đơn vị độ, biết tam giác $ABC$ (với $A$ là điểm trên bản lề, $B$ trên màn hình, $C$ trên bàn phím) có độ dài các cạnh là $AB=AC=30$ cm và $BC=30\\sqrt3$ cm.",
+  "content": "Trong hình bên, máy tính xách tay đang mở gợi lên hình ảnh của một góc nhị diện. Ta gọi số đo góc nhị diện đó là độ mở của màn hình máy tính. Tính độ mở của màn hình máy tính theo đơn vị độ, biết tam giác $ABC$ có độ dài các cạnh là $AB=AC=30$ cm và $BC=30\\sqrt3$ cm.<br><img src='file/tsa13-cau07.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -106,20 +106,22 @@
  },
  {
   "id": 9,
-  "content": "Chữ số tận cùng của $7^{2025}+3^{2026}$ là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 1",
-   "B. 2",
-   "C. 5",
-   "D. 6"
+  "type": "drag_drop",
+  "content": "Chữ số tận cùng của $7^{2025}+3^{2026}$ là [1].",
+  "choices": [
+   "1",
+   "2",
+   "5",
+   "6"
   ],
-  "correctAnswer": "D"
+  "correctAnswer": [
+   "6"
+  ],
+  "explanation": ""
  },
  {
   "id": 10,
-  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên của $y=f'(x)$ như dưới đây. Khẳng định nào sau đây đúng?<br><table border='1' cellspacing='0' cellpadding='4'><tr><td>$x$</td><td>$-\\infty$</td><td>0</td><td>1</td><td>$+\\infty$</td></tr><tr><td>$y''$</td><td>$-$</td><td></td><td>$-$ &nbsp; 0 &nbsp; $+$</td><td></td></tr><tr><td>$y'$</td><td>$+\\infty$ giảm xuống $-\\infty$</td><td>$+\\infty$</td><td>giảm xuống 0 rồi tăng lên</td><td>$+\\infty$</td></tr></table>",
+  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên của $y=f'(x)$ như dưới đây. Khẳng định nào sau đây đúng?<br><img src='file/tsa13-cau10.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -132,7 +134,7 @@
  },
  {
   "id": 11,
-  "content": "Cho hai hàm số $y=\\log_a x$, $y=\\log_b x$ (với $a,b$ là hai số thực dương khác 1) có đồ thị lần lượt là $(C_1),(C_2)$ như hình vẽ: $(C_1)$ là đường cong đi lên, cắt trục hoành tại $x=1$; $(C_2)$ là đường cong đi xuống, cắt trục hoành tại $x=1$. Khẳng định nào sau đây đúng?",
+  "content": "Cho hai hàm số $y=\\log_a x$, $y=\\log_b x$ (với $a,b$ là hai số thực dương khác 1) có đồ thị lần lượt là $(C_1),(C_2)$ như hình vẽ. Khẳng định nào sau đây đúng?<br><img src='file/tsa13-cau11.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -197,7 +199,7 @@
  },
  {
   "id": 16,
-  "content": "Biểu đồ dưới đây mô tả số công trình khoa học kĩ thuật đăng kí dự giải thưởng sáng tạo Khoa học Công nghệ Việt Nam và số công trình đoạt giải hàng năm từ năm 1995 – 2001.<br><table border='1' cellspacing='0' cellpadding='4'><tr><th>Năm</th><th>1995</th><th>1996</th><th>1997</th><th>1998</th><th>1999</th><th>2000</th><th>2001</th></tr><tr><td>Tổng số công trình tham gia giải thưởng</td><td>39</td><td>43</td><td>56</td><td>78</td><td>108</td><td>116</td><td>141</td></tr><tr><td>Tổng số công trình đoạt giải thưởng</td><td>10</td><td>17</td><td>23</td><td>28</td><td>29</td><td>35</td><td>43</td></tr></table>Cho biết năm nào có số công trình đoạt giải thưởng trong cuộc thi là thấp nhất?",
+  "content": "Biểu đồ dưới đây mô tả số công trình khoa học kĩ thuật đăng kí dự giải thưởng sáng tạo Khoa học Công nghệ Việt Nam và số công trình đoạt giải hàng năm từ năm 1995 – 2001.<br><img src='file/tsa13-cau16.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Cho biết năm nào có số công trình đoạt giải thưởng trong cuộc thi là thấp nhất?",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -210,7 +212,7 @@
  },
  {
   "id": 17,
-  "content": "Cho hàm số $y=f(x)$ có đồ thị $y=f'(x)$ cắt trục $Ox$ tại ba điểm có hoành độ $a,b,c$ như hình vẽ, trong đó $a<0<b<c$ và đồ thị $y=f'(x)$ đi xuống cắt trục hoành tại $a$, đi lên cắt trục hoành tại $b$, đi xuống cắt trục hoành tại $c$ (dạng đồ thị bậc ba với hệ số cao nhất âm). Xét tính đúng/sai của các mệnh đề sau:",
+  "content": "Cho hàm số $y=f(x)$ có đồ thị $y=f'(x)$ cắt trục $Ox$ tại ba điểm có hoành độ $a,b,c$ như hình vẽ. Xét tính đúng/sai của các mệnh đề sau:<br><img src='file/tsa13-cau17.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "true_false",
   "options": [],
@@ -233,7 +235,7 @@
  },
  {
   "id": 19,
-  "content": "Miền trong tam giác $OAB$ (kể cả ba cạnh) với $O(0;0)$, $A(0;2)$, $B(2;0)$ là miền nghiệm của hệ bất phương trình nào trong bốn phương án sau?",
+  "content": "Miền trong tam giác $OAB$ (kể cả ba cạnh) sau đây là miền nghiệm của hệ bất phương trình nào trong bốn phương án sau?<br><img src='file/tsa13-cau19.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -293,7 +295,7 @@
  },
  {
   "id": 24,
-  "content": "Cho hình vuông $ABCD$ như hình vẽ, trong đó các đỉnh đi theo thứ tự $A$ (dưới trái), $B$ (dưới phải), $C$ (trên phải), $D$ (trên trái); điểm $E$ nằm trên cạnh $BC$ với $CE=7$, $EB=5$. Giá trị $\\tan(\\widehat{CAE})$ bằng",
+  "content": "Cho hình vuông $ABCD$ như hình vẽ. Giá trị $\\tan(\\widehat{CAE})$ bằng<br><img src='file/tsa13-cau24.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -368,7 +370,7 @@
  },
  {
   "id": 30,
-  "content": "Cho $\\triangle ABC$ có kích thước như hình vẽ: cạnh $BC=10$ và góc $\\widehat{BAC}=40^\\circ$. Biết rằng diện tích lớn nhất của tam giác này có thể viết được dưới dạng $\\dfrac{a}{\\tan(b^\\circ)}$, trong đó $0<b<90$ đồng thời $a$ và $b$ là các số nguyên dương. Giá trị của $a+b$ bằng?",
+  "content": "Cho $\\triangle ABC$ có kích thước như hình vẽ. Biết rằng diện tích lớn nhất của tam giác này có thể viết được dưới dạng $\\dfrac{a}{\\tan(b^\\circ)}$, trong đó $0<b<90$ đồng thời $a$ và $b$ là các số nguyên dương. Giá trị của $a+b$ bằng?<br><img src='file/tsa13-cau30.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -381,16 +383,18 @@
  },
  {
   "id": 31,
-  "content": "Có một khối đa diện có đáy là hình lục giác đều và các mặt bên đều là những hình chữ nhật bằng nhau (tức là một lăng trụ lục giác đều). Diện tích đáy là 324 và chiều cao là 12. Nối sáu điểm $A,B,C,D,E,F$ của khối đa diện này (ba đỉnh cách đều nhau của đáy trên và ba đỉnh cách đều nhau còn lại của đáy dưới) để tạo thành một khối đa diện $P$. Thể tích của khối $P$ là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 2596",
-   "B. 2584",
-   "C. 2592",
-   "D. 2578"
+  "type": "drag_drop",
+  "content": "Có một khối đa diện có đáy là hình lục giác đều và các mặt bên đều là những hình chữ nhật bằng nhau. Diện tích đáy là 324 và chiều cao là 12. Nối sáu điểm $A,B,C,D,E,F$ của khối đa diện này để tạo thành một khối đa diện $P$. Thể tích của khối $P$ là [1].<br><img src='file/tsa13-cau31.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "choices": [
+   "2596",
+   "2584",
+   "2592",
+   "2578"
   ],
-  "correctAnswer": "C"
+  "correctAnswer": [
+   "2592"
+  ],
+  "explanation": ""
  },
  {
   "id": 32,
@@ -443,16 +447,18 @@
  },
  {
   "id": 36,
-  "content": "Một hình bình hành có tích độ dài của hai cạnh kề nhau tại một đỉnh là một số nguyên đồng thời diện tích là một số nguyên tố lẻ. Số nguyên dương thứ 10 nhỏ nhất có thể là giá trị tuyệt đối của hiệu bình phương của hai đường chéo bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 1940",
-   "B. 2000",
-   "C. 1920",
-   "D. 1980"
+  "type": "drag_drop",
+  "content": "Một hình bình hành có tích độ dài của hai cạnh kề nhau tại một đỉnh là một số nguyên đồng thời diện tích là một số nguyên tố lẻ. Số nguyên dương thứ 10 nhỏ nhất có thể là giá trị tuyệt đối của hiệu bình phương của hai đường chéo bằng [1].",
+  "choices": [
+   "1940",
+   "2000",
+   "1920",
+   "1980"
   ],
-  "correctAnswer": "C"
+  "correctAnswer": [
+   "1920"
+  ],
+  "explanation": ""
  },
  {
   "id": 37,
@@ -473,16 +479,18 @@
  },
  {
   "id": 38,
-  "content": "Cho ba số nguyên $i,j,k$ thỏa mãn $0\\le i,j,k\\le1000$ và $i+j+k=1500$. Đặt $\\mathcal M=\\sum\\limits_{i,j,k}C_{1000}^{i}\\cdot C_{1000}^{j}\\cdot C_{1000}^{k}$. Khi đó ước nguyên tố lớn nhất của $\\mathcal M$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. 2999",
-   "B. 3001",
-   "C. 2993",
-   "D. 3007"
+  "type": "drag_drop",
+  "content": "Cho ba số nguyên $i,j,k$ thỏa mãn $0\\le i,j,k\\le1000$ và $i+j+k=1500$. Đặt $\\mathcal M=\\sum\\limits_{i,j,k}C_{1000}^{i}\\cdot C_{1000}^{j}\\cdot C_{1000}^{k}$. Khi đó ước nguyên tố lớn nhất của $\\mathcal M$ bằng [1].",
+  "choices": [
+   "2999",
+   "3001",
+   "2993",
+   "3007"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "2999"
+  ],
+  "explanation": ""
  },
  {
   "id": 39,

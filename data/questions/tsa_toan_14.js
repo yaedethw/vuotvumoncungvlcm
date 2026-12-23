@@ -2,7 +2,7 @@
 (window.allExamsData = window.allExamsData || {})["tsa_toan_14"] = [
  {
   "id": 1,
-  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau: $x$ chạy từ $-\\infty$ đến $+\\infty$; $f'$ âm trên $(-\\infty;-1)$, bằng $0$ tại $x=-1$, dương trên $(-1;0)$, bằng $0$ tại $x=0$, âm trên $(0;1)$, bằng $0$ tại $x=1$, dương trên $(1;+\\infty)$; $f$ giảm từ $+\\infty$ xuống $1$ tại $x=-1$, tăng lên $2$ tại $x=0$, giảm xuống $1$ tại $x=1$, rồi tăng lên $+\\infty$. Số điểm cực trị của đồ thị $y=f(x)$ là",
+  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như hình vẽ dưới.<br><img src='file/tsa14-cau01.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Số điểm cực trị của đồ thị $y=f(x)$ là",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -28,16 +28,18 @@
  },
  {
   "id": 3,
-  "content": "Hệ thống giao thông nối các tỉnh $A,B,C,D,E,F$ và $G$ như sau, trong đó chữ số ghi trên mỗi đoạn là số con đường đi giữa hai tỉnh: $A$ nối với $B$ có $2$ đường, $B$ nối với $D$ có $3$ đường, $A$ nối với $C$ có $8$ đường, $C$ nối với $D$ có $6$ đường, $D$ nối với $E$ có $5$ đường, $E$ nối với $G$ có $7$ đường, $D$ nối với $F$ có $3$ đường, $F$ nối với $G$ có $4$ đường. Số cách di chuyển từ tỉnh $A$ đến tỉnh $G$ mà qua các tỉnh khác chỉ một lần bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $1890$",
-   "B. $2538$",
-   "C. $1680$",
-   "D. $2718$"
+  "type": "drag_drop",
+  "content": "Hệ thống giao thông nối các tỉnh $A,B,C,D,E,F$ và $G$ như hình vẽ, trong đó chữ số ghi trên mỗi đoạn là số con đường đi giữa hai tỉnh. Số cách di chuyển từ tỉnh $A$ đến tỉnh $G$ mà qua các tỉnh khác chỉ một lần bằng [1].<br><img src='file/tsa14-cau03.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "choices": [
+   "$1890$",
+   "$2538$",
+   "$1680$",
+   "$2718$"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "$2538$"
+  ],
+  "explanation": ""
  },
  {
   "id": 4,
@@ -108,16 +110,18 @@
  },
  {
   "id": 9,
-  "content": "Cho hình chóp $S.ABC$ có $SA\\perp (ABC)$ và $AB\\perp BC$. Số các mặt của $S.ABC$ là tam giác vuông bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $1$",
-   "B. $4$",
-   "C. $2$",
-   "D. $3$"
+  "type": "drag_drop",
+  "content": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$ và $AB\\perp BC$. Số các mặt của $S.ABC$ là tam giác vuông bằng [1].",
+  "choices": [
+   "$1$",
+   "$4$",
+   "$2$",
+   "$3$"
   ],
-  "correctAnswer": "B"
+  "correctAnswer": [
+   "$4$"
+  ],
+  "explanation": ""
  },
  {
   "id": 10,
@@ -134,7 +138,7 @@
  },
  {
   "id": 11,
-  "content": "Cho hàm số $y=f(x)$ có đồ thị như hình vẽ: đồ thị tăng từ $-\\infty$ lên đạt cực đại bằng $2$ tại $x=-1$, giảm xuống đạt cực tiểu bằng $1$ tại $x=1$, rồi tăng lên $+\\infty$ khi $x\\to+\\infty$. Phương trình $2f(x)=17$ có bao nhiêu nghiệm phân biệt?",
+  "content": "Cho hàm số $y=f(x)$ có đồ thị như hình vẽ bên. Phương trình $2f(x)=17$ có bao nhiêu nghiệm phân biệt?<br><img src='file/tsa14-cau11.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -173,7 +177,7 @@
  },
  {
   "id": 14,
-  "content": "Ký hiệu $S$ là diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$, trục hoành, đường thẳng $x=a$, $x=b$ như hình vẽ, trong đó $a<c<b$, đồ thị cắt trục hoành tại $x=a$, $x=c$, $x=b$, $f(x)<0$ trên $(a;c)$ và $f(x)>0$ trên $(c;b)$. Khi đó $S$ bằng",
+  "content": "Ký hiệu $S$ là diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$, trục hoành, đường thẳng $x=a$, $x=b$ (như hình vẽ). Khi đó $S$ bằng<br><img src='file/tsa14-cau14.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -186,16 +190,18 @@
  },
  {
   "id": 15,
-  "content": "Cho hàm số $y=\\ln\\dfrac{1}{1+x}$. Hệ thức giữa $y$ và $y'$ không phụ thuộc vào biến số $x$ là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $y'+e^y=0$",
-   "B. $y'-2y=1$",
-   "C. $yy'-2=0$",
-   "D. $y'-4e^y=0$"
+  "type": "drag_drop",
+  "content": "Cho hàm số $y=\\ln\\dfrac{1}{1+x}$. Hệ thức giữa $y$ và $y'$ không phụ thuộc vào biến số $x$ là [1].",
+  "choices": [
+   "$y'+e^y=0$",
+   "$y'-2y=1$",
+   "$yy'-2=0$",
+   "$y'-4e^y=0$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$y'+e^y=0$"
+  ],
+  "explanation": ""
  },
  {
   "id": 16,
@@ -242,7 +248,7 @@
  },
  {
   "id": 19,
-  "content": "Phần không tô đậm (phần trắng) trong hình vẽ, không kể các đường thẳng, biểu diễn tập nghiệm của hệ bất phương trình nào sau đây? Hình vẽ gồm hai đường thẳng: một đường thẳng cắt trục hoành tại $x=1$ và trục tung tại $y=-\\dfrac13$; một đường thẳng cắt trục hoành tại $x=-1$ và trục tung tại $y=-1$; phần trắng nằm phía trên cả hai đường thẳng đó.",
+  "content": "Phần không tô đậm trong hình vẽ bên (không kể các đường thẳng), biểu diễn tập nghiệm của hệ bất phương trình nào sau đây?<br><img src='file/tsa14-cau19.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -268,16 +274,18 @@
  },
  {
   "id": 21,
-  "content": "Số có dạng $\\overline{9AB5}$ chia hết cho $99$. Khi đó $A^2+B^2$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $16$",
-   "B. $13$",
-   "C. $15$",
-   "D. $9$"
+  "type": "drag_drop",
+  "content": "Số có dạng $\\overline{9AB5}$ chia hết cho $99$. Khi đó $A^2+B^2$ bằng [1].",
+  "choices": [
+   "$16$",
+   "$13$",
+   "$15$",
+   "$9$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$16$"
+  ],
+  "explanation": ""
  },
  {
   "id": 22,
@@ -369,16 +377,18 @@
  },
  {
   "id": 29,
-  "content": "Cho hàm số $f(x)$ nghịch biến trên $(0;+\\infty)$ và $f(1)=2025$. Khi đó tập nghiệm của bất phương trình $f(x)+\\log_{\\frac12}x<2025$ là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $(0;1)$",
-   "B. $[1;+\\infty)$",
-   "C. $\\mathbb{R}\\setminus[0;1]$",
-   "D. $(1;+\\infty)$"
+  "type": "drag_drop",
+  "content": "Cho hàm số $f(x)$ nghịch biến trên $(0;+\\infty)$ và $f(1)=2025$. Khi đó tập nghiệm của bất phương trình $f(x)+\\log_{\\frac12}x<2025$ là [1].",
+  "choices": [
+   "$(0;1)$",
+   "$[1;+\\infty)$",
+   "$\\mathbb{R}\\setminus[0;1]$",
+   "$(1;+\\infty)$"
   ],
-  "correctAnswer": "D"
+  "correctAnswer": [
+   "$(1;+\\infty)$"
+  ],
+  "explanation": ""
  },
  {
   "id": 30,
@@ -403,16 +413,18 @@
  },
  {
   "id": 32,
-  "content": "Trong một ma phương ta luôn có tổng các số trên mỗi hàng, mỗi cột và mỗi đường chéo chính đều bằng nhau. Giả sử tất cả các logarit trong ma phương ở hình bên đều xác định, biết rằng $xyz=a^mb^nc^p$, trong đó $m,n,p$ là các số hữu tỉ. Ma phương $3\\times3$ có hàng thứ nhất là $\\log a$, $\\log b$, $\\log z$; hàng thứ hai có ô giữa là $\\log y$ và ô cuối là $\\log c$ (ô đầu để trống); hàng thứ ba có ô đầu là $\\log x$ (hai ô còn lại để trống). Lúc này giá trị của biểu thức $m+n+p$ là",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $3$",
-   "B. $4$",
-   "C. $5$",
-   "D. $6$"
+  "type": "drag_drop",
+  "content": "Trong một ma phương ta luôn có tổng các số trên mỗi hàng, mỗi cột và mỗi đường chéo chính đều bằng nhau. Giả sử tất cả các logarit trong ma phương ở hình bên đều xác định, biết rằng $xyz=a^mb^nc^p$, trong đó $m,n,p$ là các số hữu tỉ. Lúc này giá trị của biểu thức $m+n+p$ là [1].<br><img src='file/tsa14-cau32.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "choices": [
+   "$3$",
+   "$4$",
+   "$5$",
+   "$6$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$3$"
+  ],
+  "explanation": ""
  },
  {
   "id": 33,
@@ -444,16 +456,18 @@
  },
  {
   "id": 35,
-  "content": "Cho đồ thị của hai hàm số $y=\\dfrac{k_1}{x}$ và $y=\\dfrac{k_2}{x}$ như hình vẽ. Biết rằng $A,B,C,D$ là các điểm nằm trên đồ thị của hai hàm số này sao cho $ABCD$ là hình thoi, trong đó $B$ và $D$ nằm trên đồ thị $y=\\dfrac{k_1}{x}$ ($B$ ở góc phần tư thứ ba, $D$ ở góc phần tư thứ nhất), $C$ và $A$ nằm trên đồ thị $y=\\dfrac{k_2}{x}$ ($C$ ở góc phần tư thứ hai, $A$ ở góc phần tư thứ tư), và góc tại đỉnh $C$ của hình thoi bằng $120^\\circ$. Giá trị của biểu thức $\\left|\\dfrac{k_1}{k_2}\\right|$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $4$",
-   "B. $5$",
-   "C. $6$",
-   "D. $3$"
+  "type": "drag_drop",
+  "content": "Cho đồ thị của hai hàm số $y=\\dfrac{k_1}{x}$ và $y=\\dfrac{k_2}{x}$ như hình vẽ bên. Biết rằng $A,B,C,D$ là các điểm nằm trên đồ thị của hai hàm số này sao cho $ABCD$ là hình thoi. Giá trị của biểu thức $\\left|\\dfrac{k_1}{k_2}\\right|$ bằng [1].<br><img src='file/tsa14-cau35.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "choices": [
+   "$4$",
+   "$5$",
+   "$6$",
+   "$3$"
   ],
-  "correctAnswer": "D"
+  "correctAnswer": [
+   "$3$"
+  ],
+  "explanation": ""
  },
  {
   "id": 36,
@@ -493,20 +507,22 @@
  },
  {
   "id": 39,
-  "content": "Cho một khối đa diện được ghép bởi $5$ khối tứ diện đều quanh một cạnh chung; hình chiếu vuông góc của khối đa diện này lên mặt phẳng vuông góc với cạnh chung được cho như hình vẽ, các tam giác bằng nhau và đều là tam giác cân, và góc hở còn lại giữa hai khối tứ diện ngoài cùng là $\\alpha$. Biết rằng $\\tan^2\\alpha=\\dfrac{a}{b}$ với $a,b$ là các số nguyên dương nguyên tố cùng nhau. Số các ước nguyên tố của $a+b$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $1$",
-   "B. $2$",
-   "C. $45$",
-   "D. $44$"
+  "type": "drag_drop",
+  "content": "Cho một khối đa diện được ghép bởi $5$ khối tứ diện đều; hình chiếu vuông góc của khối đa diện này được cho như hình vẽ bên, các tam giác bằng nhau và đều là tam giác cân, và góc hở còn lại giữa hai khối tứ diện ngoài cùng là $\\alpha$. Biết rằng $\\tan^2\\alpha=\\dfrac{a}{b}$ với $a,b$ là các số nguyên dương nguyên tố cùng nhau. Số các ước nguyên tố của $a+b$ bằng [1].<br><img src='file/tsa14-cau39.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "choices": [
+   "$1$",
+   "$2$",
+   "$45$",
+   "$44$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$1$"
+  ],
+  "explanation": ""
  },
  {
   "id": 40,
-  "content": "Một hình được tạo thành từ các hình vuông đơn vị bằng cách ghép nối liên tiếp các bản sao của nó, quan sát hình bên. Lần $1$ là một hình vuông đơn vị. Lần $2$ gồm $3$ bản sao của hình lần $1$ ghép thành hình chữ L (hai hình vuông ở hàng dưới và một hình vuông ở phía trên hình vuông dưới bên trái). Lần $3$ gồm $3$ bản sao của hình lần $2$ ghép theo cùng cách chữ L đó (một bản ở góc dưới bên trái, một bản ở góc dưới bên phải, một bản ở góc trên bên trái). Các lần tiếp theo tiếp tục quy luật này. Độ dài của đường in đậm (đường bao của hình, kể cả đường bao quanh lỗ hổng nếu có) ở lần $10$ là",
+  "content": "Một hình được tạo thành từ các hình vuông đơn vị bằng cách ghép nối liên tiếp các bản sao của nó, quan sát hình bên. Độ dài của đường in đậm ở lần $10$ là ......<br><img src='file/tsa14-cau40.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "",
   "type": "fill_blank",
   "options": [],

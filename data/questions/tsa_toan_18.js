@@ -15,16 +15,18 @@
  },
  {
   "id": 2,
-  "content": "Trong không gian $Oxyz$, cho điểm $A(2;1;1)$ và đường thẳng $d:\\dfrac{x-1}{1}=\\dfrac{y-2}{2}=\\dfrac{z-3}{-2}$. Khoảng cách từ $A$ đến đường thẳng $d$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $\\sqrt{5}$",
-   "B. $3\\sqrt{5}$",
-   "C. $\\dfrac{3\\sqrt{5}}{2}$",
-   "D. $2\\sqrt{5}$"
+  "type": "drag_drop",
+  "content": "Trong không gian $Oxyz$, cho điểm $A(2;1;1)$ và đường thẳng $d:\\dfrac{x-1}{1}=\\dfrac{y-2}{2}=\\dfrac{z-3}{-2}$. Khoảng cách từ $A$ đến đường thẳng $d$ bằng [1].",
+  "choices": [
+   "$\\sqrt{5}$",
+   "$3\\sqrt{5}$",
+   "$\\dfrac{3\\sqrt{5}}{2}$",
+   "$2\\sqrt{5}$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$\\sqrt{5}$"
+  ],
+  "explanation": ""
  },
  {
   "id": 3,
@@ -60,7 +62,7 @@
  },
  {
   "id": 5,
-  "content": "Cho hàm số đa thức bậc ba $y=f(x)$ có bảng biến thiên như sau:\n<table><tr><td>$x$</td><td>$-\\infty$</td><td></td><td>$0$</td><td></td><td>$2$</td><td></td><td>$+\\infty$</td></tr>\n<tr><td>$f'(x)$</td><td></td><td>$-$</td><td>$0$</td><td>$+$</td><td>$0$</td><td>$-$</td><td></td></tr>\n<tr><td>$f(x)$</td><td>$+\\infty$</td><td>$\\searrow$</td><td>$-2$</td><td>$\\nearrow$</td><td>$2$</td><td>$\\searrow$</td><td>$-\\infty$</td></tr></table>\nKhẳng định nào sau đây là đúng?",
+  "content": "Cho hàm số đa thức bậc ba $y=f(x)$ có bảng biến thiên như hình vẽ.<br><img src='file/tsa18-cau05.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Khẳng định nào sau đây là đúng?",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -142,16 +144,18 @@
  },
  {
   "id": 11,
-  "content": "Cho hình lăng trụ đứng $ABC.A'B'C'$ có $AA'=AB=AC=1$ và $\\widehat{BAC}=120^\\circ$. Gọi $I$ là trung điểm cạnh $CC'$. Cô-sin góc giữa hai mặt phẳng $(ABC)$ và $(AB'I)$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $\\dfrac{\\sqrt{30}}{10}$",
-   "B. $\\dfrac{\\sqrt{30}}{20}$",
-   "C. $\\dfrac{\\sqrt{370}}{20}$",
-   "D. $\\dfrac{\\sqrt{70}}{10}$"
+  "type": "drag_drop",
+  "content": "Cho hình lăng trụ đứng $ABC.A'B'C'$ có $AA'=AB=AC=1$ và $\\widehat{BAC}=120^\\circ$. Gọi $I$ là trung điểm cạnh $CC'$. Cô-sin góc giữa hai mặt phẳng $(ABC)$ và $(AB'I)$ bằng [1].",
+  "choices": [
+   "$\\dfrac{\\sqrt{30}}{10}$",
+   "$\\dfrac{\\sqrt{30}}{20}$",
+   "$\\dfrac{\\sqrt{370}}{20}$",
+   "$\\dfrac{\\sqrt{70}}{10}$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$\\dfrac{\\sqrt{30}}{10}$"
+  ],
+  "explanation": ""
  },
  {
   "id": 12,
@@ -282,16 +286,18 @@
  },
  {
   "id": 22,
-  "content": "Cho tứ diện $ABCD$. Gọi $M$ và $N$ lần lượt là trung điểm của $AB$ và $CD$. Biết rằng $\\overrightarrow{MN}=k\\left(\\overrightarrow{AC}+\\overrightarrow{BD}\\right)$, khi đó $k$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $\\dfrac{1}{3}$",
-   "B. $3$",
-   "C. $2$",
-   "D. $\\dfrac{1}{2}$"
+  "type": "drag_drop",
+  "content": "Cho tứ diện $ABCD$. Gọi $M$ và $N$ lần lượt là trung điểm của $AB$ và $CD$. Biết rằng $\\overrightarrow{MN}=k\\left(\\overrightarrow{AC}+\\overrightarrow{BD}\\right)$, khi đó $k$ bằng [1].",
+  "choices": [
+   "$\\dfrac{1}{3}$",
+   "$3$",
+   "$2$",
+   "$\\dfrac{1}{2}$"
   ],
-  "correctAnswer": "D"
+  "correctAnswer": [
+   "$\\dfrac{1}{2}$"
+  ],
+  "explanation": ""
  },
  {
   "id": 23,
@@ -349,7 +355,7 @@
  },
  {
   "id": 27,
-  "content": "Một cuộc khảo sát đã tiến hành xác định tuổi (theo năm) của $130$ chiếc ô tô. Kết quả điều tra được cho trong bảng sau:\n<table><tr><td>Số tuổi (theo năm)</td><td>$[0;4)$</td><td>$[4;8)$</td><td>$[8;12)$</td><td>$[12;16)$</td><td>$[20;24)$</td></tr>\n<tr><td>Số ô tô</td><td>$23$</td><td>$25$</td><td>$37$</td><td>$26$</td><td>$19$</td></tr></table>\nKhoảng biến thiên của mẫu số liệu trên bằng ..........",
+  "content": "Một cuộc khảo sát đã tiến hành xác định tuổi (theo năm) của $130$ chiếc ô tô. Kết quả điều tra được cho trong bảng sau<br><img src='file/tsa18-cau27.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Khoảng biến thiên của mẫu số liệu trên bằng ..........",
   "explanation": "",
   "type": "fill_blank",
   "options": [],
@@ -357,16 +363,18 @@
  },
  {
   "id": 28,
-  "content": "Cho hàm số đa thức $y=f(x)$ thỏa mãn $\\lim\\limits_{x\\to+\\infty}\\left(\\sqrt{f(x)}-2x\\right)=2$. Giá trị của giới hạn $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)-4x^2}{2x+3}$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $+\\infty$",
-   "B. $1$",
-   "C. $-\\infty$",
-   "D. $4$"
+  "type": "drag_drop",
+  "content": "Cho hàm số đa thức $y=f(x)$ thỏa mãn $\\lim\\limits_{x\\to+\\infty}\\left(\\sqrt{f(x)}-2x\\right)=2$. Giá trị của giới hạn $\\lim\\limits_{x\\to+\\infty}\\dfrac{f(x)-4x^2}{2x+3}$ bằng [1].",
+  "choices": [
+   "$+\\infty$",
+   "$1$",
+   "$-\\infty$",
+   "$4$"
   ],
-  "correctAnswer": "D"
+  "correctAnswer": [
+   "$4$"
+  ],
+  "explanation": ""
  },
  {
   "id": 29,
@@ -383,16 +391,18 @@
  },
  {
   "id": 30,
-  "content": "Sơ đồ chỗ ngồi của $8$ học sinh gồm $4$ nam và $4$ nữ là một bảng $3$ hàng $\\times$ $3$ cột, trong đó ô ở hàng $2$ cột $2$ (ô chính giữa) không được phép xếp chỗ cho học sinh, $8$ ô còn lại xếp $8$ học sinh. Khi xếp các học sinh vào sơ đồ trên, xác suất để ít nhất $2$ học sinh nam ngồi cạnh nhau (có thể ngồi cạnh theo chiều dọc) có thể viết được dưới dạng phân số tối giản $\\dfrac{a}{b}$. Giá trị của $a+b$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $64$",
-   "B. $65$",
-   "C. $68$",
-   "D. $69$"
+  "type": "drag_drop",
+  "content": "Hình bên phải là sơ đồ chỗ ngồi của $8$ học sinh gồm $4$ nam và $4$ nữ, trong đó ô ở hàng $2$ cột $2$ không được phép xếp chỗ cho học sinh.<br><img src='file/tsa18-cau30.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Khi xếp các học sinh vào sơ đồ trên, xác suất để ít nhất $2$ học sinh nam ngồi cạnh nhau (có thể ngồi cạnh theo chiều dọc) có thể viết được dưới dạng phân số tối giản $\\dfrac{a}{b}$. Giá trị của $a+b$ bằng [1].",
+  "choices": [
+   "$64$",
+   "$65$",
+   "$68$",
+   "$69$"
   ],
-  "correctAnswer": "D"
+  "correctAnswer": [
+   "$69$"
+  ],
+  "explanation": ""
  },
  {
   "id": 31,
@@ -409,7 +419,7 @@
  },
  {
   "id": 32,
-  "content": "Ma phương là bảng số mà tổng các số trên mỗi hàng, mỗi cột và mỗi đường chéo đều bằng nhau. Điền các số tự nhiên khác nhau từ $1$ đến $16$ vào các ô của ma phương $4\\times4$ như ở hình bên:\n<table><tr><td>$1$</td><td>$14$</td><td></td><td>$d$</td></tr>\n<tr><td>$12$</td><td>$7$</td><td>$a$</td><td>$9$</td></tr>\n<tr><td>$f$</td><td>$b$</td><td>$c$</td><td></td></tr>\n<tr><td>$e$</td><td>$2$</td><td>$3$</td><td></td></tr></table>\nXét tính đúng/sai của các mệnh đề sau:",
+  "content": "Ma phương là bảng số mà tổng các số trên mỗi hàng, mỗi cột và mỗi đường chéo đều bằng nhau. Điền các số tự nhiên khác nhau từ $1$ đến $16$ vào các ô của ma phương $4\\times4$ như ở hình bên:<br><img src='file/tsa18-cau32.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau:",
   "explanation": "",
   "type": "true_false",
   "options": [],
@@ -424,20 +434,22 @@
  },
  {
   "id": 33,
-  "content": "Dùng $5$ khối lập phương có cạnh bằng $1$ để tạo thành hình không gian $T_1$, gọi diện tích xung quanh của $T_1$ là $a_1$. Tiếp theo, xếp thêm $9$ khối vào $T_1$ để tạo thành hình không gian $T_2$, gọi diện tích xung quanh của $T_2$ là $a_2$. Sau đó, xếp thêm $16$ khối vào $T_2$ để tạo thành $T_3$, gọi diện tích xung quanh của $T_3$ là $a_3$. Các hình $T_1,T_2,T_3$ xếp theo kiểu bậc thang ở góc: nhìn từ phía trước, $T_1$ gồm một lớp vuông $2\\times2$ ở phía sau và $1$ khối ở phía trước dưới góc trái; $T_2$ gồm lớp vuông $3\\times3$ ở phía sau, lớp vuông $2\\times2$ ở giữa và $1$ khối ở phía trước; $T_3$ gồm các lớp vuông $4\\times4$, $3\\times3$, $2\\times2$, $1\\times1$ xếp chồng lệch về cùng một góc dưới. Tiếp tục theo cách này, để tạo hình thứ $T_{n+1}$, ta xếp thêm $(n+2)^2$ khối vào hình $T_n$, và gọi diện tích xung quanh của $T_{n+1}$ là $a_{n+1}$. Biết rằng $a_1=22$ và $a_2=48$, giá trị của $a_{10}$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $616$",
-   "B. $542$",
-   "C. $634$",
-   "D. $600$"
+  "type": "drag_drop",
+  "content": "Dùng $5$ khối lập phương có cạnh bằng $1$ để tạo thành hình không gian $T_1$, gọi diện tích xung quanh của $T_1$ là $a_1$. Tiếp theo, xếp thêm $9$ khối vào $T_1$ để tạo thành hình không gian $T_2$, gọi diện tích xung quanh của $T_2$ là $a_2$. Sau đó, xếp thêm $16$ khối vào $T_2$ để tạo thành $T_3$, gọi diện tích xung quanh của $T_3$ là $a_3$.<br><img src='file/tsa18-cau33.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Tiếp tục theo cách này, để tạo hình thứ $T_{n+1}$, ta xếp thêm $(n+2)^2$ khối vào hình $T_n$, và gọi diện tích xung quanh của $T_{n+1}$ là $a_{n+1}$. Biết rằng $a_1=22$ và $a_2=48$, giá trị của $a_{10}$ bằng [1].",
+  "choices": [
+   "$616$",
+   "$542$",
+   "$634$",
+   "$600$"
   ],
-  "correctAnswer": "A"
+  "correctAnswer": [
+   "$616$"
+  ],
+  "explanation": ""
  },
  {
   "id": 34,
-  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau:\n<table><tr><td>$x$</td><td>$-\\infty$</td><td></td><td>$0$</td><td></td><td>$1$</td><td></td><td>$+\\infty$</td></tr>\n<tr><td>$f(x)$</td><td>$-\\infty$</td><td>$\\nearrow$</td><td>$+\\infty$</td><td>$-\\infty$ $\\nearrow$</td><td>$3$</td><td>$\\searrow$</td><td>$-\\infty$</td></tr></table>\n(trên khoảng $(-\\infty;0)$ hàm số tăng từ $-\\infty$ đến $+\\infty$; trên khoảng $(0;1)$ hàm số tăng từ $-\\infty$ đến $3$; trên khoảng $(1;+\\infty)$ hàm số giảm từ $3$ đến $-\\infty$). Với các giá trị thực của tham số $m$, phương trình $f(|x|+m)=0$ có nhiều nhất bao nhiêu nghiệm?",
+  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như hình bên.<br><img src='file/tsa18-cau34.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Với các giá trị thực của tham số $m$, phương trình $f(|x|+m)=0$ có nhiều nhất bao nhiêu nghiệm?",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -450,20 +462,22 @@
  },
  {
   "id": 35,
-  "content": "Với số lẻ dương $n$, ký hiệu $n!!$ là tích của tất cả các số lẻ dương không vượt quá $n$, ví dụ $5!!=5\\cdot3\\cdot1=15$. Biết rằng $2025!!=31^k\\cdot A$ và $A$ không chia hết cho $31$, giá trị của $k$ bằng",
-  "explanation": "",
-  "type": "multiple_choice",
-  "options": [
-   "A. $31$",
-   "B. $32$",
-   "C. $33$",
-   "D. $34$"
+  "type": "drag_drop",
+  "content": "Với số lẻ dương $n$, ký hiệu $n!!$ là tích của tất cả các số lẻ dương không vượt quá $n$, ví dụ $5!!=5\\cdot3\\cdot1=15$. Biết rằng $2025!!=31^k\\cdot A$ và $A$ không chia hết cho $31$, giá trị của $k$ bằng [1].",
+  "choices": [
+   "$31$",
+   "$32$",
+   "$33$",
+   "$34$"
   ],
-  "correctAnswer": "D"
+  "correctAnswer": [
+   "$34$"
+  ],
+  "explanation": ""
  },
  {
   "id": 36,
-  "content": "Xét lưới tam giác đều cạnh $5$ (đơn vị là cạnh của ô tam giác nhỏ nhất), được chia thành các ô tam giác nhỏ cạnh $1$ bởi các đường song song với ba cạnh. Trong đó có hai ô được tô màu hồng: ô thứ nhất là ô tam giác ngược (đỉnh hướng xuống) ở dải ngang thứ ba kể từ đỉnh, là ô ngược thứ hai từ trái sang; ô thứ hai là ô tam giác xuôi (đỉnh hướng lên) ở dải ngang dưới cùng, là ô xuôi thứ hai từ trái sang. Hỏi có bao nhiêu tam giác có thể được vẽ theo các đường lưới sao cho chúng không chứa bất kỳ ô màu hồng nào?",
+  "content": "Xét lưới tam giác đã cho như hình vẽ bên, trong đó có hai ô được tô màu hồng.<br><img src='file/tsa18-cau36.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Hỏi có bao nhiêu tam giác có thể được vẽ theo các đường lưới sao cho chúng không chứa bất kỳ ô màu hồng nào?",
   "explanation": "",
   "type": "multiple_choice",
   "options": [
@@ -499,7 +513,7 @@
  },
  {
   "id": 39,
-  "content": "Cho một tấm nhựa acrylic hình vuông có cạnh dài bằng $1$ (đơn vị là mét), người ta cần cắt tấm nhựa này để tạo ra một bể cá hình lăng trụ bát giác đều, quan sát hình vẽ: ở giữa tấm nhựa là một bát giác đều để trống, quanh tám cạnh của bát giác là tám hình chữ nhật bằng nhau (hình khai triển của mặt xung quanh), các hình chữ nhật ở bốn phía trên, dưới, trái, phải chạm vào bốn cạnh của tấm nhựa vuông. Đặt $a$ là độ dài cạnh của bát giác đều, $x$ là chiều cao của hình lăng trụ (tức chiều rộng của mỗi hình chữ nhật). Xét tính đúng/sai của các mệnh đề sau:",
+  "content": "Cho một tấm nhựa acrylic có cạnh dài bằng $1$ (đơn vị là mét), người ta cần cắt tấm nhựa này để tạo ra một bể cá hình lăng trụ bát giác đều, quan sát hình vẽ bên phải. Đặt $a$ là độ dài cạnh của bát giác đều, $x$ là chiều cao của hình lăng trụ.<br><img src='file/tsa18-cau39.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Xét tính đúng/sai của các mệnh đề sau:",
   "explanation": "",
   "type": "true_false",
   "options": [],
