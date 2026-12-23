@@ -1345,7 +1345,7 @@
                 const stem = stems[index];
                 let questionHTML = `
                     <div id="question-${index + 1}" data-index="${index}" data-group="${examSplitLayout ? examQuestionPassageGroup[index] : 0}" class="exam-question-item flex items-start gap-4 mb-10 scroll-mt-6">
-                        <div class="exam-q-number w-10 h-10 shrink-0 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">${index + 1}</div>
+                        <div class="flex flex-col items-center gap-1 shrink-0"><div class="exam-q-number w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg">${index + 1}</div><span class="text-[11px] font-black tracking-widest text-blue-700">VLCM</span></div>
                         <span class="hsa-q-label hidden">Câu ${index + 1}</span>
                         <div class="pt-1 flex-1 text-lg text-gray-800 w-full min-w-0">
                             <div class="mb-4 leading-relaxed">${q.type === 'drag_drop' ? buildDragDropExamHTML(q, stem) : (q.type === 'fill_blank' ? fillBlankDisplayContent(q, stem) : stem)}</div>
@@ -3234,7 +3234,7 @@ function openSubmitModal() {
                 
                 let questionHTML = `
                     <div id="review-question-${index + 1}" data-group="${reviewSplitLayout ? reviewQuestionGroup[index] : 0}" class="review-question-item flex items-start gap-4 mb-8 scroll-mt-6 p-6 rounded-2xl border ${borderColor}">
-                        <div class="w-10 h-10 shrink-0 ${qColor} text-white rounded-full flex items-center justify-center font-bold text-lg shadow-sm">${index + 1}</div>
+                        <div class="flex flex-col items-center gap-1 shrink-0"><div class="w-10 h-10 ${qColor} text-white rounded-full flex items-center justify-center font-bold text-lg shadow-sm">${index + 1}</div><span class="text-[11px] font-black tracking-widest text-blue-700">VLCM</span></div>
                         <div class="pt-1 flex-1 text-lg text-gray-800 w-full">
                             <div class="mb-4 leading-relaxed font-medium">${q.type === 'drag_drop' ? buildDragDropReviewHTML(reviewSplitLayout ? {...q, content: reviewStems[index]} : q) : (q.type === 'fill_blank' ? fillBlankDisplayContent(reviewSplitLayout ? {...q, content: reviewStems[index]} : q) : (reviewSplitLayout ? reviewStems[index] : q.content))}</div>
                 `;
