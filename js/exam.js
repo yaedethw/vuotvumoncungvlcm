@@ -132,7 +132,7 @@
                     <span>Ngày sinh</span><b>${tsaEsc(dob)}</b>
                     <span>Kíp thi</span><b>${tsaEsc(examInfo.title)}</b>
                     <span>Thời gian</span><b>150 phút</b>
-                    <span>Mã định danh</span><b>TSAVLCM_${num}</b>
+                    <span>Mã định danh</span><b>${tsaEsc((currentUser && currentUser.sbd) || 'Chưa cập nhật')}</b>
                 </div>
                 <h3 class="tsa-lobby-h">Danh sách bài thi tiếp theo</h3>
                 ${activeIdx === 0 ? `<div class="warmup-row">
