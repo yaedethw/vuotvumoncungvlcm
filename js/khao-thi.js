@@ -60,6 +60,10 @@
         var d = new Date(ts), p = function (n) { return String(n).padStart(2, '0'); };
         return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
     }
+    function dateTimeFields(id, label, ts) {
+        var v = toLocalInput(ts), date = v ? v.slice(0, 10) : '', time = v ? v.slice(11) : '';
+        return '<label>' + label + '<span style="display:flex;gap:6px"><input id="' + id + '-date" type="date" required value="' + date + '" style="flex:1"><input id="' + id + '-time" type="text" required inputmode="numeric" placeholder="19:00" pattern="[0-9]{1,2}:[0-9]{2}" title="Giờ 24h, ví dụ 19:00" value="' + time + '" style="width:84px"></span></label>';
+    }
     function fmtDuration(sec) {
         sec = Math.max(0, Math.round(sec || 0));
         var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
@@ -368,9 +372,9 @@
             + '<option value="THPT"' + (d.examType === 'THPT' ? ' selected' : '') + '>THPT</option></select></label>'
             + '<label>Thời lượng làm bài (phút)<input id="kt-f-duration" type="number" min="10" max="300" value="' + (d.durationMin || 150) + '"></label>'
             + '<div id="kt-f-exam-pickers" class="kt-wide">' + examPickersHtml(d.examType, ids, d.examId) + '</div>'
-            + '<label>Mở đăng ký<input id="kt-f-reg-start" type="datetime-local" required value="' + toLocalInput(d.regStart) + '"></label>'
-            + '<label>Đóng đăng ký<input id="kt-f-reg-end" type="datetime-local" required value="' + toLocalInput(d.regEnd) + '"></label>'
-            + '<label>Giờ bắt đầu thi<input id="kt-f-exam-start" type="datetime-local" required value="' + toLocalInput(d.examStart) + '"></label>'
+            + dateTimeFields('kt-f-reg-start', 'Mở đăng ký', d.regStart)
+            + dateTimeFields('kt-f-reg-end', 'Đóng đăng ký', d.regEnd)
+            + dateTimeFields('kt-f-exam-start', 'Giờ bắt đầu thi', d.examStart)
             + '<label class="kt-wide">Giới thiệu<textarea id="kt-f-desc" rows="3" maxlength="1000" placeholder="Giới thiệu kỳ thi…">' + esc(d.description || '') + '</textarea></label>'
             + '<label class="kt-wide">Thể lệ<textarea id="kt-f-rules" rows="5" maxlength="3000">' + esc(d.rules || defaultRules()) + '</textarea></label>'
             + '<label class="kt-wide">Giải thưởng<textarea id="kt-f-prizes" rows="3" maxlength="1000" placeholder="🥇 Giải nhất: … (để trống thì hiện thông báo công bố sau)">' + esc(d.prizes || '') + '</textarea></label>'
@@ -499,7 +503,7 @@
         ev.preventDefault();
         if (!isTeacher()) return false;
         var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
-        var ts = function (id) { var v = val(id); return v ? new Date(v).getTime() : 0; };
+        var ts = function (id) { var d = val(id + '-date'), t = val(id + '-time'); if (!d || !t) return 0; var p = t.split(':'); return new Date(d + 'T' + String(p[0]).padStart(2, '0') + ':' + p[1]).getTime() || 0; };
         var type = val('kt-f-type');
         var data = {
             name: val('kt-f-name'), examType: type,
