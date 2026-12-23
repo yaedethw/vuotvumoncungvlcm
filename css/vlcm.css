@@ -4468,3 +4468,7 @@ body:not(.theme-light) #view-home .home-stat,body:not(.theme-light) #view-home .
 
 /* Thẻ câu hỏi xem đáp án: nền trắng khung xanh (v308) */
 .review-question-item{background:#fff!important;border:2px solid #2563eb!important}
+
+/* Căn thẳng hàng ô tròn số câu + [VLCM] + dòng đầu nội dung (v314) */
+.exam-question-item,.review-question-item{align-items:flex-start}
+.exam-question-item>div:first-child,.review-question-item>div:first-child{height:40px}
