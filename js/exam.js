@@ -3121,6 +3121,7 @@ function openSubmitModal() {
             
             const examInfo = examsMeta.find(e => e.id === currentExamId);
             document.getElementById('review-exam-title').innerText = examInfo ? examInfo.title : "Bài thi";
+            if (typeof window.vlcmTrackSolution === 'function') window.vlcmTrackSolution(examInfo ? examInfo.title : currentExamId);
 
             const examQuestionsData = allExamsData[currentExamId] || [];
             

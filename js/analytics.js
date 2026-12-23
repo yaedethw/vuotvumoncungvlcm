@@ -34,7 +34,7 @@
         'course-thpt-list': 'Khóa học THPT', 'campfire': 'Phòng Thực Chiến & Room VLCM',
         'realtime-exam': 'Phòng Thi Trực Tiếp', 'documents': 'Tài liệu học tập',
         'history': 'Lịch sử làm bài', 'weakness': 'Phân tích điểm yếu',
-        'daily': 'Thử thách hôm nay', 'khao-thi': 'Khảo thí', 'settings': 'Cài đặt tài khoản',
+        'daily': 'Thử thách hôm nay', 'loi-giai': 'Xem lời giải', 'khao-thi': 'Khảo thí', 'settings': 'Cài đặt tài khoản',
         'analytics': 'Thống kê truy cập', 'dang-nhap': 'Màn hình đăng nhập',
         'gioi-thieu': 'Giới thiệu', 'tsa': 'Trang TSA', 'hsa': 'Trang HSA',
         'thpt': 'Trang THPT', 'phong-thuc-chien': 'Trang Phòng Thực Chiến',
@@ -140,6 +140,17 @@
             });
         }
     }
+
+    // ---------- Xem lời giải: ai mở xem đáp án chi tiết ----------
+    window.vlcmTrackSolution = function (examName) {
+        try {
+            var date = vnDateKey();
+            increment('leaderboard/_analytics/' + date + '/pages/loi-giai');
+            fbPut('leaderboard/_analytics/' + date + '/solutions/' + sessionKey() + '-' + Date.now().toString(36), {
+                name: displayName(), exam: String(examName || '').slice(0, 120), at: Date.now()
+            });
+        } catch (e) {}
+    };
 
     // ---------- Presence: ai đang online ----------
     function heartbeat() {
