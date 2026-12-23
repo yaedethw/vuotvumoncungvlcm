@@ -3442,3 +3442,5 @@ function toggleExplanation(index) {
             fastSmoothScroll(scrollContainer, questionElement, 320, 24);
         }
 
+
+document.addEventListener('click',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest('.exam-question-item,.review-question-item')){var o=document.createElement('div');o.className='vlcm-img-zoom';o.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.88);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:24px';var i=document.createElement('img');i.src=t.src;i.style.cssText='max-width:96vw;max-height:92vh;background:#fff;border-radius:12px';o.appendChild(i);o.onclick=function(){o.remove()};document.body.appendChild(o);}});

@@ -4486,3 +4486,6 @@ body:not(.theme-light) #view-home .home-stat,body:not(.theme-light) #view-home .
 .tsa-lab-logo-text{color:#141414!important;font-size:22px!important;letter-spacing:.5px}
 #view-active-exam.tsa-lab #active-exam-title{font-size:16px!important;font-weight:700!important;color:#141414!important}
 #tsa-lab-code{color:#5a5a5a!important;background:#fff;border:1px solid #e7e5de;border-radius:999px;padding:3px 10px;font-size:12.5px!important;font-weight:700!important}
+
+/* Ảnh câu hỏi vừa mắt, bấm phóng to (v322) */
+.exam-question-item img,.review-question-item img{max-width:min(520px,100%)!important;max-height:420px!important;width:auto;height:auto;object-fit:contain;display:block;margin:14px auto;border-radius:10px;cursor:zoom-in}
