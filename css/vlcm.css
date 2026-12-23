@@ -4402,3 +4402,19 @@ body.tsa-warmup-open #vlcm-tools-fab, body.tsa-warmup-open #vlcm-tools-menu { di
 .vlcm-practice-btn{width:100%;padding:16px;font-size:18px;border-radius:14px;box-shadow:none}
 .vlcm-room-tsa .vlcm-practice-btn{background:#dc2626}.vlcm-room-hsa .vlcm-practice-btn{background:#16a34a}.vlcm-room-thpt .vlcm-practice-btn{background:#ea580c}
 @media(max-width:900px){.vlcm-practice-hero{padding:22px 18px}.vlcm-practice-title{font-size:34px}}
+
+/* === Đồng bộ phông nền toàn web (v295): một nền phẳng duy nhất cho
+   mọi màn hình trong app, đổi qua lại không lệch màu/gradient. === */
+#app-container main.bg-study-depth{background:#0d1e3b!important}
+#app-container main.bg-study-depth::before,#app-container main.bg-study-depth::after{display:none!important}
+body.theme-light #app-container main.bg-study-depth{background:#f4f6fa!important}
+#app-container main>div{background:transparent}
+/* Phòng luyện theo đúng nền chung của theme đang dùng */
+body:not(.theme-light) .vlcm-practice-hero{background:#102548!important;color:#f1f5f9!important;border-color:rgba(147,197,253,.25)}
+body:not(.theme-light) .vlcm-practice-title{color:#fff}
+body:not(.theme-light) .vlcm-practice-desc{color:#cbd5e1}
+body:not(.theme-light) .vlcm-practice-stats span{background:#0d1e3b;color:#e2e8f0;border-color:rgba(147,197,253,.3)}
+body:not(.theme-light) .vlcm-room-card{background:#152a4e;color:#f1f5f9;border-color:rgba(147,197,253,.22)}
+body:not(.theme-light) .vlcm-room-sub{color:#94a3b8}
+body:not(.theme-light) .vlcm-room-facts{color:#cbd5e1}
+body.theme-light .vlcm-practice-hero{background:#fff!important}
