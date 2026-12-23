@@ -336,7 +336,7 @@
     // ---------- giáo viên ----------
     function examOptions(type, category, selected) {
         return (typeof examsMeta !== 'undefined' ? examsMeta : [])
-            .filter(function (e) { return e.type === type && (!category || e.category === category) && !e.hideFromList; })
+            .filter(function (e) { return e.type === type && (!category || e.category === category); })
             .map(function (e) {
                 return '<option value="' + esc(e.id) + '"' + (e.id === selected ? ' selected' : '') + '>'
                     + esc(e.title) + ' · ' + e.questionsCount + ' câu · ' + e.time + ' phút</option>';

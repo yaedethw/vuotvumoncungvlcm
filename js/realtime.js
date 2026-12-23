@@ -51,6 +51,7 @@
             const seenExamIds = new Set();
             (typeof examsMeta !== 'undefined' ? examsMeta : []).forEach(exam => {
                 seenExamIds.add(exam.id);
+                if (exam.hideFromList) return;
                 if (normalizedSubject !== 'all' && rtExamSubject(exam) !== normalizedSubject) return;
                 (allExamsData[exam.id] || []).forEach(q => {
                     if (q.type === 'multiple_choice') pool.push(q);

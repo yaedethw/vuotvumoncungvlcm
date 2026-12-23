@@ -268,7 +268,7 @@
         }
         async function prepareTsaWarmupPool() {
             const comboIds = (typeof tsaComboSession !== 'undefined' && tsaComboSession) ? tsaComboSession.examIds : [];
-            const others = examsMeta.filter(e => e.type === 'TSA' && e.category === 'math' && !comboIds.includes(e.id) && e.id !== currentExamId);
+            const others = examsMeta.filter(e => e.type === 'TSA' && e.category === 'math' && !e.hideFromList && !comboIds.includes(e.id) && e.id !== currentExamId);
             const picked = others.sort(() => Math.random() - 0.5).slice(0, 3);
             await Promise.all(picked.map(e => ensureExamQuestions(e.id)));
             let pool = [];

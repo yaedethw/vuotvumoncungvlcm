@@ -268,7 +268,7 @@
 
         // --- GHÉP ĐỀ ---
         function mixedSourceExams(subject) {
-            return examsMeta.filter(e => e.type === 'THPT' && e.subject === subject && !e.isMixed);
+            return examsMeta.filter(e => e.type === 'THPT' && e.subject === subject && !e.isMixed && !e.hideFromList);
         }
         function shuffleCopy(arr, rng) {
             const a = [...arr];

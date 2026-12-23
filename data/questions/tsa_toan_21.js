@@ -29,16 +29,16 @@
  },
  {
   "id": 21003,
-  "content": "Cho góc nhọn $\\alpha$ thỏa mãn $\\sin\\alpha=\\dfrac35$. Giá trị của $\\cos 2\\alpha$ bằng",
+  "content": "Cho hàm số $y=x^4-2(m-1)x^2+m$ với $m$ là tham số thực. Biết đồ thị hàm số có ba điểm cực trị tạo thành một tam giác vuông. Giá trị của $m$ bằng",
   "type": "multiple_choice",
   "options": [
-   "A. $\\dfrac{24}{25}$.",
-   "B. $\\dfrac{9}{25}$.",
-   "C. $\\dfrac{7}{25}$.",
-   "D. $-\\dfrac{7}{25}$."
+   "A. $m=0$.",
+   "B. $m=2$.",
+   "C. $m=3$.",
+   "D. $m=\\dfrac32$."
   ],
-  "correctAnswer": "C",
-  "explanation": "Dùng công thức nhân đôi $\\cos 2\\alpha=1-2\\sin^2\\alpha=1-2\\cdot\\dfrac{9}{25}=1-\\dfrac{18}{25}=\\dfrac{7}{25}$. Chọn C."
+  "correctAnswer": "B",
+  "explanation": "$y'=4x^3-4(m-1)x=4x\\big(x^2-(m-1)\\big)$. Ba điểm cực trị tồn tại khi $m&gt;1$, gồm $A(0;m)$ và $B\\big(-\\sqrt{m-1};-(m-1)^2+m\\big)$, $C\\big(\\sqrt{m-1};-(m-1)^2+m\\big)$. Do tính đối xứng qua trục $Oy$, tam giác $ABC$ cân tại $A$ nên góc vuông phải ở $A$. Ta có $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-(m-1)+(m-1)^4=(m-1)\\big((m-1)^3-1\\big)$. Cho biểu thức bằng $0$ và dùng $m&gt;1$ được $(m-1)^3=1$, tức $m=2$. Chọn B."
  },
  {
   "id": 21004,
@@ -129,16 +129,16 @@
  },
  {
   "id": 21010,
-  "content": "Một ứng dụng nghe nhạc có $8$ bài hát yêu thích. Số cách chọn có thứ tự $3$ bài khác nhau để mở đầu danh sách phát là",
+  "content": "Chọn ngẫu nhiên một tập con gồm $4$ phần tử của tập $\\{1;2;\\ldots;10\\}$. Xác suất để tập được chọn không chứa hai số nguyên liên tiếp nào bằng",
   "type": "multiple_choice",
   "options": [
-   "A. $336$ cách.",
-   "B. $512$ cách.",
-   "C. $120$ cách.",
-   "D. $56$ cách."
+   "A. $\\dfrac{1}{12}$.",
+   "B. $\\dfrac{1}{6}$.",
+   "C. $\\dfrac{5}{42}$.",
+   "D. $\\dfrac{2}{15}$."
   ],
-  "correctAnswer": "A",
-  "explanation": "Bài đầu có $8$ cách chọn, bài thứ hai có $7$ cách, bài thứ ba có $6$ cách. Theo quy tắc nhân: $8\\cdot7\\cdot6=336$ cách. Chọn A."
+  "correctAnswer": "B",
+  "explanation": "Tổng số tập con $4$ phần tử là $C_{10}^{4}=210$. Gọi các phần tử được chọn là $a_1&lt;a_2&lt;a_3&lt;a_4$ với $a_{i+1}\\ge a_i+2$. Đặt $b_i=a_i-(i-1)$ thì $1\\le b_1&lt;b_2&lt;b_3&lt;b_4\\le7$, số cách chọn là $C_7^4=35$. Xác suất bằng $\\dfrac{35}{210}=\\dfrac16$. Chọn B."
  },
  {
   "id": 21011,
@@ -198,20 +198,21 @@
  },
  {
   "id": 21015,
-  "content": "Kéo thả giá trị đúng vào mỗi ô: $\\sin30^\\circ=$ [1]; $\\cos30^\\circ=$ [2]; $\\tan45^\\circ=$ [3].",
+  "content": "Kéo thả giá trị đúng vào mỗi ô: $\\displaystyle\\lim_{x\\to+\\infty}x\\big(\\sqrt{x^2+3}-x\\big)=$ [1]; $\\displaystyle\\int_0^{\\pi}\\sin^4x\\,dx=$ [2]; $\\displaystyle\\sum_{k=1}^{+\\infty}\\dfrac{k}{2^k}=$ [3].",
   "type": "drag_drop",
   "choices": [
-   "$\\dfrac12$",
-   "$\\dfrac{\\sqrt3}{2}$",
-   "$1$",
-   "$\\sqrt3$"
-  ],
-  "correctAnswer": [
-   "$\\dfrac12$",
-   "$\\dfrac{\\sqrt3}{2}$",
+   "$\\dfrac32$",
+   "$\\dfrac{3\\pi}{8}$",
+   "$2$",
+   "$\\dfrac{\\pi}{2}$",
    "$1$"
   ],
-  "explanation": "Các giá trị lượng giác đặc biệt: $\\sin30^\\circ=\\dfrac12$, $\\cos30^\\circ=\\dfrac{\\sqrt3}{2}$, $\\tan45^\\circ=1$."
+  "correctAnswer": [
+   "$\\dfrac32$",
+   "$\\dfrac{3\\pi}{8}$",
+   "$2$"
+  ],
+  "explanation": "Nhân liên hợp: $x\\big(\\sqrt{x^2+3}-x\\big)=\\dfrac{3x}{\\sqrt{x^2+3}+x}\\to\\dfrac32$. Hạ bậc: $\\sin^4x=\\dfrac{3-4\\cos2x+\\cos4x}{8}$ nên tích phân từ $0$ đến $\\pi$ bằng $\\dfrac{3\\pi}{8}$. Đặt $S=\\sum k/2^k$; $S-\\dfrac12S=\\sum 1/2^k=1$ nên $S=2$."
  },
  {
   "id": 21016,
@@ -260,11 +261,11 @@
  },
  {
   "id": 21019,
-  "content": "Một cấp số nhân có số hạng đầu $u_1=3$ và công bội $q=2$. Tổng $8$ số hạng đầu tiên của cấp số nhân đó bằng ..........",
+  "content": "Biết $\\displaystyle\\sum_{k=1}^{2025}\\dfrac{1}{k^2+3k+2}=\\dfrac{a}{b}$ với $a,b$ là các số nguyên dương và phân số tối giản. Giá trị của $a+b$ bằng ..........",
   "type": "fill_blank",
   "options": [],
-  "correctAnswer": "765",
-  "explanation": "Tổng $n$ số hạng đầu của cấp số nhân: $S_n=u_1\\dfrac{q^n-1}{q-1}$. Với $u_1=3$, $q=2$, $n=8$: $S_8=3(2^8-1)=3\\cdot255=765$."
+  "correctAnswer": "6079",
+  "explanation": "Ta có $\\dfrac{1}{k^2+3k+2}=\\dfrac{1}{(k+1)(k+2)}=\\dfrac{1}{k+1}-\\dfrac{1}{k+2}$. Tổng triệt tiêu còn $\\dfrac12-\\dfrac{1}{2027}=\\dfrac{2025}{4054}$, phân số tối giản vì $4054=2\\cdot2027$ và $2025$ không chia hết cho $2027$. Vậy $a+b=2025+4054=6079$."
  },
  {
   "id": 21020,
@@ -343,20 +344,21 @@
  },
  {
   "id": 21025,
-  "content": "Kéo thả đạo hàm đúng vào mỗi ô: $(x^3)'=$ [1]; $(e^{2x})'=$ [2]; $(\\ln x)'=$ [3] (với $x&gt;0$).",
+  "content": "Kéo thả giá trị đúng vào mỗi ô: đạo hàm cấp mười của $f(x)=e^x\\sin x$ tại $x=0$ là $f^{(10)}(0)=$ [1]; $\\displaystyle\\int_0^1\\dfrac{\\ln(1+x)}{1+x^2}\\,dx=$ [2]; $\\displaystyle\\lim_{x\\to0}\\dfrac{e^{2x}-1-2x}{x^2}=$ [3].",
   "type": "drag_drop",
   "choices": [
-   "$3x^2$",
-   "$2e^{2x}$",
-   "$\\dfrac1x$",
-   "$e^{2x}$"
+   "$32$",
+   "$\\dfrac{\\pi\\ln2}{8}$",
+   "$2$",
+   "$-32$",
+   "$\\dfrac{\\pi\\ln2}{4}$"
   ],
   "correctAnswer": [
-   "$3x^2$",
-   "$2e^{2x}$",
-   "$\\dfrac1x$"
+   "$32$",
+   "$\\dfrac{\\pi\\ln2}{8}$",
+   "$2$"
   ],
-  "explanation": "Áp dụng các công thức đạo hàm cơ bản: $(x^3)'=3x^2$; $(e^{2x})'=2e^{2x}$ (đạo hàm hàm hợp); $(\\ln x)'=\\dfrac1x$."
+  "explanation": "Viết $e^x\\sin x=\\operatorname{Im}e^{(1+i)x}$ nên $f^{(10)}(0)=\\operatorname{Im}(1+i)^{10}=\\operatorname{Im}\\big((2i)^5\\big)=\\operatorname{Im}(32i)=32$. Với tích phân, đặt $x=\\tan t$ được $\\int_0^{\\pi/4}\\ln(1+\\tan t)\\,dt$; dùng tính đối xứng $t\\mapsto\\dfrac{\\pi}{4}-t$ và $(1+\\tan t)\\big(1+\\tan\\big(\\dfrac{\\pi}{4}-t\\big)\\big)=2$ suy ra tích phân bằng $\\dfrac{\\pi\\ln2}{8}$. Giới hạn cuối dùng khai triển $e^{2x}=1+2x+2x^2+o(x^2)$ nên bằng $2$."
  },
  {
   "id": 21026,

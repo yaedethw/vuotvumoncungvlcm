@@ -635,7 +635,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             const tsaContainer = document.getElementById('tsa-exam-container');
             tsaContainer.innerHTML = '';
             
-            const filteredExams = examsMeta.filter(exam => exam.type === 'TSA' && exam.category === category);
+            const filteredExams = examsMeta.filter(exam => exam.type === 'TSA' && exam.category === category && !exam.hideFromList);
 
             if (filteredExams.length === 0) {
                 tsaContainer.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500 bg-white rounded-2xl border border-gray-100 font-semibold shadow-sm">Chưa có đề thi nào trong mục này.</div>`;
@@ -663,7 +663,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             if (!hsaContainer) return;
             hsaContainer.innerHTML = '';
             
-            const filteredExams = examsMeta.filter(exam => exam.type === 'HSA' && exam.category === category);
+            const filteredExams = examsMeta.filter(exam => exam.type === 'HSA' && exam.category === category && !exam.hideFromList);
 
             if (filteredExams.length === 0) {
                 hsaContainer.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500 bg-white rounded-2xl border border-gray-100 font-semibold shadow-sm">Chưa có đề thi HSA nào trong mục này.</div>`;
@@ -719,10 +719,10 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             searchView.classList.remove('hidden');
             searchView.classList.add('block');
 
-            const matched = examsMeta.filter(e => 
+            const matched = examsMeta.filter(e => !e.hideFromList && (
                 e.title.toLowerCase().includes(q) || 
                 e.type.toLowerCase().includes(q) || 
-                (e.subject && e.subject.toLowerCase().includes(q))
+                (e.subject && e.subject.toLowerCase().includes(q)))
             );
 
             document.getElementById('search-Summary-text').innerText = `Tìm thấy ${matched.length} đề thi khớp với từ khóa "${keyword}"`;

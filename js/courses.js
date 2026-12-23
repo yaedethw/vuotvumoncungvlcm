@@ -105,7 +105,7 @@
 
         function getTsaPracticeExams(sectionId) {
             return (typeof examsMeta !== 'undefined' ? examsMeta : [])
-                .filter(exam => exam.type === 'TSA' && exam.category === sectionId);
+                .filter(exam => exam.type === 'TSA' && exam.category === sectionId && !exam.hideFromList);
         }
 
         function setTsaCourseSubtitle(text) {

@@ -311,6 +311,7 @@
     function filteredExams() {
         var keyword = state.search.trim().toLowerCase();
         return getExamsMeta().filter(function (meta) {
+            if (meta.hideFromList) return false;
             if (state.filter !== 'ALL' && meta.type !== state.filter) return false;
             if (keyword && String(meta.title || '').toLowerCase().indexOf(keyword) === -1) return false;
             return true; // câu hỏi chỉ tải khi học sinh bấm mở đề

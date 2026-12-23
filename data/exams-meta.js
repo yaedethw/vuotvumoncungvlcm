@@ -207,7 +207,7 @@ const examsMeta = [
         isVip: true,
     },
     {
-        id: "tsa_toan_21",
+        id: "tsa_toan_21", hideFromList: true,
         type: "TSA",
         category: "math",
         title: "VLCMA021 - Tư Duy Toán Học",
@@ -320,7 +320,7 @@ const examsMeta = [
         isVip: true,
     },
     {
-        id: "tsa_dochieu_21",
+        id: "tsa_dochieu_21", hideFromList: true,
         type: "TSA",
         category: "reading",
         title: "VLCMA021 - Tư Duy Đọc Hiểu",
@@ -432,7 +432,7 @@ const examsMeta = [
         isVip: true,
     },
     {
-        id: "tsa_khoahoc_21",
+        id: "tsa_khoahoc_21", hideFromList: true,
         type: "TSA",
         category: "science",
         title: "VLCMA021 - Tư Duy Khoa Học",

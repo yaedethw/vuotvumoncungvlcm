@@ -83,7 +83,7 @@
         var pool = [];
         Object.keys(window.allExamsData || {}).sort().forEach(function (examId) {
             var meta = metaById[examId];
-            if (!meta) return;
+            if (!meta || meta.hideFromList) return;
             var ok = (meta.type === 'TSA' && meta.category === 'math') ||
                      (meta.type === 'HSA' && meta.category === 'math') ||
                      (meta.type === 'THPT' && ['math', 'physics', 'chemistry', 'biology'].includes(meta.subject || meta.category));
