@@ -37,6 +37,19 @@
         return email().toLowerCase() === 'trhuyvan270809@gmail.com' ||
             !!(u && (u.isAdmin || u.role === 'admin' || u.role === 'teacher'));
     }
+    // Duyệt đăng ký: đăng ký mới là 'pending', giáo viên duyệt mới
+    // được vào thi. Đăng ký cũ không có status coi như đã duyệt.
+    function regStatus(reg) {
+        if (!reg) return null;
+        return ['pending', 'approved', 'rejected'].indexOf(reg.status) >= 0 ? reg.status : 'approved';
+    }
+    function regStatusLabel(st) {
+        return st === 'pending' ? 'Chờ duyệt' : st === 'rejected' ? 'Bị từ chối' : 'Đã duyệt';
+    }
+    function regStatusBadge(reg) {
+        var st = regStatus(reg);
+        return '<span class="kt-reg-badge kt-reg-' + st + '">' + regStatusLabel(st) + '</span>';
+    }
     function toast(msg) { if (typeof showToast === 'function') showToast(msg); else alert(msg); }
     function fb(path) { return FIREBASE_DB_URL + '/' + path + '.json'; }
     function fbFetch(path, opts) {
@@ -235,10 +248,14 @@
             + '<li><span>Thời gian đăng ký:</span><b>' + fmtD(ex.regStart) + ' - ' + fmtD(ex.regEnd) + '</b></li>'
             + '<li><span>Thời gian thi:</span><b>' + fmtDT(ex.examStart) + '</b></li>'
             + '<li><span>Công bố điểm IRT:</span><b>' + (ex.resultReleaseAt ? fmtDT(ex.resultReleaseAt) : 'Chưa công bố') + '</b></li>'
+            + (myReg ? '<li><span>Trạng thái đăng ký:</span>' + regStatusBadge(myReg) + '</li>' : '')
             + '</ul>'
             + '<div class="kt-result-foot">'
             + '<button type="button" class="kt-result-link" onclick="vlcmKhaoThiViewResult()">Xem kết quả</button>'
-            + '<span class="kt-result-status">' + (myResult ? 'Đã nộp bài' : 'Đã đăng ký') + '</span>'
+            + (myResult ? '<span class="kt-result-status">Đã nộp bài</span>'
+                : regStatus(myReg) === 'pending' ? '<span class="kt-result-status kt-result-status-pending">Chờ duyệt</span>'
+                : regStatus(myReg) === 'rejected' ? '<span class="kt-result-status kt-result-status-rejected">Bị từ chối</span>'
+                : '<span class="kt-result-status">Đã đăng ký</span>')
             + '</div></section>';
     }
     function renderExamDetail(ex, list) {
@@ -303,19 +320,30 @@
                 + (myResult.total ? ' · Đúng ' + myResult.correct + '/' + myResult.total + ' câu' : '')
                 + ' · Thời gian ' + fmtDuration(myResult.timeSec) + '. Xem vị trí của bạn ở bảng xếp hạng bên dưới.</p>';
         } else if (phase === 'live') {
-            if (myReg || isTeacher()) {
+            if (isTeacher() || regStatus(myReg) === 'approved') {
                 html += '<h2>🔴 Đã tới giờ thi!</h2><p class="kt-text">Bấm nút dưới đây để vào phòng thi. Bài nộp đầu tiên sẽ được tính xếp hạng.</p>'
                     + '<button type="button" class="kt-btn kt-btn-red kt-btn-big" onclick="vlcmKhaoThiEnter()">▶️ Vào thi ngay</button>';
+            } else if (regStatus(myReg) === 'pending') {
+                html += '<h2>⏳ Đang chờ duyệt đăng ký</h2><p class="kt-text">Đăng ký của bạn đang chờ giáo viên duyệt. Được duyệt xong bạn mới vào thi được nhé.</p>'
+                    + '<button type="button" class="kt-btn kt-btn-disabled" disabled>🔒 Vào thi (chờ duyệt)</button>';
+            } else if (regStatus(myReg) === 'rejected') {
+                html += '<h2>🚫 Đăng ký bị từ chối</h2><p class="kt-text">Đăng ký của bạn chưa được duyệt nên chưa vào thi được. Bạn kiểm tra lại thông tin rồi đăng ký lại nhé.</p>'
+                    + registerFormHtml(ex);
             } else {
-                html += '<h2>🔴 Kỳ thi đang diễn ra</h2><p class="kt-text">Bạn chưa đăng ký kỳ này. Đăng ký nhanh ở dưới rồi vào thi luôn nhé.</p>'
+                html += '<h2>🔴 Kỳ thi đang diễn ra</h2><p class="kt-text">Bạn chưa đăng ký kỳ này. Đăng ký ở dưới và chờ giáo viên duyệt nhé.</p>'
                     + registerFormHtml(ex);
             }
         } else if (phase === 'registering' || phase === 'upcoming') {
-            if (myReg) {
-                html += '<h2>✅ Bạn đã đăng ký</h2><p class="kt-text">Thí sinh: <b>' + esc(myReg.name || '') + '</b>'
+            if (myReg && regStatus(myReg) === 'rejected') {
+                html += '<h2>🚫 Đăng ký bị từ chối</h2><p class="kt-text">Đăng ký của bạn chưa được duyệt. Bạn kiểm tra lại thông tin rồi đăng ký lại nhé.</p>'
+                    + registerFormHtml(ex);
+            } else if (myReg) {
+                var pending = regStatus(myReg) === 'pending';
+                html += '<h2>' + (pending ? '⏳ Đang chờ duyệt đăng ký' : '✅ Bạn đã đăng ký') + '</h2><p class="kt-text">Thí sinh: <b>' + esc(myReg.name || '') + '</b>'
                     + (myReg.school ? ' · ' + esc(myReg.school) : '') + (myReg.province ? ' · ' + esc(myReg.province) : '')
-                    + '. Hẹn gặp bạn lúc <b>' + fmtDT(ex.examStart) + '</b> — nút Vào thi sẽ mở đúng giờ.</p>'
-                    + '<button type="button" class="kt-btn kt-btn-disabled" disabled>🔒 Vào thi (mở lúc ' + fmtDT(ex.examStart) + ')</button>';
+                    + (pending ? '. Giáo viên duyệt xong, nút Vào thi sẽ mở đúng giờ <b>' + fmtDT(ex.examStart) + '</b>.</p>'
+                        : '. Hẹn gặp bạn lúc <b>' + fmtDT(ex.examStart) + '</b> — nút Vào thi sẽ mở đúng giờ.</p>')
+                    + '<button type="button" class="kt-btn kt-btn-disabled" disabled>🔒 Vào thi (' + (pending ? 'chờ duyệt' : 'mở lúc ' + fmtDT(ex.examStart)) + ')</button>';
             } else if (phase === 'upcoming') {
                 html += '<h2>⏳ Chưa mở đăng ký</h2><p class="kt-text">Đăng ký mở lúc <b>' + fmtDT(ex.regStart) + '</b>. Bạn quay lại sau nhé.</p>';
             } else if (now > (ex.regEnd || Infinity)) {
@@ -416,7 +444,8 @@
             + (editing ? '<button type="button" class="kt-btn kt-btn-danger" onclick="vlcmKhaoThiDelete()">🗑️ Xóa kỳ này</button>' : '')
             + '</div>';
         if (!state.formOpen && !editing) {
-            html += '<p class="kt-text">Bấm "Tạo kỳ khảo thí mới" để mở đại hội thi thử: chọn đề, đặt lịch đăng ký và giờ thi, học sinh sẽ đăng ký và thi đúng giờ.</p></section>';
+            html += '<p class="kt-text">Bấm "Tạo kỳ khảo thí mới" để mở đại hội thi thử: chọn đề, đặt lịch đăng ký và giờ thi, học sinh sẽ đăng ký và thi đúng giờ.</p>'
+                + teacherRegListHtml(ex) + '</section>';
             return html;
         }
         html += '<form class="kt-form kt-form-teacher" onsubmit="return vlcmKhaoThiSave(event)">'
@@ -435,7 +464,45 @@
             + '<label class="kt-wide">Thể lệ<textarea id="kt-f-rules" rows="5" maxlength="3000">' + esc(d.rules || defaultRules()) + '</textarea></label>'
             + '<label class="kt-wide">Giải thưởng<textarea id="kt-f-prizes" rows="3" maxlength="1000" placeholder="🥇 Giải nhất: … (để trống thì hiện thông báo công bố sau)">' + esc(d.prizes || '') + '</textarea></label>'
             + '<button type="submit" class="kt-btn kt-btn-red kt-btn-big">' + (editing ? '💾 Lưu thay đổi' : '🏆 Mở kỳ khảo thí') + '</button>'
-            + '</form></section>';
+            + '</form>' + teacherRegListHtml(ex) + '</section>';
+        return html;
+    }
+    // Danh sách đăng ký của kỳ đang xem để giáo viên duyệt / từ chối
+    function teacherRegListHtml(ex) {
+        if (!ex) return '';
+        var regs = ex.registrations || {};
+        var rank = { pending: 0, approved: 1, rejected: 2 };
+        var list = Object.keys(regs).map(function (k) {
+            return Object.assign({ key: k }, regs[k]);
+        }).sort(function (a, b) {
+            var ra = rank[regStatus(a)], rb = rank[regStatus(b)];
+            if (ra !== rb) return ra - rb;
+            return (a.at || 0) - (b.at || 0);
+        });
+        var pendingCount = list.filter(function (r) { return regStatus(r) === 'pending'; }).length;
+        var approvedCount = list.filter(function (r) { return regStatus(r) === 'approved'; }).length;
+        var rejectedCount = list.length - pendingCount - approvedCount;
+        var html = '<div class="kt-reg-admin"><div class="kt-reg-admin-head">'
+            + '<h3>Duyệt đăng ký thi</h3>'
+            + '<span class="kt-reg-summary">' + pendingCount + ' chờ duyệt · ' + approvedCount + ' đã duyệt · ' + rejectedCount + ' bị từ chối</span>'
+            + (pendingCount ? '<button type="button" class="kt-reg-btn kt-reg-btn-approve" onclick="vlcmKhaoThiApproveAll()">Duyệt tất cả (' + pendingCount + ')</button>' : '')
+            + '</div>';
+        if (!list.length) return html + '<p class="kt-text">Chưa có học sinh đăng ký kỳ này.</p></div>';
+        html += '<div class="kt-table-wrap"><table class="kt-table kt-reg-table"><thead><tr>'
+            + '<th>Thí sinh</th><th>Trường / Lớp / Tỉnh</th><th>Trạng thái</th><th>Thao tác</th>'
+            + '</tr></thead><tbody>'
+            + list.map(function (r) {
+                var st = regStatus(r), key = encodeURIComponent(r.key);
+                return '<tr><td><b>' + esc(r.name || 'Thí sinh') + '</b>'
+                    + (r.email ? '<div class="kt-reg-email">' + esc(r.email) + '</div>' : '') + '</td>'
+                    + '<td>' + esc([r.school, r.className, r.province].filter(Boolean).join(' · ') || '—') + '</td>'
+                    + '<td>' + regStatusBadge(r) + '</td>'
+                    + '<td><span class="kt-reg-actions">'
+                    + (st !== 'approved' ? '<button type="button" class="kt-reg-btn kt-reg-btn-approve" onclick="vlcmKhaoThiSetRegStatus(\'' + key + '\',\'approved\')">Duyệt</button>' : '')
+                    + (st !== 'rejected' ? '<button type="button" class="kt-reg-btn kt-reg-btn-reject" onclick="vlcmKhaoThiSetRegStatus(\'' + key + '\',\'rejected\')">Từ chối</button>' : '')
+                    + '</span></td></tr>';
+            }).join('')
+            + '</tbody></table></div></div>';
         return html;
     }
     function examPickersHtml(type, ids, examId) {
@@ -638,14 +705,14 @@
         var reg = {
             name: val('kt-reg-name') || (user() && user().name) || 'Thí sinh',
             school: val('kt-reg-school'), className: val('kt-reg-class'),
-            province: val('kt-reg-province'), email: email(), at: Date.now()
+            province: val('kt-reg-province'), email: email(), at: Date.now(), status: 'pending'
         };
         fbFetch('leaderboard/_mockExams/' + ex.id + '/registrations/' + encodeURIComponent(myKey()), {
             method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reg)
         }).then(function () {
             if (!state.exams[ex.id].registrations) state.exams[ex.id].registrations = {};
             state.exams[ex.id].registrations[myKey()] = reg;
-            toast('🎉 Đăng ký thành công! Hẹn bạn đúng giờ thi nhé.');
+            toast('🎉 Đăng ký thành công! Bạn chờ giáo viên duyệt nhé.');
             renderKhaoThi();
         }).catch(function () { toast('Chưa đăng ký được, bạn kiểm tra mạng rồi thử lại nhé.'); });
         return false;
@@ -654,7 +721,14 @@
         var ex = selectedExam(); if (!ex) return;
         var phase = phaseOf(ex);
         if (phase !== 'live' && !isTeacher()) { toast('Chưa tới giờ thi, bạn chờ đếm ngược nhé.'); return; }
-        var reg = (ex.registrations || {})[myKey()] || {};
+        var reg = (ex.registrations || {})[myKey()];
+        if (!isTeacher() && regStatus(reg) !== 'approved') {
+            toast(regStatus(reg) === 'pending' ? '⏳ Đăng ký của bạn đang chờ giáo viên duyệt nhé.'
+                : regStatus(reg) === 'rejected' ? '🚫 Đăng ký của bạn bị từ chối nên chưa vào thi được.'
+                : 'Bạn đăng ký tham gia và chờ giáo viên duyệt trước nhé.');
+            return;
+        }
+        reg = reg || {};
         var mock = {
             mockExamId: ex.id, examType: ex.examType, durationMin: ex.durationMin,
             name: reg.name || (user() && user().name) || '', school: reg.school || '',
@@ -718,6 +792,40 @@
         });
     };
 
+    function setRegStatus(ex, key, status) {
+        return fbFetch('leaderboard/_mockExams/' + ex.id + '/registrations/' + encodeURIComponent(key), {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: status, reviewedAt: Date.now() })
+        }).then(function () {
+            if (state.exams[ex.id] && state.exams[ex.id].registrations && state.exams[ex.id].registrations[key]) {
+                state.exams[ex.id].registrations[key].status = status;
+                state.exams[ex.id].registrations[key].reviewedAt = Date.now();
+            }
+        });
+    }
+    window.vlcmKhaoThiSetRegStatus = function (encodedKey, status) {
+        if (!isTeacher()) return;
+        var ex = selectedExam(); if (!ex) return;
+        var key = decodeURIComponent(encodedKey);
+        setRegStatus(ex, key, status).then(function () {
+            try { localStorage.setItem(LS_CACHE, JSON.stringify(state.exams)); } catch (e) {}
+            toast(status === 'approved' ? '✅ Đã duyệt đăng ký.' : '🚫 Đã từ chối đăng ký.');
+            renderKhaoThi();
+        }).catch(function () { toast('Chưa lưu được, bạn kiểm tra mạng rồi thử lại nhé.'); });
+    };
+    window.vlcmKhaoThiApproveAll = function () {
+        if (!isTeacher()) return;
+        var ex = selectedExam(); if (!ex) return;
+        var keys = Object.keys(ex.registrations || {}).filter(function (k) {
+            return regStatus(ex.registrations[k]) === 'pending';
+        });
+        if (!keys.length) return;
+        Promise.all(keys.map(function (k) { return setRegStatus(ex, k, 'approved'); })).then(function () {
+            try { localStorage.setItem(LS_CACHE, JSON.stringify(state.exams)); } catch (e) {}
+            toast('✅ Đã duyệt tất cả ' + keys.length + ' đăng ký đang chờ.');
+            renderKhaoThi();
+        }).catch(function () { toast('Chưa duyệt được hết, bạn kiểm tra mạng rồi thử lại nhé.'); });
+    };
     window.vlcmKhaoThiNewForm = function () { state.editingId = null; state.formOpen = true; renderKhaoThi(); };
     window.vlcmKhaoThiEditForm = function () {
         var ex = selectedExam(); if (!ex) return;

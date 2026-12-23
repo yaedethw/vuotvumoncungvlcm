@@ -164,3 +164,38 @@
     .kt-modal { padding: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .kt-modal { animation: none; } }
+
+/* Duyệt đăng ký khảo thí — tối giản trắng viền mỏng, chữ nhẹ */
+.kt-reg-badge {
+    display: inline-block; border-radius: 999px; padding: .2rem .8rem;
+    font-size: .88rem; font-weight: 500; white-space: nowrap; border: 1px solid #e5e7eb;
+}
+.kt-reg-pending { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.kt-reg-approved { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+.kt-reg-rejected { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+.kt-result-status-pending { background: #f59e0b; }
+.kt-result-status-rejected { background: #dc2626; }
+.kt-reg-admin {
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 1rem;
+    padding: 1.1rem 1.2rem; margin-top: 1rem;
+}
+.kt-reg-admin-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: .6rem;
+}
+.kt-reg-admin-head h3 { font-size: 1.05rem; font-weight: 600; color: #111827; margin: 0; }
+.kt-reg-summary { color: #6b7280; font-size: .92rem; font-weight: 400; }
+.kt-reg-admin-head .kt-reg-btn { margin-left: auto; }
+.kt-reg-table { min-width: 32rem; font-size: .98rem; }
+.kt-reg-table th { background: #f9fafb; color: #374151; font-weight: 600; }
+.kt-reg-table td b { font-weight: 500; color: #111827; }
+.kt-reg-email { color: #9ca3af; font-size: .85rem; }
+.kt-reg-actions { display: inline-flex; gap: .45rem; white-space: nowrap; }
+.kt-reg-btn {
+    background: #fff; border: 1px solid #e5e7eb; border-radius: .6rem; cursor: pointer;
+    padding: .45rem 1rem; font-size: .92rem; font-weight: 500; font-family: inherit;
+    transition: background .15s, border-color .15s;
+}
+.kt-reg-btn-approve { color: #15803d; border-color: #bbf7d0; }
+.kt-reg-btn-approve:hover { background: #f0fdf4; }
+.kt-reg-btn-reject { color: #dc2626; border-color: #fecaca; }
+.kt-reg-btn-reject:hover { background: #fef2f2; }
