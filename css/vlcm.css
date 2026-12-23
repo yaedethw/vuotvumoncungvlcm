@@ -4465,3 +4465,6 @@ body:not(.theme-light) #view-home .home-stat,body:not(.theme-light) #view-home .
 /* Lời giải: khung xanh, nền trắng, chữ to hơn (v307) */
 .explanation-box{background:#fff!important;border:2px solid #2563eb!important;border-radius:14px;font-size:18px!important;line-height:1.8;color:#111827}
 .explanation-box .font-bold{color:#1e40af!important;font-size:15px!important}
+
+/* Thẻ câu hỏi xem đáp án: nền trắng khung xanh (v308) */
+.review-question-item{background:#fff!important;border:2px solid #2563eb!important}
