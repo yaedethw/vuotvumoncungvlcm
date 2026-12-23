@@ -253,11 +253,21 @@
                 // Đăng xuất chủ động đặt cờ vlcm_logged_out nên không bị
                 // tự đăng nhập lại.
                 try {
+                    if (typeof window.name === 'string' && window.name.indexOf('VLCM_SESSION:') === 0) {
+                        const carried = JSON.parse(window.name.slice('VLCM_SESSION:'.length));
+                        if (carried && carried.email && carried.user
+                            && Date.now() - Number(carried.ts) < 10 * 60 * 1000) {
+                            saved = { email: carried.email, user: carried.user };
+                            if (typeof vlcmSaveSession === 'function') vlcmSaveSession(carried.email, carried.user);
+                        }
+                    }
+                } catch (e) {}
+                try {
                     const params = new URLSearchParams(location.search);
                     const fromRoomClick = params.has('phongluyen') || params.has('ghepde');
                     const loggedOut = localStorage.getItem('vlcm_logged_out') === '1';
                     const rememberEmail = localStorage.getItem('vlcm_remember_email') || '';
-                    if (fromRoomClick && !loggedOut && rememberEmail) {
+                    if (!saved && fromRoomClick && !loggedOut && rememberEmail) {
                         const users = JSON.parse(localStorage.getItem('yaecute_users') || '{}') || {};
                         const local = users[rememberEmail];
                         if (local && typeof local === 'object') {

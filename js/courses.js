@@ -865,6 +865,15 @@
             // window.open sẽ bị trình duyệt chặn popup.
             const win = window.open('', '_blank');
             if (win && !win.closed) {
+                // Chuyển phiên qua window.name của chính tab mới: giá trị
+                // này giữ nguyên khi tab điều hướng sang phòng luyện và
+                // không phụ thuộc localStorage (quota/hỏng bản ghi là
+                // nguyên nhân tab mới văng về sảnh đăng nhập).
+                try {
+                    win.name = 'VLCM_SESSION:' + JSON.stringify({
+                        email: currentSessionEmail, user: vlcmPracticeSafeUser(), ts: Date.now()
+                    });
+                } catch (e) {}
                 try {
                     win.document.write('<!doctype html><title>VLCM — Đang mở phòng '
                         + VLCM_PRACTICE_ROOMS[key].label + '…</title>'
