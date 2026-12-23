@@ -4469,4 +4469,4 @@ body:not(.theme-light) #view-home .home-stat,body:not(.theme-light) #view-home .
 /* Thẻ câu hỏi xem đáp án: nền trắng khung xanh (v308) */
 .review-question-item{background:#fff!important;border:2px solid #2563eb!important}
 
-@media(min-width:768px){.exam-layout-resizer{flex:0 0 28px!important;width:28px!important;margin:0 6px!important}}
+@media(min-width:768px){.exam-layout-resizer{flex:0 0 22px!important;width:22px!important;margin:0 10px!important}.exam-layout-resizer-grip{width:14px!important;height:32px!important;font-size:8px!important}}
