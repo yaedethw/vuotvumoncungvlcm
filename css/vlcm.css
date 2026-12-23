@@ -4442,3 +4442,11 @@ body.theme-light #app-container main .text-slate-100,
 body.theme-light #app-container main .text-slate-200,
 body.theme-light #app-container main .text-gray-100,
 body.theme-light #app-container main .text-gray-200{color:#334155!important}
+
+/* Chuỗi học tập nhỏ ở góc màn hình, bỏ khỏi sidebar (v301) */
+#vlcm-streak-corner{position:fixed!important;left:14px;bottom:14px;z-index:60;margin:0!important;padding:8px 14px 8px 8px!important;border-radius:999px!important;flex-wrap:nowrap!important;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#vlcm-streak-corner #vlcm-streak-week,#vlcm-streak-corner #vlcm-study-reminder{display:none!important}
+#vlcm-streak-corner .text-\[10px\]{display:none}
+#vlcm-streak-corner #vlcm-streak-teacher{display:none!important}
+#vlcm-streak-corner:hover #vlcm-streak-teacher{display:flex!important;position:absolute;left:0;bottom:calc(100% + 8px);background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:8px;width:max-content}
+body.exam-in-progress #vlcm-streak-corner{display:none!important}
