@@ -2886,6 +2886,7 @@ function openSubmitModal() {
                         score: window.__tsaComboResult.totalScore,
                         correct: comboParts.reduce((a, p) => a + (p.correct || 0), 0),
                         total: comboParts.reduce((a, p) => a + (p.total || 0), 0),
+                        parts: comboParts.map(p => ({ key: p.key, label: p.label, correct: p.correct || 0, total: p.total || 0, score: p.score || 0 })),
                         timeSec: Math.max(0, Math.round((Date.now() - (window.__vlcmMockExam.startedAt || Date.now())) / 1000))
                     });
                 }
@@ -3191,7 +3192,7 @@ function openSubmitModal() {
                     histReleaseAt = (cachedExams[hist.mockExamId] && cachedExams[hist.mockExamId].resultReleaseAt) || 0;
                 } catch (e) {}
             }
-            if (hist.mockExamId && !histTeacher && !(histReleaseAt && Date.now() >= histReleaseAt)) {
+            if (hist.mockExamId && !(histReleaseAt && Date.now() >= histReleaseAt)) {
                 if (typeof showToast === 'function') showToast('Bài khảo thí đang chờ chấm IRT, chưa xem được đáp án nhé.');
                 return;
             }

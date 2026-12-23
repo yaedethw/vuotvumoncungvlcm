@@ -449,16 +449,175 @@
         return '<label>Chọn đề<select id="kt-f-exam-single">' + examOptions(type, null, examId) + '</select></label>';
     }
 
-    // ---------- hành động ----------
+    // ---------- modal kết quả kiểu mẫu ----------
+    function fmtTimeDate(ts) {
+        if (!ts) return '—';
+        var d = new Date(ts), p = function (n) { return String(n).padStart(2, '0'); };
+        return p(d.getHours()) + ':' + p(d.getMinutes()) + ' ' + fmtD(ts);
+    }
+    function partLabel(x) {
+        var map = { math: 'Tư duy Toán học', reading: 'Tư duy Đọc hiểu', science: 'Tư duy Khoa học/Giải quyết vấn đề' };
+        return map[x && x.key] || (x && x.label) || 'Phần thi';
+    }
+    function closeKtModal() {
+        var m = document.getElementById('kt-result-modal');
+        if (m) m.remove();
+        document.removeEventListener('keydown', ktModalEsc);
+    }
+    function ktModalEsc(e) { if (e.key === 'Escape') closeKtModal(); }
+    window.vlcmKhaoThiCloseResult = closeKtModal;
+    function openKtModal(html) {
+        closeKtModal();
+        var wrap = document.createElement('div');
+        wrap.id = 'kt-result-modal';
+        wrap.className = 'kt-modal-overlay';
+        wrap.innerHTML = html;
+        wrap.addEventListener('click', function (e) { if (e.target === wrap) closeKtModal(); });
+        document.body.appendChild(wrap);
+        document.addEventListener('keydown', ktModalEsc);
+    }
     window.vlcmKhaoThiViewResult = function () {
         var ex = selectedExam(); if (!ex) return;
-        if (!resultsReleased(ex)) {
-            toast('⏳ Bài thi đang chờ chấm IRT. ' + releaseText(ex));
-            return;
+        var myReg = (ex.registrations || {})[myKey()] || {};
+        var myResult = (ex.results || {})[myKey()];
+        var released = resultsReleased(ex);
+        var showScore = released && myResult;
+        var scoreLabel = ex.examType === 'TSA_COMBO' ? 'Điểm TSA' : ex.examType === 'HSA' ? 'Điểm HSA' : 'Điểm THPT';
+        var partsHtml;
+        if (!showScore) {
+            partsHtml = '<p class="kt-modal-wait">⏳ ' + (myResult ? 'Bài thi đang chờ chấm IRT.' : 'Chưa có kết quả.') + '<br>' + esc(releaseText(ex)) + '</p>';
+        } else if (Array.isArray(myResult.parts) && myResult.parts.length) {
+            partsHtml = '<div class="kt-modal-parts"><b>Số câu đúng:</b>'
+                + myResult.parts.map(function (x) {
+                    return '<div>' + esc(partLabel(x)) + ': <b>' + esc(x.correct) + '</b></div>';
+                }).join('') + '</div>';
+        } else {
+            partsHtml = '<div class="kt-modal-parts"><b>Số câu đúng:</b><div>'
+                + (myResult.total ? esc(myResult.correct) + '/' + esc(myResult.total) + ' câu' : '—') + '</div></div>';
         }
-        var el = document.getElementById('kt-my-result') || document.getElementById('kt-leaderboard');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var sbd = (user() && user().sbd) || (myResult && myResult.sbd) || 'Chưa cập nhật';
+        openKtModal('<div class="kt-modal" role="dialog" aria-modal="true">'
+            + '<div class="kt-modal-head"><h2>' + esc(ex.name) + '</h2>'
+            + '<button type="button" class="kt-modal-x" aria-label="Đóng" onclick="vlcmKhaoThiCloseResult()">✕</button></div>'
+            + '<div class="kt-modal-body">'
+            + '<div class="kt-modal-scorebox"><div class="kt-modal-score-row">'
+            + '<div class="kt-modal-score"><span>' + scoreLabel + '</span><b>' + (showScore ? esc(myResult.score) : '—') + '</b></div>'
+            + partsHtml + '</div>'
+            + '<button type="button" class="kt-modal-cert"' + (showScore ? ' onclick="vlcmKhaoThiCertificate()"' : ' disabled') + '>XEM CHỨNG CHỈ</button>'
+            + '</div>'
+            + '<div class="kt-modal-info"><h3>Thông tin dự thi</h3>'
+            + '<p>Hội đồng thi: VLCM</p>'
+            + '<p>Thời gian làm thủ tục: ' + fmtTimeDate((ex.examStart || 0) - 30 * 60000) + '</p>'
+            + '<p>Thời gian vào phòng thi: ' + fmtTimeDate((ex.examStart || 0) - 15 * 60000) + '</p>'
+            + '<p>Thời gian bắt đầu thi: ' + fmtTimeDate(ex.examStart) + '</p>'
+            + '<p>Phòng thi: Thi thử trực tuyến VLCM</p>'
+            + '<p>Số báo danh: ' + esc(sbd) + '</p>'
+            + '<p>Giấy báo dự thi: <button type="button" class="kt-modal-link" onclick="vlcmKhaoThiAdmission()">Xem tại đây</button></p>'
+            + '</div></div></div>');
     };
+    window.vlcmKhaoThiAdmission = function () {
+        var ex = selectedExam(); if (!ex) return;
+        var sbd = (user() && user().sbd) || 'Chưa cập nhật';
+        toast('📄 Giấy báo dự thi VLCM — ' + ((user() && user().name) || 'Thí sinh') + ' · SBD ' + sbd + ' · Thi lúc ' + fmtTimeDate(ex.examStart) + ' · Thi thử trực tuyến VLCM');
+    };
+    // XEM CHỨNG CHỈ: mở đúng màn hình bảng điểm phòng luyện
+    // (#view-exam-result) điền từ kết quả khảo thí đã lưu.
+    window.vlcmKhaoThiCertificate = function () {
+        var ex = selectedExam(); if (!ex) return;
+        var myResult = (ex.results || {})[myKey()];
+        if (!resultsReleased(ex) || !myResult) { toast('⏳ Chứng chỉ sẽ có sau khi công bố điểm IRT.'); return; }
+        var view = document.getElementById('view-exam-result');
+        if (!view) return;
+        closeKtModal();
+        var u = user() || {};
+        var set = function (id, txt) { var el = document.getElementById(id); if (el) el.innerText = txt; };
+        var show = function (id, on) { var el = document.getElementById(id); if (el) el.classList.toggle('hidden', !on); };
+        set('result-exam-title', ex.name);
+        set('result-student-name', myResult.name || u.name || '—');
+        set('result-student-sbd', u.sbd || myResult.sbd || '—');
+        set('result-student-account', email() || '—');
+        set('result-exam-date', fmtD(myResult.at || ex.examStart));
+        var rel = new Date(ex.resultReleaseAt);
+        set('result-footer-date', 'VLCM, ngày ' + String(rel.getDate()).padStart(2, '0') + ' tháng ' + String(rel.getMonth() + 1).padStart(2, '0') + ' năm ' + rel.getFullYear());
+        var avatarImg = document.getElementById('result-avatar-img');
+        var avatarInitial = document.getElementById('result-avatar-initial');
+        if (avatarImg && u.avatar && String(u.avatar).indexOf('data:image/') === 0) {
+            avatarImg.src = u.avatar; avatarImg.classList.remove('hidden');
+            if (avatarInitial) avatarInitial.classList.add('hidden');
+        } else {
+            if (avatarImg) avatarImg.classList.add('hidden');
+            if (avatarInitial) {
+                avatarInitial.classList.remove('hidden');
+                avatarInitial.innerText = ((myResult.name || u.name || 'V').trim().charAt(0) || 'V').toUpperCase();
+            }
+        }
+        var isHsa = ex.examType === 'HSA', isThpt = ex.examType === 'THPT';
+        view.classList.remove('result-theme-tsa', 'result-theme-thpt', 'result-theme-hsa', 'tsa-combo-result-white');
+        view.classList.add(isHsa ? 'result-theme-hsa' : isThpt ? 'result-theme-thpt' : 'result-theme-tsa');
+        if (!isHsa && !isThpt) view.classList.add('tsa-combo-result-white');
+        var paper = document.getElementById('result-paper');
+        if (paper) { paper.classList.toggle('border-hsa-green', isHsa); paper.classList.toggle('border-blue-200', !isHsa); }
+        var scoreBox = document.getElementById('result-score-box');
+        if (scoreBox) {
+            scoreBox.classList.remove('bg-vlcm-blue', 'bg-vlcm-red', 'bg-hsa-green');
+            scoreBox.classList.add(isHsa ? 'bg-hsa-green' : isThpt ? 'bg-vlcm-blue' : 'bg-vlcm-red');
+        }
+        show('result-banner-hsa', isHsa);
+        show('result-banner-tsa', !isHsa);
+        show('result-banner-tsa-sub', !isHsa);
+        show('hsa-detail-box', false);
+        var banner = document.getElementById('result-banner-tsa');
+        if (banner) { banner.classList.remove('bg-vlcm-blue', 'bg-vlcm-red'); banner.classList.add(isThpt ? 'bg-vlcm-blue' : 'bg-vlcm-red'); }
+        var bannerSub = document.getElementById('result-banner-tsa-sub');
+        if (bannerSub) {
+            bannerSub.classList.remove('text-vlcm-blue', 'text-vlcm-red');
+            bannerSub.classList.add(isThpt ? 'text-vlcm-blue' : 'text-vlcm-red');
+            bannerSub.innerText = isThpt ? 'VLCM · TSA • HSA • THPT' : 'TEST REPORT FORM';
+        }
+        set('result-score-title', isHsa ? 'Tổng điểm' : 'Điểm bài thi');
+        set('result-score-sub', isHsa ? 'TOTAL SCORE' : 'OVERALL SCORE');
+        set('result-score-value', String(myResult.score));
+        set('result-score-max', isHsa ? '/ 150' : isThpt ? '/ 10' : '| 0 - 100');
+        set('result-exam-type-badge', isHsa ? 'Hệ số: Barem HSA (ĐHQGHN)'
+            : isThpt ? 'Thang điểm 10 · Chuẩn cấu trúc Bộ GD&ĐT'
+            : 'Thang điểm 100 · Toán 40 · Khoa học 40 · Đọc hiểu 20');
+        if (!isHsa && !isThpt) {
+            // TSA: 3 phần như bảng điểm ghép đề phòng luyện
+            show('result-tsa-sections', true); show('result-parts-box', false);
+            var secs = [
+                { key: 'math', vi: 'Tư duy Toán học', en: 'Mathematical thinking skills', max: 40 },
+                { key: 'reading', vi: 'Tư duy Đọc hiểu', en: 'Reading comprehension skills', max: 20 },
+                { key: 'science', vi: 'Tư duy Khoa học/Giải quyết vấn đề', en: 'Scientific thinking skills/Problem-solving thinking skills', max: 40 }
+            ];
+            var parts = Array.isArray(myResult.parts) ? myResult.parts : [];
+            var list = document.getElementById('result-tsa-sections-list');
+            if (list) list.innerHTML = secs.map(function (sec) {
+                var part = parts.find(function (x) { return x.key === sec.key; });
+                return '<div class="tsa-section-row' + (part ? ' taken' : '') + '">'
+                    + '<div class="tsa-section-count"><span>' + (part ? esc(part.correct) : '—') + '</span><small>| 0 - ' + sec.max + '</small></div>'
+                    + '<div class="tsa-section-name"><b>' + sec.vi + '</b><i>' + sec.en + '</i>'
+                    + (part ? '' : '<em>Chưa có số câu đúng từng phần</em>') + '</div></div>';
+            }).join('');
+        } else {
+            show('result-tsa-sections', false); show('result-parts-box', true);
+            set('result-parts-title', isHsa ? 'Điểm theo phần thi HSA' : 'Số câu đúng');
+            var plist = document.getElementById('result-parts-list');
+            if (plist) plist.innerHTML = '<div class="flex items-center gap-3 py-2.5">'
+                + '<div class="w-11 h-11 shrink-0 ' + (isHsa ? 'bg-hsa-green' : 'bg-vlcm-blue') + ' text-white rounded-lg flex items-center justify-center text-lg font-black">' + esc(myResult.correct) + '</div>'
+                + '<div class="flex-1 text-left"><div class="text-sm font-bold text-gray-800">Số câu đúng</div>'
+                + '<div class="text-xs text-gray-400">' + esc(examSummary(ex)) + '</div></div>'
+                + '<div class="text-sm font-bold text-gray-500">/ ' + esc(myResult.total || '—') + ' câu</div></div>';
+        }
+        // Không có bài làm nạp sẵn ở đây nên ẩn nút xem đáp án;
+        // đóng bảng điểm quay về trang Khảo thí.
+        show('result-review-btn', false);
+        set('result-close-btn', 'Trở về Khảo thí');
+        window.__vlcmResultAwaitingIrt = false;
+        try { lastActiveViewBeforeExam = 'khao-thi'; } catch (e) {}
+        view.classList.remove('hidden');
+        view.scrollTop = 0;
+    };
+    // ---------- hành động ----------
     window.vlcmKhaoThiSelect = function (id) { state.selectedId = id; renderKhaoThi(); };
     window.vlcmKhaoThiInterest = function () {
         // Chưa đăng nhập thì khóa rỗng: PUT vào .../interest/.json sẽ
@@ -533,7 +692,11 @@
             name: mock.name || (user() && user().name) || 'Thí sinh',
             school: mock.school || '', province: mock.province || '',
             email: email(), score: payload.score, correct: payload.correct,
-            total: payload.total, timeSec: payload.timeSec, at: Date.now()
+            total: payload.total, timeSec: payload.timeSec, at: Date.now(),
+            sbd: (user() && user().sbd) || '',
+            parts: Array.isArray(payload.parts) ? payload.parts.map(function (x) {
+                return { key: x.key || '', label: x.label || '', correct: x.correct || 0, total: x.total || 0, score: x.score || 0 };
+            }) : null
         };
         if (!myKey()) return; // khóa rỗng sẽ ghi đè cả nút results
         var path = 'leaderboard/_mockExams/' + mock.mockExamId + '/results/' + encodeURIComponent(myKey());

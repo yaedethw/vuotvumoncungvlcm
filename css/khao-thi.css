@@ -115,3 +115,52 @@
     padding: .65rem 1.6rem; font-size: 1rem; font-weight: 700; white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) { .kt-result-card { animation: none; } }
+
+/* Modal kết quả khảo thí kiểu mẫu */
+.kt-modal-overlay {
+    position: fixed; inset: 0; z-index: 300; background: rgba(15, 23, 42, .45);
+    display: flex; align-items: center; justify-content: center; padding: 1rem;
+}
+.kt-modal {
+    background: #fff; border-radius: 1rem; width: 100%; max-width: 56rem;
+    max-height: 92vh; overflow-y: auto; padding: 1.6rem 1.8rem 1.8rem;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, .3); animation: kt-rise .3s ease both;
+}
+.kt-modal-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    border-bottom: 1px solid #f3f4f6; padding-bottom: 1rem; margin-bottom: 1.4rem;
+}
+.kt-modal-head h2 { font-size: 1.35rem; font-weight: 700; color: #111827; margin: 0; }
+.kt-modal-x {
+    background: #9ca3af; color: #fff; border: none; cursor: pointer; flex: none;
+    width: 1.7rem; height: 1.7rem; border-radius: 50%; font-size: .85rem; line-height: 1;
+}
+.kt-modal-x:hover { background: #6b7280; }
+.kt-modal-body { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.kt-modal-scorebox { background: #fef2f2; border-radius: .9rem; padding: 1.4rem; align-self: start; }
+.kt-modal-score-row { display: flex; gap: 1.6rem; align-items: flex-start; }
+.kt-modal-score { text-align: center; flex: none; }
+.kt-modal-score span { display: block; font-weight: 700; color: #111827; }
+.kt-modal-score b { display: block; font-size: 2.6rem; font-weight: 800; color: #dc2626; line-height: 1.15; }
+.kt-modal-parts { font-size: 1rem; color: #374151; line-height: 1.7; }
+.kt-modal-parts b { color: #111827; }
+.kt-modal-wait { font-size: 1rem; color: #374151; line-height: 1.65; margin: 0; }
+.kt-modal-cert {
+    display: block; width: 100%; margin-top: 1.3rem; border: none; cursor: pointer;
+    background: #dc2626; color: #fff; font-weight: 800; letter-spacing: .04em;
+    font-size: 1.05rem; padding: .95rem 1rem; border-radius: .7rem; font-family: inherit;
+}
+.kt-modal-cert:hover:not(:disabled) { background: #b91c1c; }
+.kt-modal-cert:disabled { background: #d1d5db; cursor: not-allowed; }
+.kt-modal-info h3 { font-size: 1.1rem; font-weight: 800; color: #111827; margin: 0 0 1rem; }
+.kt-modal-info p { font-size: 1.02rem; color: #374151; line-height: 1.55; margin: 0 0 .9rem; }
+.kt-modal-link {
+    background: none; border: none; cursor: pointer; padding: 0; font-family: inherit;
+    color: #2563eb; font-size: inherit;
+}
+.kt-modal-link:hover { text-decoration: underline; }
+@media (max-width: 720px) {
+    .kt-modal-body { grid-template-columns: 1fr; gap: 1.4rem; }
+    .kt-modal { padding: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .kt-modal { animation: none; } }
