@@ -4474,3 +4474,9 @@ body:not(.theme-light) #view-home .home-stat,body:not(.theme-light) #view-home .
 /* Nút kéo màn hình thi nhỏ lại, giãn cách hai bên (v319) */
 #tsa-side-resizer span{width:14px!important;height:34px!important;font-size:8px!important}
 #view-active-exam.tsa-lab:not(.tsa-split) #tsa-side-resizer{margin:0 10px!important}
+
+/* Thanh trên phòng thi gọn nhẹ (v320) */
+.tsa-lab-logo-text{color:#1e40af!important;font-size:22px!important;letter-spacing:.5px}
+#view-active-exam.tsa-lab #active-exam-title{font-size:16px!important;font-weight:600!important;color:#334155!important}
+#tsa-lab-code{color:#64748b!important;background:#f1f5f9;border-radius:999px;padding:3px 10px;font-size:12.5px!important;font-weight:700!important}
+.tsa-lab-logo-img{height:30px!important}
