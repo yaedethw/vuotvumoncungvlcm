@@ -13,10 +13,14 @@
 
             const actualCount = (allExamsData[examId] && allExamsData[examId].length > 0) ? allExamsData[examId].length : examInfo.questionsCount;
 
-            document.getElementById('confirm-exam-name').innerText = examInfo.title;
-            document.getElementById('confirm-time').innerText = examInfo.time + " phút";
-            document.getElementById('confirm-questions').innerText = actualCount + " câu";
-            document.getElementById('confirm-name').innerText = currentUser.name;
+            // Dòng "Kíp thi" (#confirm-exam-name) đã bỏ khỏi bảng xác nhận
+            // (v334) nên phải kiểm tra tồn tại, không thì openConfirmModal
+            // ném TypeError và nút Bắt đầu thi ấn không có phản ứng.
+            const setConfirmText = (id, text) => { const el = document.getElementById(id); if (el) el.innerText = text; };
+            setConfirmText('confirm-exam-name', examInfo.title);
+            setConfirmText('confirm-time', examInfo.time + " phút");
+            setConfirmText('confirm-questions', actualCount + " câu");
+            setConfirmText('confirm-name', currentUser.name);
             const confirmBrand = document.getElementById('confirm-brand');
             if (confirmBrand) {
                 confirmBrand.innerText = examInfo.type === 'HSA'
