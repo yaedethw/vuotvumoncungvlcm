@@ -4461,3 +4461,7 @@ body.exam-in-progress #vlcm-streak-corner{display:none!important}
 #view-home .home-continue-btn{background:#1e40af!important;color:#fff!important}
 #view-home .home-continue-icon{background:#eff6ff!important;color:#1e40af}
 body:not(.theme-light) #view-home .home-stat,body:not(.theme-light) #view-home .home-continue{background:#152a4e!important;color:#f1f5f9!important;border-color:rgba(147,197,253,.22)}
+
+/* Lời giải: khung xanh, nền trắng, chữ to hơn (v307) */
+.explanation-box{background:#fff!important;border:2px solid #2563eb!important;border-radius:14px;font-size:18px!important;line-height:1.8;color:#111827}
+.explanation-box .font-bold{color:#1e40af!important;font-size:15px!important}
