@@ -4472,3 +4472,7 @@ body:not(.theme-light) #view-home .home-stat,body:not(.theme-light) #view-home .
 /* Căn thẳng hàng ô tròn số câu + [VLCM] + dòng đầu nội dung (v314) */
 .exam-question-item,.review-question-item{align-items:flex-start}
 .exam-question-item>div:first-child,.review-question-item>div:first-child{height:40px}
+
+/* Dóng tâm ô tròn thẳng sang dòng đầu câu hỏi (v315) */
+.exam-question-item>div:nth-child(3)>div:first-child,.review-question-item>div:nth-child(2)>div:first-child{min-height:40px;display:flex;align-items:center;flex-wrap:wrap}
+.exam-question-item>div:nth-child(3),.review-question-item>div:nth-child(2){padding-top:0!important}
