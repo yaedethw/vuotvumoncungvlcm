@@ -1046,7 +1046,8 @@
             tsaComboSession = {
                 id: 'tsa_combo_' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36),
                 mode: tsaComboMode, examIds: data.examIds, index: 0, results: [], answers: [],
-                awaitingNext: false, finished: false, startedAt: Date.now()
+                awaitingNext: false, finished: false, startedAt: Date.now(),
+                warmupPressed: false, warmupDone: false
             };
             window.__tsaComboResult = null;
             window.__tsaComboReviewOpened = false;

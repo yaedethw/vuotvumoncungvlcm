@@ -124,16 +124,22 @@
                 clearTimeout(window.__tsaBreakTimer);
                 window.__tsaBreakTimer = setTimeout(() => renderTsaLobby(examInfo, activeIdx, examIds), 1000);
             }
+            // Alice chốt 25/12: phần Tư duy Toán học chỉ mở sau khi học
+            // sinh khởi động xong hoặc bỏ qua phần khởi động; trước đó
+            // nút Tiếp tục của phần Toán bị khóa.
+            const warmupUnlocked = !!(sess && sess.warmupDone);
             const rows = parts.map((p, i) => {
                 const state = i < activeIdx ? 'done' : (i === activeIdx ? 'open' : 'wait');
                 const resting = state === 'open' && breakLeft > 0;
-                const openText = resting ? breakText : (state === 'open' ? 'Đang mở' : (state === 'done' ? 'Đã mở' : p.after));
+                const warmupLocked = i === 0 && state === 'open' && !warmupUnlocked;
+                const openText = resting ? breakText : (warmupLocked ? 'Sau phần khởi động' : (state === 'open' ? 'Đang mở' : (state === 'done' ? 'Đã mở' : p.after)));
                 const status = resting ? '<span class="tsa-st-wait">Chờ mở kíp</span>'
+                    : warmupLocked ? '<span class="tsa-st-wait">Chờ khởi động</span>'
                     : state === 'open' ? '<span class="tsa-st-open">Chưa thi</span>'
                     : (state === 'done' ? '<span class="tsa-st-done">Đã hoàn thành</span>' : '<span class="tsa-st-wait">Chờ mở</span>');
-                const btn = state === 'open' && !resting
+                const btn = state === 'open' && !resting && !warmupLocked
                     ? `<button type="button" class="tsa-continue-btn is-open" onclick="tsaLobbyContinue()">Tiếp tục</button>`
-                    : `<button type="button" class="tsa-continue-btn" disabled>${resting ? breakText.replace('Nghỉ giữa kíp, mở sau ', 'Mở sau ') : 'Tiếp tục'}</button>`;
+                    : `<button type="button" class="tsa-continue-btn" disabled${warmupLocked ? ' title="Khởi động xong hoặc bỏ qua khởi động rồi mới vào phần Toán"' : ''}>${resting ? breakText.replace('Nghỉ giữa kíp, mở sau ', 'Mở sau ') : 'Tiếp tục'}</button>`;
                 return `<div class="tsa-part-row">
                     <div class="tsa-part-info">
                         <div class="tsa-part-name" ${i === 0 && state === 'open' ? 'onclick="startTsaWarmup()" style="cursor:pointer" title="Bấm để khởi động trước khi thi"' : ''}>${i + 1}. ${p.name}</div>
@@ -156,9 +162,9 @@
                 ${activeIdx === 0 ? `<div class="warmup-row">
                     <div class="tsa-part-info">
                         <div class="warmup-row-name">🏃 Phần khởi động <span>(không tính điểm)</span></div>
-                        <div class="tsa-part-meta">10 câu toán ngẫu nhiên làm nóng trước khi thi thật, không tính giờ.</div>
+                        <div class="tsa-part-meta">10 câu toán ngẫu nhiên làm nóng trước khi thi thật, không tính giờ.${warmupUnlocked ? '' : ' Khởi động xong hoặc bỏ qua khởi động mới mở phần Tư duy Toán học.'}</div>
                     </div>
-                    <button type="button" class="warmup-row-btn" onclick="startTsaWarmup()">Khởi động</button>
+                    <button type="button" class="warmup-row-btn" onclick="startTsaWarmup()">${sess && sess.warmupDone ? 'Khởi động lại' : 'Khởi động'}</button>
                 </div>` : ''}
                 ${rows}`;
             if (typeof refreshExamFullscreenRecordingToggle === 'function') refreshExamFullscreenRecordingToggle();
@@ -171,6 +177,11 @@
         function tsaLobbyContinue() {
             const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
             if (sess && sess.breakUntil && Date.now() < sess.breakUntil) return;
+            // Chưa ấn Khởi động thì chưa được qua phần Tư duy Toán học.
+            if (sess && sess.index === 0 && !sess.warmupDone) {
+                if (typeof showToast === 'function') showToast('Bạn khởi động xong hoặc bỏ qua khởi động rồi mới vào phần Tư duy Toán học nhé.');
+                return;
+            }
             // Tiếp tục -> thẻ xác nhận thông tin, bấm Bắt đầu thi mới loading vào thi.
             // Khởi động là hàng riêng phía trên, giữ nguyên.
             renderTsaConfirmCard();
@@ -285,6 +296,8 @@
         // Bấm Phần khởi động -> bảng Xác nhận thông tin dự thi trước,
         // bấm Bắt đầu mới load chậm rồi vào màn khởi động toàn màn hình.
         function startTsaWarmup() {
+            // Mới ấn Khởi động thì chưa mở phần Toán: phải vào hẳn phần
+            // khởi động rồi bỏ qua/kết thúc mới mở (Alice chốt 25/12).
             document.getElementById('modal-confirm').classList.remove('hidden');
             renderTsaConfirmCard('warmup');
         }
@@ -310,6 +323,10 @@
                 () => {
                     if (token !== tsaWarmupLoadToken) return; // đã Quay lại/hủy
                     if (failed || !pool) { if (typeof startTsaComboPart === 'function') startTsaComboPart(); return; }
+                    // Đã vào hẳn phần khởi động: từ đây bỏ qua/kết thúc
+                    // (finishTsaWarmup) mới mở phần Tư duy Toán học.
+                    const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
+                    if (sess) sess.warmupPressed = true;
                     tsaWarmup = { questions: pool, idx: 0, answers: pool.map(() => null), qStart: Date.now(), finished: false };
                     document.body.classList.add('tsa-warmup-open');
                     document.getElementById('modal-confirm').classList.remove('hidden');
@@ -416,6 +433,8 @@
             jumpTsaWarmup(w.idx + 1);
         }
         function finishTsaWarmup() {
+            const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
+            if (sess) { sess.warmupPressed = true; sess.warmupDone = true; }
             tsaWarmup = null; tsaWarmupStopTimer();
             document.body.classList.remove('tsa-warmup-open');
             if (typeof startTsaComboPart === 'function') startTsaComboPart();
