@@ -244,13 +244,13 @@
                     </div>
                 </div>
                 ${modulesHTML}
-                <button type="button" class="tsa-course-panel w-full text-left mt-6" style="--tsa-accent:#f87171;--tsa-accent-dark:#b91c1c;--tsa-soft:rgba(220,38,38,0.14)" onclick="openTsaLive('${section.id}')" aria-label="Vào phòng live trực tiếp ${section.title}">
+                <button type="button" class="tsa-course-panel w-full text-left mt-6" style="--tsa-accent:#f87171;--tsa-accent-dark:#b91c1c;--tsa-soft:rgba(220,38,38,0.14)" onclick="openTsaLive('${section.id}')" aria-label="Vào lớp học trực tuyến ${section.title}">
                     <span class="tsa-course-list-item" style="border-bottom:0;">
                         <span class="tsa-course-number" style="background-color:rgba(220,38,38,0.14);color:#dc2626;"><i class="fa-solid fa-tower-broadcast"></i></span>
                         <span class="flex-1 min-w-0">
-                            <span class="flex items-center gap-2 flex-wrap"><span class="block text-lg font-extrabold leading-snug">Live trực tiếp</span><span class="tsa-live-badge">LIVE</span></span>
-                            <span class="tsa-course-subtitle block text-sm leading-relaxed mt-1">Vào phòng học trực tiếp với giáo viên: nghe giảng, bật mic hỏi bài, giơ tay và nhắn tin trong buổi live.</span>
-                            <span class="tsa-course-meta block text-xs font-bold mt-2" style="color:#dc2626;">Bấm để vào phòng live ${section.title}</span>
+                            <span class="flex items-center gap-2 flex-wrap"><span class="block text-lg font-extrabold leading-snug">Lớp học trực tuyến</span><span class="tsa-live-badge">LIVE</span></span>
+                            <span class="tsa-course-subtitle block text-sm leading-relaxed mt-1">Vào lớp học trực tiếp với giáo viên: có hình, tiếng, bảng vẽ và trò chơi. Học sinh vào bằng link, không cần tài khoản.</span>
+                            <span class="tsa-course-meta block text-xs font-bold mt-2" style="color:#dc2626;">Bấm để vào lớp học ${section.title}</span>
                         </span>
                         <i class="fa-solid fa-chevron-right tsa-course-chevron shrink-0"></i>
                     </span>
@@ -258,7 +258,7 @@
             </div>`;
         }
 
-        let tsaLiveMeetUrl = '';
+        let tsaLiveClassUrl = '';
         let tsaLiveStartsAt = 0;
         let tsaLiveCountdownTimer = null;
         function tsaLiveCountdownText() {
@@ -283,11 +283,16 @@
             tick();
             tsaLiveCountdownTimer = setInterval(tick, 1000);
         }
-        function normalizeMeetUrl(raw) {
+        function normalizeClassUrl(raw) {
             const text = String(raw || '').trim();
-            const match = text.match(/meet\.google\.com\/([a-z]{3}-[a-z]{4}-[a-z]{3})/i)
-                || text.match(/^([a-z]{3}-[a-z]{4}-[a-z]{3})$/i);
-            return match ? 'https://meet.google.com/' + match[1].toLowerCase() : '';
+            if (!text) return '';
+            const candidate = /^https?:\/\//i.test(text) ? text : 'https://' + text;
+            try {
+                const parsed = new URL(candidate);
+                if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+                if (!parsed.hostname.includes('.')) return '';
+                return parsed.href;
+            } catch (e) { return ''; }
         }
         async function openTsaLive(sectionId) {
             const section = findTsaCourseSection(sectionId);
@@ -296,33 +301,33 @@
             currentTsaCourseSectionId = sectionId;
             currentTsaCourseModuleId = 'live';
             const visual = TSA_COURSE_PRESENTATION[section.id] || TSA_COURSE_PRESENTATION.math;
-            setTsaCourseSubtitle('Phòng live trực tiếp ' + section.title + '.');
-            container.innerHTML = `<div class="animate-view"><div class="community-empty">Đang tải phòng live...</div></div>`;
-            tsaLiveMeetUrl = '';
+            setTsaCourseSubtitle('Lớp học trực tuyến ' + section.title + '.');
+            container.innerHTML = `<div class="animate-view"><div class="community-empty">Đang tải lớp học...</div></div>`;
+            tsaLiveClassUrl = '';
             tsaLiveStartsAt = 0;
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/liveRooms/${section.id}.json`);
                 if (res.ok) {
                     const data = await res.json();
-                    tsaLiveMeetUrl = normalizeMeetUrl(data && data.url);
+                    tsaLiveClassUrl = normalizeClassUrl(data && data.url);
                     tsaLiveStartsAt = Number(data && data.startsAt) || 0;
                 }
             } catch (e) { /* chưa có link hoặc chưa mở quyền Firebase */ }
             if (currentTsaCourseModuleId !== 'live' || currentTsaCourseSectionId !== section.id) return;
             const admin = typeof isCommunityAdmin === 'function' && isCommunityAdmin();
-            const joinHTML = tsaLiveMeetUrl
-                ? `<a href="${tsaLiveMeetUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl text-white text-lg font-black shadow-lg hover:brightness-110 transition" style="background:linear-gradient(135deg,#16a34a,#166534)">
-                        <i class="fa-solid fa-video text-xl"></i> Vào phòng Google Meet
+            const joinHTML = tsaLiveClassUrl
+                ? `<a href="${escapeHtml(tsaLiveClassUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl text-white text-lg font-black shadow-lg hover:brightness-110 transition" style="background:linear-gradient(135deg,#16a34a,#166534)">
+                        <i class="fa-solid fa-video text-xl"></i> Vào lớp học
                    </a>
-                   <p class="text-sm text-gray-500 mt-4">Phòng: <span class="font-black text-gray-700">${tsaLiveMeetUrl.replace('https://','')}</span> · Bấm nút là mở Meet ở tab mới, đăng nhập Gmail rồi bấm <strong>Tham gia ngay</strong>.</p>`
+                   <p class="text-sm text-gray-500 mt-4">Lớp: <span class="font-black text-gray-700">${escapeHtml(tsaLiveClassUrl.replace(/^https?:\/\//,''))}</span> · Bấm nút là mở lớp học trực tuyến ở tab mới, học sinh vào bằng link, không cần tài khoản.</p>`
                 : `<div class="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-slate-100 text-slate-500 font-black">
-                        <i class="fa-regular fa-clock text-xl"></i> Cô chưa mở phòng live môn này
+                        <i class="fa-regular fa-clock text-xl"></i> Cô chưa mở lớp học môn này
                    </div>
-                   <p class="text-sm text-gray-500 mt-4">Khi cô mở buổi live, nút vào phòng Google Meet sẽ hiện ở đây. Các em quay lại sau nhé.</p>`;
+                   <p class="text-sm text-gray-500 mt-4">Khi cô mở lớp, nút vào lớp học sẽ hiện ở đây. Các em quay lại sau nhé.</p>`;
             const adminHTML = admin ? `
                 <div class="mt-8 text-left rounded-2xl border border-blue-200 bg-blue-50 p-5">
                     <p class="font-black text-blue-900 mb-1"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Phần của cô giáo</p>
-                    <p class="text-sm text-blue-900/80 leading-relaxed mb-4">Cô mở <strong>meet.google.com</strong> → <strong>Cuộc họp mới</strong> → <strong>Bắt đầu cuộc họp tức thì</strong>, copy link phòng (dạng meet.google.com/abc-defg-hij) rồi dán vào ô dưới, bấm <strong>Lưu link live</strong>. Học viên vào mục này sẽ thấy nút vào phòng ngay. Hết buổi, bấm <strong>Đóng phòng</strong> để ẩn nút.</p>
+                    <p class="text-sm text-blue-900/80 leading-relaxed mb-4">Cô mở <strong>soandethi.com</strong> → <strong>Lớp học trực tuyến</strong>, bấm <strong>Chép link</strong> ở lớp của mình rồi dán link vào ô dưới, bấm <strong>Lưu link lớp</strong>. Học viên vào mục này bấm <strong>Vào lớp học</strong> là học ngay, không cần tài khoản. Hết buổi, bấm <strong>Đóng lớp</strong> để ẩn nút.</p>
                     <label class="block text-sm font-black text-blue-900 mb-1.5">Giờ bắt đầu bài học (để hiện đếm ngược cho học viên)</label>
                     <div class="flex flex-wrap items-center gap-2 mb-3">
                         <input id="tsa-live-date-input" type="date" value="${(() => { const d = tsaLiveStartsAt ? new Date(tsaLiveStartsAt) : new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })()}" class="px-4 py-3 rounded-xl border border-blue-200 bg-white text-sm font-bold text-slate-800">
@@ -335,9 +340,9 @@
                         <span class="text-xs font-bold text-blue-900/70">Ví dụ: chọn ngày hôm nay, 20 giờ, 00 phút là 8 giờ tối nay.</span>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-3">
-                        <input id="tsa-live-meet-input" type="text" value="${escapeHtml(tsaLiveMeetUrl)}" placeholder="Dán link Google Meet vào đây..." class="flex-1 px-4 py-3 rounded-xl border border-blue-200 bg-white text-sm font-bold text-slate-800">
-                        <button type="button" onclick="saveTsaLiveMeet('${section.id}')" class="px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black shadow">Lưu link live</button>
-                        <button type="button" onclick="clearTsaLiveMeet('${section.id}')" class="px-5 py-3 rounded-xl bg-white border border-red-200 text-red-600 font-black hover:bg-red-50">Đóng phòng</button>
+                        <input id="tsa-live-class-input" type="text" value="${escapeHtml(tsaLiveClassUrl)}" placeholder="Dán link lớp học soandethi vào đây..." class="flex-1 px-4 py-3 rounded-xl border border-blue-200 bg-white text-sm font-bold text-slate-800">
+                        <button type="button" onclick="saveTsaLiveClass('${section.id}')" class="px-5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black shadow">Lưu link lớp</button>
+                        <button type="button" onclick="clearTsaLiveClass('${section.id}')" class="px-5 py-3 rounded-xl bg-white border border-red-200 text-red-600 font-black hover:bg-red-50">Đóng lớp</button>
                     </div>
                 </div>` : '';
             container.innerHTML = `<div class="animate-view">
@@ -348,8 +353,8 @@
                     <div class="tsa-course-icon" style="background:linear-gradient(135deg,#16a34a,#14532d)"><i class="fa-solid fa-video"></i></div>
                     <div>
                         <p class="flex items-center gap-2"><span class="tsa-live-badge">LIVE</span><span class="text-xs font-extrabold uppercase tracking-[0.18em] text-gray-500">Khóa học TSA</span></p>
-                        <h3 class="text-2xl font-black text-navy leading-tight mt-1">Live trực tiếp · ${section.title}</h3>
-                        <p class="text-sm text-gray-500 mt-1">Học trực tiếp với cô qua Google Meet: nghe giảng, bật mic hỏi bài, giơ tay và nhắn tin trong buổi live.</p>
+                        <h3 class="text-2xl font-black text-navy leading-tight mt-1">Lớp học trực tuyến · ${section.title}</h3>
+                        <p class="text-sm text-gray-500 mt-1">Học trực tiếp với cô trong lớp học trực tuyến: có hình, tiếng, bảng vẽ và trò chơi.</p>
                     </div>
                 </div>
                 <div class="rounded-3xl border border-gray-200 bg-white shadow-sm p-8 md:p-10 text-center">
@@ -362,7 +367,7 @@
                     ${joinHTML}
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 text-left">
                         <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4"><p class="font-black text-slate-800 text-sm"><i class="fa-solid fa-microphone-slash text-green-600 mr-1.5"></i>Tắt mic khi vào</p><p class="text-xs text-slate-500 mt-1 leading-relaxed">Chỉ bật mic khi cô mời phát biểu để lớp đỡ ồn.</p></div>
-                        <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4"><p class="font-black text-slate-800 text-sm"><i class="fa-solid fa-hand text-green-600 mr-1.5"></i>Giơ tay hỏi bài</p><p class="text-xs text-slate-500 mt-1 leading-relaxed">Bấm nút giơ tay trong Meet hoặc nhắn tin ở khung trò chuyện.</p></div>
+                        <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4"><p class="font-black text-slate-800 text-sm"><i class="fa-solid fa-hand text-green-600 mr-1.5"></i>Giơ tay hỏi bài</p><p class="text-xs text-slate-500 mt-1 leading-relaxed">Bấm nút giơ tay trong lớp hoặc nhắn tin ở khung trò chuyện.</p></div>
                         <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4"><p class="font-black text-slate-800 text-sm"><i class="fa-solid fa-display text-green-600 mr-1.5"></i>Xem cô chia sẻ màn hình</p><p class="text-xs text-slate-500 mt-1 leading-relaxed">Cô trình chiếu bài giảng, các em theo dõi và ghi chép.</p></div>
                     </div>
                     ${adminHTML}
@@ -370,9 +375,9 @@
             </div>`;
             startTsaLiveCountdown();
         }
-        async function saveTsaLiveMeet(sectionId) {
-            const input = document.getElementById('tsa-live-meet-input');
-            const url = normalizeMeetUrl(input && input.value);
+        async function saveTsaLiveClass(sectionId) {
+            const input = document.getElementById('tsa-live-class-input');
+            const url = normalizeClassUrl(input && input.value);
             const dateInput = document.getElementById('tsa-live-date-input');
             const hourInput = document.getElementById('tsa-live-hour-input');
             const minuteInput = document.getElementById('tsa-live-minute-input');
@@ -381,8 +386,8 @@
                 const parts = dateInput.value.split('-').map(Number);
                 startsAt = new Date(parts[0], parts[1] - 1, parts[2], Number(hourInput && hourInput.value) || 0, Number(minuteInput && minuteInput.value) || 0).getTime();
             }
-            if (!url && !startsAt) { showToast('Cô dán link Google Meet hoặc chọn giờ bắt đầu bài học nhé. Link đúng dạng: meet.google.com/abc-defg-hij', 'error'); return; }
-            if (input && input.value.trim() && !url) { showToast('Link chưa đúng dạng Google Meet. Ví dụ đúng: meet.google.com/abc-defg-hij', 'error'); return; }
+            if (!url && !startsAt) { showToast('Cô dán link lớp học hoặc chọn giờ bắt đầu bài học nhé.', 'error'); return; }
+            if (input && input.value.trim() && !url) { showToast('Link lớp chưa đúng dạng. Cô chép link lớp ở soandethi.com rồi dán lại nhé.', 'error'); return; }
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/liveRooms/${sectionId}.json`, {
                     method: 'PUT',
@@ -390,20 +395,20 @@
                     body: JSON.stringify({ url, startsAt, updatedAt: Date.now(), by: (currentUser && currentUser.email) || '' })
                 });
                 if (!res.ok) throw new Error('save live failed');
-                showToast('Đã lưu buổi live. Học viên vào mục Live là thấy đếm ngược và nút vào phòng.');
+                showToast('Đã lưu lớp học. Học viên vào mục Lớp học trực tuyến là thấy đếm ngược và nút vào lớp.');
                 openTsaLive(sectionId);
             } catch (e) {
                 showToast('Chưa lưu được. Cô kiểm tra quyền Firebase cho mục liveRooms nhé.', 'error');
             }
         }
-        async function clearTsaLiveMeet(sectionId) {
+        async function clearTsaLiveClass(sectionId) {
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/liveRooms/${sectionId}.json`, { method: 'DELETE' });
                 if (!res.ok) throw new Error('clear live failed');
-                showToast('Đã đóng phòng live.');
+                showToast('Đã đóng lớp học.');
                 openTsaLive(sectionId);
             } catch (e) {
-                showToast('Chưa đóng được phòng. Cô kiểm tra quyền Firebase cho mục liveRooms nhé.', 'error');
+                showToast('Chưa đóng được lớp. Cô kiểm tra quyền Firebase cho mục liveRooms nhé.', 'error');
             }
         }
 
