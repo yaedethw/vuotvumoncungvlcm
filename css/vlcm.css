@@ -3798,7 +3798,7 @@ body:has(#view-active-exam:not(.hidden)) #gemini-chat-panel { display: none !imp
 #view-active-exam.tsa-lab.tsa-split.tsa-drawer-open #tsa-lab-sidebar { transform:translateX(0); }
 #view-active-exam.tsa-lab.tsa-split #tsa-drawer-close { display:block; }
 #view-active-exam.tsa-lab.tsa-split #tsa-lab-student-name { text-transform:uppercase; }
-#view-active-exam.tsa-lab.tsa-split .tsa-lab-grid { grid-template-columns:repeat(8,1fr); }
+#view-active-exam.tsa-lab.tsa-split .tsa-lab-grid { grid-template-columns:repeat(7,1fr); }
 #view-active-exam.tsa-lab.tsa-split #tsa-drawer-overlay { display:block; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:70; opacity:0; pointer-events:none; transition:opacity .3s; }
 #view-active-exam.tsa-lab.tsa-split.tsa-drawer-open #tsa-drawer-overlay { opacity:1; pointer-events:auto; }
 @media (max-width:900px) {
