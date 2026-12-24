@@ -4793,3 +4793,43 @@ body:not(.theme-light) #view-home .community-story-avatar,body:not(.theme-light)
 .vlcm-cover-part{margin-top:10px;font-size:19px;font-weight:800;color:#1e1b4b;line-height:1.2}
 .vlcm-cover-code{font-size:34px;font-weight:900;line-height:1.1;letter-spacing:.01em}
 .vlcm-cover-meta{font-size:13.5px;color:#475569;font-weight:600}
+
+/* === v368: Ghép đề TSA demo 3 — ba thẻ ngang như bìa đề, indigo === */
+.tsa-combo-page{background:#f5f7ff;background-image:none;color:#1e1b4b;font-family:Arial,Helvetica,sans-serif}
+.tsa-combo-page-inner{max-width:1440px;padding:34px 42px 52px;box-sizing:border-box}
+.tsa-combo-back{color:#4f46e5;font-size:17px;font-weight:700;padding:4px 0}
+.tsa-combo-back span{font-size:20px;line-height:1}
+.tsa-combo-title{font-size:46px;line-height:1.12;font-weight:900;color:#1e1b4b;margin:22px 0 12px;letter-spacing:-.02em}
+.tsa-combo-desc{font-size:19px;line-height:1.55;color:#64748b;margin:0 0 26px}
+.tsa-combo-page #tsa-combo-mode-row{display:flex;gap:14px;margin:0 0 30px!important}
+.tsa-combo-mode-btn{min-width:190px;padding:15px 26px;border-radius:12px;border:1.5px solid #c7d2fe;background:#fff;color:#312e81;font-size:17px;font-weight:700;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.tsa-combo-mode-btn:hover{border-color:#818cf8;background:#eef2ff}
+.tsa-combo-mode-btn.active{background:#312e81;border-color:#312e81;color:#fff}
+.tsa-combo-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;align-items:stretch}
+.tsa-combo-card-wrap{position:relative;min-width:0}
+.tsa-combo-card{position:relative;overflow:hidden;height:100%;min-height:330px;box-sizing:border-box;background:#eef2ff;border:1.5px solid #c7d2fe;border-radius:22px;padding:30px 34px}
+.tsa-combo-card-wrap:not(:last-child)::after{content:'›';position:absolute;right:-27px;top:50%;transform:translateY(-50%);z-index:2;color:#818cf8;font-size:42px;font-weight:900;line-height:1}
+.tsa-combo-card-icon{position:absolute;right:-22px;top:96px;width:190px;height:166px;opacity:.18;pointer-events:none}
+.tsa-combo-card-pill{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:34px;padding:5px 22px;border-radius:999px;color:#fff;font-size:14px;font-weight:800;letter-spacing:.04em}
+.tsa-combo-card h3{position:relative;z-index:1;margin:48px 0 8px;font-size:29px;line-height:1.2;font-weight:900;color:#1e1b4b;white-space:nowrap}
+.tsa-combo-card-code{position:relative;z-index:1;font-size:44px;line-height:1.12;font-weight:900;letter-spacing:.01em}
+.tsa-combo-card-meta{position:relative;z-index:1;margin-top:12px;font-size:18px;font-weight:600;color:#64748b}
+.tsa-combo-reroll{display:block;margin:28px 0 18px;padding:15px 34px;border-radius:12px;border:1.5px solid #c7d2fe;background:#fff;color:#312e81;font-size:17px;font-weight:700;cursor:pointer}
+.tsa-combo-reroll:hover{border-color:#818cf8;background:#eef2ff}
+.tsa-combo-select-label{position:relative;z-index:1;display:block;margin-top:24px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#4f46e5}
+.tsa-combo-page #tsa-combo-body .tsa-combo-select{position:relative;z-index:1;width:100%;margin-top:8px;padding:13px 14px;border:1.5px solid #c7d2fe;border-radius:12px;background:#fff;color:#1e1b4b;font-size:15.5px;font-weight:600;box-sizing:border-box}
+.tsa-combo-page .tsa-combo-start{display:block;width:100%;margin-top:18px;padding:20px 24px;border:0;border-radius:14px;background:#312e81!important;color:#fff;font-size:20px;font-weight:800;cursor:pointer;box-shadow:none}
+.tsa-combo-page .tsa-combo-start:hover{background:#4f46e5!important}
+body:not(.theme-light) .tsa-combo-page{background:#1e1b4b;color:#e0e7ff}
+body:not(.theme-light) .tsa-combo-title{color:#fff}
+body:not(.theme-light) .tsa-combo-desc{color:#c7d2fe}
+body:not(.theme-light) .tsa-combo-back{color:#a5b4fc}
+body:not(.theme-light) .tsa-combo-mode-btn,body:not(.theme-light) .tsa-combo-reroll{background:#312e81;border-color:#4f46e5;color:#fff}
+body:not(.theme-light) .tsa-combo-mode-btn.active{background:#4f46e5;border-color:#818cf8}
+body:not(.theme-light) .tsa-combo-card{background:#312e81;border-color:#4f46e5}
+body:not(.theme-light) .tsa-combo-card h3{color:#fff}
+body:not(.theme-light) .tsa-combo-card-meta{color:#c7d2fe}
+body:not(.theme-light) .tsa-combo-page #tsa-combo-body .tsa-combo-select{background:#1e1b4b;border-color:#4f46e5;color:#fff}
+@media(max-width:1100px){.tsa-combo-cards{gap:18px}.tsa-combo-card{padding:26px 24px}.tsa-combo-card h3{font-size:24px}.tsa-combo-card-code{font-size:36px}.tsa-combo-card-wrap:not(:last-child)::after{display:none}}
+@media(max-width:760px){.tsa-combo-page-inner{padding:20px 16px 40px}.tsa-combo-title{font-size:34px}.tsa-combo-desc{font-size:16.5px}.tsa-combo-page #tsa-combo-mode-row{gap:10px}.tsa-combo-mode-btn{flex:1;min-width:0;padding:14px 10px;font-size:16px}.tsa-combo-cards{grid-template-columns:1fr;gap:16px}.tsa-combo-card{min-height:250px}.tsa-combo-card h3{margin-top:34px;font-size:26px}.tsa-combo-card-code{font-size:40px}.tsa-combo-reroll{width:100%}.tsa-combo-page .tsa-combo-start{font-size:18px;padding:18px 14px}}
+

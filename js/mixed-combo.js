@@ -872,30 +872,57 @@
             renderTsaComboModal();
         }
         function rerollTsaCombo() { tsaComboRollAll(); renderTsaComboModal(); }
-        function setTsaComboPick(category, examId) { tsaComboPicks[category] = examId; }
+        function setTsaComboPick(category, examId) {
+            tsaComboPicks[category] = examId;
+            // Tự chọn: cập nhật ngay mã/số câu trên thẻ mà không vẽ lại
+            // toàn bộ (tránh mất vị trí cuộn/focus của ô chọn).
+            const card = document.querySelector(`[data-tsa-combo-card="${category}"]`);
+            const meta = examsMeta.find(e => e.id === examId);
+            if (!card || !meta) return;
+            const code = card.querySelector('.tsa-combo-card-code');
+            const detail = card.querySelector('.tsa-combo-card-meta');
+            if (code) code.textContent = String(meta.title || '').split(' - ')[0].trim() || meta.id;
+            if (detail) detail.textContent = `${meta.questionsCount || 0} câu · ${meta.time || ''} phút`;
+        }
+        function tsaComboCardHTML(p, i, extraHTML) {
+            const meta = examsMeta.find(e => e.id === tsaComboPicks[p.key]) || {};
+            const code = String(meta.title || '').split(' - ')[0].trim() || '—';
+            const count = meta.questionsCount || p.max;
+            const shade = { math: '#312e81', reading: '#818cf8', science: '#4f46e5' }[p.key];
+            const icons = {
+                math: '<path d="M20 10 V110 H140" fill="none"/><path d="M35 25 Q80 150 130 35" fill="none"/>',
+                reading: '<path d="M80 30 C60 15 35 15 18 22 V112 C35 105 60 105 80 120 C100 105 125 105 142 112 V22 C125 15 100 15 80 30 Z" fill="none"/><path d="M80 30 V120" fill="none"/><path d="M34 48 H64 M34 68 H64 M96 48 H126 M96 68 H126" fill="none"/>',
+                science: '<circle cx="80" cy="70" r="7" fill="currentColor" stroke="none"/><ellipse cx="80" cy="70" rx="62" ry="24" fill="none"/><ellipse cx="80" cy="70" rx="62" ry="24" transform="rotate(60 80 70)" fill="none"/><ellipse cx="80" cy="70" rx="62" ry="24" transform="rotate(120 80 70)" fill="none"/>'
+            };
+            return `
+              <div class="tsa-combo-card-wrap">
+                <article class="tsa-combo-card" data-tsa-combo-card="${p.key}">
+                    <svg class="tsa-combo-card-icon" viewBox="0 0 160 140" style="color:${shade}" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round">${icons[p.key]}</svg>
+                    <span class="tsa-combo-card-pill" style="background:${shade}">PHẦN ${i + 1}/3</span>
+                    <h3>${p.label}</h3>
+                    <div class="tsa-combo-card-code" style="color:${shade}">${vlcmEsc(code)}</div>
+                    <div class="tsa-combo-card-meta">${count} câu · ${p.time} phút</div>
+                    ${extraHTML || ''}
+                </article>
+              </div>`;
+        }
         function renderTsaComboModal() {
             const tabs = document.getElementById('tsa-combo-mode-row');
             if (tabs) tabs.innerHTML = [
-                { key: 'random', label: '<i class="fa-solid fa-shuffle"></i> Bốc ngẫu nhiên' },
-                { key: 'choose', label: '<i class="fa-solid fa-list-check"></i> Tự chọn đề' }
-            ].map(m => `<button type="button" onclick="setTsaComboMode('${m.key}')" class="vlcm-subject-chip ${tsaComboMode === m.key ? 'active' : ''}">${m.label}</button>`).join('');
+                { key: 'random', label: 'Bốc ngẫu nhiên' },
+                { key: 'choose', label: 'Tự chọn đề' }
+            ].map(m => `<button type="button" onclick="setTsaComboMode('${m.key}')" class="tsa-combo-mode-btn ${tsaComboMode === m.key ? 'active' : ''}">${m.label}</button>`).join('');
             const body = document.getElementById('tsa-combo-body');
             if (!body) return;
             if (tsaComboMode === 'random') {
-                body.innerHTML = TSA_COMBO_PARTS.map((p, i) => `
-                    <div class="vlcm-feature-note" style="margin-bottom:.6rem">
-                        <b>Phần ${i + 1}/3 · ${p.label}</b> (${p.time} phút)<br>
-                        <span style="font-size:1.05rem;font-weight:800">${vlcmEsc(tsaComboExamTitle(tsaComboPicks[p.key]))}</span>
-                    </div>`).join('')
-                    + `<button type="button" onclick="rerollTsaCombo()" class="vlcm-subject-chip" style="margin-bottom:.4rem"><i class="fa-solid fa-dice"></i> Bốc lại 3 đề khác</button>`;
+                body.innerHTML = `<div class="tsa-combo-cards">${TSA_COMBO_PARTS.map((p, i) => tsaComboCardHTML(p, i)).join('')}</div>`
+                    + `<button type="button" onclick="rerollTsaCombo()" class="tsa-combo-reroll">Bốc lại 3 đề khác</button>`;
             } else {
-                body.innerHTML = TSA_COMBO_PARTS.map((p, i) => `
-                    <div style="margin-bottom:.9rem">
-                        <label class="vlcm-feature-label" for="tsa-combo-select-${p.key}">Phần ${i + 1}/3 · ${p.label} (${p.time} phút)</label>
-                        <select id="tsa-combo-select-${p.key}" class="vlcm-feature-select" onchange="setTsaComboPick('${p.key}', this.value)">
+                body.innerHTML = `<div class="tsa-combo-cards">${TSA_COMBO_PARTS.map((p, i) => tsaComboCardHTML(p, i, `
+                        <label class="tsa-combo-select-label" for="tsa-combo-select-${p.key}">Chọn đề ${p.label}</label>
+                        <select id="tsa-combo-select-${p.key}" class="vlcm-feature-select tsa-combo-select" onchange="setTsaComboPick('${p.key}', this.value)">
                             ${tsaComboExams(p.key).map(e => `<option value="${e.id}" ${tsaComboPicks[p.key] === e.id ? 'selected' : ''}>${vlcmEsc(e.title)} · ${e.questionsCount} câu</option>`).join('')}
-                        </select>
-                    </div>`).join('');
+                        </select>`)).join('')}</div>`;
                 TSA_COMBO_PARTS.forEach(p => {
                     const sel = document.getElementById('tsa-combo-select-' + p.key);
                     if (sel) tsaComboPicks[p.key] = sel.value;
