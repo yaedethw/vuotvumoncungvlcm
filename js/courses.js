@@ -853,6 +853,7 @@
             delete copy.passwordAlgo;
             return copy;
         }
+        let vlcmPracticeRoomOpening = false;
         function openPracticeRoom(room, cardEl) {
             const key = vlcmPracticeRoomKey(room);
             if (!key) { showToast('Phòng luyện này chưa sẵn sàng, bạn chọn phòng khác nhé.'); return false; }
@@ -860,6 +861,8 @@
                 showToast('Bạn đăng nhập trước rồi vào phòng luyện nhé.');
                 return false;
             }
+            if (vlcmPracticeRoomOpening) return true;
+            vlcmPracticeRoomOpening = true;
             // Vào phòng ngay trong tab hiện tại, không mở tab mới
             // (Alice chốt 23/12: ấn vào phòng là được).
             if (typeof vlcmSaveSession === 'function') vlcmSaveSession();
@@ -873,10 +876,23 @@
                 void card.offsetWidth;
                 card.classList.add('vlcm-room-opening');
             }
-            setTimeout(function () {
+            const enterRoom = function () {
                 if (card) card.classList.remove('vlcm-room-opening');
                 switchView(VLCM_PRACTICE_ROOMS[key].view);
-            }, reduced ? 0 : 350);
+            };
+            // Intro logo lắp ráp (overlay sẵn có, bấm để bỏ qua) khi ấn
+            // vào phòng TSA/HSA/THPT trong Lều Luyện Đề (Alice duyệt
+            // video 25/12). Phòng chuyển ở phía sau khi overlay đã phủ
+            // kín, intro xong là thấy phòng ngay.
+            if (!reduced && typeof playLogoBounce === 'function') {
+                playLogoBounce(function () { vlcmPracticeRoomOpening = false; });
+                setTimeout(enterRoom, 400);
+            } else {
+                setTimeout(function () {
+                    enterRoom();
+                    vlcmPracticeRoomOpening = false;
+                }, reduced ? 0 : 350);
+            }
             return true;
         }
         function vlcmPracticeRestoreFromHandoff() {
