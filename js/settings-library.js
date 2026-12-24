@@ -61,6 +61,7 @@
                 const code = doc.code || (doc.category ? doc.category : 'TÀI LIỆU');
                 const size = doc.size ? `<span>${escapeHtml(doc.size)}</span>` : '';
                 const date = doc.date ? `<span>${escapeHtml(doc.date)}</span>` : '';
+                const source = doc.source ? `<span>Nguồn: ${escapeHtml(String(doc.source).replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</span>` : '';
                 const safeLink = String(doc.link || '').replace(/'/g, '%27');
                 const linkBtn = doc.link
                     ? `<button type="button" onclick="downloadDoc('${doc.id}', '${safeLink}')" class="mt-4 w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg transition-colors text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-download"></i> Tải xuống</button>`
@@ -79,6 +80,7 @@
                             <span><i class="fa-solid fa-download"></i> <span id="dl-${doc.id}">${doc.downloads}</span> lượt tải</span>
                             ${size}
                             ${date}
+                            ${source}
                         </div>
                         ${linkBtn}
                     </div>
