@@ -110,6 +110,10 @@
             const panel = document.getElementById('community-panel');
             const mainTab = document.getElementById('home-tab-main');
             const communityTab = document.getElementById('home-tab-community');
+            const viewHome = document.getElementById('view-home');
+            if (viewHome) viewHome.classList.toggle('community-mode', homeTab === 'community');
+            const masthead = document.getElementById('community-masthead');
+            if (masthead) masthead.classList.toggle('hidden', homeTab !== 'community');
             if (main) main.classList.toggle('hidden', homeTab !== 'main');
             if (panel) {
                 panel.classList.toggle('hidden', homeTab !== 'community');
@@ -191,20 +195,17 @@
         function renderCommunityStories() {
             const wrap = document.getElementById('community-stories');
             if (!wrap) return;
-            const myAvatar = currentUser && /^data:image\/(jpeg|png|webp);base64,/.test(currentUser.avatar || '')
-                ? `<span class="community-create-avatar"><img src="${escapeHtml(currentUser.avatar)}" alt=""></span>` : '';
             wrap.innerHTML = `<button type="button" class="community-story community-create-story" onclick="openCreateStory()" aria-label="Tạo story mới">
-                    ${myAvatar}
-                    <span class="community-create-plus"><i class="fa-solid fa-plus"></i></span>
+                    <span class="community-story-num">01</span>
                     <span class="community-create-label">Tạo tin</span>
                 </button>` + storyAuthorGroups().map((group, groupIndex) => {
                 const latest = group.stories[group.stories.length - 1];
+                const num = String(groupIndex + 2).padStart(2, '0');
                 return `
                 <button type="button" class="community-story" onclick="openStoryViewer(${groupIndex})" aria-label="Xem ${group.stories.length} story của ${escapeHtml(group.authorName || 'Học viên VLCM')}">
-                    <img src="${escapeHtml(latest.image)}" alt="">
-                    ${group.stories.length > 1 ? `<span class="community-story-count">${group.stories.length}</span>` : ''}
-                    <span class="community-story-avatar">${/^data:image\/(jpeg|png|webp);base64,/.test(group.authorAvatar || '') ? `<img src="${escapeHtml(group.authorAvatar)}" alt="">` : escapeHtml(String(group.authorName || 'V').trim().charAt(0).toUpperCase())}</span>
-                    <span class="community-story-shade">${escapeHtml(group.authorName || 'Học viên VLCM')}<span class="community-story-time">${storyRemainingText(latest)}</span></span>
+                    <span class="community-story-num">${num}</span>
+                    <span class="community-story-name">${escapeHtml(group.authorName || 'Học viên VLCM')}${group.stories.length > 1 ? ` <span class="community-story-count">${group.stories.length} tin</span>` : ''}</span>
+                    <span class="community-story-time">${storyRemainingText(latest)}</span>
                 </button>`;
             }).join('');
         }
@@ -512,7 +513,7 @@
                 return;
             }
             const myKey = communityUserKey();
-            feed.innerHTML = communityPosts.map(post => {
+            feed.innerHTML = communityPosts.map((post, postIndex) => {
                 const likes = post.likes && typeof post.likes === 'object' ? Object.keys(post.likes).filter(k => post.likes[k]) : [];
                 const liked = likes.includes(myKey);
                 const comments = post.comments && typeof post.comments === 'object'
@@ -521,16 +522,17 @@
                 const canDelete = post.authorKey === myKey || isCommunityAdmin();
                 const commentsOpen = communityOpenComments.has(post.id);
                 return `<article id="community-post-${post.id}" class="community-post">
+                    <span class="community-post-num">${String(postIndex + 1).padStart(2, '0')}</span>
+                    <div class="community-post-main">
                     <div class="flex items-start gap-3">
-                        ${communityAvatarHTML(post.authorName, post.authorAvatar)}
                         <div class="flex-1 min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="font-black">${escapeHtml(post.authorName || 'Học viên VLCM')}</span>
-                                ${post.type === 'announcement' ? '<span class="community-announce-badge">📣 Thông báo VLCM</span>' : ''}
+                                <span class="community-post-author">${escapeHtml(post.authorName || 'Học viên VLCM')}</span>
+                                ${post.type === 'announcement' ? '<span class="community-announce-badge">— Thông báo VLCM</span>' : ''}
                             </div>
                             <p class="community-meta mt-0.5">${communityTimeText(post.createdAt)}</p>
                         </div>
-                        ${canDelete ? `<button type="button" class="community-action-btn" onclick="deleteCommunityPost('${post.id}')" aria-label="Xóa bài viết"><i class="fa-solid fa-trash"></i></button>` : ''}
+                        ${canDelete ? `<button type="button" class="community-action-btn community-delete-btn" onclick="deleteCommunityPost('${post.id}')" aria-label="Xóa bài viết"><i class="fa-solid fa-trash"></i></button>` : ''}
                     </div>
                     ${post.text ? `<p class="community-post-text mt-4">${escapeHtml(post.text)}</p>` : ''}
                     ${post.image ? `<img class="community-post-image" src="${escapeHtml(post.image)}" alt="Ảnh bài viết">` : ''}
@@ -557,6 +559,7 @@
                             <button type="button" class="community-post-btn" style="margin-left:0;" onclick="submitCommunityComment('${post.id}')">Gửi</button>
                         </div>
                     </div>` : ''}
+                    </div>
                 </article>`;
             }).join('');
         }

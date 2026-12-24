@@ -54,14 +54,14 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=360">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=360">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=360">
-    <link rel="stylesheet" href="css/lab-toolbox.css?v=360">
-    <link rel="stylesheet" href="css/campfire.css?v=360">
-    <link rel="stylesheet" href="css/weakness-daily.css?v=360">
-    <link rel="stylesheet" href="css/khao-thi.css?v=360">
-    <link rel="stylesheet" href="css/analytics.css?v=360">
+    <link rel="stylesheet" href="css/vlcm.css?v=361">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=361">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=361">
+    <link rel="stylesheet" href="css/lab-toolbox.css?v=361">
+    <link rel="stylesheet" href="css/campfire.css?v=361">
+    <link rel="stylesheet" href="css/weakness-daily.css?v=361">
+    <link rel="stylesheet" href="css/khao-thi.css?v=361">
+    <link rel="stylesheet" href="css/analytics.css?v=361">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -524,25 +524,32 @@
 
                 <!-- 2.1 TRANG CHỦ -->
                 <div id="view-home" class="block animate-view">
-                    <div class="community-tabs" role="tablist" aria-label="Trang chủ và Trao đổi">
-                        <button type="button" id="home-tab-main" class="community-tab active" onclick="setHomeTab('main')" role="tab" aria-selected="true"><i class="fa-solid fa-house"></i> Trang chủ</button>
-                        <button type="button" id="home-tab-community" class="community-tab" onclick="setHomeTab('community')" role="tab" aria-selected="false"><i class="fa-solid fa-users"></i> Trao đổi</button>
+                    <div class="community-masthead-wrap">
+                        <div id="community-masthead" class="community-masthead hidden">
+                            <h2>TRAO ĐỔI VLCM</h2>
+                            <p>Hỏi bài · Chia sẻ kinh nghiệm · Thông báo</p>
+                        </div>
+                        <div class="community-tabs" role="tablist" aria-label="Trang chủ và Trao đổi">
+                            <button type="button" id="home-tab-main" class="community-tab active" onclick="setHomeTab('main')" role="tab" aria-selected="true">Trang chủ</button>
+                            <button type="button" id="home-tab-community" class="community-tab" onclick="setHomeTab('community')" role="tab" aria-selected="false">Trao đổi</button>
+                        </div>
                     </div>
                     <section id="community-panel" class="hidden">
                         <div id="community-stories" class="community-stories"></div>
                         <div class="community-composer">
+                            <p class="community-composer-label">Viết bài mới</p>
                             <div class="flex items-start gap-3">
                                 <div id="community-composer-avatar" class="community-avatar">V</div>
                                 <div class="flex-1 min-w-0">
                                     <textarea id="community-post-text" rows="3" maxlength="2000" placeholder="Chia sẻ điều gì đó với học viên VLCM..."></textarea>
                                     <div id="community-image-preview" class="hidden"></div>
                                     <div class="flex flex-wrap items-center gap-2 mt-3">
-                                        <label class="community-attach-btn" for="community-image-input"><i class="fa-solid fa-image"></i> Thêm ảnh</label>
+                                        <label class="community-attach-btn" for="community-image-input">+ Thêm ảnh</label>
                                         <input id="community-image-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleCommunityImage(this)">
                                         <label id="community-announce-wrap" class="community-announce-check hidden">
-                                            <input id="community-post-announce" type="checkbox"> <span>📣 Đăng thông báo cho toàn học viên</span>
+                                            <input id="community-post-announce" type="checkbox"> <span>Đăng thông báo cho toàn học viên</span>
                                         </label>
-                                        <button type="button" id="community-post-btn" class="community-post-btn" onclick="submitCommunityPost()"><i class="fa-solid fa-paper-plane"></i> Đăng bài</button>
+                                        <button type="button" id="community-post-btn" class="community-post-btn" onclick="submitCommunityPost()">Đăng bài</button>
                                     </div>
                                 </div>
                             </div>
@@ -2171,31 +2178,31 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=360"></script>
+    <script src="data/exams-meta.js?v=361"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=360"></script>
-    <script src="data/courses.js?v=360"></script>
-    <script src="data/library.js?v=360"></script>
-    <script src="js/core.js?v=360"></script>
-    <script src="js/vlcm-security.js?v=360"></script>
-    <script src="js/auth.js?v=360"></script>
-    <script src="js/courses.js?v=360"></script>
-    <script src="js/home-community.js?v=360"></script>
-    <script src="js/settings-library.js?v=360"></script>
-    <script src="js/exam.js?v=360"></script>
-    <script src="js/history.js?v=360"></script>
-    <script src="js/realtime.js?v=360"></script>
-    <script src="js/gemini-countdown.js?v=360"></script>
-    <script src="js/mixed-combo.js?v=360"></script>
-    <script src="js/wallet.js?v=360"></script>
-    <script src="js/guard.js?v=360"></script>
-    <script src="js/vlcm-plus.js?v=360"></script>
-    <script src="js/graph-plotter.js?v=360"></script>
-    <script src="js/lab-toolbox.js?v=360"></script>
-    <script src="js/lab-catalog.js?v=360"></script>
-    <script src="js/campfire.js?v=360"></script>
-    <script src="js/weakness-daily.js?v=360"></script>
-    <script src="js/khao-thi.js?v=360"></script>
-    <script src="js/analytics.js?v=360"></script>
+    <script src="js/exam-data-loader.js?v=361"></script>
+    <script src="data/courses.js?v=361"></script>
+    <script src="data/library.js?v=361"></script>
+    <script src="js/core.js?v=361"></script>
+    <script src="js/vlcm-security.js?v=361"></script>
+    <script src="js/auth.js?v=361"></script>
+    <script src="js/courses.js?v=361"></script>
+    <script src="js/home-community.js?v=361"></script>
+    <script src="js/settings-library.js?v=361"></script>
+    <script src="js/exam.js?v=361"></script>
+    <script src="js/history.js?v=361"></script>
+    <script src="js/realtime.js?v=361"></script>
+    <script src="js/gemini-countdown.js?v=361"></script>
+    <script src="js/mixed-combo.js?v=361"></script>
+    <script src="js/wallet.js?v=361"></script>
+    <script src="js/guard.js?v=361"></script>
+    <script src="js/vlcm-plus.js?v=361"></script>
+    <script src="js/graph-plotter.js?v=361"></script>
+    <script src="js/lab-toolbox.js?v=361"></script>
+    <script src="js/lab-catalog.js?v=361"></script>
+    <script src="js/campfire.js?v=361"></script>
+    <script src="js/weakness-daily.js?v=361"></script>
+    <script src="js/khao-thi.js?v=361"></script>
+    <script src="js/analytics.js?v=361"></script>
 </body>
 </html>
