@@ -5,6 +5,7 @@
         let currentTsaCourseLessonIndex = null;
         let currentTsaLessonPart = 'lecture';
         let currentTsaLessonGroupOpen = {};
+        let tsaCoursePreviewId = 'math';
 
         const TSA_COURSE_FALLBACK_SECTIONS = [
             {
@@ -133,37 +134,48 @@
                 </div>`;
         }
 
+        function selectTsaCoursePreview(sectionId) {
+            if (!findTsaCourseSection(sectionId)) return;
+            tsaCoursePreviewId = sectionId;
+            renderTsaCourseHome();
+        }
+
         function renderTsaCourseHome() {
             const container = document.getElementById('course-tsa-container');
             if (!container) return;
             currentTsaCourseSectionId = null;
             currentTsaCourseModuleId = null;
             currentTsaCourseLessonIndex = null;
-            setTsaCourseSubtitle('Chọn một trong 3 phần thi để xem lộ trình học.');
+            setTsaCourseSubtitle('Bấm từng phần ở menu trái để xem lộ trình.');
 
-            const sectionsHTML = getTsaCourseSections().map(section => {
-                const visual = TSA_COURSE_PRESENTATION[section.id] || TSA_COURSE_PRESENTATION.math;
-                const isList = section.layout === 'list';
-                const moduleChips = section.modules.map(module => `<span class="tsa-course-chip">${module.title}</span>`).join('');
+            const sections = getTsaCourseSections();
+            const selected = sections.find(section => section.id === tsaCoursePreviewId) || sections[0];
+            if (!selected) { container.innerHTML = ''; return; }
+            tsaCoursePreviewId = selected.id;
+            const selectedIndex = sections.indexOf(selected);
+            const visual = TSA_COURSE_PRESENTATION[selected.id] || TSA_COURSE_PRESENTATION.math;
+            const countLabel = section => `${section.modules.length} ${section.layout === 'list' ? 'mục học' : 'thẻ học'}`;
+
+            const menuHTML = sections.map(section => {
+                const itemVisual = TSA_COURSE_PRESENTATION[section.id] || TSA_COURSE_PRESENTATION.math;
+                const active = section.id === selected.id;
                 return `
-                    <button type="button" class="tsa-course-card" style="--tsa-gradient:${visual.gradient};--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark};--tsa-soft:${visual.soft}" onclick="openTsaCourseSection('${section.id}')" aria-label="Mở ${section.title}">
-                        <span class="tsa-course-card-top">
-                            <span class="tsa-course-icon"><i class="fa-solid ${visual.icon}"></i></span>
-                            <span>
-                                <span class="tsa-course-top-eyebrow block text-xs font-extrabold uppercase tracking-[0.18em]">Khóa học TSA</span>
-                                <span class="tsa-course-top-title block text-2xl font-black leading-tight mt-1">${section.title}</span>
-                            </span>
-                        </span>
-                        <span class="tsa-course-card-body block">
-                            <span class="tsa-course-subtitle block text-sm leading-relaxed">${section.subtitle}</span>
-                            <span class="flex flex-wrap gap-2 mt-5">${moduleChips}</span>
-                            <span class="tsa-course-footer flex items-center justify-between gap-3 mt-6 pt-5 border-t">
-                                <span class="tsa-course-count text-sm font-bold">${section.modules.length} ${isList ? 'mục học' : 'thẻ học'}</span>
-                                <span class="tsa-course-action inline-flex items-center gap-2 text-sm font-black">${isList ? 'Xem các mục' : 'Xem các thẻ'} <i class="fa-solid fa-arrow-right"></i></span>
-                            </span>
+                    <button type="button" class="vlcm-course-menu-item${active ? ' active' : ''}" onclick="selectTsaCoursePreview('${section.id}')" aria-pressed="${active ? 'true' : 'false'}" aria-label="Xem lộ trình ${section.title}">
+                        <span class="vlcm-course-menu-icon"><i class="fa-solid ${itemVisual.icon}"></i></span>
+                        <span class="vlcm-course-menu-text">
+                            <span class="vlcm-course-menu-title">${section.title}</span>
+                            <span class="vlcm-course-menu-count">${countLabel(section)}</span>
                         </span>
                     </button>`;
             }).join('');
+
+            const stepsHTML = selected.modules.map((module, index) => `
+                ${index > 0 ? '<span class="vlcm-course-step-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>' : ''}
+                <div class="vlcm-course-step">
+                    <span class="vlcm-course-step-num">${String(index + 1).padStart(2, '0')}</span>
+                    <span class="vlcm-course-step-title">${module.title}</span>
+                    <span class="vlcm-course-step-sub">${module.subtitle || ''}</span>
+                </div>`).join('');
 
             const genericCourses = (typeof coursesMeta !== 'undefined' ? coursesMeta : []).filter(course => course.type === 'TSA');
             const genericHTML = genericCourses.length > 0 ? `
@@ -173,7 +185,21 @@
                 </div>` : '';
 
             container.innerHTML = `<div class="animate-view">
-                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">${sectionsHTML}</div>
+                <div class="vlcm-course-layout">
+                    <div class="vlcm-course-menu" role="group" aria-label="Ba phần thi TSA">${menuHTML}</div>
+                    <div class="vlcm-course-preview">
+                        <div class="vlcm-course-preview-head">
+                            <span class="vlcm-course-preview-pill">PHẦN ${selectedIndex + 1}/${sections.length} · ĐANG XEM</span>
+                            <span class="vlcm-course-preview-icon" aria-hidden="true"><i class="fa-solid ${visual.icon}"></i></span>
+                            <h3 class="vlcm-course-preview-title">${selected.title}</h3>
+                            <p class="vlcm-course-preview-sub">${selected.subtitle}</p>
+                        </div>
+                        <div class="vlcm-course-preview-body">
+                            <div class="vlcm-course-steps">${stepsHTML}</div>
+                            <button type="button" class="vlcm-course-start" onclick="openTsaCourseSection('${selected.id}')" aria-label="Bắt đầu học ${selected.title}">Bắt đầu học <i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
                 ${genericHTML}
             </div>`;
         }
