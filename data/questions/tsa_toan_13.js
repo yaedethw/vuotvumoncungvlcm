@@ -213,7 +213,7 @@
  {
   "id": 17,
   "content": "Cho hàm số $y=f(x)$ có đồ thị $y=f'(x)$ cắt trục $Ox$ tại ba điểm có hoành độ $a,b,c$ như hình vẽ. Xét tính đúng/sai của các mệnh đề sau:<br><img src='file/tsa13-cau17.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
-  "explanation": "a) Đúng. $f(c)+f(a)-2f(b)=[f(c)-f(b)]-[f(b)-f(a)]=\\int_b^c f'(x)\\,dx-\\int_a^b f'(x)\\,dx$.\nTrên $(b;c)$ đồ thị $f'$ nằm trên trục $Ox$ nên $\\int_b^c f'>0$; trên $(a;b)$ đồ thị $f'$ nằm dưới trục $Ox$ nên $\\int_a^b f'&lt;0$. Do đó hiệu trên lớn hơn $0$.\nb) Sai. Số $b$ là một hoành độ dương nhỏ; đường thẳng ngang $y=b$ cắt đồ thị $y=f'(x)$ tại 3 điểm, trong đó một điểm có hoành độ âm (nhánh trái) và hai điểm có hoành độ dương. Vậy phương trình $f'(x)=b$ chỉ có 2 nghiệm thực dương, không phải 3.\nKết luận: a) Đúng, b) Sai.",
+  "explanation": "a) Đúng. $f(c)+f(a)-2f(b)=[f(c)-f(b)]-[f(b)-f(a)]=\\int_b^c f'(x)\\,dx-\\int_a^b f'(x)\\,dx$.\nTrên $(b;c)$ đồ thị $f'$ nằm trên trục $Ox$ nên $\\int_b^c f'>0$; trên $(a;b)$ đồ thị $f'$ nằm dưới trục $Ox$ nên $\\int_a^b f'&lt;0$. Do đó hiệu trên lớn hơn $0$.\nb) Sai. Trên nửa trục $x>0$, đồ thị $y=f'(x)$ đi lên rồi đi xuống với một đỉnh duy nhất, nên đường thẳng ngang $y=b>0$ cắt phần đồ thị này tại tối đa $2$ điểm. Vậy phương trình $f'(x)=b$ có tối đa $2$ nghiệm thực dương, không thể có $3$ nghiệm thực dương.\nKết luận: a) Đúng, b) Sai.",
   "type": "true_false",
   "options": [],
   "propositions": [

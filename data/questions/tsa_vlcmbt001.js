@@ -301,7 +301,7 @@
    "D. $-12&lt;k&lt;38$."
   ],
   "correctAnswer": "A",
-  "explanation": "Đường tròn $(C):x^2+y^2-6x+2y-15=0$ có tâm $I(3;-1)$, $R=5$.\nĐể đảm bảo an toàn cho các chuyến bay thì đường thẳng $d$ và đường tròn $(C)$ không có điểm chung.\nKhi đó: $d(I;d)>R\\Leftrightarrow\\dfrac{|3\\cdot3-4\\cdot(-1)+k|}{\\sqrt{3^2+(-4)^2}}>5\\Leftrightarrow|13+k|>25\\Leftrightarrow\\begin{cases}13+k>25\\\\13+k&lt;-25\\end{cases}\\Leftrightarrow\\begin{cases}k>12\\\\k&lt;-38\\end{cases}$."
+  "explanation": "Đường tròn $(C):x^2+y^2-6x+2y-15=0$ có tâm $I(3;-1)$, $R=5$.\nĐể đảm bảo an toàn cho các chuyến bay thì đường thẳng $d$ và đường tròn $(C)$ không có điểm chung.\nKhi đó: $d(I;d)>R\\Leftrightarrow\\dfrac{|3\\cdot3-4\\cdot(-1)+k|}{\\sqrt{3^2+(-4)^2}}>5\\Leftrightarrow|13+k|>25\\Leftrightarrow 13+k>25$ hoặc $13+k&lt;-25\\Leftrightarrow k>12$ hoặc $k&lt;-38$."
  },
  {
   "id": 6225,
@@ -390,7 +390,7 @@
   "type": "fill_blank",
   "content": "Điền số tự nhiên thích hợp vào chỗ trống:<br>Gọi $S$ là tập hợp tất cả các số nguyên tố có ba chữ số, có dạng $\\overline{abc}$ thỏa mãn các chữ số $a,\\ b,\\ c$ theo thứ tự lập thành một cấp số nhân. Tổng các phần tử của $S$ bằng ________.",
   "correctAnswer": "560",
-  "explanation": "Với $q$ là công bội của cấp số nhân, ta có $b=aq,\\ c=aq^2$ là các số tự nhiên nhỏ hơn $10$ và $c$ là số lẻ (do số nguyên tố có ba chữ số phải là số lẻ).\nNếu $q=1$ thì $a=b=c$ và $\\overline{abc}$ chia hết cho $3$, nên nó không là số nguyên tố.\nDo đó $q\\ne 1$.\nTừ những điều kiện trên ta có $\\overline{abc}\\in\\{139;\\ 931;\\ 421\\}$.\nVì $931$ chia hết cho $19$ nên nó không phải là số nguyên tố.\nVậy $S=\\{139;\\ 421\\}$ và tổng các phần tử của $S$ là $560$."
+  "explanation": "Với $q$ là công bội của cấp số nhân, ta có $b=aq,\\ c=aq^2$ là các số tự nhiên nhỏ hơn $10$ và $c$ là số lẻ (do số nguyên tố có ba chữ số phải là số lẻ).\nNếu $q=1$ thì $a=b=c$ và $\\overline{abc}$ chia hết cho $3$, nên nó không là số nguyên tố.\nDo đó $q\\ne 1$.\nTừ những điều kiện trên (kể cả khi công bội là phân số, chẳng hạn $4,6,9$ với $q=\\dfrac{3}{2}$) ta có $\\overline{abc}\\in\\{139;\\ 421;\\ 469;\\ 931\\}$.\nVì $469=7\\cdot 67$ và $931$ chia hết cho $19$ nên chúng không phải là số nguyên tố.\nVậy $S=\\{139;\\ 421\\}$ và tổng các phần tử của $S$ là $560$."
  },
  {
   "id": 6233,

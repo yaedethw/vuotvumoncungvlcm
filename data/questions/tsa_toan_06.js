@@ -273,7 +273,7 @@
    "$y=0$",
    "tiệm cận đứng"
   ],
-  "explanation": "Hàm số xác định khi $\\dfrac{x+1}{x-2}>0$, tức $x<-1$ hoặc $x>2$.\nKhi $x\\to-1^-$ hoặc $x\\to2^+$ thì $\\dfrac{x+1}{x-2}\\to0^+$ nên $y\\to-\\infty$: đồ thị có hai tiệm cận đứng $x=-1$ và $x=2$.\nKhi $x\\to\\pm\\infty$ thì $\\dfrac{x+1}{x-2}\\to1$ nên $y\\to0$: đồ thị có một tiệm cận ngang $y=0$.\nKết luận: [1] là tiệm cận ngang; [2] là $y=0$; [3] là tiệm cận đứng."
+  "explanation": "Hàm số xác định khi $\\dfrac{x+1}{x-2}>0$, tức $x&lt;-1$ hoặc $x>2$.\nKhi $x\\to-1^-$ hoặc $x\\to2^+$ thì $\\dfrac{x+1}{x-2}\\to0^+$ nên $y\\to-\\infty$: đồ thị có hai tiệm cận đứng $x=-1$ và $x=2$.\nKhi $x\\to\\pm\\infty$ thì $\\dfrac{x+1}{x-2}\\to1$ nên $y\\to0$: đồ thị có một tiệm cận ngang $y=0$.\nKết luận: [1] là tiệm cận ngang; [2] là $y=0$; [3] là tiệm cận đứng."
  },
  {
   "id": 9324,
@@ -347,7 +347,7 @@
   "content": "Điền số nguyên dương thích hợp vào chỗ trống.<br>Có ___ giá trị nguyên của tham số thực $m$ để đồ thị hàm số $y=\\dfrac{x+2}{x+\\sqrt{mx^2+1}}$ có đúng một đường tiệm cận ngang.",
   "options": [],
   "correctAnswer": "2",
-  "explanation": "Nếu $m<0$ thì $mx^2+1\\ge0$ chỉ trên một đoạn hữu hạn, đồ thị không có tiệm cận ngang.\nNếu $m=0$ thì $y=\\dfrac{x+2}{x+1}$, có đúng một tiệm cận ngang $y=1$.\nNếu $m>0$, $m\\ne1$: khi $x\\to+\\infty$, $y\\to\\dfrac{1}{1+\\sqrt{m}}$; khi $x\\to-\\infty$, $y\\to\\dfrac{1}{1-\\sqrt{m}}$; hai giới hạn khác nhau nên có hai tiệm cận ngang.\nNếu $m=1$: khi $x\\to+\\infty$, $y\\to\\dfrac{1}{2}$; khi $x\\to-\\infty$, mẫu số tiến tới $0^+$ còn tử số âm nên $y\\to-\\infty$; đồ thị có đúng một tiệm cận ngang.\nCác giá trị nguyên thỏa mãn là $m=0$ và $m=1$, gồm $2$ giá trị.\nKết luận: điền $2$."
+  "explanation": "Nếu $m&lt;0$ thì $mx^2+1\\ge0$ chỉ trên một đoạn hữu hạn, đồ thị không có tiệm cận ngang.\nNếu $m=0$ thì $y=\\dfrac{x+2}{x+1}$, có đúng một tiệm cận ngang $y=1$.\nNếu $m>0$, $m\\ne1$: khi $x\\to+\\infty$, $y\\to\\dfrac{1}{1+\\sqrt{m}}$; khi $x\\to-\\infty$, $y\\to\\dfrac{1}{1-\\sqrt{m}}$; hai giới hạn khác nhau nên có hai tiệm cận ngang.\nNếu $m=1$: khi $x\\to+\\infty$, $y\\to\\dfrac{1}{2}$; khi $x\\to-\\infty$, mẫu số tiến tới $0^+$ còn tử số âm nên $y\\to-\\infty$; đồ thị có đúng một tiệm cận ngang.\nCác giá trị nguyên thỏa mãn là $m=0$ và $m=1$, gồm $2$ giá trị.\nKết luận: điền $2$."
  },
  {
   "id": 9330,
@@ -388,7 +388,7 @@
    "D. 39."
   ],
   "correctAnswer": "A",
-  "explanation": "Đặt $h(x)=(f(x))^2-2mf(x)$. Ta có $g'(x)=\\dfrac{2(f(x)-m)f'(x)}{h(x)}$ trên miền xác định $h(x)>0$.\nNếu $f(x)=m$ thì $h(x)=-m^2\\le0$, không thuộc miền xác định; vậy các điểm cực trị của $g$ chỉ có thể là các điểm cực trị của $f$ nằm trong miền xác định của $g$.\nTừ đồ thị, $f$ có $5$ điểm cực trị trong $(a;b)$ với các giá trị lần lượt là $3; -4; 3; -10; 8$.\nMột điểm cực trị có giá trị $v$ thuộc miền xác định khi $v^2-2mv>0$: với $v=3$ cần $m<\\dfrac{3}{2}$ (hai điểm), với $v=-4$ cần $m>-2$, với $v=-10$ cần $m>-5$, với $v=8$ cần $m<4$.\nĐếm số điểm thỏa mãn: $m\\le-5$ được $3$ điểm; $-5&lt;m\\le-2$ được $4$ điểm; $-2&lt;m<\\dfrac{3}{2}$ được $5$ điểm; $\\dfrac{3}{2}\\le m<4$ được $3$ điểm; $m\\ge4$ được $2$ điểm.\nVậy $g$ có đúng $3$ điểm cực trị khi $m\\le-5$ hoặc $\\dfrac{3}{2}\\le m<4$.\nVới $m$ nguyên thuộc $[-40;40]$: $m\\in\\{-40;\\ldots;-5\\}$ có $36$ giá trị, thêm $m=2;3$ được tổng cộng $38$ giá trị.\nKết luận: chọn A."
+  "explanation": "Đặt $h(x)=(f(x))^2-2mf(x)$. Ta có $g'(x)=\\dfrac{2(f(x)-m)f'(x)}{h(x)}$ trên miền xác định $h(x)>0$.\nNếu $f(x)=m$ thì $h(x)=-m^2\\le0$, không thuộc miền xác định; vậy các điểm cực trị của $g$ chỉ có thể là các điểm cực trị của $f$ nằm trong miền xác định của $g$.\nTừ đồ thị, $f$ có $5$ điểm cực trị trong $(a;b)$ với các giá trị lần lượt là $3; -4; 3; -10; 8$.\nMột điểm cực trị có giá trị $v$ thuộc miền xác định khi $v^2-2mv>0$: với $v=3$ cần $m&lt;\\dfrac{3}{2}$ (hai điểm), với $v=-4$ cần $m>-2$, với $v=-10$ cần $m>-5$, với $v=8$ cần $m&lt;4$.\nĐếm số điểm thỏa mãn: $m\\le-5$ được $3$ điểm; $-5&lt;m\\le-2$ được $4$ điểm; $-2&lt;m&lt;\\dfrac{3}{2}$ được $5$ điểm; $\\dfrac{3}{2}\\le m&lt;4$ được $3$ điểm; $m\\ge4$ được $2$ điểm.\nVậy $g$ có đúng $3$ điểm cực trị khi $m\\le-5$ hoặc $\\dfrac{3}{2}\\le m&lt;4$.\nVới $m$ nguyên thuộc $[-40;40]$: $m\\in\\{-40;\\ldots;-5\\}$ có $36$ giá trị, thêm $m=2;3$ được tổng cộng $38$ giá trị.\nKết luận: chọn A."
  },
  {
   "id": 9333,
@@ -464,7 +464,7 @@
    "D. 18."
   ],
   "correctAnswer": "B",
-  "explanation": "So sánh khoảng cách hai tâm $d=R$ với hiệu hai bán kính $|4R-k|$.\nNếu $k<3R$ hoặc $k>5R$ thì một đường tròn nằm hẳn trong đường tròn kia, không có tiếp tuyến chung: $\\tau(k)=0$.\nNếu $k=3R$ hoặc $k=5R$ thì hai đường tròn tiếp xúc trong, có đúng $1$ tiếp tuyến chung.\nNếu $3R&lt;k<5R$ thì hai đường tròn cắt nhau tại hai điểm, có đúng $2$ tiếp tuyến chung.\nThử các giá trị ở các phương án: $R=8$ cho tổng $4R=32$; $R=9$ cho tổng $36$ (vì $5R=45\\le100$ nên mọi $k$ có tiếp tuyến chung đều được tính); $R=10$ cho tổng $40$; $R=18$ cho tổng lớn hơn $36$.\nVậy $R=9$.\nKết luận: chọn B."
+  "explanation": "So sánh khoảng cách hai tâm $d=R$ với hiệu hai bán kính $|4R-k|$.\nNếu $k&lt;3R$ hoặc $k>5R$ thì một đường tròn nằm hẳn trong đường tròn kia, không có tiếp tuyến chung: $\\tau(k)=0$.\nNếu $k=3R$ hoặc $k=5R$ thì hai đường tròn tiếp xúc trong, có đúng $1$ tiếp tuyến chung.\nNếu $3R&lt;k&lt;5R$ thì hai đường tròn cắt nhau tại hai điểm, có đúng $2$ tiếp tuyến chung.\nThử các giá trị ở các phương án: $R=8$ cho tổng $4R=32$; $R=9$ cho tổng $36$ (vì $5R=45\\le100$ nên mọi $k$ có tiếp tuyến chung đều được tính); $R=10$ cho tổng $40$; $R=18$ cho tổng lớn hơn $36$.\nVậy $R=9$.\nKết luận: chọn B."
  },
  {
   "id": 9340,
@@ -484,6 +484,6 @@
    "14",
    "20"
   ],
-  "explanation": "Quay một chữ số $180^\\circ$ trong font này: $0\\to0$, $2\\to2$, $5\\to5$, $6\\to9$, $8\\to8$, $9\\to6$, còn $1,3,4,7$ quay thành hình không phải chữ số.\n1) Số có hai chữ số đối xứng tâm khi chữ số hàng đơn vị là hình quay $180^\\circ$ của chữ số hàng chục: được $22; 55; 69; 88; 96$, gồm $5$ số.\nĐối xứng trục: theo trục dọc, ảnh gương trái-phải đổi $2\\leftrightarrow5$ và giữ nguyên $8$ (chữ số hàng chục khác $0$) nên được $25; 52; 88$; theo trục ngang, các chữ số tự đối xứng là $0;1;3;8$ nên chữ số hàng chục có $3$ cách chọn ($1;3;8$), chữ số hàng đơn vị có $4$ cách chọn, được $12$ số. Hai nhóm trùng nhau ở số $88$ nên tổng cộng có $3+12-1=14$ số.\n2) Số có ba chữ số đối xứng tâm khi chữ số hàng đơn vị là hình quay của chữ số hàng trăm ($5$ cách chọn chữ số hàng trăm: $2;5;6;8;9$) và chữ số hàng chục (ở giữa) tự đối xứng tâm ($4$ cách chọn: $0;2;5;8$), được $5\\cdot4=20$ số.\nKết luận: [1] là $5$; [2] là $14$; [3] là $20$."
+  "explanation": "Quay một chữ số $180^\\circ$ trong font này: $0\\to0$, $2\\to2$, $5\\to5$, $6\\to9$, $8\\to8$, $9\\to6$, còn $1,3,4,7$ quay thành hình không phải chữ số.\n1) Số có hai chữ số đối xứng tâm khi chữ số hàng đơn vị là hình quay $180^\\circ$ của chữ số hàng chục: được $22; 55; 69; 88; 96$, gồm $5$ số.\nĐối xứng trục: theo trục dọc, ảnh gương trái-phải đổi $2\\leftrightarrow5$ và giữ nguyên $8$ (chữ số hàng chục khác $0$) nên được $25; 52; 88$; theo trục ngang, các chữ số tự đối xứng là $0;1;3;8$ và ảnh gương đổi $2\\leftrightarrow5$; các số tự đối xứng qua trục ngang gồm $3\\cdot4=12$ số với hàng chục thuộc $\\{1;3;8\\}$ và hàng đơn vị thuộc $\\{0;1;3;8\\}$, cộng thêm $25$ và $52$. Gộp hai nhóm: $25;52$ đã có ở nhóm trục dọc và $88$ thuộc cả hai nhóm, nên tổng cộng có $12+2=14$ số.\n2) Số có ba chữ số đối xứng tâm khi chữ số hàng đơn vị là hình quay của chữ số hàng trăm ($5$ cách chọn chữ số hàng trăm: $2;5;6;8;9$) và chữ số hàng chục (ở giữa) tự đối xứng tâm ($4$ cách chọn: $0;2;5;8$), được $5\\cdot4=20$ số.\nKết luận: [1] là $5$; [2] là $14$; [3] là $20$."
  }
 ];

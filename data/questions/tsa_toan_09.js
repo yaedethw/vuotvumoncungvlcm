@@ -401,10 +401,9 @@
    "D. $x$ luôn chia hết cho 4."
   ],
   "correctAnswer": [
-   "C",
    "D"
   ],
-  "explanation": "Từ đề bài ta có hệ: $x+y+z=100$ và $5x+3y+\\dfrac{z}{3}=100$.\nNhân phương trình thứ hai với $3$: $15x+9y+z=300$; trừ đi phương trình thứ nhất được $14x+8y=200$, tức là $7x+4y=100$.\nVì $x, y \\in \\mathbb{N}^*$ nên các nghiệm là $(x;y;z)=(4;18;78)$, $(8;11;81)$ và $(12;4;84)$.\nKhẳng định A sai vì $y$ có thể bằng $18$ hoặc $11$; khẳng định B sai vì có tới $3$ bộ số thỏa mãn.\nKhẳng định C đúng vì trong cả ba bộ số, $x$ đều nhỏ hơn $y$ và $z$; khẳng định D đúng vì $x$ nhận các giá trị $4, 8, 12$ đều chia hết cho $4$ (cũng suy ra từ $7x=100-4y$ chia hết cho $4$).\nKết luận: Chọn C và D."
+  "explanation": "Từ đề bài ta có hệ: $x+y+z=100$ và $5x+3y+\\dfrac{z}{3}=100$.\nNhân phương trình thứ hai với $3$: $15x+9y+z=300$; trừ đi phương trình thứ nhất được $14x+8y=200$, tức là $7x+4y=100$.\nVì $x, y \\in \\mathbb{N}^*$ nên các nghiệm là $(x;y;z)=(4;18;78)$, $(8;11;81)$ và $(12;4;84)$.\nKhẳng định A sai vì $y$ có thể bằng $18$ hoặc $11$; khẳng định B sai vì có tới $3$ bộ số thỏa mãn.\nKhẳng định C sai vì với bộ số $(x;y;z)=(12;4;84)$ ta có $x=12>y=4$, nên $x$ không phải số nhỏ nhất trong ba số; khẳng định D đúng vì $x$ nhận các giá trị $4, 8, 12$ đều chia hết cho $4$ (cũng suy ra từ $7x=100-4y$ chia hết cho $4$).\nKết luận: Chọn D."
  },
  {
   "id": 9631,

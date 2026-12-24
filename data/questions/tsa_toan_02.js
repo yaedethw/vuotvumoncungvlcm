@@ -117,7 +117,7 @@
   "content": "Có ________ cặp số nguyên $(x;y)$ thỏa mãn phương trình: $x^2+5y^2+4xy+2x+4y-3=0$.",
   "options": [],
   "correctAnswer": "4",
-  "explanation": "Biến đổi: $x^2+5y^2+4xy+2x+4y-3=(x+2y+1)^2+y^2-4=0$, tức $(x+2y+1)^2+y^2=4$.\nVới $y\\in\\mathbb{Z}$: $y=0$ cho $x=1$ hoặc $x=-3$; $y=2$ cho $x=-5$; $y=-2$ cho $x=3$.\nCó $4$ cặp nguyên."
+  "explanation": "Biến đổi: $x^2+5y^2+4xy+2x+4y-3=(x+2y+1)^2+y^2-4=0$, tức $(x+2y+1)^2+y^2=4$.\nVới $y\\in\\mathbb{Z}$: $y=0$ cho $x=1$ hoặc $x=-3$; $y=2$ cho $x=-5$; $y=-2$ cho $x=3$; $y=\\pm1$ cho $(x+2y+1)^2=3$, không có $x$ nguyên.\nCó $4$ cặp nguyên."
  },
  {
   "id": 10,

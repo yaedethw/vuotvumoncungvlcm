@@ -283,7 +283,7 @@
    "5",
    "8"
   ],
-  "explanation": "$f(x)=x+3+\\dfrac{1}{x-1}$ nên tiệm cận xiên là $y=x+3$; đi qua $E(4;c)$ cho $c=4+3=7$.\nTâm đối xứng là giao điểm của hai tiệm cận $x=1$ và $y=x+3$, tức $I(1;4)$, nên $a+b=5$.\nPhương trình hoành độ giao điểm: $x^2+(2-2m)x+2m-2=0$ ($x\\ne 1$), có biệt thức $\\Delta=4(m-1)(m-3)$. Hai điểm phân biệt khi $\\Delta>0$, tức $m<1$ hoặc $m>3$.\nCác số nguyên $m\\in[-5;5]$ thỏa mãn là $-5;-4;-3;-2;-1;0;4;5$: có $8$ giá trị.\nKết luận: [1] $7$, [2] $5$, [3] $8$."
+  "explanation": "$f(x)=x+3+\\dfrac{1}{x-1}$ nên tiệm cận xiên là $y=x+3$; đi qua $E(4;c)$ cho $c=4+3=7$.\nTâm đối xứng là giao điểm của hai tiệm cận $x=1$ và $y=x+3$, tức $I(1;4)$, nên $a+b=5$.\nPhương trình hoành độ giao điểm: $x^2+(2-2m)x+2m-2=0$ ($x\\ne 1$), có biệt thức $\\Delta=4(m-1)(m-3)$. Hai điểm phân biệt khi $\\Delta>0$, tức $m&lt;1$ hoặc $m>3$.\nCác số nguyên $m\\in[-5;5]$ thỏa mãn là $-5;-4;-3;-2;-1;0;4;5$: có $8$ giá trị.\nKết luận: [1] $7$, [2] $5$, [3] $8$."
  },
  {
   "id": 9522,
@@ -301,14 +301,14 @@
   "propositions": [
    "$P=f(t)=\\dfrac{t^2+3t+11}{t+2}$ với $t>0$.",
    "Hàm số $y=f(t)=\\dfrac{t^2+3t+11}{t+2}$ đạt cực đại tại $t=1$.",
-   "Tồn tại số thực $x$ để $P<5$."
+   "Tồn tại số thực $x$ để $P&lt;5$."
   ],
   "correctAnswer": {
    "0": "true",
    "1": "false",
    "2": "false"
   },
-  "explanation": "1) Thay $t=e^x>0$ vào $P$ được $P=\\dfrac{t^2+3t+11}{t+2}$. Đúng.\n2) $f'(t)=\\dfrac{t^2+4t-5}{(t+2)^2}=\\dfrac{(t-1)(t+5)}{(t+2)^2}$; $f'$ đổi dấu từ $-$ sang $+$ tại $t=1$ nên $t=1$ là điểm cực tiểu, không phải cực đại. Sai.\n3) Với $t>0$, $f$ nghịch biến trên $(0;1)$ và đồng biến trên $(1;+\\infty)$ nên $P=f(t)\\ge f(1)=5$; không tồn tại $x$ để $P<5$. Sai.\nKết luận: 1 Đúng, 2 Sai, 3 Sai."
+  "explanation": "1) Thay $t=e^x>0$ vào $P$ được $P=\\dfrac{t^2+3t+11}{t+2}$. Đúng.\n2) $f'(t)=\\dfrac{t^2+4t-5}{(t+2)^2}=\\dfrac{(t-1)(t+5)}{(t+2)^2}$; $f'$ đổi dấu từ $-$ sang $+$ tại $t=1$ nên $t=1$ là điểm cực tiểu, không phải cực đại. Sai.\n3) Với $t>0$, $f$ nghịch biến trên $(0;1)$ và đồng biến trên $(1;+\\infty)$ nên $P=f(t)\\ge f(1)=5$; không tồn tại $x$ để $P&lt;5$. Sai.\nKết luận: 1 Đúng, 2 Sai, 3 Sai."
  },
  {
   "id": 9524,
@@ -411,7 +411,7 @@
    "1": "true",
    "2": "false"
   },
-  "explanation": "Viết lại $y=x-\\dfrac{2}{x+1}$ với $y'=1+\\dfrac{2}{(x+1)^2}>0$ trên từng khoảng xác định.\n1) Hàm số đồng biến trên mỗi khoảng $(-\\infty;-1)$ và $(-1;+\\infty)$ nhưng không đồng biến trên toàn bộ $\\mathbb{R}\\setminus\\{-1\\}$: chẳng hạn $-2<0$ mà $y(-2)=0>y(0)=-2$. Sai.\n2) Phương trình $\\dfrac{x^2+x-2}{x+1}=m$ tương đương $x^2+(1-m)x-2-m=0$ ($x\\ne-1$), có biệt thức $m^2+2m+9>0$ với mọi $m$ và $x=-1$ không là nghiệm. Đúng.\n3) Gọi $x_1,x_2$ là hoành độ của $A,B$ thì $x_1x_2=-2-m$ và $OA\\perp OB$ cho $x_1x_2+m^2=0$, tức $m^2-m-2=0$, nên $S=\\{-1;2\\}$ và tích các phần tử bằng $-2$, không phải $1$. Sai.\nKết luận: 1 Sai, 2 Đúng, 3 Sai."
+  "explanation": "Viết lại $y=x-\\dfrac{2}{x+1}$ với $y'=1+\\dfrac{2}{(x+1)^2}>0$ trên từng khoảng xác định.\n1) Hàm số đồng biến trên mỗi khoảng $(-\\infty;-1)$ và $(-1;+\\infty)$ nhưng không đồng biến trên toàn bộ $\\mathbb{R}\\setminus\\{-1\\}$: chẳng hạn $-2&lt;0$ mà $y(-2)=0>y(0)=-2$. Sai.\n2) Phương trình $\\dfrac{x^2+x-2}{x+1}=m$ tương đương $x^2+(1-m)x-2-m=0$ ($x\\ne-1$), có biệt thức $m^2+2m+9>0$ với mọi $m$ và $x=-1$ không là nghiệm. Đúng.\n3) Gọi $x_1,x_2$ là hoành độ của $A,B$ thì $x_1x_2=-2-m$ và $OA\\perp OB$ cho $x_1x_2+m^2=0$, tức $m^2-m-2=0$, nên $S=\\{-1;2\\}$ và tích các phần tử bằng $-2$, không phải $1$. Sai.\nKết luận: 1 Sai, 2 Đúng, 3 Sai."
  },
  {
   "id": 9532,

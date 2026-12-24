@@ -102,7 +102,7 @@
  {
   "id": 8,
   "content": "Cho $S=2025^{2026}$. Xét tính đúng/sai của các mệnh đề sau:",
-  "explanation": "a) Số chữ số của $S$ là $\\lfloor\\log_{10}S\\rfloor+1=\\lfloor2026\\log_{10}2025\\rfloor+1=\\lfloor6698{,}6\\ldots\\rfloor+1=6699$, <b>đúng</b>. b) $2025=3^4\\cdot5^2$ không chứa thừa số $2$ nên $S$ không chia hết cho $10$, số chữ số $0$ tận cùng là $0\\ne4052$, <b>sai</b>. c) $2025\\equiv9\\pmod{36}$ và $9^2=81\\equiv9\\pmod{36}$ nên $9^k\\equiv9\\pmod{36}$ với mọi $k\\ge1$; do đó $S^{S^S}\\equiv9^{S^S}\\equiv9\\pmod{36}$, số dư là $9$, <b>đúng</b>. <b>Kết luận: a) Đúng, b) Sai, c) Đúng.</b>",
+  "explanation": "a) Số chữ số của $S$ là $\\lfloor\\log_{10}S\\rfloor+1=\\lfloor2026\\log_{10}2025\\rfloor+1=\\lfloor6698{,}8\\ldots\\rfloor+1=6699$, <b>đúng</b>. b) $2025=3^4\\cdot5^2$ không chứa thừa số $2$ nên $S$ không chia hết cho $10$, số chữ số $0$ tận cùng là $0\\ne4052$, <b>sai</b>. c) $2025\\equiv9\\pmod{36}$ và $9^2=81\\equiv9\\pmod{36}$ nên $9^k\\equiv9\\pmod{36}$ với mọi $k\\ge1$; do đó $S^{S^S}\\equiv9^{S^S}\\equiv9\\pmod{36}$, số dư là $9$, <b>đúng</b>. <b>Kết luận: a) Đúng, b) Sai, c) Đúng.</b>",
   "type": "true_false",
   "options": [],
   "propositions": [
