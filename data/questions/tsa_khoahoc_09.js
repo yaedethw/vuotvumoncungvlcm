@@ -91,7 +91,7 @@
    "D. Đỏ, cam, vàng, lam, lục, tím."
   ],
   "correctAnswer": "C",
-  "explanation": "Chiết suất càng lớn thì góc lệch càng lớn.\nSắp xếp chiết suất tăng dần: đỏ 1,520 < cam 1,522 < vàng 1,523 < lục 1,526 < lam 1,531 < tím 1,538.\nKết luận: đỏ, cam, vàng, lục, lam, tím — đáp án C."
+  "explanation": "Chiết suất càng lớn thì góc lệch càng lớn.\nSắp xếp chiết suất tăng dần: đỏ 1,520 &lt; cam 1,522 &lt; vàng 1,523 &lt; lục 1,526 &lt; lam 1,531 &lt; tím 1,538.\nKết luận: đỏ, cam, vàng, lục, lam, tím — đáp án C."
  },
  {
   "id": 7808,
@@ -154,7 +154,7 @@
  {
   "id": 7813,
   "type": "fill_blank",
-  "content": "Điền số thích hợp vào chỗ trống.<br>Năng lượng cần thiết để làm tan chảy 1,00 mol iron ở nhiệt độ $1535^\\circ\\text{C}$ và áp suất 1 atm là ___ kJ/mol.",
+  "content": "Điền số thích hợp vào chỗ trống.<br>Năng lượng cần thiết để làm tan chảy 1,00 mol iron ở nhiệt độ $1535^\\circ\\text{C}$ và áp suất 1 atm là ___ kJ.",
   "options": [],
   "correctAnswer": "13,80",
   "explanation": "Theo Bảng 1, $\\Delta H_f$ của iron là 13,80 kJ/mol.\nLàm tan chảy đúng 1,00 mol iron ở điểm nóng chảy cần lượng nhiệt bằng chính $\\Delta H_f$ đó.\nKết luận: 13,80."
@@ -310,7 +310,7 @@
   "content": "<div class='p-4 mb-5 bg-slate-50 border-l-4 border-purple-500 rounded-r-xl text-sm text-gray-700 leading-relaxed'><b>Đọc văn bản sau và trả lời các câu hỏi từ 26 đến 30:</b><br>Chỉ số octan là một đại lượng quy ước đặc trưng cho tính chống kích nổ của nhiên liệu. Chỉ số octane được tính theo tỉ lệ phần trăm thể tích iso-octane (2,2,4-trimethylpentane) trong toàn bộ hỗn hợp của iso-octane và n-heptane. Chỉ số octane càng cao, tính chống kích nổ càng cao. Trước năm 1974, các nhà máy lọc dầu tại Mỹ đã sử dụng teatraethyllead (tetraethyl chì, viết tắt là TEL) nhằm làm tăng giá trị của chỉ số octane trong xăng. Tuy nhiên, xăng có chứa chì khi cháy sinh ra khí thải có ảnh hưởng lớn tới môi trường và sức khoẻ cộng đồng. Hiện nay, ở nhiều quốc gia, người ta pha trộn xăng với ethanol để làm tăng chỉ số octane và giúp động cơ có thể hoạt động được tốt hơn, bền hơn. Ở Mỹ, hầu hết các trạm xăng đều sử dụng xăng E10 có pha trộn 10% ethanol về thể tích. Ở Việt Nam, theo Quyết định 876/QĐ-TTg ngày 22/7/2022 của thủ tướng Chính phủ, 100% các xe cơ giới đường bộ sử dụng xăng E5. Xăng E5 RON 95 và xăng E5 RON 92 được bán phổ biến tại các cây xăng hiện nay gồm 5% ethanol và 95% xăng RON 95 hoặc xăng RON 92 về thể tích. Chỉ số octane của xăng RON 92, RON 95 và ethanol lần lượt là 92, 95 và 109.<br>(Nguồn: hiephoixangdau.org)</div>Những đặc điểm nào sau đây nói về chỉ số octane của xăng?",
   "options": [
    "A. Đặc trưng cho nhiệt độ bắt cháy của xăng.",
-   "B. Được tính dựa vào % thể tích của iso-octane trong xăng.",
+   "B. Được tính dựa vào % thể tích của iso-octane trong hỗn hợp chuẩn iso-octane và n-heptane.",
    "C. Thay đổi phụ thuộc vào thành phần % về thể tích của ethanol có trong xăng.",
    "D. Đặc trưng cho khả năng cháy nổ của xăng."
   ],

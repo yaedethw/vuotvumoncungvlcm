@@ -544,7 +544,7 @@
    "2": "false",
    "3": "true"
   },
-  "explanation": "[Mức M1] a) Đúng. b) Đúng vì 5,0 < 5,6. c) Sai, Ca(OH)<sub>2</sub> là bazơ, trung hòa H<sup>+</sup> nên nâng pH đất lên. d) Đúng."
+  "explanation": "[Mức M1] a) Đúng. b) Đúng vì 5,0 &lt; 5,6. c) Sai, Ca(OH)<sub>2</sub> là bazơ, trung hòa H<sup>+</sup> nên nâng pH đất lên. d) Đúng."
  },
  {
   "id": 30240,

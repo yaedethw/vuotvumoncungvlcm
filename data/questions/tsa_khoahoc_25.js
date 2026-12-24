@@ -84,7 +84,7 @@
    "D. 19,2 MW"
   ],
   "correctAnswer": "C",
-  "explanation": "Diện tích quét $A=\\pi(100)^2\\approx31\\,416$ m². Công suất gió $P=\\frac12\\rho Av^3\\approx19{,}2$ MW; nhân hệ số 0,45 được khoảng 8,7 MW. Đáp án D là công suất gió chưa nhân hiệu suất."
+  "explanation": "Diện tích quét $A=\\pi(100)^2\\approx31\\,416$ m². Công suất gió $P=\\frac12\\rho Av^3\\approx19{,}2$ MW; nhân hệ số 0,45 được khoảng 8,7 MW. Đáp án D là công suất gió chưa nhân hiệu suất. Đáp án C."
  },
  {
   "id": 25207,
@@ -128,7 +128,7 @@
    "C",
    "D"
   ],
-  "explanation": "Ba thách thức đầu được nêu trong ngữ liệu. Khi vận hành tuabin không đốt nhiên liệu; phát thải vòng đời chỉ khoảng 10–15 g CO₂/kWh, thấp hơn điện than hàng chục lần."
+  "explanation": "A, C, D là các thách thức được nêu trong ngữ liệu. Khi vận hành tuabin không đốt nhiên liệu; phát thải vòng đời chỉ khoảng 10–15 g CO₂/kWh, thấp hơn điện than hàng chục lần."
  },
  {
   "id": 25210,
@@ -290,7 +290,7 @@
    "C",
    "D"
   ],
-  "explanation": "Ba ứng dụng đầu được nêu trong ngữ liệu. Chỉnh sửa phôi người bị cấm/hạn chế nghiêm ngặt, không phải điều trị thường quy."
+  "explanation": "B, C, D là các ứng dụng được nêu trong ngữ liệu. Chỉnh sửa phôi người bị cấm/hạn chế nghiêm ngặt, không phải điều trị thường quy."
  },
  {
   "id": 25221,
@@ -402,7 +402,7 @@
    "C",
    "D"
   ],
-  "explanation": "Ba điều kiện đầu được nêu trong ngữ liệu. Côn trùng có thể tích lũy chất ô nhiễm từ chất nền nên không thể bỏ kiểm nghiệm."
+  "explanation": "A, C, D là các điều kiện được nêu trong ngữ liệu. Côn trùng có thể tích lũy chất ô nhiễm từ chất nền nên không thể bỏ kiểm nghiệm."
  },
  {
   "id": 25229,

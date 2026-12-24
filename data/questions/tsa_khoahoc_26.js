@@ -195,7 +195,7 @@
  {
   "id": 26215,
   "type": "drag_drop",
-  "content": "Sắp xếp theo kích thước tăng dần: [1] < [2] < [3] < [4].",
+  "content": "Sắp xếp theo kích thước tăng dần: [1] &lt; [2] &lt; [3] &lt; [4].",
   "choices": [
    "Sợi tóc người (≈70 µm)",
    "Hạt PM2.5 (≤2,5 µm)",
@@ -208,7 +208,7 @@
    "Sợi tóc người (≈70 µm)",
    "Hạt cát mịn (≈200 µm)"
   ],
-  "explanation": "So sánh trực tiếp đường kính: 2,5 < 10 < 70 < 200 µm."
+  "explanation": "So sánh trực tiếp đường kính: 2,5 &lt; 10 &lt; 70 &lt; 200 µm."
  },
  {
   "id": 26216,

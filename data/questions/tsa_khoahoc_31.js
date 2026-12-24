@@ -454,9 +454,7 @@
    "C. Phun thuốc diệt khuẩn toàn ruộng để rễ sạch bệnh",
    "D. Ngâm hạt trong nước muối đặc trước khi gieo"
   ],
-  "correctAnswer": [
-   "B"
-  ],
+  "correctAnswer": "B",
   "explanation": "[M3] Đất chưa trồng họ đậu có thể thiếu rhizobia tương thích nên cần chủng vi khuẩn đúng loài; đạm khoáng thừa ức chế tạo nốt sần, nốt hồng cho thấy leghemoglobin đang hoạt động."
  },
  {

@@ -199,7 +199,7 @@
  {
   "id": 7415,
   "type": "fill_blank",
-  "content": "Cho elip có phương trình $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$, với các tiêu điểm $F_1(-c; 0)$, $F_2(c; 0)$; $\\left(c = \\sqrt{a^2 - b^2}\\right)$. Với điểm $M(x; y)$ thuộc elip, ta có bán kính qua tiêu của M là $MF_1$, $MF_2$ trong đó: $MF_1 = a + \\frac{c}{a}x$, $MF_2 = a - \\frac{c}{a}x$ và tâm sai $e = \\frac{c}{a} < 1$.<br>Sao chổi Halley là sao chổi nổi tiếng nhất trong các sao chổi theo chu kỳ. Quỹ đạo chuyển động của sao chổi Halley là một elip, nhận tâm Mặt Trời là một tiêu điểm, có tâm sai bằng 0,967. Biết khoảng cách gần nhất từ sao chổi Halley đến tâm Mặt Trời là khoảng $88\\cdot10^6$ km. Khoảng cách xa nhất từ sao chổi Halley đến tâm Mặt Trời là ___ triệu km. (làm tròn đến chữ số thập phân thứ nhất).",
+  "content": "Cho elip có phương trình $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$, với các tiêu điểm $F_1(-c; 0)$, $F_2(c; 0)$; $\\left(c = \\sqrt{a^2 - b^2}\\right)$. Với điểm $M(x; y)$ thuộc elip, ta có bán kính qua tiêu của M là $MF_1$, $MF_2$ trong đó: $MF_1 = a + \\frac{c}{a}x$, $MF_2 = a - \\frac{c}{a}x$ và tâm sai $e = \\frac{c}{a} &lt; 1$.<br>Sao chổi Halley là sao chổi nổi tiếng nhất trong các sao chổi theo chu kỳ. Quỹ đạo chuyển động của sao chổi Halley là một elip, nhận tâm Mặt Trời là một tiêu điểm, có tâm sai bằng 0,967. Biết khoảng cách gần nhất từ sao chổi Halley đến tâm Mặt Trời là khoảng $88\\cdot10^6$ km. Khoảng cách xa nhất từ sao chổi Halley đến tâm Mặt Trời là ___ triệu km. (làm tròn đến chữ số thập phân thứ nhất).",
   "options": [],
   "correctAnswer": "5245,3",
   "explanation": "Khoảng cách gần nhất từ một tiêu điểm tới điểm trên elip là $a - c = a(1 - e)$.\n$a(1 - 0{,}967) = 88 \\text{ triệu km}$\n$\\Rightarrow a = \\frac{88}{0{,}033} \\approx 2666{,}7 \\text{ triệu km}$\nKhoảng cách xa nhất là $a + c = a(1 + e)$:\n$a(1+e) = 88 \\times \\frac{1{,}967}{0{,}033} \\approx 5245{,}3 \\text{ triệu km}$\nKết luận: Điền 5245,3."
@@ -404,7 +404,7 @@
    "$a = 28{,}2 \\text{ m/s}^2$",
    "không bị vỡ"
   ],
-  "explanation": "Khi chạm đất, trứng dừng lại trên quãng đường bẹp của hộp $s = 0{,}40$ m, từ tốc độ $v \\approx 4{,}75$ m/s về 0.\nGia tốc (độ lớn) của trứng:\n$a = \\frac{v^2}{2s} = \\frac{4{,}75^2}{2\\cdot0{,}40} \\approx 28{,}2 \\text{ m/s}^2$\nSo với ngưỡng vỡ $30 \\text{ m/s}^2$: $28{,}2 < 30$.\nVậy các quả trứng không bị vỡ.\nKết luận: Điền $a = 28{,}2 \\text{ m/s}^2$; không bị vỡ."
+  "explanation": "Khi chạm đất, trứng dừng lại trên quãng đường bẹp của hộp $s = 0{,}40$ m, từ tốc độ $v \\approx 4{,}75$ m/s về 0.\nGia tốc (độ lớn) của trứng:\n$a = \\frac{v^2}{2s} = \\frac{4{,}75^2}{2\\cdot0{,}40} \\approx 28{,}2 \\text{ m/s}^2$\nSo với ngưỡng vỡ $30 \\text{ m/s}^2$: $28{,}2 &lt; 30$.\nVậy các quả trứng không bị vỡ.\nKết luận: Điền $a = 28{,}2 \\text{ m/s}^2$; không bị vỡ."
  },
  {
   "id": 7430,

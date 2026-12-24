@@ -450,15 +450,15 @@
   "options": [],
   "propositions": [
    "1) Hình 2c là ảnh chụp võng mạc mô hình mắt bình thường.<img src='file/vlcma-kh06-cau34-1.png' class='mt-3 mb-3 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'>",
-   "2) Hình 2b là ảnh chụp võng mạc mô hình mắt viễn thị.<img src='file/vlcma-kh06-cau34-2.png' class='mt-3 mb-3 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'>",
-   "3) Hình 2a là ảnh chụp võng mạc mô hình mắt cận thị.<img src='file/vlcma-kh06-cau34-3.png' class='mt-3 mb-3 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'>"
+   "2) Hình 2b là ảnh chụp võng mạc mô hình mắt viễn thị.<img src='file/vlcma-kh06-cau34-3.png' class='mt-3 mb-3 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'>",
+   "3) Hình 2a là ảnh chụp võng mạc mô hình mắt cận thị.<img src='file/vlcma-kh06-cau34-2.png' class='mt-3 mb-3 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'>"
   ],
   "correctAnswer": {
    "0": "true",
-   "1": "true",
-   "2": "true"
+   "1": "false",
+   "2": "false"
   },
-  "explanation": "Ở mắt bình thường, vệt sáng phản xạ từ võng mạc lấp đầy đồng tử, ảnh chụp cho vệt đỏ đều ở giữa như Hình 2c.\nỞ mắt viễn thị, vệt sáng trong ảnh chụp lệch lên phía trên (nửa trên đỏ, nửa dưới trắng) như Hình 2b và sơ đồ kèm theo.\nỞ mắt cận thị, vệt sáng lệch xuống phía dưới (nửa dưới đỏ, nửa trên sáng trắng) như Hình 2a và sơ đồ kèm theo.\nCả ba nhận định đều khớp với vị trí vệt sáng trong Hình 2.\nKết luận: 1) Đúng; 2) Đúng; 3) Đúng."
+  "explanation": "1) Đúng: ở mắt bình thường, vệt sáng phản xạ từ võng mạc lấp đầy đồng tử, ảnh chụp cho vệt đỏ đều ở giữa như Hình 2c.\n2) Sai: sơ đồ mắt viễn thị (farsighted eye) cho vệt sáng nửa trên trắng, nửa dưới đỏ, khớp với Hình 2a; Hình 2b có nửa trên đỏ, nửa dưới trắng nên không phải mắt viễn thị.\n3) Sai: sơ đồ mắt cận thị (myopic eye) cho vệt sáng nửa trên đỏ, nửa dưới trắng, khớp với Hình 2b; Hình 2a có nửa trên trắng, nửa dưới đỏ nên không phải mắt cận thị.\nKết luận: 1) Đúng; 2) Sai; 3) Sai."
  },
  {
   "id": 7535,
