@@ -87,7 +87,8 @@
             const m = String(examInfo.title || '').match(/(\d+)\s*-/) || String(examInfo.id || '').match(/(\d+)$/);
             return m ? String(parseInt(m[1], 10)).padStart(2, '0') : '01';
         }
-        function renderTsaLobby(examInfo, activeIdx, examIds) {
+        function renderTsaLobby(examInfo, activeIdx, examIds, showEntryScreen) {
+            window.__tsaLobbyArgs = { examInfo, activeIdx, examIds };
             showConfirmCard('lobby');
             const num = tsaExamNumber(examInfo);
             const partNum = i => {
@@ -104,15 +105,15 @@
             const breakLeft = sess && sess.breakUntil ? Math.max(0, sess.breakUntil - Date.now()) : 0;
             // Màn đầu khi ấn Bắt đầu thi đề tổ hợp VLCMTH / ghép đề TSA
             // (Alice chốt 25/12): chỉ hiện số báo danh và nút Vào phòng
-            // thi bên dưới, không thêm chi tiết nào khác. Bấm nút vào
-            // thẻ xác nhận như cũ; sảnh chi tiết chỉ còn ở phần 2-3
-            // (trạng thái từng phần + nghỉ giữa kíp khảo thí).
+            // thi bên dưới, không thêm chi tiết nào khác. Bấm nút mới
+            // hiện sảnh chi tiết (thông tin bài thi + danh sách 3 phần);
+            // từ sảnh chi tiết bấm Tiếp tục mới vào thẻ xác nhận.
             const lobbyCard = document.getElementById('tsa-lobby-card');
-            if (activeIdx === 0 && breakLeft <= 0) {
+            if (activeIdx === 0 && breakLeft <= 0 && showEntryScreen) {
                 if (lobbyCard) lobbyCard.classList.add('tsa-entry-minimal');
                 document.getElementById('tsa-lobby-body').innerHTML = `
                 <div class="tsa-entry-sbd">${tsaEsc((currentUser && currentUser.sbd) || 'Chưa cập nhật')}</div>
-                <button type="button" class="tsa-entry-btn" onclick="tsaLobbyContinue()">Vào phòng thi</button>`;
+                <button type="button" class="tsa-entry-btn" onclick="tsaEnterLobby()">Vào phòng thi</button>`;
                 return;
             }
             if (lobbyCard) lobbyCard.classList.remove('tsa-entry-minimal');
@@ -161,6 +162,11 @@
                 </div>` : ''}
                 ${rows}`;
             if (typeof refreshExamFullscreenRecordingToggle === 'function') refreshExamFullscreenRecordingToggle();
+        }
+        function tsaEnterLobby() {
+            // Từ màn số báo danh tối giản vào sảnh chi tiết TSA.
+            const args = window.__tsaLobbyArgs;
+            if (args) renderTsaLobby(args.examInfo, args.activeIdx, args.examIds, false);
         }
         function tsaLobbyContinue() {
             const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;

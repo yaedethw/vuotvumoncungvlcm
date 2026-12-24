@@ -1063,7 +1063,7 @@
             // phần cũ, dùng chung thẻ #tsa-lobby-card trong modal-confirm.
             document.getElementById('modal-combo-transition').classList.add('hidden');
             const meta = examsMeta.find(e => e.id === s.examIds[s.index]) || { title: tsaComboExamTitle(s.examIds[s.index]), category: TSA_COMBO_PARTS[s.index].key };
-            if (typeof renderTsaLobby === 'function') renderTsaLobby(meta, s.index, s.examIds);
+            if (typeof renderTsaLobby === 'function') renderTsaLobby(meta, s.index, s.examIds, !!isStart);
             document.getElementById('modal-confirm').classList.remove('hidden');
         }
         function startTsaComboPart() {
