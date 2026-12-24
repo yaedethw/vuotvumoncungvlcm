@@ -172,7 +172,7 @@
         function tsaEnterLobby() {
             // Từ màn số báo danh tối giản vào sảnh chi tiết TSA.
             const args = window.__tsaLobbyArgs;
-            if (args) renderTsaLobby(args.examInfo, args.activeIdx, args.examIds, false);
+            if (args) { showConfirmCard('lobby'); renderTsaLobby(args.examInfo, args.activeIdx, args.examIds, false); }
         }
         function tsaLobbyContinue() {
             const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
@@ -361,7 +361,7 @@
                     <h2>Khởi động xong!</h2>
                     <p>Bạn đúng <b>${correct}/${total}</b> câu khởi động.</p>
                     <p class="tsa-warm-summary-note">Bấm số câu ở cột bên phải để xem lại đáp án và lời giải, hoặc vào thi thật ngay. Phần khởi động không tính điểm, không vào lịch sử làm bài.</p>
-                    <button type="button" class="tsa-warm-enter" onclick="finishTsaWarmup()">Vào thi thật</button>
+                    <button type="button" class="tsa-warm-enter" onclick="finishTsaWarmup()">Quay lại bảng</button>
                 </div>`;
             } else {
                 main = `<div class="tsa-warm-qcard">
@@ -384,7 +384,7 @@
                     <div class="tsa-warm-brand"><span class="tsa-warm-logo">[VLCM]</span>
                         <span class="tsa-warm-brand-text">ĐẠI HỌC BÁCH KHOA HÀ NỘI<br>BÀI THI ĐÁNH GIÁ TƯ DUY — TƯ DUY TOÁN HỌC</span></div>
                     <div class="tsa-warm-banner">🏃 PHẦN KHỞI ĐỘNG — KHÔNG TÍNH ĐIỂM</div>
-                    <button type="button" class="tsa-warm-enter tsa-warm-enter-top" onclick="finishTsaWarmup()">Vào thi thật</button>
+                    <button type="button" class="tsa-warm-enter tsa-warm-enter-top" onclick="finishTsaWarmup()">Quay lại bảng</button>
                 </header>
                 <div class="tsa-warm-layout">
                     <main class="tsa-warm-main">${main}</main>
@@ -437,7 +437,11 @@
             if (sess) { sess.warmupPressed = true; sess.warmupDone = true; }
             tsaWarmup = null; tsaWarmupStopTimer();
             document.body.classList.remove('tsa-warmup-open');
-            if (typeof startTsaComboPart === 'function') startTsaComboPart();
+            // Alice chốt 25/12: bỏ qua/khởi động xong quay lại sảnh
+            // chi tiết để tự ấn Tiếp tục phần Toán, không vào thẳng thi.
+            const args = window.__tsaLobbyArgs;
+            if (args) { showConfirmCard('lobby'); renderTsaLobby(args.examInfo, args.activeIdx, args.examIds, false); }
+            else if (typeof startTsaComboPart === 'function') startTsaComboPart();
         }
 
         function closeConfirmModal() {
