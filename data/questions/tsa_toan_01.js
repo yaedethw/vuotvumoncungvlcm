@@ -16,7 +16,7 @@
  {
   "id": 2,
   "type": "drag_drop",
-  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau:<br><div style='text-align:center;margin:18px auto 10px;overflow-x:auto;padding:4px 0'>\\[\\large\\begin{array}{|c|ccccccccc|}\\hline x & -\\infty & & -3 & & 0 & & 1 & & +\\infty\\\\[0.3em]\\hline f'(x) & & + & 0 & - & \\Vert & - & 0 & + & \\\\[0.55em]\\hline f(x) & \\raisebox{-0.6em}{-3} & {\\Large\\nearrow} & \\raisebox{0.6em}{0} & {\\Large\\searrow}\\raisebox{-0.6em}{\\hspace{0.25em}-\\infty} & \\Vert & \\raisebox{0.6em}{+\\infty\\hspace{0.25em}}{\\Large\\searrow} & \\raisebox{-0.6em}{-1} & {\\Large\\nearrow} & \\raisebox{0.6em}{0}\\\\[0.55em]\\hline\\end{array}\\]</div><br>1) Hàm số đã cho đồng biến trên khoảng [1].<br>2) Hàm số đã cho nghịch biến trên khoảng [2].",
+  "content": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau:<br><img src='file/bbt-tsa-toan-01-cau2.png' alt='Bảng biến thiên' style='display:block;width:min(520px,100%);height:auto;margin:14px auto 8px'><br>1) Hàm số đã cho đồng biến trên khoảng [1].<br>2) Hàm số đã cho nghịch biến trên khoảng [2].",
   "choices": [
    "$(-\\infty;-1)$",
    "$(1;+\\infty)$",
