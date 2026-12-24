@@ -52,6 +52,7 @@
                 </div>`;
             }
             loadHomeAnnouncement();
+            setTimeout(maybeShowPersonalNotification, 350);
         }
         async function loadHomeAnnouncement() {
             const strip = document.getElementById('home-announcement');
@@ -443,6 +444,78 @@
             const input = document.getElementById('class-rules-input');
             if (input) input.value = items.join('\n');
         }
+        // Thông báo riêng theo tài khoản: chỉ đúng email nhận mới thấy,
+        // hiện dạng popup lần đầu vào trang chủ sau khi đăng nhập và vẫn
+        // nằm trong chuông thông báo để mở lại.
+        const VLCM_PERSONAL_NOTIFICATIONS = [
+            {
+                id: 'hai-bbt-cau-2-20261224',
+                email: 'mynameishai2009@gmail.com',
+                name: 'Nguyễn Minh Hải',
+                dateLabel: '24/12/2026',
+                title: 'Đã sửa bảng biến thiên câu 2',
+                text: 'Chào Hải, cảm ơn em đã báo lỗi. VLCM đã sửa bảng biến thiên ở câu 2 đề Tư duy Toán học VLCMA001 rồi, em vào làm lại xem nhé. Nếu còn thắc mắc, em liên hệ qua Gmail trhuyvan270809@gmail.com hoặc Facebook của VLCM nhé.'
+            }
+        ];
+        function personalNotificationsForCurrentUser() {
+            const email = String(currentSessionEmail || (currentUser && currentUser.email) || '').trim().toLowerCase();
+            if (!email) return [];
+            return VLCM_PERSONAL_NOTIFICATIONS.filter(note => note.email === email);
+        }
+        function personalNotificationSeenKey(note) {
+            return 'vlcm_personal_notification_seen_' + note.id;
+        }
+        function personalNotificationHTML(note) {
+            return `
+                        <article class="rounded-2xl border border-indigo-200 bg-indigo-50/80 px-4 py-3.5">
+                            <p class="flex items-center gap-2 flex-wrap"><span class="community-announcement-badge">🔔 Thông báo riêng cho em</span><span class="text-xs font-bold text-slate-400">${escapeHtml(note.dateLabel)}</span></p>
+                            <p class="text-base font-black text-slate-900 mt-2">${escapeHtml(note.title)}</p>
+                            <p class="text-sm font-semibold text-slate-800 leading-relaxed mt-1.5 whitespace-pre-line">${escapeHtml(note.text)}</p>
+                            <p class="flex flex-wrap gap-2 mt-3">
+                                <a href="mailto:trhuyvan270809@gmail.com" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-black transition">Liên hệ Gmail</a>
+                                <a href="https://www.facebook.com/profile.php?id=61594327412021" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-indigo-300 bg-white hover:bg-indigo-50 text-indigo-800 text-sm font-black transition">Facebook VLCM</a>
+                            </p>
+                        </article>`;
+        }
+        function closePersonalNotification(noteId) {
+            try { localStorage.setItem('vlcm_personal_notification_seen_' + noteId, '1'); } catch (e) {}
+            const modal = document.getElementById('modal-personal-notification');
+            if (modal) modal.remove();
+        }
+        function maybeShowPersonalNotification() {
+            const app = document.getElementById('app-container');
+            const home = document.getElementById('view-home');
+            if (!currentUser || !app || app.classList.contains('hidden') || !home || home.classList.contains('hidden')) return;
+            if (document.getElementById('modal-personal-notification')) return;
+            const note = personalNotificationsForCurrentUser().find(item => {
+                try { return localStorage.getItem(personalNotificationSeenKey(item)) !== '1'; }
+                catch (e) { return true; }
+            });
+            if (!note) return;
+            const modal = document.createElement('div');
+            modal.id = 'modal-personal-notification';
+            modal.className = 'story-modal';
+            modal.setAttribute('role', 'dialog');
+            modal.setAttribute('aria-modal', 'true');
+            modal.setAttribute('aria-label', 'Thông báo riêng từ VLCM');
+            modal.onclick = event => { if (event.target === modal) closePersonalNotification(note.id); };
+            modal.innerHTML = `
+                <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden animate-view">
+                    <div class="p-5 md:p-6 text-white" style="background:linear-gradient(135deg,#1e1b4b,#312e81 55%,#4f46e5)">
+                        <p class="text-[11px] font-black uppercase tracking-[0.2em] text-indigo-200">VLCM · Thông báo riêng</p>
+                        <h3 class="text-xl md:text-2xl font-black mt-1"><i class="fa-regular fa-bell mr-2"></i>${escapeHtml(note.title)}</h3>
+                    </div>
+                    <div class="p-5 md:p-6">
+                        <p class="text-[15px] font-semibold text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(note.text)}</p>
+                        <div class="flex flex-wrap gap-2 mt-5">
+                            <a href="mailto:trhuyvan270809@gmail.com" class="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-black transition">Liên hệ Gmail</a>
+                            <a href="https://www.facebook.com/profile.php?id=61594327412021" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border border-indigo-300 bg-white hover:bg-indigo-50 text-indigo-800 text-sm font-black transition">Facebook VLCM</a>
+                            <button type="button" onclick="closePersonalNotification('${note.id}')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-sm font-black transition ml-auto">Đã hiểu</button>
+                        </div>
+                    </div>
+                </div>`;
+            document.body.appendChild(modal);
+        }
         async function openNotifications() {
             const modal = document.getElementById('modal-notifications');
             if (modal) modal.classList.remove('hidden');
@@ -465,17 +538,19 @@
                     .filter(post => post.type === 'announcement')
                     .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
                     .slice(0, 10);
+                const personalHTML = personalNotificationsForCurrentUser().map(personalNotificationHTML).join('');
                 if (list) {
-                    list.innerHTML = announcements.length ? announcements.map(post => `
+                    list.innerHTML = personalHTML + (announcements.length ? announcements.map(post => `
                         <article class="rounded-2xl border border-blue-100 bg-blue-50/70 px-4 py-3.5">
                             <p class="flex items-center gap-2 flex-wrap"><span class="community-announcement-badge">📣 Thông báo VLCM</span><span class="text-xs font-bold text-slate-400">${communityTimeText(post.createdAt)}</span></p>
                             <p class="text-sm font-semibold text-slate-800 leading-relaxed mt-2 whitespace-pre-line">${escapeHtml(post.text || '')}</p>
                             ${post.image ? `<img src="${escapeHtml(post.image)}" alt="" class="mt-3 rounded-xl max-h-64 w-full object-cover">` : ''}
                         </article>`).join('')
-                    : '<div class="community-empty">Chưa có thông báo mới. Khi cô đăng thông báo ở mục Trao đổi, thông báo sẽ hiện tại đây.</div>';
+                    : (personalHTML ? '' : '<div class="community-empty">Chưa có thông báo mới. Khi cô đăng thông báo ở mục Trao đổi, thông báo sẽ hiện tại đây.</div>'));
                 }
             } catch (e) {
-                if (list) list.innerHTML = '<div class="community-empty">Chưa tải được thông báo, các em thử lại sau nhé.</div>';
+                const personalHTML = personalNotificationsForCurrentUser().map(personalNotificationHTML).join('');
+                if (list) list.innerHTML = personalHTML || '<div class="community-empty">Chưa tải được thông báo, các em thử lại sau nhé.</div>';
             }
         }
         function closeNotifications() {
