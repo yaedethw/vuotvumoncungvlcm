@@ -472,10 +472,22 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                 if (done) return; done = true;
                 examIntroFinish = null;
                 overlay.classList.remove('active');
+                overlay.style.removeProperty('display');
+                overlay.style.removeProperty('opacity');
+                overlay.style.removeProperty('visibility');
+                overlay.style.removeProperty('pointer-events');
+                overlay.style.removeProperty('z-index');
                 if (typeof callback === 'function') callback();
             };
             examIntroFinish = finish;
             overlay.classList.remove('active');
+            // Ép hiện bằng inline style: CSS/theme/cache cũ không được
+            // phép nuốt intro (Alice báo ấn vào phòng không thấy intro).
+            overlay.style.display = 'flex';
+            overlay.style.visibility = 'visible';
+            overlay.style.pointerEvents = 'auto';
+            overlay.style.zIndex = '99998';
+            overlay.style.opacity = '1';
             void overlay.offsetWidth; // restart animation mỗi lần thi
             overlay.classList.add('active');
             setTimeout(finish, 2200);

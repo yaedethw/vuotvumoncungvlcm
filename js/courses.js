@@ -882,16 +882,20 @@
             };
             // Intro logo lắp ráp (overlay sẵn có, bấm để bỏ qua) khi ấn
             // vào phòng TSA/HSA/THPT trong Lều Luyện Đề (Alice duyệt
-            // video 25/12). Phòng chuyển ở phía sau khi overlay đã phủ
-            // kín, intro xong là thấy phòng ngay.
-            if (!reduced && typeof playLogoBounce === 'function') {
-                playLogoBounce(function () { vlcmPracticeRoomOpening = false; });
-                setTimeout(enterRoom, 400);
+            // video 25/12). Intro chạy xong hoặc bấm bỏ qua mới vào phòng.
+            // Không chặn intro theo prefers-reduced-motion: Alice yêu cầu
+            // rõ ấn vào phòng là có intro logo lắp ráp (máy bật giảm
+            // chuyển động vẫn phải thấy, như intro bắt đầu thi).
+            if (typeof playLogoBounce === 'function') {
+                playLogoBounce(function () {
+                    enterRoom();
+                    vlcmPracticeRoomOpening = false;
+                });
             } else {
                 setTimeout(function () {
                     enterRoom();
                     vlcmPracticeRoomOpening = false;
-                }, reduced ? 0 : 350);
+                }, 350);
             }
             return true;
         }
