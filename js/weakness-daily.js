@@ -555,12 +555,12 @@
         var week = isoWeekInfo(vnNow());
         var done = localDailyRecord(week.today);
         host.innerHTML = '<button type="button" class="wd-home-card" onclick="switchView(\'daily\')">' +
-            '<span class="wd-home-icon">🎯</span><span class="wd-home-body">' +
+            '<span class="wd-home-body">' +
             '<strong>Thử thách hôm nay — 5 câu</strong>' +
             '<span>' + (done
-                ? '✅ Đã hoàn thành · ' + done.score + ' điểm · đúng ' + done.correct + '/5. Bấm để xem bảng xếp hạng tuần 🏆'
-                : 'Làm 5 câu, chấm ngay, giữ chuỗi học tập và leo bảng xếp hạng tuần!') + '</span></span>' +
-            '<span class="wd-home-cta">' + (done ? 'Xem bảng 🏆' : 'Làm ngay →') + '</span></button>';
+                ? 'Đã hoàn thành · ' + done.score + ' điểm · đúng ' + done.correct + '/5.'
+                : 'Làm 5 câu, chấm ngay, giữ chuỗi học tập.') + '</span></span>' +
+            '<span class="wd-home-cta">' + (done ? 'Xem bảng' : 'Làm ngay') + '</span></button>';
     };
 
     // Xuất logic thuần để kiểm tra bằng stub.

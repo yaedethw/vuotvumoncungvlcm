@@ -4492,3 +4492,44 @@ body:not(.theme-light) #view-home .home-stat,body:not(.theme-light) #view-home .
 
 .vlcm-room-card{position:relative;z-index:2;cursor:pointer}
 .vlcm-practice-btn{pointer-events:none}
+
+/* Trang chủ demo 4 (v357): đếm ngược đen trái, thử thách + học tiếp phải */
+#view-home .home-demo4-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:4px 0 18px}
+#view-home .home-demo4-head h2{font-size:34px;font-weight:800;letter-spacing:-.02em;color:#111827}
+#view-home .home-demo4-head span{font-size:15px;color:#6b7280;white-space:nowrap}
+body:not(.theme-light) #view-home .home-demo4-head h2{color:#f1f5f9}
+#view-home .home-demo4-top{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:26px;margin-bottom:22px;align-items:stretch}
+#view-home .home-demo4-right{display:flex;flex-direction:column;gap:22px;min-width:0}
+#view-home #home-today{display:flex}
+#view-home .home-countdown-card{flex:1;background:#111827;color:#fff;border-radius:18px;padding:34px 38px;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+#view-home .home-countdown-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9ca3af;margin-bottom:26px}
+#view-home .home-countdown-value{font-size:88px;font-weight:800;line-height:1;letter-spacing:-.03em}
+#view-home .home-countdown-value span{font-size:30px;font-weight:400;color:#d1d5db;letter-spacing:0}
+#view-home .home-countdown-name{font-size:20px;font-weight:700;margin-top:22px}
+#view-home .home-countdown-sub{font-size:16px;color:#9ca3af;margin-top:6px}
+#view-home .home-continue{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#fff!important;color:#111827!important;border:1px solid #e5e7eb;border-radius:18px;padding:30px 38px;margin:0;box-shadow:none!important;height:100%}
+body:not(.theme-light) #view-home .home-continue{background:#152a4e!important;color:#f1f5f9!important;border-color:rgba(147,197,253,.22)}
+#view-home .home-continue-kicker{font-size:15px;font-weight:600;color:#2563eb}
+#view-home .home-continue-title{font-size:25px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+#view-home .home-continue-sub{font-size:14px;color:#6b7280;margin-top:4px}
+body:not(.theme-light) #view-home .home-continue-sub{color:#a8b6cc}
+#view-home .home-continue-btn{margin-left:auto;padding:14px 42px;font-size:16px;font-weight:600;border-radius:999px;border:0;background:#111827!important;color:#fff!important;cursor:pointer;box-shadow:none}
+#view-home .home-continue-btn:hover{background:#1f2937!important}
+#view-home .home-announce-strip{display:flex;align-items:center;gap:56px;width:100%;text-align:left;border-radius:14px;padding:20px 34px;margin-bottom:34px;cursor:pointer;background:#f9fafb!important;border:1px solid #e5e7eb;color:#374151;box-shadow:none}
+#view-home .home-announce-strip .badge{flex-shrink:0;padding:0;background:none;color:#b91c1c;font-size:15px;font-weight:700}
+body:not(.theme-light) #view-home .home-announce-strip{background:#152a4e!important;border-color:rgba(147,197,253,.22);color:#e2e8f0}
+#view-home .home-section-title{font-size:29px!important;font-weight:800;letter-spacing:-.02em;color:#111827}
+body:not(.theme-light) #view-home .home-section-title{color:#f1f5f9}
+#view-home .home-course-card{display:block;background:#fff;border:1px solid #e5e7eb!important;border-radius:16px;padding:26px 28px;box-shadow:none!important;cursor:pointer}
+body:not(.theme-light) #view-home .home-course-card{background:#152a4e;border-color:rgba(147,197,253,.22)!important}
+#view-home .home-course-card:hover{transform:none;box-shadow:0 8px 24px rgba(2,6,23,.08)!important}
+#view-home .home-course-num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#fff;font-size:16px;font-weight:700;vertical-align:middle;margin-right:10px}
+#view-home .home-course-num-tsa{background:#7c3aed}
+#view-home .home-course-num-hsa{background:#059669}
+#view-home .home-course-num-thpt{background:#ea580c}
+#view-home .home-course-card .min-w-0{display:inline}
+#view-home .home-course-card span.inline-block{background:none!important;padding:0!important;font-size:13px!important;font-weight:600!important;letter-spacing:.04em;vertical-align:middle;margin:0!important}
+#view-home .home-course-card h4{font-size:24px;font-weight:800;color:#111827;margin:18px 0 8px}
+body:not(.theme-light) #view-home .home-course-card h4{color:#f1f5f9}
+#view-home .home-course-card p{font-size:15px;color:#6b7280;margin:0}
+@media(max-width:900px){#view-home .home-demo4-top{grid-template-columns:1fr}#view-home .home-countdown-value{font-size:64px}#view-home .home-announce-strip{gap:18px;padding:16px 20px}#view-home .home-continue{padding:24px}#view-home .home-continue-btn{margin-left:0;width:100%}}

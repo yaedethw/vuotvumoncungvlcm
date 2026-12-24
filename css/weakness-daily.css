@@ -119,3 +119,13 @@ body:not(.theme-light) .wd-btn-sm-primary { background: #2563eb; color: #fff; bo
     .wd-row-label { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .wd-row-fill, .wd-btn-sm { transition: none; } }
+
+/* Thẻ thử thách trang chủ demo 4 (v357): kem nhạt, nút cam */
+.wd-home-card{background:#fff7ed!important;color:#111827!important;border:1px solid #fed7aa!important;border-left:1px solid #fed7aa!important;border-radius:18px;box-shadow:none!important;margin:0;padding:34px 38px;height:100%}
+.wd-home-card:hover{transform:none;box-shadow:0 8px 24px rgba(2,6,23,.06)!important}
+.wd-home-body strong{font-size:29px;font-weight:800;letter-spacing:-.02em}
+.wd-home-body span{font-size:16px;color:#6b7280}
+.wd-home-cta{background:#ea580c!important;color:#fff!important;font-weight:600;font-size:16px;padding:14px 42px}
+body:not(.theme-light) .wd-home-card{background:#2a1c10!important;color:#fde68a!important;border-color:#7c2d12!important}
+body:not(.theme-light) .wd-home-body span{color:#d6b48c}
+@media(max-width:640px){.wd-home-card{padding:24px}.wd-home-body strong{font-size:23px}}

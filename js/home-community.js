@@ -6,7 +6,7 @@
             if (!today || !cont) return;
             const history = (currentUser && Array.isArray(currentUser.examHistory)) ? currentUser.examHistory : [];
             const streak = (currentUser && currentUser.streak) || 0;
-            let countdownValue = '—', countdownSub = 'Bấm để đặt ngày thi';
+            let countdownNum = '—', countdownUnit = '', countdownSub = 'Bấm để đặt ngày thi';
             try {
                 const data = getCountdownData();
                 const target = getCountdownTarget(data);
@@ -15,56 +15,41 @@
                 if (diffMs > 0) {
                     const days = Math.floor(diffMs / 86400000);
                     const hours = Math.floor((diffMs % 86400000) / 3600000);
-                    countdownValue = days > 0 ? `Còn ${days} ngày` : `Còn ${hours} giờ`;
-                } else countdownValue = 'Hôm nay thi! 🔥';
+                    if (days > 0) { countdownNum = days; countdownUnit = 'ngày'; }
+                    else { countdownNum = hours; countdownUnit = 'giờ'; }
+                } else { countdownNum = 'Hôm nay'; countdownUnit = 'thi!'; }
             } catch (e) {}
+            const dateEl = document.getElementById('home-demo4-date');
+            if (dateEl) dateEl.textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
             today.innerHTML = `
-                <div class="home-stat home-stat-fire"><i class="fa-solid fa-fire watermark"></i>
-                    <p class="home-stat-label">Chuỗi học tập</p>
-                    <p class="home-stat-value">${streak} ngày 🔥</p>
-                    <p class="home-stat-sub">${streak > 0 ? 'Giữ lửa mỗi ngày nhé!' : 'Làm 1 đề hôm nay để bắt đầu!'}</p>
-                </div>
-                <div class="home-stat home-stat-exams"><i class="fa-solid fa-file-pen watermark"></i>
-                    <p class="home-stat-label">Số đề đã làm</p>
-                    <p class="home-stat-value">${history.length} đề</p>
-                    <p class="home-stat-sub">${history.length ? 'Cố gắng thêm mỗi ngày!' : 'Chưa làm đề nào'}</p>
-                </div>
-                <div class="home-stat home-stat-countdown" onclick="openCountdownModal()" role="button" aria-label="Đếm ngược ngày thi"><i class="fa-solid fa-hourglass-half watermark"></i>
-                    <p class="home-stat-label">Đếm ngược ngày thi</p>
-                    <p class="home-stat-value">${escapeHtml(countdownValue)}</p>
-                    <p class="home-stat-sub">${escapeHtml(countdownSub)}</p>
+                <div class="home-countdown-card" onclick="openCountdownModal()" role="button" aria-label="Đếm ngược ngày thi, bấm để đặt ngày thi">
+                    <p class="home-countdown-label">Đếm ngược ngày thi</p>
+                    <p class="home-countdown-value">${escapeHtml(String(countdownNum))} <span>${escapeHtml(countdownUnit)}</span></p>
+                    <p class="home-countdown-name">${escapeHtml(countdownSub)}</p>
+                    <p class="home-countdown-sub">Chuỗi ${streak} ngày · Đã làm ${history.length} đề</p>
                 </div>`;
             const latest = history[0];
             if (latest) {
                 const examExists = typeof examsMeta !== 'undefined' && examsMeta.some(e => e.id === latest.examId);
                 cont.innerHTML = `<div class="home-continue">
-                    <div class="home-continue-icon"><i class="fa-solid fa-play"></i></div>
                     <div class="min-w-0 flex-1">
-                        <p class="text-[11px] font-black uppercase tracking-wider text-blue-100">Học tiếp</p>
-                        <p class="font-black leading-snug truncate">${escapeHtml(latest.examName || 'Đề thi gần nhất')}</p>
-                        <p class="text-sm font-bold text-blue-100">Lần trước: đúng ${latest.correct ?? '—'}/${latest.total ?? '—'} câu · ${escapeHtml(latest.date || '')}</p>
+                        <p class="home-continue-kicker">Học tiếp</p>
+                        <p class="home-continue-title">${escapeHtml(latest.examName || 'Đề thi gần nhất')}</p>
+                        <p class="home-continue-sub">Lần trước: đúng ${latest.correct ?? '—'}/${latest.total ?? '—'} câu · ${escapeHtml(latest.date || '')}</p>
                     </div>
                     ${examExists
-                        ? `<button type="button" class="home-continue-btn" onclick="openConfirmModal('${latest.examId}')">Làm lại đề này <i class="fa-solid fa-arrow-right ml-1"></i></button>`
-                        : `<button type="button" class="home-continue-btn" onclick="openReviewFromHistory(${latest.id})">Xem lại đáp án <i class="fa-solid fa-arrow-right ml-1"></i></button>`}
+                        ? `<button type="button" class="home-continue-btn" onclick="openConfirmModal('${latest.examId}')">Làm lại đề</button>`
+                        : `<button type="button" class="home-continue-btn" onclick="openReviewFromHistory(${latest.id})">Xem lại đáp án</button>`}
                 </div>`;
             } else {
                 cont.innerHTML = `<div class="home-continue">
-                    <div class="home-continue-icon"><i class="fa-solid fa-rocket"></i></div>
                     <div class="min-w-0 flex-1">
-                        <p class="text-[11px] font-black uppercase tracking-wider text-blue-100">Bắt đầu học</p>
-                        <p class="font-black leading-snug">Chào ${escapeHtml((currentUser && currentUser.name) || 'bạn')}! Bắt đầu với khóa học TSA nhé</p>
-                        <p class="text-sm font-bold text-blue-100">Nền tảng, Tổng ôn và Luyện đề Tư duy Toán học đang chờ bạn.</p>
+                        <p class="home-continue-kicker">Bắt đầu học</p>
+                        <p class="home-continue-title">Chào ${escapeHtml((currentUser && currentUser.name) || 'bạn')}! Bắt đầu với khóa học TSA nhé</p>
+                        <p class="home-continue-sub">Nền tảng, Tổng ôn và Luyện đề Tư duy Toán học đang chờ bạn.</p>
                     </div>
-                    <button type="button" class="home-continue-btn" onclick="switchView('course-tsa-list')">Vào khóa học <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                    <button type="button" class="home-continue-btn" onclick="switchView('course-tsa-list')">Vào khóa học</button>
                 </div>`;
-            }
-            // Số liệu thật trên các thẻ
-            const setMeta = (id, text) => { const el = document.getElementById(id); if (el) el.innerHTML = text; };
-            if (typeof examsMeta !== 'undefined') {
-                setMeta('home-meta-course-tsa', `<i class="fa-solid fa-book-open"></i> 21 bài Nền tảng + Tổng ôn Toán`);
-                setMeta('home-meta-course-hsa', `<i class="fa-solid fa-book-open"></i> Định lượng · Định tính · Khoa học`);
-                setMeta('home-meta-course-thpt', `<i class="fa-solid fa-book-open"></i> Toán · Vật lí · Hóa học · Sinh học`);
             }
             loadHomeAnnouncement();
         }
@@ -80,9 +65,8 @@
                 homeAnnouncementLoadedAt = Date.now();
                 if (!announcements.length) { strip.classList.add('hidden'); strip.innerHTML = ''; return; }
                 const latest = announcements[0];
-                strip.innerHTML = `<span class="badge">📣 Thông báo VLCM</span>
-                    <span class="flex-1 min-w-0 font-bold" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(latest.text || 'Xem thông báo mới của cô nhé!')}</span>
-                    <i class="fa-solid fa-chevron-right"></i>`;
+                strip.innerHTML = `<span class="badge">Thông báo VLCM</span>
+                    <span class="flex-1 min-w-0 font-bold" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(latest.text || 'Xem thông báo mới của cô nhé!')}</span>`;
                 strip.classList.remove('hidden');
             } catch (e) {
                 strip.classList.add('hidden');
