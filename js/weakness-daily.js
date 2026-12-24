@@ -210,36 +210,84 @@
         { topic: 'sinh-truong-cam-ung', subject: 'biology', lesson: 'Cảm ứng ở động vật' }
     ];
 
-    // Mở đúng bài tập về nhà của bài Tổng ôn liên quan (khóa TSA, phần Khoa học).
-    window.openWeaknessHomework = function (topicId) {
-        var hint = TOPIC_LESSON_HINTS.find(function (h) { return h.topic === topicId; });
-        if (!hint || typeof switchView !== 'function') { if (typeof openWrongNotebook === 'function') openWrongNotebook(); return; }
+    // Mở bài tập về nhà phần Khoa học (khóa TSA): theo subgroup Hóa/Lí/Sinh,
+    // ưu tiên đúng bài Tổng ôn của chuyên đề, không có thì bài đầu tiên có câu hỏi.
+    function openScienceHomework(subgroupId, lessonTitlePart) {
+        if (typeof switchView !== 'function') return;
         switchView('course-tsa-list');
         if (typeof openTsaCourseModule !== 'function') return;
         openTsaCourseModule('science', 'review-methods');
-        // Tìm vị trí bài trong danh sách phẳng của module rồi mở phần Bài tập về nhà.
         try {
             var section = (typeof tsaCourseSections !== 'undefined' ? tsaCourseSections : []).find(function (s) { return s.id === 'science'; });
             var module = section && (section.modules || []).find(function (m) { return m.id === 'review-methods'; });
             var entries = (typeof tsaModuleLessonEntries === 'function' && module) ? tsaModuleLessonEntries(module) : [];
-            var entry = entries.find(function (e) {
-                return e.subgroupId === hint.subject && String(e.lesson.title || '').includes(hint.lesson);
-            }) || entries.find(function (e) { return e.subgroupId === hint.subject; });
+            var inSubgroup = subgroupId ? entries.filter(function (e) { return e.subgroupId === subgroupId; }) : entries;
+            var entry = (lessonTitlePart && inSubgroup.find(function (e) {
+                return String(e.lesson.title || '').includes(lessonTitlePart);
+            })) || inSubgroup.find(function (e) {
+                return e.lesson.homework && Array.isArray(e.lesson.homework.questions) && e.lesson.homework.questions.length;
+            }) || inSubgroup[0];
             if (entry) {
                 if (typeof currentTsaLessonGroupOpen !== 'undefined') currentTsaLessonGroupOpen[entry.groupId] = true;
                 if (typeof selectTsaCourseLessonPart === 'function') selectTsaCourseLessonPart(entry.index, 'homework');
             }
         } catch (e) {}
+    }
+
+    // Mở đúng bài tập về nhà của bài Tổng ôn liên quan (khóa TSA, phần Khoa học).
+    window.openWeaknessHomework = function (topicId) {
+        var hint = TOPIC_LESSON_HINTS.find(function (h) { return h.topic === topicId; });
+        if (!hint) { if (typeof openWrongNotebook === 'function') openWrongNotebook(); return; }
+        openScienceHomework(hint.subject, hint.lesson);
+    };
+
+    // Môn nào có bài tập về nhà thật (Khoa học TSA + Lí/Hóa/Sinh THPT dùng
+    // chung kho bài tập Tổng ôn Khoa học). Trả subgroup hoặc '' (cả phần), null nếu không có.
+    function subjectHomeworkSubgroup(type, subject) {
+        if (type === 'TSA' && subject === 'science') return '';
+        if (type === 'THPT' && ['physics', 'chemistry', 'biology'].includes(subject)) return subject;
+        return null;
+    }
+    window.openWeaknessSubjectHomework = function (type, subject) {
+        var subgroup = subjectHomeworkSubgroup(type, subject);
+        if (subgroup === null) { window.openWeaknessExam(type, subject); return; }
+        openScienceHomework(subgroup || null, null);
+    };
+
+    // Nút "Làm đề": vào đúng phòng luyện + tab phần thi/môn tương ứng.
+    window.openWeaknessExam = function (type, subject) {
+        if (typeof switchView !== 'function') return;
+        if (type === 'TSA') {
+            switchView('exam-list');
+            if (typeof filterTSA === 'function' && ['math', 'reading', 'science', 'comprehensive'].includes(subject)) filterTSA(subject);
+        } else if (type === 'HSA') {
+            switchView('exam-hsa-list');
+            if (typeof filterHSA === 'function') filterHSA('math');
+        } else if (type === 'THPT') {
+            switchView('exam-school-list');
+            if (typeof filterTHPT === 'function' && ['math', 'physics', 'chemistry', 'biology'].includes(subject)) filterTHPT(subject);
+        } else {
+            switchView('exam-list');
+        }
     };
 
     function barColor(percent) { return percent < 50 ? '#ef4444' : percent < 70 ? '#f59e0b' : '#22c55e'; }
-    function barRow(label, sub, percent, rightText) {
+    // Một hàng gọn: tên + thanh mỏng + % + nút Làm bài tập/Làm đề ngay bên cạnh
+    // khi điểm thấp (<70%). buttonsHtml rỗng thì không chiếm chỗ.
+    function compactRow(label, sub, percent, buttonsHtml) {
         var p = Math.max(0, Math.min(100, percent));
-        return '<div class="wd-bar-row">' +
-            '<div class="wd-bar-head"><span class="wd-bar-label">' + esc(label) +
-            (sub ? ' <span class="wd-bar-sub">' + esc(sub) + '</span>' : '') + '</span>' +
-            '<span class="wd-bar-value" style="color:' + barColor(p) + '">' + esc(rightText) + '</span></div>' +
-            '<div class="wd-bar-track"><div class="wd-bar-fill" style="width:' + p.toFixed(1) + '%;background:' + barColor(p) + '"></div></div></div>';
+        return '<div class="wd-row">' +
+            '<div class="wd-row-main"><span class="wd-row-label">' + esc(label) +
+            (sub ? ' <span class="wd-row-sub">' + esc(sub) + '</span>' : '') + '</span>' +
+            '<div class="wd-row-track"><div class="wd-row-fill" style="width:' + p.toFixed(1) + '%;background:' + barColor(p) + '"></div></div></div>' +
+            '<span class="wd-row-pct" style="color:' + barColor(p) + '">' + Math.round(p) + '%</span>' +
+            (buttonsHtml ? '<span class="wd-row-btns">' + buttonsHtml + '</span>' : '') +
+            '</div>';
+    }
+    function lowButtons(homeworkOnclick, examOnclick) {
+        return (homeworkOnclick
+            ? '<button type="button" class="wd-btn-sm wd-btn-sm-primary" onclick="' + homeworkOnclick + '">📚 Làm bài tập</button>' : '') +
+            '<button type="button" class="wd-btn-sm" onclick="' + examOnclick + '">⚔️ Làm đề</button>';
     }
 
     window.renderWeaknessAnalysis = function () {
@@ -277,57 +325,44 @@
         }).sort(function (a, b) { return a.percent - b.percent; });
 
         var judgedTopics = (assessment.topics || []).filter(function (t) { return t.total >= 3; });
-        var weakest3 = judgedTopics.slice(0, 3);
         var wrongCount = 0;
         try { wrongCount = (JSON.parse(localStorage.getItem('vlcm_wrong_local') || '[]') || []).length; } catch (e) {}
 
-        var trendHtml = subjects.filter(function (s) { return s.trend; }).map(function (s) {
-            var d = s.trend.delta;
-            var icon = d >= 3 ? '📈' : d <= -3 ? '📉' : '➖';
-            var text = d >= 3 ? 'đang tiến bộ +' + Math.round(d) + '%'
-                : d <= -3 ? 'đang giảm ' + Math.round(d) + '% — cần ôn lại mảng yếu'
-                : 'đang giữ ổn định';
-            return '<li>' + icon + ' <strong>' + esc(s.label) + '</strong> (' + esc(s.type) + '): ' + text +
-                ' <span class="wd-muted">(' + esc(s.trend.basis) + ')</span></li>';
-        }).join('');
-
         host.innerHTML =
-            '<p class="wd-intro">Dựa trên <strong>' + assessment.totalEntries + ' bài đã làm</strong>' +
-            (assessment.topicBasedOn ? ' và ' + assessment.topicBasedOn + ' bài có dữ liệu từng câu' : '') +
-            '. Chuyên đề được nhận diện từ nội dung câu hỏi (ngân hàng chưa gắn thẻ chương) nên mang tính tham khảo; chỉ kết luận khi đã làm từ 3 câu thuộc chuyên đề.</p>' +
+            '<div class="wd-intro-row"><p class="wd-intro">Dựa trên <strong>' + assessment.totalEntries + ' bài đã làm</strong> · yếu nhất lên đầu · điểm dưới 70% có nút ôn ngay bên cạnh.</p>' +
+            '<button type="button" class="wd-btn-sm" onclick="openWrongNotebook()">📕 Sổ câu sai' + (wrongCount ? ' (' + wrongCount + ')' : '') + '</button></div>' +
 
-            '<section class="wd-card"><h3>🎯 Tỉ lệ đúng theo môn / phần thi <span class="wd-muted">(yếu nhất lên đầu)</span></h3>' +
+            '<section class="wd-card wd-card-compact"><h3>🎯 Theo môn / phần thi</h3>' +
             subjects.map(function (s) {
-                return barRow(s.label, s.type + ' · ' + s.count + ' bài · ' + s.correctSum + '/' + s.totalSum + ' câu',
-                    s.percent, Math.round(s.percent) + '% đúng');
+                var trend = '';
+                if (s.trend && Math.abs(s.trend.delta) >= 3) {
+                    trend = ' · ' + (s.trend.delta > 0 ? '📈 +' : '📉 ') + Math.round(s.trend.delta) + '% gần đây';
+                }
+                var buttons = s.percent < 70 ? lowButtons(
+                    subjectHomeworkSubgroup(s.type, s.subject) !== null
+                        ? "openWeaknessSubjectHomework('" + esc(s.type) + "','" + esc(s.subject) + "')" : null,
+                    "openWeaknessExam('" + esc(s.type) + "','" + esc(s.subject) + "')") : '';
+                return compactRow(s.label,
+                    s.type + ' · ' + s.count + ' bài · ' + s.correctSum + '/' + s.totalSum + ' câu' + trend,
+                    s.percent, buttons);
             }).join('') + '</section>' +
 
             (judgedTopics.length
-                ? '<section class="wd-card"><h3>🧩 Tỉ lệ đúng theo chuyên đề</h3>' +
-                  judgedTopics.slice(0, 10).map(function (t) {
-                      return barRow(t.label, (t.subjectLabel || '') + ' · ' + t.correct + '/' + t.total + ' câu',
-                          t.percent, Math.round(t.percent) + '% đúng');
-                  }).join('') + '</section>'
-                : '<section class="wd-card"><h3>🧩 Chuyên đề</h3><p class="wd-muted">Chưa đủ dữ liệu từng câu (cần từ 3 câu mỗi chuyên đề) để kết luận chuyên đề yếu. Làm thêm đề nhé!</p></section>') +
-
-            (trendHtml ? '<section class="wd-card"><h3>📈 Xu hướng điểm gần đây</h3><ul class="wd-trend">' + trendHtml + '</ul></section>' : '') +
-
-            '<section class="wd-card wd-weak-card"><h3>🔥 3 điểm yếu nhất — ôn ngay</h3>' +
-            (weakest3.length ? weakest3.map(function (t, i) {
-                var hasHomework = TOPIC_LESSON_HINTS.some(function (h) { return h.topic === t.id; });
-                return '<div class="wd-weak-item"><div class="wd-weak-rank">' + (i + 1) + '</div><div class="wd-weak-body">' +
-                    '<strong>' + esc(t.label) + '</strong> — đúng ' + Math.round(t.percent) + '% (' + t.correct + '/' + t.total + ' câu)' +
-                    (t.tip ? '<p>' + esc(t.tip) + '</p>' : '') +
-                    '<div class="wd-actions">' +
-                    (hasHomework ? '<button type="button" class="wd-btn wd-btn-primary" onclick="openWeaknessHomework(\'' + esc(t.id) + '\')">📚 Làm bài tập về nhà chương này</button>' : '') +
-                    '<button type="button" class="wd-btn" onclick="openWrongNotebook()">📕 Ôn sổ câu sai' + (wrongCount ? ' (' + wrongCount + ' câu)' : '') + '</button>' +
-                    (typeof goToAssessmentTarget === 'function'
-                        ? '<button type="button" class="wd-btn" onclick="goToAssessmentTarget(\'' + esc(t.type || '') + '\',\'' + esc(t.subject || '') + '\')">⚔️ Luyện đề cùng mảng</button>' : '') +
-                    '</div></div></div>';
-            }).join('')
-            : '<p class="wd-muted">Chưa xác định được điểm yếu theo chuyên đề. Em cứ làm thêm đề, phần này sẽ tự cập nhật.</p>' +
-              '<div class="wd-actions"><button type="button" class="wd-btn wd-btn-primary" onclick="openWrongNotebook()">📕 Ôn sổ câu sai</button></div>') +
-            '</section>';
+                ? '<section class="wd-card wd-card-compact"><h3>🧩 Chuyên đề yếu nhất' +
+                  (judgedTopics.length > 8 ? ' <span class="wd-muted">(8/' + judgedTopics.length + ' chuyên đề)</span>' : '') + '</h3>' +
+                  judgedTopics.slice(0, 8).map(function (t) {
+                      var hasHomework = TOPIC_LESSON_HINTS.some(function (h) { return h.topic === t.id; });
+                      var buttons = t.percent < 70 ? lowButtons(
+                          hasHomework ? "openWeaknessHomework('" + esc(t.id) + "')" : null,
+                          "openWeaknessExam('" + esc(t.type || '') + "','" + esc(t.subject || '') + "')") : '';
+                      return compactRow(t.label,
+                          (t.subjectLabel || '') + ' · ' + t.correct + '/' + t.total + ' câu',
+                          t.percent, buttons);
+                  }).join('') +
+                  (judgedTopics[0].tip
+                      ? '<p class="wd-tip">💡 <strong>' + esc(judgedTopics[0].label) + ':</strong> ' + esc(judgedTopics[0].tip) + '</p>' : '') +
+                  '</section>'
+                : '<section class="wd-card wd-card-compact"><h3>🧩 Chuyên đề</h3><p class="wd-muted">Chưa đủ dữ liệu từng câu (cần từ 3 câu mỗi chuyên đề) để kết luận chuyên đề yếu. Làm thêm đề nhé!</p></section>');
     }
 
     // ============================================================

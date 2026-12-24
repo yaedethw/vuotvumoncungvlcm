@@ -85,3 +85,37 @@
 .wd-home-card:hover{box-shadow:0 8px 20px rgba(0,0,0,.07)!important}
 .wd-home-cta{background:#ea580c!important;color:#fff!important}
 body:not(.theme-light) .wd-home-card{background:#152a4e!important;color:#f1f5f9!important;border-color:rgba(147,197,253,.22)!important;border-left-color:#ea580c!important}
+
+/* Phân tích điểm yếu gọn: hàng mỏng, nút ôn ngay bên cạnh điểm thấp */
+.wd-intro-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.wd-intro-row .wd-intro { margin: 0; font-size: 15px; }
+.wd-card-compact { padding: 16px 18px 8px; margin-bottom: 14px; border-radius: 16px; box-shadow: none; }
+.wd-card-compact h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+.wd-row { display: grid; grid-template-columns: minmax(0,1fr) 52px auto; gap: 6px 12px; align-items: center; padding: 8px 0; border-top: 1px solid #eef2f7; }
+.wd-row:first-of-type { border-top: 0; }
+.wd-row-main { min-width: 0; }
+.wd-row-label { display: block; font-size: 15.5px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wd-row-sub { font-size: 13px; font-weight: 600; color: #64748b; }
+.wd-row-track { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 5px; }
+.wd-row-fill { height: 100%; border-radius: 999px; transition: width .6s cubic-bezier(.22,1,.36,1); }
+.wd-row-pct { font-size: 16px; font-weight: 800; text-align: right; white-space: nowrap; }
+.wd-row-btns { display: flex; gap: 8px; }
+.wd-btn-sm { font-size: 14.5px; font-weight: 700; padding: 9px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #fff; color: #1e3a8a; cursor: pointer; white-space: nowrap; transition: background .15s ease, transform .15s ease; }
+.wd-btn-sm:hover { background: #eff6ff; transform: translateY(-1px); }
+.wd-btn-sm:active { transform: scale(.97); }
+.wd-btn-sm-primary { border-color: transparent; color: #fff; background: #2563eb; }
+.wd-btn-sm-primary:hover { background: #1d4ed8; }
+.wd-tip { font-size: 14.5px; line-height: 1.55; color: #475569; margin: 10px 0 8px; }
+body:not(.theme-light) .wd-card-compact { background: #152a4e; border-color: rgba(147,197,253,.22); }
+body:not(.theme-light) .wd-row { border-top-color: rgba(147,197,253,.14); }
+body:not(.theme-light) .wd-row-label { color: #f1f5f9; }
+body:not(.theme-light) .wd-row-track { background: rgba(148,163,184,.3); }
+body:not(.theme-light) .wd-btn-sm { background: transparent; border-color: rgba(147,197,253,.4); color: #bfdbfe; }
+body:not(.theme-light) .wd-btn-sm-primary { background: #2563eb; color: #fff; border-color: transparent; }
+@media (max-width: 640px) {
+    .wd-row { grid-template-columns: minmax(0,1fr) 52px; }
+    .wd-row-btns { grid-column: 1 / -1; }
+    .wd-row-btns .wd-btn-sm { flex: 1; padding: 11px 10px; }
+    .wd-row-label { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .wd-row-fill, .wd-btn-sm { transition: none; } }
