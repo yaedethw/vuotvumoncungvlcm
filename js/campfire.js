@@ -234,9 +234,22 @@
             // chỉ đứng khi thả phím ra rồi bấm lại / chạm chỗ khác.
             if (!state.keys.left && !state.keys.right && !state.keys.up && !state.keys.down) state.sitKeysReleased = true;
             if ((state.sitKeysReleased && (state.keys.left || state.keys.right || state.keys.up || state.keys.down)) || state.target) {
-                state.sitting = false; state.y = Math.min(95, state.y + 6); state.target = null;
+                // Đứng dậy chỉ bước nhẹ ra lối đi giữa hai dãy ghế (+3.5):
+                // bước +6 như trước rơi đúng vào vùng ngồi của dãy ghế
+                // dưới (dãy cách nhau 8, vùng ngồi ±2.6) nên vừa đứng đã
+                // bị hút ngồi xuống dãy dưới, bấm đi tiếp là tụt dần
+                // xuống cuối phòng. Giữ nguyên đích chạm để nhân vật đi
+                // tới chỗ vừa chạm, và không ngồi lại ghế nào cho tới khi
+                // thả phím / tới đích (noSitGrace).
+                state.sitting = false; state.y = Math.min(95, state.y + 3.5);
+                state.noSitGrace = true; state.noSitGraceSawInput = true;
                 ensureSelfPresent(); heartbeat();
             } else { renderScene(); state.raf = requestAnimationFrame(moveLoop); return; }
+        }
+        if (state.noSitGrace) {
+            var hasInput = state.keys.left || state.keys.right || state.keys.up || state.keys.down || state.target;
+            if (hasInput) state.noSitGraceSawInput = true;
+            else if (state.noSitGraceSawInput) { state.noSitGrace = false; state.noSitGraceSawInput = false; }
         }
         var wasMoving = state.moving;
         state.moving = !!(vx || vy);
@@ -255,6 +268,7 @@
                 state.noSitChair = null;
             }
             for (var ci = 0; ci < CHAIRS.length; ci++) {
+                if (state.noSitGrace) break;
                 if (state.noSitChair && CHAIRS[ci] === state.noSitChair) continue;
                 if (Math.abs(state.x - CHAIRS[ci].x) < 2 && Math.abs(state.y - CHAIRS[ci].y) < 2.6) {
                     state.x = CHAIRS[ci].x; state.y = CHAIRS[ci].y; state.sitting = true; state.sitKeysReleased = false; state.moving = false; state.target = null;
@@ -299,7 +313,12 @@
                     for (var hi = 0; hi < CHAIRS.length; hi++) {
                         if (Math.abs(state.x - CHAIRS[hi].x) < 2 && Math.abs(state.y - CHAIRS[hi].y) < 2.6) { state.noSitChair = CHAIRS[hi]; break; }
                     }
-                    state.y = Math.min(95, state.y + 13);
+                    // Nhảy ra lối đi ngay trước ghế (+3.5, giữa hai dãy),
+                    // không nhảy +13 xuống tận dãy dưới / cuối phòng.
+                    // Grace: giữ phím đi tiếp sau khi nhảy sẽ không bị hút
+                    // ngồi vào dãy ghế dưới, thả phím mới ngồi lại được.
+                    state.y = Math.min(95, state.y + 3.5);
+                    state.noSitGrace = true; state.noSitGraceSawInput = false;
                     ensureSelfPresent(); heartbeat(); renderScene();
                     var myNode = state.nodes[state.me];
                     if (myNode) { myNode.classList.remove('cf-hop'); void myNode.offsetWidth; myNode.classList.add('cf-hop'); }
