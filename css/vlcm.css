@@ -4685,3 +4685,102 @@ body:not(.theme-light) #view-home .community-comment-bubble{border-left-color:#f
 body:not(.theme-light) #view-home .community-comments{border-top-color:rgba(255,255,255,.18)}
 body:not(.theme-light) #view-home .community-empty{border-color:#f1f5f9!important;color:#a8b6cc!important}
 @media(max-width:760px){body #view-home .community-masthead-wrap{flex-direction:column;gap:14px}body #view-home .community-masthead h2{font-size:34px}body #view-home .community-masthead p{font-size:16px}body #view-home .community-tabs{margin-left:0}body #view-home .community-tab{padding:10px 18px}body #view-home .community-stories{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}body #view-home .community-story-avatar-ring{width:58px;height:58px;padding:3px}body #view-home .community-story-avatar{border-width:2px;font-size:20px}body #view-home .community-story-plus{width:21px;height:21px;font-size:16px}body #view-home .community-post{grid-template-columns:52px 1fr}body #view-home .community-post-avatar{width:44px;height:44px;font-size:19px}body #view-home .community-post-text{font-size:20px}body #view-home #community-post-btn{margin-left:0;width:100%}}
+
+/* === BẢNG MÀU TÍM INDIGO DEMO 3 v365: đồng nhất toàn web, giữ nguyên logo VLCM cũ ===
+   #1e1b4b #312e81 #4f46e5 #818cf8 #e0e7ff #eef2ff
+   Màu chức năng giữ nguyên: đỏ nộp bài/cảnh báo, xanh đúng, đỏ sai, lửa chuỗi. */
+body.theme-light{background:#eef2ff}
+body.theme-light #app-container main{background:#eef2ff}
+body:not(.theme-light){background:#1e1b4b}
+/* Sidebar rail + 2 khung */
+body #main-sidebar.vlcm-rail-sidebar{background:linear-gradient(90deg,#312e81 0 62px,#ffffff 62px)!important;border-right-color:#e0e7ff!important}
+body.theme-light #main-sidebar.vlcm-rail-sidebar{background:linear-gradient(90deg,#312e81 0 62px,#ffffff 62px)!important}
+body:not(.theme-light) #main-sidebar.vlcm-rail-sidebar{background:linear-gradient(90deg,#312e81 0 62px,#1e1b4b 62px)!important}
+body #main-sidebar.vlcm-rail-sidebar .nav-item{color:#312e81!important}
+body #main-sidebar.vlcm-rail-sidebar .nav-item>i:first-child{color:#e0e7ff!important}
+body #main-sidebar.vlcm-rail-sidebar .nav-item:hover{color:#312e81!important}
+body #main-sidebar.vlcm-rail-sidebar .nav-item:hover .sb-label{background:#eef2ff}
+body #main-sidebar.vlcm-rail-sidebar .nav-item.active{color:#312e81!important}
+body #main-sidebar.vlcm-rail-sidebar .nav-item.active .sb-label{background:#e0e7ff;color:#312e81}
+body #main-sidebar.vlcm-rail-sidebar .nav-item.active>i:first-child{background:#818cf8;color:#fff!important}
+body.theme-light #main-sidebar.vlcm-rail-sidebar .nav-item.active>i:first-child{color:#fff!important}
+body #main-sidebar.vlcm-rail-sidebar .sb-title-teal,body #main-sidebar.vlcm-rail-sidebar .sb-title-orange{color:#4f46e5}
+body #main-sidebar.vlcm-rail-sidebar .sb-group-teal::before,body #main-sidebar.vlcm-rail-sidebar .sb-group-orange::before{border-color:#4f46e5}
+body #main-sidebar.vlcm-rail-sidebar .sb-sub>i:first-child{color:#4f46e5!important}
+body #main-sidebar.vlcm-rail-sidebar .sb-links-list a .text-custom-red{color:#312e81!important}
+body #main-sidebar.vlcm-rail-sidebar #vlcm-streak-corner{background:#e0e7ff!important;color:#4f46e5!important}
+body:not(.theme-light) #main-sidebar.vlcm-rail-sidebar .nav-item{color:#e0e7ff!important}
+body:not(.theme-light) #main-sidebar.vlcm-rail-sidebar .nav-item.active .sb-label{background:rgba(129,140,248,.28);color:#e0e7ff}
+body:not(.theme-light) #main-sidebar.vlcm-rail-sidebar .sb-links-list a .text-custom-red{color:#e0e7ff!important}
+#vlcm-streak-corner{background:#e0e7ff!important;color:#4f46e5!important}
+/* Thanh trên (logo giữ nguyên) */
+#app-container>header.vlcm-topbar{border-bottom-color:#e0e7ff!important}
+#app-container>header.vlcm-topbar #global-search-input{background:#eef2ff!important;border-color:#e0e7ff!important}
+#app-container>header.vlcm-topbar #global-search-input:focus{border-color:#4f46e5!important;box-shadow:0 0 0 3px rgba(79,70,229,.14)}
+#countdown-days-num{color:#4f46e5}
+.vlcm-topbar-countdown.is-soon #countdown-days-num{color:#312e81}
+.vlcm-topbar-divider{background:#e0e7ff}
+#app-container>header.vlcm-topbar #display-user-avatar{background:#eef2ff!important;color:#4f46e5;border-color:#4f46e5}
+body:not(.theme-light) #app-container>header.vlcm-topbar{background:#1e1b4b!important}
+body:not(.theme-light) #countdown-days-num{color:#818cf8}
+body:not(.theme-light) .vlcm-topbar-countdown.is-soon #countdown-days-num{color:#a5b4fc}
+/* Trang chủ */
+#view-home .home-countdown-card{background:#1e1b4b}
+#view-home .home-countdown-label{color:#a5b4fc}
+#view-home .home-countdown-sub{color:#a5b4fc}
+#view-home .home-continue{border-color:#e0e7ff}
+#view-home .home-continue-kicker{color:#4f46e5}
+#view-home .home-continue-btn{background:#312e81!important}
+#view-home .home-continue-btn:hover{background:#4f46e5!important}
+#view-home .home-announce-strip{border-color:#e0e7ff}
+#view-home .home-announce-strip .badge{color:#4f46e5}
+#view-home .home-course-card{border-color:#e0e7ff!important}
+#view-home .home-course-num-tsa{background:#4f46e5}
+#view-home .home-course-num-hsa{background:#818cf8}
+#view-home .home-course-num-thpt{background:#312e81}
+#view-home .home-course-card span.inline-block{color:#4f46e5!important}
+body:not(.theme-light) #view-home .home-continue,body:not(.theme-light) #view-home .home-announce-strip,body:not(.theme-light) #view-home .home-course-card{background:#312e81!important;border-color:rgba(129,140,248,.35)!important}
+/* Trao đổi: điểm nhấn đỏ -> indigo, giữ báo giấy đen trắng */
+body #view-home.community-mode .community-tab.active{background:#4f46e5!important}
+body #view-home .community-composer-label{color:#4f46e5}
+body #view-home .community-announce-badge{color:#4f46e5!important}
+body #view-home .community-story-plus{background:#4f46e5}
+body #view-home .community-story-count{color:#4f46e5}
+body #view-home .community-announce-check input{accent-color:#4f46e5}
+body #view-home #community-post-text:focus,body #view-home .community-comment-input:focus{box-shadow:4px 4px 0 #4f46e5!important}
+body #view-home .community-post-btn:hover{background:#4f46e5!important}
+body #view-home .community-action-btn.liked{color:#4f46e5!important}
+body:not(.theme-light) #view-home .community-composer-label,body:not(.theme-light) #view-home .community-announce-badge{color:#a5b4fc!important}
+body:not(.theme-light) #view-home .community-story-avatar,body:not(.theme-light) #view-home .community-story-plus{border-color:#1e1b4b}
+/* Phòng luyện */
+.vlcm-practice-hero{background:linear-gradient(140deg,#1e1b4b,#312e81 60%,#4f46e5)!important}
+.vlcm-practice-free{background:#4f46e5!important}
+.vlcm-practice-kicker{color:#c7d2fe}
+.vlcm-practice-kicker strong{color:#fff}
+.vlcm-practice-desc{color:#e0e7ff}
+.vlcm-practice-stats span{color:#e0e7ff}
+.vlcm-practice-stats strong{color:#fff}
+.vlcm-room-tsa .vlcm-room-mock,.vlcm-room-hsa .vlcm-room-mock,.vlcm-room-thpt .vlcm-room-mock{background:linear-gradient(140deg,#eef2ff,#e0e7ff)}
+.vlcm-room-tsa .vlcm-mock-cover{background:linear-gradient(145deg,#4f46e5,#312e81)}
+.vlcm-room-hsa .vlcm-mock-cover{background:linear-gradient(145deg,#818cf8,#4f46e5)}
+.vlcm-room-thpt .vlcm-mock-cover{background:linear-gradient(145deg,#312e81,#1e1b4b)}
+.vlcm-room-tsa h3,.vlcm-room-hsa h3,.vlcm-room-thpt h3{color:#312e81}
+.vlcm-room-tsa .vlcm-room-facts li::before,.vlcm-room-hsa .vlcm-room-facts li::before,.vlcm-room-thpt .vlcm-room-facts li::before{color:#4f46e5}
+.vlcm-room-tsa .vlcm-practice-btn{background:linear-gradient(135deg,#4f46e5,#312e81)}
+.vlcm-room-hsa .vlcm-practice-btn{background:linear-gradient(135deg,#818cf8,#4f46e5)}
+.vlcm-room-thpt .vlcm-practice-btn{background:linear-gradient(135deg,#312e81,#1e1b4b)}
+.vlcm-mock-score{color:#4f46e5}
+.vlcm-practice-notes i{color:#a5b4fc}
+/* Lời giải / xem đáp án */
+.explanation-box{border-color:#4f46e5!important}
+.explanation-box .font-bold{color:#312e81!important}
+.review-question-item{border-color:#4f46e5!important}
+/* Nút/link tiện ích xanh dương dùng khắp web -> indigo */
+.bg-blue-500,.bg-blue-600,.bg-blue-700,.bg-indigo-500,.bg-indigo-600{background-color:#4f46e5!important}
+.hover\:bg-blue-700:hover,.hover\:bg-blue-600:hover{background-color:#312e81!important}
+.text-blue-500,.text-blue-600,.text-blue-700,.text-indigo-600{color:#4f46e5!important}
+.text-blue-800,.text-blue-900{color:#312e81!important}
+.border-blue-500,.border-blue-600,.border-indigo-500{border-color:#4f46e5!important}
+.bg-blue-50,.bg-indigo-50{background-color:#eef2ff!important}
+.bg-blue-100,.bg-indigo-100{background-color:#e0e7ff!important}
+.ring-blue-500{--tw-ring-color:#4f46e5!important}

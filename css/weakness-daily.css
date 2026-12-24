@@ -129,3 +129,26 @@ body:not(.theme-light) .wd-btn-sm-primary { background: #2563eb; color: #fff; bo
 body:not(.theme-light) .wd-home-card{background:#2a1c10!important;color:#fde68a!important;border-color:#7c2d12!important}
 body:not(.theme-light) .wd-home-body span{color:#d6b48c}
 @media(max-width:640px){.wd-home-card{padding:24px}.wd-home-body strong{font-size:23px}}
+
+/* Indigo demo 3 v365 */
+.wd-home-card{background:#eef2ff!important;border-color:#e0e7ff!important;border-left-color:#e0e7ff!important}
+.wd-home-cta{background:#4f46e5!important}
+body:not(.theme-light) .wd-home-card{background:#312e81!important;color:#eef2ff!important;border-color:#4f46e5!important}
+body:not(.theme-light) .wd-home-body span{color:#c7d2fe}
+.wd-card h3,.wd-empty h3,.wd-daily-progress{color:#312e81}
+.wd-btn,.wd-btn-sm{color:#312e81;border-color:#c7d2fe}
+.wd-btn:hover,.wd-btn-sm:hover{background:#eef2ff}
+.wd-btn-primary,.wd-btn-sm-primary{background:#4f46e5;color:#fff}
+.wd-btn-primary:hover,.wd-btn-sm-primary:hover{background:#312e81}
+.wd-daily-head{background:linear-gradient(135deg,#1e1b4b,#312e81 55%,#4f46e5);box-shadow:0 16px 34px rgba(79,70,229,.32)}
+.wd-daily-head .wd-muted{color:#c7d2fe}
+.wd-weak-card{border-color:#e0e7ff;background:linear-gradient(160deg,#eef2ff,#fff)}
+.wd-weak-rank{background:linear-gradient(135deg,#818cf8,#4f46e5);box-shadow:0 8px 18px rgba(79,70,229,.3)}
+.wd-result-score{color:#4f46e5}
+.wd-practice-tag{color:#312e81;background:#e0e7ff}
+.wd-option:hover:not(:disabled){border-color:#818cf8;background:#eef2ff}
+.wd-option-letter{color:#4f46e5;background:#e0e7ff}
+.wd-rank-me{background:#eef2ff!important;border-color:#818cf8}
+body:not(.theme-light) .wd-card-compact{background:#312e81;border-color:rgba(129,140,248,.35)}
+body:not(.theme-light) .wd-btn-sm{border-color:rgba(129,140,248,.5);color:#c7d2fe}
+body:not(.theme-light) .wd-btn-sm-primary{background:#4f46e5;color:#fff}

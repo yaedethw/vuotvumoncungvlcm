@@ -199,3 +199,14 @@
 .kt-reg-btn-approve:hover { background: #f0fdf4; }
 .kt-reg-btn-reject { color: #dc2626; border-color: #fecaca; }
 .kt-reg-btn-reject:hover { background: #fef2f2; }
+
+/* Indigo demo 3 v365 */
+.kt-hero{background:linear-gradient(135deg,#1e1b4b 0%,#312e81 55%,#4f46e5 100%)}
+.kt-chip.active{background:#312e81;border-color:#312e81}
+.kt-form input:focus,.kt-form select:focus,.kt-form textarea:focus{border-color:#4f46e5}
+.kt-btn-gold{background:linear-gradient(135deg,#818cf8,#4f46e5);box-shadow:0 10px 24px rgba(79,70,229,.35)}
+.kt-btn-red{background:linear-gradient(135deg,#4f46e5,#312e81);box-shadow:0 10px 24px rgba(79,70,229,.35)}
+.kt-btn-outline{color:#312e81;border-color:#c7d2fe}
+.kt-teacher{border-color:#818cf8;background:#eef2ff}
+.kt-table th{background:#eef2ff;color:#312e81}
+.kt-table tr.kt-me td{background:#e0e7ff}

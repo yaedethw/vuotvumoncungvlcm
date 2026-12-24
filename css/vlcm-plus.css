@@ -507,3 +507,11 @@ body.vlcm-anim-paused .vlp-flame-svg .fl-inner { animation-play-state: paused !i
   #vlcm-noel-tree, #vlcm-noel-santa, .vlcm-bee-wrap, .vlcm-bee, .bee-wing,
   .vlcm-auth-wave-layer, #streak-icon.vlp-flame { animation: none !important; }
 }
+
+/* Indigo demo 3 v365 (logo/ong giữ nguyên) */
+.vlp-btn-primary{background:#4f46e5!important}
+.vlp-btn-primary:hover{background:#312e81!important}
+.vlp-badge-tsa{background:#e0e7ff!important;color:#312e81!important}
+.vlp-badge-hsa{background:#eef2ff!important;color:#4f46e5!important}
+.vlp-badge-thpt{background:#312e81!important;color:#fff!important}
+.vlcm-tools-icon-ai,.vlcm-tools-icon-graph,.vlcm-tools-icon-lab{background:#e0e7ff!important;color:#4f46e5!important}
