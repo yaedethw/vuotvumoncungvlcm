@@ -10,7 +10,7 @@ window.allExamsData = window.allExamsData || {};
 
 (function () {
     'use strict';
-    var VERSION = '369';
+    var VERSION = '370';
     var pending = {}; // examId -> Promise
 
     function isLoaded(examId) {

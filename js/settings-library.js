@@ -18,7 +18,10 @@
         let sharedDocs = [];
 
         function getAllDocs() {
-            return sharedDocs.map(d => ({ ...d, downloads: getDocDownloads(d.id) }));
+            const statics = (typeof libraryDocs !== 'undefined' && Array.isArray(libraryDocs)) ? libraryDocs : [];
+            const seen = new Set(sharedDocs.map(d => d.link));
+            return [...sharedDocs, ...statics.filter(d => !seen.has(d.link))]
+                .map(d => ({ ...d, downloads: getDocDownloads(d.id) }));
         }
         function getDocDownloads(id) {
             try { const m = JSON.parse(localStorage.getItem('vlcm_doc_downloads') || '{}'); return m[id] || 0; } catch (e) { return 0; }
@@ -62,7 +65,7 @@
                 const linkBtn = doc.link
                     ? `<button type="button" onclick="downloadDoc('${doc.id}', '${safeLink}')" class="mt-4 w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg transition-colors text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-download"></i> Tải xuống</button>`
                     : '';
-                const delBtn = admin ? `<button type="button" onclick="deleteDocument('${doc.id}')" title="Xóa tài liệu" class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-black/30 hover:bg-red-600 text-white flex items-center justify-center transition-colors"><i class="fa-regular fa-trash-can text-sm"></i></button>` : '';
+                const delBtn = (admin && !doc.static) ? `<button type="button" onclick="deleteDocument('${doc.id}')" title="Xóa tài liệu" class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-black/30 hover:bg-red-600 text-white flex items-center justify-center transition-colors"><i class="fa-regular fa-trash-can text-sm"></i></button>` : '';
                 return `
                 <div class="doc-card rounded-2xl overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
                     <div class="relative h-40 ${coverCls} flex items-center justify-center overflow-hidden shrink-0">
