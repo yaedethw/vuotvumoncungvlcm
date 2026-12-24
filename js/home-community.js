@@ -192,18 +192,22 @@
             const group = currentStoryGroup();
             return group ? (group.stories[storyViewerIndex] || null) : null;
         }
+        function storyAvatarHTML(name, avatar, hasStory) {
+            const initial = escapeHtml(String(name || 'V').trim().charAt(0).toUpperCase() || 'V');
+            const validAvatar = /^data:image\/(jpeg|png|webp);base64,/.test(avatar || '') || /^https:\/\//.test(avatar || '');
+            return `<span class="community-story-avatar-ring${hasStory ? ' has-story' : ''}"><span class="community-story-avatar">${validAvatar ? `<img src="${escapeHtml(avatar)}" alt="">` : initial}</span>${hasStory ? '' : '<span class="community-story-plus" aria-hidden="true">+</span>'}</span>`;
+        }
         function renderCommunityStories() {
             const wrap = document.getElementById('community-stories');
             if (!wrap) return;
             wrap.innerHTML = `<button type="button" class="community-story community-create-story" onclick="openCreateStory()" aria-label="Tạo story mới">
-                    <span class="community-story-num">01</span>
+                    ${storyAvatarHTML(currentUser && currentUser.name, currentUser && currentUser.avatar, false)}
                     <span class="community-create-label">Tạo tin</span>
                 </button>` + storyAuthorGroups().map((group, groupIndex) => {
                 const latest = group.stories[group.stories.length - 1];
-                const num = String(groupIndex + 2).padStart(2, '0');
                 return `
                 <button type="button" class="community-story" onclick="openStoryViewer(${groupIndex})" aria-label="Xem ${group.stories.length} story của ${escapeHtml(group.authorName || 'Học viên VLCM')}">
-                    <span class="community-story-num">${num}</span>
+                    ${storyAvatarHTML(group.authorName, latest.authorAvatar || group.authorAvatar, true)}
                     <span class="community-story-name">${escapeHtml(group.authorName || 'Học viên VLCM')}${group.stories.length > 1 ? ` <span class="community-story-count">${group.stories.length} tin</span>` : ''}</span>
                     <span class="community-story-time">${storyRemainingText(latest)}</span>
                 </button>`;
