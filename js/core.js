@@ -230,6 +230,19 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             if (quickEmail) quickEmail.textContent = currentSessionEmail || 'Học viên VLCM';
             const quickRemoveBtn = document.getElementById('btn-quick-remove-avatar');
             if (quickRemoveBtn) quickRemoveBtn.classList.toggle('hidden', !avatar);
+            // Cột trái trang Cài đặt tài khoản (demo 4): avatar + tên + SBD/vai trò thật.
+            const settingsAvatar = document.getElementById('settings-avatar');
+            if (settingsAvatar) settingsAvatar.innerHTML = avatar ? `<img src="${avatar}" alt="Ảnh đại diện">` : initial;
+            const settingsName = document.getElementById('settings-user-name');
+            if (settingsName) settingsName.textContent = name;
+            const isTeacher = (typeof isCommunityAdmin === 'function' && isCommunityAdmin())
+                || String(currentSessionEmail || '').toLowerCase() === 'trhuyvan270809@gmail.com'
+                || !!(currentUser && (currentUser.isAdmin || currentUser.role === 'admin' || currentUser.role === 'teacher'));
+            const roleLabel = isTeacher ? 'Giáo viên' : 'Học viên';
+            const settingsMeta = document.getElementById('settings-user-meta');
+            if (settingsMeta) settingsMeta.textContent = [currentUser && currentUser.sbd, roleLabel].filter(Boolean).join(' · ');
+            const roleInput = document.getElementById('profile-role');
+            if (roleInput) roleInput.value = roleLabel;
         }
         function openWebSettings() {
             const dropdown = document.getElementById('profile-dropdown');

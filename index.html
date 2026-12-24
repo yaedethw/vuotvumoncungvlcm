@@ -54,14 +54,14 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=381">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=381">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=381">
-    <link rel="stylesheet" href="css/lab-toolbox.css?v=381">
-    <link rel="stylesheet" href="css/campfire.css?v=381">
-    <link rel="stylesheet" href="css/weakness-daily.css?v=381">
-    <link rel="stylesheet" href="css/khao-thi.css?v=381">
-    <link rel="stylesheet" href="css/analytics.css?v=381">
+    <link rel="stylesheet" href="css/vlcm.css?v=382">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=382">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=382">
+    <link rel="stylesheet" href="css/lab-toolbox.css?v=382">
+    <link rel="stylesheet" href="css/campfire.css?v=382">
+    <link rel="stylesheet" href="css/weakness-daily.css?v=382">
+    <link rel="stylesheet" href="css/khao-thi.css?v=382">
+    <link rel="stylesheet" href="css/analytics.css?v=382">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1158,16 +1158,28 @@
                 </div>
 
                 <!-- 2.6 CÀI ĐẶT -->
-                <div id="view-settings" class="hidden max-w-4xl mx-auto">
-                    <div class="mb-8">
-                        <h1 class="text-2xl font-extrabold text-navy">Hồ sơ cá nhân</h1>
-                        <p class="text-gray-500 mt-1">Cập nhật thông tin của bạn. Ảnh đại diện, nền và font chữ nằm ở mục <strong>Cài đặt trang web</strong> khi bấm vào tên ở góc trên.</p>
-                    </div>
-
-                    <div class="wallet-profile-card"><div><div class="wallet-profile-label">VLCM miễn phí toàn bộ</div><div class="wallet-profile-balance">Tất cả đề và khóa học đều miễn phí</div><div class="text-sm text-emerald-100 mt-1">Không cần nạp tiền hay mua gói — đăng nhập là học được mọi phòng luyện, khóa học và ghép đề.</div></div></div>
-
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
-                        <form onsubmit="saveSettings(event)">
+                <div id="view-settings" class="hidden max-w-6xl mx-auto vlcm-settings">
+                    <h1 class="vlcm-settings-title">Cài đặt tài khoản</h1>
+                    <div class="vlcm-settings-layout">
+                        <aside class="vlcm-settings-side">
+                            <button type="button" class="vlcm-settings-avatar-wrap" onclick="openWebSettings()" aria-label="Thay ảnh đại diện và giao diện">
+                                <span id="settings-avatar" class="vlcm-settings-avatar">U</span>
+                                <span class="vlcm-settings-avatar-plus">+</span>
+                            </button>
+                            <div id="settings-user-name" class="vlcm-settings-name">Người dùng</div>
+                            <div id="settings-user-meta" class="vlcm-settings-meta">Học viên</div>
+                            <nav class="vlcm-settings-menu" aria-label="Cài đặt tài khoản">
+                                <button type="button" class="vlcm-settings-menu-item active" onclick="scrollAccountSettings('settings-profile-card', this)"><span class="vlcm-settings-dot"></span>Hồ sơ cá nhân</button>
+                                <button type="button" class="vlcm-settings-menu-item" onclick="openWebSettings()"><span class="vlcm-settings-dot"></span>Ảnh &amp; giao diện</button>
+                                <button type="button" class="vlcm-settings-menu-item" onclick="scrollAccountSettings('settings-password-card', this)"><span class="vlcm-settings-dot"></span>Đổi mật khẩu</button>
+                                <button type="button" class="vlcm-settings-menu-item" onclick="openNotifications()"><span class="vlcm-settings-dot"></span>Thông báo</button>
+                                <button type="button" class="vlcm-settings-menu-item" onclick="logoutUser(event)"><span class="vlcm-settings-dot"></span>Đăng xuất</button>
+                            </nav>
+                        </aside>
+                        <div class="vlcm-settings-main">
+                            <section id="settings-profile-card" class="vlcm-settings-card">
+                                <h2 class="vlcm-settings-card-title">Hồ sơ cá nhân</h2>
+                                <form onsubmit="saveSettings(event)">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label class="block text-sm font-bold text-navy mb-2">Họ và tên</label>
@@ -1197,18 +1209,21 @@
                                     <label class="block text-sm font-bold text-navy mb-2">Lớp</label>
                                     <input id="profile-class" type="text" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm" placeholder="Ví dụ: 12A1">
                                 </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-navy mb-2">Vai trò</label>
+                                    <input id="profile-role" type="text" disabled class="w-full px-3 py-2.5 bg-gray-100 border border-gray-200 rounded-lg text-gray-500 text-sm cursor-not-allowed" value="Học viên">
+                                </div>
                             </div>
                             <div class="mt-8 flex justify-end">
-                                <button type="submit" class="px-6 py-2.5 rounded-lg font-bold text-white bg-custom-red hover:bg-red-800 shadow-md text-sm">Lưu thay đổi</button>
+                                <button type="submit" class="px-6 py-2.5 rounded-lg font-bold text-white vlcm-settings-save shadow-md text-sm">Lưu thay đổi</button>
                             </div>
                         </form>
-                    </div>
-
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8 mt-6">
-                        <h2 class="text-lg font-extrabold text-navy mb-1"><i class="fa-solid fa-lock text-blue-700 mr-1.5"></i>Đổi mật khẩu</h2>
-                        <p class="text-sm text-gray-500 mb-5">Nhập mật khẩu hiện tại, rồi đặt mật khẩu mới từ 6 ký tự trở lên. Đổi xong bạn vẫn đăng nhập bình thường, lần sau dùng mật khẩu mới.</p>
-                        <form onsubmit="changePassword(event)">
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            </section>
+                            <section id="settings-password-card" class="vlcm-settings-card">
+                                <h2 class="vlcm-settings-card-title">Đổi mật khẩu</h2>
+                                <p class="vlcm-settings-note">Nhập mật khẩu hiện tại, rồi đặt mật khẩu mới từ 6 ký tự trở lên. Đổi xong bạn vẫn đăng nhập bình thường, lần sau dùng mật khẩu mới.</p>
+                                <form onsubmit="changePassword(event)">
+                            <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
                                 <div>
                                     <label class="block text-sm font-bold text-navy mb-2" for="change-pass-current">Mật khẩu hiện tại</label>
                                     <div class="relative">
@@ -1232,9 +1247,11 @@
                                 </div>
                             </div>
                             <div class="mt-8 flex justify-end">
-                                <button id="btn-change-password" type="submit" class="px-6 py-2.5 rounded-lg font-bold text-white bg-blue-700 hover:bg-blue-800 shadow-md text-sm"><i class="fa-solid fa-key mr-1.5"></i>Đổi mật khẩu</button>
+                                <button id="btn-change-password" type="submit" class="px-6 py-2.5 rounded-lg font-bold text-white vlcm-settings-save shadow-md text-sm"><i class="fa-solid fa-key mr-1.5"></i>Đổi mật khẩu</button>
                             </div>
                         </form>
+                            </section>
+                        </div>
                     </div>
                 </div>
 
@@ -2156,31 +2173,31 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=381"></script>
+    <script src="data/exams-meta.js?v=382"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=381"></script>
-    <script src="data/courses.js?v=381"></script>
-    <script src="data/library.js?v=381"></script>
-    <script src="js/core.js?v=381"></script>
-    <script src="js/vlcm-security.js?v=381"></script>
-    <script src="js/auth.js?v=381"></script>
-    <script src="js/courses.js?v=381"></script>
-    <script src="js/home-community.js?v=381"></script>
-    <script src="js/settings-library.js?v=381"></script>
-    <script src="js/exam.js?v=381"></script>
-    <script src="js/history.js?v=381"></script>
-    <script src="js/realtime.js?v=381"></script>
-    <script src="js/gemini-countdown.js?v=381"></script>
-    <script src="js/mixed-combo.js?v=381"></script>
-    <script src="js/wallet.js?v=381"></script>
-    <script src="js/guard.js?v=381"></script>
-    <script src="js/vlcm-plus.js?v=381"></script>
-    <script src="js/graph-plotter.js?v=381"></script>
-    <script src="js/lab-toolbox.js?v=381"></script>
-    <script src="js/lab-catalog.js?v=381"></script>
-    <script src="js/campfire.js?v=381"></script>
-    <script src="js/weakness-daily.js?v=381"></script>
-    <script src="js/khao-thi.js?v=381"></script>
-    <script src="js/analytics.js?v=381"></script>
+    <script src="js/exam-data-loader.js?v=382"></script>
+    <script src="data/courses.js?v=382"></script>
+    <script src="data/library.js?v=382"></script>
+    <script src="js/core.js?v=382"></script>
+    <script src="js/vlcm-security.js?v=382"></script>
+    <script src="js/auth.js?v=382"></script>
+    <script src="js/courses.js?v=382"></script>
+    <script src="js/home-community.js?v=382"></script>
+    <script src="js/settings-library.js?v=382"></script>
+    <script src="js/exam.js?v=382"></script>
+    <script src="js/history.js?v=382"></script>
+    <script src="js/realtime.js?v=382"></script>
+    <script src="js/gemini-countdown.js?v=382"></script>
+    <script src="js/mixed-combo.js?v=382"></script>
+    <script src="js/wallet.js?v=382"></script>
+    <script src="js/guard.js?v=382"></script>
+    <script src="js/vlcm-plus.js?v=382"></script>
+    <script src="js/graph-plotter.js?v=382"></script>
+    <script src="js/lab-toolbox.js?v=382"></script>
+    <script src="js/lab-catalog.js?v=382"></script>
+    <script src="js/campfire.js?v=382"></script>
+    <script src="js/weakness-daily.js?v=382"></script>
+    <script src="js/khao-thi.js?v=382"></script>
+    <script src="js/analytics.js?v=382"></script>
 </body>
 </html>

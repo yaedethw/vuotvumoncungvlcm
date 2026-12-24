@@ -1,4 +1,9 @@
         // --- CÀI ĐẶT & TÀI LIỆU ---
+        function scrollAccountSettings(cardId, btn) {
+            document.querySelectorAll('.vlcm-settings-menu-item').forEach(b => b.classList.toggle('active', b === btn));
+            const card = document.getElementById(cardId);
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         function saveSettings(event) {
             event.preventDefault();
             currentUser.name = document.getElementById('profile-name').value;
