@@ -4978,3 +4978,50 @@ body:not(.theme-light) .vlcm-course-step-sub{color:#c7d2fe}
 body:not(.theme-light) .vlcm-course-step-num{color:#a5b4fc}
 @media(max-width:980px){.vlcm-course-layout{grid-template-columns:1fr}.vlcm-course-menu{grid-template-columns:1fr 1fr 1fr;padding:16px;gap:10px}.vlcm-course-menu-item{flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px}.vlcm-course-menu-title{font-size:16.5px}.vlcm-course-title{font-size:32px}.vlcm-course-preview-head{padding:28px 24px 24px}.vlcm-course-preview-body{padding:24px}.vlcm-course-preview-title{font-size:30px;max-width:100%}.vlcm-course-preview-sub{max-width:100%}.vlcm-course-preview-icon{display:none}}
 @media(max-width:640px){.vlcm-course-menu{grid-template-columns:1fr}.vlcm-course-menu-item{flex-direction:row;align-items:center;padding:18px 20px}.vlcm-course-steps{flex-direction:column}.vlcm-course-step-arrow{transform:rotate(90deg)}.vlcm-course-start{align-self:stretch}}
+
+/* === v384: Lều Luyện Đề — hải đồ ba đảo (demo 13) === */
+#view-practice-hub .vlcm-tent{position:relative;overflow:hidden;background:#faf8ff;background-image:radial-gradient(#e0e7ff 1.6px,transparent 1.7px);background-size:30px 30px;border:2px solid #e0e7ff;border-radius:32px;padding:44px 48px 40px;color:#1e1b4b}
+.vlcm-tent-compass{position:absolute;top:34px;right:44px;width:132px;height:132px;pointer-events:none}
+.vlcm-tent-compass circle{fill:none;stroke:#818cf8;stroke-width:3}
+.vlcm-tent-compass path{stroke:#818cf8;stroke-width:3;stroke-linecap:round}
+.vlcm-tent-compass .compass-n{fill:#4f46e5}
+.vlcm-tent-compass .compass-e{fill:#818cf8}
+.vlcm-tent-compass text{fill:#fff;font-size:24px;font-weight:900;text-anchor:middle;font-family:Arial,Helvetica,sans-serif}
+.vlcm-tent-title{margin:0;font-family:'Noto Serif',Georgia,serif;font-size:58px;line-height:1.12;font-weight:700;color:#1e1b4b}
+.vlcm-tent-desc{margin:10px 0 0;font-family:'Noto Serif',Georgia,serif;font-size:24px;color:#646aa0}
+.vlcm-tent-stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.vlcm-tent-stats span{padding:12px 24px;border-radius:999px;background:#fff;color:#1e1b4b;font-size:17px;font-weight:800;box-shadow:0 6px 18px rgba(79,70,229,.08)}
+.vlcm-tent-islands{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:18px}
+.vlcm-tent-route{position:absolute;left:4%;right:4%;top:196px;width:92%;height:110px;pointer-events:none;z-index:0}
+.vlcm-tent-route path{fill:none;stroke:#818cf8;stroke-width:7;stroke-linecap:round;stroke-dasharray:.1 22}
+#view-practice-hub .vlcm-tent-card{position:relative;z-index:1;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible;text-align:center;cursor:pointer;transition:transform .18s ease}
+#view-practice-hub .vlcm-tent-card:hover{transform:translateY(-5px);box-shadow:none}
+#view-practice-hub .vlcm-tent-card::before{display:none}
+.vlcm-tent-island svg{display:block;width:min(320px,100%);height:auto;margin:0 auto}
+.tent-sand-a{fill:#e0e7ff}.tent-sand-b{fill:#c7d2fe}
+.tent-body{fill:var(--tent,#312e81)}.tent-facet{fill:#6366f1}
+.tent-pole{stroke:#1e1b4b;stroke-width:5;stroke-linecap:round}
+.tent-flag{fill:#4f46e5}
+.tent-flag-text{fill:#fff;font-size:17px;font-weight:900;font-family:Arial,Helvetica,sans-serif}
+.tent-x{stroke:#1e1b4b;stroke-width:6;stroke-linecap:round}
+.vlcm-room-tsa{--tent:#312e81}.vlcm-room-hsa{--tent:#4f46e5}.vlcm-room-thpt{--tent:#4338ca}
+.vlcm-tent-info{background:#fff;border:2px solid #e0e7ff;border-radius:22px;padding:22px 18px 24px;margin-top:2px}
+#view-practice-hub .vlcm-tent-info h3{margin:0;font-family:'Noto Serif',Georgia,serif;font-size:32px;line-height:1.2;font-weight:700;color:#1e1b4b}
+.vlcm-tent-sub{margin:7px 0 0;color:#646aa0;font-size:15.5px;font-weight:600}
+.vlcm-tent-fact{margin:7px 0 0;color:#1e1b4b;font-size:15.5px;font-weight:600}
+#view-practice-hub .vlcm-tent-btn{display:block;width:min(280px,100%);margin:18px auto 0;padding:14px 20px;border:0;border-radius:999px;color:#fff;font-size:16.5px;font-weight:900;letter-spacing:.02em;box-shadow:none;pointer-events:none}
+#view-practice-hub .vlcm-room-tsa .vlcm-tent-btn{background:#312e81}
+#view-practice-hub .vlcm-room-hsa .vlcm-tent-btn{background:#4f46e5}
+#view-practice-hub .vlcm-room-thpt .vlcm-tent-btn{background:#4338ca}
+body:not(.theme-light) #view-practice-hub .vlcm-tent{background:#1e1b4b;background-image:radial-gradient(rgba(129,140,248,.35) 1.6px,transparent 1.7px);border-color:#4f46e5;color:#e0e7ff}
+body:not(.theme-light) .vlcm-tent-title{color:#fff}
+body:not(.theme-light) .vlcm-tent-desc{color:#c7d2fe}
+body:not(.theme-light) .vlcm-tent-stats span{background:#312e81;color:#fff;box-shadow:none}
+body:not(.theme-light) .vlcm-tent-info{background:#312e81;border-color:#4f46e5}
+body:not(.theme-light) #view-practice-hub .vlcm-tent-info h3,body:not(.theme-light) .vlcm-tent-fact{color:#fff}
+body:not(.theme-light) .vlcm-tent-sub{color:#c7d2fe}
+body:not(.theme-light) .tent-sand-a{fill:#312e81}body:not(.theme-light) .tent-sand-b{fill:#4338ca}
+body:not(.theme-light) .tent-x{stroke:#e0e7ff}
+@media(max-width:980px){#view-practice-hub .vlcm-tent{padding:32px 22px}.vlcm-tent-title{font-size:42px}.vlcm-tent-desc{font-size:20px}.vlcm-tent-compass{width:92px;height:92px;top:24px;right:22px}.vlcm-tent-islands{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto}.vlcm-tent-route{display:none}}
+@media(max-width:560px){.vlcm-tent-title{font-size:36px}.vlcm-tent-stats span{font-size:15px;padding:10px 18px}.vlcm-tent-compass{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){#view-practice-hub .vlcm-tent-card{transition:none}#view-practice-hub .vlcm-tent-card:hover{transform:none}}

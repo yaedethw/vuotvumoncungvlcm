@@ -54,14 +54,14 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=383">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=383">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=383">
-    <link rel="stylesheet" href="css/lab-toolbox.css?v=383">
-    <link rel="stylesheet" href="css/campfire.css?v=383">
-    <link rel="stylesheet" href="css/weakness-daily.css?v=383">
-    <link rel="stylesheet" href="css/khao-thi.css?v=383">
-    <link rel="stylesheet" href="css/analytics.css?v=383">
+    <link rel="stylesheet" href="css/vlcm.css?v=384">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=384">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=384">
+    <link rel="stylesheet" href="css/lab-toolbox.css?v=384">
+    <link rel="stylesheet" href="css/campfire.css?v=384">
+    <link rel="stylesheet" href="css/weakness-daily.css?v=384">
+    <link rel="stylesheet" href="css/khao-thi.css?v=384">
+    <link rel="stylesheet" href="css/analytics.css?v=384">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -611,89 +611,48 @@
 
                     </div>
                 </div>
-                <!-- 2.2 PHÒNG LUYỆN ĐỀ: trang giới thiệu, chọn phòng mở tab mới -->
+                <!-- 2.2 LỀU LUYỆN ĐỀ: hải đồ ba đảo (demo 13), chọn phòng vào ngay tab hiện tại -->
                 <div id="view-practice-hub" class="hidden max-w-6xl mx-auto">
-                    <section class="vlcm-practice-hero" aria-labelledby="practice-hub-title">
-                        <div class="vlcm-practice-deco" aria-hidden="true">
-                            <span class="vlcm-practice-ring vlcm-practice-ring-a"></span>
-                            <span class="vlcm-practice-ring vlcm-practice-ring-b"></span>
-                            <span class="vlcm-practice-dots"></span>
+                    <section class="vlcm-tent" aria-labelledby="practice-hub-title">
+                        <svg class="vlcm-tent-compass" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><circle cx="80" cy="80" r="72"/><path d="M80 8v18M80 134v18M8 80h18M134 80h18M29 29l13 13M118 118l13 13M131 29l-13 13M42 118l-13 13"/><polygon points="80,22 94,80 80,138 66,80" class="compass-n"/><polygon points="22,80 80,66 138,80 80,94" class="compass-e"/><text x="80" y="88">N</text></svg>
+                        <h2 id="practice-hub-title" class="vlcm-tent-title">Lều Luyện Đề</h2>
+                        <p class="vlcm-tent-desc">Ba hòn đảo, một kho báu: điểm số của bạn.</p>
+                        <div class="vlcm-tent-stats" aria-label="Số liệu lều luyện đề">
+                            <span>90 đề thi thử</span>
+                            <span>2.830 câu hỏi gốc</span>
+                            <span>Chấm điểm tức thì</span>
                         </div>
-                        <div class="vlcm-practice-brand" aria-label="VLCM">
-                            <img src="https://i.postimg.cc/Qd9TqDh7/vlcm.png" alt="" class="vlcm-practice-logo">
-                            <span>VLCM</span>
-                            <span class="vlcm-practice-free">🎁 MIỄN PHÍ TOÀN BỘ</span>
-                        </div>
-                        <p class="vlcm-practice-kicker">BẠN SẼ ĐƯỢC TRẢI NGHIỆM <strong>PHÒNG LUYỆN ĐỀ</strong></p>
-                        <h2 id="practice-hub-title" class="vlcm-practice-title">PHÒNG LUYỆN ĐỀ</h2>
-                        <p class="vlcm-practice-desc">Thi thử trực tuyến chuẩn cấu trúc kỳ thi thật cho <strong>TSA</strong>, <strong>HSA</strong> và <strong>THPT Quốc gia</strong>. Chọn phòng của bạn để bắt đầu luyện đề.</p>
-                        <div class="vlcm-practice-stats" aria-label="Số liệu phòng luyện">
-                            <span><strong>70</strong> đề thi thử</span>
-                            <span><strong>3.030</strong> câu hỏi</span>
-                            <span><strong>0đ</strong> không nạp tiền, không mua gói</span>
-                        </div>
-                        <div class="vlcm-practice-cards">
-                            <article class="vlcm-room-card vlcm-room-tsa" onclick="openPracticeRoom('tsa', this)">
-                                <div class="vlcm-room-mock" aria-hidden="true">
-                                    <div class="vlcm-mock-cover"><span>VLCM</span><strong>TSA</strong><small>ĐÁNH GIÁ TƯ DUY</small></div>
-                                    <div class="vlcm-mock-side">
-                                        <span class="vlcm-mock-clock">⏱ 59:48</span>
-                                        <span class="vlcm-mock-grid"><i class="done"></i><i class="done"></i><i></i><i class="now"></i><i></i><i></i><i class="done"></i><i></i><i></i><i></i></span>
-                                        <span class="vlcm-mock-submit">Nộp bài</span>
-                                    </div>
+                        <div class="vlcm-tent-islands">
+                            <svg class="vlcm-tent-route" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10 70 C 180 10, 320 118, 500 62 S 820 8, 990 66"/></svg>
+                            <article class="vlcm-room-card vlcm-room-tsa vlcm-tent-card" onclick="openPracticeRoom('tsa', this)">
+                                <div class="vlcm-tent-island" aria-hidden="true"><svg viewBox="0 -8 320 256" focusable="false"><ellipse cx="160" cy="216" rx="150" ry="27" class="tent-sand-a"/><ellipse cx="160" cy="208" rx="124" ry="25" class="tent-sand-b"/><polygon points="52,208 126,66 194,30 268,208" class="tent-body"/><polygon points="126,66 194,30 226,132 158,158" class="tent-facet"/><line x1="194" y1="30" x2="194" y2="-2" class="tent-pole"/><polygon points="194,0 262,20 194,42" class="tent-flag"/><text x="205" y="27" class="tent-flag-text">TSA</text><path d="M70 214 l20 20 M90 214 l-20 20" class="tent-x"/></svg></div>
+                                <div class="vlcm-tent-info">
+                                    <h3>Phòng TSA</h3>
+                                    <p class="vlcm-tent-sub">Đánh giá tư duy · ĐHBK Hà Nội</p>
+                                    <p class="vlcm-tent-fact">50 đề Toán · Đọc hiểu · Khoa học</p>
+                                    <button type="button" class="vlcm-practice-btn vlcm-tent-btn">VÀO PHÒNG TSA</button>
                                 </div>
-                                <h3>Phòng TSA</h3>
-                                <p class="vlcm-room-sub">Đánh giá tư duy · ĐHBK Hà Nội</p>
-                                <ul class="vlcm-room-facts">
-                                    <li><strong>30 đề</strong> Toán · Đọc hiểu · Khoa học</li>
-                                    <li><strong>10 đề tổng hợp</strong> VLCMTH 3 phần</li>
-                                    <li>Ghép đề 150 phút như thi thật</li>
-                                </ul>
-                                <button type="button" class="vlcm-practice-btn">VÀO PHÒNG TSA →</button>
                             </article>
-                            <article class="vlcm-room-card vlcm-room-hsa" onclick="openPracticeRoom('hsa', this)">
-                                <div class="vlcm-room-mock" aria-hidden="true">
-                                    <div class="vlcm-mock-cover"><span>VLCM</span><strong>HSA</strong><small>ĐÁNH GIÁ NĂNG LỰC</small></div>
-                                    <div class="vlcm-mock-side">
-                                        <span class="vlcm-mock-clock">⏱ 74:12</span>
-                                        <span class="vlcm-mock-strip"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i></span>
-                                        <span class="vlcm-mock-score">128<small>/150</small></span>
-                                    </div>
+                            <article class="vlcm-room-card vlcm-room-hsa vlcm-tent-card" onclick="openPracticeRoom('hsa', this)">
+                                <div class="vlcm-tent-island" aria-hidden="true"><svg viewBox="0 -8 320 256" focusable="false"><ellipse cx="160" cy="216" rx="150" ry="27" class="tent-sand-a"/><ellipse cx="160" cy="208" rx="124" ry="25" class="tent-sand-b"/><polygon points="52,208 126,66 194,30 268,208" class="tent-body"/><polygon points="126,66 194,30 226,132 158,158" class="tent-facet"/><line x1="194" y1="30" x2="194" y2="-2" class="tent-pole"/><polygon points="194,0 262,20 194,42" class="tent-flag"/><text x="205" y="27" class="tent-flag-text">HSA</text><path d="M70 214 l20 20 M90 214 l-20 20" class="tent-x"/></svg></div>
+                                <div class="vlcm-tent-info">
+                                    <h3>Phòng HSA</h3>
+                                    <p class="vlcm-tent-sub">Đánh giá năng lực · ĐHQG Hà Nội</p>
+                                    <p class="vlcm-tent-fact">10 đề Định lượng VLCMH001–010</p>
+                                    <button type="button" class="vlcm-practice-btn vlcm-tent-btn">VÀO PHÒNG HSA</button>
                                 </div>
-                                <h3>Phòng HSA</h3>
-                                <p class="vlcm-room-sub">Đánh giá năng lực · ĐHQG Hà Nội</p>
-                                <ul class="vlcm-room-facts">
-                                    <li><strong>10 đề</strong> Định lượng VLCMH001–010</li>
-                                    <li><strong>50 câu</strong> · 75 phút mỗi đề</li>
-                                    <li>Bảng điểm chứng nhận như thi thật</li>
-                                </ul>
-                                <button type="button" class="vlcm-practice-btn">VÀO PHÒNG HSA →</button>
                             </article>
-                            <article class="vlcm-room-card vlcm-room-thpt" onclick="openPracticeRoom('thpt', this)">
-                                <div class="vlcm-room-mock" aria-hidden="true">
-                                    <div class="vlcm-mock-cover"><span>VLCM</span><strong>THPT</strong><small>TỐT NGHIỆP THPT</small></div>
-                                    <div class="vlcm-mock-side">
-                                        <span class="vlcm-mock-clock">⏱ 49:30</span>
-                                        <span class="vlcm-mock-subjects"><i>Toán</i><i>Hóa</i><i>Lí</i><i>Sinh</i></span>
-                                        <span class="vlcm-mock-submit">Nộp bài</span>
-                                    </div>
+                            <article class="vlcm-room-card vlcm-room-thpt vlcm-tent-card" onclick="openPracticeRoom('thpt', this)">
+                                <div class="vlcm-tent-island" aria-hidden="true"><svg viewBox="0 -8 320 256" focusable="false"><ellipse cx="160" cy="216" rx="150" ry="27" class="tent-sand-a"/><ellipse cx="160" cy="208" rx="124" ry="25" class="tent-sand-b"/><polygon points="52,208 126,66 194,30 268,208" class="tent-body"/><polygon points="126,66 194,30 226,132 158,158" class="tent-facet"/><line x1="194" y1="30" x2="194" y2="-2" class="tent-pole"/><polygon points="194,0 262,20 194,42" class="tent-flag"/><text x="205" y="27" class="tent-flag-text">THPT</text><path d="M70 214 l20 20 M90 214 l-20 20" class="tent-x"/></svg></div>
+                                <div class="vlcm-tent-info">
+                                    <h3>Phòng THPT</h3>
+                                    <p class="vlcm-tent-sub">Tốt nghiệp THPT Quốc gia</p>
+                                    <p class="vlcm-tent-fact">20 đề trường, sở các tỉnh</p>
+                                    <button type="button" class="vlcm-practice-btn vlcm-tent-btn">VÀO PHÒNG THPT</button>
                                 </div>
-                                <h3>Phòng THPT</h3>
-                                <p class="vlcm-room-sub">Tốt nghiệp THPT Quốc gia</p>
-                                <ul class="vlcm-room-facts">
-                                    <li><strong>20 đề</strong> trường, sở các tỉnh</li>
-                                    <li>Toán · Hóa học · Vật lí · Sinh học</li>
-                                    <li>5 đề mỗi môn, bấm giờ từng đề</li>
-                                </ul>
-                                <button type="button" class="vlcm-practice-btn">VÀO PHÒNG THPT →</button>
                             </article>
                         </div>
                         <div id="practice-popup-fallback" class="vlcm-practice-fallback hidden" role="alert"></div>
-                        <div class="vlcm-practice-notes" aria-label="Thông tin phòng luyện">
-                            <span><i class="fa-solid fa-clock" aria-hidden="true"></i> Bấm giờ như phòng thi</span>
-                            <span><i class="fa-solid fa-list-check" aria-hidden="true"></i> Lời giải chi tiết từng câu</span>
-                            <span><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Phân tích điểm yếu sau mỗi bài</span>
-                        </div>
                     </section>
                 </div>
 <!-- 2.2 DANH SÁCH ĐỀ THI LÝ THUYẾT (Solo TSA) -->
@@ -2174,31 +2133,31 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=383"></script>
+    <script src="data/exams-meta.js?v=384"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=383"></script>
-    <script src="data/courses.js?v=383"></script>
-    <script src="data/library.js?v=383"></script>
-    <script src="js/core.js?v=383"></script>
-    <script src="js/vlcm-security.js?v=383"></script>
-    <script src="js/auth.js?v=383"></script>
-    <script src="js/courses.js?v=383"></script>
-    <script src="js/home-community.js?v=383"></script>
-    <script src="js/settings-library.js?v=383"></script>
-    <script src="js/exam.js?v=383"></script>
-    <script src="js/history.js?v=383"></script>
-    <script src="js/realtime.js?v=383"></script>
-    <script src="js/gemini-countdown.js?v=383"></script>
-    <script src="js/mixed-combo.js?v=383"></script>
-    <script src="js/wallet.js?v=383"></script>
-    <script src="js/guard.js?v=383"></script>
-    <script src="js/vlcm-plus.js?v=383"></script>
-    <script src="js/graph-plotter.js?v=383"></script>
-    <script src="js/lab-toolbox.js?v=383"></script>
-    <script src="js/lab-catalog.js?v=383"></script>
-    <script src="js/campfire.js?v=383"></script>
-    <script src="js/weakness-daily.js?v=383"></script>
-    <script src="js/khao-thi.js?v=383"></script>
-    <script src="js/analytics.js?v=383"></script>
+    <script src="js/exam-data-loader.js?v=384"></script>
+    <script src="data/courses.js?v=384"></script>
+    <script src="data/library.js?v=384"></script>
+    <script src="js/core.js?v=384"></script>
+    <script src="js/vlcm-security.js?v=384"></script>
+    <script src="js/auth.js?v=384"></script>
+    <script src="js/courses.js?v=384"></script>
+    <script src="js/home-community.js?v=384"></script>
+    <script src="js/settings-library.js?v=384"></script>
+    <script src="js/exam.js?v=384"></script>
+    <script src="js/history.js?v=384"></script>
+    <script src="js/realtime.js?v=384"></script>
+    <script src="js/gemini-countdown.js?v=384"></script>
+    <script src="js/mixed-combo.js?v=384"></script>
+    <script src="js/wallet.js?v=384"></script>
+    <script src="js/guard.js?v=384"></script>
+    <script src="js/vlcm-plus.js?v=384"></script>
+    <script src="js/graph-plotter.js?v=384"></script>
+    <script src="js/lab-toolbox.js?v=384"></script>
+    <script src="js/lab-catalog.js?v=384"></script>
+    <script src="js/campfire.js?v=384"></script>
+    <script src="js/weakness-daily.js?v=384"></script>
+    <script src="js/khao-thi.js?v=384"></script>
+    <script src="js/analytics.js?v=384"></script>
 </body>
 </html>
