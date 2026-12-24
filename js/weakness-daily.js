@@ -302,16 +302,47 @@
         drawWeakness(host, history, u);
     };
 
+    // Cấp/XP tính thẳng từ lịch sử thật: mỗi câu đúng 10 XP, mỗi bài đã nộp 20 XP.
+    // 1.000 XP lên 1 cấp. Không lưu thêm ở đâu nên không lệch với lịch sử.
+    function xpInfo(correctTotal, entries) {
+        var total = correctTotal * 10 + entries * 20;
+        return { total: total, level: Math.floor(total / 1000) + 1, into: total % 1000, pct: (total % 1000) / 10 };
+    }
+    function taskReward(percent) {
+        return percent >= 70 ? 30 : Math.max(40, Math.round((70 - percent) * 3 / 10) * 10);
+    }
+    function columnGradient(percent) {
+        if (percent >= 70) return 'linear-gradient(180deg,#34d399,#059669)';
+        if (percent >= 60) return 'linear-gradient(180deg,#a78bfa,#7c3aed)';
+        if (percent >= 50) return 'linear-gradient(180deg,#fbbf24,#ea580c)';
+        return 'linear-gradient(180deg,#fb7185,#e11d48)';
+    }
+    function journeyHead(xp, streak, wrongCount, entries) {
+        return '<div class="wd-journey-top"><div class="wd-journey-titlewrap">' +
+            '<h1 class="wd-journey-title">Hành trình vượt điểm yếu</h1>' +
+            '<div class="wd-xp-pill" title="XP = câu đúng × 10 + bài đã làm × 20, tính từ lịch sử của em">' +
+            '<span class="wd-xp-level">CẤP ' + xp.level + '</span>' +
+            '<span class="wd-xp-track"><span class="wd-xp-fill" style="width:' + xp.pct.toFixed(1) + '%"></span></span>' +
+            '<span class="wd-xp-num">' + xp.into.toLocaleString('vi-VN') + ' / 1.000 XP</span></div>' +
+            '<p class="wd-journey-sub">Dựa trên ' + entries + ' bài đã làm · yếu nhất lên đầu · leo tới mốc 70% nhé.</p></div>' +
+            '<div class="wd-journey-side">' +
+            '<button type="button" class="wd-notebook-btn" onclick="openWrongNotebook()">Sổ câu sai' + (wrongCount ? ' (' + wrongCount + ')' : '') + '</button>' +
+            '<span class="wd-streak">Chuỗi ' + streak + ' ngày</span></div></div>';
+    }
+
     function drawWeakness(host, history, u) {
         var assessment = (typeof buildLearningAssessment === 'function')
             ? buildLearningAssessment(history, u) : null;
+        var wrongCount = 0;
+        try { wrongCount = (JSON.parse(localStorage.getItem('vlcm_wrong_local') || '[]') || []).length; } catch (e) {}
+        var streak = (u && Number(u.streak)) || 0;
         if (!assessment || !assessment.totalEntries) {
-            host.innerHTML = '<div class="wd-empty">' +
-                '<div class="wd-empty-icon">📊</div>' +
+            host.innerHTML = '<div class="wd-journey">' + journeyHead(xpInfo(0, 0), streak, wrongCount, 0) +
+                '<div class="wd-empty wd-journey-empty"><div class="wd-empty-icon">📊</div>' +
                 '<h3>Chưa có dữ liệu để phân tích</h3>' +
                 '<p>Em làm xong đề đầu tiên, VLCM sẽ chỉ ra ngay mảng kiến thức nào đang yếu nhất và gợi ý bài tập đúng chương đó.</p>' +
                 '<button type="button" class="wd-btn wd-btn-primary" onclick="switchView(\'exam-list\')">Làm đề đầu tiên 🚀</button>' +
-                '<button type="button" class="wd-btn" onclick="switchView(\'daily\')">Hoặc thử thách 5 câu hôm nay 🎯</button></div>';
+                '<button type="button" class="wd-btn" onclick="switchView(\'daily\')">Hoặc thử thách 5 câu hôm nay 🎯</button></div></div>';
             return;
         }
         // Môn/phần: yếu nhất lên đầu, tỉ lệ đúng tính từ tổng câu đúng/tổng câu.
@@ -323,46 +354,79 @@
                 percent: total > 0 ? (correct / total) * 100 : s.avgPercent
             });
         }).sort(function (a, b) { return a.percent - b.percent; });
-
+        var correctTotal = subjects.reduce(function (a, s) { return a + s.correctSum; }, 0);
+        var xp = xpInfo(correctTotal, assessment.totalEntries);
         var judgedTopics = (assessment.topics || []).filter(function (t) { return t.total >= 3; });
-        var wrongCount = 0;
-        try { wrongCount = (JSON.parse(localStorage.getItem('vlcm_wrong_local') || '[]') || []).length; } catch (e) {}
+        var tasks = judgedTopics.slice(0, 4);
+        var extraTopics = judgedTopics.slice(4, 8);
+        var first = tasks[0] || null;
+        var firstHasHomework = first && TOPIC_LESSON_HINTS.some(function (h) { return h.topic === first.id; });
 
-        host.innerHTML =
-            '<div class="wd-intro-row"><p class="wd-intro">Dựa trên <strong>' + assessment.totalEntries + ' bài đã làm</strong> · yếu nhất lên đầu · điểm dưới 70% có nút ôn ngay bên cạnh.</p>' +
-            '<button type="button" class="wd-btn-sm" onclick="openWrongNotebook()">📕 Sổ câu sai' + (wrongCount ? ' (' + wrongCount + ')' : '') + '</button></div>' +
+        var columns = subjects.map(function (s) {
+            var p = Math.max(0, Math.min(100, s.percent));
+            var remain = Math.max(0, Math.round(70 - p));
+            var trend = (s.trend && Math.abs(s.trend.delta) >= 3)
+                ? '<span class="wd-col-trend">' + (s.trend.delta > 0 ? '▲ +' : '▼ ') + Math.round(s.trend.delta) + '% gần đây</span>' : '';
+            var homeworkBtn = (p < 70 && subjectHomeworkSubgroup(s.type, s.subject) !== null)
+                ? '<button type="button" class="wd-col-homework" onclick="openWeaknessSubjectHomework(\'' + esc(s.type) + '\',\'' + esc(s.subject) + '\')">Làm bài tập</button>' : '';
+            return '<div class="wd-col-wrap">' +
+                '<button type="button" class="wd-col" title="' + esc(s.label) + ' · ' + s.count + ' bài · ' + s.correctSum + '/' + s.totalSum + ' câu đúng — bấm để vào phòng luyện" ' +
+                'onclick="openWeaknessExam(\'' + esc(s.type) + '\',\'' + esc(s.subject) + '\')">' +
+                (remain > 0 ? '<span class="wd-col-ghost" style="height:' + (remain * 2.6) + 'px"><span>còn ' + remain + '%</span></span>' : '') +
+                '<span class="wd-col-fill" style="height:' + Math.max(34, p * 2.6) + 'px;background:' + columnGradient(p) + '"><strong>' + Math.round(p) + '%</strong></span>' +
+                '</button>' +
+                '<span class="wd-col-label">' + esc(s.label) + '</span>' +
+                '<span class="wd-col-type">' + esc(s.type) + ' · ' + s.count + ' bài</span>' + trend + homeworkBtn + '</div>';
+        }).join('');
 
-            '<section class="wd-card wd-card-compact"><h3>🎯 Theo môn / phần thi</h3>' +
-            subjects.map(function (s) {
-                var trend = '';
-                if (s.trend && Math.abs(s.trend.delta) >= 3) {
-                    trend = ' · ' + (s.trend.delta > 0 ? '📈 +' : '📉 ') + Math.round(s.trend.delta) + '% gần đây';
-                }
-                var buttons = s.percent < 70 ? lowButtons(
-                    subjectHomeworkSubgroup(s.type, s.subject) !== null
-                        ? "openWeaknessSubjectHomework('" + esc(s.type) + "','" + esc(s.subject) + "')" : null,
-                    "openWeaknessExam('" + esc(s.type) + "','" + esc(s.subject) + "')") : '';
-                return compactRow(s.label,
-                    s.type + ' · ' + s.count + ' bài · ' + s.correctSum + '/' + s.totalSum + ' câu' + trend,
-                    s.percent, buttons);
-            }).join('') + '</section>' +
+        var taskRows = tasks.length ? tasks.map(function (t, i) {
+            var hasHomework = TOPIC_LESSON_HINTS.some(function (h) { return h.topic === t.id; });
+            var onclick = hasHomework
+                ? "openWeaknessHomework('" + esc(t.id) + "')"
+                : "openWeaknessExam('" + esc(t.type || '') + "','" + esc(t.subject || '') + "')";
+            return '<div class="wd-task' + (i === 0 ? ' wd-task-first' : '') + '">' +
+                '<span class="wd-task-num">' + (i + 1) + '</span>' +
+                '<span class="wd-task-body"><strong>' + esc(t.label) + '</strong>' +
+                '<small>' + Math.round(t.percent) + '% · ' + t.correct + '/' + t.total + ' câu · +' + taskReward(t.percent) + ' XP</small></span>' +
+                '<button type="button" class="wd-task-btn" onclick="' + onclick + '">' + (i === 0 ? 'Ôn ngay' : 'Làm') + '</button></div>';
+        }).join('')
+            : '<p class="wd-muted">Chưa đủ dữ liệu từng câu (cần từ 3 câu mỗi chuyên đề) để giao nhiệm vụ. Làm thêm đề nhé!</p>';
 
-            (judgedTopics.length
-                ? '<section class="wd-card wd-card-compact"><h3>🧩 Chuyên đề yếu nhất' +
+        var banner = first
+            ? '<section class="wd-journey-banner"><div><h3>Bắt đầu nhiệm vụ đầu tiên nhé!</h3>' +
+              '<p>' + esc(first.label) + ' đang yếu nhất (' + Math.round(first.percent) + '%). Ôn ngay để nhận tới ' + taskReward(first.percent) + ' XP.' +
+              (first.tip ? ' ' + esc(first.tip) : '') + '</p></div>' +
+              '<span class="wd-banner-btns">' +
+              (firstHasHomework
+                  ? '<button type="button" class="wd-banner-btn" onclick="openWeaknessHomework(\'' + esc(first.id) + '\')">Làm bài tập</button>' +
+                    '<button type="button" class="wd-banner-btn wd-banner-btn-ghost" onclick="openWeaknessExam(\'' + esc(first.type || '') + '\',\'' + esc(first.subject || '') + '\')">Làm đề</button>'
+                  : '<button type="button" class="wd-banner-btn" onclick="openWeaknessExam(\'' + esc(first.type || '') + '\',\'' + esc(first.subject || '') + '\')">Làm đề</button>') +
+              '</span></section>'
+            : '<section class="wd-journey-banner"><div><h3>Làm thêm đề để mở nhiệm vụ ôn tập nhé!</h3>' +
+              '<p>Đủ dữ liệu chuyên đề, VLCM sẽ giao nhiệm vụ đúng mảng em đang yếu nhất.</p></div>' +
+              '<span class="wd-banner-btns"><button type="button" class="wd-banner-btn" onclick="switchView(\'exam-list\')">Làm đề</button></span></section>';
+
+        host.innerHTML = '<div class="wd-journey">' + journeyHead(xp, streak, wrongCount, assessment.totalEntries) +
+            '<div class="wd-journey-grid">' +
+            '<section class="wd-journey-card"><h3>Cột càng cao càng gần mốc 70%</h3>' +
+            '<div class="wd-chart"><div class="wd-goal-line"><span>MỐC 70%</span><i></i></div>' +
+            '<div class="wd-cols" style="grid-template-columns:repeat(' + Math.max(1, subjects.length) + ',minmax(0,1fr))">' + columns + '</div></div></section>' +
+            '<section class="wd-journey-card"><div class="wd-tasks-head"><h3>Nhiệm vụ ôn tập</h3><span>thưởng XP</span></div>' +
+            taskRows +
+            (first ? '<p class="wd-badge-note">Hoàn thành nhiệm vụ 1 để mở huy hiệu<br><strong>Huy hiệu: Phá đảo ' + esc(first.label) + '</strong></p>' : '') +
+            '</section></div>' + banner +
+            (extraTopics.length
+                ? '<section class="wd-card wd-card-compact wd-extra-topics"><h3>🧩 Chuyên đề yếu tiếp theo' +
                   (judgedTopics.length > 8 ? ' <span class="wd-muted">(8/' + judgedTopics.length + ' chuyên đề)</span>' : '') + '</h3>' +
-                  judgedTopics.slice(0, 8).map(function (t) {
+                  extraTopics.map(function (t) {
                       var hasHomework = TOPIC_LESSON_HINTS.some(function (h) { return h.topic === t.id; });
                       var buttons = t.percent < 70 ? lowButtons(
                           hasHomework ? "openWeaknessHomework('" + esc(t.id) + "')" : null,
                           "openWeaknessExam('" + esc(t.type || '') + "','" + esc(t.subject || '') + "')") : '';
-                      return compactRow(t.label,
-                          (t.subjectLabel || '') + ' · ' + t.correct + '/' + t.total + ' câu',
-                          t.percent, buttons);
-                  }).join('') +
-                  (judgedTopics[0].tip
-                      ? '<p class="wd-tip">💡 <strong>' + esc(judgedTopics[0].label) + ':</strong> ' + esc(judgedTopics[0].tip) + '</p>' : '') +
-                  '</section>'
-                : '<section class="wd-card wd-card-compact"><h3>🧩 Chuyên đề</h3><p class="wd-muted">Chưa đủ dữ liệu từng câu (cần từ 3 câu mỗi chuyên đề) để kết luận chuyên đề yếu. Làm thêm đề nhé!</p></section>');
+                      return compactRow(t.label, (t.subjectLabel || '') + ' · ' + t.correct + '/' + t.total + ' câu', t.percent, buttons);
+                  }).join('') + '</section>'
+                : '') +
+            '</div>';
     }
 
     // ============================================================
