@@ -539,7 +539,6 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                     <div class="vlcm-cover-part">${examPart}</div>
                     <div class="vlcm-cover-code" style="color:${coverShade};">${examCode}</div>
                     <div class="vlcm-cover-meta">${actualCount} câu \u00b7 ${exam.time} phút</div>
-                    <span class="vlcm-cover-free" style="color:${coverShade};border-color:${coverShade};">Miễn phí</span>
                 </div>`;
 
             const starBtnClass = isStarred
