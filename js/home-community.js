@@ -513,7 +513,7 @@
                 return;
             }
             const myKey = communityUserKey();
-            feed.innerHTML = communityPosts.map((post, postIndex) => {
+            feed.innerHTML = communityPosts.map(post => {
                 const likes = post.likes && typeof post.likes === 'object' ? Object.keys(post.likes).filter(k => post.likes[k]) : [];
                 const liked = likes.includes(myKey);
                 const comments = post.comments && typeof post.comments === 'object'
@@ -522,7 +522,7 @@
                 const canDelete = post.authorKey === myKey || isCommunityAdmin();
                 const commentsOpen = communityOpenComments.has(post.id);
                 return `<article id="community-post-${post.id}" class="community-post">
-                    <span class="community-post-num">${String(postIndex + 1).padStart(2, '0')}</span>
+                    ${communityAvatarHTML(post.authorName, post.authorAvatar, 'community-post-avatar')}
                     <div class="community-post-main">
                     <div class="flex items-start gap-3">
                         <div class="flex-1 min-w-0">

@@ -4610,7 +4610,7 @@ body.theme-light #main-sidebar.vlcm-rail-sidebar .nav-item,body.theme-light #mai
 body.theme-light #main-sidebar.vlcm-rail-sidebar .nav-item>i:first-child{color:#eaf6f6!important}
 body.theme-light #main-sidebar.vlcm-rail-sidebar .nav-item.active>i:first-child{color:#0b4f57!important}
 
-/* === TRAO ĐỔI DEMO 7 v361: báo giấy đen trắng, số thứ tự, điểm đỏ === */
+/* === TRAO ĐỔI DEMO 7 v362: báo giấy đen trắng, avatar tác giả, điểm đỏ === */
 body #view-home .community-masthead-wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:22px}
 body #view-home .community-masthead h2{font-size:52px;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:#111;margin:0}
 body #view-home .community-masthead p{font-size:19px;color:#555;margin:8px 0 0}
@@ -4643,7 +4643,7 @@ body #view-home .community-post-btn:hover{background:#d92323!important}
 body #view-home .community-preview-img{border-radius:0;border:2px solid #111}
 body #view-home #community-feed{display:block;margin-top:34px}
 body #view-home .community-post{display:grid;grid-template-columns:88px 1fr;gap:8px;background:transparent!important;border:0!important;border-top:3px solid #111!important;border-radius:0;box-shadow:none!important;color:#111;padding:26px 0 30px}
-body #view-home .community-post-num{font-size:40px;font-weight:800;line-height:1;color:#d92323}
+body #view-home .community-post-avatar{width:64px;height:64px;border:2px solid #111;background:#111!important;font-size:26px}
 body #view-home .community-post-author{font-size:21px;font-weight:800;color:#111}
 body #view-home .community-announce-badge{background:transparent!important;color:#d92323!important;border-radius:0;padding:0;font-size:15px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
 body #view-home .community-meta{color:#888!important;font-size:14px;font-weight:600}
@@ -4667,7 +4667,8 @@ body:not(.theme-light) #view-home.community-mode .community-masthead-wrap{border
 body:not(.theme-light) #view-home #community-panel{background:transparent;color:#f1f5f9}
 body:not(.theme-light) #view-home .community-stories{border-bottom-color:rgba(255,255,255,.18)}
 body:not(.theme-light) #view-home .community-story-num,body:not(.theme-light) #view-home .community-story-name,body:not(.theme-light) #view-home .community-create-label{color:#f1f5f9}
-body:not(.theme-light) #view-home .community-create-story .community-story-num,body:not(.theme-light) #view-home .community-composer-label,body:not(.theme-light) #view-home .community-post-num,body:not(.theme-light) #view-home .community-announce-badge{color:#f87171!important}
+body:not(.theme-light) #view-home .community-create-story .community-story-num,body:not(.theme-light) #view-home .community-composer-label,body:not(.theme-light) #view-home .community-announce-badge{color:#f87171!important}
+body:not(.theme-light) #view-home .community-post-avatar{border-color:#f1f5f9;background:#f1f5f9!important;color:#111}
 body:not(.theme-light) #view-home .community-composer,body:not(.theme-light) #view-home .community-post{color:#f1f5f9}
 body:not(.theme-light) #view-home #community-post-text,body:not(.theme-light) #view-home .community-comment-input{background:rgba(255,255,255,.06)!important;border-color:#f1f5f9!important;color:#f8fafc!important}
 body:not(.theme-light) #view-home .community-attach-btn,body:not(.theme-light) #view-home .community-announce-check{color:#e2e8f0!important}
@@ -4678,4 +4679,4 @@ body:not(.theme-light) #view-home .community-post-btn:hover{background:#d92323!i
 body:not(.theme-light) #view-home .community-comment-bubble{border-left-color:#f1f5f9;color:#e2e8f0!important}
 body:not(.theme-light) #view-home .community-comments{border-top-color:rgba(255,255,255,.18)}
 body:not(.theme-light) #view-home .community-empty{border-color:#f1f5f9!important;color:#a8b6cc!important}
-@media(max-width:760px){body #view-home .community-masthead-wrap{flex-direction:column;gap:14px}body #view-home .community-masthead h2{font-size:34px}body #view-home .community-masthead p{font-size:16px}body #view-home .community-tabs{margin-left:0}body #view-home .community-tab{padding:10px 18px}body #view-home .community-stories{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}body #view-home .community-post{grid-template-columns:52px 1fr}body #view-home .community-post-num{font-size:28px}body #view-home .community-post-text{font-size:20px}body #view-home #community-post-btn{margin-left:0;width:100%}}
+@media(max-width:760px){body #view-home .community-masthead-wrap{flex-direction:column;gap:14px}body #view-home .community-masthead h2{font-size:34px}body #view-home .community-masthead p{font-size:16px}body #view-home .community-tabs{margin-left:0}body #view-home .community-tab{padding:10px 18px}body #view-home .community-stories{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}body #view-home .community-post{grid-template-columns:52px 1fr}body #view-home .community-post-avatar{width:44px;height:44px;font-size:19px}body #view-home .community-post-text{font-size:20px}body #view-home #community-post-btn{margin-left:0;width:100%}}
