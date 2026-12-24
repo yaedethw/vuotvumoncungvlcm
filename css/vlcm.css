@@ -4647,7 +4647,7 @@ body #view-home .community-post-avatar{width:64px;height:64px;border:2px solid #
 body #view-home .community-post-author{font-size:21px;font-weight:800;color:#111}
 body #view-home .community-announce-badge{background:transparent!important;color:#d92323!important;border-radius:0;padding:0;font-size:15px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
 body #view-home .community-meta{color:#888!important;font-size:14px;font-weight:600}
-body #view-home .community-post-text{font-family:Georgia,'Times New Roman',serif;font-size:25px;line-height:1.45;color:#111!important;margin-top:14px}
+body #view-home .community-post-text{font-family:'Noto Serif',Georgia,serif;font-size:23px;line-height:1.45;color:#111!important;margin-top:14px}
 body #view-home .community-post-image{border-radius:0;border:2px solid #111}
 body #view-home .community-action-btn{background:transparent!important;border:0!important;border-radius:0;color:#888!important;padding:8px 10px 8px 0;font-size:15px;font-weight:600}
 body #view-home .community-action-btn:hover{color:#111!important;text-decoration:underline}
