@@ -522,27 +522,24 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             const subjectLabel = { math: 'TOÁN HỌC', chemistry: 'HÓA HỌC', physics: 'VẬT LÍ', biology: 'SINH HỌC' }[exam.subject || exam.category] || 'THPT';
             const examCode = rawCode.length <= 12 ? rawCode : subjectLabel;
             const examPart = titleParts.slice(1).join(' - ').trim() || (isTSA ? 'Đánh giá tư duy' : (isHSA ? 'Đánh giá năng lực' : 'Tốt nghiệp THPT'));
-            const coverGradient = isTSA
-                ? 'linear-gradient(135deg,#4c1d95 0%,#7c3aed 55%,#2563eb 100%)'
-                : (isHSA
-                    ? 'linear-gradient(135deg,#064e3b 0%,#059669 55%,#0d9488 100%)'
-                    : 'linear-gradient(135deg,#9a3412 0%,#ea580c 55%,#f59e0b 100%)');
-            const typeLabel = isTSA ? 'TSA · ĐÁNH GIÁ TƯ DUY' : (isHSA ? 'HSA · ĐÁNH GIÁ NĂNG LỰC' : 'THPT · TỐT NGHIỆP');
-            const coverDelay = ((String(exam.id).split('').reduce((a,c)=>a+c.charCodeAt(0),0) % 40) / 10).toFixed(1);
+            // Bìa demo 3: nền indigo nhạt, icon lớn mờ bên phải, chữ đậm.
+            const shadeByCat = { math:'#312e81', science:'#4f46e5', reading:'#818cf8', comprehensive:'#1e1b4b', chemistry:'#4f46e5', physics:'#312e81', biology:'#818cf8' };
+            const coverShade = shadeByCat[exam.category] || (isHSA ? '#4f46e5' : '#312e81');
+            const typeLabel = isTSA ? 'VLCM \u00b7 TSA' : (isHSA ? 'VLCM \u00b7 HSA' : 'VLCM \u00b7 THPT');
+            const iconPaths = {
+                math: '<path d="M20 10 V110 H140" fill="none"/><path d="M35 25 Q80 150 130 35" fill="none"/>',
+                science: '<circle cx="80" cy="70" r="7" fill="currentColor" stroke="none"/><ellipse cx="80" cy="70" rx="62" ry="24" fill="none"/><ellipse cx="80" cy="70" rx="62" ry="24" transform="rotate(60 80 70)" fill="none"/><ellipse cx="80" cy="70" rx="62" ry="24" transform="rotate(120 80 70)" fill="none"/>',
+                reading: '<path d="M80 30 C60 15 35 15 18 22 V112 C35 105 60 105 80 120 C100 105 125 105 142 112 V22 C125 15 100 15 80 30 Z" fill="none"/><path d="M80 30 V120" fill="none"/>'
+            };
+            const iconKey = exam.category === 'reading' ? 'reading' : (exam.category === 'math' ? 'math' : 'science');
             const mediaHTML = `
-                <div class="absolute inset-0 vlcm-cover" style="background:${coverGradient};--vlcm-cover-delay:-${coverDelay}s;" aria-hidden="true">
-                    <div class="vlcm-cover-sparkles"></div>
-                    <div class="vlcm-cover-shine"></div>
-                    <div class="absolute rounded-full" style="width:190px;height:190px;right:-55px;top:-75px;background:rgba(255,255,255,.14);"></div>
-                    <div class="absolute rounded-full" style="width:120px;height:120px;right:38px;bottom:-62px;background:rgba(255,255,255,.10);"></div>
-                    <div class="absolute rounded-full" style="width:64px;height:64px;left:-18px;bottom:-24px;background:rgba(255,255,255,.12);"></div>
-                    <div class="absolute inset-0" style="background-image:radial-gradient(rgba(255,255,255,.20) 1.5px,transparent 1.6px);background-size:22px 22px;opacity:.35;"></div>
-                </div>
-                <div class="relative z-[1] text-center px-5 select-none">
-                    <div class="text-white/85 font-black tracking-[.35em] text-sm" style="text-shadow:0 2px 10px rgba(0,0,0,.25);">VLCM</div>
-                    <div class="text-white font-black leading-none mt-2" style="font-size:2.35rem;letter-spacing:.02em;text-shadow:0 3px 14px rgba(0,0,0,.30);">${examCode}</div>
-                    <div class="text-white/95 font-bold text-base mt-2" style="text-shadow:0 2px 8px rgba(0,0,0,.25);">${examPart}</div>
-                    <div class="inline-block mt-3 px-3 py-1 rounded-full text-[11px] font-black tracking-widest text-white" style="background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(2px);">${typeLabel}</div>
+                <svg class="vlcm-cover-icon" viewBox="0 0 160 140" style="color:${coverShade};" aria-hidden="true" stroke="currentColor" stroke-width="4" stroke-linecap="round">${iconPaths[iconKey]}</svg>
+                <div class="vlcm-cover-body">
+                    <span class="vlcm-cover-pill" style="background:${coverShade};">${typeLabel}</span>
+                    <div class="vlcm-cover-part">${examPart}</div>
+                    <div class="vlcm-cover-code" style="color:${coverShade};">${examCode}</div>
+                    <div class="vlcm-cover-meta">${actualCount} câu \u00b7 ${exam.time} phút</div>
+                    <span class="vlcm-cover-free" style="color:${coverShade};border-color:${coverShade};">Miễn phí</span>
                 </div>`;
 
             const starBtnClass = isStarred
@@ -552,7 +549,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
 
             return `
                 <div class="vlcm-exam-card bg-white rounded-2xl shadow-sm border border-gray-200 hover:border-blue-300 overflow-hidden flex flex-col hover:shadow-md transition">
-                    <div class="relative h-48 flex items-center justify-center overflow-hidden" style="background:${coverGradient};">
+                    <div class="relative h-48 overflow-hidden vlcm-exam-cover">
                         ${mediaHTML}
                         <button type="button"
                                 onclick="toggleExamStar(event, '${exam.id}')"
@@ -561,8 +558,7 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
                                 class="absolute top-3 left-3 w-8 h-8 rounded-full border shadow-sm flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer z-10 ${starBtnClass}">
                             <i class="${starIconClass} text-sm"></i>
                         </button>
-                        <div class="absolute top-3 right-3 bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow"><i class="fa-solid fa-gift"></i> Miễn phí</div>
-                    </div>
+                                            </div>
                     <div class="p-5 flex flex-col flex-1">
                         <h3 class="text-lg font-bold text-gray-800 mb-4 mt-2 leading-snug">${exam.title}</h3>
                         <div class="flex gap-4 mb-6 text-sm text-gray-600 mt-auto">

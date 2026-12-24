@@ -4784,3 +4784,13 @@ body:not(.theme-light) #view-home .community-story-avatar,body:not(.theme-light)
 .bg-blue-50,.bg-indigo-50{background-color:#eef2ff!important}
 .bg-blue-100,.bg-indigo-100{background-color:#e0e7ff!important}
 .ring-blue-500{--tw-ring-color:#4f46e5!important}
+
+/* v366: bìa thẻ đề demo 3 — nền indigo nhạt, icon lớn mờ */
+.vlcm-exam-cover{background:#eef2ff}
+.vlcm-cover-icon{position:absolute;right:-18px;top:50%;transform:translateY(-50%);width:168px;height:147px;opacity:.16;pointer-events:none}
+.vlcm-cover-body{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:14px 20px 14px 56px}
+.vlcm-cover-pill{color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 12px;border-radius:999px}
+.vlcm-cover-part{margin-top:10px;font-size:19px;font-weight:800;color:#1e1b4b;line-height:1.2}
+.vlcm-cover-code{font-size:34px;font-weight:900;line-height:1.1;letter-spacing:.01em}
+.vlcm-cover-meta{font-size:13.5px;color:#475569;font-weight:600}
+.vlcm-cover-free{margin-top:8px;font-size:12px;font-weight:700;padding:3px 12px;border:1.5px solid;border-radius:999px;background:rgba(255,255,255,.55)}
