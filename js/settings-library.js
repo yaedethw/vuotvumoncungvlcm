@@ -56,34 +56,29 @@
             }
             if (empty) empty.classList.add('hidden');
             const admin = typeof isCommunityAdmin === 'function' && isCommunityAdmin();
-            grid.innerHTML = list.map(doc => {
-                const coverCls = doc.category === 'TSA' ? 'doc-cover-tsa' : doc.category === 'HSA' ? 'doc-cover-hsa' : doc.category === 'THPT' ? 'doc-cover-thpt' : 'doc-cover-note';
-                const code = doc.code || (doc.category ? doc.category : 'TÀI LIỆU');
-                const size = doc.size ? `<span>${escapeHtml(doc.size)}</span>` : '';
-                const date = doc.date ? `<span>${escapeHtml(doc.date)}</span>` : '';
+            grid.innerHTML = list.map((doc, i) => {
+                const meta = [`<span id="dl-${doc.id}">${doc.downloads}</span> lượt tải`, doc.size ? escapeHtml(doc.size) : '', doc.date ? escapeHtml(doc.date) : ''].filter(Boolean).join(' · ');
                 const safeLink = String(doc.link || '').replace(/'/g, '%27');
                 const linkBtn = doc.link
-                    ? `<button type="button" onclick="downloadDoc('${doc.id}', '${safeLink}')" class="mt-4 w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg transition-colors text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-download"></i> Tải xuống</button>`
+                    ? `<button type="button" onclick="downloadDoc('${doc.id}', '${safeLink}')" class="vlcm-library-download">Tải xuống</button>`
                     : '';
-                const delBtn = (admin && !doc.static) ? `<button type="button" onclick="deleteDocument('${doc.id}')" title="Xóa tài liệu" class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-black/30 hover:bg-red-600 text-white flex items-center justify-center transition-colors"><i class="fa-regular fa-trash-can text-sm"></i></button>` : '';
+                const delBtn = (admin && !doc.static) ? `<button type="button" onclick="deleteDocument('${doc.id}')" title="Xóa tài liệu" class="vlcm-library-delete"><i class="fa-regular fa-trash-can"></i></button>` : '';
                 return `
-                <div class="doc-card rounded-2xl overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
-                    <div class="relative h-40 ${coverCls} flex items-center justify-center overflow-hidden shrink-0">
-                        ${delBtn}
-                        <span class="text-white font-black text-2xl tracking-wide opacity-90 px-4 text-center">${escapeHtml(code)}</span>
-                        <span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-extrabold px-2 py-1 rounded">PDF</span>
+                <article class="vlcm-library-row">
+                    <div class="vlcm-library-num">${String(i + 1).padStart(2, '0')}</div>
+                    <div class="vlcm-library-pdf">PDF</div>
+                    <div class="vlcm-library-info">
+                        <h3 class="doc-title">${escapeHtml(doc.title)}</h3>
+                        <div class="doc-meta">${meta}</div>
                     </div>
-                    <div class="p-4 flex flex-col flex-1">
-                        <h3 class="doc-title font-bold text-sm leading-snug">${escapeHtml(doc.title)}</h3>
-                        <div class="doc-meta flex flex-wrap items-center gap-x-3 gap-y-1 text-xs mt-2">
-                            <span><i class="fa-solid fa-download"></i> <span id="dl-${doc.id}">${doc.downloads}</span> lượt tải</span>
-                            ${size}
-                            ${date}
-                        </div>
-                        ${linkBtn}
-                    </div>
-                </div>`;
+                    <div class="vlcm-library-actions">${delBtn}${linkBtn}</div>
+                </article>`;
             }).join('');
+        }
+
+        function toggleDocAdminForm() {
+            const form = document.getElementById('doc-admin-form');
+            if (form) form.classList.toggle('hidden');
         }
 
         function downloadDoc(id, link) {
@@ -127,8 +122,10 @@
         }
 
         async function loadDocuments() {
-            const form = document.getElementById('doc-admin-form');
-            if (form) form.classList.toggle('hidden', !(typeof isCommunityAdmin === 'function' && isCommunityAdmin()));
+            const isAdmin = typeof isCommunityAdmin === 'function' && isCommunityAdmin();
+            const toggle = document.getElementById('doc-admin-toggle');
+            if (toggle) toggle.classList.toggle('hidden', !isAdmin);
+            if (!isAdmin) { const form = document.getElementById('doc-admin-form'); if (form) form.classList.add('hidden'); }
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/libraryDocs.json`);
                 const data = res.ok ? await res.json() : null;

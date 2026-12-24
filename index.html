@@ -54,14 +54,14 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=379">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=379">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=379">
-    <link rel="stylesheet" href="css/lab-toolbox.css?v=379">
-    <link rel="stylesheet" href="css/campfire.css?v=379">
-    <link rel="stylesheet" href="css/weakness-daily.css?v=379">
-    <link rel="stylesheet" href="css/khao-thi.css?v=379">
-    <link rel="stylesheet" href="css/analytics.css?v=379">
+    <link rel="stylesheet" href="css/vlcm.css?v=380">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=380">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=380">
+    <link rel="stylesheet" href="css/lab-toolbox.css?v=380">
+    <link rel="stylesheet" href="css/campfire.css?v=380">
+    <link rel="stylesheet" href="css/weakness-daily.css?v=380">
+    <link rel="stylesheet" href="css/khao-thi.css?v=380">
+    <link rel="stylesheet" href="css/analytics.css?v=380">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -1069,64 +1069,46 @@
                 </div>
 
                 <!-- 2.5 TÀI LIỆU -->
-                <div id="view-documents" class="hidden max-w-6xl mx-auto">
-                    <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div id="view-documents" class="hidden max-w-7xl mx-auto vlcm-library">
+                    <div class="vlcm-library-head">
                         <div>
-                            <h1 class="text-2xl font-extrabold text-white">TÀI LIỆU</h1>
-                            <p class="text-sm mt-1" style="color: #94a3b8;">Thư viện đề thi PDF &amp; ghi chú của bạn.</p>
+                            <h1 class="vlcm-library-title">TÀI LIỆU VLCM</h1>
+                            <p class="vlcm-library-sub">Đề thi các Sở · cuối kì 1 · khảo sát — tải PDF miễn phí</p>
                         </div>
-                        <div class="relative w-full md:w-72">
-                            <input id="doc-search" type="text" oninput="renderDocs()" placeholder="Tìm kiếm tài liệu..." class="doc-input w-full pl-4 pr-10 py-2.5 rounded-full text-sm focus:outline-none">
-                            <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2" style="color: #94a3b8;"></i>
+                        <div class="vlcm-library-search">
+                            <input id="doc-search" type="text" oninput="renderDocs()" placeholder="Tìm kiếm tài liệu..." class="doc-input">
+                            <i class="fa-solid fa-magnifying-glass"></i>
                         </div>
                     </div>
-                    <div class="flex flex-col lg:flex-row gap-6 items-start">
-                        <aside class="w-full lg:w-64 shrink-0 space-y-6">
-                            <div>
-                                <h3 class="font-extrabold text-white mb-3">Danh mục</h3>
-                                <div class="space-y-2" id="doc-categories">
-                                    <button type="button" onclick="setDocCategory('all')" data-cat="all" class="doc-cat active">
-                                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-layer-group text-red-400"></i> Tất cả tài liệu</span>
-                                        <span class="doc-count" id="doc-count-all">0</span>
-                                    </button>
-                                    <button type="button" onclick="setDocCategory('TSA')" data-cat="TSA" class="doc-cat">
-                                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-pen text-purple-400"></i> Tài liệu TSA</span>
-                                        <span class="doc-count" id="doc-count-TSA">0</span>
-                                    </button>
-                                    <button type="button" onclick="setDocCategory('HSA')" data-cat="HSA" class="doc-cat">
-                                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-compass-drafting text-emerald-400"></i> Tài liệu HSA</span>
-                                        <span class="doc-count" id="doc-count-HSA">0</span>
-                                    </button>
-                                    <button type="button" onclick="setDocCategory('THPT')" data-cat="THPT" class="doc-cat">
-                                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-graduation-cap text-blue-400"></i> Tài liệu THPT</span>
-                                        <span class="doc-count" id="doc-count-THPT">0</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div id="doc-admin-form" class="doc-card rounded-2xl p-5 hidden">
-                                <h3 class="font-bold text-white mb-4"><i class="fa-solid fa-chalkboard-user mr-1.5"></i>Phần của cô giáo — Đăng tài liệu</h3>
-                                <form onsubmit="addDocument(event)" class="space-y-3">
-                                    <input id="doc-title" type="text" required placeholder="Tên tài liệu..." class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
-                                    <select id="doc-category" class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
-                                        <option value="TSA">Tài liệu TSA</option>
-                                        <option value="HSA">Tài liệu HSA</option>
-                                        <option value="THPT">Tài liệu THPT</option>
-                                    </select>
-                                    <input id="doc-link" type="text" required placeholder="Tên file PDF trên GitHub, VD: tai-lieu-tsa-01.pdf" class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
-                                    <input id="doc-size" type="text" placeholder="Dung lượng, VD: 1.2 MB (không bắt buộc)" class="doc-input w-full px-3 py-2.5 rounded-lg text-sm">
-                                    <button type="submit" class="w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg shadow-md transition text-sm">Lưu tài liệu</button>
-                                </form>
-                                <p class="text-xs mt-3 leading-relaxed" style="color: #94a3b8;">Cô ném file PDF vào thư mục files trên GitHub (tên không dấu, VD: tai-lieu-tsa-01.pdf) rồi dán đúng tên file vào ô trên. Học viên chỉ xem và tải, không tự đăng được.</p>
-                            </div>
-                        </aside>
-                        <div class="flex-1 w-full min-w-0">
-                            <div id="doc-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
-                            <div id="doc-empty" class="hidden text-center py-16">
-                                <div class="text-4xl mb-3">📄</div>
-                                <p class="font-bold text-white">Không tìm thấy tài liệu nào.</p>
-                                <p class="text-sm mt-1" style="color: #94a3b8;">Cô chưa đăng tài liệu ở mục này, các em chờ cô nhé.</p>
-                            </div>
+                    <div class="vlcm-library-toolbar">
+                        <div class="vlcm-library-cats" id="doc-categories">
+                            <button type="button" onclick="setDocCategory('all')" data-cat="all" class="doc-cat active">Tất cả tài liệu (<span class="doc-count" id="doc-count-all">0</span>)</button>
+                            <button type="button" onclick="setDocCategory('TSA')" data-cat="TSA" class="doc-cat">Tài liệu TSA (<span class="doc-count" id="doc-count-TSA">0</span>)</button>
+                            <button type="button" onclick="setDocCategory('HSA')" data-cat="HSA" class="doc-cat">Tài liệu HSA (<span class="doc-count" id="doc-count-HSA">0</span>)</button>
+                            <button type="button" onclick="setDocCategory('THPT')" data-cat="THPT" class="doc-cat">Tài liệu THPT (<span class="doc-count" id="doc-count-THPT">0</span>)</button>
                         </div>
+                        <button type="button" id="doc-admin-toggle" onclick="toggleDocAdminForm()" class="vlcm-library-add hidden">+ Đăng tài liệu</button>
+                    </div>
+                    <div id="doc-admin-form" class="vlcm-library-admin hidden">
+                        <h3><i class="fa-solid fa-chalkboard-user"></i> Phần của cô giáo — Đăng tài liệu</h3>
+                        <form onsubmit="addDocument(event)" class="vlcm-library-form">
+                            <input id="doc-title" type="text" required placeholder="Tên tài liệu..." class="doc-input">
+                            <select id="doc-category" class="doc-input">
+                                <option value="TSA">Tài liệu TSA</option>
+                                <option value="HSA">Tài liệu HSA</option>
+                                <option value="THPT">Tài liệu THPT</option>
+                            </select>
+                            <input id="doc-link" type="text" required placeholder="Tên file PDF trên GitHub, VD: tai-lieu-tsa-01.pdf" class="doc-input">
+                            <input id="doc-size" type="text" placeholder="Dung lượng, VD: 1.2 MB (không bắt buộc)" class="doc-input">
+                            <button type="submit" class="vlcm-library-save">Lưu tài liệu</button>
+                        </form>
+                        <p>Cô ném file PDF vào thư mục files trên GitHub (tên không dấu, VD: tai-lieu-tsa-01.pdf) rồi dán đúng tên file vào ô trên. Học viên chỉ xem và tải, không tự đăng được.</p>
+                    </div>
+                    <div id="doc-grid" class="vlcm-library-list"></div>
+                    <div id="doc-empty" class="hidden vlcm-library-empty">
+                        <div>📄</div>
+                        <p><strong>Không tìm thấy tài liệu nào.</strong></p>
+                        <p>Cô chưa đăng tài liệu ở mục này, các em chờ cô nhé.</p>
                     </div>
                 </div>
 
@@ -2174,31 +2156,31 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=379"></script>
+    <script src="data/exams-meta.js?v=380"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=379"></script>
-    <script src="data/courses.js?v=379"></script>
-    <script src="data/library.js?v=379"></script>
-    <script src="js/core.js?v=379"></script>
-    <script src="js/vlcm-security.js?v=379"></script>
-    <script src="js/auth.js?v=379"></script>
-    <script src="js/courses.js?v=379"></script>
-    <script src="js/home-community.js?v=379"></script>
-    <script src="js/settings-library.js?v=379"></script>
-    <script src="js/exam.js?v=379"></script>
-    <script src="js/history.js?v=379"></script>
-    <script src="js/realtime.js?v=379"></script>
-    <script src="js/gemini-countdown.js?v=379"></script>
-    <script src="js/mixed-combo.js?v=379"></script>
-    <script src="js/wallet.js?v=379"></script>
-    <script src="js/guard.js?v=379"></script>
-    <script src="js/vlcm-plus.js?v=379"></script>
-    <script src="js/graph-plotter.js?v=379"></script>
-    <script src="js/lab-toolbox.js?v=379"></script>
-    <script src="js/lab-catalog.js?v=379"></script>
-    <script src="js/campfire.js?v=379"></script>
-    <script src="js/weakness-daily.js?v=379"></script>
-    <script src="js/khao-thi.js?v=379"></script>
-    <script src="js/analytics.js?v=379"></script>
+    <script src="js/exam-data-loader.js?v=380"></script>
+    <script src="data/courses.js?v=380"></script>
+    <script src="data/library.js?v=380"></script>
+    <script src="js/core.js?v=380"></script>
+    <script src="js/vlcm-security.js?v=380"></script>
+    <script src="js/auth.js?v=380"></script>
+    <script src="js/courses.js?v=380"></script>
+    <script src="js/home-community.js?v=380"></script>
+    <script src="js/settings-library.js?v=380"></script>
+    <script src="js/exam.js?v=380"></script>
+    <script src="js/history.js?v=380"></script>
+    <script src="js/realtime.js?v=380"></script>
+    <script src="js/gemini-countdown.js?v=380"></script>
+    <script src="js/mixed-combo.js?v=380"></script>
+    <script src="js/wallet.js?v=380"></script>
+    <script src="js/guard.js?v=380"></script>
+    <script src="js/vlcm-plus.js?v=380"></script>
+    <script src="js/graph-plotter.js?v=380"></script>
+    <script src="js/lab-toolbox.js?v=380"></script>
+    <script src="js/lab-catalog.js?v=380"></script>
+    <script src="js/campfire.js?v=380"></script>
+    <script src="js/weakness-daily.js?v=380"></script>
+    <script src="js/khao-thi.js?v=380"></script>
+    <script src="js/analytics.js?v=380"></script>
 </body>
 </html>
