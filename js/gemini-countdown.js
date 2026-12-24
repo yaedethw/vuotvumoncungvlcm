@@ -358,9 +358,10 @@
         function renderExamCountdown() {
             if (document.hidden) return;
             const nameEl = document.getElementById('countdown-exam-name');
-            const daysEl = document.getElementById('countdown-days-text');
-            const iconWrap = document.getElementById('countdown-icon-wrap');
-            if (!nameEl || !daysEl || !iconWrap) return;
+            const numEl = document.getElementById('countdown-days-num');
+            const unitEl = document.getElementById('countdown-days-unit');
+            const btnEl = document.getElementById('topbar-countdown');
+            if (!nameEl || !numEl || !unitEl) return;
 
             const data = getCountdownData();
             const target = getCountdownTarget(data);
@@ -374,7 +375,7 @@
             if (renderKey === lastCountdownRenderKey) return;
             lastCountdownRenderKey = renderKey;
             if (nameEl.textContent !== (data.name || 'Kỳ thi mục tiêu')) nameEl.textContent = data.name || 'Kỳ thi mục tiêu';
-            iconWrap.className = 'w-7 h-7 rounded-full text-white flex items-center justify-center text-xs shadow-sm group-hover:scale-105 transition-transform';
+            if (btnEl) btnEl.classList.remove('is-urgent', 'is-soon', 'is-past');
 
             if (diffMs > 0) {
                 const totalSeconds = Math.floor(diffMs / 1000);
@@ -383,28 +384,20 @@
                 const minutes = Math.floor((totalSeconds % 3600) / 60);
                 const seconds = totalSeconds % 60;
                 const clock = `${padCountdownNumber(hours)}:${padCountdownNumber(minutes)}:${padCountdownNumber(seconds)}`;
-                daysEl.textContent = diffCalendarDays === 0
-                    ? `Hôm nay thi! Còn ${clock}`
-                    : `Còn ${days} ngày ${clock}`;
-
-                if (diffMs <= 7 * 24 * 60 * 60 * 1000) {
-                    iconWrap.classList.add('bg-red-600', 'animate-pulse');
-                    daysEl.className = 'block text-xs font-extrabold text-red-600';
-                } else if (diffMs <= 30 * 24 * 60 * 60 * 1000) {
-                    iconWrap.classList.add('bg-orange-500');
-                    daysEl.className = 'block text-xs font-extrabold text-orange-600';
-                } else {
-                    iconWrap.classList.add('bg-blue-600');
-                    daysEl.className = 'block text-xs font-extrabold text-navy';
-                }
+                if (days >= 1) { numEl.textContent = days; unitEl.textContent = 'ngày'; }
+                else if (hours >= 1) { numEl.textContent = hours; unitEl.textContent = 'giờ'; }
+                else { numEl.textContent = Math.max(minutes, 1); unitEl.textContent = 'phút'; }
+                if (btnEl) btnEl.title = (diffCalendarDays === 0 ? 'Hôm nay thi! Còn ' : `Còn ${days} ngày `) + clock + ' — nhấn để chỉnh sửa kỳ thi & ngày thi';
+                if (btnEl && diffMs <= 7 * 24 * 60 * 60 * 1000) btnEl.classList.add('is-urgent');
+                else if (btnEl && diffMs <= 30 * 24 * 60 * 60 * 1000) btnEl.classList.add('is-soon');
             } else if (diffCalendarDays === 0) {
-                daysEl.textContent = 'Hôm nay thi! 🔥';
-                iconWrap.classList.add('bg-red-600', 'animate-bounce');
-                daysEl.className = 'block text-xs font-extrabold text-red-600';
+                numEl.textContent = '0';
+                unitEl.textContent = 'giờ';
+                if (btnEl) { btnEl.classList.add('is-urgent'); btnEl.title = 'Hôm nay thi! — nhấn để chỉnh sửa kỳ thi & ngày thi'; }
             } else {
-                daysEl.textContent = `Đã qua ${Math.abs(diffCalendarDays)} ngày`;
-                iconWrap.classList.add('bg-gray-400');
-                daysEl.className = 'block text-xs font-extrabold text-gray-500';
+                numEl.textContent = Math.abs(diffCalendarDays);
+                unitEl.textContent = 'ngày';
+                if (btnEl) { btnEl.classList.add('is-past'); btnEl.title = `Đã qua ${Math.abs(diffCalendarDays)} ngày — nhấn để chỉnh sửa kỳ thi & ngày thi`; }
             }
 
             maybeShowExamDayLuckModal();

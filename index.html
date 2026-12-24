@@ -54,14 +54,14 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=357">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=357">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=357">
-    <link rel="stylesheet" href="css/lab-toolbox.css?v=357">
-    <link rel="stylesheet" href="css/campfire.css?v=357">
-    <link rel="stylesheet" href="css/weakness-daily.css?v=357">
-    <link rel="stylesheet" href="css/khao-thi.css?v=357">
-    <link rel="stylesheet" href="css/analytics.css?v=357">
+    <link rel="stylesheet" href="css/vlcm.css?v=358">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=358">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=358">
+    <link rel="stylesheet" href="css/lab-toolbox.css?v=358">
+    <link rel="stylesheet" href="css/campfire.css?v=358">
+    <link rel="stylesheet" href="css/weakness-daily.css?v=358">
+    <link rel="stylesheet" href="css/khao-thi.css?v=358">
+    <link rel="stylesheet" href="css/analytics.css?v=358">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -286,7 +286,7 @@
     <!-- ================= 2. HỆ THỐNG CHÍNH ================= -->
     <div id="app-container" class="h-screen flex-col hidden w-full bg-gray-50">
         <!-- === HEADER === -->
-        <header class="bg-white py-3 px-6 flex items-center justify-between border-b border-gray-200 z-30 shrink-0 gap-4">
+        <header class="vlcm-topbar bg-white py-3 px-6 flex items-center justify-between border-b border-gray-200 z-30 shrink-0 gap-4">
             <!-- 1. Khu vực Logo -->
             <div class="flex items-center gap-3 w-auto lg:w-[292px] shrink-0">
                 <button type="button" onclick="toggleMobileSidebar()" title="Đóng / mở thanh menu" class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-500 hover:text-navy hover:bg-gray-100 transition-colors cursor-pointer shrink-0">
@@ -329,12 +329,12 @@
             </div>
 
             <!-- 2. Thanh tìm kiếm -->
-            <div class="flex flex-1 max-w-3xl mx-2 md:mx-4">
+            <div class="vlcm-topbar-search flex flex-1 max-w-3xl mx-2 md:mx-4">
                 <div class="relative w-full">
                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <i class="fa-solid fa-magnifying-glass text-gray-400 text-sm"></i>
                     </div>
-                    <input id="global-search-input" type="text" oninput="handleSearchExam(this.value)" class="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-full text-sm focus:outline-none focus:border-blue-400 focus:bg-white transition-all hover:bg-gray-100" placeholder="Tìm kiếm đề thi (VD: TSA, Toán, Vật Lí, Hóa, Sinh)...">
+                    <input id="global-search-input" type="text" oninput="handleSearchExam(this.value)" class="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-full text-sm focus:outline-none focus:border-blue-400 focus:bg-white transition-all hover:bg-gray-100" placeholder="Tìm kiếm đề thi...">
                 </div>
             </div>
 
@@ -343,25 +343,23 @@
 <div class="flex items-center gap-4 justify-end w-auto shrink-0">
 
     <!-- 👉 DÁN BƯỚC 1 VÀO ĐÂY 👈 -->
-    <button type="button" onclick="openCountdownModal()" title="Nhấn để chỉnh sửa kỳ thi & ngày thi"
-            class="hidden lg:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/80 transition-all cursor-pointer group shrink-0">
-        <span id="countdown-icon-wrap" class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs shadow-sm group-hover:scale-105 transition-transform">
-            <i class="fa-solid fa-hourglass-half"></i>
+    <button type="button" id="topbar-countdown" onclick="openCountdownModal()" title="Nhấn để chỉnh sửa kỳ thi & ngày thi"
+            class="vlcm-topbar-countdown hidden lg:flex items-center shrink-0">
+        <span id="countdown-days-num">–</span>
+        <span class="vlcm-topbar-countdown-meta">
+            <span id="countdown-days-unit">ngày</span>
+            <span id="countdown-exam-name">Kỳ thi mục tiêu</span>
         </span>
-        <div class="text-left leading-tight pr-1">
-            <span id="countdown-exam-name" class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider">Kỳ thi mục tiêu</span>
-            <span id="countdown-days-text" class="block text-xs font-extrabold text-navy">Đang tính...</span>
-        </div>
-        <i class="fa-solid fa-pen text-[10px] text-gray-400 group-hover:text-blue-600 transition-colors"></i>
     </button>
+    <span class="vlcm-topbar-divider hidden lg:block" aria-hidden="true"></span>
 
-                <button type="button" onclick="openNotifications()" title="Thông báo và quy định lớp học" aria-label="Thông báo và quy định lớp học" class="relative text-gray-500 hover:text-navy transition">
+                <button type="button" onclick="openNotifications()" title="Thông báo và quy định lớp học" aria-label="Thông báo và quy định lớp học" class="vlcm-topbar-bell relative text-gray-500 hover:text-navy transition">
                     <i class="fa-regular fa-bell text-xl"></i>
                     <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
                 </button>
                 
                 <div class="relative" id="profile-container">
-                    <div class="flex items-center gap-3 cursor-pointer select-none" onclick="toggleDropdown()">
+                    <div class="vlcm-topbar-profile flex items-center gap-3 cursor-pointer select-none" onclick="toggleDropdown()">
                         <div id="display-user-avatar" title="Ảnh đại diện" class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white text-sm font-bold" style="background-color: #1a365d;">U</div>
                         <div class="hidden md:block text-left">
                             <div id="display-user-name" class="text-sm font-bold text-navy leading-tight">Người dùng</div>
@@ -2221,31 +2219,31 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=357"></script>
+    <script src="data/exams-meta.js?v=358"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=357"></script>
-    <script src="data/courses.js?v=357"></script>
-    <script src="data/library.js?v=357"></script>
-    <script src="js/core.js?v=357"></script>
-    <script src="js/vlcm-security.js?v=357"></script>
-    <script src="js/auth.js?v=357"></script>
-    <script src="js/courses.js?v=357"></script>
-    <script src="js/home-community.js?v=357"></script>
-    <script src="js/settings-library.js?v=357"></script>
-    <script src="js/exam.js?v=357"></script>
-    <script src="js/history.js?v=357"></script>
-    <script src="js/realtime.js?v=357"></script>
-    <script src="js/gemini-countdown.js?v=357"></script>
-    <script src="js/mixed-combo.js?v=357"></script>
-    <script src="js/wallet.js?v=357"></script>
-    <script src="js/guard.js?v=357"></script>
-    <script src="js/vlcm-plus.js?v=357"></script>
-    <script src="js/graph-plotter.js?v=357"></script>
-    <script src="js/lab-toolbox.js?v=357"></script>
-    <script src="js/lab-catalog.js?v=357"></script>
-    <script src="js/campfire.js?v=357"></script>
-    <script src="js/weakness-daily.js?v=357"></script>
-    <script src="js/khao-thi.js?v=357"></script>
-    <script src="js/analytics.js?v=357"></script>
+    <script src="js/exam-data-loader.js?v=358"></script>
+    <script src="data/courses.js?v=358"></script>
+    <script src="data/library.js?v=358"></script>
+    <script src="js/core.js?v=358"></script>
+    <script src="js/vlcm-security.js?v=358"></script>
+    <script src="js/auth.js?v=358"></script>
+    <script src="js/courses.js?v=358"></script>
+    <script src="js/home-community.js?v=358"></script>
+    <script src="js/settings-library.js?v=358"></script>
+    <script src="js/exam.js?v=358"></script>
+    <script src="js/history.js?v=358"></script>
+    <script src="js/realtime.js?v=358"></script>
+    <script src="js/gemini-countdown.js?v=358"></script>
+    <script src="js/mixed-combo.js?v=358"></script>
+    <script src="js/wallet.js?v=358"></script>
+    <script src="js/guard.js?v=358"></script>
+    <script src="js/vlcm-plus.js?v=358"></script>
+    <script src="js/graph-plotter.js?v=358"></script>
+    <script src="js/lab-toolbox.js?v=358"></script>
+    <script src="js/lab-catalog.js?v=358"></script>
+    <script src="js/campfire.js?v=358"></script>
+    <script src="js/weakness-daily.js?v=358"></script>
+    <script src="js/khao-thi.js?v=358"></script>
+    <script src="js/analytics.js?v=358"></script>
 </body>
 </html>

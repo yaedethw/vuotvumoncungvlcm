@@ -4533,3 +4533,35 @@ body:not(.theme-light) #view-home .home-course-card{background:#152a4e;border-co
 body:not(.theme-light) #view-home .home-course-card h4{color:#f1f5f9}
 #view-home .home-course-card p{font-size:15px;color:#6b7280;margin:0}
 @media(max-width:900px){#view-home .home-demo4-top{grid-template-columns:1fr}#view-home .home-countdown-value{font-size:64px}#view-home .home-announce-strip{gap:18px;padding:16px 20px}#view-home .home-continue{padding:24px}#view-home .home-continue-btn{margin-left:0;width:100%}}
+
+/* Thanh trên demo 4 gọn lưới (v358): đếm ngược số lớn, logo cũ giữ nguyên */
+#app-container>header.vlcm-topbar{padding:14px 28px;gap:28px;background:#fff!important;border-bottom:1px solid #e5e7eb!important;box-shadow:none}
+#app-container>header.vlcm-topbar .vlcm-topbar-search{flex:1 1 auto;max-width:560px;margin:0 auto}
+#app-container>header.vlcm-topbar #global-search-input{height:48px;border-radius:10px;background:#fff!important;border:1px solid #d1d5db!important;color:#111827!important;font-size:16px;padding-left:48px;box-shadow:none}
+#app-container>header.vlcm-topbar #global-search-input::placeholder{color:#9ca3af!important}
+#app-container>header.vlcm-topbar #global-search-input:focus{border-color:#2563eb!important;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+#app-container>header.vlcm-topbar .vlcm-topbar-search .fa-magnifying-glass{font-size:17px;color:#374151}
+#app-container>header.vlcm-topbar button.vlcm-topbar-countdown{background:transparent!important;border:0!important;border-radius:0;padding:0;gap:10px;cursor:pointer;text-align:left}
+#countdown-days-num{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.03em;color:#111827;font-variant-numeric:tabular-nums}
+.vlcm-topbar-countdown.is-urgent #countdown-days-num{color:#dc2626}
+.vlcm-topbar-countdown.is-soon #countdown-days-num{color:#ea580c}
+.vlcm-topbar-countdown.is-past #countdown-days-num{color:#9ca3af}
+.vlcm-topbar-countdown-meta{display:flex;flex-direction:column;justify-content:center;line-height:1.25}
+#countdown-days-unit{font-size:16px;font-weight:500;color:#111827}
+#app-container>header.vlcm-topbar #countdown-exam-name{font-size:13px;font-weight:400;color:#6b7280!important;letter-spacing:0;text-transform:none;white-space:nowrap}
+.vlcm-topbar-divider{width:1px;height:44px;background:#e5e7eb;flex-shrink:0}
+#app-container>header.vlcm-topbar .vlcm-topbar-bell{color:#6b7280!important}
+#app-container>header.vlcm-topbar #display-user-avatar{width:46px;height:46px;border-radius:50%;background:#eff6ff!important;color:#2563eb;border:2px solid #2563eb;box-shadow:none;font-size:15px;font-weight:700}
+#app-container>header.vlcm-topbar #display-user-name{font-size:16px;font-weight:700;color:#111827!important;white-space:nowrap}
+#app-container>header.vlcm-topbar .vlcm-topbar-profile .text-gray-500{color:#6b7280!important;font-size:13px}
+body:not(.theme-light) #app-container>header.vlcm-topbar{background:#0f2447!important;border-bottom-color:rgba(255,255,255,.08)!important}
+body:not(.theme-light) #app-container>header.vlcm-topbar #global-search-input{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.16)!important;color:#fff!important}
+body:not(.theme-light) #app-container>header.vlcm-topbar .vlcm-topbar-search .fa-magnifying-glass{color:#cbd5e1}
+body:not(.theme-light) #countdown-days-num,body:not(.theme-light) #countdown-days-unit{color:#f8fafc}
+body:not(.theme-light) .vlcm-topbar-countdown.is-urgent #countdown-days-num{color:#f87171}
+body:not(.theme-light) .vlcm-topbar-countdown.is-soon #countdown-days-num{color:#fb923c}
+body:not(.theme-light) #app-container>header.vlcm-topbar #countdown-exam-name{color:#a8b6cc!important}
+body:not(.theme-light) .vlcm-topbar-divider{background:rgba(255,255,255,.16)}
+body:not(.theme-light) #app-container>header.vlcm-topbar #display-user-name{color:#f8fafc!important}
+body:not(.theme-light) #app-container>header.vlcm-topbar .vlcm-topbar-profile .text-gray-500{color:#a8b6cc!important}
+@media(max-width:768px){#app-container>header.vlcm-topbar{padding:10px 14px;gap:12px}#app-container>header.vlcm-topbar #global-search-input{height:42px;font-size:14px;padding-left:40px}#app-container>header.vlcm-topbar #display-user-avatar{width:40px;height:40px}}
