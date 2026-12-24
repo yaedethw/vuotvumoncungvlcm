@@ -3579,6 +3579,15 @@ body.rt-battle-active .rt-question-panel .rt-option { height: 100%; }
 .tsa-continue-btn.is-open:hover { background: #b00000; }
 .tsa-lobby-back { color: #d40000; font-weight: 700; font-size: 15px; margin-top: 14px; background: none; border: 0; cursor: pointer; padding: 0; }
 .tsa-lobby-back:hover { text-decoration: underline; }
+/* Màn đầu đề tổ hợp VLCMTH / ghép đề TSA: chỉ số báo danh + nút
+   Vào phòng thi, không thẻ/khung/nút phụ nào khác. */
+#modal-confirm .tsa-lobby-card.tsa-entry-minimal { background: transparent; box-shadow: none; border-radius: 0; padding: 24px 16px; text-align: center; overflow: visible; }
+.tsa-entry-minimal .tsa-lobby-back,
+.tsa-entry-minimal #tsa-lobby-recording-slot { display: none !important; }
+.tsa-entry-sbd { color: #312e81; font-size: clamp(44px, 9vw, 76px); font-weight: 800; letter-spacing: .04em; line-height: 1.1; }
+.tsa-entry-btn { margin-top: 30px; background: #4f46e5; color: #fff; border: 0; border-radius: 14px; padding: 17px 52px; font-size: 21px; font-weight: 800; cursor: pointer; box-shadow: 0 14px 30px rgba(79,70,229,.32); }
+.tsa-entry-btn:hover { background: #4338ca; }
+.tsa-entry-btn:active { transform: translateY(1px); }
 #tsa-lobby-recording-slot #exam-fullscreen-recording-wrap { margin: 6px 0 0; padding: 10px 12px; }
 .tsa-warmup-note { font-size: 15px; color: #444; margin-bottom: 14px; }
 .tsa-warmup-progress { height: 9px; background: #f3d9de; border-radius: 99px; overflow: hidden; }

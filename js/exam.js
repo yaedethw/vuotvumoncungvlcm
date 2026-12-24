@@ -102,6 +102,20 @@
             if (typeof activeIdx !== 'number') activeIdx = Math.max(0, parts.findIndex(p => p.key === examInfo.category));
             const sess = (typeof tsaComboSession !== 'undefined') ? tsaComboSession : null;
             const breakLeft = sess && sess.breakUntil ? Math.max(0, sess.breakUntil - Date.now()) : 0;
+            // Màn đầu khi ấn Bắt đầu thi đề tổ hợp VLCMTH / ghép đề TSA
+            // (Alice chốt 25/12): chỉ hiện số báo danh và nút Vào phòng
+            // thi bên dưới, không thêm chi tiết nào khác. Bấm nút vào
+            // thẻ xác nhận như cũ; sảnh chi tiết chỉ còn ở phần 2-3
+            // (trạng thái từng phần + nghỉ giữa kíp khảo thí).
+            const lobbyCard = document.getElementById('tsa-lobby-card');
+            if (activeIdx === 0 && breakLeft <= 0) {
+                if (lobbyCard) lobbyCard.classList.add('tsa-entry-minimal');
+                document.getElementById('tsa-lobby-body').innerHTML = `
+                <div class="tsa-entry-sbd">${tsaEsc((currentUser && currentUser.sbd) || 'Chưa cập nhật')}</div>
+                <button type="button" class="tsa-entry-btn" onclick="tsaLobbyContinue()">Vào phòng thi</button>`;
+                return;
+            }
+            if (lobbyCard) lobbyCard.classList.remove('tsa-entry-minimal');
             const breakText = breakLeft > 0
                 ? 'Nghỉ giữa kíp, mở sau ' + Math.floor(breakLeft / 60000) + ':' + String(Math.floor(breakLeft / 1000) % 60).padStart(2, '0')
                 : '';
