@@ -21,6 +21,34 @@
             ? FIREBASE_DB_URL + '/campfire/' + path + '.json'
             : FIREBASE_DB_URL + '/campfireRooms/' + state.room + '/' + path + '.json';
     }
+    // campfire + campfireRooms là nhánh Rules auth-only: không có mã
+    // Firebase Auth thì mọi yêu cầu đều 401 Permission denied. Phiên
+    // đăng nhập khôi phục từ máy mà mất mã (bản cũ lưu mã trong
+    // sessionStorage) là nguyên nhân Room báo lỗi Firebase trong khi
+    // phần còn lại của web vẫn chạy. Kiểm tra mã trước, báo đúng việc
+    // cần làm (đăng nhập lại) thay vì đổ cho Rules/mạng.
+    var AUTH_TOAST = 'Room VLCM chưa có mã đăng nhập Firebase. Bạn đăng xuất rồi đăng nhập lại để vào Room nhé.';
+    async function ensureRoomAuth(showMessage) {
+        try {
+            if (typeof window.vlcmEnsureAuthToken === 'function') {
+                var token = await window.vlcmEnsureAuthToken();
+                if (token) { state.authWarned = false; return true; }
+            } else if (typeof window.vlcmFirebaseAuthEnabled === 'function' &&
+                       !window.vlcmFirebaseAuthEnabled()) {
+                return true; // chưa bật Firebase Auth: Rules mở, không cần mã
+            }
+        } catch (e) {}
+        if (showMessage && !state.authWarned) {
+            state.authWarned = true;
+            if (typeof showToast === 'function') showToast(AUTH_TOAST, 'error');
+        }
+        return false;
+    }
+    function warnAuthOnce() {
+        if (state.authWarned) return;
+        state.authWarned = true;
+        if (typeof showToast === 'function') showToast(AUTH_TOAST, 'error');
+    }
     var CHAIRS = [];
     (function () {
         var rows = [67, 75, 83, 91];
@@ -376,10 +404,13 @@
             var fetchJson = function (u) {
                 var sep = u.indexOf('?') === -1 ? '?' : '&';
                 return fetch(u + sep + '_=' + Date.now(), { cache: 'no-store' })
-                    .then(function (r) { return r.json(); })
-                    .then(function (d) { return { data: d }; });
+                    .then(function (r) {
+                        return r.json().catch(function () { return null; })
+                            .then(function (d) { return { data: d, status: r.status }; });
+                    });
             };
             var pres = await fetchJson(db('presence'));
+            if (pres.status === 401 || pres.status === 403) warnAuthOnce();
             state.presence = (pres.data && !pres.data.error) ? pres.data : {};
             ensureSelfPresent();
             var msgs = await fetchJson(db('messages') + '?orderBy=%22ts%22&limitToLast=60');
@@ -445,6 +476,8 @@
     }
 
     window.openCampfire = async function () {
+        state.authWarned = false;
+        await ensureRoomAuth(true);
         state.me = myKey();
         var savedColor = null;
         try { savedColor = localStorage.getItem('vlcm_campfire_color'); } catch (e) {}
@@ -557,6 +590,7 @@
         var name = ((document.getElementById('cf-room-name') || {}).value || '').trim().slice(0, 40) || ('Phòng của ' + myName());
         var password = ((document.getElementById('cf-room-password') || {}).value || '').trim();
         var code = roomCode();
+        if (!(await ensureRoomAuth(true))) return;
         try {
             var res = await fetch(FIREBASE_DB_URL + '/campfireRooms/' + code + '/meta.json', {
                 method: 'PUT', headers: { 'Content-Type': 'application/json' },
@@ -564,9 +598,12 @@
             });
             var saved = await res.json().catch(function () { return null; });
             if (!res.ok || (saved && saved.error)) {
-                // Firebase Rules chưa có nhánh campfireRooms thì tạo phòng bị
-                // chặn: báo rõ thay vì vào một phòng "ma" không ai thấy nhau.
-                if (typeof showToast === 'function') showToast('Chưa tạo được phòng: Firebase đang chặn nhánh phòng riêng (cần cập nhật Rules).', 'error');
+                // 401/403 = thiếu/hết mã đăng nhập Firebase (nhánh phòng
+                // riêng là auth-only), không phải thiếu Rules: báo đúng
+                // việc cần làm, và không vào một phòng "ma" không ai
+                // thấy nhau.
+                if (res.status === 401 || res.status === 403) warnAuthOnce();
+                else if (typeof showToast === 'function') showToast('Chưa tạo được phòng, bạn thử lại nhé.', 'error');
                 return;
             }
         } catch (e) {
@@ -585,9 +622,11 @@
         await window.campfireEnterRoom(code, password);
     };
     window.campfireEnterRoom = async function (code, password) {
+        if (!(await ensureRoomAuth(true))) return;
         try {
             var res = await fetch(FIREBASE_DB_URL + '/campfireRooms/' + encodeURIComponent(code) + '/meta.json?_=' + Date.now(), { cache: 'no-store' });
             var meta = await res.json();
+            if (res.status === 401 || res.status === 403) { warnAuthOnce(); return; }
             if (!meta || meta.error) { if (typeof showToast === 'function') showToast('Không tìm thấy phòng ' + code, 'error'); return; }
             if (meta.password && meta.password !== (password || '')) {
                 var pw = window.prompt('Phòng "' + meta.name + '" có mật khẩu. Nhập mật khẩu:');
@@ -608,6 +647,11 @@
         try {
             var res = await fetch(FIREBASE_DB_URL + '/campfireRooms.json?shallow=true&_=' + Date.now(), { cache: 'no-store' });
             var data = await res.json();
+            if (res.status === 401 || res.status === 403) {
+                box.innerHTML = '<p class="cf-room-empty">Chưa tải được danh sách phòng: bạn đăng xuất rồi đăng nhập lại để vào Room nhé.</p>';
+                warnAuthOnce();
+                return;
+            }
             var codes = data && !data.error ? Object.keys(data) : [];
             if (!codes.length) { box.innerHTML = '<p class="cf-room-empty">Chưa có phòng nào. Bạn tạo phòng đầu tiên nhé!</p>'; return; }
             var metas = await Promise.all(codes.slice(-100).map(async function (code) {
@@ -650,10 +694,12 @@
         state.bubbles[state.me] = { text: text, ts: msg.ts };
         renderChat(); renderScene();
         try {
-            await fetch(db('messages'), {
+            var sendRes = await fetch(db('messages'), {
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(msg)
             });
+            if (sendRes.status === 401 || sendRes.status === 403) warnAuthOnce();
+            else if (!sendRes.ok) throw new Error('send-' + sendRes.status);
         } catch (e) {
             if (typeof showToast === 'function') showToast('Chưa gửi được tin nhắn, bạn thử lại nhé.', 'error');
         }

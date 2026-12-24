@@ -153,16 +153,42 @@ const FIREBASE_WEB_API_KEY = 'AIzaSyDfJqNENDtEAq3ywPuG3QTScplZrqAiLSA';
     window.vlcmFirebaseAuthEnabled = function () {
         return typeof FIREBASE_WEB_API_KEY === 'string' && FIREBASE_WEB_API_KEY.trim() !== '';
     };
+    // Mã xác thực lưu BỀN trong localStorage, cùng tuổi thọ với phiên
+    // đăng nhập bền (vlcm_session_v1): trước đây mã chỉ nằm trong
+    // sessionStorage nên đóng trình duyệt/mở phiên mới là phiên vẫn
+    // khôi phục (vào web không cần đăng nhập lại) nhưng mã Firebase
+    // biến mất — các nhánh Rules auth-only như campfire/campfireRooms
+    // (Room VLCM) bị 401 Permission denied trong khi phần còn lại của
+    // web (Rules đang mở) vẫn chạy bình thường. Đăng xuất xóa cả hai.
+    function readStoredToken(key) {
+        try {
+            var value = localStorage.getItem(key);
+            if (value) return value;
+            // Chuyển mã cũ từ sessionStorage sang localStorage một lần.
+            value = sessionStorage.getItem(key);
+            if (value) {
+                localStorage.setItem(key, value);
+                sessionStorage.removeItem(key);
+            }
+            return value;
+        } catch (e) { return null; }
+    }
     function storeTokens(data) {
         try {
-            if (data.idToken) sessionStorage.setItem(TOKEN_KEY, data.idToken);
-            if (data.refreshToken) sessionStorage.setItem(REFRESH_KEY, data.refreshToken);
+            if (data.idToken) localStorage.setItem(TOKEN_KEY, data.idToken);
+            if (data.refreshToken) localStorage.setItem(REFRESH_KEY, data.refreshToken);
             var expiresIn = Number(data.expiresIn) || 3600;
-            sessionStorage.setItem(TOKEN_EXP_KEY, String(Date.now() + expiresIn * 1000));
+            localStorage.setItem(TOKEN_EXP_KEY, String(Date.now() + expiresIn * 1000));
+            sessionStorage.removeItem(TOKEN_KEY);
+            sessionStorage.removeItem(REFRESH_KEY);
+            sessionStorage.removeItem(TOKEN_EXP_KEY);
         } catch (e) {}
     }
     window.vlcmClearAuthTokens = function () {
         try {
+            localStorage.removeItem(TOKEN_KEY);
+            localStorage.removeItem(REFRESH_KEY);
+            localStorage.removeItem(TOKEN_EXP_KEY);
             sessionStorage.removeItem(TOKEN_KEY);
             sessionStorage.removeItem(REFRESH_KEY);
             sessionStorage.removeItem(TOKEN_EXP_KEY);
@@ -212,55 +238,92 @@ const FIREBASE_WEB_API_KEY = 'AIzaSyDfJqNENDtEAq3ywPuG3QTScplZrqAiLSA';
     window.vlcmAuthSendPasswordReset = async function (email) {
         return identityToolkit('sendOobCode', { requestType: 'PASSWORD_RESET', email: email });
     };
-    async function freshIdToken() {
-        var token = null, exp = 0, refresh = null;
-        try {
-            token = sessionStorage.getItem(TOKEN_KEY);
-            exp = Number(sessionStorage.getItem(TOKEN_EXP_KEY)) || 0;
-            refresh = sessionStorage.getItem(REFRESH_KEY);
-        } catch (e) {}
-        if (token && Date.now() < exp - 60000) return token;
-        if (!refresh || !window.vlcmFirebaseAuthEnabled()) return token;
-        try {
-            var res = await fetch(
-                'https://securetoken.googleapis.com/v1/token?key=' +
-                encodeURIComponent(FIREBASE_WEB_API_KEY.trim()),
-                {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(refresh)
-                });
-            var data = await res.json().catch(function () { return {}; });
-            if (res.ok && data.id_token) {
-                storeTokens({
-                    idToken: data.id_token,
-                    refreshToken: data.refresh_token,
-                    expiresIn: data.expires_in
-                });
-                return data.id_token;
-            }
-        } catch (e) {}
-        return token;
+    var refreshInFlight = null;
+    async function freshIdToken(forceRefresh) {
+        var token = readStoredToken(TOKEN_KEY);
+        var exp = Number(readStoredToken(TOKEN_EXP_KEY)) || 0;
+        var refresh = readStoredToken(REFRESH_KEY);
+        if (!forceRefresh && token && Date.now() < exp - 60000) return token;
+        if (!refresh || !window.vlcmFirebaseAuthEnabled()) {
+            // Mã đã hết hạn mà không làm mới được: bỏ mã cũ thay vì gắn
+            // mã hết hạn vào mọi yêu cầu (Firebase trả 401 cho cả nhánh
+            // Rules đang mở khi auth không hợp lệ).
+            if (token && Date.now() >= exp) { window.vlcmClearAuthTokens(); return null; }
+            return token;
+        }
+        if (!refreshInFlight) {
+            refreshInFlight = (async function () {
+                try {
+                    var res = await originalFetch(
+                        'https://securetoken.googleapis.com/v1/token?key=' +
+                        encodeURIComponent(FIREBASE_WEB_API_KEY.trim()),
+                        {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(refresh)
+                        });
+                    var data = await res.json().catch(function () { return {}; });
+                    if (res.ok && data.id_token) {
+                        storeTokens({
+                            idToken: data.id_token,
+                            refreshToken: data.refresh_token,
+                            expiresIn: data.expires_in
+                        });
+                        return data.id_token;
+                    }
+                    // Refresh token bị thu hồi/hết hiệu lực (đổi mật khẩu,
+                    // tài khoản bị khóa...): xóa sạch để web báo đăng nhập
+                    // lại thay vì kẹt 401 âm thầm.
+                    if (res.status === 400 || res.status === 401 || res.status === 403) {
+                        window.vlcmClearAuthTokens();
+                        return null;
+                    }
+                } catch (e) { /* lỗi mạng: giữ mã cũ nếu còn hạn */ }
+                return token && Date.now() < exp ? token : null;
+            })();
+            refreshInFlight.then(function () { refreshInFlight = null; },
+                                   function () { refreshInFlight = null; });
+        }
+        return refreshInFlight;
     }
+    // Cho các tính năng bắt buộc auth (Room VLCM) kiểm tra trước khi gọi
+    // Firebase, để báo đúng "đăng nhập lại" thay vì lỗi Rules khó hiểu.
+    window.vlcmEnsureAuthToken = function () { return freshIdToken(false); };
 
     // Tự kèm mã xác thực vào mọi yêu cầu tới Realtime Database, để khi cô
     // bật database.rules.json thì toàn bộ web (ví, lịch sử, cộng đồng...)
     // vẫn chạy mà không phải sửa từng chỗ gọi fetch.
     var originalFetch = window.fetch.bind(window);
     window.fetch = async function (input, init) {
+        var dbUrl = null, usedToken = null;
         try {
             var url = typeof input === 'string' ? input : (input && input.url);
             if (url && typeof FIREBASE_DB_URL !== 'undefined' &&
                 url.indexOf(FIREBASE_DB_URL) === 0 && url.indexOf('auth=') === -1) {
-                var token = await freshIdToken();
-                if (token) {
-                    url += (url.indexOf('?') === -1 ? '?' : '&') + 'auth=' + encodeURIComponent(token);
+                dbUrl = url;
+                usedToken = await freshIdToken();
+                if (usedToken) {
+                    url += (url.indexOf('?') === -1 ? '?' : '&') + 'auth=' + encodeURIComponent(usedToken);
                     if (typeof input === 'string') input = url;
                     else input = new Request(url, input);
                 }
             }
         } catch (e) { /* lỗi gắn mã không được làm hỏng yêu cầu gốc */ }
-        return originalFetch(input, init);
+        var res = await originalFetch(input, init);
+        // 401 dù đã gắn mã: mã có thể vừa hết hạn/bị thu hồi giữa chừng.
+        // Ép làm mới một lần rồi thử lại đúng yêu cầu đó (chỉ với yêu cầu
+        // dạng chuỗi + init, thân yêu cầu dùng lại được).
+        if (res.status === 401 && dbUrl && usedToken && typeof input === 'string') {
+            try {
+                var newToken = await freshIdToken(true);
+                if (newToken && newToken !== usedToken) {
+                    var retryUrl = dbUrl + (dbUrl.indexOf('?') === -1 ? '?' : '&') +
+                        'auth=' + encodeURIComponent(newToken);
+                    return originalFetch(retryUrl, init);
+                }
+            } catch (e) { /* giữ nguyên kết quả 401 gốc */ }
+        }
+        return res;
     };
 
     // Xác thực đăng nhập: Firebase Auth (nếu đã bật) là nguồn đúng chính;
