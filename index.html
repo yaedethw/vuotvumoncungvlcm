@@ -54,14 +54,14 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-    <link rel="stylesheet" href="css/vlcm.css?v=358">
-    <link rel="stylesheet" href="css/vlcm-plus.css?v=358">
-    <link rel="stylesheet" href="css/graph-plotter.css?v=358">
-    <link rel="stylesheet" href="css/lab-toolbox.css?v=358">
-    <link rel="stylesheet" href="css/campfire.css?v=358">
-    <link rel="stylesheet" href="css/weakness-daily.css?v=358">
-    <link rel="stylesheet" href="css/khao-thi.css?v=358">
-    <link rel="stylesheet" href="css/analytics.css?v=358">
+    <link rel="stylesheet" href="css/vlcm.css?v=359">
+    <link rel="stylesheet" href="css/vlcm-plus.css?v=359">
+    <link rel="stylesheet" href="css/graph-plotter.css?v=359">
+    <link rel="stylesheet" href="css/lab-toolbox.css?v=359">
+    <link rel="stylesheet" href="css/campfire.css?v=359">
+    <link rel="stylesheet" href="css/weakness-daily.css?v=359">
+    <link rel="stylesheet" href="css/khao-thi.css?v=359">
+    <link rel="stylesheet" href="css/analytics.css?v=359">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -392,108 +392,39 @@
             <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/40 z-20 hidden md:hidden"></div>
 
             <!-- Sidebar -->
-            <aside id="main-sidebar" class="w-[292px] bg-white border-r border-gray-200 flex-col py-6 px-4 hidden md:flex shrink-0 fixed md:static inset-y-0 left-0 z-30 h-full overflow-y-auto">
-                <nav class="flex-1 space-y-2">
-                    <a href="javascript:void(0)" onclick="switchView('home')" id="nav-home" class="nav-item active flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
-                        <i class="fa-solid fa-house w-5 text-center text-gray-400"></i> Trang chủ
-                    </a>
-
-                    <!-- PHÒNG LUYỆN THI: vào thẳng trang giới thiệu, không menu con -->
-                    <a href="javascript:void(0)" onclick="switchView('practice-hub')" id="nav-practice-hub" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0 text-custom-red" aria-hidden="true">
-                            <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline>
-                            <line x1="13" y1="19" x2="19" y2="13"></line>
-                            <line x1="16" y1="16" x2="20" y2="20"></line>
-                            <line x1="19" y1="21" x2="21" y2="19"></line>
-                            <polyline points="12 9 18 3 21 3 21 6 15 12"></polyline>
-                            <line x1="9" y1="12" x2="6.5" y2="14.5"></line>
-                            <line x1="12" y1="15" x2="9.5" y2="17.5"></line>
-                            <line x1="5" y1="13" x2="11" y2="19"></line>
-                            <line x1="8" y1="16" x2="4" y2="20"></line>
-                            <line x1="5" y1="21" x2="3" y2="19"></line>
-                        </svg>
-                        <span>Phòng luyện thi</span>
-                    </a>
-
-                    <!-- NHÓM GỘP: KHÓA HỌC CỦA TÔI (TSA, HSA, THPT) -->
-                    <div>
-                        <button type="button" id="btn-courses-menu" onclick="toggleCoursesMenu()"
-                                class="w-full nav-item flex items-center justify-between px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm cursor-pointer">
-                            <span class="flex items-center gap-3">
-                                <i class="fa-solid fa-book w-5 text-center text-amber-500"></i>
-                                <span>Khóa học của tôi</span>
-                            </span>
-                            <i id="courses-menu-arrow" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform duration-200"></i>
-                        </button>
-
-                        <!-- 3 khóa học sổ xuống -->
-                        <div id="courses-submenu" class="hidden animate-view mt-1.5 ml-4 pl-3 border-l-2 border-gray-100 space-y-1">
-                            <a href="javascript:void(0)" onclick="switchView('course-tsa-list')" id="nav-course-tsa-list" class="nav-item flex items-center gap-3 px-3 py-2.5 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
-                                <i class="fa-solid fa-file-pen w-4 text-center text-purple-500"></i> Khóa học TSA
-                            </a>
-                            <a href="javascript:void(0)" onclick="switchView('course-hsa-list')" id="nav-course-hsa-list" class="nav-item flex items-center gap-3 px-3 py-2.5 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
-                                <i class="fa-solid fa-compass-drafting w-4 text-center text-emerald-500"></i> Khóa học HSA
-                            </a>
-                            <a href="javascript:void(0)" onclick="switchView('course-thpt-list')" id="nav-course-thpt-list" class="nav-item flex items-center gap-3 px-3 py-2.5 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
-                                <i class="fa-solid fa-graduation-cap w-4 text-center text-blue-500"></i> Khóa học THPT
-                            </a>
+            <aside id="main-sidebar" class="vlcm-rail-sidebar w-[300px] flex-col hidden md:flex shrink-0 fixed md:static inset-y-0 left-0 z-30 h-full overflow-y-auto">
+                <div class="sb-brand" aria-hidden="true">V</div>
+                <nav class="flex-1">
+                    <a href="javascript:void(0)" onclick="switchView('home')" id="nav-home" class="nav-item active"><i class="fa-solid fa-house"></i><span class="sb-label">Trang chủ</span></a>
+                    <div class="sb-group-title sb-title-teal">HỌC TẬP</div>
+                    <div class="sb-group sb-group-teal">
+                        <a href="javascript:void(0)" onclick="switchView('practice-hub')" id="nav-practice-hub" class="nav-item "><i class="fa-solid fa-bullseye"></i><span class="sb-label">Phòng luyện thi</span></a>
+                        <div>
+                            <button type="button" id="btn-courses-menu" onclick="toggleCoursesMenu()" class="w-full nav-item">
+                                <i class="fa-solid fa-book-open"></i><span class="sb-label">Khóa học của tôi</span>
+                                <i id="courses-menu-arrow" class="fa-solid fa-chevron-down sb-arrow"></i>
+                            </button>
+                            <div id="courses-submenu" class="hidden animate-view">
+                                <a href="javascript:void(0)" onclick="switchView('course-tsa-list')" id="nav-course-tsa-list" class="nav-item sb-sub"><i class="fa-solid fa-file-pen"></i><span class="sb-label">Khóa học TSA</span></a>
+                                <a href="javascript:void(0)" onclick="switchView('course-hsa-list')" id="nav-course-hsa-list" class="nav-item sb-sub"><i class="fa-solid fa-compass-drafting"></i><span class="sb-label">Khóa học HSA</span></a>
+                                <a href="javascript:void(0)" onclick="switchView('course-thpt-list')" id="nav-course-thpt-list" class="nav-item sb-sub"><i class="fa-solid fa-graduation-cap"></i><span class="sb-label">Khóa học THPT</span></a>
+                            </div>
                         </div>
+                        <a href="javascript:void(0)" onclick="switchView('documents')" id="nav-documents" class="nav-item "><i class="fa-solid fa-folder-open"></i><span class="sb-label">Tài liệu học tập</span></a>
                     </div>
-
-                    <a href="javascript:void(0)" onclick="switchView('campfire')" id="nav-campfire" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-1">
-                        <i class="fa-solid fa-fire w-5 text-center text-red-500"></i> <span style="white-space:normal;line-height:1.25">Phòng Thực Chiến &amp; Room VLCM</span>
-                    </a>
-                    <a href="javascript:void(0)" onclick="switchView('documents')" id="nav-documents" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
-                        <i class="fa-solid fa-folder-open w-5 text-center text-gray-400"></i> Tài liệu học tập
-                    </a>
-                    <a href="javascript:void(0)" onclick="switchView('history')" id="nav-history" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
-                        <i class="fa-solid fa-clock-rotate-left w-5 text-center text-gray-400"></i> Lịch sử làm bài
-                    </a>
-                    <a href="javascript:void(0)" onclick="switchView('weakness')" id="nav-weakness" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
-                        <i class="fa-solid fa-chart-column w-5 text-center text-rose-500"></i> Phân tích điểm yếu
-                    </a>
-                    <a href="javascript:void(0)" onclick="switchView('khao-thi')" id="nav-khao-thi" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
-                        Khảo thí
-                    </a>
-                    <a href="javascript:void(0)" onclick="switchView('analytics')" id="nav-analytics" class="hidden nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm mt-2">
-                        <i class="fa-solid fa-chart-line w-5 text-center text-emerald-500"></i> 📈 Thống kê truy cập
-                    </a>
+                    <div class="sb-group-title sb-title-orange">KHẢO THÍ &amp; THEO DÕI</div>
+                    <div class="sb-group sb-group-orange">
+                        <a href="javascript:void(0)" onclick="switchView('khao-thi')" id="nav-khao-thi" class="nav-item "><i class="fa-solid fa-clipboard-check"></i><span class="sb-label">Khảo thí</span></a>
+                        <a href="javascript:void(0)" onclick="switchView('campfire')" id="nav-campfire" class="nav-item "><i class="fa-solid fa-users"></i><span class="sb-label">Phòng Thực Chiến &amp; Room VLCM</span></a>
+                        <a href="javascript:void(0)" onclick="switchView('history')" id="nav-history" class="nav-item "><i class="fa-solid fa-clock-rotate-left"></i><span class="sb-label">Lịch sử làm bài</span></a>
+                        <a href="javascript:void(0)" onclick="switchView('weakness')" id="nav-weakness" class="nav-item "><i class="fa-solid fa-chart-column"></i><span class="sb-label">Phân tích điểm yếu</span></a>
+                        <a href="javascript:void(0)" onclick="switchView('analytics')" id="nav-analytics" class="nav-item hidden"><i class="fa-solid fa-chart-line"></i><span class="sb-label">Thống kê truy cập</span></a>
+                        <a href="javascript:void(0)" onclick="switchView('settings')" id="nav-settings" class="nav-item "><i class="fa-solid fa-gear"></i><span class="sb-label">Cài đặt tài khoản</span></a>
+                    </div>
                 </nav>
-
-                <!-- KHỐI CHUỖI HỌC TẬP (STREAK) -->
-                <div id="vlcm-streak-corner" class="mt-4 mb-2 bg-gradient-to-br from-orange-50 to-red-50 border border-orange-100 rounded-xl p-4 flex flex-wrap items-center gap-3 shadow-sm relative group cursor-default">
-                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm text-orange-500 text-lg shrink-0">
-                        <span id="streak-icon" class="inline-flex items-center justify-center"></span>
-                    </div>
-                    <div>
-                        <div class="text-[10px] font-extrabold text-orange-800 uppercase tracking-widest">Chuỗi học tập</div>
-                        <div class="text-lg font-black text-orange-600 leading-none mt-1"><span id="streak-days-count">0</span> ngày</div>
-                    </div>
-                    <div id="vlcm-streak-week" class="w-full"></div>
-                    <div id="vlcm-study-reminder" class="w-full"></div>
-                    <div id="vlcm-streak-teacher" class="hidden w-full items-center gap-2">
-                        <span class="text-[11px] font-bold text-orange-800">👩‍🏫 Chỉnh streak:</span>
-                        <input id="vlcm-streak-input" type="number" min="0" max="999" class="w-20 rounded-lg border border-orange-200 px-2 py-1 text-sm font-bold" placeholder="Số ngày">
-                        <button type="button" onclick="vlcmTeacherSetStreak()" class="rounded-lg bg-orange-600 text-white text-xs font-black px-3 py-1.5">Đặt</button>
-                    </div>
-                    
-                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-gray-800 text-white text-xs p-2.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none text-center z-50 shadow-lg">
-                        Hoàn thành ít nhất 1 bài thi mỗi ngày để duy trì ngọn lửa! 🔥
-                        <div class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-                    </div>
-                </div>
-
-                <div class="border-t border-gray-100 pt-4 mt-2">
-                    <a href="javascript:void(0)" onclick="switchView('settings')" id="nav-settings" class="nav-item flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50 hover:text-navy font-semibold transition-colors text-sm">
-                        <i class="fa-solid fa-gear w-5 text-center text-gray-400"></i> Cài đặt tài khoản
-                    </a>
-                </div>
-                <!-- KHỐI LIÊN KẾT MẠNG XÃ HỘI -->
-                <div class="border-t border-gray-100 pt-4 mt-4 px-2">
-                    <div class="text-xs font-extrabold text-custom-red uppercase tracking-wider mb-3 px-2">
-                        LIÊN KẾT
-                    </div>
-                    <div class="space-y-2">
+                <div class="sb-links">
+                    <div class="sb-group-title sb-title-links">LIÊN KẾT</div>
+                    <div class="sb-links-list">
                         <!-- Facebook -->
                         <a href="https://www.facebook.com/profile.php?id=61594327412021" target="_blank" rel="noopener noreferrer"
                            class="flex items-center gap-3 px-2 py-1.5 rounded-xl hover:bg-red-50/70 transition-all group">
@@ -551,6 +482,27 @@
                             </svg>
                             <span class="text-sm font-semibold text-custom-red group-hover:underline">Youtube</span>
                         </a>
+                    </div>
+                </div>
+                <div id="vlcm-streak-corner" class="mt-4 mb-2 bg-gradient-to-br from-orange-50 to-red-50 border border-orange-100 rounded-xl p-4 flex flex-wrap items-center gap-3 shadow-sm relative group cursor-default">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm text-orange-500 text-lg shrink-0">
+                        <span id="streak-icon" class="inline-flex items-center justify-center"></span>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-extrabold text-orange-800 uppercase tracking-widest">Chuỗi học tập</div>
+                        <div class="text-lg font-black text-orange-600 leading-none mt-1"><span id="streak-days-count">0</span> ngày</div>
+                    </div>
+                    <div id="vlcm-streak-week" class="w-full"></div>
+                    <div id="vlcm-study-reminder" class="w-full"></div>
+                    <div id="vlcm-streak-teacher" class="hidden w-full items-center gap-2">
+                        <span class="text-[11px] font-bold text-orange-800">👩‍🏫 Chỉnh streak:</span>
+                        <input id="vlcm-streak-input" type="number" min="0" max="999" class="w-20 rounded-lg border border-orange-200 px-2 py-1 text-sm font-bold" placeholder="Số ngày">
+                        <button type="button" onclick="vlcmTeacherSetStreak()" class="rounded-lg bg-orange-600 text-white text-xs font-black px-3 py-1.5">Đặt</button>
+                    </div>
+                    
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-gray-800 text-white text-xs p-2.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none text-center z-50 shadow-lg">
+                        Hoàn thành ít nhất 1 bài thi mỗi ngày để duy trì ngọn lửa! 🔥
+                        <div class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
                     </div>
                 </div>
             </aside>
@@ -2219,31 +2171,31 @@
         </div>
     </div>
 
-    <script src="data/exams-meta.js?v=358"></script>
+    <script src="data/exams-meta.js?v=359"></script>
     <!-- Câu hỏi tách theo từng đề trong data/questions/, chỉ tải khi mở đề (js/exam-data-loader.js) -->
-    <script src="js/exam-data-loader.js?v=358"></script>
-    <script src="data/courses.js?v=358"></script>
-    <script src="data/library.js?v=358"></script>
-    <script src="js/core.js?v=358"></script>
-    <script src="js/vlcm-security.js?v=358"></script>
-    <script src="js/auth.js?v=358"></script>
-    <script src="js/courses.js?v=358"></script>
-    <script src="js/home-community.js?v=358"></script>
-    <script src="js/settings-library.js?v=358"></script>
-    <script src="js/exam.js?v=358"></script>
-    <script src="js/history.js?v=358"></script>
-    <script src="js/realtime.js?v=358"></script>
-    <script src="js/gemini-countdown.js?v=358"></script>
-    <script src="js/mixed-combo.js?v=358"></script>
-    <script src="js/wallet.js?v=358"></script>
-    <script src="js/guard.js?v=358"></script>
-    <script src="js/vlcm-plus.js?v=358"></script>
-    <script src="js/graph-plotter.js?v=358"></script>
-    <script src="js/lab-toolbox.js?v=358"></script>
-    <script src="js/lab-catalog.js?v=358"></script>
-    <script src="js/campfire.js?v=358"></script>
-    <script src="js/weakness-daily.js?v=358"></script>
-    <script src="js/khao-thi.js?v=358"></script>
-    <script src="js/analytics.js?v=358"></script>
+    <script src="js/exam-data-loader.js?v=359"></script>
+    <script src="data/courses.js?v=359"></script>
+    <script src="data/library.js?v=359"></script>
+    <script src="js/core.js?v=359"></script>
+    <script src="js/vlcm-security.js?v=359"></script>
+    <script src="js/auth.js?v=359"></script>
+    <script src="js/courses.js?v=359"></script>
+    <script src="js/home-community.js?v=359"></script>
+    <script src="js/settings-library.js?v=359"></script>
+    <script src="js/exam.js?v=359"></script>
+    <script src="js/history.js?v=359"></script>
+    <script src="js/realtime.js?v=359"></script>
+    <script src="js/gemini-countdown.js?v=359"></script>
+    <script src="js/mixed-combo.js?v=359"></script>
+    <script src="js/wallet.js?v=359"></script>
+    <script src="js/guard.js?v=359"></script>
+    <script src="js/vlcm-plus.js?v=359"></script>
+    <script src="js/graph-plotter.js?v=359"></script>
+    <script src="js/lab-toolbox.js?v=359"></script>
+    <script src="js/lab-catalog.js?v=359"></script>
+    <script src="js/campfire.js?v=359"></script>
+    <script src="js/weakness-daily.js?v=359"></script>
+    <script src="js/khao-thi.js?v=359"></script>
+    <script src="js/analytics.js?v=359"></script>
 </body>
 </html>
