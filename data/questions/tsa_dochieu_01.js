@@ -67,11 +67,11 @@
    "dị nguyên"
   ],
   "correctAnswer": [
-   "dị nguyên",
+   "dị ứng",
    "miễn dịch",
    "điều trị"
   ],
-  "explanation": "Đoạn [3] nêu nguyên tắc của AIT là đưa vào cơ thể một lượng dị nguyên với liều tăng dần để tạo hiện tượng dung nạp miễn dịch đối với loại dị nguyên đó, thường bằng đường tiêm dưới da (SCIT) hoặc ngậm dưới lưỡi (SLIT), giúp ngăn ngừa tái phát về sau.\nVậy thứ tự đúng là: chất gây dị nguyên — dung nạp miễn dịch — sau khi ngừng điều trị.\nĐáp án: dị nguyên; miễn dịch; điều trị."
+  "explanation": "Đoạn [3] nêu nguyên tắc của AIT là đưa vào cơ thể một lượng dị nguyên (chất gây dị ứng) với liều tăng dần để tạo hiện tượng dung nạp miễn dịch đối với loại dị nguyên đó, thường bằng đường tiêm dưới da (SCIT) hoặc ngậm dưới lưỡi (SLIT), giúp ngăn ngừa tái phát về sau.\nVậy thứ tự đúng là: chất gây dị ứng — dung nạp miễn dịch — sau khi ngừng điều trị.\nĐáp án: dị ứng; miễn dịch; điều trị."
  },
  {
   "id": 3107,
