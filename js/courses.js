@@ -146,34 +146,40 @@
             currentTsaCourseSectionId = null;
             currentTsaCourseModuleId = null;
             currentTsaCourseLessonIndex = null;
-            setTsaCourseSubtitle('Ba cabin vòng quay, bấm cabin để vào phần thi.');
+            setTsaCourseSubtitle('Ba tuyến metro, bấm vào ga để lên tàu học.');
 
             const sections = getTsaCourseSections();
             if (!sections.length) { container.innerHTML = ''; return; }
-            const cabinMeta = {
-                math: { symbol: 'π', short: 'TOÁN', pos: 'top' },
-                science: { symbol: 'Σ', short: 'KHOA HỌC', pos: 'right' },
-                reading: { symbol: '§', short: 'ĐỌC HIỂU', pos: 'left' }
+            const trainMeta = {
+                math: { symbol: 'π', short: 'TOÁN', pos: 'left' },
+                science: { symbol: 'Σ', short: 'KHOA HỌC', pos: 'mid' },
+                reading: { symbol: '§', short: 'ĐỌC HIỂU', pos: 'right' }
             };
-            const metaFor = section => cabinMeta[section.id] || { symbol: '★', short: section.title.toUpperCase(), pos: 'top' };
+            const metaFor = section => trainMeta[section.id] || { symbol: '★', short: section.title.toUpperCase(), pos: 'left' };
 
-            const cabinsHTML = sections.map(section => {
+            const linesHTML = sections.map(section => {
                 const meta = metaFor(section);
                 return `
-                    <button type="button" class="vlcm-wheel-cabin cabin-${meta.pos}" onclick="openTsaCourseSection('${section.id}')" aria-label="Vào phần ${section.title}">
-                        <span class="vlcm-wheel-cabin-roof" aria-hidden="true"></span>
-                        <span class="vlcm-wheel-cabin-window" aria-hidden="true">${meta.symbol}</span>
-                        <span class="vlcm-wheel-cabin-name">${meta.short}</span>
-                    </button>`;
+                    <div class="vlcm-metro-line">
+                        <span class="vlcm-metro-station" style="left:14%"></span>
+                        <span class="vlcm-metro-station" style="left:38%"></span>
+                        <span class="vlcm-metro-station" style="left:62%"></span>
+                        <span class="vlcm-metro-station" style="left:86%"></span>
+                        <button type="button" class="vlcm-metro-train train-${meta.pos}" onclick="openTsaCourseSection('${section.id}')" aria-label="Vào ga ${section.title}">
+                            <span class="vlcm-metro-windows" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                            <span class="vlcm-metro-train-name">${meta.symbol} ${meta.short}</span>
+                            <span class="vlcm-metro-wheels" aria-hidden="true"><i></i><i></i></span>
+                        </button>
+                    </div>`;
             }).join('');
 
             const cardsHTML = sections.map(section => {
-                const chips = section.modules.map(module => `<span class="vlcm-wheel-chip">${module.title.replace('Tổng ôn & phương pháp kĩ năng', 'Tổng ôn kĩ năng')}</span>`).join('');
+                const chips = section.modules.map(module => `<span class="vlcm-metro-chip">${module.title.replace('Tổng ôn & phương pháp kĩ năng', 'Tổng ôn kĩ năng')}</span>`).join('');
                 return `
-                    <div class="vlcm-wheel-card">
-                        <h3 class="vlcm-wheel-card-title">${section.title}</h3>
-                        <div class="vlcm-wheel-chips">${chips}</div>
-                        <button type="button" class="vlcm-course-start vlcm-wheel-start" onclick="openTsaCourseSection('${section.id}')" aria-label="Bắt đầu học ${section.title}">Bắt đầu học</button>
+                    <div class="vlcm-metro-card">
+                        <h3 class="vlcm-metro-card-title">${section.title}</h3>
+                        <div class="vlcm-metro-chips">${chips}</div>
+                        <button type="button" class="vlcm-course-start vlcm-metro-start" onclick="openTsaCourseSection('${section.id}')" aria-label="Vào ga ${section.title}">Vào ga</button>
                     </div>`;
             }).join('');
 
@@ -185,24 +191,9 @@
                 </div>` : '';
 
             container.innerHTML = `<div class="animate-view">
-                <div class="vlcm-wheel-wrap">
-                    <div class="vlcm-wheel" role="group" aria-label="Vòng quay ba phần thi TSA">
-                        <svg class="vlcm-wheel-svg" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-                            <circle cx="300" cy="300" r="252" fill="none" stroke="#4f46e5" stroke-width="10"/>
-                            <circle cx="300" cy="300" r="196" fill="none" stroke="#a5b4fc" stroke-width="4"/>
-                            ${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="300" y1="300" x2="${(300+252*Math.cos(r)).toFixed(1)}" y2="${(300+252*Math.sin(r)).toFixed(1)}" stroke="#c7d2fe" stroke-width="5"/>`}).join('')}
-                            ${[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>{const r=a*Math.PI/180;return `<circle cx="${(300+252*Math.cos(r)).toFixed(1)}" cy="${(300+252*Math.sin(r)).toFixed(1)}" r="10" fill="#f6c453" stroke="#312e81" stroke-width="3"/>`}).join('')}
-                            <line x1="300" y1="318" x2="168" y2="540" stroke="#312e81" stroke-width="20" stroke-linecap="round"/>
-                            <line x1="300" y1="318" x2="432" y2="540" stroke="#312e81" stroke-width="20" stroke-linecap="round"/>
-                            <circle cx="300" cy="300" r="62" fill="#312e81" stroke="#f6c453" stroke-width="7"/>
-                            <text x="300" y="318" text-anchor="middle" font-size="42" font-weight="900" fill="#fff" font-family="inherit">TSA</text>
-                            <text x="492" y="112" font-size="34" fill="#f6c453">★</text>
-                            <text x="96" y="500" font-size="30" fill="#f6c453">★</text>
-                            <text x="520" y="470" font-size="36" fill="#f6c453">★</text>
-                        </svg>
-                        ${cabinsHTML}
-                    </div>
-                    <div class="vlcm-wheel-cards">${cardsHTML}</div>
+                <div class="vlcm-metro-wrap">
+                    <div class="vlcm-metro" role="group" aria-label="Ba tuyến metro ba phần thi TSA">${linesHTML}</div>
+                    <div class="vlcm-metro-cards">${cardsHTML}</div>
                 </div>
                 ${genericHTML}
             </div>`;
