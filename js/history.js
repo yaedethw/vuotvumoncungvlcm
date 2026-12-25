@@ -715,7 +715,7 @@
             const innerW = width - padL - padR, innerH = height - padT - padB;
             const xAt = i => points.length <= 1 ? padL + innerW / 2 : padL + (i / (points.length - 1)) * innerW;
             const yAt = percent => padT + (1 - Math.max(0, Math.min(100, percent)) / 100) * innerH;
-            const color = selected.type === 'THPT' ? '#3b82f6' : selected.type === 'HSA' ? '#10b981' : '#ef4444';
+            const color = selected.type === 'THPT' ? '#312e81' : selected.type === 'HSA' ? '#4f46e5' : '#6366f1';
             const grid = [0, 25, 50, 75, 100].map(value => `
                 <line x1="${padL}" y1="${yAt(value)}" x2="${width - padR}" y2="${yAt(value)}" class="assess-chart-grid"></line>
                 <text x="${padL - 10}" y="${yAt(value) + 5}" text-anchor="end" class="assess-chart-axis">${value}%</text>`).join('');
@@ -915,39 +915,44 @@
             }
 
             const assessment = buildLearningAssessment(entries, currentUser);
-            const mainTabs = `
-                <div class="history-main-tabs" role="tablist" aria-label="Biểu đồ điểm và lịch sử làm bài">
-                    <button type="button" role="tab" aria-selected="${historyMainTab === 'assessment' ? 'true' : 'false'}"
-                        class="history-main-tab history-main-tab-assess ${historyMainTab === 'assessment' ? 'active' : ''}"
-                        onclick="setHistoryMainTab('assessment')">
-                        <i class="fa-solid fa-chart-line"></i>
-                        <span>Biểu đồ điểm</span>
-                        <small>Điểm qua từng bài làm</small>
-                    </button>
-                    <button type="button" role="tab" aria-selected="${historyMainTab === 'history' ? 'true' : 'false'}"
-                        class="history-main-tab history-main-tab-list ${historyMainTab === 'history' ? 'active' : ''}"
-                        onclick="setHistoryMainTab('history')">
-                        <i class="fa-solid fa-clock-rotate-left"></i>
-                        <span>Lịch sử làm bài</span>
-                        <small>${entries.length} bài đã làm · xem lại đáp án</small>
-                    </button>
-                </div>`;
-            container.innerHTML = mainTabs + (historyMainTab === 'assessment'
-                ? renderLearningAssessmentHTML(assessment)
-                : `
-                <div class="history-type-grid">${typeCards}</div>
-                <div class="history-panel">
-                    <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
-                        <div>
-                            <h2 class="text-lg font-extrabold text-navy">Bài đã làm · ${historyFilterType}</h2>
-                            <p class="text-sm text-gray-500 mt-0.5">Đang xem: ${activeSubject ? escapeHtml(activeSubject.label) : 'Tất cả'} · ${filtered.length} bài</p>
+            const latest = entries[0] || null;
+            // Giữ nguyên nút Sổ câu sai (kèm huy hiệu số câu) trong index.html,
+            // chỉ dời nó vào cột phải của bố cục mới mỗi lần vẽ lại.
+            const wrongBtn = document.querySelector('#view-history .history-wrong-btn');
+            if (wrongBtn) wrongBtn.remove();
+            container.innerHTML = `
+            <section class="history-shell">
+                <div class="history-layout">
+                    <div class="history-side">
+                        <h1 class="history-title">Lịch sử làm bài</h1>
+                        <p class="history-subtitle">Xem biểu đồ điểm qua từng bài làm, ôn sổ câu sai, hoặc xem lại đáp án từng bài đã làm.</p>
+                        <div class="history-summary">
+                            <div class="history-summary-item"><span>Tổng bài đã làm</span><strong>${entries.length}</strong></div>
+                            <div class="history-summary-item"><span>Số báo danh</span><strong>${currentUser && currentUser.sbd ? escapeHtml(currentUser.sbd) : 'Chưa có'}</strong></div>
+                            <div class="history-summary-item history-summary-wide"><span>Bài gần nhất</span><strong>${latest ? escapeHtml(latest.examName || 'Bài thi') : 'Chưa có bài nào'}</strong>${latest && latest.date ? `<small>${escapeHtml(latest.date)}</small>` : ''}</div>
                         </div>
-                        <span class="text-xs font-bold text-gray-500">${currentUser && currentUser.sbd ? 'Số báo danh <span class="vlcm-sbd-badge">' + escapeHtml(currentUser.sbd) + '</span> · ' : ''}Mới nhất ở trên</span>
+                        <p class="history-side-note">Nhận xét chuyên đề yếu/mạnh nằm ở mục Phân tích điểm yếu.</p>
                     </div>
-                    <div class="history-subject-row">${subjectChips}</div>
-                    ${listHTML}
+                    <div class="history-main">
+                        <div class="history-wrong-slot"></div>
+                        ${renderLearningAssessmentHTML(assessment)}
+                        <div class="history-panel">
+                            <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+                                <div>
+                                    <h2 class="history-panel-title">Bài đã làm · ${historyFilterType}</h2>
+                                    <p class="history-panel-sub">Đang xem: ${activeSubject ? escapeHtml(activeSubject.label) : 'Tất cả'} · ${filtered.length} bài</p>
+                                </div>
+                                <span class="history-panel-meta">${currentUser && currentUser.sbd ? 'SBD ' + escapeHtml(currentUser.sbd) + ' · ' : ''}Mới nhất ở trên</span>
+                            </div>
+                            <div class="history-subject-row">${subjectChips}</div>
+                            ${listHTML}
+                        </div>
+                    </div>
                 </div>
-            `);
+                <div class="history-type-grid">${typeCards}</div>
+            </section>`;
+            const wrongSlot = container.querySelector('.history-wrong-slot');
+            if (wrongBtn && wrongSlot) wrongSlot.appendChild(wrongBtn);
             const chartWrap = container.querySelector('.assess-chart-svg-wrap');
             if (chartWrap) chartWrap.scrollLeft = chartWrap.scrollWidth;
         }
