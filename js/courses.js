@@ -624,10 +624,16 @@
             } else {
                 bodyHTML = tsaLessonPartContentHTML(lesson, part.id).replace('tsa-lesson-panel mt-4', 'tsa-lesson-panel');
             }
+            const radioSymbol = section.id === 'science' ? 'Σ' : (section.id === 'reading' ? '§' : 'π');
             return `<section class="tsa-lesson-viewer">
-                        <p class="tsa-course-eyebrow text-xs font-extrabold uppercase tracking-[0.18em]" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}">${escapeHtml(section.title)} · ${escapeHtml(module.title)}${entry && entry.groupTitle ? ' · ' + escapeHtml(entry.groupTitle) : ''}${entry && entry.subgroupTitle ? ' · ' + escapeHtml(entry.subgroupTitle) : ''}</p>
-                        <h4 class="text-2xl font-black leading-tight mt-1">Bài ${entry ? entry.numberInGroup : lessonIndex + 1}: ${escapeHtml(lesson.title || '')}</h4>
-                        <p class="text-sm font-bold mt-1 mb-5" style="color:${part.color}"><i class="fa-solid ${part.icon} mr-2"></i>${escapeHtml(part.title)}</p>
+                        <div class="tsa-radio-head">
+                            <svg class="tsa-radio-mic" viewBox="0 0 220 190" aria-hidden="true"><g fill="none" stroke="#818cf8" stroke-width="5" stroke-linecap="round"><path d="M62 28a78 78 0 0 0 0 112"/><path d="M82 48a52 52 0 0 0 0 72"/><path d="M158 28a78 78 0 0 1 0 112"/><path d="M138 48a52 52 0 0 1 0 72"/></g><rect x="88" y="24" width="44" height="92" rx="22" fill="#4f46e5"/><text x="110" y="82" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">${radioSymbol}</text><path d="M110 116v34M72 166h76" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round"/></svg>
+                            <div class="min-w-0">
+                                <p class="tsa-course-eyebrow text-xs font-extrabold uppercase tracking-[0.18em]" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}">${escapeHtml(section.title)} · ${escapeHtml(module.title)}${entry && entry.groupTitle ? ' · ' + escapeHtml(entry.groupTitle) : ''}${entry && entry.subgroupTitle ? ' · ' + escapeHtml(entry.subgroupTitle) : ''}</p>
+                                <h4 class="text-2xl font-black leading-tight mt-1">Bài ${entry ? entry.numberInGroup : lessonIndex + 1}: ${escapeHtml(lesson.title || '')}</h4>
+                                <p class="tsa-radio-part text-sm font-bold mt-1"><i class="fa-solid ${part.icon} mr-2"></i>${escapeHtml(part.title)}</p>
+                            </div>
+                        </div>
                         ${bodyHTML}
                     </section>`;
         }
@@ -766,14 +772,15 @@
                 contentHTML = renderTsaLessonListHTML(section, module, visual);
             }
 
-            container.innerHTML = `<div class="animate-view tsa-section-${section.id}">
+            const isLessonModule = module.id !== 'practice';
+            container.innerHTML = `<div class="animate-view tsa-section-${section.id}${isLessonModule ? ' tsa-radio-lesson' : ''}">
                 <button type="button" class="tsa-course-back mb-6" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}" onclick="openTsaCourseSection('${section.id}')">
                     <i class="fa-solid fa-arrow-left"></i> Quay lại ${section.title}
                 </button>
                 <div class="mb-6">
                     <p class="tsa-course-eyebrow text-xs font-extrabold uppercase tracking-[0.18em]" style="--tsa-accent:${visual.accent};--tsa-accent-dark:${visual.accentDark}">${section.title}</p>
-                    <h3 class="text-2xl font-black text-navy leading-tight mt-1">${module.title}</h3>
-                    <p class="text-sm text-gray-500 mt-1">${module.subtitle}</p>
+                    <h3 class="${isLessonModule ? 'tsa-radio-title' : 'text-2xl font-black text-navy leading-tight mt-1'}">${module.title}</h3>
+                    <p class="${isLessonModule ? 'tsa-radio-subtitle' : 'text-sm text-gray-500 mt-1'}">${isLessonModule ? 'Bật sóng bài giảng, nghe là vào đầu.' : module.subtitle}</p>
                 </div>
                 ${contentHTML}
             </div>`;

@@ -5076,3 +5076,40 @@ body:not(.theme-light) .tent-x{stroke:#e0e7ff}
 .vlcm-metro-train{left:min(var(--train-left,1%),72%)}
 @media(max-width:860px){.vlcm-metro-train{left:min(var(--train-left,1%),48%)}}
 @media(max-width:480px){.vlcm-metro-train{left:min(var(--train-left,1%),36%)}}
+
+/* v395: trang bài học đài phát thanh VLCM (demo 13) */
+#view-course-tsa-list .tsa-radio-lesson{background:#eef2ff;background-image:radial-gradient(rgba(129,140,248,.45) 1.6px,transparent 1.7px);background-size:26px 26px;border:1px solid #c7d2fe;border-radius:28px;padding:34px 38px;color:#1e1b4b}
+#view-course-tsa-list .tsa-radio-title{font-family:'Noto Serif',Georgia,serif;font-size:44px;line-height:1.15;font-weight:700;color:#1e1b4b;margin-top:4px}
+#view-course-tsa-list .tsa-radio-subtitle{font-family:'Noto Serif',Georgia,serif;font-size:19px;color:#646aa0;margin-top:6px}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-viewer,#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-sidebar{background:transparent;border:0;box-shadow:none;color:#1e1b4b}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-viewer{padding:0}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-sidebar{padding:0}
+#view-course-tsa-list .tsa-radio-head{display:flex;align-items:center;gap:26px;margin-bottom:22px}
+#view-course-tsa-list .tsa-radio-mic{width:190px;max-width:34vw;flex-shrink:0}
+#view-course-tsa-list .tsa-radio-part{color:#4f46e5}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-viewer-empty{background:rgba(255,255,255,.55);border:1.5px solid #a5b4fc;color:#312e81;border-radius:22px;min-height:340px}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-viewer-empty i{color:#4f46e5!important}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-panel{background:rgba(255,255,255,.75);border:1.5px solid #a5b4fc;color:#1e1b4b;border-radius:22px;box-shadow:none}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-panel-text{color:#475569}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-course-head,#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-row,#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-subitem{background:#fff;color:#1e1b4b;border:1.5px solid #e0e7ff;box-shadow:0 6px 18px rgba(49,46,129,.06)}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-row:hover,#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-subitem:hover{background:#eef2ff}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-row.active{border-color:#4f46e5;background:#fff}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-row-badge{background:#312e81;border-radius:10px;margin:8px 0 8px 8px;padding:8px 12px;align-self:center}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-course-number{background:#4f46e5}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-progress{color:#4f46e5}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-sublist::before{border-left-color:#818cf8}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-subitem::before{background:#eef2ff;border-color:#4f46e5}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-subitem.active{border-color:#4f46e5;background:#e0e7ff;color:#1e1b4b}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-group-head{background:#fff;border:1.5px solid #c7d2fe;color:#1e1b4b}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-group-icon{background:#4f46e5;color:#fff}
+#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-group-subtitle,#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-group-count,#view-course-tsa-list .tsa-radio-lesson .tsa-lesson-group-chevron{color:#4f46e5}
+body:not(.theme-light) #view-course-tsa-list .tsa-radio-lesson{background:#1e1b4b;background-image:radial-gradient(rgba(129,140,248,.35) 1.6px,transparent 1.7px);background-size:26px 26px;border-color:#4f46e5;color:#e0e7ff}
+body:not(.theme-light) #view-course-tsa-list .tsa-radio-title{color:#fff}
+body:not(.theme-light) #view-course-tsa-list .tsa-radio-subtitle{color:#c7d2fe}
+body:not(.theme-light) #view-course-tsa-list .tsa-radio-lesson .tsa-lesson-viewer,body:not(.theme-light) #view-course-tsa-list .tsa-radio-lesson .tsa-lesson-sidebar{color:#e0e7ff}
+body:not(.theme-light) #view-course-tsa-list .tsa-radio-lesson .tsa-lesson-viewer-empty{background:rgba(49,46,129,.55);border-color:#6366f1;color:#e0e7ff}
+body:not(.theme-light) #view-course-tsa-list .tsa-radio-lesson .tsa-lesson-panel{background:#312e81;border-color:#6366f1;color:#e0e7ff}
+body:not(.theme-light) #view-course-tsa-list .tsa-radio-lesson .tsa-lesson-panel-text{color:#c7d2fe}
+body:not(.theme-light) #view-course-tsa-list .tsa-radio-lesson .tsa-lesson-course-head,body:not(.theme-light) #view-course-tsa-list .tsa-radio-lesson .tsa-lesson-row,body:not(.theme-light) #view-course-tsa-list .tsa-radio-lesson .tsa-lesson-subitem,body:not(.theme-light) #view-course-tsa-list .tsa-radio-lesson .tsa-lesson-group-head{background:#312e81;color:#fff;border-color:#4f46e5}
+body:not(.theme-light) #view-course-tsa-list .tsa-radio-lesson .tsa-lesson-subitem.active{background:#4338ca;color:#fff}
+@media(max-width:860px){#view-course-tsa-list .tsa-radio-lesson{padding:24px 18px}#view-course-tsa-list .tsa-radio-title{font-size:34px}#view-course-tsa-list .tsa-radio-head{gap:14px}#view-course-tsa-list .tsa-radio-mic{width:120px}}
