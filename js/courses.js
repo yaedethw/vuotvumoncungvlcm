@@ -157,19 +157,45 @@
             };
             const metaFor = section => trainMeta[section.id] || { symbol: '★', short: section.title.toUpperCase(), pos: 'left' };
 
+            // Ba tàu chạy cùng nhau, nhích chậm từng ngày về đích ngày thi đợt 1;
+            // thi xong đợt 1 thì chuyến ga đợt 2 khởi hành lại từ đầu.
+            const journey = (() => {
+                const DAY = 86400000;
+                const start1 = new Date(2026, 11, 25).getTime();
+                const exam1 = new Date(2027, 0, 17).getTime();
+                const exam2 = exam1 + 98 * DAY;
+                const now = Date.now();
+                const clamp01 = v => Math.min(1, Math.max(0, v));
+                if (now < exam1) {
+                    const days = Math.ceil((exam1 - now) / DAY);
+                    return { progress: clamp01((now - start1) / (exam1 - start1)),
+                        banner: `🚂 Chuyến ga đợt 1 đang chạy · còn ${days} ngày nữa về đích (17/01/2027)`,
+                        dest: 'ĐÍCH ĐỢT 1' };
+                }
+                if (now < exam1 + DAY) {
+                    return { progress: 1, banner: '🏁 Đã về đích đợt 1 — chúc bạn thi thật tốt!', dest: 'ĐÍCH ĐỢT 1' };
+                }
+                const days2 = Math.ceil((exam2 - now) / DAY);
+                return { progress: clamp01((now - exam1 - DAY) / (exam2 - exam1 - DAY)),
+                    banner: `🚂 Chuyến ga đợt 2 đang khởi hành · còn khoảng ${days2} ngày nữa về đích đợt 2`,
+                    dest: 'ĐÍCH ĐỢT 2' };
+            })();
+            const trainLeft = (1 + journey.progress * 71).toFixed(2);
+
             const linesHTML = sections.map(section => {
                 const meta = metaFor(section);
                 return `
                     <div class="vlcm-metro-line">
-                        <span class="vlcm-metro-station" style="left:14%"></span>
-                        <span class="vlcm-metro-station" style="left:38%"></span>
-                        <span class="vlcm-metro-station" style="left:62%"></span>
-                        <span class="vlcm-metro-station" style="left:86%"></span>
-                        <button type="button" class="vlcm-metro-train train-${meta.pos}" onclick="openTsaCourseSection('${section.id}')" aria-label="Vào ga ${section.title}">
+                        <span class="vlcm-metro-station${journey.progress >= 0.14 ? ' passed' : ''}" style="left:14%"></span>
+                        <span class="vlcm-metro-station${journey.progress >= 0.38 ? ' passed' : ''}" style="left:38%"></span>
+                        <span class="vlcm-metro-station${journey.progress >= 0.62 ? ' passed' : ''}" style="left:62%"></span>
+                        <span class="vlcm-metro-station${journey.progress >= 0.86 ? ' passed' : ''}" style="left:86%"></span>
+                        <button type="button" class="vlcm-metro-train train-${meta.pos}" style="--train-left:${trainLeft}%" onclick="openTsaCourseSection('${section.id}')" aria-label="Vào ga ${section.title}">
                             <span class="vlcm-metro-windows" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                             <span class="vlcm-metro-train-name">${meta.symbol} ${meta.short}</span>
                             <span class="vlcm-metro-wheels" aria-hidden="true"><i></i><i></i></span>
                         </button>
+                        <span class="vlcm-metro-dest" aria-hidden="true">🏁</span>
                     </div>`;
             }).join('');
 
@@ -192,6 +218,7 @@
 
             container.innerHTML = `<div class="animate-view">
                 <div class="vlcm-metro-wrap">
+                    <div class="vlcm-metro-banner" role="status">${journey.banner}<span class="vlcm-metro-dest-label">${journey.dest}</span></div>
                     <div class="vlcm-metro" role="group" aria-label="Ba tuyến metro ba phần thi TSA">${linesHTML}</div>
                     <div class="vlcm-metro-cards">${cardsHTML}</div>
                 </div>
