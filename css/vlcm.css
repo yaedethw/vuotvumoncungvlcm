@@ -4988,6 +4988,32 @@ body:not(.theme-light) .vlcm-course-step-num{color:#a5b4fc}
 @media(max-width:980px){.vlcm-course-layout{grid-template-columns:1fr}.vlcm-course-menu{grid-template-columns:1fr 1fr 1fr;padding:16px;gap:10px}.vlcm-course-menu-item{flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px}.vlcm-course-menu-title{font-size:16.5px}.vlcm-course-title{font-size:32px}.vlcm-course-preview-head{padding:28px 24px 24px}.vlcm-course-preview-body{padding:24px}.vlcm-course-preview-title{font-size:30px;max-width:100%}.vlcm-course-preview-sub{max-width:100%}.vlcm-course-preview-icon{display:none}}
 @media(max-width:640px){.vlcm-course-menu{grid-template-columns:1fr}.vlcm-course-menu-item{flex-direction:row;align-items:center;padding:18px 20px}.vlcm-course-steps{flex-direction:column}.vlcm-course-step-arrow{transform:rotate(90deg)}.vlcm-course-start{align-self:stretch}}
 
+/* Khóa học TSA — vòng quay học tập (demo 20) */
+.vlcm-wheel-wrap{background:#eef2ff;border:1.5px solid #e0e7ff;border-radius:28px;padding:26px 30px 30px;background-image:radial-gradient(rgba(79,70,229,.10) 1.6px,transparent 1.7px);background-size:26px 26px}
+.vlcm-wheel{position:relative;width:min(560px,88vw);aspect-ratio:1;margin:0 auto}
+.vlcm-wheel-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vlcm-wheel-cabin{position:absolute;z-index:2;width:29%;min-width:118px;transform:translate(-50%,-50%);border:3px solid #1e1b4b;border-radius:20px;background:linear-gradient(180deg,#312e81,#4f46e5);color:#fff;padding:24px 10px 12px;cursor:pointer;box-shadow:0 14px 28px rgba(49,46,129,.30);transition:transform .15s,box-shadow .15s;font-family:inherit}
+.vlcm-wheel-cabin:hover{transform:translate(-50%,-54%) scale(1.04);box-shadow:0 20px 36px rgba(49,46,129,.38)}
+.vlcm-wheel-cabin:focus-visible{outline:3px solid #f6c453;outline-offset:3px}
+.vlcm-wheel-cabin.cabin-top{left:50%;top:13%}
+.vlcm-wheel-cabin.cabin-left{left:13%;top:88%}
+.vlcm-wheel-cabin.cabin-right{left:87%;top:88%}
+.vlcm-wheel-cabin-roof{position:absolute;left:-3px;right:-3px;top:-22px;height:34px;background:#f6c453;border:3px solid #1e1b4b;border-bottom:0;border-radius:999px 999px 8px 8px}
+.vlcm-wheel-cabin-window{display:flex;align-items:center;justify-content:center;background:#e0e7ff;color:#1e1b4b;border-radius:12px;font-size:38px;font-weight:900;line-height:1;padding:12px 0 10px;font-family:Georgia,'Noto Serif',serif}
+.vlcm-wheel-cabin-name{display:block;margin-top:9px;font-size:14px;font-weight:900;letter-spacing:.06em}
+.vlcm-wheel-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+.vlcm-wheel-card{background:#fff;border:1.5px solid #e0e7ff;border-radius:22px;padding:26px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.vlcm-wheel-card-title{margin:0;color:#1e1b4b;font-size:27px;font-weight:900;line-height:1.25;font-family:Georgia,'Noto Serif',serif}
+.vlcm-wheel-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 22px}
+.vlcm-wheel-chip{background:#eef2ff;color:#312e81;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:800}
+.vlcm-wheel-start{margin-top:auto;align-self:center;padding:14px 42px}
+body:not(.theme-light) .vlcm-wheel-wrap{background-color:#1e1b4b;border-color:#4f46e5}
+body:not(.theme-light) .vlcm-wheel-card{background:#312e81;border-color:#4f46e5}
+body:not(.theme-light) .vlcm-wheel-card-title{color:#fff}
+body:not(.theme-light) .vlcm-wheel-chip{background:#1e1b4b;color:#c7d2fe}
+@media(max-width:860px){.vlcm-wheel-cards{grid-template-columns:1fr;margin-top:44px}.vlcm-wheel-wrap{padding:18px 16px 22px}.vlcm-wheel-cabin{min-width:104px;padding:20px 8px 10px}.vlcm-wheel-cabin-window{font-size:30px}.vlcm-wheel-cabin-name{font-size:12px}}
+@media(max-width:480px){.vlcm-wheel{width:94vw}.vlcm-wheel-cabin{min-width:92px}.vlcm-wheel-card-title{font-size:24px}}
+
 /* === v384: Lều Luyện Đề — hải đồ ba đảo (demo 13) === */
 #view-practice-hub .vlcm-tent{position:relative;overflow:hidden;background:#faf8ff;background-image:radial-gradient(#e0e7ff 1.6px,transparent 1.7px);background-size:30px 30px;border:2px solid #e0e7ff;border-radius:32px;padding:44px 48px 40px;color:#1e1b4b}
 .vlcm-tent-compass{position:absolute;top:34px;right:44px;width:132px;height:132px;pointer-events:none}

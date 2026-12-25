@@ -146,36 +146,36 @@
             currentTsaCourseSectionId = null;
             currentTsaCourseModuleId = null;
             currentTsaCourseLessonIndex = null;
-            setTsaCourseSubtitle('Bấm từng phần ở menu trái để xem lộ trình.');
+            setTsaCourseSubtitle('Ba cabin vòng quay, bấm cabin để vào phần thi.');
 
             const sections = getTsaCourseSections();
-            const selected = sections.find(section => section.id === tsaCoursePreviewId) || sections[0];
-            if (!selected) { container.innerHTML = ''; return; }
-            tsaCoursePreviewId = selected.id;
-            const selectedIndex = sections.indexOf(selected);
-            const visual = TSA_COURSE_PRESENTATION[selected.id] || TSA_COURSE_PRESENTATION.math;
-            const countLabel = section => `${section.modules.length} ${section.layout === 'list' ? 'mục học' : 'thẻ học'}`;
+            if (!sections.length) { container.innerHTML = ''; return; }
+            const cabinMeta = {
+                math: { symbol: 'π', short: 'TOÁN', pos: 'top' },
+                science: { symbol: 'Σ', short: 'KHOA HỌC', pos: 'right' },
+                reading: { symbol: '§', short: 'ĐỌC HIỂU', pos: 'left' }
+            };
+            const metaFor = section => cabinMeta[section.id] || { symbol: '★', short: section.title.toUpperCase(), pos: 'top' };
 
-            const menuHTML = sections.map(section => {
-                const itemVisual = TSA_COURSE_PRESENTATION[section.id] || TSA_COURSE_PRESENTATION.math;
-                const active = section.id === selected.id;
+            const cabinsHTML = sections.map(section => {
+                const meta = metaFor(section);
                 return `
-                    <button type="button" class="vlcm-course-menu-item${active ? ' active' : ''}" onclick="selectTsaCoursePreview('${section.id}')" aria-pressed="${active ? 'true' : 'false'}" aria-label="Xem lộ trình ${section.title}">
-                        <span class="vlcm-course-menu-icon"><i class="fa-solid ${itemVisual.icon}"></i></span>
-                        <span class="vlcm-course-menu-text">
-                            <span class="vlcm-course-menu-title">${section.title}</span>
-                            <span class="vlcm-course-menu-count">${countLabel(section)}</span>
-                        </span>
+                    <button type="button" class="vlcm-wheel-cabin cabin-${meta.pos}" onclick="openTsaCourseSection('${section.id}')" aria-label="Vào phần ${section.title}">
+                        <span class="vlcm-wheel-cabin-roof" aria-hidden="true"></span>
+                        <span class="vlcm-wheel-cabin-window" aria-hidden="true">${meta.symbol}</span>
+                        <span class="vlcm-wheel-cabin-name">${meta.short}</span>
                     </button>`;
             }).join('');
 
-            const stepsHTML = selected.modules.map((module, index) => `
-                ${index > 0 ? '<span class="vlcm-course-step-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>' : ''}
-                <div class="vlcm-course-step">
-                    <span class="vlcm-course-step-num">${String(index + 1).padStart(2, '0')}</span>
-                    <span class="vlcm-course-step-title">${module.title}</span>
-                    <span class="vlcm-course-step-sub">${module.subtitle || ''}</span>
-                </div>`).join('');
+            const cardsHTML = sections.map(section => {
+                const chips = section.modules.map(module => `<span class="vlcm-wheel-chip">${module.title.replace('Tổng ôn & phương pháp kĩ năng', 'Tổng ôn kĩ năng')}</span>`).join('');
+                return `
+                    <div class="vlcm-wheel-card">
+                        <h3 class="vlcm-wheel-card-title">${section.title}</h3>
+                        <div class="vlcm-wheel-chips">${chips}</div>
+                        <button type="button" class="vlcm-course-start vlcm-wheel-start" onclick="openTsaCourseSection('${section.id}')" aria-label="Bắt đầu học ${section.title}">Bắt đầu học</button>
+                    </div>`;
+            }).join('');
 
             const genericCourses = (typeof coursesMeta !== 'undefined' ? coursesMeta : []).filter(course => course.type === 'TSA');
             const genericHTML = genericCourses.length > 0 ? `
@@ -185,20 +185,24 @@
                 </div>` : '';
 
             container.innerHTML = `<div class="animate-view">
-                <div class="vlcm-course-layout">
-                    <div class="vlcm-course-menu" role="group" aria-label="Ba phần thi TSA">${menuHTML}</div>
-                    <div class="vlcm-course-preview">
-                        <div class="vlcm-course-preview-head">
-                            <span class="vlcm-course-preview-pill">PHẦN ${selectedIndex + 1}/${sections.length} · ĐANG XEM</span>
-                            <span class="vlcm-course-preview-icon" aria-hidden="true"><i class="fa-solid ${visual.icon}"></i></span>
-                            <h3 class="vlcm-course-preview-title">${selected.title}</h3>
-                            <p class="vlcm-course-preview-sub">${selected.subtitle}</p>
-                        </div>
-                        <div class="vlcm-course-preview-body">
-                            <div class="vlcm-course-steps">${stepsHTML}</div>
-                            <button type="button" class="vlcm-course-start" onclick="openTsaCourseSection('${selected.id}')" aria-label="Bắt đầu học ${selected.title}">Bắt đầu học <i class="fa-solid fa-chevron-right"></i></button>
-                        </div>
+                <div class="vlcm-wheel-wrap">
+                    <div class="vlcm-wheel" role="group" aria-label="Vòng quay ba phần thi TSA">
+                        <svg class="vlcm-wheel-svg" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+                            <circle cx="300" cy="300" r="252" fill="none" stroke="#4f46e5" stroke-width="10"/>
+                            <circle cx="300" cy="300" r="196" fill="none" stroke="#a5b4fc" stroke-width="4"/>
+                            ${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="300" y1="300" x2="${(300+252*Math.cos(r)).toFixed(1)}" y2="${(300+252*Math.sin(r)).toFixed(1)}" stroke="#c7d2fe" stroke-width="5"/>`}).join('')}
+                            ${[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>{const r=a*Math.PI/180;return `<circle cx="${(300+252*Math.cos(r)).toFixed(1)}" cy="${(300+252*Math.sin(r)).toFixed(1)}" r="10" fill="#f6c453" stroke="#312e81" stroke-width="3"/>`}).join('')}
+                            <line x1="300" y1="318" x2="168" y2="540" stroke="#312e81" stroke-width="20" stroke-linecap="round"/>
+                            <line x1="300" y1="318" x2="432" y2="540" stroke="#312e81" stroke-width="20" stroke-linecap="round"/>
+                            <circle cx="300" cy="300" r="62" fill="#312e81" stroke="#f6c453" stroke-width="7"/>
+                            <text x="300" y="318" text-anchor="middle" font-size="42" font-weight="900" fill="#fff" font-family="inherit">TSA</text>
+                            <text x="492" y="112" font-size="34" fill="#f6c453">★</text>
+                            <text x="96" y="500" font-size="30" fill="#f6c453">★</text>
+                            <text x="520" y="470" font-size="36" fill="#f6c453">★</text>
+                        </svg>
+                        ${cabinsHTML}
                     </div>
+                    <div class="vlcm-wheel-cards">${cardsHTML}</div>
                 </div>
                 ${genericHTML}
             </div>`;
