@@ -710,8 +710,8 @@
             // Khung giãn theo số bài: mỗi điểm cách nhau tối thiểu 72px
             // để nhãn điểm/Bài/ngày không chồng nhau khi có nhiều bài;
             // khung cuộn ngang trong .assess-chart-svg-wrap.
-            const padL = 52, padR = 24, padT = 26, padB = 46, height = 300;
-            const width = Math.max(720, padL + padR + Math.max(0, points.length - 1) * 72);
+            const padL = 52, padR = 24, padT = 30, padB = 50, height = 380;
+            const width = Math.max(1100, padL + padR + Math.max(0, points.length - 1) * 72);
             const innerW = width - padL - padR, innerH = height - padT - padB;
             const xAt = i => points.length <= 1 ? padL + innerW / 2 : padL + (i / (points.length - 1)) * innerW;
             const yAt = percent => padT + (1 - Math.max(0, Math.min(100, percent)) / 100) * innerH;
