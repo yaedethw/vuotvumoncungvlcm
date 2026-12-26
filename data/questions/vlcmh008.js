@@ -86,11 +86,11 @@
   "options": [
    "A. $V_{\\max}\\Leftrightarrow S_{\\min}$.",
    "B. $V_{\\min}\\Leftrightarrow S_{\\min}$.",
-   "C. $V_{\\max}\\Leftrightarrow S_{\\max}$.",
+   "C. $V_{\\min}\\Leftrightarrow S_{\\max}$.",
    "D. $V$ và $S$ không có sự liên quan về min và max."
   ],
-  "correctAnswer": "A",
-  "explanation": "<div class=\"vlcm-figure\" style=\"text-align:center;margin:6px 0 12px\"><svg viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" style=\"max-width:100%;height:auto\"><polygon points=\"42,198 232,208 288,112\" fill=\"rgba(37,99,235,.07)\"/><polygon points=\"137,203 260,160 165,155\" fill=\"rgba(217,119,6,.13)\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"158\" y1=\"24\" x2=\"42\" y2=\"198\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"158\" y1=\"24\" x2=\"232\" y2=\"208\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"158\" y1=\"24\" x2=\"288\" y2=\"112\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"42\" y1=\"198\" x2=\"232\" y2=\"208\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"232\" y1=\"208\" x2=\"288\" y2=\"112\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"288\" y1=\"112\" x2=\"42\" y2=\"198\" stroke=\"#93c5fd\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"42\" y1=\"198\" x2=\"137\" y2=\"203\" stroke=\"#d97706\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"232\" y1=\"208\" x2=\"260\" y2=\"160\" stroke=\"#d97706\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"288\" y1=\"112\" x2=\"165\" y2=\"155\" stroke=\"#d97706\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"137\" y1=\"203\" x2=\"260\" y2=\"160\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"160\" x2=\"165\" y2=\"155\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"165\" y1=\"155\" x2=\"137\" y2=\"203\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"158\" cy=\"24\" r=\"3.2\" fill=\"#d97706\"/><text x=\"153\" y=\"16\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">O</text><circle cx=\"42\" cy=\"198\" r=\"3.2\" fill=\"#d97706\"/><text x=\"25\" y=\"214\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">A</text><circle cx=\"232\" cy=\"208\" r=\"3.2\" fill=\"#d97706\"/><text x=\"239\" y=\"224\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">B</text><circle cx=\"288\" cy=\"112\" r=\"3.2\" fill=\"#d97706\"/><text x=\"296\" y=\"117\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">C</text><circle cx=\"137\" cy=\"203\" r=\"3.2\" fill=\"#d97706\"/><text x=\"132\" y=\"223\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">M</text><circle cx=\"260\" cy=\"160\" r=\"3.2\" fill=\"#d97706\"/><text x=\"268\" y=\"164\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">N</text><circle cx=\"165\" cy=\"155\" r=\"3.2\" fill=\"#d97706\"/><text x=\"149\" y=\"149\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">P</text><text x=\"78\" y=\"190\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\">x</text><text x=\"252\" y=\"192\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\">x</text><text x=\"222\" y=\"124\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\">x</text><text x=\"176\" y=\"196\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\">a − x</text></svg><div style=\"font-size:12.5px;color:#64748b;font-style:italic;margin-top:2px\">Hình minh họa: M, N, P chia các cạnh đáy với AM = BN = CP = x; diện tích MNP lớn nhất khi x = a/2.</div></div>$S=3\\left[x^2+(a-x)^2\\right]$ nhỏ nhất khi $x=\\dfrac a2$. Diện tích tam giác $MNP$ bằng diện tích $ABC$ trừ ba tam giác góc, mỗi tam giác có diện tích tỉ lệ với $x(a-x)$ nên diện tích $MNP$ lớn nhất khi $x=\\dfrac a2$; $V$ tỉ lệ với diện tích đó. Vậy $V$ lớn nhất khi $S$ nhỏ nhất. (Lưu ý: phương án B thực chất cũng đúng vì cả hai cùng xảy ra tại $x=0$ hoặc $x=a$; đề gốc có hai phương án đúng.)"
+  "correctAnswer": "B",
+  "explanation": "$S=3\\left[x^2+(a-x)^2\\right]$ nhỏ nhất khi $x=\\dfrac a2$ và lớn nhất khi $x=0$ hoặc $x=a$. Diện tích tam giác $MNP$ bằng diện tích $ABC$ trừ ba tam giác góc, mỗi tam giác có diện tích $\\dfrac12x(a-x)\\sin 60^\\circ$; do đó diện tích $MNP$ nhỏ nhất khi $x=\\dfrac a2$ và lớn nhất khi $x=0$ hoặc $x=a$. Vì $V$ tỉ lệ với diện tích $MNP$ nên $V$ nhỏ nhất đúng khi $S$ nhỏ nhất."
  },
  {
   "id": 6809,
@@ -200,7 +200,7 @@
  {
   "id": 6818,
   "type": "multiple_choice",
-  "content": "Câu 18. Ở một khu du lịch có một hồ nước và một con đường. Xét trên hệ trục tọa độ $Oxy$ thì bờ hồ có phương trình $y=\\dfrac{1}{10}\\left(-x^3+9x^2-15x+56\\right)$, $d$ là đường đi có phương trình $y=-1{,}5x+18$ (mỗi đơn vị trên trục $=100$ m). Người ta xây dựng một bến thuyền nhỏ ở bờ hồ sao cho từ bến thuyền đó đến đường đi là ngắn nhất. Hoành độ của điểm xây bến thuyền thuộc khoảng nào dưới đây?",
+  "content": "Câu 18. Ở một khu du lịch có một hồ nước và một con đường. Xét trên hệ trục tọa độ $Oxy$ thì đoạn bờ hồ xét trong khoảng $0\\le x\\le 8$ có phương trình $y=\\dfrac{1}{10}\\left(-x^3+9x^2-15x+56\\right)$, $d$ là đường đi có phương trình $y=-1{,}5x+18$ (mỗi đơn vị trên trục $=100$ m). Người ta xây dựng một bến thuyền nhỏ ở bờ hồ sao cho từ bến thuyền đó đến đường đi là ngắn nhất. Hoành độ của điểm xây bến thuyền thuộc khoảng nào dưới đây?",
   "options": [
    "A. $(3;5)$.",
    "B. $(4;6)$.",
@@ -208,12 +208,12 @@
    "D. $(7;8)$."
   ],
   "correctAnswer": "C",
-  "explanation": "Khoảng cách từ điểm $(x;y)$ trên bờ hồ tới $d:1{,}5x+y-18=0$ tỉ lệ với $|1{,}5x+y-18|$; bờ hồ nằm dưới đường đi nên cần cực đại hóa $h(x)=1{,}5x+\\dfrac{1}{10}(-x^3+9x^2-15x+56)$. $h'(x)=0{,}3x(6-x)$ nên $h$ lớn nhất tại $x=6\\in(5;7)$."
+  "explanation": "Khoảng cách từ điểm $(x;y)$ trên bờ hồ tới $d:1{,}5x+y-18=0$ tỉ lệ với $|1{,}5x+y-18|$; trên đoạn $0\\le x\\le 8$ bờ hồ nằm dưới đường đi nên cần cực đại hóa $h(x)=1{,}5x+\\dfrac{1}{10}(-x^3+9x^2-15x+56)$. $h'(x)=0{,}3x(6-x)$ nên $h$ lớn nhất tại $x=6\\in(5;7)$."
  },
  {
   "id": 6819,
   "type": "multiple_choice",
-  "content": "Câu 19. Cho hàm số $y=f(x)$ có đồ thị của $y=f'(x)$ như hình vẽ: $f'(-3)=3$, đồ thị đi xuống cắt trục hoành, đạt cực tiểu $f'(-1)=-5$, đi lên qua $f'(1)=-1$ tới cực đại khoảng $-0{,}7$ rồi đi xuống qua $f'(3)=-3$. Xét hàm số $g(x)=f(1-x)+\\dfrac12x^2-x+7$. Với $a$, $b$, $c$ là các số thực thỏa mãn $-2&lt;a&lt;c&lt;b&lt;0$. Khẳng định nào dưới đây là đúng?",
+  "content": "Câu 19. Cho hàm số $y=f(x)$ có đồ thị của $y=f'(x)$ như hình vẽ: $f'(-3)=3$, đồ thị đi xuống cắt trục hoành, đạt cực tiểu $f'(-1)=-5$, đi lên qua $f'(1)=-1$ tới cực đại khoảng $-0{,}7$ rồi đi xuống qua $f'(3)=-3$. Biết thêm $f'(t)>-t$ với mọi $t\\in(1;3)$. Xét hàm số $g(x)=f(1-x)+\\dfrac12x^2-x+7$. Với $a$, $b$, $c$ là các số thực thỏa mãn $-2&lt;a&lt;c&lt;b&lt;0$. Khẳng định nào dưới đây là đúng?",
   "options": [
    "A. $g(a)&lt;g(b)&lt;g(c)$.",
    "B. $g(a)&lt;g(c)&lt;g(b)$.",
@@ -446,7 +446,7 @@
  {
   "id": 6842,
   "type": "fill_blank",
-  "content": "Câu 42. Cho hàm số $y=f(x)$ liên tục trên $[-3;4]$ có đồ thị của $y=f'(x)$ như hình vẽ: $f'(-3)=2$, đồ thị đi xuống đạt cực tiểu $f'(-1)=-4$, đi lên qua $f'(1)=-2$ tới cực đại khoảng $-1$ rồi đi xuống qua $f'(3)=-4$, $f'(4)=-6$. Hàm số $g(x)=2f(x)+(x+1)^2-3+2m$ xác định trên $[-3;4]$. Khi đó, $g(x)$ đạt giá trị lớn nhất trên đoạn $[1;4]$ tại giá trị nào của $x$?",
+  "content": "Câu 42. Cho hàm số $y=f(x)$ liên tục trên $[-3;4]$ có đồ thị của $y=f'(x)$ như hình vẽ: $f'(-3)=2$, đồ thị đi xuống đạt cực tiểu $f'(-1)=-4$, đi lên qua $f'(1)=-2$ tới cực đại khoảng $-1$ rồi đi xuống qua $f'(3)=-4$, $f'(4)=-6$. Biết thêm $f'(x)>-(x+1)$ khi $1<x<3$, $f'(x)<-(x+1)$ khi $3<x<4$ và $f'(x)=-(x+1)$ tại $x=1$, $x=3$. Hàm số $g(x)=2f(x)+(x+1)^2-3+2m$ xác định trên $[-3;4]$. Khi đó, $g(x)$ đạt giá trị lớn nhất trên đoạn $[1;4]$ tại giá trị nào của $x$?",
   "correctAnswer": "3",
   "explanation": "$g'(x)=2f'(x)+2(x+1)=2\\left[f'(x)+x+1\\right]$. Trên $[1;4]$, từ đồ thị $f'(x)&gt;-(x+1)$ khi $1&lt;x&lt;3$ và $f'(x)&lt;-(x+1)$ khi $3&lt;x&lt;4$ (bằng nhau tại $x=1$ và $x=3$). Vậy $g$ tăng rồi giảm, đạt giá trị lớn nhất tại $x=3$."
  },
@@ -466,20 +466,20 @@
  {
   "id": 6844,
   "type": "multiple_choice",
-  "content": "Câu 44. Cho các hàm số bậc ba $f(x)=x^3-3x^2+(m-2)x+6$ và $g(x)=ax^3+bx^2+cx+d$. Đồ thị của $g(x)$ đi lên, đạt cực đại tại $x=1$, đi xuống cắt trục hoành tại $x=3$, đạt cực tiểu giữa $3$ và $4$, cắt trục hoành tại $x=4$ rồi đi lên; miền $P$ là miền giới hạn bởi đồ thị $g$ và trục hoành phía trên trục hoành (tới $x=3$), miền $Q$ là miền phía dưới trục hoành từ $x=3$ đến $x=4$. Hàm số $g(x)\\ge0$ trên khoảng nào dưới đây?",
+  "content": "Câu 44. Cho các hàm số bậc ba $f(x)=x^3-3x^2+(m-2)x+6$ và $g(x)=ax^3+bx^2+cx+d$. Đồ thị của $g(x)$ đi lên, đạt cực đại tại $x=1$, đi xuống cắt trục hoành tại $x=3$ (đồ thị còn cắt trục hoành tại $x=-1$), đạt cực tiểu giữa $3$ và $4$, cắt trục hoành tại $x=4$ rồi đi lên; miền $P$ là miền giới hạn bởi đồ thị $g$ và trục hoành phía trên trục hoành từ $x=-1$ tới $x=3$, miền $Q$ là miền phía dưới trục hoành từ $x=3$ đến $x=4$. Hàm số $g(x)\\ge0$ trên khoảng nào dưới đây?",
   "options": [
-   "A. $(-1;3)$.",
+   "A. $(-2;3)$.",
    "B. $(1;4)$.",
    "C. $(0;1)$.",
    "D. $(-\\infty;+\\infty)$."
   ],
   "correctAnswer": "C",
-  "explanation": "Từ đồ thị, $g(x)&gt;0$ trên khoảng từ nghiệm âm tới $x=3$, đặc biệt trên $(0;1)$; các khoảng còn lại đều chứa điểm mà $g(x)&lt;0$."
+  "explanation": "Từ đồ thị, $g(x)&gt;0$ trên khoảng $(-1;3)$ và $g(x)&lt;0$ khi $x&lt;-1$, đặc biệt trên $(0;1)$; các khoảng còn lại đều chứa điểm mà $g(x)&lt;0$."
  },
  {
   "id": 6845,
   "type": "multiple_choice",
-  "content": "Câu 45. Cho các hàm số bậc ba $f(x)=x^3-3x^2+(m-2)x+6$ và $g(x)=ax^3+bx^2+cx+d$. Đồ thị của $g(x)$ đi lên, đạt cực đại tại $x=1$, đi xuống cắt trục hoành tại $x=3$, đạt cực tiểu giữa $3$ và $4$, cắt trục hoành tại $x=4$ rồi đi lên; miền $P$ là miền giới hạn bởi đồ thị $g$ và trục hoành phía trên trục hoành (tới $x=3$), miền $Q$ là miền phía dưới trục hoành từ $x=3$ đến $x=4$. Biết diện tích miền $P$ bằng $39$, diện tích miền $Q$ bằng $14$. Giá trị của $\\int_0^{\\pi/2}\\cos x\\cdot g(5\\sin x-1)\\,dx$ bằng",
+  "content": "Câu 45. Cho các hàm số bậc ba $f(x)=x^3-3x^2+(m-2)x+6$ và $g(x)=ax^3+bx^2+cx+d$. Đồ thị của $g(x)$ đi lên, đạt cực đại tại $x=1$, đi xuống cắt trục hoành tại $x=3$ (đồ thị còn cắt trục hoành tại $x=-1$), đạt cực tiểu giữa $3$ và $4$, cắt trục hoành tại $x=4$ rồi đi lên; miền $P$ là miền giới hạn bởi đồ thị $g$ và trục hoành phía trên trục hoành từ $x=-1$ tới $x=3$, miền $Q$ là miền phía dưới trục hoành từ $x=3$ đến $x=4$. Biết diện tích miền $P$ bằng $39$, diện tích miền $Q$ bằng $14$. Giá trị của $\\int_0^{\\pi/2}\\cos x\\cdot g(5\\sin x-1)\\,dx$ bằng",
   "options": [
    "A. $\\dfrac72$.",
    "B. $4$.",

@@ -31,12 +31,12 @@
   "type": "fill_blank",
   "content": "Câu 3. Biết rằng phương trình $\\log\\dfrac{x^2+7x+14}{2x^2+11x+16}=x^2+4x+2$ có 2 nghiệm $x_1$, $x_2$. Để $a-7=x_1+x_2$ thì giá trị của $a$ bằng bao nhiêu?",
   "correctAnswer": "3",
-  "explanation": "Đặt $A=x^2+7x+14$, $B=2x^2+11x+16$; ta có $B-A=x^2+4x+2$ và $A,B&gt;0$ với mọi $x$. Phương trình viết lại thành $\\log A-A=\\log B-B$. Hàm $\\varphi(t)=\\log t-t$ nghịch biến trên $(0;+\\infty)$ với $t$ đủ lớn (cụ thể $A,B\\ge\\dfrac{7}{4}$) nên $A=B$, tức $x^2+4x+2=0$. Vậy $x_1+x_2=-4$ và $a=3$."
+  "explanation": "Đặt $A=x^2+7x+14$, $B=2x^2+11x+16$; ta có $B-A=x^2+4x+2$ và $A,B&gt;0$ với mọi $x$. Phương trình viết lại thành $\\log A-\\log B=B-A$, tức $\\log A+A=\\log B+B$. Hàm $\\varphi(t)=\\log t+t$ đồng biến trên $(0;+\\infty)$ nên $A=B$, tức $x^2+4x+2=0$. Vậy $x_1+x_2=-4$ và $a=3$."
  },
  {
   "id": 7004,
   "type": "fill_blank",
-  "content": "Câu 4. Cho hàm số $f(x)&gt;0$ và liên tục trên $\\mathbb{R}$ thỏa mãn $f'(x)=(4x^3+3x^2+1)f^2(x)$ và $f(1)=\\dfrac{5}{116}$. Giá trị của $f(2)$ bằng bao nhiêu?",
+  "content": "Câu 4. Cho hàm số $f(x)&gt;0$ và liên tục trên một khoảng chứa đoạn $[1;2]$ thỏa mãn $f'(x)=(4x^3+3x^2+1)f^2(x)$ và $f(1)=\\dfrac{5}{116}$. Giá trị của $f(2)$ bằng bao nhiêu?",
   "correctAnswer": "5",
   "explanation": "Chia hai vế cho $f^2(x)$: $\\dfrac{f'(x)}{f^2(x)}=4x^3+3x^2+1$, lấy nguyên hàm được $-\\dfrac{1}{f(x)}=x^4+x^3+x+C$. Từ $f(1)=\\dfrac{5}{116}$ suy ra $C=-\\dfrac{131}{5}$. Khi $x=2$: $-\\dfrac{1}{f(2)}=16+8+2-\\dfrac{131}{5}=-\\dfrac{1}{5}$, nên $f(2)=5$."
  },
@@ -175,7 +175,7 @@
  {
   "id": 7017,
   "type": "multiple_choice",
-  "content": "Câu 17. Cho hàm số $y=f(x)$. Đồ thị của hàm số $f'(x)$ như hình vẽ (đồ thị $y=f'(x)$ cắt trục hoành tại $x=-2$, có $f'(2)=-2$ là giá trị nhỏ nhất trên đoạn $[0;4]$ và $f'(4)=4$; trên khoảng $(3;4)$ đồ thị nằm dưới đường thẳng $y=x$). Hàm số $g(x)=2f(x)-x^2+7$ nghịch biến trên khoảng nào dưới đây?",
+  "content": "Câu 17. Cho hàm số $y=f(x)$. Đồ thị của hàm số $f'(x)$ như hình vẽ (đồ thị $y=f'(x)$ cắt trục hoành tại $x=-2$, có $f'(2)=-2$ là giá trị nhỏ nhất trên đoạn $[0;4]$ và $f'(4)=4$; trên khoảng $(3;4)$ đồ thị nằm dưới đường thẳng $y=x$). Trên mỗi khoảng $(-\\infty;0)$, $(0;3)$, $(4;7)$ đều có điểm mà $f'(x)>x$. Hàm số $g(x)=2f(x)-x^2+7$ nghịch biến trên khoảng nào dưới đây?",
   "options": [
    "A. $(-\\infty;0)$.",
    "B. $(0;3)$.",

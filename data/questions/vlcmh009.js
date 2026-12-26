@@ -3,7 +3,7 @@
  {
   "id": 6901,
   "type": "multiple_choice",
-  "content": "Câu 1. Bác Minh có một khu đất hình chữ nhật $ABCD$, trong đó $AB=120$ m, $AD=80$ m. Trên khu đất, bác Minh làm ba con đường: con đường thứ nhất được giới hạn bởi hai đường cong $MN$ và $M'N'$, trong đó $MN$ là đồ thị của một hàm số liên tục nối hai cạnh bên của khu đất, $M'N'$ là hình ảnh của $MN$ qua phép tịnh tiến theo vectơ $\\overrightarrow{MM'}$ với $|MM'|=2$ m (hướng vuông góc với $AB$). Con đường thứ hai được giới hạn bởi hai đoạn thẳng $EF$ và $E'F'$ song song với $AB$, biết $EE'=3$ m và $DE'=21$ m. Con đường thứ ba được giới hạn bởi hai đường cong $PQ$ và $P'Q'$, trong đó $P$ thuộc cạnh $CD$, $Q$ thuộc đoạn $E'F'$, $PQ$ là đồ thị của một hàm số liên tục, $P'Q'$ là hình ảnh của $PQ$ qua phép tịnh tiến theo vectơ $\\overrightarrow{PP'}$ với $PP'=3$ m (hướng song song với $AB$). Diện tích của mảnh vườn còn lại sau khi đã trừ đi diện tích làm đường là bao nhiêu m$^2$?",
+  "content": "Câu 1. Bác Minh có một khu đất hình chữ nhật $ABCD$, trong đó $AB=120$ m, $AD=80$ m. Trên khu đất, bác Minh làm ba con đường: con đường thứ nhất được giới hạn bởi hai đường cong $MN$ và $M'N'$, trong đó $MN$ là đồ thị của một hàm số liên tục nối hai cạnh bên của khu đất, $M'N'$ là hình ảnh của $MN$ qua phép tịnh tiến theo vectơ $\\overrightarrow{MM'}$ với $|MM'|=2$ m (hướng vuông góc với $AB$). Con đường thứ hai được giới hạn bởi hai đoạn thẳng $EF$ và $E'F'$ song song với $AB$, biết $EE'=3$ m và $DE'=21$ m. Con đường thứ ba được giới hạn bởi hai đường cong $PQ$ và $P'Q'$, trong đó $P$ thuộc cạnh $CD$, $Q$ thuộc đoạn $E'F'$, $PQ$ là đồ thị của một hàm số liên tục, $P'Q'$ là hình ảnh của $PQ$ qua phép tịnh tiến theo vectơ $\\overrightarrow{PP'}$ với $PP'=3$ m (hướng song song với $AB$). Ba con đường đôi một không giao nhau. Diện tích của mảnh vườn còn lại sau khi đã trừ đi diện tích làm đường là bao nhiêu m$^2$?",
   "options": [
    "A. $8936$ m$^2$.",
    "B. $9246$ m$^2$.",
@@ -181,9 +181,9 @@
  {
   "id": 6917,
   "type": "fill_blank",
-  "content": "Câu 17. Cho hàm số $f(x)$ thỏa mãn trên $\\mathbb{R}$: $x^2f^2(x)-xf'(x)+4xf(x)-f(x)+4=0$ và $f(1)=\\dfrac{-14}{13}$. Giá trị của $f(2)$ bằng bao nhiêu? (Nhập đáp án dưới dạng phân số tối giản hoặc số nguyên.)",
-  "correctAnswer": "-7",
-  "explanation": "Viết lại phương trình thành $(xf(x)+2)^2-(xf(x))'=0$. Đặt $u=xf(x)+2$ thì $u'=u^2$, suy ra $u=-\\dfrac1{x+C}$. Từ $f(1)=-\\dfrac{14}{13}$ được $u(1)=\\dfrac{12}{13}$ nên $C=-\\dfrac{25}{12}$. Khi đó $u(2)=-12$, tức $2f(2)+2=-12$, vậy $f(2)=-7$."
+  "content": "Câu 17. Cho hàm số $f(x)$ thỏa mãn trên khoảng $\\left(\\dfrac12;+\\infty\\right)$: $x^2f^2(x)-xf'(x)+4xf(x)-f(x)+4=0$ và $f(1)=-4$. Giá trị của $f(2)$ bằng bao nhiêu? (Nhập đáp án dưới dạng phân số tối giản hoặc số nguyên.)",
+  "correctAnswer": "-4/3",
+  "explanation": "Viết lại phương trình thành $(xf(x)+2)^2-(xf(x))'=0$. Đặt $u=xf(x)+2$ thì $u'=u^2$, suy ra $u=-\\dfrac1{x+C}$. Từ $f(1)=-4$ được $u(1)=-2$ nên $C=-\\dfrac12$. Khi đó $u(2)=-\\dfrac23$, tức $2f(2)+2=-\\dfrac23$, vậy $f(2)=-\\dfrac43$."
  },
  {
   "id": 6918,
@@ -453,7 +453,7 @@
    "D. $0,41$."
   ],
   "correctAnswer": "A",
-  "explanation": "Khoảng cách $\\le1,7$ m ứng với các chỗ kề theo hàng, cột hoặc đường chéo (khoảng cách $1$ m hoặc $\\sqrt2$ m). Đếm trên sơ đồ 24 chỗ, tổng số cặp chỗ kề nhau như vậy là $132$, nên xác suất Bình ngồi trong vùng kề Cường xấp xỉ $\\dfrac{132}{24\\cdot24}=\\dfrac{11}{48}\\approx0,23$. Xác suất lây nhiễm xấp xỉ $0,8\\cdot0,23+0,15\\cdot0,77\\approx0,30$."
+  "explanation": "Khoảng cách $\\le1,7$ m ứng với các chỗ kề theo hàng, cột hoặc đường chéo (khoảng cách $1$ m hoặc $\\sqrt2$ m). Đếm trên sơ đồ 24 chỗ, tổng số cặp chỗ kề nhau như vậy là $132$, nên xác suất Bình ngồi trong vùng kề Cường bằng $\\dfrac{132}{24\\cdot23}=\\dfrac{11}{46}\\approx0,24$ (Bình và Cường ngồi ở hai chỗ khác nhau). Xác suất lây nhiễm xấp xỉ $0,8\\cdot\\dfrac{11}{46}+0,15\\cdot\\dfrac{35}{46}\\approx0,3054\\approx0,30$."
  },
  {
   "id": 6942,
@@ -492,8 +492,8 @@
   "id": 6945,
   "type": "fill_blank",
   "content": "Câu 45. Cho hàm số bậc 3 là $f(x)$ có đồ thị như hình vẽ (đồ thị đạt cực đại bằng $2$ tại $x=0$, đạt cực tiểu bằng $-2$ tại $x=2$). Phương trình $f\\left[f^2(x)+f(x)\\right]=-2$ có bao nhiêu nghiệm?",
-  "correctAnswer": "4",
-  "explanation": "Từ đồ thị, $f(u)=-2$ chỉ khi $u=2$ (điểm cực tiểu). Do đó cần $f^2(x)+f(x)=2$, tức $f(x)=1$ hoặc $f(x)=-2$. Phương trình $f(x)=1$ có 3 nghiệm (vì $-2&lt;1&lt;2$) và $f(x)=-2$ có 1 nghiệm $x=2$. Tổng cộng có 4 nghiệm."
+  "correctAnswer": "5",
+  "explanation": "Từ cực đại $f(0)=2$ và cực tiểu $f(2)=-2$ của hàm bậc ba, ta có $f(x)=x^3-3x^2+2$. Khi đó $f(u)=-2\\Leftrightarrow u^3-3u^2+4=0\\Leftrightarrow (u-2)^2(u+1)=0$, tức $u=2$ hoặc $u=-1$. Trường hợp $f^2(x)+f(x)=-1$ vô nghiệm thực. Trường hợp $f^2(x)+f(x)=2$ cho $f(x)=1$ hoặc $f(x)=-2$: phương trình $f(x)=1$ có 3 nghiệm (vì $-2&lt;1&lt;2$) và $f(x)=-2$ có 2 nghiệm $x=-1$, $x=2$. Tổng cộng có 5 nghiệm."
  },
  {
   "id": 6946,

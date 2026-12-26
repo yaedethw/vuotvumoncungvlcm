@@ -136,7 +136,7 @@
  {
   "id": 6614,
   "type": "fill_blank",
-  "content": "Câu 14. Để $M=\\int_a^b\\left(-x^2+2x+3\\right)dx$ đạt giá trị lớn nhất thì $b-a$ bằng bao nhiêu?",
+  "content": "Câu 14. Cho $a<b$. Để $M=\\int_a^b\\left(-x^2+2x+3\\right)dx$ đạt giá trị lớn nhất thì $b-a$ bằng bao nhiêu?",
   "correctAnswer": "4",
   "explanation": "Hàm dưới dấu tích phân $-x^2+2x+3=-(x+1)(x-3)$ dương trên $(-1;3)$ và âm ngoài khoảng này. Tích phân lớn nhất khi lấy đúng phần dương, tức $a=-1$, $b=3$. Vậy $b-a=4$."
  },

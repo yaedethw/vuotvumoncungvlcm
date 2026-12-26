@@ -491,7 +491,7 @@
  {
   "id": 6745,
   "type": "fill_blank",
-  "content": "Câu 45. Trong khu vườn hình chữ nhật $ABCD$ có $AB=100$ m, $AD=60$ m người ta làm 2 con đường. Các đường cong $MN,PQ$ chạy suốt chiều dài $AB$ của vườn và được cho bởi các hàm số liên tục. Đường cong $M'N'$ nhận được từ đường cong $MN$ bằng cách tịnh tiến lên phía trên 3 m. Đường cong $P'Q'$ nhận được từ đường cong $PQ$ bằng cách tịnh tiến lên phía trên 2 m. Hai con đường là phần nằm giữa $MN$ và $M'N'$, giữa $PQ$ và $P'Q'$. Khi làm 2 con đường này, diện tích phần còn lại để trồng cây là bao nhiêu m$^2$?",
+  "content": "Câu 45. Trong khu vườn hình chữ nhật $ABCD$ có $AB=100$ m, $AD=60$ m người ta làm 2 con đường. Các đường cong $MN,PQ$ chạy suốt chiều dài $AB$ của vườn và được cho bởi các hàm số liên tục. Đường cong $M'N'$ nhận được từ đường cong $MN$ bằng cách tịnh tiến lên phía trên 3 m. Đường cong $P'Q'$ nhận được từ đường cong $PQ$ bằng cách tịnh tiến lên phía trên 2 m. Hai con đường nằm trọn trong vườn, không giao nhau và là phần nằm giữa $MN$ và $M'N'$, giữa $PQ$ và $P'Q'$. Khi làm 2 con đường này, diện tích phần còn lại để trồng cây là bao nhiêu m$^2$?",
   "correctAnswer": "5500",
   "explanation": "Diện tích mỗi con đường bằng chiều dài vườn nhân độ tịnh tiến: $100\\cdot3=300$ m$^2$ và $100\\cdot2=200$ m$^2$. Diện tích trồng cây còn lại là $100\\cdot60-300-200=5500$ m$^2$."
  },

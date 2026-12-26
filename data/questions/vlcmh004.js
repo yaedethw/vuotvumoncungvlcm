@@ -360,7 +360,7 @@
  {
   "id": 6434,
   "type": "fill_blank",
-  "content": "Câu 34. Cho hàm số $f(x)&gt;0$ thỏa mãn: $f'(x)=x^5f^2(x)$ với $\\forall x\\in\\mathbb{R}$ và $f(0)=3$. Giá trị của $f(1)$ bằng bao nhiêu?",
+  "content": "Câu 34. Cho hàm số $f(x)&gt;0$ thỏa mãn: $f'(x)=x^5f^2(x)$ trên một khoảng chứa đoạn $[0;1]$ và $f(0)=3$. Giá trị của $f(1)$ bằng bao nhiêu?",
   "correctAnswer": "6",
   "explanation": "$\\dfrac{f'(x)}{f^2(x)}=x^5$ nên $-\\dfrac{1}{f(x)}=\\dfrac{x^6}{6}+C$. Từ $f(0)=3$ được $C=-\\dfrac{1}{3}$, do đó $-\\dfrac{1}{f(1)}=\\dfrac{1}{6}-\\dfrac{1}{3}=-\\dfrac{1}{6}$ và $f(1)=6$."
  },

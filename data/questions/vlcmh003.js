@@ -124,7 +124,7 @@
   "type": "fill_blank",
   "content": "Câu 12. Gọi $x_0$ là một nghiệm của phương trình $\\log_2\\left(x+3^{\\log_6 x}\\right)=\\log_6 x$. Giá trị của $12x_0$ bằng bao nhiêu?",
   "correctAnswer": "2",
-  "explanation": "Đặt $t=\\log_6 x$ thì $x=6^t$ và phương trình cho $x+3^t=2^t$, tức $6^t+3^t=2^t$. Chia hai vế cho $2^t$: $3^t+\\left(\\dfrac{3}{2}\\right)^t=1$. Vế trái giảm nghiêm ngặt và bằng $1$ khi $t=-1$, nên $x_0=6^{-1}=\\dfrac{1}{6}$. Vậy $12x_0=2$."
+  "explanation": "Đặt $t=\\log_6 x$ thì $x=6^t$ và phương trình cho $x+3^t=2^t$, tức $6^t+3^t=2^t$. Chia hai vế cho $2^t$: $3^t+\\left(\\dfrac{3}{2}\\right)^t=1$. Vế trái tăng nghiêm ngặt và bằng $1$ khi $t=-1$, nên $x_0=6^{-1}=\\dfrac{1}{6}$. Vậy $12x_0=2$."
  },
  {
   "id": 6313,
@@ -407,7 +407,7 @@
  {
   "id": 6339,
   "type": "multiple_choice",
-  "content": "Câu 39. Trong một trường học, tỉ lệ học sinh học tiếng Anh là $0{,}6$; tiếng Pháp là $0{,}5$; tiếng Đức là $0{,}46$. Tỉ lệ các em vừa học tiếng Anh, vừa học tiếng Pháp là $0{,}3$; tỉ lệ các em vừa học tiếng Anh vừa học tiếng Đức là $0{,}4$; tỉ lệ các em vừa học tiếng Pháp vừa học tiếng Đức là $0{,}2$; tỉ lệ các em học cả ba thứ tiếng nói trên là $0{,}04$. Chọn ngẫu nhiên một em, xác suất để em đó không học bất kì thứ tiếng nào trong $3$ thứ tiếng nói trên là",
+  "content": "Câu 39. Trong một trường học, tỉ lệ học sinh học tiếng Anh là $0{,}5$; tiếng Pháp là $0{,}4$; tiếng Đức là $0{,}3$. Tỉ lệ các em vừa học tiếng Anh, vừa học tiếng Pháp là $0{,}25$; tỉ lệ các em vừa học tiếng Anh vừa học tiếng Đức là $0{,}2$; tỉ lệ các em vừa học tiếng Pháp vừa học tiếng Đức là $0{,}15$; tỉ lệ các em học cả ba thứ tiếng nói trên là $0{,}1$. Chọn ngẫu nhiên một em, xác suất để em đó không học bất kì thứ tiếng nào trong $3$ thứ tiếng nói trên là",
   "options": [
    "A. $0{,}4$.",
    "B. $0{,}3$.",
@@ -415,7 +415,7 @@
    "D. $0{,}36$."
   ],
   "correctAnswer": "B",
-  "explanation": "Theo nguyên lí bao hàm – loại trừ, tỉ lệ học ít nhất một thứ tiếng là $0{,}6+0{,}5+0{,}46-0{,}3-0{,}4-0{,}2+0{,}04=0{,}7$. Xác suất không học thứ tiếng nào là $1-0{,}7=0{,}3$."
+  "explanation": "Theo nguyên lí bao hàm – loại trừ, tỉ lệ học ít nhất một thứ tiếng là $0{,}5+0{,}4+0{,}3-0{,}25-0{,}2-0{,}15+0{,}1=0{,}7$. Xác suất không học thứ tiếng nào là $1-0{,}7=0{,}3$."
  },
  {
   "id": 6340,

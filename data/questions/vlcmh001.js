@@ -405,8 +405,8 @@
   "id": 6136,
   "type": "fill_blank",
   "content": "Câu 36. Điểm tổng kết năm học của Nam được cho ở bảng dưới đây:<br><table class='w-full text-center border-collapse my-3'><tr><th class='border px-2 py-1'>Môn</th><th class='border px-2 py-1'>Toán</th><th class='border px-2 py-1'>Lý</th><th class='border px-2 py-1'>Hóa</th><th class='border px-2 py-1'>Sinh</th><th class='border px-2 py-1'>Văn</th><th class='border px-2 py-1'>Sử</th><th class='border px-2 py-1'>Địa</th><th class='border px-2 py-1'>Giáo dục kinh tế và pháp luật</th></tr><tr><td class='border px-2 py-1'><b>Điểm</b></td><td class='border px-2 py-1'></td><td class='border px-2 py-1'></td><td class='border px-2 py-1'></td><td class='border px-2 py-1'>9,3</td><td class='border px-2 py-1'>8,2</td><td class='border px-2 py-1'>9,5</td><td class='border px-2 py-1'>9,1</td><td class='border px-2 py-1'>8,6</td></tr></table>Biết rằng điểm trung bình của Nam là 8,8. Điểm Toán, Văn nhân hệ số 2, các môn còn lại hệ số 1. Điểm Toán cao hơn điểm Lý là 0,2 và cao hơn điểm Hóa là 0,3. Điểm Toán của Nam là bao nhiêu?",
-  "correctAnswer": "9,15",
-  "explanation": "Gọi điểm Toán là $x$ thì điểm Lý là $x-0,2$, điểm Hóa là $x-0,3$. Tổng hệ số là $10$ nên tổng điểm có hệ số bằng $88$: $2x+(x-0,2)+(x-0,3)+9,3+2\\cdot8,2+9,5+9,1+8,6=88$, tức $4x=36,6$. Vậy điểm Toán là $9,15$."
+  "correctAnswer": "8,9",
+  "explanation": "Gọi điểm Toán là $x$ thì điểm Lý là $x-0,2$, điểm Hóa là $x-0,3$. Tổng hệ số là $10$ nên tổng điểm có hệ số bằng $88$: $2x+(x-0,2)+(x-0,3)+9,3+2\\cdot8,2+9,5+9,1+8,6=88$, tức $4x=35,6$. Vậy điểm Toán là $8,9$."
  },
  {
   "id": 6137,
@@ -479,7 +479,7 @@
   "type": "multiple_choice",
   "content": "Câu 43. Gọi $x_0$ là hoành độ giao điểm của parabol $y=x^2+2(m+1)x+m-9$ với trục $Ox$. Với $m\\ge -3$, giá trị lớn nhất của $x_0$ thuộc khoảng nào dưới đây?",
   "options": [
-   "A. $(5;2)$.",
+   "A. $(0;2)$.",
    "B. $(2;4)$.",
    "C. $(4;7)$.",
    "D. $(7;12)$."
