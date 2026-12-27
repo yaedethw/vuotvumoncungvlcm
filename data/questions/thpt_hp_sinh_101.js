@@ -264,7 +264,7 @@
    "d) Cả 3 đột biến đều làm thay đổi số liên kết hydrogen trong phân tử DNA."
   ],
   "correctAnswer": {
-   "0": "false",
+   "0": "true",
    "1": "true",
    "2": "true",
    "3": "false"

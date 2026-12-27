@@ -106,7 +106,7 @@
    "C. Vùng (1) và (2).",
    "D. Vùng (3) và (4)."
   ],
-  "correctAnswer": "A"
+  "correctAnswer": "B"
  },
  {
   "id": 2110,

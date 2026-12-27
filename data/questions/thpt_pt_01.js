@@ -166,7 +166,7 @@
    "C. 600 K.",
    "D. 300 K."
   ],
-  "correctAnswer": "B"
+  "correctAnswer": "A"
  },
  {
   "id": 2315,

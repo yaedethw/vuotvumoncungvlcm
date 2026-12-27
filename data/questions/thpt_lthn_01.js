@@ -283,7 +283,7 @@
   ],
   "correctAnswer": {
    "0": "true",
-   "1": "false",
+   "1": "true",
    "2": "true",
    "3": "true"
   }
@@ -310,7 +310,7 @@
   "id": 1926,
   "type": "fill_blank",
   "content": "Phần III - Câu 4. Phân tử chất Y có cấu tạo như sau:<br><img src='file/lthn-p3-cau-04.png' class='mt-4 mb-4 w-full max-w-xl mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Cho các phát biểu sau:<br>a) Y là một polysaccharide.<br>b) Y có thể viết dưới dạng $[C_6H_7O_2(OH)_3]_n$.<br>c) Thuỷ phân hoàn toàn Y trong môi trường acid thu được glucose.<br>d) Phân tử Y có cấu tạo mạch phân nhánh.<br>Có bao nhiêu phát biểu đúng trong các phát biểu trên?",
-  "correctAnswer": "3"
+  "correctAnswer": "4"
  },
  {
   "id": 1927,

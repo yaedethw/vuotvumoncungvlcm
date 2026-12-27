@@ -34,7 +34,7 @@
    "C. 2.",
    "D. 4."
   ],
-  "correctAnswer": "A"
+  "correctAnswer": "B"
  },
  {
   "id": 5104,
