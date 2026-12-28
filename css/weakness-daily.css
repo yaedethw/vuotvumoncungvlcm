@@ -227,3 +227,9 @@ body:not(.theme-light) .wd-col-homework{background:#1e1b4b;border-color:#4f46e5;
 @media(max-width:980px){.wd-journey-grid{grid-template-columns:1fr}.wd-journey-title{font-size:36px}}
 @media(max-width:640px){.wd-journey{padding:4px 0}.wd-journey-title{font-size:31px}.wd-journey-side{flex-direction:row;align-items:center}.wd-journey-card{padding:20px 16px}.wd-cols{gap:8px}.wd-col-fill strong{font-size:19px}.wd-col-label{font-size:14px}.wd-col-type{font-size:12px}.wd-col-ghost span{font-size:11px;padding:1px 5px}.wd-task{padding:13px 12px;gap:10px}.wd-task-btn{padding:9px 13px}.wd-journey-banner{padding:24px 20px}.wd-banner-btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.wd-journey-card,.wd-journey-banner{animation:none}.wd-xp-fill,.wd-col-fill,.wd-task-btn,.wd-banner-btn,.wd-notebook-btn{transition:none}}
+
+/* Thử thách giới hạn của bản thân (v406): đồng hồ đếm ngược 10 phút */
+.wd-timer{font-weight:800;font-variant-numeric:tabular-nums;color:#312e81;background:#e0e7ff;border:1.5px solid #c7d2fe;border-radius:999px;padding:4px 14px;white-space:nowrap}
+.wd-timer-low{color:#fff!important;background:#dc2626!important;border-color:#dc2626!important}
+body:not(.theme-light) .wd-timer{color:#eef2ff;background:#312e81;border-color:#4f46e5}
+body:not(.theme-light) .wd-timer-low{color:#fff;background:#dc2626;border-color:#dc2626}

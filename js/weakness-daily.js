@@ -1,11 +1,13 @@
 // ============================================================
-// PHÂN TÍCH ĐIỂM YẾU + THỬ THÁCH MỖI NGÀY / BẢNG XẾP HẠNG TUẦN
+// PHÂN TÍCH ĐIỂM YẾU + THỬ THÁCH GIỚI HẠN CỦA BẢN THÂN / BẢNG XẾP HẠNG TUẦN
 // - Điểm yếu: tái dùng buildLearningAssessment() của js/history.js
 //   (lịch sử làm bài + thống kê chuyên đề suy từ từ khóa nội dung câu hỏi,
 //   vì ngân hàng câu hỏi chưa gắn thẻ chương). Không bịa số liệu:
 //   chuyên đề chỉ kết luận khi có >= 3 câu đã làm thuộc chuyên đề đó.
-// - Thử thách: 5 câu/ngày chọn cố định theo tuần ISO (giờ Việt Nam) nên
-//   mọi học sinh cùng bộ câu và không trùng câu trong cùng tuần.
+// - Thử thách giới hạn của bản thân: 5 câu Toán siêu khó/ngày (câu trắc
+//   nghiệm có lời giải ở 8 câu cuối đề Toán TSA/HSA — phần vận dụng cao,
+//   mỗi câu một đề khác nhau), làm trong 10 phút đếm ngược, hết giờ tự nộp.
+//   Chọn cố định theo tuần ISO (giờ Việt Nam) nên mọi học sinh cùng bộ câu.
 //   Điểm tuần lưu ở publicScores/<khóa email>/dailyChallenge (node sẵn có,
 //   Rules hiện tại cho phép) — chỉ tính lần làm đầu tiên mỗi ngày.
 // ============================================================
@@ -74,9 +76,11 @@
         }
         return a;
     }
-    // Ngân hàng câu trắc nghiệm 4 phương án, tự chứa (không phụ thuộc ngữ liệu):
-    // Toán TSA/HSA + THPT Toán/Lí/Hóa/Sinh. Sắp xếp cố định trước khi xáo để
-    // mọi máy ra cùng một bộ câu.
+    // Ngân hàng câu Toán siêu khó: ngân hàng chưa gắn mức độ khó, nên lấy
+    // câu trắc nghiệm 4 phương án CÓ lời giải nằm ở 8 câu cuối mỗi đề Toán
+    // TSA/HSA (phần vận dụng cao của đề). THPT Toán chưa có lời giải nên
+    // không đưa vào, để chấm xong luôn xem được lời giải như cũ.
+    var HARD_TAIL = 8;
     function dailyQuestionPool() {
         var metaById = {};
         (typeof examsMeta !== 'undefined' ? examsMeta : []).forEach(function (e) { metaById[e.id] = e; });
@@ -84,31 +88,37 @@
         Object.keys(window.allExamsData || {}).sort().forEach(function (examId) {
             var meta = metaById[examId];
             if (!meta || meta.hideFromList) return;
-            var ok = (meta.type === 'TSA' && meta.category === 'math') ||
-                     (meta.type === 'HSA' && meta.category === 'math') ||
-                     (meta.type === 'THPT' && ['math', 'physics', 'chemistry', 'biology'].includes(meta.subject || meta.category));
-            if (!ok) return;
-            (window.allExamsData[examId] || []).forEach(function (q) {
+            if (!((meta.type === 'TSA' || meta.type === 'HSA') && meta.category === 'math')) return;
+            var questions = window.allExamsData[examId] || [];
+            questions.forEach(function (q, qi) {
+                if (qi < questions.length - HARD_TAIL) return; // chỉ 8 câu cuối đề
                 if (q && q.type === 'multiple_choice' && Array.isArray(q.options) && q.options.length === 4 &&
                     q.options.every(function (o) { return String(o || '').trim(); }) &&
                     ['A', 'B', 'C', 'D'].includes(q.correctAnswer) &&
-                    String(q.content || '').length >= 10 && String(q.content || '').length <= 900) {
-                    pool.push({ examId: examId, examTitle: meta.title, examType: meta.type, question: q });
+                    String(q.content || '').length >= 10 &&
+                    String(q.explanation || '').trim().length >= 10) {
+                    pool.push({ examId: examId, examTitle: meta.title, examType: meta.type, question: q, position: qi + 1, total: questions.length });
                 }
             });
         });
         pool.sort(function (a, b) {
-            return (a.examId + '|' + a.question.id).localeCompare(b.examId + '|' + b.question.id);
+            return (a.examId + '|' + a.position).localeCompare(b.examId + '|' + b.position);
         });
         return pool;
     }
+    // 5 câu từ 5 đề khác nhau: xáo cố định danh sách đề theo tuần, mỗi ngày
+    // lấy 5 đề liên tiếp; trong mỗi đề xáo cố định các câu cuối rồi lấy theo
+    // thứ tự ngày nên đề lặp lại trong tuần cũng ra câu khác.
     function pickDailyQuestions(pool, weekInfo) {
         if (!pool.length) return [];
-        var shuffled = seededShuffle(pool, 'vlcm-daily-' + weekInfo.weekId);
-        var start = (weekInfo.dayIndex * 5) % shuffled.length;
+        var byExam = {};
+        pool.forEach(function (item) { (byExam[item.examId] = byExam[item.examId] || []).push(item); });
+        var examIds = seededShuffle(Object.keys(byExam).sort(), 'vlcm-limit-exams-' + weekInfo.weekId);
         var picked = [];
-        for (var i = 0; i < Math.min(5, shuffled.length); i++) {
-            picked.push(shuffled[(start + i) % shuffled.length]);
+        for (var i = 0; i < Math.min(5, examIds.length); i++) {
+            var examId = examIds[(weekInfo.dayIndex * 5 + i) % examIds.length];
+            var candidates = seededShuffle(byExam[examId], 'vlcm-limit-q-' + weekInfo.weekId + '-' + examId);
+            picked.push(candidates[weekInfo.dayIndex % candidates.length]);
         }
         return picked;
     }
@@ -342,7 +352,7 @@
                 '<h3>Chưa có dữ liệu để phân tích</h3>' +
                 '<p>Em làm xong đề đầu tiên, VLCM sẽ chỉ ra ngay mảng kiến thức nào đang yếu nhất và gợi ý bài tập đúng chương đó.</p>' +
                 '<button type="button" class="wd-btn wd-btn-primary" onclick="switchView(\'exam-list\')">Làm đề đầu tiên 🚀</button>' +
-                '<button type="button" class="wd-btn" onclick="switchView(\'daily\')">Hoặc thử thách 5 câu hôm nay 🎯</button></div></div>';
+                '<button type="button" class="wd-btn" onclick="switchView(\'daily\')">Hoặc thử thách giới hạn bản thân: 5 câu Toán siêu khó trong 10 phút 🔥</button></div></div>';
             return;
         }
         // Môn/phần: yếu nhất lên đầu, tỉ lệ đúng tính từ tổng câu đúng/tổng câu.
@@ -432,7 +442,26 @@
     // ============================================================
     // 2) THỬ THÁCH MỖI NGÀY + BẢNG XẾP HẠNG TUẦN
     // ============================================================
-    var dailyState = null; // {week, questions, index, answers, startedAt, finished, practice}
+    var dailyState = null; // {week, questions, index, answers, startedAt, deadline, timerId, finished, practice, timedOut}
+    var DAILY_TIME_LIMIT_SEC = 600; // 10 phút
+
+    function stopDailyTimer() {
+        if (dailyState && dailyState.timerId) { clearInterval(dailyState.timerId); dailyState.timerId = null; }
+    }
+    function dailyTimeLeftSec() {
+        if (!dailyState) return DAILY_TIME_LIMIT_SEC;
+        return Math.max(0, Math.ceil((dailyState.deadline - Date.now()) / 1000));
+    }
+    function tickDailyTimer() {
+        if (!dailyState || dailyState.finished) { stopDailyTimer(); return; }
+        var left = dailyTimeLeftSec();
+        var el = document.getElementById('daily-timer');
+        if (el) {
+            el.textContent = '⏱ ' + formatTime(left);
+            el.classList.toggle('wd-timer-low', left <= 60);
+        }
+        if (left <= 0) { dailyState.timedOut = true; finishDailyChallenge(); }
+    }
 
     window.renderDailyChallenge = function () {
         var host = document.getElementById('daily-content');
@@ -440,16 +469,16 @@
         var week = isoWeekInfo(vnNow());
         var done = localDailyRecord(week.today);
         host.innerHTML =
-            '<div class="wd-daily-head"><div><h3>🎯 Thử thách hôm nay</h3>' +
-            '<p>5 câu · chấm ngay từng câu · hoàn thành là giữ chuỗi học tập 🔥<br>' +
-            '<span class="wd-muted">Tuần ' + esc(week.weekId) + ' · mọi học viên cùng bộ câu, mỗi ngày chỉ tính điểm lần đầu.</span></p></div>' +
+            '<div class="wd-daily-head"><div><h3>🔥 Thử thách giới hạn của bản thân</h3>' +
+            '<p>5 câu Toán siêu khó · 10 phút đếm ngược, hết giờ tự nộp · chấm ngay kèm lời giải · hoàn thành là giữ chuỗi học tập 🔥<br>' +
+            '<span class="wd-muted">Tuần ' + esc(week.weekId) + ' · câu lấy từ phần vận dụng cao cuối các đề Toán TSA/HSA trên web, mỗi câu một đề khác nhau, mọi học viên cùng bộ câu, mỗi ngày chỉ tính điểm lần đầu.</span></p></div>' +
             (done
                 ? '<div class="wd-daily-done">✅ Đã hoàn thành hôm nay<br><strong>' + done.score + ' điểm</strong> · đúng ' + done.correct + '/5 · ' + formatTime(done.timeSec) + '</div>'
                 : '<div class="wd-daily-done wd-daily-todo">⏳ Chưa làm hôm nay</div>') +
             '</div>' +
             '<div class="wd-actions">' +
             '<button type="button" class="wd-btn wd-btn-primary wd-btn-big" onclick="startDailyChallenge()">' +
-            (done ? '🔁 Luyện tập lại (không tính xếp hạng)' : '🚀 Bắt đầu thử thách') + '</button>' +
+            (done ? '🔁 Luyện tập lại (không tính xếp hạng)' : '🚀 Bắt đầu thử thách · 10 phút') + '</button>' +
             '</div>' +
             '<div id="daily-play"></div>' +
             '<section class="wd-card"><h3>🏆 Bảng xếp hạng tuần này</h3><div id="daily-leaderboard"><p class="wd-muted">Đang tải bảng xếp hạng...</p></div></section>';
@@ -486,7 +515,7 @@
                 ? '<p class="wd-my-rank">Vị trí của em: <strong>#' + (myIndex + 1) + '</strong> · ' + ranked[myIndex].score + ' điểm</p>'
                 : myIndex >= 0
                     ? '<p class="wd-my-rank">Em đang ở vị trí <strong>#' + (myIndex + 1) + '</strong> tuần này. Cố lên! 💪</p>'
-                    : '<p class="wd-my-rank">Em chưa có điểm tuần này — làm thử thách hôm nay để vào bảng nhé!</p>';
+                    : '<p class="wd-my-rank">Em chưa có điểm tuần này — làm thử thách giới hạn hôm nay để vào bảng nhé!</p>';
             host.innerHTML = rows + mine;
         });
     }
@@ -495,7 +524,8 @@
         var play = document.getElementById('daily-play');
         if (!play) return;
         var week = isoWeekInfo(vnNow());
-        play.innerHTML = '<p class="wd-muted">Đang chuẩn bị 5 câu của hôm nay...</p>';
+        stopDailyTimer();
+        play.innerHTML = '<p class="wd-muted">Đang chuẩn bị 5 câu Toán siêu khó của hôm nay...</p>';
         var load = (typeof ensureAllExamQuestions === 'function') ? ensureAllExamQuestions() : Promise.resolve();
         load.then(function () {
             var questions = pickDailyQuestions(dailyQuestionPool(), week);
@@ -505,10 +535,13 @@
             }
             dailyState = {
                 week: week, questions: questions, index: 0, answers: [],
-                startedAt: Date.now(), finished: false,
+                startedAt: Date.now(), deadline: Date.now() + DAILY_TIME_LIMIT_SEC * 1000,
+                timerId: null, finished: false, timedOut: false,
                 practice: !!localDailyRecord(week.today)
             };
             drawDailyQuestion();
+            dailyState.timerId = setInterval(tickDailyTimer, 250);
+            tickDailyTimer();
         });
     };
 
@@ -522,7 +555,8 @@
         play.innerHTML =
             '<section class="wd-card wd-daily-play">' +
             '<div class="wd-daily-progress"><span>Câu ' + (i + 1) + '/5</span>' +
-            '<span class="wd-muted">' + esc(item.examType) + ' · ' + esc(item.examTitle) + '</span>' +
+            '<span id="daily-timer" class="wd-timer">⏱ ' + formatTime(dailyTimeLeftSec()) + '</span>' +
+            '<span class="wd-muted">' + esc(item.examType) + ' · ' + esc(item.examTitle) + ' · câu ' + item.position + '/' + item.total + '</span>' +
             (dailyState.practice ? '<span class="wd-practice-tag">Luyện tập · không tính xếp hạng</span>' : '') + '</div>' +
             '<div class="wd-bar-track"><div class="wd-bar-fill" style="width:' + (i / 5 * 100) + '%;background:#f59e0b"></div></div>' +
             '<div class="wd-question">' + (q.content || '') + '</div>' +
@@ -548,7 +582,8 @@
     }
 
     window.answerDailyQuestion = function (letter) {
-        if (!dailyState || dailyState.answers[dailyState.index]) return;
+        if (!dailyState || dailyState.finished || dailyState.answers[dailyState.index]) return;
+        if (dailyTimeLeftSec() <= 0) { dailyState.timedOut = true; finishDailyChallenge(); return; }
         dailyState.answers[dailyState.index] = letter;
         drawDailyQuestion();
     };
@@ -567,17 +602,18 @@
         var play = document.getElementById('daily-play');
         if (!play || !dailyState || dailyState.finished) return;
         dailyState.finished = true;
+        stopDailyTimer();
         var correct = dailyState.questions.filter(function (item, i) {
             return dailyState.answers[i] === item.question.correctAnswer;
         }).length;
         var score = correct * 100;
-        var timeSec = Math.max(1, Math.round((Date.now() - dailyState.startedAt) / 1000));
+        var timeSec = Math.min(DAILY_TIME_LIMIT_SEC, Math.max(1, Math.round((Date.now() - dailyState.startedAt) / 1000)));
         var week = dailyState.week;
         var alreadyDone = !!localDailyRecord(week.today);
 
         play.innerHTML = '<section class="wd-card wd-daily-result">' +
             '<div class="wd-empty-icon">' + (correct === 5 ? '🏆' : correct >= 3 ? '🎉' : '💪') + '</div>' +
-            '<h3>Hoàn thành thử thách hôm nay!</h3>' +
+            '<h3>' + (dailyState.timedOut ? '⏰ Hết 10 phút — đã tự nộp bài!' : 'Hoàn thành thử thách giới hạn của bản thân!') + '</h3>' +
             '<p class="wd-result-score">' + score + ' điểm</p>' +
             '<p>Đúng ' + correct + '/5 câu · Thời gian ' + formatTime(timeSec) + '</p>' +
             (alreadyDone
@@ -620,17 +656,17 @@
         var done = localDailyRecord(week.today);
         host.innerHTML = '<button type="button" class="wd-home-card" onclick="switchView(\'daily\')">' +
             '<span class="wd-home-body">' +
-            '<strong>Thử thách hôm nay — 5 câu</strong>' +
+            '<strong>Thử thách giới hạn của bản thân — 5 câu Toán siêu khó</strong>' +
             '<span>' + (done
                 ? 'Đã hoàn thành · ' + done.score + ' điểm · đúng ' + done.correct + '/5.'
-                : 'Làm 5 câu, chấm ngay, giữ chuỗi học tập.') + '</span></span>' +
+                : '10 phút đếm ngược, hết giờ tự nộp, chấm ngay kèm lời giải, giữ chuỗi học tập.') + '</span></span>' +
             '<span class="wd-home-cta">' + (done ? 'Xem bảng' : 'Làm ngay') + '</span></button>';
     };
 
     // Xuất logic thuần để kiểm tra bằng stub.
     window.__vlcmWeaknessDaily = {
         isoWeekInfo: isoWeekInfo, pickDailyQuestions: pickDailyQuestions,
-        dailyQuestionPool: dailyQuestionPool, rankWeekly: rankWeekly, hashSeed: hashSeed
+        dailyQuestionPool: dailyQuestionPool, rankWeekly: rankWeekly, hashSeed: hashSeed, DAILY_TIME_LIMIT_SEC: DAILY_TIME_LIMIT_SEC
     };
 
     document.addEventListener('DOMContentLoaded', function () { renderDailyHomeCard(); });
