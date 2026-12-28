@@ -553,7 +553,7 @@
         return '<div class="tt-item tt-card ' + ttSubjectClass(it.subject) + (done ? ' tt-done' : '')
             + (isNow ? ' tt-is-now' : '') + '" draggable="true" data-tt-id="' + ttEsc(it.id) + '" title="'
             + ttEsc((it.subject ? it.subject + ' · ' : '') + it.title + ' · ' + it.start + '–' + it.end
-                + (it.note ? ' · ' + it.note : '') + ' — kéo sang thứ khác để đổi lịch, bấm để hiện Chuyển/Sửa/Xóa') + '">'
+                + (it.note ? ' · ' + it.note : '') + ' — kéo sang thứ khác để đổi lịch, bấm để hiện Sửa/Xóa') + '">'
             + '<div class="tt-card-top"><span class="tt-subject-pill">' + ttEsc(it.subject || 'Học tập') + '</span>'
             + (isNow ? '<span class="tt-now-tag">Đang học</span>' : '') + '</div>'
             + '<div class="tt-item-title">' + ttEsc(it.title) + '</div>'
@@ -565,7 +565,6 @@
             + 'aria-label="' + (done ? 'Bỏ đánh dấu hoàn thành' : 'Đánh dấu đã hoàn thành') + ' ' + ttEsc(it.subject || it.title) + '" '
             + 'onclick="ttToggleDone(\'' + ttEsc(it.id) + '\')">✓</button>'
             + '<div class="tt-item-actions">'
-            + '<button type="button" class="tt-btn-move" onclick="ttOpenMove(\'' + ttEsc(it.id) + '\')">↔️ Chuyển</button>'
             + '<button type="button" class="tt-btn-edit" onclick="ttOpenForm(null,\'' + ttEsc(it.id) + '\')">✏️ Sửa</button>'
             + '<button type="button" class="tt-btn-del" title="Xóa buổi học" onclick="ttDelete(\'' + ttEsc(it.id) + '\')">🗑️</button>'
             + '</div></div>';
@@ -669,7 +668,7 @@
             + (ttViewMode === 'month' ? ttMonthHTML(visible, now)
                 : ttViewMode === 'today' ? ttTodayHTML(visible, dates, today)
                 : ttWeekGridHTML(visible, dates, today))
-            + '<p class="tt-drag-hint">↔️ Kéo buổi học sang thứ khác để đổi lịch · kéo thả lên buổi khác để đổi thứ · bấm vào buổi học để hiện Chuyển/Sửa/Xóa · học xong bấm dấu tích ✓ ở góc dưới.</p>'
+            + '<p class="tt-drag-hint">↔️ Kéo buổi học sang thứ khác để đổi lịch · kéo thả lên buổi khác để đổi thứ · bấm vào buổi học để hiện Sửa/Xóa · học xong bấm dấu tích ✓ ở góc dưới.</p>'
             + ttHistoryHTML()
             + ttReminderCardHTML()
             + '<p class="tt-save-note">Lịch được lưu theo tài khoản của em — đăng nhập máy khác vẫn thấy nguyên lịch này.</p></div>';
@@ -815,40 +814,6 @@
         return done;
     };
     window.__ttDoneTest = { weekKey: ttCurrentWeekKey, weekKeyOfParts: ttWeekKeyOfParts, isDone: ttIsDone, toggle: window.ttToggleDone, history: function () { ttEnsureHistory(); return ttHistory; } };
-    window.ttOpenMove = function (id) {
-        var it = ttItems.filter(function (x) { return x.id === id; })[0];
-        if (!it) return;
-        var old = document.getElementById('tt-modal-backdrop');
-        if (old) old.remove();
-        var dayButtons = TT_DAYS.map(function (name, day) {
-            return '<button type="button" class="tt-move-day' + (day === it.day ? ' is-current' : '') + '" '
-                + (day === it.day ? 'disabled' : 'onclick="ttMoveTo(\'' + ttEsc(id) + '\',' + day + ')"') + '>'
-                + name + (day === it.day ? ' (hiện tại)' : '') + '</button>';
-        }).join('');
-        var others = ttItems.filter(function (x) { return x.id !== id && x.day !== it.day; });
-        var swapOptions = others.map(function (x) {
-            return '<option value="' + ttEsc(x.id) + '">' + ttEsc(TT_DAYS[x.day] + ' ' + x.start + '–' + x.end + ' · ' + (x.subject ? x.subject + ' · ' : '') + x.title) + '</option>';
-        }).join('');
-        var wrap = document.createElement('div');
-        wrap.id = 'tt-modal-backdrop';
-        wrap.className = 'tt-modal-backdrop';
-        wrap.innerHTML = '<div class="tt-modal"><h2>↔️ Chuyển buổi học</h2>'
-            + '<p class="tt-move-current"><b>' + ttEsc(it.subject ? it.subject + ' · ' : '') + ttEsc(it.title) + '</b><br>'
-            + ttEsc(TT_DAYS[it.day] + ' · ' + it.start + '–' + it.end) + '</p>'
-            + '<div class="tt-field"><label>Chuyển sang thứ</label><div class="tt-move-days">' + dayButtons + '</div></div>'
-            + (others.length ? '<div class="tt-field"><label>Hoặc đổi thứ với buổi khác</label>'
-                + '<select id="tt-swap-target">' + swapOptions + '</select></div>'
-                + '<button type="button" class="tt-btn-save tt-swap-btn" onclick="ttSwapWith(\'' + ttEsc(id) + '\')">Đổi thứ hai buổi</button>' : '')
-            + '<div class="tt-modal-actions"><button type="button" class="tt-btn-cancel" onclick="ttCloseForm()">Đóng</button></div></div>';
-        wrap.addEventListener('click', function (e) { if (e.target === wrap) ttCloseForm(); });
-        document.body.appendChild(wrap);
-    };
-    window.ttMoveTo = function (id, day) { ttCloseForm(); ttMoveItem(id, day); };
-    window.ttSwapWith = function (id) {
-        var target = document.getElementById('tt-swap-target');
-        ttCloseForm();
-        if (target) ttSwapItems(id, target.value);
-    };
     window.__ttDragTest = { move: ttMoveItem, swap: ttSwapItems };
 
     window.ttOpenForm = function (day, id) {

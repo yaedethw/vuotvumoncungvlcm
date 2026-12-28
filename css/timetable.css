@@ -518,3 +518,9 @@
 }
 .tt-card.tt-done .tt-item-title { text-decoration: none; color: #1e1b4b; }
 .tt-card .tt-item-time { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+
+/* ===== v417: bỏ nút Chuyển (kéo thả đã đủ), thùng rác không che dấu tích ===== */
+.tt-card .tt-item-actions { right: 34px; }
+.tt-card .tt-check { z-index: 8; }
+.tt-card .tt-item-actions .tt-btn-edit { flex: 1 1 auto; }
+.tt-card .tt-item-actions .tt-btn-del { flex: 0 0 34px; }
