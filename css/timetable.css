@@ -336,3 +336,70 @@
     .tt-cal { min-width:780px; grid-template-columns:42px repeat(7,minmax(105px,1fr)); }
     .tt-stat-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+/* ===== v415: y hệt độ gọn của mẫu Alice chốt — không cắt góc, vừa một màn hình ===== */
+/* Chống tràn ngang: main là flex item, thiếu min-width:0 nên nội dung min-content đẩy trang rộng hơn màn hình, cắt góc phải */
+#app-container main { min-width: 0; }
+#view-timetable { max-width: 100%; min-width: 0; overflow-x: hidden; box-sizing: border-box; }
+.tt-wrap { max-width: 100%; min-width: 0; box-sizing: border-box; }
+@media (min-width: 901px) {
+    /* Lấy lại phần padding thừa của main để đầu trang + lưới rộng như mẫu, vẫn cách mép vừa phải */
+    #view-timetable { margin: -18px -18px 0; width: calc(100% + 36px); max-width: none; }
+}
+.tt-head2 { flex-wrap: nowrap; gap: 8px; margin-bottom: 10px; }
+.tt-head2-main { flex: 1 1 auto; min-width: 0; }
+.tt-head2 h1 { font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tt-head2 p { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tt-week-chip { flex-shrink: 0; padding: 7px 12px; font-size: 13px; white-space: nowrap; }
+.tt-head-btn { flex-shrink: 0; background: #fff; border: 1.5px solid #e0e7ff; color: #312e81; cursor: pointer; font-size: 13px; font-weight: 800; padding: 8px 14px; border-radius: 10px; white-space: nowrap; }
+.tt-head-btn:hover { background: #eef2ff; }
+.tt-add-btn2 { flex-shrink: 0; padding: 8px 15px; font-size: 13.5px; white-space: nowrap; }
+.tt-stat-cards { gap: 10px; margin-bottom: 10px; }
+.tt-stat-card { padding: 9px 13px; border-radius: 13px; min-width: 0; }
+.tt-stat-label { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tt-stat-card b { font-size: 20px; white-space: nowrap; }
+.tt-stat-card small { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tt-stat-progress { position: relative; }
+.tt-stat-progress b { position: absolute; right: 13px; top: 7px; color: #4338ca; }
+.tt-stat-progress .tt-progress { margin-top: 16px; }
+.tt-filter-row { gap: 6px 14px; margin-bottom: 8px; }
+.tt-chip { padding: 5px 12px; font-size: 12.5px; }
+.tt-legend { font-size: 12px; }
+.tt-drag-hint { padding: 5px 11px; margin: 0 0 8px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tt-cal-scroll { overflow-x: hidden; border-radius: 14px; max-width: 100%; }
+.tt-cal { grid-template-columns: 42px repeat(7, minmax(0, 1fr)); min-width: 0; width: 100%; }
+.tt-cal-corner { padding: 6px 3px; font-size: 11.5px; }
+.tt-cal-dayhead { padding: 5px 24px 5px 3px; }
+.tt-cal-dayname { font-size: 12px; }
+.tt-cal-date { font-size: 11px; }
+.tt-cal-dayhead .tt-day-add { width: 20px; height: 20px; font-size: 13px; }
+.tt-axis-label { font-size: 10.5px; right: 5px; }
+.tt-cal-col { background: repeating-linear-gradient(to bottom, transparent 0, transparent 24px, #eef2ff 24px, #eef2ff 25px); }
+.tt-cal-item { border-radius: 8px; padding: 4px 23px 4px 7px; }
+.tt-cal-item .tt-check { width: 18px; height: 18px; top: 3px; right: 3px; font-size: 11px; }
+.tt-cal-subject { font-size: 9.5px; }
+.tt-cal-item .tt-item-title { font-size: 11.5px; line-height: 1.2; }
+.tt-cal-item .tt-item-time { font-size: 10px; }
+.tt-reminder-card, .tt-history { max-width: 100%; box-sizing: border-box; }
+@media (max-width: 1100px) {
+    .tt-head2 { flex-wrap: wrap; }
+    .tt-head2 p { white-space: normal; }
+}
+@media (max-width: 900px) {
+    .tt-cal-scroll { overflow-x: auto; }
+    .tt-cal { min-width: 760px; }
+    .tt-drag-hint { white-space: normal; }
+    .tt-stat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+    #main-sidebar, .vlcm-topbar, .tt-head-btn, .tt-add-btn2, .tt-reminder-card, .tt-drag-hint { display: none !important; }
+    #view-timetable { margin: 0; overflow: visible; }
+}
+
+.tt-cal-corner small { display: none; }
+.tt-cal-dayhead { flex-direction: row; flex-wrap: wrap; justify-content: center; align-content: center; column-gap: 5px; min-height: 46px; }
+.tt-cal-dayname { flex-basis: 100%; text-align: center; }
+.tt-cal-item { padding-top: 3px; }
+.tt-cal-subject { font-size: 9px; line-height: 1.15; }
+.tt-cal-item .tt-item-title { font-size: 11px; line-height: 1.15; }
+.tt-cal-item .tt-item-time { font-size: 9.5px; line-height: 1.15; margin-top: 0; }

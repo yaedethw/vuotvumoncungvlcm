@@ -511,6 +511,13 @@
         ttFilterSubject = subject || '';
         ttDraw();
     };
+    window.ttGoToday = function () {
+        ttFilterSubject = '';
+        ttDraw();
+        var col = document.querySelector('#timetable-content .tt-cal-col.tt-today');
+        if (col && col.scrollIntoView) col.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    };
+    window.ttPrint = function () { window.print(); };
     window.__ttLayoutTest = { hourRange: ttHourRange, lanes: ttLanes, subjectClass: ttSubjectClass, weekDates: ttWeekDates };
 
     function ttDraw() {
@@ -538,7 +545,7 @@
             : ttItems;
 
         var range = ttHourRange(ttItems);
-        var PX_HOUR = 33; // gọn như mẫu: 06:00–22:00 vừa gần một màn hình
+        var PX_HOUR = 25; // y hệt độ gọn của mẫu: 06:00–22:00 = 400px, cả trang vừa một màn hình
         var calHeight = (range.end - range.start) * PX_HOUR;
         var nowMinutes = now.getHours() * 60 + now.getMinutes();
 
@@ -546,6 +553,8 @@
             + '<div class="tt-head2"><div class="tt-head2-main"><h1>Thời khóa biểu học tập</h1>'
             + '<p>Giống lịch trình tàu — theo dõi từng buổi học đúng giờ, đúng tiến độ.</p></div>'
             + '<span class="tt-week-chip">🗓️ ' + ttFmtDate(dates[0]) + ' – ' + ttFmtDate(dates[6]) + '/' + dates[6].getFullYear() + '</span>'
+            + '<button type="button" class="tt-head-btn" onclick="ttGoToday()">Hôm nay</button>'
+            + '<button type="button" class="tt-head-btn" onclick="ttPrint()">Xuất PDF</button>'
             + '<button type="button" class="tt-add-btn2" onclick="ttOpenForm()">＋ Thêm lịch học</button></div>'
 
             + '<div class="tt-stat-cards">'
@@ -558,7 +567,7 @@
             + '<small>Trung bình ' + (totalMinutes ? (Math.round(totalMinutes / 7 / 6) / 10).toString().replace('.', ',') : '0') + ' giờ/ngày</small></div>'
             + '<div class="tt-stat-card tt-stat-progress"><span class="tt-stat-label">Tiến độ tuần này</span>'
             + '<b>' + pct + '%</b><div class="tt-progress"><span style="width:' + pct + '%"></span></div>'
-            + '<small>' + doneCount + '/' + ttItems.length + ' buổi đã tích · Tổng đã hoàn thành: ' + ttHistory.length + ' buổi</small></div>'
+            + '<small>' + doneCount + '/' + ttItems.length + ' buổi đã tích</small></div>'
             + '</div>'
 
             + '<div class="tt-filter-row"><div class="tt-filter-chips">'
@@ -610,7 +619,7 @@
                     && nowMinutes >= ttMinutes(it.start) && nowMinutes < ttMinutes(it.end);
                 var top = (ttMinutes(it.start) - range.start * 60) * PX_HOUR / 60;
                 var durMin = ttMinutes(it.end) - ttMinutes(it.start);
-                var height = Math.max(30, durMin * PX_HOUR / 60 - 3);
+                var height = Math.max(26, durMin * PX_HOUR / 60 - 2);
                 var widthPct = 100 / x.laneCount;
                 html += '<div class="tt-item tt-cal-item ' + ttSubjectClass(it.subject) + (durMin < 75 ? ' tt-short' : '')
                     + (done ? ' tt-done' : '') + (isNow ? ' tt-is-now' : '')
