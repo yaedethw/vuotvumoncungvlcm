@@ -41,6 +41,260 @@
         var d = new Date().getDay(); // 0 = Chủ nhật
         return d === 0 ? 6 : d - 1;
     }
+    function ttDayIndexOf(date) {
+        var d = date.getDay();
+        return d === 0 ? 6 : d - 1;
+    }
+
+    // ---------- Nhắc lịch học bằng thông báo hệ thống ----------
+    // Web tĩnh không có máy chủ đẩy (push server) nên thông báo chỉ hiện
+    // khi VLCM đang mở hoặc PWA/tab còn chạy nền theo khả năng trình
+    // duyệt; đóng hẳn web/app thì không nhắc được. Nói rõ ngay trong trang.
+    var TT_LEAD_OPTIONS = [5, 10, 15, 30];
+    var ttFetchedFor = '';
+    function ttReminderKey() { return 'vlcm_timetable_reminder:' + ttEmail(); }
+    function ttReminderSettings() {
+        var s = {};
+        try { s = JSON.parse(localStorage.getItem(ttReminderKey()) || '{}') || {}; } catch (e) {}
+        if (TT_LEAD_OPTIONS.indexOf(s.leadMinutes) < 0) s.leadMinutes = 15;
+        s.enabled = !!s.enabled;
+        if (!s.notified || typeof s.notified !== 'object') s.notified = {};
+        return s;
+    }
+    function ttSaveReminderSettings(s) {
+        // Dọn dấu đã nhắc cũ hơn 8 ngày để không phình bộ nhớ máy.
+        var cutoff = Date.now() - 8 * 24 * 3600 * 1000;
+        Object.keys(s.notified || {}).forEach(function (k) {
+            if (!(s.notified[k] > cutoff)) delete s.notified[k];
+        });
+        try { localStorage.setItem(ttReminderKey(), JSON.stringify(s)); } catch (e) {}
+    }
+    function ttOccurrences(items, now) {
+        var out = [];
+        (items || []).forEach(function (it) {
+            for (var offset = 0; offset <= 7; offset++) {
+                var date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+                if (ttDayIndexOf(date) !== it.day) continue;
+                var p = it.start.split(':');
+                var startAt = new Date(date.getFullYear(), date.getMonth(), date.getDate(),
+                    Number(p[0]), Number(p[1]), 0, 0);
+                out.push({ item: it, startAt: startAt });
+            }
+        });
+        return out;
+    }
+    function ttDueReminders(items, now, leadMinutes, notified) {
+        return ttOccurrences(items, now).map(function (occ) {
+            var remindAt = new Date(occ.startAt.getTime() - leadMinutes * 60000);
+            var key = occ.item.id + '|' + occ.startAt.toDateString() + '|' + leadMinutes;
+            return {
+                item: occ.item, startAt: occ.startAt, remindAt: remindAt, key: key,
+                minutesLeft: Math.max(1, Math.ceil((occ.startAt - now) / 60000))
+            };
+        }).filter(function (r) {
+            return r.remindAt <= now && now < r.startAt && !(notified && notified[r.key]);
+        }).sort(function (a, b) { return a.startAt - b.startAt; });
+    }
+    function ttNextReminder(items, now, leadMinutes) {
+        var upcoming = ttOccurrences(items, now).map(function (occ) {
+            return {
+                item: occ.item, startAt: occ.startAt,
+                remindAt: new Date(occ.startAt.getTime() - leadMinutes * 60000)
+            };
+        }).filter(function (r) { return r.remindAt > now; })
+            .sort(function (a, b) { return a.remindAt - b.remindAt; });
+        return upcoming[0] || null;
+    }
+    function ttEnsureItems() {
+        if (ttItems !== null) return;
+        var fromUser = (typeof currentUser !== 'undefined' && currentUser)
+            ? ttClean(currentUser.timetable) : [];
+        ttItems = fromUser.length ? fromUser : ttLoadLocal();
+        if (ttEmail() && ttFetchedFor !== ttEmail()
+            && typeof FIREBASE_DB_URL !== 'undefined' && !FIREBASE_DB_URL.includes('DAN_LINK')) {
+            ttFetchedFor = ttEmail();
+            fetch(FIREBASE_DB_URL + '/users/' + encodeURIComponent(ttSafeKey()) + '/timetable.json')
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (data) {
+                    if (Array.isArray(data)) {
+                        ttItems = ttClean(data);
+                        if (typeof currentUser !== 'undefined' && currentUser) currentUser.timetable = ttItems;
+                        try { localStorage.setItem(ttLocalKey(), JSON.stringify(ttItems)); } catch (e) {}
+                        ttCheckReminders();
+                        if (document.getElementById('timetable-content')
+                            && !document.getElementById('view-timetable').classList.contains('hidden')) ttDraw();
+                    }
+                }).catch(function () {});
+        }
+    }
+    function ttShowNotification(title, body, tag) {
+        var options = {
+            body: body, icon: 'icon-192.png', badge: 'icon-192.png',
+            tag: tag || 'vlcm-timetable', renotify: true,
+            data: { url: './?view=timetable' }
+        };
+        if ('serviceWorker' in navigator) {
+            return navigator.serviceWorker.ready.then(function (reg) {
+                return reg.showNotification(title, options);
+            }).catch(function () { return ttPlainNotification(title, options); });
+        }
+        return ttPlainNotification(title, options);
+    }
+    function ttPlainNotification(title, options) {
+        try {
+            var n = new Notification(title, options);
+            n.onclick = function () {
+                window.focus();
+                if (typeof switchView === 'function') switchView('timetable');
+                n.close();
+            };
+        } catch (e) {}
+        return Promise.resolve();
+    }
+    function ttCheckReminders() {
+        try {
+            if (!ttEmail() || !('Notification' in window) || Notification.permission !== 'granted') return;
+            var settings = ttReminderSettings();
+            if (!settings.enabled) return;
+            ttEnsureItems();
+            var due = ttDueReminders(ttItems, new Date(), settings.leadMinutes, settings.notified);
+            due.forEach(function (r) {
+                settings.notified[r.key] = Date.now();
+                var it = r.item;
+                ttShowNotification(
+                    '🔔 Sắp học ' + (it.subject || it.title),
+                    it.title + ' · ' + it.start + '–' + it.end + ' · còn ' + r.minutesLeft + ' phút'
+                        + (it.note ? ' · ' + it.note : ''),
+                    'vlcm-tt-' + r.key
+                );
+            });
+            if (due.length) ttSaveReminderSettings(settings);
+        } catch (e) {}
+    }
+    window.ttToggleReminders = function () {
+        var settings = ttReminderSettings();
+        if (settings.enabled && 'Notification' in window && Notification.permission === 'granted') {
+            settings.enabled = false;
+            ttSaveReminderSettings(settings);
+            ttDraw();
+            if (typeof showToast === 'function') showToast('Đã tắt nhắc lịch học trên máy này.');
+            return;
+        }
+        if (!('Notification' in window)) {
+            if (typeof showToast === 'function') showToast('Điện thoại/trình duyệt này chưa hỗ trợ thông báo web. Hãy thêm VLCM vào màn hình chính rồi mở từ biểu tượng đó nhé.');
+            return;
+        }
+        Notification.requestPermission().then(function (permission) {
+            if (permission === 'granted') {
+                settings.enabled = true;
+                ttSaveReminderSettings(settings);
+                ttEnsureItems();
+                ttShowNotification('🔔 Đã bật nhắc lịch học VLCM',
+                    'Mình sẽ nhắc trước buổi học ' + settings.leadMinutes + ' phút khi VLCM đang mở hoặc chạy nền.',
+                    'vlcm-tt-enabled');
+                ttCheckReminders();
+                if (typeof showToast === 'function') showToast('Đã bật thông báo nhắc lịch!');
+            } else {
+                settings.enabled = false;
+                ttSaveReminderSettings(settings);
+                if (typeof showToast === 'function') showToast('Chưa được phép hiện thông báo. Em vào cài đặt trình duyệt/ứng dụng VLCM để cho phép thông báo nhé.');
+            }
+            ttDraw();
+        }).catch(function () {
+            if (typeof showToast === 'function') showToast('Chưa bật được thông báo trên máy này.');
+        });
+    };
+    window.ttSetLeadMinutes = function (value) {
+        var settings = ttReminderSettings();
+        var lead = Number(value);
+        if (TT_LEAD_OPTIONS.indexOf(lead) >= 0) settings.leadMinutes = lead;
+        ttSaveReminderSettings(settings);
+        ttCheckReminders();
+        ttDraw();
+    };
+    window.ttTestReminder = function () {
+        if (!('Notification' in window) || Notification.permission !== 'granted') {
+            window.ttToggleReminders();
+            return;
+        }
+        ttShowNotification('🔔 Thông báo thử từ VLCM',
+            'Nhắc lịch học đang hoạt động trên máy này. Bấm vào thông báo để mở Thời khóa biểu.',
+            'vlcm-tt-test');
+    };
+    function ttReminderCardHTML() {
+        var settings = ttReminderSettings();
+        var supported = 'Notification' in window;
+        var permission = supported ? Notification.permission : 'unsupported';
+        var active = supported && permission === 'granted' && settings.enabled;
+        var status;
+        if (!supported) status = 'Trình duyệt này chưa hỗ trợ thông báo web — hãy thêm VLCM vào màn hình chính rồi mở từ biểu tượng VLCM.';
+        else if (permission === 'denied') status = 'Thông báo đang bị chặn trên máy này. Vào cài đặt trình duyệt/ứng dụng VLCM → Thông báo → Cho phép, rồi quay lại bấm bật.';
+        else if (active) status = 'Đang bật trên máy này — nhắc trước mỗi buổi học ' + settings.leadMinutes + ' phút.';
+        else status = 'Chưa bật trên máy này. Bấm nút bên cạnh và chọn Cho phép khi điện thoại hỏi.';
+        var next = (ttItems && ttItems.length)
+            ? ttNextReminder(ttItems, new Date(), settings.leadMinutes) : null;
+        var nextText = next
+            ? '<div class="tt-reminder-next">⏭️ Nhắc tiếp theo: <b>'
+                + ttEsc(TT_DAYS[next.item.day]) + ' '
+                + String(next.remindAt.getHours()).padStart(2, '0') + ':'
+                + String(next.remindAt.getMinutes()).padStart(2, '0') + '</b> — '
+                + ttEsc(next.item.subject ? next.item.subject + ' · ' : '') + ttEsc(next.item.title)
+                + ' (' + ttEsc(next.item.start) + '–' + ttEsc(next.item.end) + ')</div>'
+            : '';
+        var leadOptions = TT_LEAD_OPTIONS.map(function (m) {
+            return '<option value="' + m + '"' + (m === settings.leadMinutes ? ' selected' : '')
+                + '>Trước ' + m + ' phút</option>';
+        }).join('');
+        return '<div class="tt-reminder-card">'
+            + '<div class="tt-reminder-main"><h2>🔔 Nhắc lịch học trên điện thoại</h2>'
+            + '<p>' + ttEsc(status) + '</p>' + nextText
+            + '<details class="tt-reminder-help"><summary>Cách bật trên điện thoại</summary>'
+            + '<ol>'
+            + '<li><b>Android (Chrome):</b> mở vlcmstudy.online → menu ⋮ → <b>Thêm vào màn hình chính / Cài đặt ứng dụng</b>.</li>'
+            + '<li><b>iPhone (Safari):</b> mở vlcmstudy.online → nút Chia sẻ → <b>Thêm vào Màn hình chính</b> (iOS 16.4 trở lên).</li>'
+            + '<li>Mở VLCM từ biểu tượng ngoài màn hình chính, đăng nhập, vào <b>Thời khóa biểu</b> → bấm <b>Bật thông báo nhắc lịch</b> → chọn <b>Cho phép</b>.</li>'
+            + '</ol>'
+            + '<p class="tt-reminder-limit">Lưu ý thật: web chưa có máy chủ đẩy thông báo, nên chỉ nhắc khi VLCM đang mở hoặc còn chạy nền. Đóng hẳn ứng dụng/trình duyệt thì điện thoại sẽ không hiện nhắc.</p>'
+            + '</details></div>'
+            + '<div class="tt-reminder-controls">'
+            + '<label>Nhắc trước<select onchange="ttSetLeadMinutes(this.value)">' + leadOptions + '</select></label>'
+            + '<button type="button" class="tt-reminder-btn' + (active ? ' is-on' : '') + '" onclick="ttToggleReminders()">'
+            + (active ? 'Tắt thông báo nhắc lịch' : 'Bật thông báo nhắc lịch') + '</button>'
+            + (permission === 'granted'
+                ? '<button type="button" class="tt-reminder-test" onclick="ttTestReminder()">Gửi thông báo thử</button>' : '')
+            + '</div></div>';
+    }
+    // Mở từ thông báo: service worker nhắn về, hoặc URL có ?view=timetable.
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.addEventListener('message', function (event) {
+            if (event.data && event.data.type === 'vlcm-open-timetable'
+                && typeof switchView === 'function') switchView('timetable');
+        });
+    }
+    (function ttOpenFromNotification() {
+        try {
+            if (new URLSearchParams(location.search).get('view') !== 'timetable') return;
+            var tries = 0;
+            var timer = setInterval(function () {
+                tries++;
+                if (typeof currentUser !== 'undefined' && currentUser
+                    && typeof switchView === 'function') {
+                    clearInterval(timer);
+                    switchView('timetable');
+                    var url = new URL(location.href);
+                    url.searchParams.delete('view');
+                    history.replaceState(null, '', url.pathname + url.search + url.hash);
+                } else if (tries > 40) clearInterval(timer);
+            }, 500);
+        } catch (e) {}
+    })();
+    setInterval(ttCheckReminders, 20000);
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) ttCheckReminders();
+    });
+    setTimeout(ttCheckReminders, 1500);
+    // Chỉ để kiểm thử logic thời gian nhắc.
+    window.__ttReminderTest = { due: ttDueReminders, next: ttNextReminder };
 
     function ttLoadLocal() {
         try { return ttClean(JSON.parse(localStorage.getItem(ttLocalKey()) || 'null')); }
@@ -58,6 +312,7 @@
                 body: JSON.stringify({ timetable: ttItems })
             }).catch(function () {});
         }
+        ttCheckReminders();
     }
 
     window.renderTimetable = function () {
@@ -104,7 +359,7 @@
             + '<span class="tt-stat">📚 <b>' + ttItems.length + '</b> buổi / tuần</span>'
             + '<span class="tt-stat">⏰ <b>' + hours + ' giờ' + (mins ? ' ' + mins + ' phút' : '') + '</b> học / tuần</span>'
             + '<span class="tt-stat">📌 Hôm nay (' + TT_DAYS[today] + '): <b>' + todayCount + '</b> buổi</span>'
-            + '</div><div class="tt-grid">';
+            + '</div>' + ttReminderCardHTML() + '<div class="tt-grid">';
 
         TT_DAYS.forEach(function (name, day) {
             var dayItems = ttItems.filter(function (it) { return it.day === day; });

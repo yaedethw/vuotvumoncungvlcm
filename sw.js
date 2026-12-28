@@ -1,7 +1,7 @@
 // Service Worker cho app VLCM: lưu sẵn vỏ app (trang chính, dữ liệu đề,
 // tài liệu PDF, icon) để mở nhanh và dùng được khi mạng chập chờn.
 // Chỉ cache file của chính web mình; Firebase, CDN... để mạng xử lý.
-const CACHE_NAME = 'vlcm-v408';
+const CACHE_NAME = 'vlcm-v409';
 const APP_SHELL = [
     'index.html',
     'gioi-thieu.html',
@@ -100,6 +100,23 @@ self.addEventListener('fetch', (event) => {
                 return res;
             }).catch(() => cached);
             return cached || network;
+        })
+    );
+});
+
+// Bấm thông báo nhắc lịch: mở lại VLCM và nhảy vào Thời khóa biểu.
+self.addEventListener('notificationclick', (event) => {
+    event.notification.close();
+    const target = (event.notification.data && event.notification.data.url) || './?view=timetable';
+    event.waitUntil(
+        self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+            for (const client of clients) {
+                if ('focus' in client) {
+                    client.postMessage({ type: 'vlcm-open-timetable' });
+                    return client.focus();
+                }
+            }
+            return self.clients.openWindow(target);
         })
     );
 });
