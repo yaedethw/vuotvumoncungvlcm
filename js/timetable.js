@@ -538,7 +538,7 @@
             : ttItems;
 
         var range = ttHourRange(ttItems);
-        var PX_HOUR = 80;
+        var PX_HOUR = 33; // gọn như mẫu: 06:00–22:00 vừa gần một màn hình
         var calHeight = (range.end - range.start) * PX_HOUR;
         var nowMinutes = now.getHours() * 60 + now.getMinutes();
 
@@ -574,8 +574,7 @@
             + '<span><i class="tt-legend-now"></i>Hiện tại</span></div></div>'
             + (ttFilterSubject ? '<p class="tt-filter-note">Đang hiện ' + visible.length + ' buổi môn <b>'
                 + ttEsc(ttFilterSubject) + '</b> — bấm “Tất cả” để xem cả tuần.</p>' : '')
-            + '<p class="tt-drag-hint">↔️ Kéo buổi học sang thứ khác để đổi lịch, kéo thả lên một buổi khác để hai buổi đổi thứ cho nhau. Trên điện thoại bấm <b>Chuyển</b> trong thẻ buổi học. Học xong bấm <b>dấu tích ✓ ở góc thẻ</b>.</p>'
-            + ttReminderCardHTML()
+            + '<p class="tt-drag-hint">↔️ Kéo buổi học sang thứ khác để đổi lịch · kéo thả lên buổi khác để đổi thứ · bấm vào buổi học để hiện nút Chuyển/Sửa/Xóa · học xong bấm dấu tích ✓ ở góc.</p>'
 
             + '<div class="tt-cal-scroll"><div class="tt-cal">'
             + '<div class="tt-cal-corner">Giờ<br><small>Hành trình học</small></div>';
@@ -610,11 +609,12 @@
                 var isNow = day === today && !done
                     && nowMinutes >= ttMinutes(it.start) && nowMinutes < ttMinutes(it.end);
                 var top = (ttMinutes(it.start) - range.start * 60) * PX_HOUR / 60;
-                var height = Math.max(98, (ttMinutes(it.end) - ttMinutes(it.start)) * PX_HOUR / 60 - 4);
+                var durMin = ttMinutes(it.end) - ttMinutes(it.start);
+                var height = Math.max(30, durMin * PX_HOUR / 60 - 3);
                 var widthPct = 100 / x.laneCount;
-                html += '<div class="tt-item tt-cal-item ' + ttSubjectClass(it.subject)
+                html += '<div class="tt-item tt-cal-item ' + ttSubjectClass(it.subject) + (durMin < 75 ? ' tt-short' : '')
                     + (done ? ' tt-done' : '') + (isNow ? ' tt-is-now' : '')
-                    + '" draggable="true" data-tt-id="' + ttEsc(it.id) + '" title="Kéo sang thứ khác để đổi lịch"'
+                    + '" draggable="true" data-tt-id="' + ttEsc(it.id) + '" title="' + ttEsc((it.subject ? it.subject + ' · ' : '') + it.title + ' · ' + it.start + '–' + it.end + (it.note ? ' · ' + it.note : '') + ' — bấm để hiện nút Chuyển/Sửa/Xóa, kéo sang thứ khác để đổi lịch') + '"'
                     + ' style="top:' + top + 'px;height:' + height + 'px;left:calc(' + (x.lane * widthPct)
                     + '% + 3px);width:calc(' + widthPct + '% - 6px)">'
                     + '<button type="button" class="tt-check' + (done ? ' is-done' : '') + '" aria-pressed="' + done + '" '
@@ -624,10 +624,7 @@
                     + '<div class="tt-cal-subject"><span class="tt-drag-handle" aria-hidden="true">⠿</span> '
                     + ttEsc((it.subject || 'Học tập').toUpperCase()) + (isNow ? ' · ĐANG HỌC' : '') + '</div>'
                     + '<div class="tt-item-title">' + ttEsc(it.title) + '</div>'
-                    + '<div class="tt-item-time">🕐 ' + ttEsc(it.start) + ' – ' + ttEsc(it.end)
-                    + (it.subject ? ' <span class="tt-item-subject">' + ttEsc(it.subject) + '</span>' : '') + '</div>'
-                    + (done ? '<div class="tt-done-label">✅ Đã hoàn thành tuần này</div>' : '')
-                    + (it.note ? '<div class="tt-item-note">' + ttEsc(it.note) + '</div>' : '')
+                    + '<div class="tt-item-time">' + ttEsc(it.start) + ' – ' + ttEsc(it.end) + '</div>'
                     + '<div class="tt-item-actions">'
                     + '<button type="button" class="tt-btn-move" title="Chuyển buổi học" onclick="ttOpenMove(\'' + ttEsc(it.id) + '\')">↔️ Chuyển</button>'
                     + '<button type="button" class="tt-btn-edit" title="Sửa buổi học" onclick="ttOpenForm(null,\'' + ttEsc(it.id) + '\')">✏️ Sửa</button>'
@@ -638,6 +635,7 @@
         });
         html += '</div></div>'
             + (ttItems.length ? '' : '<div class="tt-cal-empty">Chưa có buổi học nào trong tuần. Bấm <b>＋ Thêm lịch học</b> hoặc dấu ＋ trên cột thứ để xếp buổi đầu tiên nhé.</div>')
+            + ttReminderCardHTML()
             + ttHistoryHTML()
             + '<p class="tt-save-note">Lịch được lưu theo tài khoản của em — đăng nhập máy khác vẫn thấy nguyên lịch này.</p></div>';
         box.innerHTML = html;
@@ -702,6 +700,12 @@
     }
     function ttBindDrag(box) {
         box.querySelectorAll('.tt-item').forEach(function (el) {
+            el.addEventListener('click', function (e) {
+                if (e.target.closest('button')) return;
+                var wasOpen = el.classList.contains('tt-actions-open');
+                box.querySelectorAll('.tt-actions-open').forEach(function (x) { x.classList.remove('tt-actions-open'); });
+                if (!wasOpen) el.classList.add('tt-actions-open');
+            });
             el.addEventListener('dragstart', function (e) {
                 ttDragId = el.getAttribute('data-tt-id');
                 el.classList.add('tt-dragging');
