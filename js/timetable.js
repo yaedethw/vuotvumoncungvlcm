@@ -8,6 +8,7 @@
     var ttHistory = null;    // lịch sử buổi đã hoàn thành, null = chưa tải
     var ttEditingId = null;
     var ttDragId = null;
+    var ttFilterSubject = ''; // '' = tất cả môn
 
     function ttEsc(s) {
         return String(s == null ? '' : s)
@@ -449,63 +450,196 @@
         ttDraw();
     };
 
+
+    // ---------- Giao diện lịch tuần theo trục giờ (mẫu Alice chốt) ----------
+    function ttMinutes(t) { var p = String(t).split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+    function ttSubjectKey(subject) {
+        return String(subject || '').trim().toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    }
+    function ttSubjectClass(subject) {
+        var k = ttSubjectKey(subject);
+        if (k.indexOf('toan') >= 0) return 'tt-subj-toan';
+        if (k === 'li' || k.indexOf('vat li') >= 0 || k.indexOf('vat ly') >= 0) return 'tt-subj-li';
+        if (k.indexOf('hoa') >= 0) return 'tt-subj-hoa';
+        if (k.indexOf('sinh') >= 0) return 'tt-subj-sinh';
+        if (k.indexOf('doc hieu') >= 0 || k.indexOf('van') >= 0) return 'tt-subj-van';
+        if (k.indexOf('khoa hoc') >= 0) return 'tt-subj-khoahoc';
+        if (k.indexOf('anh') >= 0) return 'tt-subj-anh';
+        return 'tt-subj-other';
+    }
+    function ttWeekDates(now) {
+        now = now || new Date();
+        var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ttDayIndexOf(now));
+        var out = [];
+        for (var i = 0; i < 7; i++) out.push(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i));
+        return out;
+    }
+    function ttFmtDate(d) {
+        return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+    }
+    // Khung giờ mặc định 06:00–22:00 như mẫu; buổi ngoài khung thì mở rộng
+    // trục giờ để không buổi nào bị mất.
+    function ttHourRange(items) {
+        var start = 6, end = 22;
+        (items || []).forEach(function (it) {
+            start = Math.min(start, Math.floor(ttMinutes(it.start) / 60));
+            end = Math.max(end, Math.ceil(ttMinutes(it.end) / 60));
+        });
+        return { start: Math.max(0, start), end: Math.min(24, end) };
+    }
+    // Buổi trùng giờ trong cùng một ngày: chia làn ngang để không đè nhau.
+    function ttLanes(dayItems) {
+        var lanes = [];
+        return dayItems.slice().sort(function (a, b) { return ttMinutes(a.start) - ttMinutes(b.start); })
+            .map(function (it) {
+                var lane = 0;
+                while (lanes[lane] != null && lanes[lane] > ttMinutes(it.start)) lane++;
+                lanes[lane] = ttMinutes(it.end);
+                return { item: it, lane: lane };
+            }).map(function (x, i, arr) {
+                var it = x.item;
+                var overlapping = arr.filter(function (y) {
+                    return ttMinutes(y.item.start) < ttMinutes(it.end)
+                        && ttMinutes(it.start) < ttMinutes(y.item.end);
+                });
+                x.laneCount = Math.max.apply(null, overlapping.map(function (y) { return y.lane; })) + 1;
+                return x;
+            });
+    }
+    window.ttSetFilter = function (subject) {
+        ttFilterSubject = subject || '';
+        ttDraw();
+    };
+    window.__ttLayoutTest = { hourRange: ttHourRange, lanes: ttLanes, subjectClass: ttSubjectClass, weekDates: ttWeekDates };
+
     function ttDraw() {
         var box = document.getElementById('timetable-content');
         if (!box) return;
+        var now = new Date();
         var today = ttTodayIndex();
+        var dates = ttWeekDates(now);
         var totalMinutes = ttItems.reduce(function (sum, it) {
-            var s = it.start.split(':'), e = it.end.split(':');
-            return sum + (Number(e[0]) * 60 + Number(e[1])) - (Number(s[0]) * 60 + Number(s[1]));
+            return sum + ttMinutes(it.end) - ttMinutes(it.start);
         }, 0);
         var hours = Math.floor(totalMinutes / 60), mins = totalMinutes % 60;
-        var todayCount = ttItems.filter(function (it) { return it.day === today; }).length;
         var doneCount = ttItems.filter(function (it) { return ttIsDone(it); }).length;
+        var pct = ttItems.length ? Math.round(doneCount * 100 / ttItems.length) : 0;
         ttEnsureHistory();
 
-        var html = '<div class="tt-wrap">'
-            + '<div class="tt-head"><div><h1>🗓️ Thời khóa biểu</h1>'
-            + '<p>Tự xếp lịch học cả tuần của em — thêm, sửa, xóa thoải mái, lịch tự lưu theo tài khoản.</p></div>'
-            + '<button type="button" class="tt-add-btn" onclick="ttOpenForm()">＋ Thêm buổi học</button></div>'
-            + '<div class="tt-stats">'
-            + '<span class="tt-stat">📚 <b>' + ttItems.length + '</b> buổi / tuần</span>'
-            + '<span class="tt-stat">⏰ <b>' + hours + ' giờ' + (mins ? ' ' + mins + ' phút' : '') + '</b> học / tuần</span>'
-            + '<span class="tt-stat">📌 Hôm nay (' + TT_DAYS[today] + '): <b>' + todayCount + '</b> buổi</span>'
-            + '<span class="tt-stat tt-stat-done">✅ Đã hoàn thành tuần này: <b>' + doneCount + '/' + ttItems.length + '</b> buổi</span>'
-            + '<span class="tt-stat tt-stat-done">🏆 Tổng đã hoàn thành: <b>' + ttHistory.length + '</b> buổi</span>'
-            + '</div><p class="tt-drag-hint">↔️ Kéo buổi học sang thứ khác để đổi lịch. Kéo thả lên một buổi khác để hai buổi đổi thứ cho nhau. Trên điện thoại, bấm <b>Chuyển</b> rồi chọn thứ đích. Học xong bấm <b>dấu tích ✓ ở góc thẻ</b> để đánh dấu hoàn thành tuần này.</p>' + ttReminderCardHTML() + '<div class="tt-grid">';
+        // Lọc theo môn: chip lấy từ môn thật trong lịch của học sinh.
+        var subjects = [];
+        ttItems.forEach(function (it) {
+            if (it.subject && subjects.indexOf(it.subject) < 0) subjects.push(it.subject);
+        });
+        if (ttFilterSubject && subjects.indexOf(ttFilterSubject) < 0) ttFilterSubject = '';
+        var visible = ttFilterSubject
+            ? ttItems.filter(function (it) { return it.subject === ttFilterSubject; })
+            : ttItems;
 
+        var range = ttHourRange(ttItems);
+        var PX_HOUR = 80;
+        var calHeight = (range.end - range.start) * PX_HOUR;
+        var nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+        var html = '<div class="tt-wrap">'
+            + '<div class="tt-head2"><div class="tt-head2-main"><h1>Thời khóa biểu học tập</h1>'
+            + '<p>Giống lịch trình tàu — theo dõi từng buổi học đúng giờ, đúng tiến độ.</p></div>'
+            + '<span class="tt-week-chip">🗓️ ' + ttFmtDate(dates[0]) + ' – ' + ttFmtDate(dates[6]) + '/' + dates[6].getFullYear() + '</span>'
+            + '<button type="button" class="tt-add-btn2" onclick="ttOpenForm()">＋ Thêm lịch học</button></div>'
+
+            + '<div class="tt-stat-cards">'
+            + '<div class="tt-stat-card"><span class="tt-stat-label">📚 Tổng số buổi học</span>'
+            + '<b>' + ttItems.length + ' buổi</b><small>trong tuần này</small></div>'
+            + '<div class="tt-stat-card"><span class="tt-stat-label">✅ Đã hoàn thành</span>'
+            + '<b>' + doneCount + ' buổi</b><small>' + pct + '% kế hoạch tuần</small></div>'
+            + '<div class="tt-stat-card"><span class="tt-stat-label">⏱️ Thời gian học</span>'
+            + '<b>' + hours + (mins ? ',' + Math.round(mins * 10 / 60) : '') + ' giờ</b>'
+            + '<small>Trung bình ' + (totalMinutes ? (Math.round(totalMinutes / 7 / 6) / 10).toString().replace('.', ',') : '0') + ' giờ/ngày</small></div>'
+            + '<div class="tt-stat-card tt-stat-progress"><span class="tt-stat-label">Tiến độ tuần này</span>'
+            + '<b>' + pct + '%</b><div class="tt-progress"><span style="width:' + pct + '%"></span></div>'
+            + '<small>' + doneCount + '/' + ttItems.length + ' buổi đã tích · Tổng đã hoàn thành: ' + ttHistory.length + ' buổi</small></div>'
+            + '</div>'
+
+            + '<div class="tt-filter-row"><div class="tt-filter-chips">'
+            + '<button type="button" class="tt-chip' + (!ttFilterSubject ? ' is-active' : '') + '" onclick="ttSetFilter(\'\')">Tất cả</button>'
+            + subjects.map(function (sub) {
+                return '<button type="button" class="tt-chip ' + ttSubjectClass(sub)
+                    + (ttFilterSubject === sub ? ' is-active' : '') + '" onclick="ttSetFilter(\''
+                    + ttEsc(sub).replace(/'/g, "\\'") + '\')"><i></i>' + ttEsc(sub) + '</button>';
+            }).join('')
+            + '</div><div class="tt-legend">'
+            + '<span><i class="tt-legend-done"></i>Đã hoàn thành</span>'
+            + '<span><i class="tt-legend-upcoming"></i>Sắp tới</span>'
+            + '<span><i class="tt-legend-now"></i>Hiện tại</span></div></div>'
+            + (ttFilterSubject ? '<p class="tt-filter-note">Đang hiện ' + visible.length + ' buổi môn <b>'
+                + ttEsc(ttFilterSubject) + '</b> — bấm “Tất cả” để xem cả tuần.</p>' : '')
+            + '<p class="tt-drag-hint">↔️ Kéo buổi học sang thứ khác để đổi lịch, kéo thả lên một buổi khác để hai buổi đổi thứ cho nhau. Trên điện thoại bấm <b>Chuyển</b> trong thẻ buổi học. Học xong bấm <b>dấu tích ✓ ở góc thẻ</b>.</p>'
+            + ttReminderCardHTML()
+
+            + '<div class="tt-cal-scroll"><div class="tt-cal">'
+            + '<div class="tt-cal-corner">Giờ<br><small>Hành trình học</small></div>';
         TT_DAYS.forEach(function (name, day) {
-            var dayItems = ttItems.filter(function (it) { return it.day === day; });
-            html += '<div class="tt-day' + (day === today ? ' tt-today' : '') + '" data-tt-day="' + day + '">'
-                + '<div class="tt-day-head"><span class="tt-day-name">' + name + '</span>'
+            html += '<div class="tt-cal-dayhead' + (day === today ? ' tt-today' : '') + '">'
+                + '<span class="tt-cal-dayname">' + name.toUpperCase() + '</span>'
+                + '<span class="tt-cal-date">' + ttFmtDate(dates[day]) + '</span>'
                 + (day === today ? '<span class="tt-today-tag">Hôm nay</span>' : '')
                 + '<button type="button" class="tt-day-add" title="Thêm buổi ' + name + '" onclick="ttOpenForm(' + day + ')">＋</button></div>';
-            if (!dayItems.length) {
-                html += '<div class="tt-empty">Chưa có buổi học<br>Bấm ＋ để thêm</div>';
+        });
+        // Trục giờ bên trái
+        html += '<div class="tt-cal-axis" style="height:' + calHeight + 'px">';
+        for (var h = range.start; h <= range.end; h++) {
+            html += '<span class="tt-axis-label" style="top:' + ((h - range.start) * PX_HOUR) + 'px">'
+                + String(h).padStart(2, '0') + ':00</span>';
+        }
+        html += '</div>';
+        // Cột từng thứ, khối buổi học đặt đúng vị trí giờ
+        TT_DAYS.forEach(function (name, day) {
+            var dayItems = visible.filter(function (it) { return it.day === day; });
+            html += '<div class="tt-day tt-cal-col' + (day === today ? ' tt-today' : '')
+                + '" data-tt-day="' + day + '" style="height:' + calHeight + 'px">';
+            if (day === today && nowMinutes >= range.start * 60 && nowMinutes <= range.end * 60) {
+                html += '<div class="tt-now-line" style="top:'
+                    + ((nowMinutes - range.start * 60) * PX_HOUR / 60) + 'px"><span>'
+                    + String(now.getHours()).padStart(2, '0') + ':'
+                    + String(now.getMinutes()).padStart(2, '0') + '</span></div>';
             }
-            dayItems.forEach(function (it) {
+            ttLanes(dayItems).forEach(function (x) {
+                var it = x.item;
                 var done = ttIsDone(it);
-                html += '<div class="tt-item' + (done ? ' tt-done' : '') + '" draggable="true" data-tt-id="' + ttEsc(it.id) + '" title="Kéo sang thứ khác để đổi lịch">'
+                var isNow = day === today && !done
+                    && nowMinutes >= ttMinutes(it.start) && nowMinutes < ttMinutes(it.end);
+                var top = (ttMinutes(it.start) - range.start * 60) * PX_HOUR / 60;
+                var height = Math.max(98, (ttMinutes(it.end) - ttMinutes(it.start)) * PX_HOUR / 60 - 4);
+                var widthPct = 100 / x.laneCount;
+                html += '<div class="tt-item tt-cal-item ' + ttSubjectClass(it.subject)
+                    + (done ? ' tt-done' : '') + (isNow ? ' tt-is-now' : '')
+                    + '" draggable="true" data-tt-id="' + ttEsc(it.id) + '" title="Kéo sang thứ khác để đổi lịch"'
+                    + ' style="top:' + top + 'px;height:' + height + 'px;left:calc(' + (x.lane * widthPct)
+                    + '% + 3px);width:calc(' + widthPct + '% - 6px)">'
                     + '<button type="button" class="tt-check' + (done ? ' is-done' : '') + '" aria-pressed="' + done + '" '
                     + 'title="' + (done ? 'Bỏ đánh dấu hoàn thành' : 'Đánh dấu đã hoàn thành buổi này') + '" '
                     + 'aria-label="' + (done ? 'Bỏ đánh dấu hoàn thành' : 'Đánh dấu đã hoàn thành') + ' ' + ttEsc(it.subject || it.title) + '" '
                     + 'onclick="ttToggleDone(\'' + ttEsc(it.id) + '\')">✓</button>'
-                    + '<div class="tt-item-top"><span class="tt-drag-handle" aria-hidden="true">⠿</span><span class="tt-item-time">' + ttEsc(it.start) + ' – ' + ttEsc(it.end) + '</span>'
-                    + (it.subject ? '<span class="tt-item-subject">' + ttEsc(it.subject) + '</span>' : '')
-                    + '</div>'
+                    + '<div class="tt-cal-subject"><span class="tt-drag-handle" aria-hidden="true">⠿</span> '
+                    + ttEsc((it.subject || 'Học tập').toUpperCase()) + (isNow ? ' · ĐANG HỌC' : '') + '</div>'
                     + '<div class="tt-item-title">' + ttEsc(it.title) + '</div>'
+                    + '<div class="tt-item-time">🕐 ' + ttEsc(it.start) + ' – ' + ttEsc(it.end)
+                    + (it.subject ? ' <span class="tt-item-subject">' + ttEsc(it.subject) + '</span>' : '') + '</div>'
                     + (done ? '<div class="tt-done-label">✅ Đã hoàn thành tuần này</div>' : '')
                     + (it.note ? '<div class="tt-item-note">' + ttEsc(it.note) + '</div>' : '')
                     + '<div class="tt-item-actions">'
-                    + '<button type="button" class="tt-btn-move" onclick="ttOpenMove(\'' + ttEsc(it.id) + '\')">↔️ Chuyển</button>'
-                    + '<button type="button" class="tt-btn-edit" onclick="ttOpenForm(null,\'' + ttEsc(it.id) + '\')">✏️ Sửa</button>'
-                    + '<button type="button" class="tt-btn-del" onclick="ttDelete(\'' + ttEsc(it.id) + '\')">🗑️ Xóa</button>'
+                    + '<button type="button" class="tt-btn-move" title="Chuyển buổi học" onclick="ttOpenMove(\'' + ttEsc(it.id) + '\')">↔️ Chuyển</button>'
+                    + '<button type="button" class="tt-btn-edit" title="Sửa buổi học" onclick="ttOpenForm(null,\'' + ttEsc(it.id) + '\')">✏️ Sửa</button>'
+                    + '<button type="button" class="tt-btn-del" title="Xóa buổi học" onclick="ttDelete(\'' + ttEsc(it.id) + '\')">🗑️</button>'
                     + '</div></div>';
             });
             html += '</div>';
         });
-
-        html += '</div>' + ttHistoryHTML() + '<p class="tt-save-note">Lịch được lưu theo tài khoản của em — đăng nhập máy khác vẫn thấy nguyên lịch này.</p></div>';
+        html += '</div></div>'
+            + (ttItems.length ? '' : '<div class="tt-cal-empty">Chưa có buổi học nào trong tuần. Bấm <b>＋ Thêm lịch học</b> hoặc dấu ＋ trên cột thứ để xếp buổi đầu tiên nhé.</div>')
+            + ttHistoryHTML()
+            + '<p class="tt-save-note">Lịch được lưu theo tài khoản của em — đăng nhập máy khác vẫn thấy nguyên lịch này.</p></div>';
         box.innerHTML = html;
         ttBindDrag(box);
     }

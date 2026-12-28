@@ -193,3 +193,89 @@
 .tt-history-when b { color: #312e81; font-size: 14px; }
 .tt-history-empty { color: #6b7280; font-size: 15px; line-height: 1.6; background: #f5f7ff; border-radius: 12px; padding: 14px 16px; }
 @media (max-width: 560px) { .tt-history-when { font-size: 12px; } .tt-history { padding: 16px 14px; } }
+
+/* ===== Lịch tuần theo trục giờ — phong cách mẫu Alice chốt 29/12 ===== */
+.tt-head2 { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:16px; }
+.tt-head2-main { flex:1 1 320px; min-width:0; }
+.tt-head2 h1 { margin:0; font-size:27px; font-weight:900; color:#1e1b4b; }
+.tt-head2 p { margin:4px 0 0; color:#6b7280; font-size:15px; }
+.tt-week-chip { background:#fff; border:1.5px solid #c7d2fe; color:#312e81; border-radius:12px; padding:11px 16px; font-size:15px; font-weight:800; }
+.tt-add-btn2 { background:#4f46e5; color:#fff; border:0; cursor:pointer; font-size:16px; font-weight:900; padding:13px 22px; border-radius:13px; box-shadow:0 8px 20px rgba(79,70,229,.3); }
+.tt-add-btn2:hover { background:#4338ca; }
+.tt-stat-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:16px; }
+.tt-stat-card { background:#fff; border:1.5px solid #e0e7ff; border-radius:18px; padding:16px 18px; display:flex; flex-direction:column; gap:3px; }
+.tt-stat-label { font-size:14px; font-weight:800; color:#4b5563; }
+.tt-stat-card b { font-size:30px; font-weight:900; color:#1e1b4b; line-height:1.15; }
+.tt-stat-card small { font-size:13.5px; color:#6b7280; }
+.tt-progress { height:9px; background:#e0e7ff; border-radius:999px; overflow:hidden; margin:5px 0 3px; }
+.tt-progress span { display:block; height:100%; background:linear-gradient(90deg,#4f46e5,#16a34a); border-radius:999px; }
+.tt-filter-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin-bottom:12px; }
+.tt-filter-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.tt-chip { border:1.5px solid #e0e7ff; background:#fff; color:#374151; cursor:pointer; border-radius:999px; padding:9px 17px; font-size:15px; font-weight:800; display:inline-flex; align-items:center; gap:8px; }
+.tt-chip i { width:10px; height:10px; border-radius:50%; background:#818cf8; display:inline-block; }
+.tt-chip.is-active { background:#1e1b4b; color:#fff; border-color:#1e1b4b; }
+.tt-chip.tt-subj-toan i { background:#4f46e5; } .tt-chip.tt-subj-li i { background:#f59e0b; }
+.tt-chip.tt-subj-hoa i { background:#ec4899; } .tt-chip.tt-subj-sinh i { background:#16a34a; }
+.tt-chip.tt-subj-van i { background:#9333ea; } .tt-chip.tt-subj-khoahoc i { background:#0d9488; }
+.tt-chip.tt-subj-anh i { background:#0284c7; }
+.tt-legend { margin-left:auto; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:14px; font-weight:700; color:#4b5563; }
+.tt-legend span { display:inline-flex; align-items:center; gap:7px; }
+.tt-legend i { width:14px; height:14px; border-radius:4px; display:inline-block; }
+.tt-legend-done { background:#bbf7d0; border:1.5px solid #16a34a; }
+.tt-legend-upcoming { background:#e0e7ff; border:1.5px solid #818cf8; }
+.tt-legend-now { background:#fff; border:2px solid #e11d48; }
+.tt-filter-note { color:#4338ca; font-size:15px; margin:0 0 12px; }
+.tt-cal-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; border:1.5px solid #e0e7ff; border-radius:20px; background:#fff; }
+.tt-cal { display:grid; grid-template-columns:66px repeat(7,minmax(138px,1fr)); min-width:1030px; }
+.tt-cal-corner { padding:12px 8px; font-size:14px; font-weight:900; color:#1e1b4b; border-bottom:1.5px solid #e0e7ff; text-align:center; }
+.tt-cal-corner small { color:#9ca3af; font-weight:700; font-size:11.5px; }
+.tt-cal-dayhead { position:relative; display:flex; flex-direction:column; align-items:center; gap:1px; padding:10px 34px 10px 6px; border-left:1px solid #eef2ff; border-bottom:1.5px solid #e0e7ff; }
+.tt-cal-dayname { font-size:15px; font-weight:900; color:#1e1b4b; letter-spacing:.4px; }
+.tt-cal-date { font-size:13.5px; font-weight:700; color:#6b7280; }
+.tt-cal-dayhead.tt-today { background:#eef2ff; }
+.tt-cal-dayhead.tt-today .tt-cal-dayname { color:#4338ca; }
+.tt-cal-dayhead .tt-day-add { position:absolute; right:6px; top:50%; transform:translateY(-50%); width:28px; height:28px; font-size:17px; }
+.tt-cal-axis { position:relative; }
+.tt-axis-label { position:absolute; right:9px; transform:translateY(-50%); font-size:12.5px; font-weight:800; color:#9ca3af; white-space:nowrap; }
+.tt-cal-col { position:relative; border-left:1px solid #eef2ff; padding:0; min-height:0; border-radius:0; display:block;
+    background:repeating-linear-gradient(to bottom, transparent 0, transparent 79px, #eef2ff 79px, #eef2ff 80px); }
+.tt-cal-col.tt-today { background-color:#f8faff; box-shadow:inset 0 0 0 2px #c7d2fe; }
+.tt-cal-col.tt-drop-target { background-color:#eef2ff; box-shadow:inset 0 0 0 3px #4f46e5; }
+.tt-now-line { position:absolute; left:0; right:0; height:2.5px; background:#e11d48; z-index:5; pointer-events:none; }
+.tt-now-line span { position:absolute; left:3px; top:-10px; background:#e11d48; color:#fff; font-size:11px; font-weight:900; padding:1px 7px; border-radius:999px; }
+.tt-cal-item { position:absolute; z-index:3; box-sizing:border-box; overflow:hidden; border-radius:13px; padding:8px 38px 38px 10px; border:1.5px solid #c7d2fe; border-left:5px solid #4f46e5; background:#eef2ff; }
+.tt-cal-item .tt-check { width:30px; height:30px; top:6px; right:6px; font-size:17px; }
+.tt-cal-subject { font-size:11.5px; font-weight:900; letter-spacing:.7px; color:#4338ca; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tt-cal-item .tt-item-title { font-size:14.5px; line-height:1.3; margin-top:1px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.tt-cal-item .tt-item-time { font-size:12px; margin-top:2px; display:block; }
+.tt-cal-item .tt-item-note { font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tt-cal-item .tt-item-actions { position:absolute; left:8px; right:8px; bottom:6px; margin-top:0; }
+.tt-cal-item .tt-item-actions button { padding:5px 2px; font-size:12px; border-radius:8px; }
+.tt-cal-item.tt-subj-toan { background:#eef2ff; border-color:#c7d2fe; border-left-color:#4f46e5; }
+.tt-cal-item.tt-subj-toan .tt-cal-subject { color:#4338ca; }
+.tt-cal-item.tt-subj-li { background:#fffbeb; border-color:#fde68a; border-left-color:#f59e0b; }
+.tt-cal-item.tt-subj-li .tt-cal-subject { color:#b45309; }
+.tt-cal-item.tt-subj-hoa { background:#fdf2f8; border-color:#fbcfe8; border-left-color:#ec4899; }
+.tt-cal-item.tt-subj-hoa .tt-cal-subject { color:#be185d; }
+.tt-cal-item.tt-subj-sinh { background:#f0fdf4; border-color:#bbf7d0; border-left-color:#16a34a; }
+.tt-cal-item.tt-subj-sinh .tt-cal-subject { color:#15803d; }
+.tt-cal-item.tt-subj-van { background:#faf5ff; border-color:#e9d5ff; border-left-color:#9333ea; }
+.tt-cal-item.tt-subj-van .tt-cal-subject { color:#7e22ce; }
+.tt-cal-item.tt-subj-khoahoc { background:#f0fdfa; border-color:#99f6e4; border-left-color:#0d9488; }
+.tt-cal-item.tt-subj-khoahoc .tt-cal-subject { color:#0f766e; }
+.tt-cal-item.tt-subj-anh { background:#f0f9ff; border-color:#bae6fd; border-left-color:#0284c7; }
+.tt-cal-item.tt-subj-anh .tt-cal-subject { color:#0369a1; }
+.tt-cal-item.tt-subj-other { background:#f8fafc; border-color:#e2e8f0; border-left-color:#64748b; }
+.tt-cal-item.tt-subj-other .tt-cal-subject { color:#475569; }
+.tt-cal-item.tt-done { background:#f0fdf4; border-color:#bbf7d0; border-left-color:#16a34a; }
+.tt-cal-item.tt-is-now { border-color:#e11d48; box-shadow:0 0 0 2.5px rgba(225,29,72,.35); z-index:4; }
+.tt-cal-empty { margin-top:14px; background:#f5f7ff; border:1.5px dashed #a5b4fc; border-radius:16px; padding:18px; color:#312e81; font-size:15.5px; text-align:center; }
+@media (max-width:1100px) { .tt-stat-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px) {
+    .tt-head2 h1 { font-size:23px; }
+    .tt-add-btn2 { width:100%; }
+    .tt-week-chip { width:100%; text-align:center; box-sizing:border-box; }
+    .tt-stat-card b { font-size:25px; }
+    .tt-legend { margin-left:0; }
+    .tt-cal { min-width:920px; grid-template-columns:58px repeat(7,minmax(123px,1fr)); }
+}
