@@ -62,6 +62,7 @@
     <link rel="stylesheet" href="css/weakness-daily.css?v=406">
     <link rel="stylesheet" href="css/khao-thi.css?v=402">
     <link rel="stylesheet" href="css/analytics.css?v=402">
+    <link rel="stylesheet" href="css/timetable.css?v=407">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -417,6 +418,7 @@
                         <a href="javascript:void(0)" onclick="switchView('khao-thi')" id="nav-khao-thi" class="nav-item "><i class="fa-solid fa-clipboard-check"></i><span class="sb-label">Khảo thí</span></a>
                         <a href="javascript:void(0)" onclick="switchView('campfire')" id="nav-campfire" class="nav-item "><i class="fa-solid fa-users"></i><span class="sb-label">Phòng Thực Chiến &amp; Room VLCM</span></a>
                         <a href="javascript:void(0)" onclick="switchView('history')" id="nav-history" class="nav-item "><i class="fa-solid fa-clock-rotate-left"></i><span class="sb-label">Lịch sử làm bài</span></a>
+                        <a href="javascript:void(0)" onclick="switchView('timetable')" id="nav-timetable" class="nav-item "><i class="fa-solid fa-calendar-days"></i><span class="sb-label">Thời khóa biểu</span></a>
                         <a href="javascript:void(0)" onclick="switchView('weakness')" id="nav-weakness" class="nav-item "><i class="fa-solid fa-chart-column"></i><span class="sb-label">Phân tích điểm yếu</span></a>
                         <a href="javascript:void(0)" onclick="switchView('analytics')" id="nav-analytics" class="nav-item hidden"><i class="fa-solid fa-chart-line"></i><span class="sb-label">Thống kê truy cập</span></a>
                         <a href="javascript:void(0)" onclick="switchView('settings')" id="nav-settings" class="nav-item "><i class="fa-solid fa-gear"></i><span class="sb-label">Cài đặt tài khoản</span></a>
@@ -1087,6 +1089,11 @@
                     <div id="exam-history-container">
                         <div class="text-center text-gray-400 font-medium py-10 mt-10">Đang tải dữ liệu...</div>
                     </div>
+                </div>
+
+                <!-- 2.7b THỜI KHÓA BIỂU -->
+                <div id="view-timetable" class="hidden w-full">
+                    <div id="timetable-content"></div>
                 </div>
 
                 <!-- 2.8 PHÂN TÍCH ĐIỂM YẾU -->
@@ -2155,5 +2162,6 @@
     <script src="js/weakness-daily.js?v=406"></script>
     <script src="js/khao-thi.js?v=402"></script>
     <script src="js/analytics.js?v=402"></script>
+    <script src="js/timetable.js?v=407"></script>
 </body>
 </html>

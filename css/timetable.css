@@ -1,0 +1,94 @@
+/* THỜI KHÓA BIỂU — lịch học tuần tự lập, indigo đồng nhất VLCM */
+.tt-wrap { width: 100%; }
+.tt-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+    background: linear-gradient(120deg, #1e1b4b, #312e81 55%, #4f46e5);
+    color: #fff; border-radius: 22px; padding: 22px 24px; margin-bottom: 18px;
+}
+.tt-head h1 { font-size: 26px; font-weight: 900; margin: 0; }
+.tt-head p { margin: 4px 0 0; color: #c7d2fe; font-size: 15px; }
+.tt-head .tt-add-btn {
+    margin-left: auto; background: #fff; color: #312e81; border: 0; cursor: pointer;
+    font-size: 16px; font-weight: 800; padding: 13px 22px; border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+.tt-head .tt-add-btn:hover { background: #e0e7ff; }
+.tt-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.tt-stat {
+    background: #eef2ff; border: 1px solid #c7d2fe; color: #312e81;
+    border-radius: 14px; padding: 10px 16px; font-size: 15px; font-weight: 700;
+}
+.tt-stat b { font-size: 18px; }
+.tt-grid {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px;
+    align-items: start; width: 100%;
+}
+.tt-day {
+    background: #fff; border: 1.5px solid #e0e7ff; border-radius: 18px;
+    padding: 12px; min-height: 180px; display: flex; flex-direction: column; gap: 10px;
+}
+.tt-day.tt-today { border-color: #4f46e5; box-shadow: 0 0 0 3px #e0e7ff; background: #f5f7ff; }
+.tt-day-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.tt-day-name { font-size: 16px; font-weight: 900; color: #1e1b4b; }
+.tt-today-tag {
+    background: #4f46e5; color: #fff; font-size: 11px; font-weight: 800;
+    padding: 2px 8px; border-radius: 999px;
+}
+.tt-day-add {
+    width: 34px; height: 34px; border-radius: 10px; border: 1.5px dashed #a5b4fc;
+    background: #eef2ff; color: #4f46e5; font-size: 20px; font-weight: 900;
+    cursor: pointer; line-height: 1; flex-shrink: 0;
+}
+.tt-day-add:hover { background: #e0e7ff; }
+.tt-empty { color: #9ca3af; font-size: 13.5px; text-align: center; padding: 14px 4px; }
+.tt-item {
+    border-left: 5px solid #4f46e5; background: #eef2ff; border-radius: 12px;
+    padding: 10px 11px;
+}
+.tt-item-time { font-size: 13px; font-weight: 900; color: #4338ca; letter-spacing: .2px; }
+.tt-item-title { font-size: 15.5px; font-weight: 800; color: #1e1b4b; margin-top: 2px; overflow-wrap: anywhere; }
+.tt-item-note { font-size: 13px; color: #4b5563; margin-top: 2px; overflow-wrap: anywhere; }
+.tt-item-actions { display: flex; gap: 6px; margin-top: 8px; }
+.tt-item-actions button {
+    flex: 1; border: 0; cursor: pointer; border-radius: 9px; padding: 7px 4px;
+    font-size: 13px; font-weight: 800;
+}
+.tt-btn-edit { background: #fff; color: #4338ca; border: 1px solid #c7d2fe !important; }
+.tt-btn-del { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3 !important; }
+.tt-save-note { color: #6b7280; font-size: 13.5px; margin-top: 14px; }
+
+/* Hộp thêm/sửa buổi học */
+.tt-modal-backdrop {
+    position: fixed; inset: 0; background: rgba(30,27,75,.55); z-index: 90;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.tt-modal {
+    background: #fff; border-radius: 22px; width: 100%; max-width: 480px;
+    padding: 24px; max-height: 92vh; overflow-y: auto;
+}
+.tt-modal h2 { margin: 0 0 16px; font-size: 21px; font-weight: 900; color: #1e1b4b; }
+.tt-field { margin-bottom: 14px; }
+.tt-field label { display: block; font-size: 14px; font-weight: 800; color: #312e81; margin-bottom: 6px; }
+.tt-field input, .tt-field select, .tt-field textarea {
+    width: 100%; box-sizing: border-box; border: 1.5px solid #c7d2fe; border-radius: 12px;
+    padding: 12px 13px; font-size: 16px; color: #111827; background: #fff; outline: none;
+}
+.tt-field input:focus, .tt-field select:focus, .tt-field textarea:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px #e0e7ff; }
+.tt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tt-modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+.tt-modal-actions button {
+    flex: 1; border: 0; cursor: pointer; border-radius: 13px; padding: 14px;
+    font-size: 16px; font-weight: 900;
+}
+.tt-btn-cancel { background: #eef2ff; color: #4338ca; }
+.tt-btn-save { background: #4f46e5; color: #fff; }
+.tt-btn-save:hover { background: #4338ca; }
+
+@media (max-width: 1100px) { .tt-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+    .tt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tt-head h1 { font-size: 22px; }
+    .tt-head .tt-add-btn { margin-left: 0; width: 100%; }
+    .tt-day { min-height: 140px; }
+}
+@media (max-width: 460px) { .tt-grid { grid-template-columns: 1fr; } }

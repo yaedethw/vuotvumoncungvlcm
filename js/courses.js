@@ -1018,7 +1018,7 @@
                 backdrop.classList.add('hidden');
             }
 
-            const views = ['view-home', 'view-practice-hub', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-campfire', 'view-documents', 'view-settings', 'view-history', 'view-weakness', 'view-daily', 'view-khao-thi', 'view-analytics'];
+            const views = ['view-home', 'view-practice-hub', 'view-exam-list', 'view-exam-hsa-list', 'view-exam-school-list', 'view-course-tsa-list', 'view-course-hsa-list', 'view-course-thpt-list', 'view-realtime-exam', 'view-campfire', 'view-documents', 'view-settings', 'view-history', 'view-timetable', 'view-weakness', 'view-daily', 'view-khao-thi', 'view-analytics'];
             
             if (viewName !== 'campfire' && typeof closeCampfire === 'function') closeCampfire();
             views.forEach(v => {
@@ -1108,6 +1108,11 @@
                 applyAppFont(currentUser.font || localStorage.getItem('vlcm_font') || 'be-vietnam');
                 renderUserAvatar();
                 if (typeof refreshVlcmWalletBalance === 'function') refreshVlcmWalletBalance();
+            } else if (viewName === 'timetable') {
+                targetView = document.getElementById('view-timetable');
+                targetView.classList.add('block');
+                const navTt = document.getElementById('nav-timetable'); if (navTt) navTt.classList.add('active');
+                if (typeof renderTimetable === 'function') renderTimetable();
             } else if (viewName === 'weakness') {
                 targetView = document.getElementById('view-weakness');
                 targetView.classList.add('block');
