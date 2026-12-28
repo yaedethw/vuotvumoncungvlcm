@@ -6,6 +6,7 @@
     var TT_DAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
     var ttItems = null;      // null = chưa tải
     var ttEditingId = null;
+    var ttDragId = null;
 
     function ttEsc(s) {
         return String(s == null ? '' : s)
@@ -359,11 +360,11 @@
             + '<span class="tt-stat">📚 <b>' + ttItems.length + '</b> buổi / tuần</span>'
             + '<span class="tt-stat">⏰ <b>' + hours + ' giờ' + (mins ? ' ' + mins + ' phút' : '') + '</b> học / tuần</span>'
             + '<span class="tt-stat">📌 Hôm nay (' + TT_DAYS[today] + '): <b>' + todayCount + '</b> buổi</span>'
-            + '</div>' + ttReminderCardHTML() + '<div class="tt-grid">';
+            + '</div><p class="tt-drag-hint">↔️ Kéo buổi học sang thứ khác để đổi lịch. Kéo thả lên một buổi khác để hai buổi đổi thứ cho nhau. Trên điện thoại, bấm <b>Chuyển</b> rồi chọn thứ đích.</p>' + ttReminderCardHTML() + '<div class="tt-grid">';
 
         TT_DAYS.forEach(function (name, day) {
             var dayItems = ttItems.filter(function (it) { return it.day === day; });
-            html += '<div class="tt-day' + (day === today ? ' tt-today' : '') + '">'
+            html += '<div class="tt-day' + (day === today ? ' tt-today' : '') + '" data-tt-day="' + day + '">'
                 + '<div class="tt-day-head"><span class="tt-day-name">' + name + '</span>'
                 + (day === today ? '<span class="tt-today-tag">Hôm nay</span>' : '')
                 + '<button type="button" class="tt-day-add" title="Thêm buổi ' + name + '" onclick="ttOpenForm(' + day + ')">＋</button></div>';
@@ -371,13 +372,14 @@
                 html += '<div class="tt-empty">Chưa có buổi học<br>Bấm ＋ để thêm</div>';
             }
             dayItems.forEach(function (it) {
-                html += '<div class="tt-item">'
-                    + '<div class="tt-item-top"><span class="tt-item-time">' + ttEsc(it.start) + ' – ' + ttEsc(it.end) + '</span>'
+                html += '<div class="tt-item" draggable="true" data-tt-id="' + ttEsc(it.id) + '" title="Kéo sang thứ khác để đổi lịch">'
+                    + '<div class="tt-item-top"><span class="tt-drag-handle" aria-hidden="true">⠿</span><span class="tt-item-time">' + ttEsc(it.start) + ' – ' + ttEsc(it.end) + '</span>'
                     + (it.subject ? '<span class="tt-item-subject">' + ttEsc(it.subject) + '</span>' : '')
                     + '</div>'
                     + '<div class="tt-item-title">' + ttEsc(it.title) + '</div>'
                     + (it.note ? '<div class="tt-item-note">' + ttEsc(it.note) + '</div>' : '')
                     + '<div class="tt-item-actions">'
+                    + '<button type="button" class="tt-btn-move" onclick="ttOpenMove(\'' + ttEsc(it.id) + '\')">↔️ Chuyển</button>'
                     + '<button type="button" class="tt-btn-edit" onclick="ttOpenForm(null,\'' + ttEsc(it.id) + '\')">✏️ Sửa</button>'
                     + '<button type="button" class="tt-btn-del" onclick="ttDelete(\'' + ttEsc(it.id) + '\')">🗑️ Xóa</button>'
                     + '</div></div>';
@@ -387,7 +389,117 @@
 
         html += '</div><p class="tt-save-note">Lịch được lưu theo tài khoản của em — đăng nhập máy khác vẫn thấy nguyên lịch này.</p></div>';
         box.innerHTML = html;
+        ttBindDrag(box);
     }
+
+
+    function ttClearNotified(ids) {
+        var settings = ttReminderSettings();
+        Object.keys(settings.notified || {}).forEach(function (k) {
+            if (ids.some(function (id) { return k.indexOf(id + '|') === 0; })) delete settings.notified[k];
+        });
+        ttSaveReminderSettings(settings);
+    }
+    function ttMoveItem(id, day) {
+        var it = ttItems.filter(function (x) { return x.id === id; })[0];
+        if (!it || !Number.isInteger(day) || day < 0 || day > 6 || it.day === day) return false;
+        it.day = day;
+        ttClearNotified([id]);
+        ttSave(); ttDraw();
+        if (typeof showToast === 'function') showToast('Đã chuyển ' + (it.subject || it.title) + ' sang ' + TT_DAYS[day] + '.');
+        return true;
+    }
+    function ttSwapItems(id, targetId) {
+        var a = ttItems.filter(function (x) { return x.id === id; })[0];
+        var b = ttItems.filter(function (x) { return x.id === targetId; })[0];
+        if (!a || !b || a.id === b.id || a.day === b.day) return false;
+        var day = a.day; a.day = b.day; b.day = day;
+        ttClearNotified([a.id, b.id]);
+        ttSave(); ttDraw();
+        if (typeof showToast === 'function') showToast('Đã đổi thứ: ' + (a.subject || a.title) + ' ↔ ' + (b.subject || b.title) + '. Giờ học của mỗi buổi giữ nguyên.');
+        return true;
+    }
+    function ttBindDrag(box) {
+        box.querySelectorAll('.tt-item').forEach(function (el) {
+            el.addEventListener('dragstart', function (e) {
+                ttDragId = el.getAttribute('data-tt-id');
+                el.classList.add('tt-dragging');
+                if (e.dataTransfer) {
+                    e.dataTransfer.effectAllowed = 'move';
+                    try { e.dataTransfer.setData('text/plain', ttDragId); } catch (err) {}
+                }
+            });
+            el.addEventListener('dragend', function () {
+                ttDragId = null;
+                box.querySelectorAll('.tt-dragging,.tt-drop-target,.tt-swap-target').forEach(function (x) {
+                    x.classList.remove('tt-dragging', 'tt-drop-target', 'tt-swap-target');
+                });
+            });
+            el.addEventListener('dragover', function (e) {
+                if (!ttDragId || ttDragId === el.getAttribute('data-tt-id')) return;
+                e.preventDefault(); e.stopPropagation();
+                el.classList.add('tt-swap-target');
+                if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+            });
+            el.addEventListener('dragleave', function () { el.classList.remove('tt-swap-target'); });
+            el.addEventListener('drop', function (e) {
+                e.preventDefault(); e.stopPropagation();
+                var id = ttDragId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+                ttSwapItems(id, el.getAttribute('data-tt-id'));
+            });
+        });
+        box.querySelectorAll('.tt-day').forEach(function (el) {
+            el.addEventListener('dragover', function (e) {
+                if (!ttDragId) return;
+                e.preventDefault();
+                el.classList.add('tt-drop-target');
+                if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+            });
+            el.addEventListener('dragleave', function (e) {
+                if (!el.contains(e.relatedTarget)) el.classList.remove('tt-drop-target');
+            });
+            el.addEventListener('drop', function (e) {
+                e.preventDefault();
+                var id = ttDragId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+                ttMoveItem(id, Number(el.getAttribute('data-tt-day')));
+            });
+        });
+    }
+    window.ttOpenMove = function (id) {
+        var it = ttItems.filter(function (x) { return x.id === id; })[0];
+        if (!it) return;
+        var old = document.getElementById('tt-modal-backdrop');
+        if (old) old.remove();
+        var dayButtons = TT_DAYS.map(function (name, day) {
+            return '<button type="button" class="tt-move-day' + (day === it.day ? ' is-current' : '') + '" '
+                + (day === it.day ? 'disabled' : 'onclick="ttMoveTo(\'' + ttEsc(id) + '\',' + day + ')"') + '>'
+                + name + (day === it.day ? ' (hiện tại)' : '') + '</button>';
+        }).join('');
+        var others = ttItems.filter(function (x) { return x.id !== id && x.day !== it.day; });
+        var swapOptions = others.map(function (x) {
+            return '<option value="' + ttEsc(x.id) + '">' + ttEsc(TT_DAYS[x.day] + ' ' + x.start + '–' + x.end + ' · ' + (x.subject ? x.subject + ' · ' : '') + x.title) + '</option>';
+        }).join('');
+        var wrap = document.createElement('div');
+        wrap.id = 'tt-modal-backdrop';
+        wrap.className = 'tt-modal-backdrop';
+        wrap.innerHTML = '<div class="tt-modal"><h2>↔️ Chuyển buổi học</h2>'
+            + '<p class="tt-move-current"><b>' + ttEsc(it.subject ? it.subject + ' · ' : '') + ttEsc(it.title) + '</b><br>'
+            + ttEsc(TT_DAYS[it.day] + ' · ' + it.start + '–' + it.end) + '</p>'
+            + '<div class="tt-field"><label>Chuyển sang thứ</label><div class="tt-move-days">' + dayButtons + '</div></div>'
+            + (others.length ? '<div class="tt-field"><label>Hoặc đổi thứ với buổi khác</label>'
+                + '<select id="tt-swap-target">' + swapOptions + '</select></div>'
+                + '<button type="button" class="tt-btn-save tt-swap-btn" onclick="ttSwapWith(\'' + ttEsc(id) + '\')">Đổi thứ hai buổi</button>' : '')
+            + '<div class="tt-modal-actions"><button type="button" class="tt-btn-cancel" onclick="ttCloseForm()">Đóng</button></div></div>';
+        wrap.addEventListener('click', function (e) { if (e.target === wrap) ttCloseForm(); });
+        document.body.appendChild(wrap);
+    };
+    window.ttMoveTo = function (id, day) { ttCloseForm(); ttMoveItem(id, day); };
+    window.ttSwapWith = function (id) {
+        var target = document.getElementById('tt-swap-target');
+        ttCloseForm();
+        if (target) ttSwapItems(id, target.value);
+    };
+    window.__ttDragTest = { move: ttMoveItem, swap: ttSwapItems };
 
     window.ttOpenForm = function (day, id) {
         ttEditingId = id || null;
