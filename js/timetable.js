@@ -31,6 +31,7 @@
                 id: String(it.id || ('tt' + Math.random().toString(36).slice(2, 10))),
                 day: it.day, start: it.start, end: it.end,
                 subject: String(it.subject || '').trim().slice(0, 40),
+                doneWeek: /^\d{4}-W\d{2}$/.test(String(it.doneWeek || '')) ? String(it.doneWeek) : '',
                 title: it.title.trim().slice(0, 120),
                 note: String(it.note || '').trim().slice(0, 300)
             };
@@ -46,6 +47,31 @@
         var d = date.getDay();
         return d === 0 ? 6 : d - 1;
     }
+    // Mã tuần ISO theo giờ Việt Nam: dấu tích chỉ tính cho tuần này,
+    // sang tuần mới buổi học tự trở lại chưa hoàn thành.
+    function ttWeekKeyOfParts(year, month, day) {
+        var date = new Date(Date.UTC(year, month - 1, day));
+        var dayNum = date.getUTCDay() || 7; // Thứ 2=1 ... Chủ nhật=7
+        date.setUTCDate(date.getUTCDate() + 4 - dayNum); // thứ Năm của tuần ISO
+        var yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+        var week = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+        return date.getUTCFullYear() + '-W' + String(week).padStart(2, '0');
+    }
+    function ttCurrentWeekKey(now) {
+        now = now || new Date();
+        try {
+            var parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit'
+            }).formatToParts(now);
+            var get = function (type) {
+                return Number(parts.filter(function (x) { return x.type === type; })[0].value);
+            };
+            return ttWeekKeyOfParts(get('year'), get('month'), get('day'));
+        } catch (e) {
+            return ttWeekKeyOfParts(now.getFullYear(), now.getMonth() + 1, now.getDate());
+        }
+    }
+    function ttIsDone(it, now) { return !!it && it.doneWeek === ttCurrentWeekKey(now); }
 
     // ---------- Nhắc lịch học bằng thông báo hệ thống ----------
     // Web tĩnh không có máy chủ đẩy (push server) nên thông báo chỉ hiện
@@ -79,6 +105,9 @@
                 var p = it.start.split(':');
                 var startAt = new Date(date.getFullYear(), date.getMonth(), date.getDate(),
                     Number(p[0]), Number(p[1]), 0, 0);
+                // Buổi đã tích hoàn thành tuần này thì không nhắc nữa;
+                // sang tuần mới doneWeek khác mã tuần nên nhắc lại bình thường.
+                if (it.doneWeek === ttWeekKeyOfParts(date.getFullYear(), date.getMonth() + 1, date.getDate())) continue;
                 out.push({ item: it, startAt: startAt });
             }
         });
@@ -351,6 +380,7 @@
         }, 0);
         var hours = Math.floor(totalMinutes / 60), mins = totalMinutes % 60;
         var todayCount = ttItems.filter(function (it) { return it.day === today; }).length;
+        var doneCount = ttItems.filter(function (it) { return ttIsDone(it); }).length;
 
         var html = '<div class="tt-wrap">'
             + '<div class="tt-head"><div><h1>🗓️ Thời khóa biểu</h1>'
@@ -360,7 +390,8 @@
             + '<span class="tt-stat">📚 <b>' + ttItems.length + '</b> buổi / tuần</span>'
             + '<span class="tt-stat">⏰ <b>' + hours + ' giờ' + (mins ? ' ' + mins + ' phút' : '') + '</b> học / tuần</span>'
             + '<span class="tt-stat">📌 Hôm nay (' + TT_DAYS[today] + '): <b>' + todayCount + '</b> buổi</span>'
-            + '</div><p class="tt-drag-hint">↔️ Kéo buổi học sang thứ khác để đổi lịch. Kéo thả lên một buổi khác để hai buổi đổi thứ cho nhau. Trên điện thoại, bấm <b>Chuyển</b> rồi chọn thứ đích.</p>' + ttReminderCardHTML() + '<div class="tt-grid">';
+            + '<span class="tt-stat tt-stat-done">✅ Đã hoàn thành tuần này: <b>' + doneCount + '/' + ttItems.length + '</b> buổi</span>'
+            + '</div><p class="tt-drag-hint">↔️ Kéo buổi học sang thứ khác để đổi lịch. Kéo thả lên một buổi khác để hai buổi đổi thứ cho nhau. Trên điện thoại, bấm <b>Chuyển</b> rồi chọn thứ đích. Học xong bấm <b>dấu tích ✓ ở góc thẻ</b> để đánh dấu hoàn thành tuần này.</p>' + ttReminderCardHTML() + '<div class="tt-grid">';
 
         TT_DAYS.forEach(function (name, day) {
             var dayItems = ttItems.filter(function (it) { return it.day === day; });
@@ -372,11 +403,17 @@
                 html += '<div class="tt-empty">Chưa có buổi học<br>Bấm ＋ để thêm</div>';
             }
             dayItems.forEach(function (it) {
-                html += '<div class="tt-item" draggable="true" data-tt-id="' + ttEsc(it.id) + '" title="Kéo sang thứ khác để đổi lịch">'
+                var done = ttIsDone(it);
+                html += '<div class="tt-item' + (done ? ' tt-done' : '') + '" draggable="true" data-tt-id="' + ttEsc(it.id) + '" title="Kéo sang thứ khác để đổi lịch">'
+                    + '<button type="button" class="tt-check' + (done ? ' is-done' : '') + '" aria-pressed="' + done + '" '
+                    + 'title="' + (done ? 'Bỏ đánh dấu hoàn thành' : 'Đánh dấu đã hoàn thành buổi này') + '" '
+                    + 'aria-label="' + (done ? 'Bỏ đánh dấu hoàn thành' : 'Đánh dấu đã hoàn thành') + ' ' + ttEsc(it.subject || it.title) + '" '
+                    + 'onclick="ttToggleDone(\'' + ttEsc(it.id) + '\')">✓</button>'
                     + '<div class="tt-item-top"><span class="tt-drag-handle" aria-hidden="true">⠿</span><span class="tt-item-time">' + ttEsc(it.start) + ' – ' + ttEsc(it.end) + '</span>'
                     + (it.subject ? '<span class="tt-item-subject">' + ttEsc(it.subject) + '</span>' : '')
                     + '</div>'
                     + '<div class="tt-item-title">' + ttEsc(it.title) + '</div>'
+                    + (done ? '<div class="tt-done-label">✅ Đã hoàn thành tuần này</div>' : '')
                     + (it.note ? '<div class="tt-item-note">' + ttEsc(it.note) + '</div>' : '')
                     + '<div class="tt-item-actions">'
                     + '<button type="button" class="tt-btn-move" onclick="ttOpenMove(\'' + ttEsc(it.id) + '\')">↔️ Chuyển</button>'
@@ -404,6 +441,7 @@
         var it = ttItems.filter(function (x) { return x.id === id; })[0];
         if (!it || !Number.isInteger(day) || day < 0 || day > 6 || it.day === day) return false;
         it.day = day;
+        it.doneWeek = ''; // đổi ngày thì buổi ở ngày mới chưa học, bỏ dấu tích
         ttClearNotified([id]);
         ttSave(); ttDraw();
         if (typeof showToast === 'function') showToast('Đã chuyển ' + (it.subject || it.title) + ' sang ' + TT_DAYS[day] + '.');
@@ -414,6 +452,7 @@
         var b = ttItems.filter(function (x) { return x.id === targetId; })[0];
         if (!a || !b || a.id === b.id || a.day === b.day) return false;
         var day = a.day; a.day = b.day; b.day = day;
+        a.doneWeek = ''; b.doneWeek = ''; // đổi thứ thì bỏ dấu tích của cả hai buổi
         ttClearNotified([a.id, b.id]);
         ttSave(); ttDraw();
         if (typeof showToast === 'function') showToast('Đã đổi thứ: ' + (a.subject || a.title) + ' ↔ ' + (b.subject || b.title) + '. Giờ học của mỗi buổi giữ nguyên.');
@@ -465,6 +504,19 @@
             });
         });
     }
+    window.ttToggleDone = function (id) {
+        var it = ttItems.filter(function (x) { return x.id === id; })[0];
+        if (!it) return false;
+        var week = ttCurrentWeekKey();
+        var done = it.doneWeek !== week;
+        it.doneWeek = done ? week : '';
+        ttSave(); ttDraw();
+        if (typeof showToast === 'function') showToast(done
+            ? '✅ Đã hoàn thành ' + (it.subject || it.title) + ' tuần này. Giỏi lắm!'
+            : 'Đã bỏ dấu tích ' + (it.subject || it.title) + '.');
+        return done;
+    };
+    window.__ttDoneTest = { weekKey: ttCurrentWeekKey, weekKeyOfParts: ttWeekKeyOfParts, isDone: ttIsDone, toggle: window.ttToggleDone };
     window.ttOpenMove = function (id) {
         var it = ttItems.filter(function (x) { return x.id === id; })[0];
         if (!it) return;
@@ -556,12 +608,13 @@
         if (ttEditingId) {
             ttItems = ttItems.map(function (it) {
                 return it.id === ttEditingId
-                    ? { id: it.id, day: day, start: start, end: end, subject: subject, title: title, note: note } : it;
+                    ? { id: it.id, day: day, start: start, end: end, subject: subject,
+                        doneWeek: day === it.day ? (it.doneWeek || '') : '', title: title, note: note } : it;
             });
         } else {
             ttItems.push({
                 id: 'tt' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-                day: day, start: start, end: end, subject: subject, title: title, note: note
+                day: day, start: start, end: end, subject: subject, doneWeek: '', title: title, note: note
             });
         }
         ttSave();

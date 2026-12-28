@@ -160,3 +160,20 @@
 .tt-move-day.is-current { background: #e5e7eb; border-color: #d1d5db; color: #6b7280; cursor: default; }
 .tt-swap-btn { width: 100%; border: 0; cursor: pointer; border-radius: 13px; padding: 14px; font-size: 16px; font-weight: 900; }
 @media (max-width: 460px) { .tt-move-days { grid-template-columns: 1fr; } }
+
+/* Dấu tích hoàn thành buổi học ở góc thẻ */
+.tt-item { position: relative; padding-right: 52px; }
+.tt-check {
+    position: absolute; top: 8px; right: 8px; width: 38px; height: 38px;
+    border-radius: 50%; border: 2.5px solid #a5b4fc; background: #fff;
+    color: transparent; font-size: 21px; font-weight: 900; line-height: 1;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.tt-check:hover { border-color: #4f46e5; color: #c7d2fe; }
+.tt-check.is-done { background: #16a34a; border-color: #16a34a; color: #fff; box-shadow: 0 4px 12px rgba(22,163,74,.35); }
+.tt-item.tt-done { background: #f0fdf4; border-left-color: #16a34a; }
+.tt-item.tt-done .tt-item-title { text-decoration: line-through; text-decoration-thickness: 2px; color: #4b5563; }
+.tt-item.tt-done .tt-item-time, .tt-item.tt-done .tt-item-note { opacity: .65; }
+.tt-done-label { margin-top: 4px; font-size: 13px; font-weight: 900; color: #15803d; }
+.tt-stat-done { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
