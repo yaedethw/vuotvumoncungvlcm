@@ -5,6 +5,7 @@
 (function () {
     var TT_DAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
     var ttItems = null;      // null = chưa tải
+    var ttHistory = null;    // lịch sử buổi đã hoàn thành, null = chưa tải
     var ttEditingId = null;
     var ttDragId = null;
 
@@ -38,6 +39,55 @@
         }).sort(function (a, b) {
             return a.day - b.day || (a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
         });
+    }
+    function ttHistoryLocalKey() { return 'vlcm_timetable_history:' + ttEmail(); }
+    function ttCleanHistory(list) {
+        if (!Array.isArray(list)) return [];
+        return list.filter(function (h) {
+            return h && typeof h === 'object' && typeof h.itemId === 'string' && h.itemId
+                && /^\d{4}-W\d{2}$/.test(String(h.week || ''))
+                && Number.isInteger(h.day) && h.day >= 0 && h.day <= 6
+                && ttValidTime(h.start) && ttValidTime(h.end)
+                && typeof h.title === 'string' && h.title.trim()
+                && !isNaN(Date.parse(h.completedAt));
+        }).map(function (h) {
+            return {
+                id: String(h.id || (h.itemId + '|' + h.week)),
+                itemId: h.itemId, week: h.week, day: h.day,
+                start: h.start, end: h.end,
+                subject: String(h.subject || '').trim().slice(0, 40),
+                title: h.title.trim().slice(0, 120),
+                note: String(h.note || '').trim().slice(0, 300),
+                completedAt: new Date(h.completedAt).toISOString()
+            };
+        }).sort(function (a, b) { return Date.parse(b.completedAt) - Date.parse(a.completedAt); })
+          .slice(0, 500);
+    }
+    function ttLoadHistoryLocal() {
+        try { return ttCleanHistory(JSON.parse(localStorage.getItem(ttHistoryLocalKey()) || 'null')); }
+        catch (e) { return []; }
+    }
+    function ttEnsureHistory() {
+        if (ttHistory !== null) return;
+        var fromUser = (typeof currentUser !== 'undefined' && currentUser)
+            ? ttCleanHistory(currentUser.timetableHistory) : [];
+        ttHistory = fromUser.length ? fromUser : ttLoadHistoryLocal();
+    }
+    function ttRecordHistory(it, week) {
+        ttEnsureHistory();
+        var id = it.id + '|' + week;
+        ttHistory = ttHistory.filter(function (h) { return h.id !== id; });
+        ttHistory.unshift({
+            id: id, itemId: it.id, week: week, day: it.day,
+            start: it.start, end: it.end, subject: it.subject || '',
+            title: it.title, note: it.note || '', completedAt: new Date().toISOString()
+        });
+        ttHistory = ttCleanHistory(ttHistory);
+    }
+    function ttRemoveHistory(itemId, week) {
+        ttEnsureHistory();
+        var id = itemId + '|' + (week || ttCurrentWeekKey());
+        ttHistory = ttHistory.filter(function (h) { return h.id !== id; });
     }
     function ttTodayIndex() {
         var d = new Date().getDay(); // 0 = Chủ nhật
@@ -140,6 +190,7 @@
         var fromUser = (typeof currentUser !== 'undefined' && currentUser)
             ? ttClean(currentUser.timetable) : [];
         ttItems = fromUser.length ? fromUser : ttLoadLocal();
+        ttEnsureHistory();
         if (ttEmail() && ttFetchedFor !== ttEmail()
             && typeof FIREBASE_DB_URL !== 'undefined' && !FIREBASE_DB_URL.includes('DAN_LINK')) {
             ttFetchedFor = ttEmail();
@@ -151,6 +202,17 @@
                         if (typeof currentUser !== 'undefined' && currentUser) currentUser.timetable = ttItems;
                         try { localStorage.setItem(ttLocalKey(), JSON.stringify(ttItems)); } catch (e) {}
                         ttCheckReminders();
+                        if (document.getElementById('timetable-content')
+                            && !document.getElementById('view-timetable').classList.contains('hidden')) ttDraw();
+                    }
+                }).catch(function () {});
+            fetch(FIREBASE_DB_URL + '/users/' + encodeURIComponent(ttSafeKey()) + '/timetableHistory.json')
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (data) {
+                    if (Array.isArray(data)) {
+                        ttHistory = ttCleanHistory(data);
+                        if (typeof currentUser !== 'undefined' && currentUser) currentUser.timetableHistory = ttHistory;
+                        try { localStorage.setItem(ttHistoryLocalKey(), JSON.stringify(ttHistory)); } catch (e) {}
                         if (document.getElementById('timetable-content')
                             && !document.getElementById('view-timetable').classList.contains('hidden')) ttDraw();
                     }
@@ -332,14 +394,20 @@
     }
     function ttSave() {
         ttItems = ttClean(ttItems);
-        if (typeof currentUser !== 'undefined' && currentUser) currentUser.timetable = ttItems;
+        ttEnsureHistory();
+        ttHistory = ttCleanHistory(ttHistory);
+        if (typeof currentUser !== 'undefined' && currentUser) {
+            currentUser.timetable = ttItems;
+            currentUser.timetableHistory = ttHistory;
+        }
         try { localStorage.setItem(ttLocalKey(), JSON.stringify(ttItems)); } catch (e) {}
+        try { localStorage.setItem(ttHistoryLocalKey(), JSON.stringify(ttHistory)); } catch (e) {}
         if (typeof vlcmSaveSession === 'function') vlcmSaveSession();
         if (ttEmail() && typeof FIREBASE_DB_URL !== 'undefined' && !FIREBASE_DB_URL.includes('DAN_LINK')) {
             fetch(FIREBASE_DB_URL + '/users/' + encodeURIComponent(ttSafeKey()) + '.json', {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ timetable: ttItems })
+                body: JSON.stringify({ timetable: ttItems, timetableHistory: ttHistory })
             }).catch(function () {});
         }
         ttCheckReminders();
@@ -354,7 +422,18 @@
             var fromUser = (typeof currentUser !== 'undefined' && currentUser)
                 ? ttClean(currentUser.timetable) : [];
             ttItems = fromUser.length ? fromUser : ttLoadLocal();
+            ttEnsureHistory();
             if (ttEmail() && typeof FIREBASE_DB_URL !== 'undefined' && !FIREBASE_DB_URL.includes('DAN_LINK')) {
+                fetch(FIREBASE_DB_URL + '/users/' + encodeURIComponent(ttSafeKey()) + '/timetableHistory.json')
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (data) {
+                        if (Array.isArray(data)) {
+                            ttHistory = ttCleanHistory(data);
+                            if (typeof currentUser !== 'undefined' && currentUser) currentUser.timetableHistory = ttHistory;
+                            try { localStorage.setItem(ttHistoryLocalKey(), JSON.stringify(ttHistory)); } catch (e) {}
+                            ttDraw();
+                        }
+                    }).catch(function () {});
                 fetch(FIREBASE_DB_URL + '/users/' + encodeURIComponent(ttSafeKey()) + '/timetable.json')
                     .then(function (r) { return r.ok ? r.json() : null; })
                     .then(function (data) {
@@ -381,6 +460,7 @@
         var hours = Math.floor(totalMinutes / 60), mins = totalMinutes % 60;
         var todayCount = ttItems.filter(function (it) { return it.day === today; }).length;
         var doneCount = ttItems.filter(function (it) { return ttIsDone(it); }).length;
+        ttEnsureHistory();
 
         var html = '<div class="tt-wrap">'
             + '<div class="tt-head"><div><h1>🗓️ Thời khóa biểu</h1>'
@@ -391,6 +471,7 @@
             + '<span class="tt-stat">⏰ <b>' + hours + ' giờ' + (mins ? ' ' + mins + ' phút' : '') + '</b> học / tuần</span>'
             + '<span class="tt-stat">📌 Hôm nay (' + TT_DAYS[today] + '): <b>' + todayCount + '</b> buổi</span>'
             + '<span class="tt-stat tt-stat-done">✅ Đã hoàn thành tuần này: <b>' + doneCount + '/' + ttItems.length + '</b> buổi</span>'
+            + '<span class="tt-stat tt-stat-done">🏆 Tổng đã hoàn thành: <b>' + ttHistory.length + '</b> buổi</span>'
             + '</div><p class="tt-drag-hint">↔️ Kéo buổi học sang thứ khác để đổi lịch. Kéo thả lên một buổi khác để hai buổi đổi thứ cho nhau. Trên điện thoại, bấm <b>Chuyển</b> rồi chọn thứ đích. Học xong bấm <b>dấu tích ✓ ở góc thẻ</b> để đánh dấu hoàn thành tuần này.</p>' + ttReminderCardHTML() + '<div class="tt-grid">';
 
         TT_DAYS.forEach(function (name, day) {
@@ -424,12 +505,39 @@
             html += '</div>';
         });
 
-        html += '</div><p class="tt-save-note">Lịch được lưu theo tài khoản của em — đăng nhập máy khác vẫn thấy nguyên lịch này.</p></div>';
+        html += '</div>' + ttHistoryHTML() + '<p class="tt-save-note">Lịch được lưu theo tài khoản của em — đăng nhập máy khác vẫn thấy nguyên lịch này.</p></div>';
         box.innerHTML = html;
         ttBindDrag(box);
     }
 
 
+    function ttHistoryHTML() {
+        ttEnsureHistory();
+        var week = ttCurrentWeekKey();
+        var weekCount = ttHistory.filter(function (h) { return h.week === week; }).length;
+        var rows = ttHistory.map(function (h) {
+            var when = new Date(h.completedAt);
+            var whenText = '';
+            try {
+                whenText = new Intl.DateTimeFormat('vi-VN', {
+                    timeZone: 'Asia/Bangkok', day: '2-digit', month: '2-digit', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit', hour12: false
+                }).format(when);
+            } catch (e) { whenText = when.toLocaleString('vi-VN'); }
+            return '<div class="tt-history-row"><span class="tt-history-check">✓</span>'
+                + '<div class="tt-history-main"><div class="tt-history-title">'
+                + (h.subject ? '<span class="tt-item-subject">' + ttEsc(h.subject) + '</span> ' : '')
+                + ttEsc(h.title) + '</div>'
+                + '<div class="tt-history-meta">' + ttEsc(TT_DAYS[h.day]) + ' · ' + ttEsc(h.start) + '–' + ttEsc(h.end)
+                + (h.note ? ' · ' + ttEsc(h.note) : '') + '</div></div>'
+                + '<div class="tt-history-when">Hoàn thành<br><b>' + ttEsc(whenText) + '</b></div></div>';
+        }).join('');
+        return '<section class="tt-history"><div class="tt-history-head"><h2>📜 Lịch sử học</h2>'
+            + '<span>Tuần này: <b>' + weekCount + '</b> buổi · Tổng cộng: <b>' + ttHistory.length + '</b> buổi</span></div>'
+            + (ttHistory.length ? '<div class="tt-history-list">' + rows + '</div>'
+                : '<div class="tt-history-empty">Chưa có buổi nào được tích hoàn thành. Học xong một buổi, bấm dấu tích ✓ ở góc thẻ buổi học là lịch sử sẽ ghi lại ở đây.</div>')
+            + '</section>';
+    }
     function ttClearNotified(ids) {
         var settings = ttReminderSettings();
         Object.keys(settings.notified || {}).forEach(function (k) {
@@ -441,7 +549,7 @@
         var it = ttItems.filter(function (x) { return x.id === id; })[0];
         if (!it || !Number.isInteger(day) || day < 0 || day > 6 || it.day === day) return false;
         it.day = day;
-        it.doneWeek = ''; // đổi ngày thì buổi ở ngày mới chưa học, bỏ dấu tích
+        it.doneWeek = ''; ttRemoveHistory(id); // đổi ngày thì buổi ở ngày mới chưa học, bỏ dấu tích + gỡ lịch sử tuần này
         ttClearNotified([id]);
         ttSave(); ttDraw();
         if (typeof showToast === 'function') showToast('Đã chuyển ' + (it.subject || it.title) + ' sang ' + TT_DAYS[day] + '.');
@@ -452,7 +560,7 @@
         var b = ttItems.filter(function (x) { return x.id === targetId; })[0];
         if (!a || !b || a.id === b.id || a.day === b.day) return false;
         var day = a.day; a.day = b.day; b.day = day;
-        a.doneWeek = ''; b.doneWeek = ''; // đổi thứ thì bỏ dấu tích của cả hai buổi
+        a.doneWeek = ''; b.doneWeek = ''; ttRemoveHistory(a.id); ttRemoveHistory(b.id); // đổi thứ thì bỏ dấu tích + lịch sử tuần này của cả hai
         ttClearNotified([a.id, b.id]);
         ttSave(); ttDraw();
         if (typeof showToast === 'function') showToast('Đã đổi thứ: ' + (a.subject || a.title) + ' ↔ ' + (b.subject || b.title) + '. Giờ học của mỗi buổi giữ nguyên.');
@@ -510,13 +618,14 @@
         var week = ttCurrentWeekKey();
         var done = it.doneWeek !== week;
         it.doneWeek = done ? week : '';
+        if (done) ttRecordHistory(it, week); else ttRemoveHistory(it.id, week);
         ttSave(); ttDraw();
         if (typeof showToast === 'function') showToast(done
             ? '✅ Đã hoàn thành ' + (it.subject || it.title) + ' tuần này. Giỏi lắm!'
             : 'Đã bỏ dấu tích ' + (it.subject || it.title) + '.');
         return done;
     };
-    window.__ttDoneTest = { weekKey: ttCurrentWeekKey, weekKeyOfParts: ttWeekKeyOfParts, isDone: ttIsDone, toggle: window.ttToggleDone };
+    window.__ttDoneTest = { weekKey: ttCurrentWeekKey, weekKeyOfParts: ttWeekKeyOfParts, isDone: ttIsDone, toggle: window.ttToggleDone, history: function () { ttEnsureHistory(); return ttHistory; } };
     window.ttOpenMove = function (id) {
         var it = ttItems.filter(function (x) { return x.id === id; })[0];
         if (!it) return;
@@ -606,6 +715,8 @@
             return;
         }
         if (ttEditingId) {
+            var editingOld = ttItems.filter(function (x) { return x.id === ttEditingId; })[0];
+            if (editingOld && editingOld.day !== day) ttRemoveHistory(ttEditingId);
             ttItems = ttItems.map(function (it) {
                 return it.id === ttEditingId
                     ? { id: it.id, day: day, start: start, end: end, subject: subject,
