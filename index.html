@@ -63,6 +63,7 @@
     <link rel="stylesheet" href="css/khao-thi.css?v=402">
     <link rel="stylesheet" href="css/analytics.css?v=402">
     <link rel="stylesheet" href="css/timetable.css?v=417">
+    <link rel="stylesheet" href="css/quiz.css?v=420">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -400,6 +401,7 @@
                     <div class="sb-group-title sb-title-teal">HỌC TẬP</div>
                     <div class="sb-group sb-group-teal">
                         <a href="javascript:void(0)" onclick="switchView('practice-hub')" id="nav-practice-hub" class="nav-item "><i class="fa-solid fa-bullseye"></i><span class="sb-label">Lều Luyện Đề</span></a>
+                        <a href="javascript:void(0)" onclick="switchView('quiz')" id="nav-quiz" class="nav-item "><i class="fa-solid fa-layer-group"></i><span class="sb-label">Quiz</span></a>
                         <div>
                             <button type="button" id="btn-courses-menu" onclick="toggleCoursesMenu()" class="w-full nav-item">
                                 <i class="fa-solid fa-book-open"></i><span class="sb-label">Khóa học của tôi</span>
@@ -1089,6 +1091,11 @@
                     <div id="exam-history-container">
                         <div class="text-center text-gray-400 font-medium py-10 mt-10">Đang tải dữ liệu...</div>
                     </div>
+                </div>
+
+                <!-- 2.7a QUIZ LÝ THUYẾT THEO CHỦ ĐỀ (Flashcard + Quiz) -->
+                <div id="view-quiz" class="hidden max-w-6xl mx-auto">
+                    <div id="quiz-content"></div>
                 </div>
 
                 <!-- 2.7b THỜI KHÓA BIỂU -->
@@ -2163,5 +2170,6 @@
     <script src="js/khao-thi.js?v=402"></script>
     <script src="js/analytics.js?v=402"></script>
     <script src="js/timetable.js?v=417"></script>
+    <script src="js/quiz.js?v=420"></script>
 </body>
 </html>

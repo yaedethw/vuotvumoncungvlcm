@@ -34,7 +34,7 @@
         'course-thpt-list': 'Khóa học THPT', 'campfire': 'Phòng Thực Chiến & Room VLCM',
         'realtime-exam': 'Phòng Thi Trực Tiếp', 'documents': 'Tài liệu học tập',
         'history': 'Lịch sử làm bài', 'weakness': 'Phân tích điểm yếu',
-        'daily': 'Thử thách giới hạn bản thân', 'loi-giai': 'Xem lời giải', 'khao-thi': 'Khảo thí', 'settings': 'Cài đặt tài khoản',
+        'daily': 'Thử thách giới hạn bản thân', 'quiz': 'Quiz lý thuyết theo chủ đề', 'loi-giai': 'Xem lời giải', 'khao-thi': 'Khảo thí', 'settings': 'Cài đặt tài khoản',
         'analytics': 'Thống kê truy cập', 'dang-nhap': 'Màn hình đăng nhập',
         'gioi-thieu': 'Giới thiệu', 'tsa': 'Trang TSA', 'hsa': 'Trang HSA',
         'thpt': 'Trang THPT', 'phong-thuc-chien': 'Trang Phòng Thực Chiến',
