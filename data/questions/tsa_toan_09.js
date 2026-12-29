@@ -270,7 +270,7 @@
    "2": "true",
    "3": "false"
   },
-  "explanation": "a) Đúng. Hàm số xác định khi $\\sin x \\ne 0$, tức là $x \\ne k\\pi$ với $k \\in \\mathbb{Z}$.\nb) Sai. Hàm số $\\sin 2x$ có chu kỳ cơ bản $\\pi$ và hàm số $\\cot x$ có chu kỳ cơ bản $\\pi$, nên $f(x)$ có chu kỳ cơ bản là $\\pi$, không phải $2\\pi$.\nc) Đúng. Tập xác định đối xứng qua gốc tọa độ và $f(-x)=\\sin(-2x)-\\cot(-x)=-\\sin 2x+\\cot x=-f(x)$, nên $f$ là hàm số lẻ.\nd) Sai. Hàm số lẻ có đồ thị đối xứng qua gốc tọa độ, không đối xứng qua trục tung (tính chất của hàm số chẵn).\nKết luận: a) Đúng; b) Sai; c) Đúng; d) Sai."
+  "explanation": "a) Đúng. Hàm số xác định khi $\\sin x \\ne 0$, tức là $x \\ne k\\pi$ với $k \\in \\mathbb{Z}$.\nb) Sai. $f(x+\\pi)=f(x)$ nên $\\pi$ là một chu kỳ của $f$; mặt khác mọi chu kỳ dương $T$ của $f$ phải bảo toàn tập xác định $\\{x\\ne k\\pi\\}$ nên $T$ là bội của $\\pi$. Vậy chu kỳ cơ bản của $f$ là $\\pi$, không phải $2\\pi$.\nc) Đúng. Tập xác định đối xứng qua gốc tọa độ và $f(-x)=\\sin(-2x)-\\cot(-x)=-\\sin 2x+\\cot x=-f(x)$, nên $f$ là hàm số lẻ.\nd) Sai. Hàm số lẻ có đồ thị đối xứng qua gốc tọa độ, không đối xứng qua trục tung (tính chất của hàm số chẵn).\nKết luận: a) Đúng; b) Sai; c) Đúng; d) Sai."
  },
  {
   "id": 9620,
@@ -305,10 +305,10 @@
  {
   "id": 9622,
   "type": "fill_blank",
-  "content": "<b>Điền số thập phân thích hợp vào chỗ trống, dùng dấu phẩy phân cách giữa phần nguyên và phần thập phân:</b><br>Cho hàm số $F(x)$ có đạo hàm $F'(x)=\\dfrac{6\\cos^2\\left(\\dfrac{x}{2}\\right)+\\cos 3x}{1+\\cos 2x}$ và $F\\left(\\dfrac{\\pi}{4}\\right)=\\dfrac{5}{2}$. Giá trị của $F\\left(\\dfrac{3\\pi}{4}\\right)$ bằng ___.",
+  "content": "<b>Điền số thập phân thích hợp vào chỗ trống, dùng dấu phẩy phân cách giữa phần nguyên và phần thập phân:</b><br>Cho hàm số $F(x)$ có đạo hàm $F'(x)=\\dfrac{6\\cos^2\\left(\\dfrac{x}{2}\\right)+\\cos 3x}{1+\\cos 2x}$ và $F\\left(\\dfrac{2\\pi}{3}\\right)=-\\dfrac{\\sqrt{3}}{2}-\\dfrac{1}{2}$. Giá trị của $F\\left(\\pi\\right)$ bằng ___.",
   "options": [],
   "correctAnswer": "-0,5",
-  "explanation": "Ta rút gọn biểu thức của $F'(x)$: tử số bằng $3(1+\\cos x)+\\cos 3x$ và mẫu số bằng $2\\cos^2 x$.\nDùng công thức $\\cos 3x=4\\cos^3 x-3\\cos x$, tử số trở thành $3+3\\cos x+4\\cos^3 x-3\\cos x=3+4\\cos^3 x$.\nVậy $F'(x)=\\dfrac{3+4\\cos^3 x}{2\\cos^2 x}=\\dfrac{3}{2\\cos^2 x}+2\\cos x$.\nSuy ra $F(x)=\\dfrac{3}{2}\\tan x+2\\sin x+C$.\nTừ $F\\left(\\dfrac{\\pi}{4}\\right)=\\dfrac{3}{2}+\\sqrt{2}+C=\\dfrac{5}{2}$ ta được $C=1-\\sqrt{2}$.\nDo đó $F\\left(\\dfrac{3\\pi}{4}\\right)=\\dfrac{3}{2} \\cdot (-1)+2 \\cdot \\dfrac{\\sqrt{2}}{2}+1-\\sqrt{2}=-\\dfrac{1}{2}=-0,5$.\nKết luận: Điền $-0,5$."
+  "explanation": "Ta rút gọn biểu thức của $F'(x)$: tử số bằng $3(1+\\cos x)+\\cos 3x$ và mẫu số bằng $2\\cos^2 x$.\nDùng công thức $\\cos 3x=4\\cos^3 x-3\\cos x$, tử số trở thành $3+3\\cos x+4\\cos^3 x-3\\cos x=3+4\\cos^3 x$.\nVậy $F'(x)=\\dfrac{3+4\\cos^3 x}{2\\cos^2 x}=\\dfrac{3}{2\\cos^2 x}+2\\cos x$.\nTrên khoảng $\\left(\\dfrac{\\pi}{2};\\dfrac{3\\pi}{2}\\right)$ chứa cả $\\dfrac{2\\pi}{3}$ và $\\pi$, suy ra $F(x)=\\dfrac{3}{2}\\tan x+2\\sin x+C$ với một hằng số $C$.\nTừ $F\\left(\\dfrac{2\\pi}{3}\\right)=\\dfrac{3}{2}\\cdot(-\\sqrt{3})+2\\cdot\\dfrac{\\sqrt{3}}{2}+C=-\\dfrac{\\sqrt{3}}{2}+C=-\\dfrac{\\sqrt{3}}{2}-\\dfrac{1}{2}$ ta được $C=-\\dfrac{1}{2}$.\nDo đó $F(\\pi)=\\dfrac{3}{2}\\cdot0+2\\cdot0-\\dfrac{1}{2}=-\\dfrac{1}{2}=-0,5$.\nKết luận: Điền $-0,5$."
  },
  {
   "id": 9623,
@@ -522,7 +522,7 @@
    "-12",
    "-3"
   ],
-  "explanation": "Vì $F$ và $G$ cùng là nguyên hàm của $f$ nên $F'(x)=f(x)$ và $G'(x)=f(x)$.\nMà $G(x)=xF(x)$ nên $G'(x)=F(x)+xF'(x)=F(x)+xf(x)$.\nDo đó $F(x)+xf(x)=f(x)$, tức là $F(x)=(1-x)f(x)=(1-x)F'(x)$.\nGiải phương trình vi phân này: $\\dfrac{F'(x)}{F(x)}=\\dfrac{1}{1-x}$ nên $F(x)=\\dfrac{K}{1-x}$ với $K$ là hằng số.\nTừ $F(3)=\\dfrac{K}{-2}=6$ suy ra $K=-12$, vậy $F(x)=\\dfrac{12}{x-1}$ và $f(x)=F'(x)=-\\dfrac{12}{(x-1)^2}$.\nTa được $G(3)=3F(3)=18$, $f(0)=-12$ và $G'(3)=f(3)=-\\dfrac{12}{4}=-3$.\nKết luận: Thứ tự điền là $18$; $-12$; $-3$."
+  "explanation": "Vì $F$ và $G$ cùng là nguyên hàm của $f$ nên $F'(x)=f(x)$ và $G'(x)=f(x)$.\nMà $G(x)=xF(x)$ nên $G'(x)=F(x)+xF'(x)=F(x)+xf(x)$.\nDo đó $F(x)+xf(x)=f(x)$, tức là $F(x)=(1-x)f(x)=(1-x)F'(x)$.\nTrên khoảng chứa điểm $3$, giải phương trình vi phân này được $F(x)=\\dfrac{K}{1-x}$ với $K$ là hằng số. Từ $F(3)=\\dfrac{K}{-2}=6$ suy ra $K=-12$, tức $F(x)=\\dfrac{12}{x-1}$ trên khoảng đó. Vì $F$ có dạng phân thức $\\dfrac{ax+b}{cx+d}$ nên đẳng thức này đúng tại mọi điểm $F$ xác định; do đó $f(x)=F'(x)=-\\dfrac{12}{(x-1)^2}$ cũng tại $x=0$.\nTa được $G(3)=3F(3)=18$, $f(0)=-12$ và $G'(3)=f(3)=-\\dfrac{12}{4}=-3$.\nKết luận: Thứ tự điền là $18$; $-12$; $-3$."
  },
  {
   "id": 9638,

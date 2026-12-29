@@ -109,10 +109,10 @@
  {
   "id": 8,
   "type": "fill_blank",
-  "content": "Đạo hàm của hàm số $f(x)=\\log_5(2x+1)^3$ tại $x=1$ bằng $\\frac{a}{\\ln b}$ với $a, b$ là các số nguyên dương. Giá trị của $a+b$ bằng ________.",
+  "content": "Đạo hàm của hàm số $f(x)=\\log_5(2x+1)^3$ tại $x=1$ bằng $\\frac{a}{\\ln b}$ với $a, b$ là các số nguyên dương và $b$ là số nguyên tố. Giá trị của $a+b$ bằng ________.",
   "options": [],
   "correctAnswer": "7",
-  "explanation": "$f(x)=\\log_5(2x+1)^3=\\dfrac{3\\ln(2x+1)}{\\ln 5}$ nên $f'(x)=\\dfrac{3}{\\ln 5}\\cdot\\dfrac{2}{2x+1}=\\dfrac{6}{(2x+1)\\ln 5}$.\nTại $x=1$: $f'(1)=\\dfrac{2}{\\ln 5}$, vậy $a=2$, $b=5$ và $a+b=7$."
+  "explanation": "$f(x)=\\log_5(2x+1)^3=\\dfrac{3\\ln(2x+1)}{\\ln 5}$ nên $f'(x)=\\dfrac{3}{\\ln 5}\\cdot\\dfrac{2}{2x+1}=\\dfrac{6}{(2x+1)\\ln 5}$.\nTại $x=1$: $f'(1)=\\dfrac{2}{\\ln 5}$, vì $b$ là số nguyên tố nên biểu diễn này là duy nhất: $a=2$, $b=5$ và $a+b=7$."
  },
  {
   "id": 9,
@@ -315,7 +315,7 @@
  {
   "id": 24,
   "type": "fill_blank",
-  "content": "Biết đồ thị hàm số $y=f(x)=ax^4+bx^2+c$ có hai điểm cực trị là $A(0;-3)$ và $B(1;-5)$. Khi đó, giá trị $f(2)$ bằng ________.",
+  "content": "Biết đồ thị hàm số $y=f(x)=ax^4+bx^2+c$ có hai trong ba điểm cực trị là $A(0;-3)$ và $B(1;-5)$. Khi đó, giá trị $f(2)$ bằng ________.",
   "options": [],
   "correctAnswer": "13",
   "explanation": "Từ $A(0;-3)$ thuộc đồ thị được $c=-3$.\nTừ $B(1;-5)$ được $a+b-3=-5$, tức $a+b=-2$.\nVì $B$ là điểm cực trị nên $f'(1)=4a+2b=0$.\nGiải ra $a=2$, $b=-4$, do đó $f(2)=2\\cdot2^4-4\\cdot2^2-3=13$."
@@ -386,7 +386,7 @@
    "D. $5$."
   ],
   "correctAnswer": "D",
-  "explanation": "$B>0$ có $60$ ước nguyên nên có $30$ ước dương.\nViết thừa số nguyên tố của $a$ với số mũ $e_i$ và của $a+1$ với số mũ $f_j$ thì $30=\\prod(4e_i+1)\\prod(5f_j+1)$.\nTích thứ hai đồng dư $1\\pmod5$, là ước của $30$ và lớn hơn $1$ nên bằng $6$; suy ra $a+1$ là số nguyên tố.\nKhi đó tích thứ nhất bằng $5$ nên $a$ cũng là số nguyên tố.\nHai số nguyên tố liên tiếp là $2$ và $3$, vậy tổng các ước nguyên tố của $B$ là $2+3=5$.\nChọn D."
+  "explanation": "Nếu $a=0$ thì $B=0$ có vô số ước nguyên, trái giả thiết; vậy $a\\ge1$ và $B>0$. $B$ có $60$ ước nguyên nên có $30$ ước dương.\nViết thừa số nguyên tố của $a$ với số mũ $e_i$ và của $a+1$ với số mũ $f_j$ thì $30=\\prod(4e_i+1)\\prod(5f_j+1)$.\nTích thứ hai đồng dư $1\\pmod5$, là ước của $30$ và lớn hơn $1$ nên bằng $6$; suy ra $a+1$ là số nguyên tố.\nKhi đó tích thứ nhất bằng $5$ nên $a$ cũng là số nguyên tố.\nHai số nguyên tố liên tiếp là $2$ và $3$, vậy tổng các ước nguyên tố của $B$ là $2+3=5$.\nChọn D."
  },
  {
   "id": 30,
@@ -529,7 +529,7 @@
  {
   "id": 39,
   "type": "fill_blank",
-  "content": "Trong một cuộc thi nấu ăn, xác suất làm xong bánh đúng thời gian quy định của Mai, Nga, Phương lần lượt là $x, y$ và $0,18$ ($x&lt;y$). Biết xác suất để ít nhất một người làm xong bánh đúng giờ là $0,7991$ và xác suất để cả ba đều làm xong đúng giờ là $0,0351$. Xác suất để có đúng hai người làm xong bánh đúng thời gian là ________. <i>(Dùng dấu phẩy phân cách phần thập phân).</i>",
+  "content": "Trong một cuộc thi nấu ăn, xác suất làm xong bánh đúng thời gian quy định của Mai, Nga, Phương lần lượt là $x, y$ và $0,18$ ($x&lt;y$). Biết ba người làm bánh độc lập với nhau, xác suất để ít nhất một người làm xong bánh đúng giờ là $0,7991$ và xác suất để cả ba đều làm xong đúng giờ là $0,0351$. Xác suất để có đúng hai người làm xong bánh đúng thời gian là ________. <i>(Dùng dấu phẩy phân cách phần thập phân).</i>",
   "options": [],
   "correctAnswer": "0,2607",
   "explanation": "Ba sự kiện độc lập.\nCả ba cùng xong đúng giờ cho $x\\cdot y\\cdot0,18=0,0351$, nên $xy=0,195$.\nÍt nhất một người xong đúng giờ cho $1-(1-x)(1-y)(1-0,18)=0,7991$, nên $(1-x)(1-y)=0,245$, từ đó $x+y=0,95$ (và $\\{x;y\\}=\\{0,3;0,65\\}$).\nXác suất đúng hai người xong đúng giờ là $xy\\cdot0,82+0,18(x+y-2xy)=0,1599+0,1008=0,2607$."

@@ -75,8 +75,8 @@
  },
  {
   "id": 6,
-  "content": "Một xe ô tô đang chuyển động đều với vận tốc $16$ m/s thì người lái xe nhìn thấy một chướng ngại vật nên đạp phanh tại điểm đó, ô tô chuyển động chậm dần đều với vận tốc $v(t)=-2t+16$ trong đó $t$ là thời gian kể từ lúc đạp phanh. Quãng đường mà ô tô đi được trong $10$ giây cuối cùng bằng",
-  "explanation": "Xe dừng khi $v(t)=0\\iff -2t+16=0\\iff t=8$ giây. Xe chỉ chuyển động trong $8$ giây đầu, ngắn hơn $10$ giây, nên quãng đường trong $10$ giây cuối (kể cả lúc đã dừng) chính là toàn bộ quãng đường từ lúc đạp phanh đến khi dừng:\n$s=\\int_0^8(-2t+16)\\,dt=\\left[-t^2+16t\\right]_0^8=-64+128=64$ m.\nChọn A.",
+  "content": "Một xe ô tô đang chuyển động đều với vận tốc $16$ m/s thì người lái xe nhìn thấy một chướng ngại vật nên đạp phanh tại điểm đó, ô tô chuyển động chậm dần đều với vận tốc $v(t)=-2t+16$ trong đó $t$ là thời gian kể từ lúc đạp phanh. Quãng đường mà ô tô đi được trong $10$ giây kể từ lúc đạp phanh bằng",
+  "explanation": "Xe dừng khi $v(t)=0\\iff -2t+16=0\\iff t=8$ giây. Xe chỉ chuyển động trong $8$ giây đầu rồi đứng yên, nên quãng đường trong $10$ giây kể từ lúc đạp phanh chính là toàn bộ quãng đường từ lúc đạp phanh đến khi dừng:\n$s=\\int_0^8(-2t+16)\\,dt=\\left[-t^2+16t\\right]_0^8=-64+128=64$ m.\nChọn A.",
   "type": "multiple_choice",
   "options": [
    "A. $64$ m",
@@ -448,8 +448,8 @@
  },
  {
   "id": 33,
-  "content": "Cho số thực $0\\le b\\le 1$, biết rằng giá trị nhỏ nhất của diện tích phần hình phẳng giới hạn giữa hai đồ thị $y=x^2$ và $y=b$ trên đoạn từ $x=0$ đến $x=1$ có thể viết được dưới dạng phân số tối giản $\\dfrac{a}{b}$. Giá trị của $a+b$ bằng ......",
-  "explanation": "Đặt $t=b\\in[0;1]$ để tránh trùng tên với mẫu số trong đề. Diện tích cần xét là $S(t)=\\int_0^1|x^2-t|\\,dx$. Với $c=\\sqrt t$:\n$S(t)=\\int_0^c(t-x^2)\\,dx+\\int_c^1(x^2-t)\\,dx=\\dfrac13-t+\\dfrac43t^{3/2}$.\nĐặt $u=\\sqrt t\\in[0;1]$ thì $S=\\dfrac13-u^2+\\dfrac43u^3$, đạo hàm theo $u$ là $-2u+4u^2=2u(2u-1)$, bằng $0$ tại $u=0$ và $u=\\dfrac12$. Giá trị tại các điểm này và tại $u=1$ lần lượt là $\\dfrac13$, $\\dfrac14$, $\\dfrac23$, nên giá trị nhỏ nhất là $\\dfrac14$ (khi $t=\\dfrac14$).\nPhân số tối giản $\\dfrac14$ cho $a+b=1+4=5$.\nĐáp án điền: $5$.",
+  "content": "Cho số thực $0\\le b\\le 1$, biết rằng giá trị nhỏ nhất của diện tích phần hình phẳng giới hạn giữa hai đồ thị $y=x^2$ và $y=b$ trên đoạn từ $x=0$ đến $x=1$ có thể viết được dưới dạng phân số tối giản $\\dfrac{m}{n}$. Giá trị của $m+n$ bằng ......",
+  "explanation": "Đặt $t=b\\in[0;1]$. Diện tích cần xét là $S(t)=\\int_0^1|x^2-t|\\,dx$. Với $c=\\sqrt t$:\n$S(t)=\\int_0^c(t-x^2)\\,dx+\\int_c^1(x^2-t)\\,dx=\\dfrac13-t+\\dfrac43t^{3/2}$.\nĐặt $u=\\sqrt t\\in[0;1]$ thì $S=\\dfrac13-u^2+\\dfrac43u^3$, đạo hàm theo $u$ là $-2u+4u^2=2u(2u-1)$, bằng $0$ tại $u=0$ và $u=\\dfrac12$. Giá trị tại các điểm này và tại $u=1$ lần lượt là $\\dfrac13$, $\\dfrac14$, $\\dfrac23$, nên giá trị nhỏ nhất là $\\dfrac14$ (khi $t=\\dfrac14$).\nPhân số tối giản $\\dfrac14$ cho $m+n=1+4=5$.\nĐáp án điền: $5$.",
   "type": "fill_blank",
   "options": [],
   "correctAnswer": "5"

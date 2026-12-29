@@ -435,7 +435,7 @@
  {
   "id": 33,
   "type": "drag_drop",
-  "content": "Dùng $5$ khối lập phương có cạnh bằng $1$ để tạo thành hình không gian $T_1$, gọi diện tích xung quanh của $T_1$ là $a_1$. Tiếp theo, xếp thêm $9$ khối vào $T_1$ để tạo thành hình không gian $T_2$, gọi diện tích xung quanh của $T_2$ là $a_2$. Sau đó, xếp thêm $16$ khối vào $T_2$ để tạo thành $T_3$, gọi diện tích xung quanh của $T_3$ là $a_3$.<br><img src='file/tsa18-cau33.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Tiếp tục theo cách này, để tạo hình thứ $T_{n+1}$, ta xếp thêm $(n+2)^2$ khối vào hình $T_n$, và gọi diện tích xung quanh của $T_{n+1}$ là $a_{n+1}$. Biết rằng $a_1=22$ và $a_2=48$, giá trị của $a_{10}$ bằng [1].",
+  "content": "Dùng $5$ khối lập phương có cạnh bằng $1$ để tạo thành hình không gian $T_1$, gọi diện tích toàn phần (tổng diện tích các mặt lộ ra, kể cả mặt đáy) của $T_1$ là $a_1$. Tiếp theo, xếp thêm $9$ khối vào $T_1$ để tạo thành hình không gian $T_2$, gọi diện tích toàn phần (tổng diện tích các mặt lộ ra, kể cả mặt đáy) của $T_2$ là $a_2$. Sau đó, xếp thêm $16$ khối vào $T_2$ để tạo thành $T_3$, gọi diện tích toàn phần (tổng diện tích các mặt lộ ra, kể cả mặt đáy) của $T_3$ là $a_3$.<br><img src='file/tsa18-cau33.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>Tiếp tục theo cách này, để tạo hình thứ $T_{n+1}$, ta xếp thêm $(n+2)^2$ khối vào hình $T_n$, và gọi diện tích toàn phần (tổng diện tích các mặt lộ ra, kể cả mặt đáy) của $T_{n+1}$ là $a_{n+1}$. Biết rằng $a_1=22$ và $a_2=48$, giá trị của $a_{10}$ bằng [1].",
   "choices": [
    "$616$",
    "$542$",

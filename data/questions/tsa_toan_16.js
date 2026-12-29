@@ -311,7 +311,7 @@
  },
  {
   "id": 24,
-  "content": "Nhà thầy Đức có một chiếc đồng hồ bị hỏng, kim phút của chiếc đồng hồ này bị mất. Tính từ lúc gần nhất mà kim giờ ở vị trí số $4$, tại thời điểm mà thầy Đức nhìn đồng hồ và thấy kim giây ở vị trí số $12$ và góc giữa kim giờ và kim giây bằng $137^\\circ$, thời gian đã trôi qua bao nhiêu phút?<br><img src='file/tsa16-cau24.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
+  "content": "Nhà thầy Đức có một chiếc đồng hồ bị hỏng, kim phút của chiếc đồng hồ này bị mất. Tính từ lúc gần nhất mà kim giờ ở vị trí số $4$, tại thời điểm đầu tiên sau đó mà kim giây ở vị trí số $12$ và góc giữa kim giờ và kim giây bằng $137^\\circ$, thời gian đã trôi qua bao nhiêu phút?<br><img src='file/tsa16-cau24.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><br>",
   "explanation": "Kim giây ở vị trí số $12$ nghĩa là thời gian đã trôi qua là một số nguyên phút, gọi là $t$ phút kể từ lúc $4$ giờ đúng. Trong một phút kim giờ quay $0{,}5^\\circ$, nên kim giờ đã quay $120^\\circ+0{,}5t$ độ kể từ vị trí số $12$ (lúc $4$ giờ kim giờ lệch $120^\\circ$), còn kim giây ở đúng vị trí số $12$.\nGóc giữa hai kim bằng $137^\\circ$ nên $120+0{,}5t=137$, suy ra $0{,}5t=17$, $t=34$ phút.\nChọn D.",
   "type": "multiple_choice",
   "options": [
