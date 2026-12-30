@@ -33,7 +33,7 @@
  {
   "id": 7403,
   "type": "multiple_choice",
-  "content": "Trong trường hợp bố khoẻ mạnh bình thường, còn mẹ mang 1 allele bệnh thì khả năng sinh con mang gene bệnh có tỉ lệ là",
+  "content": "Trong trường hợp bố không mang allele bệnh (kiểu gene $AA$), còn mẹ mang 1 allele bệnh (kiểu gene $Aa$) thì khả năng sinh con mang gene bệnh có tỉ lệ là",
   "options": [
    "A. 100%.",
    "B. 75%.",
@@ -46,7 +46,7 @@
  {
   "id": 7404,
   "type": "fill_blank",
-  "content": "Điền số tự nhiên thích hợp vào ô trống:<br>Khi cả bố và mẹ đều chứa gene hồng cầu hình liềm, trẻ sinh ra có tỉ lệ ___% mắc bệnh thiếu máu hồng cầu hình liềm và ___% hoàn toàn bình thường. Trong khi đó, nếu bố hoặc mẹ khoẻ mạnh bình thường nhưng người còn lại bị bệnh thì ___% con sinh ra đều chứa gene mang bệnh.",
+  "content": "Điền số tự nhiên thích hợp vào ô trống:<br>Khi cả bố và mẹ đều dị hợp tử về gene hồng cầu hình liềm (đều có kiểu gene $Aa$), trẻ sinh ra có tỉ lệ ___% mắc bệnh thiếu máu hồng cầu hình liềm và ___% hoàn toàn bình thường. Trong khi đó, nếu một người không mang allele bệnh (kiểu gene $AA$) còn người kia bị bệnh thì ___% con sinh ra đều chứa gene mang bệnh.",
   "options": [],
   "correctAnswer": "25; 25; 100",
   "explanation": "Cả bố và mẹ đều mang gene bệnh: $Aa \\times Aa$.\nTỉ lệ đời con: $\\frac{1}{4}AA : \\frac{2}{4}Aa : \\frac{1}{4}aa$.\nMắc bệnh là $aa$: 25%.\nHoàn toàn bình thường là $AA$: 25%.\nMột người bình thường $AA$ lai với người bị bệnh $aa$: đời con 100% $Aa$, đều chứa gene mang bệnh.\nKết luận: Điền lần lượt 25; 25; 100."
@@ -304,7 +304,7 @@
   "options": [
    "A. Số lượng chuỗi polynucleotide.",
    "B. Số lượng đơn phân nucleotide.",
-   "C. Gốc đường trong mỗi base nitrogen.",
+   "C. Gốc đường trong mỗi nucleotide.",
    "D. Thành phần đơn phân."
   ],
   "correctAnswer": "B",

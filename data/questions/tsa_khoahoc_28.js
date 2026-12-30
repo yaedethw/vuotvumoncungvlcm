@@ -128,10 +128,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ theo đúng trình tự chu trình sưởi ấm của bơm nhiệt: Môi chất lạnh trước hết [1] ở dàn ngoài trời; sau đó bị [2]; tiếp theo [3] ở dàn trong nhà; cuối cùng qua van tiết lưu để [4] rồi lặp lại chu trình.",
   "choices": [
-   "bay hơi, hấp thụ nhiệt từ môi trường",
    "máy nén nâng áp suất và nhiệt độ",
    "ngưng tụ, tỏa nhiệt sưởi ấm trong nhà",
-   "giảm áp suất và nhiệt độ"
+   "giảm áp suất và nhiệt độ",
+   "bay hơi, hấp thụ nhiệt từ môi trường"
   ],
   "correctAnswer": [
    "bay hơi, hấp thụ nhiệt từ môi trường",
@@ -212,217 +212,217 @@
   "explanation": "(Mức M2) Giảm nguồn (A, D) và lọc nước (B) đều hiệu quả. Pha loãng (C) chỉ phát tán chất bền đi xa hơn, không tiêu hủy được chúng."
  },
  {
- "id": 28216,
- "type": "multiple_choice",
- "content": "<div class='reading-passage'><b>Đọc văn bản sau và trả lời các câu hỏi từ 16 đến 20:</b><br>Quang hợp là quá trình cây xanh dùng năng lượng ánh sáng để tổng hợp chất hữu cơ từ khí cacbon đioxit và nước, đồng thời giải phóng oxi. Phương trình tổng quát thường viết: 6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub>. Đây là nguồn chất hữu cơ và oxi cho gần như toàn bộ sự sống trên Trái Đất: chất hữu cơ cây tạo ra là thức ăn trực tiếp hoặc gián tiếp của động vật, còn oxi giải phóng duy trì hô hấp hiếu khí. Bào quan thực hiện quang hợp là lục lạp, chứa sắc tố diệp lục hấp thụ mạnh ánh sáng đỏ và xanh tím, phản xạ phần lớn ánh sáng xanh lục nên lá có màu xanh.<br><img src='file/vlcma-kh30-06-vertical-farm.jpg' alt='Rau xà lách trồng thẳng đứng trong nhà với đèn LED' style='width:100%;max-width:640px;height:auto;display:block;margin:12px auto 6px'><div style='text-align:center'><i>Hình 1. Rau xà lách trồng theo tầng thẳng đứng trong nhà, dưới ánh sáng nhân tạo và tưới thủy canh; đèn LED thường phát ánh sáng đỏ và xanh mà diệp lục hấp thụ tốt.</i><br><span style='font-size:13px;color:#64748b'>Ảnh: Valcenteu / Wikimedia Commons — CC BY-SA 3.0.</span></div><br>Quang hợp gồm hai pha. Pha sáng diễn ra ở màng tilacôit trong lục lạp: diệp lục hấp thụ ánh sáng, nước bị quang phân li giải phóng O<sub>2</sub>, đồng thời tạo ATP và NADPH. Như vậy oxi thải ra có nguồn gốc từ nước, không phải từ CO<sub>2</sub>. Pha tối (chu trình Calvin) diễn ra ở chất nền lục lạp, không cần ánh sáng trực tiếp nhưng dùng ATP và NADPH của pha sáng để cố định CO<sub>2</sub> thành chất hữu cơ. Hai pha phụ thuộc lẫn nhau: thiếu sáng kéo dài, pha sáng ngừng cung cấp ATP và NADPH nên pha tối cũng dừng, dù CO<sub>2</sub> vẫn dồi dào.<br><br>Cường độ quang hợp chịu ảnh hưởng của ánh sáng, nồng độ CO<sub>2</sub>, nhiệt độ, nước và dinh dưỡng khoáng. Tăng ánh sáng hoặc CO<sub>2</sub> lúc đầu làm quang hợp nhanh hơn, nhưng tới một giới hạn (điểm bão hòa) thì không tăng thêm vì một yếu tố khác trở thành yếu tố giới hạn, chẳng hạn lượng enzim cố định CO<sub>2</sub>. Nhiệt độ quá cao làm enzim biến tính, cây đóng khí khổng để chống mất nước khiến CO<sub>2</sub> khó vào lá, quang hợp giảm. Trong nông nghiệp nhà kính, người ta tăng CO<sub>2</sub>, chiếu sáng bổ sung và giữ nhiệt độ, độ ẩm thích hợp để cây quang hợp mạnh hơn; trồng thủy canh theo tầng như Hình 1 còn tiết kiệm đất và nước.<br>(Nguồn tham khảo: Sách giáo khoa Sinh học 11, phần trao đổi chất và chuyển hóa năng lượng ở thực vật; Campbell Biology, chương quang hợp.)</div>Oxi giải phóng trong quang hợp có nguồn gốc trực tiếp từ đâu?",
- "options": [
-  "A. Từ khí CO<sub>2</sub> bị tách oxi trong chu trình Calvin",
-  "B. Từ nước bị quang phân li ở pha sáng",
-  "C. Từ glucose bị phân giải trong lục lạp",
-  "D. Từ không khí hòa tan trong dịch lá"
- ],
- "correctAnswer": "B",
- "explanation": "(Mức M1) Ở pha sáng, nước bị quang phân li tại màng tilacôit, giải phóng O<sub>2</sub> đồng thời tạo ATP và NADPH cho chu trình Calvin."
-},
-{
- "id": 28217,
- "type": "multiple_choice",
- "content": "Một cây hấp thụ 12 mol CO<sub>2</sub> cho quang hợp. Theo phương trình tổng quát, lượng glucose tạo thành và lượng O<sub>2</sub> giải phóng lần lượt là",
- "options": [
-  "A. 1 mol glucose và 6 mol O<sub>2</sub>",
-  "B. 2 mol glucose và 12 mol O<sub>2</sub>",
-  "C. 2 mol glucose và 6 mol O<sub>2</sub>",
-  "D. 12 mol glucose và 12 mol O<sub>2</sub>"
- ],
- "correctAnswer": "B",
- "explanation": "(Mức M2) Phương trình 6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> cho thấy 6 mol CO<sub>2</sub> tạo 1 mol glucose và 6 mol O<sub>2</sub>; gấp đôi lên, 12 mol CO<sub>2</sub> tạo 2 mol glucose và 12 mol O<sub>2</sub>."
-},
-{
- "id": 28218,
- "type": "fill_blank",
- "content": "Quang hợp tạo thành 90 g glucose (khối lượng mol 180 g/mol). Khối lượng O<sub>2</sub> giải phóng kèm theo là bao nhiêu gam? (Chỉ ghi số)",
- "options": [],
- "correctAnswer": "96",
- "explanation": "(Mức M2) 90 g glucose tương ứng 0,5 mol. Theo phương trình, 1 mol glucose đi kèm 6 mol O<sub>2</sub> nên lượng O<sub>2</sub> là 3 mol, tức 3 × 32 = 96 g."
-},
-{
- "id": 28219,
- "type": "true_false",
- "content": "Xét các mệnh đề sau về quang hợp:",
- "options": [],
- "propositions": [
-  "Pha sáng tạo ATP và NADPH cung cấp cho chu trình Calvin.",
-  "Chu trình Calvin diễn ra ở màng tilacôit và trực tiếp cần ánh sáng.",
-  "Diệp lục hấp thụ mạnh ánh sáng đỏ và xanh tím, phản xạ nhiều ánh sáng xanh lục.",
-  "Cứ tăng nồng độ CO<sub>2</sub> mãi thì cường độ quang hợp tăng mãi không giới hạn."
- ],
- "correctAnswer": {
-  "0": "true",
-  "1": "false",
-  "2": "true",
-  "3": "false"
+  "id": 28216,
+  "type": "multiple_choice",
+  "content": "<div class='reading-passage'><b>Đọc văn bản sau và trả lời các câu hỏi từ 16 đến 20:</b><br>Quang hợp là quá trình cây xanh dùng năng lượng ánh sáng để tổng hợp chất hữu cơ từ khí cacbon đioxit và nước, đồng thời giải phóng oxi. Phương trình tổng quát thường viết: 6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub>. Đây là nguồn chất hữu cơ và oxi cho gần như toàn bộ sự sống trên Trái Đất: chất hữu cơ cây tạo ra là thức ăn trực tiếp hoặc gián tiếp của động vật, còn oxi giải phóng duy trì hô hấp hiếu khí. Bào quan thực hiện quang hợp là lục lạp, chứa sắc tố diệp lục hấp thụ mạnh ánh sáng đỏ và xanh tím, phản xạ phần lớn ánh sáng xanh lục nên lá có màu xanh.<br><img src='file/vlcma-kh30-06-vertical-farm.jpg' alt='Rau xà lách trồng thẳng đứng trong nhà với đèn LED' style='width:100%;max-width:640px;height:auto;display:block;margin:12px auto 6px'><div style='text-align:center'><i>Hình 1. Rau xà lách trồng theo tầng thẳng đứng trong nhà, dưới ánh sáng nhân tạo và tưới thủy canh; đèn LED thường phát ánh sáng đỏ và xanh mà diệp lục hấp thụ tốt.</i><br><span style='font-size:13px;color:#64748b'>Ảnh: Valcenteu / Wikimedia Commons — CC BY-SA 3.0.</span></div><br>Quang hợp gồm hai pha. Pha sáng diễn ra ở màng tilacôit trong lục lạp: diệp lục hấp thụ ánh sáng, nước bị quang phân li giải phóng O<sub>2</sub>, đồng thời tạo ATP và NADPH. Như vậy oxi thải ra có nguồn gốc từ nước, không phải từ CO<sub>2</sub>. Pha tối (chu trình Calvin) diễn ra ở chất nền lục lạp, không cần ánh sáng trực tiếp nhưng dùng ATP và NADPH của pha sáng để cố định CO<sub>2</sub> thành chất hữu cơ. Hai pha phụ thuộc lẫn nhau: thiếu sáng kéo dài, pha sáng ngừng cung cấp ATP và NADPH nên pha tối cũng dừng, dù CO<sub>2</sub> vẫn dồi dào.<br><br>Cường độ quang hợp chịu ảnh hưởng của ánh sáng, nồng độ CO<sub>2</sub>, nhiệt độ, nước và dinh dưỡng khoáng. Tăng ánh sáng hoặc CO<sub>2</sub> lúc đầu làm quang hợp nhanh hơn, nhưng tới một giới hạn (điểm bão hòa) thì không tăng thêm vì một yếu tố khác trở thành yếu tố giới hạn, chẳng hạn lượng enzim cố định CO<sub>2</sub>. Nhiệt độ quá cao làm enzim biến tính, cây đóng khí khổng để chống mất nước khiến CO<sub>2</sub> khó vào lá, quang hợp giảm. Trong nông nghiệp nhà kính, người ta tăng CO<sub>2</sub>, chiếu sáng bổ sung và giữ nhiệt độ, độ ẩm thích hợp để cây quang hợp mạnh hơn; trồng thủy canh theo tầng như Hình 1 còn tiết kiệm đất và nước.<br>(Nguồn tham khảo: Sách giáo khoa Sinh học 11, phần trao đổi chất và chuyển hóa năng lượng ở thực vật; Campbell Biology, chương quang hợp.)</div>Oxi giải phóng trong quang hợp có nguồn gốc trực tiếp từ đâu?",
+  "options": [
+   "A. Từ khí CO<sub>2</sub> bị tách oxi trong chu trình Calvin",
+   "B. Từ nước bị quang phân li ở pha sáng",
+   "C. Từ glucose bị phân giải trong lục lạp",
+   "D. Từ không khí hòa tan trong dịch lá"
+  ],
+  "correctAnswer": "B",
+  "explanation": "(Mức M1) Ở pha sáng, nước bị quang phân li tại màng tilacôit, giải phóng O<sub>2</sub> đồng thời tạo ATP và NADPH cho chu trình Calvin."
  },
- "explanation": "(Mức M1) a) Đúng, ATP và NADPH là sản phẩm pha sáng dùng cho pha tối. b) Sai, chu trình Calvin ở chất nền lục lạp, không cần ánh sáng trực tiếp. c) Đúng, đó là lí do lá có màu xanh. d) Sai, quang hợp đạt điểm bão hòa khi yếu tố khác (như lượng enzim) trở thành yếu tố giới hạn."
-},
-{
- "id": 28220,
- "type": "drag_drop",
- "content": "Kéo thả các thẻ theo đúng trình tự quang hợp: Ánh sáng kích thích diệp lục, trước hết [1]; quá trình này tạo ra [2]; sau đó ở chất nền lục lạp, [3]; cuối cùng cây thu được [4].",
- "choices": [
-  "nước bị quang phân li, giải phóng O<sub>2</sub>",
-  "ATP và NADPH",
-  "chu trình Calvin cố định CO<sub>2</sub>",
-  "chất hữu cơ (glucose)"
- ],
- "correctAnswer": [
-  "nước bị quang phân li, giải phóng O<sub>2</sub>",
-  "ATP và NADPH",
-  "chu trình Calvin cố định CO<sub>2</sub>",
-  "chất hữu cơ (glucose)"
- ],
- "explanation": "(Mức M3) Trình tự: pha sáng quang phân li nước, giải phóng O<sub>2</sub> và tạo ATP, NADPH; chu trình Calvin dùng hai chất này cố định CO<sub>2</sub> thành chất hữu cơ."
-},
  {
- "id": 28221,
- "type": "multiple_choice",
- "content": "<div class='reading-passage'><b>Đọc văn bản sau và trả lời các câu hỏi từ 21 đến 25:</b><br>Nhiều phản ứng hóa học không đi đến cùng mà dừng lại ở trạng thái cân bằng động: phản ứng thuận và phản ứng nghịch vẫn diễn ra nhưng với tốc độ bằng nhau, nên nồng độ các chất không đổi theo thời gian. Khi một yếu tố bên ngoài thay đổi — nồng độ, áp suất hay nhiệt độ — cân bằng dịch chuyển theo chiều chống lại sự thay đổi đó (nguyên lí Le Chatelier). Phản ứng tổng hợp amoniac trong công nghiệp là ví dụ kinh điển: N<sub>2</sub>(k) + 3H<sub>2</sub>(k) ⇌ 2NH<sub>3</sub>(k), tỏa nhiệt khoảng 92 kJ cho mỗi mol N<sub>2</sub> phản ứng. Amoniac là nguyên liệu sản xuất phân đạm, nuôi sống một phần lớn dân số thế giới.<br><img src='file/vlcma-kh30-04-ammonia.jpg' alt='Bồn chứa amoniac khan dùng làm phân bón ở Mỹ' style='width:100%;max-width:640px;height:auto;display:block;margin:12px auto 6px'><div style='text-align:center'><i>Hình 1. Trạm lưu trữ amoniac khan (NH<sub>3</sub> lỏng) dùng làm phân bón tại Mỹ, với bồn chứa cố định và xe bồn nông nghiệp.</i><br><span style='font-size:13px;color:#64748b'>Ảnh: Thirteen Of Clubs / Wikimedia Commons — CC BY-SA 2.5.</span></div><br>Xét chiều thuận, 4 mol khí (1 mol N<sub>2</sub> + 3 mol H<sub>2</sub>) biến thành 2 mol khí NH<sub>3</sub>, số mol khí giảm một nửa. Vì vậy nén hỗn hợp ở áp suất cao làm cân bằng dịch chuyển theo chiều thuận, tăng tỉ lệ NH<sub>3</sub> (Bảng 1). Ngược lại, vì phản ứng thuận tỏa nhiệt, tăng nhiệt độ làm cân bằng dịch chuyển theo chiều nghịch thu nhiệt, tỉ lệ NH<sub>3</sub> cân bằng giảm rõ rệt khi nhiệt độ tăng. Hạ nhiệt độ thì cân bằng thuận lợi hơn nhưng phản ứng diễn ra rất chậm, không kinh tế.<br><br>Trong nhà máy, người ta thỏa hiệp ở khoảng 450 °C và áp suất 150–250 atm, dùng xúc tác sắt để phản ứng nhanh đạt cân bằng; xúc tác chỉ tăng tốc độ cả hai chiều như nhau, không làm dịch chuyển vị trí cân bằng. Hỗn hợp ra khỏi tháp phản ứng được làm lạnh để NH<sub>3</sub> hóa lỏng và tách ra, còn N<sub>2</sub> và H<sub>2</sub> chưa phản ứng được hồi lưu trở lại. Việc liên tục lấy NH<sub>3</sub> ra khỏi hệ cũng kéo cân bằng theo chiều thuận, nên dù mỗi lượt qua tháp chỉ một phần khí chuyển hóa, hiệu quả chung vẫn cao.<br><table class='w-full text-center border border-gray-300 my-3'><tr><th class='bg-slate-100 border p-1'>Nhiệt độ (°C)</th><th class='bg-slate-100 border p-1'>Tỉ lệ NH<sub>3</sub> trong hỗn hợp cân bằng ở 100 atm (%)</th><th class='bg-slate-100 border p-1'>Tỉ lệ NH<sub>3</sub> trong hỗn hợp cân bằng ở 200 atm (%)</th></tr><tr><td class='border p-1'>400</td><td class='border p-1'>25</td><td class='border p-1'>38</td></tr><tr><td class='border p-1'>450</td><td class='border p-1'>16</td><td class='border p-1'>25</td></tr><tr><td class='border p-1'>500</td><td class='border p-1'>11</td><td class='border p-1'>18</td></tr><tr><td class='border p-1'>550</td><td class='border p-1'>7</td><td class='border p-1'>12</td></tr></table><div style='text-align:center'><i>Bảng 1. Tỉ lệ amoniac trong hỗn hợp cân bằng của phản ứng tổng hợp NH<sub>3</sub> (hỗn hợp đầu N<sub>2</sub> : H<sub>2</sub> = 1 : 3 theo số mol, giá trị gần đúng): tăng áp suất làm tăng tỉ lệ NH<sub>3</sub>, tăng nhiệt độ làm giảm tỉ lệ này.</i></div><br>(Nguồn tham khảo: Sách giáo khoa Hóa học 11, phần cân bằng hóa học và nguyên lí Le Chatelier; tài liệu công nghệ tổng hợp amoniac Haber–Bosch.)</div>Vì sao tăng áp suất làm tăng tỉ lệ NH<sub>3</sub> trong hỗn hợp cân bằng?",
- "options": [
-  "A. Áp suất cao làm xúc tác sắt hoạt động mạnh hơn",
-  "B. Cân bằng dịch chuyển theo chiều giảm số mol khí, tức chiều thuận",
-  "C. Áp suất cao làm phản ứng thuận thu nhiệt nhiều hơn",
-  "D. N<sub>2</sub> và H<sub>2</sub> bị nén thành chất lỏng nên phản ứng nhanh hơn"
- ],
- "correctAnswer": "B",
- "explanation": "(Mức M1) Chiều thuận biến 4 mol khí thành 2 mol khí. Theo nguyên lí Le Chatelier, tăng áp suất làm cân bằng dịch chuyển theo chiều giảm số mol khí để chống lại sự nén, tức chiều tạo NH<sub>3</sub>."
-},
-{
- "id": 28222,
- "type": "multiple_choice",
- "content": "Cho 28 g N<sub>2</sub> phản ứng với lượng H<sub>2</sub> dư. Nếu phản ứng xảy ra hoàn toàn, khối lượng NH<sub>3</sub> tối đa thu được là (khối lượng mol: N<sub>2</sub> = 28 g/mol, NH<sub>3</sub> = 17 g/mol)",
- "options": [
-  "A. 17 g",
-  "B. 34 g",
-  "C. 51 g",
-  "D. 68 g"
- ],
- "correctAnswer": "B",
- "explanation": "(Mức M2) 28 g N<sub>2</sub> là 1 mol. Theo phương trình N<sub>2</sub> + 3H<sub>2</sub> ⇌ 2NH<sub>3</sub>, 1 mol N<sub>2</sub> tạo tối đa 2 mol NH<sub>3</sub>, tức 2 × 17 = 34 g. Trong thực tế cân bằng khiến lượng tạo thành mỗi lượt thấp hơn giá trị tối đa này."
-},
-{
- "id": 28223,
- "type": "fill_blank",
- "content": "Theo Bảng 1, ở 450 °C, khi tăng áp suất từ 100 atm lên 200 atm, tỉ lệ NH<sub>3</sub> trong hỗn hợp cân bằng tăng thêm bao nhiêu điểm phần trăm? (Chỉ ghi số)",
- "options": [],
- "correctAnswer": "9",
- "explanation": "(Mức M2) Ở 450 °C, Bảng 1 cho tỉ lệ NH<sub>3</sub> là 16% tại 100 atm và 25% tại 200 atm, tăng thêm 25 − 16 = 9 điểm phần trăm."
-},
-{
- "id": 28224,
- "type": "true_false",
- "content": "Xét các mệnh đề sau về cân bằng tổng hợp amoniac:",
- "options": [],
- "propositions": [
-  "Xúc tác sắt làm tăng tỉ lệ NH<sub>3</sub> ở trạng thái cân bằng.",
-  "Hạ nhiệt độ làm cân bằng dịch chuyển theo chiều thuận nhưng phản ứng chậm lại.",
-  "Tách NH<sub>3</sub> hóa lỏng ra khỏi hỗn hợp làm cân bằng dịch chuyển theo chiều thuận.",
-  "Tăng nhiệt độ làm tỉ lệ NH<sub>3</sub> cân bằng tăng vì phản ứng thuận tỏa nhiệt."
- ],
- "correctAnswer": {
-  "0": "false",
-  "1": "true",
-  "2": "true",
-  "3": "false"
+  "id": 28217,
+  "type": "multiple_choice",
+  "content": "Một cây hấp thụ 12 mol CO<sub>2</sub> cho quang hợp. Theo phương trình tổng quát, lượng glucose tạo thành và lượng O<sub>2</sub> giải phóng lần lượt là",
+  "options": [
+   "A. 1 mol glucose và 6 mol O<sub>2</sub>",
+   "B. 2 mol glucose và 12 mol O<sub>2</sub>",
+   "C. 2 mol glucose và 6 mol O<sub>2</sub>",
+   "D. 12 mol glucose và 12 mol O<sub>2</sub>"
+  ],
+  "correctAnswer": "B",
+  "explanation": "(Mức M2) Phương trình 6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> cho thấy 6 mol CO<sub>2</sub> tạo 1 mol glucose và 6 mol O<sub>2</sub>; gấp đôi lên, 12 mol CO<sub>2</sub> tạo 2 mol glucose và 12 mol O<sub>2</sub>."
  },
- "explanation": "(Mức M1) a) Sai, xúc tác chỉ giúp nhanh đạt cân bằng, không đổi vị trí cân bằng. b) Đúng, chiều thuận tỏa nhiệt nên hạ nhiệt có lợi cho cân bằng nhưng tốc độ giảm. c) Đúng, lấy sản phẩm ra kéo cân bằng theo chiều thuận. d) Sai, tăng nhiệt độ dịch chuyển theo chiều nghịch thu nhiệt, tỉ lệ NH<sub>3</sub> giảm (Bảng 1)."
-},
-{
- "id": 28225,
- "type": "multiple_select",
- "content": "Biện pháp nào được dùng trong công nghiệp để sản xuất NH<sub>3</sub> hiệu quả?",
- "options": [
-  "A. Nén hỗn hợp khí ở áp suất cao",
-  "B. Dùng xúc tác sắt và nhiệt độ khoảng 450 °C",
-  "C. Hóa lỏng tách NH<sub>3</sub>, hồi lưu N<sub>2</sub> và H<sub>2</sub> chưa phản ứng",
-  "D. Nâng nhiệt độ lên thật cao để cân bằng dịch chuyển theo chiều thuận"
- ],
- "correctAnswer": [
-  "A",
-  "B",
-  "C"
- ],
- "explanation": "(Mức M3) Áp suất cao dịch chuyển cân bằng theo chiều giảm số mol khí (A); xúc tác sắt ở khoảng 450 °C là thỏa hiệp giữa tốc độ và vị trí cân bằng (B); tách NH<sub>3</sub> và hồi lưu khí chưa phản ứng kéo cân bằng theo chiều thuận và tận dụng nguyên liệu (C). Nhiệt độ quá cao làm cân bằng dịch chuyển theo chiều nghịch (D sai)."
-},
  {
- "id": 28226,
- "type": "multiple_choice",
- "content": "<div class='reading-passage'><b>Đọc văn bản sau và trả lời các câu hỏi từ 26 đến 30:</b><br>Rừng mưa Amazon trải rộng khoảng 5,5 triệu km<sup>2</sup> trên chín nước Nam Mỹ, lưu trữ khoảng 150–200 tỉ tấn carbon và chứa khoảng một phần mười số loài đã biết trên Trái Đất. Ít ai ngờ khu rừng này tự tạo ra phần lớn mưa của chính nó: cây hút nước từ đất và thoát hơi qua lá — một cây lớn có thể thoát tới khoảng 1 000 lít nước mỗi ngày — hơi nước bốc lên, ngưng tụ thành mưa, rồi lại được cây hút và thoát hơi tiếp. Khối khí ẩm từ Đại Tây Dương đi vào lưu vực được “tái chế” như vậy 5–6 lần, nên khoảng một nửa lượng mưa rơi trên Amazon có nguồn gốc từ chính khu rừng; các dòng hơi ẩm khổng lồ này, gọi là “sông bay”, còn mang mưa tới miền nam Brazil, Paraguay và Argentina, cách xa hàng nghìn kilômét.<br><img src='file/vlcma-kh28-06-amazon-bi-dot.jpg' alt='Lực lượng phòng cháy kiểm tra khu rừng Amazon bị chặt và đốt' style='width:100%;max-width:640px;height:auto;display:block;margin:12px auto 6px'><div style='text-align:center'><i>Hình 1. Lực lượng phòng cháy kiểm tra một khu rừng bị chặt và đốt ở Apuí, bang Amazonas (Brazil), tháng 8/2020: lửa và phá rừng làm mất khả năng thoát hơi, mắt xích đầu tiên của vòng lặp khô hạn.</i><br><span style='font-size:13px;color:#64748b'>Ảnh: Bruno Kelly / Amazônia Real / Wikimedia Commons — CC BY 2.0.</span></div><br><b>Nghiên cứu 1:</b><br>Cơ chế tự tạo mưa cũng là điểm yếu chết người. Phá rừng làm giảm thoát hơi, mưa ở vùng xuôi gió giảm và mùa khô dài thêm; rừng khô hơn thì cây chết nhiều hơn và dễ cháy hơn — rừng nhiệt đới vốn gần như không cháy nay cháy lan vào tận lõi rừng đã suy yếu — và mất rừng lại càng làm giảm mưa. Vòng phản hồi dương này có thể đẩy hệ thống qua một điểm tới hạn (tipping point), sau đó rừng tự chuyển thành hệ sinh thái khô kiểu xavan ngay cả khi con người ngừng phá. Lovejoy và Nobre (2018) ước tính điểm tới hạn nằm ở khoảng 20–25% diện tích rừng gốc bị phá, khi kết hợp với nóng lên toàn cầu và lửa; trong khi đó ước tính phổ biến cho thấy khoảng 17% rừng Amazon đã bị mất (con số chính xác tùy định nghĩa rừng gốc và rừng tái sinh). Dấu hiệu cảnh báo đã xuất hiện theo vùng: đông nam Amazon, nơi phá rừng nặng nhất, đã chuyển thành nguồn phát thải carbon ròng thay vì bể hấp thụ.<br><b>Nghiên cứu 2:</b><br>Phân tích dữ liệu vệ tinh giai đoạn 1991–2016 cho thấy hơn ba phần tư diện tích rừng Amazon đã giảm khả năng phục hồi sau hạn hán kể từ đầu những năm 2000 — rừng hồi phục chậm dần, dấu hiệu kinh điển của một hệ thống đang tiến gần điểm tới hạn. Ngoài diện tích bị phá hẳn, rừng còn suy thoái do cháy, hiệu ứng biên (mép rừng tiếp xúc nắng gió khô nóng), khai thác gỗ chọn lọc và hạn cực đoan, làm mất carbon tương đương cả phá rừng. Điểm tới hạn không phải một công tắc bật tắt trong một ngày cho toàn lưu vực, mà là chuỗi chuyển đổi theo vùng, bắt đầu ở phía đông và nam khô hơn. Để giữ biên an toàn, các nhà khoa học kêu gọi chấm dứt phá rừng, phục hồi rừng đã mất, bảo vệ lãnh thổ của người bản địa — nơi tỉ lệ phá rừng thấp hơn hẳn — kiểm soát lửa, đồng thời giảm phát thải toàn cầu để hạn chế nóng lên và khô hạn; mục tiêu là đưa mức phá rừng tích lũy trở lại dưới 20% thay vì thử nghiệm xem ngưỡng chính xác nằm ở đâu bằng cách vượt qua nó.<br>(Nguồn tham khảo: Lovejoy và Nobre, Science Advances, 2018; Boulton và cộng sự, Nature Climate Change, 2022; Gatti và cộng sự, Nature, 2021; Flores và cộng sự, Nature, 2024.)</div>Vòng phản hồi dương đe dọa đẩy Amazon qua điểm tới hạn diễn ra theo cơ chế nào?",
- "options": [
-  "A. Phá rừng làm giảm thoát hơi, mưa giảm, mùa khô dài thêm, rừng khô và dễ cháy hơn nên mất rừng càng nhanh",
-  "B. Rừng càng xanh thì càng hút nhiều sét, sét đốt cháy rừng",
-  "C. Mưa nhiều làm đất bạc màu, cây không mọc được nữa",
-  "D. Sông Amazon đổi dòng khiến toàn bộ rừng thiếu nước trong một mùa"
- ],
- "correctAnswer": "A",
- "explanation": "(Mức M1) Vì khoảng một nửa lượng mưa của Amazon do chính rừng tái chế qua thoát hơi, mất rừng làm giảm mưa xuôi gió, kéo dài mùa khô, tăng chết cây và cháy — và mất rừng thêm lại tiếp tục làm giảm mưa."
-},
- {
- "id": 28227,
- "type": "multiple_choice",
- "content": "Giả sử rừng gốc Amazon rộng 5,5 triệu km<sup>2</sup>, đã mất 17% và ngưỡng tới hạn dưới là 20%. Diện tích rừng còn có thể mất thêm trước khi chạm ngưỡng dưới là khoảng",
- "options": [
-  "A. 16 500 km<sup>2</sup>",
-  "B. 165 000 km<sup>2</sup>",
-  "C. 935 000 km<sup>2</sup>",
-  "D. 1 100 000 km<sup>2</sup>"
- ],
- "correctAnswer": "B",
- "explanation": "(Mức M3) Biên an toàn = 20% − 17% = 3% diện tích rừng gốc, tức 0,03 × 5,5 triệu = 0,165 triệu km<sup>2</sup> = 165 000 km<sup>2</sup>. Phương án C là diện tích đã mất (17%), D là diện tích tương ứng 20%."
-},
- {
- "id": 28228,
- "type": "fill_blank",
- "content": "Một triệu cây lớn, mỗi cây thoát hơi trung bình 500 lít nước mỗi ngày. Tổng lượng nước thoát hơi mỗi ngày là bao nhiêu mét khối? (Chỉ ghi số)",
- "options": [],
- "correctAnswer": "500000",
- "explanation": "(Mức M2) Tổng lượng nước = 1 000 000 × 500 = 500 000 000 lít = 500 000 m<sup>3</sup> mỗi ngày (1 m<sup>3</sup> = 1 000 lít) — quy mô của “sông bay” mà rừng bơm lên khí quyển."
-},
- {
- "id": 28229,
- "type": "true_false",
- "content": "Xét các mệnh đề sau về rừng Amazon và điểm tới hạn khô hạn:",
- "options": [],
- "propositions": [
-  "Khoảng một nửa lượng mưa trên Amazon có nguồn gốc từ hơi nước do chính khu rừng thoát ra.",
-  "Ngưỡng tới hạn 20–25% là con số chính xác đã được đo trực tiếp.",
-  "Hơn ba phần tư diện tích rừng Amazon đã giảm khả năng phục hồi sau hạn kể từ đầu những năm 2000.",
-  "Chỉ cần trồng lại cây là chắc chắn đảo ngược được điểm tới hạn, bất kể phát thải toàn cầu."
- ],
- "correctAnswer": {
-  "0": "true",
-  "1": "false",
-  "2": "true",
-  "3": "false"
+  "id": 28218,
+  "type": "fill_blank",
+  "content": "Quang hợp tạo thành 90 g glucose (khối lượng mol 180 g/mol). Khối lượng O<sub>2</sub> giải phóng kèm theo là bao nhiêu gam? (Chỉ ghi số)",
+  "options": [],
+  "correctAnswer": "96",
+  "explanation": "(Mức M2) 90 g glucose tương ứng 0,5 mol. Theo phương trình, 1 mol glucose đi kèm 6 mol O<sub>2</sub> nên lượng O<sub>2</sub> là 3 mol, tức 3 × 32 = 96 g."
  },
- "explanation": "(Mức M1) a) Đúng, hơi ẩm được tái chế 5–6 lần qua rừng. b) Sai, 20–25% là ước tính từ mô hình kết hợp phá rừng, nóng lên và lửa, không phải ngưỡng đo trực tiếp. c) Đúng, theo phân tích vệ tinh 1991–2016. d) Sai, phục hồi cần đồng thời chấm dứt phá rừng, kiểm soát lửa và giảm phát thải; qua điểm tới hạn, hệ có thể tự chuyển trạng thái khô."
-},
  {
- "id": 28230,
- "type": "drag_drop",
- "content": "Kéo thả các thẻ theo đúng trình tự vòng lặp khô hạn ở Amazon: Phá rừng trước hết làm [1]; hệ quả là [2]; rừng khô hơn nên [3]; kết quả cuối cùng là [4], khép kín vòng phản hồi dương.",
- "choices": [
-  "giảm thoát hơi nước của rừng",
-  "mưa ở vùng xuôi gió giảm, mùa khô dài thêm",
-  "cây chết nhiều hơn và lửa cháy lan dễ hơn",
-  "rừng tiếp tục thưa và mất thêm diện tích"
- ],
- "correctAnswer": [
-  "giảm thoát hơi nước của rừng",
-  "mưa ở vùng xuôi gió giảm, mùa khô dài thêm",
-  "cây chết nhiều hơn và lửa cháy lan dễ hơn",
-  "rừng tiếp tục thưa và mất thêm diện tích"
- ],
- "explanation": "(Mức M2) Trình tự vòng lặp: mất rừng → giảm thoát hơi → ít mưa, mùa khô dài → chết cây và cháy nhiều hơn → mất rừng thêm, vòng lặp tự tăng tốc hướng tới điểm tới hạn."
-},
+  "id": 28219,
+  "type": "true_false",
+  "content": "Xét các mệnh đề sau về quang hợp:",
+  "options": [],
+  "propositions": [
+   "Pha sáng tạo ATP và NADPH cung cấp cho chu trình Calvin.",
+   "Chu trình Calvin diễn ra ở màng tilacôit và trực tiếp cần ánh sáng.",
+   "Diệp lục hấp thụ mạnh ánh sáng đỏ và xanh tím, phản xạ nhiều ánh sáng xanh lục.",
+   "Cứ tăng nồng độ CO<sub>2</sub> mãi thì cường độ quang hợp tăng mãi không giới hạn."
+  ],
+  "correctAnswer": {
+   "0": "true",
+   "1": "false",
+   "2": "true",
+   "3": "false"
+  },
+  "explanation": "(Mức M1) a) Đúng, ATP và NADPH là sản phẩm pha sáng dùng cho pha tối. b) Sai, chu trình Calvin ở chất nền lục lạp, không cần ánh sáng trực tiếp. c) Đúng, đó là lí do lá có màu xanh. d) Sai, quang hợp đạt điểm bão hòa khi yếu tố khác (như lượng enzim) trở thành yếu tố giới hạn."
+ },
+ {
+  "id": 28220,
+  "type": "drag_drop",
+  "content": "Kéo thả các thẻ theo đúng trình tự quang hợp: Ánh sáng kích thích diệp lục, trước hết [1]; quá trình này tạo ra [2]; sau đó ở chất nền lục lạp, [3]; cuối cùng cây thu được [4].",
+  "choices": [
+   "ATP và NADPH",
+   "chu trình Calvin cố định CO<sub>2</sub>",
+   "chất hữu cơ (glucose)",
+   "nước bị quang phân li, giải phóng O<sub>2</sub>"
+  ],
+  "correctAnswer": [
+   "nước bị quang phân li, giải phóng O<sub>2</sub>",
+   "ATP và NADPH",
+   "chu trình Calvin cố định CO<sub>2</sub>",
+   "chất hữu cơ (glucose)"
+  ],
+  "explanation": "(Mức M3) Trình tự: pha sáng quang phân li nước, giải phóng O<sub>2</sub> và tạo ATP, NADPH; chu trình Calvin dùng hai chất này cố định CO<sub>2</sub> thành chất hữu cơ."
+ },
+ {
+  "id": 28221,
+  "type": "multiple_choice",
+  "content": "<div class='reading-passage'><b>Đọc văn bản sau và trả lời các câu hỏi từ 21 đến 25:</b><br>Nhiều phản ứng hóa học không đi đến cùng mà dừng lại ở trạng thái cân bằng động: phản ứng thuận và phản ứng nghịch vẫn diễn ra nhưng với tốc độ bằng nhau, nên nồng độ các chất không đổi theo thời gian. Khi một yếu tố bên ngoài thay đổi — nồng độ, áp suất hay nhiệt độ — cân bằng dịch chuyển theo chiều chống lại sự thay đổi đó (nguyên lí Le Chatelier). Phản ứng tổng hợp amoniac trong công nghiệp là ví dụ kinh điển: N<sub>2</sub>(k) + 3H<sub>2</sub>(k) ⇌ 2NH<sub>3</sub>(k), tỏa nhiệt khoảng 92 kJ cho mỗi mol N<sub>2</sub> phản ứng. Amoniac là nguyên liệu sản xuất phân đạm, nuôi sống một phần lớn dân số thế giới.<br><img src='file/vlcma-kh30-04-ammonia.jpg' alt='Bồn chứa amoniac khan dùng làm phân bón ở Mỹ' style='width:100%;max-width:640px;height:auto;display:block;margin:12px auto 6px'><div style='text-align:center'><i>Hình 1. Trạm lưu trữ amoniac khan (NH<sub>3</sub> lỏng) dùng làm phân bón tại Mỹ, với bồn chứa cố định và xe bồn nông nghiệp.</i><br><span style='font-size:13px;color:#64748b'>Ảnh: Thirteen Of Clubs / Wikimedia Commons — CC BY-SA 2.5.</span></div><br>Xét chiều thuận, 4 mol khí (1 mol N<sub>2</sub> + 3 mol H<sub>2</sub>) biến thành 2 mol khí NH<sub>3</sub>, số mol khí giảm một nửa. Vì vậy nén hỗn hợp ở áp suất cao làm cân bằng dịch chuyển theo chiều thuận, tăng tỉ lệ NH<sub>3</sub> (Bảng 1). Ngược lại, vì phản ứng thuận tỏa nhiệt, tăng nhiệt độ làm cân bằng dịch chuyển theo chiều nghịch thu nhiệt, tỉ lệ NH<sub>3</sub> cân bằng giảm rõ rệt khi nhiệt độ tăng. Hạ nhiệt độ thì cân bằng thuận lợi hơn nhưng phản ứng diễn ra rất chậm, không kinh tế.<br><br>Trong nhà máy, người ta thỏa hiệp ở khoảng 450 °C và áp suất 150–250 atm, dùng xúc tác sắt để phản ứng nhanh đạt cân bằng; xúc tác chỉ tăng tốc độ cả hai chiều như nhau, không làm dịch chuyển vị trí cân bằng. Hỗn hợp ra khỏi tháp phản ứng được làm lạnh để NH<sub>3</sub> hóa lỏng và tách ra, còn N<sub>2</sub> và H<sub>2</sub> chưa phản ứng được hồi lưu trở lại. Việc liên tục lấy NH<sub>3</sub> ra khỏi hệ cũng kéo cân bằng theo chiều thuận, nên dù mỗi lượt qua tháp chỉ một phần khí chuyển hóa, hiệu quả chung vẫn cao.<br><table class='w-full text-center border border-gray-300 my-3'><tr><th class='bg-slate-100 border p-1'>Nhiệt độ (°C)</th><th class='bg-slate-100 border p-1'>Tỉ lệ NH<sub>3</sub> trong hỗn hợp cân bằng ở 100 atm (%)</th><th class='bg-slate-100 border p-1'>Tỉ lệ NH<sub>3</sub> trong hỗn hợp cân bằng ở 200 atm (%)</th></tr><tr><td class='border p-1'>400</td><td class='border p-1'>25</td><td class='border p-1'>38</td></tr><tr><td class='border p-1'>450</td><td class='border p-1'>16</td><td class='border p-1'>25</td></tr><tr><td class='border p-1'>500</td><td class='border p-1'>11</td><td class='border p-1'>18</td></tr><tr><td class='border p-1'>550</td><td class='border p-1'>7</td><td class='border p-1'>12</td></tr></table><div style='text-align:center'><i>Bảng 1. Tỉ lệ amoniac trong hỗn hợp cân bằng của phản ứng tổng hợp NH<sub>3</sub> (hỗn hợp đầu N<sub>2</sub> : H<sub>2</sub> = 1 : 3 theo số mol, giá trị gần đúng): tăng áp suất làm tăng tỉ lệ NH<sub>3</sub>, tăng nhiệt độ làm giảm tỉ lệ này.</i></div><br>(Nguồn tham khảo: Sách giáo khoa Hóa học 11, phần cân bằng hóa học và nguyên lí Le Chatelier; tài liệu công nghệ tổng hợp amoniac Haber–Bosch.)</div>Vì sao tăng áp suất làm tăng tỉ lệ NH<sub>3</sub> trong hỗn hợp cân bằng?",
+  "options": [
+   "A. Áp suất cao làm xúc tác sắt hoạt động mạnh hơn",
+   "B. Cân bằng dịch chuyển theo chiều giảm số mol khí, tức chiều thuận",
+   "C. Áp suất cao làm phản ứng thuận thu nhiệt nhiều hơn",
+   "D. N<sub>2</sub> và H<sub>2</sub> bị nén thành chất lỏng nên phản ứng nhanh hơn"
+  ],
+  "correctAnswer": "B",
+  "explanation": "(Mức M1) Chiều thuận biến 4 mol khí thành 2 mol khí. Theo nguyên lí Le Chatelier, tăng áp suất làm cân bằng dịch chuyển theo chiều giảm số mol khí để chống lại sự nén, tức chiều tạo NH<sub>3</sub>."
+ },
+ {
+  "id": 28222,
+  "type": "multiple_choice",
+  "content": "Cho 28 g N<sub>2</sub> phản ứng với lượng H<sub>2</sub> dư. Nếu phản ứng xảy ra hoàn toàn, khối lượng NH<sub>3</sub> tối đa thu được là (khối lượng mol: N<sub>2</sub> = 28 g/mol, NH<sub>3</sub> = 17 g/mol)",
+  "options": [
+   "A. 17 g",
+   "B. 34 g",
+   "C. 51 g",
+   "D. 68 g"
+  ],
+  "correctAnswer": "B",
+  "explanation": "(Mức M2) 28 g N<sub>2</sub> là 1 mol. Theo phương trình N<sub>2</sub> + 3H<sub>2</sub> ⇌ 2NH<sub>3</sub>, 1 mol N<sub>2</sub> tạo tối đa 2 mol NH<sub>3</sub>, tức 2 × 17 = 34 g. Trong thực tế cân bằng khiến lượng tạo thành mỗi lượt thấp hơn giá trị tối đa này."
+ },
+ {
+  "id": 28223,
+  "type": "fill_blank",
+  "content": "Theo Bảng 1, ở 450 °C, khi tăng áp suất từ 100 atm lên 200 atm, tỉ lệ NH<sub>3</sub> trong hỗn hợp cân bằng tăng thêm bao nhiêu điểm phần trăm? (Chỉ ghi số)",
+  "options": [],
+  "correctAnswer": "9",
+  "explanation": "(Mức M2) Ở 450 °C, Bảng 1 cho tỉ lệ NH<sub>3</sub> là 16% tại 100 atm và 25% tại 200 atm, tăng thêm 25 − 16 = 9 điểm phần trăm."
+ },
+ {
+  "id": 28224,
+  "type": "true_false",
+  "content": "Xét các mệnh đề sau về cân bằng tổng hợp amoniac:",
+  "options": [],
+  "propositions": [
+   "Xúc tác sắt làm tăng tỉ lệ NH<sub>3</sub> ở trạng thái cân bằng.",
+   "Hạ nhiệt độ làm cân bằng dịch chuyển theo chiều thuận nhưng phản ứng chậm lại.",
+   "Tách NH<sub>3</sub> hóa lỏng ra khỏi hỗn hợp làm cân bằng dịch chuyển theo chiều thuận.",
+   "Tăng nhiệt độ làm tỉ lệ NH<sub>3</sub> cân bằng tăng vì phản ứng thuận tỏa nhiệt."
+  ],
+  "correctAnswer": {
+   "0": "false",
+   "1": "true",
+   "2": "true",
+   "3": "false"
+  },
+  "explanation": "(Mức M1) a) Sai, xúc tác chỉ giúp nhanh đạt cân bằng, không đổi vị trí cân bằng. b) Đúng, chiều thuận tỏa nhiệt nên hạ nhiệt có lợi cho cân bằng nhưng tốc độ giảm. c) Đúng, lấy sản phẩm ra kéo cân bằng theo chiều thuận. d) Sai, tăng nhiệt độ dịch chuyển theo chiều nghịch thu nhiệt, tỉ lệ NH<sub>3</sub> giảm (Bảng 1)."
+ },
+ {
+  "id": 28225,
+  "type": "multiple_select",
+  "content": "Biện pháp nào được dùng trong công nghiệp để sản xuất NH<sub>3</sub> hiệu quả?",
+  "options": [
+   "A. Nén hỗn hợp khí ở áp suất cao",
+   "B. Dùng xúc tác sắt và nhiệt độ khoảng 450 °C",
+   "C. Hóa lỏng tách NH<sub>3</sub>, hồi lưu N<sub>2</sub> và H<sub>2</sub> chưa phản ứng",
+   "D. Nâng nhiệt độ lên thật cao để cân bằng dịch chuyển theo chiều thuận"
+  ],
+  "correctAnswer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "explanation": "(Mức M3) Áp suất cao dịch chuyển cân bằng theo chiều giảm số mol khí (A); xúc tác sắt ở khoảng 450 °C là thỏa hiệp giữa tốc độ và vị trí cân bằng (B); tách NH<sub>3</sub> và hồi lưu khí chưa phản ứng kéo cân bằng theo chiều thuận và tận dụng nguyên liệu (C). Nhiệt độ quá cao làm cân bằng dịch chuyển theo chiều nghịch (D sai)."
+ },
+ {
+  "id": 28226,
+  "type": "multiple_choice",
+  "content": "<div class='reading-passage'><b>Đọc văn bản sau và trả lời các câu hỏi từ 26 đến 30:</b><br>Rừng mưa Amazon trải rộng khoảng 5,5 triệu km<sup>2</sup> trên chín nước Nam Mỹ, lưu trữ khoảng 150–200 tỉ tấn carbon và chứa khoảng một phần mười số loài đã biết trên Trái Đất. Ít ai ngờ khu rừng này tự tạo ra phần lớn mưa của chính nó: cây hút nước từ đất và thoát hơi qua lá — một cây lớn có thể thoát tới khoảng 1 000 lít nước mỗi ngày — hơi nước bốc lên, ngưng tụ thành mưa, rồi lại được cây hút và thoát hơi tiếp. Khối khí ẩm từ Đại Tây Dương đi vào lưu vực được “tái chế” như vậy 5–6 lần, nên khoảng một nửa lượng mưa rơi trên Amazon có nguồn gốc từ chính khu rừng; các dòng hơi ẩm khổng lồ này, gọi là “sông bay”, còn mang mưa tới miền nam Brazil, Paraguay và Argentina, cách xa hàng nghìn kilômét.<br><img src='file/vlcma-kh28-06-amazon-bi-dot.jpg' alt='Lực lượng phòng cháy kiểm tra khu rừng Amazon bị chặt và đốt' style='width:100%;max-width:640px;height:auto;display:block;margin:12px auto 6px'><div style='text-align:center'><i>Hình 1. Lực lượng phòng cháy kiểm tra một khu rừng bị chặt và đốt ở Apuí, bang Amazonas (Brazil), tháng 8/2020: lửa và phá rừng làm mất khả năng thoát hơi, mắt xích đầu tiên của vòng lặp khô hạn.</i><br><span style='font-size:13px;color:#64748b'>Ảnh: Bruno Kelly / Amazônia Real / Wikimedia Commons — CC BY 2.0.</span></div><br><b>Nghiên cứu 1:</b><br>Cơ chế tự tạo mưa cũng là điểm yếu chết người. Phá rừng làm giảm thoát hơi, mưa ở vùng xuôi gió giảm và mùa khô dài thêm; rừng khô hơn thì cây chết nhiều hơn và dễ cháy hơn — rừng nhiệt đới vốn gần như không cháy nay cháy lan vào tận lõi rừng đã suy yếu — và mất rừng lại càng làm giảm mưa. Vòng phản hồi dương này có thể đẩy hệ thống qua một điểm tới hạn (tipping point), sau đó rừng tự chuyển thành hệ sinh thái khô kiểu xavan ngay cả khi con người ngừng phá. Lovejoy và Nobre (2018) ước tính điểm tới hạn nằm ở khoảng 20–25% diện tích rừng gốc bị phá, khi kết hợp với nóng lên toàn cầu và lửa; trong khi đó ước tính phổ biến cho thấy khoảng 17% rừng Amazon đã bị mất (con số chính xác tùy định nghĩa rừng gốc và rừng tái sinh). Dấu hiệu cảnh báo đã xuất hiện theo vùng: đông nam Amazon, nơi phá rừng nặng nhất, đã chuyển thành nguồn phát thải carbon ròng thay vì bể hấp thụ.<br><b>Nghiên cứu 2:</b><br>Phân tích dữ liệu vệ tinh giai đoạn 1991–2016 cho thấy hơn ba phần tư diện tích rừng Amazon đã giảm khả năng phục hồi sau hạn hán kể từ đầu những năm 2000 — rừng hồi phục chậm dần, dấu hiệu kinh điển của một hệ thống đang tiến gần điểm tới hạn. Ngoài diện tích bị phá hẳn, rừng còn suy thoái do cháy, hiệu ứng biên (mép rừng tiếp xúc nắng gió khô nóng), khai thác gỗ chọn lọc và hạn cực đoan, làm mất carbon tương đương cả phá rừng. Điểm tới hạn không phải một công tắc bật tắt trong một ngày cho toàn lưu vực, mà là chuỗi chuyển đổi theo vùng, bắt đầu ở phía đông và nam khô hơn. Để giữ biên an toàn, các nhà khoa học kêu gọi chấm dứt phá rừng, phục hồi rừng đã mất, bảo vệ lãnh thổ của người bản địa — nơi tỉ lệ phá rừng thấp hơn hẳn — kiểm soát lửa, đồng thời giảm phát thải toàn cầu để hạn chế nóng lên và khô hạn; mục tiêu là đưa mức phá rừng tích lũy trở lại dưới 20% thay vì thử nghiệm xem ngưỡng chính xác nằm ở đâu bằng cách vượt qua nó.<br>(Nguồn tham khảo: Lovejoy và Nobre, Science Advances, 2018; Boulton và cộng sự, Nature Climate Change, 2022; Gatti và cộng sự, Nature, 2021; Flores và cộng sự, Nature, 2024.)</div>Vòng phản hồi dương đe dọa đẩy Amazon qua điểm tới hạn diễn ra theo cơ chế nào?",
+  "options": [
+   "A. Phá rừng làm giảm thoát hơi, mưa giảm, mùa khô dài thêm, rừng khô và dễ cháy hơn nên mất rừng càng nhanh",
+   "B. Rừng càng xanh thì càng hút nhiều sét, sét đốt cháy rừng",
+   "C. Mưa nhiều làm đất bạc màu, cây không mọc được nữa",
+   "D. Sông Amazon đổi dòng khiến toàn bộ rừng thiếu nước trong một mùa"
+  ],
+  "correctAnswer": "A",
+  "explanation": "(Mức M1) Vì khoảng một nửa lượng mưa của Amazon do chính rừng tái chế qua thoát hơi, mất rừng làm giảm mưa xuôi gió, kéo dài mùa khô, tăng chết cây và cháy — và mất rừng thêm lại tiếp tục làm giảm mưa."
+ },
+ {
+  "id": 28227,
+  "type": "multiple_choice",
+  "content": "Giả sử rừng gốc Amazon rộng 5,5 triệu km<sup>2</sup>, đã mất 17% và ngưỡng tới hạn dưới là 20%. Diện tích rừng còn có thể mất thêm trước khi chạm ngưỡng dưới là khoảng",
+  "options": [
+   "A. 16 500 km<sup>2</sup>",
+   "B. 165 000 km<sup>2</sup>",
+   "C. 935 000 km<sup>2</sup>",
+   "D. 1 100 000 km<sup>2</sup>"
+  ],
+  "correctAnswer": "B",
+  "explanation": "(Mức M3) Biên an toàn = 20% − 17% = 3% diện tích rừng gốc, tức 0,03 × 5,5 triệu = 0,165 triệu km<sup>2</sup> = 165 000 km<sup>2</sup>. Phương án C là diện tích đã mất (17%), D là diện tích tương ứng 20%."
+ },
+ {
+  "id": 28228,
+  "type": "fill_blank",
+  "content": "Một triệu cây lớn, mỗi cây thoát hơi trung bình 500 lít nước mỗi ngày. Tổng lượng nước thoát hơi mỗi ngày là bao nhiêu mét khối? (Chỉ ghi số)",
+  "options": [],
+  "correctAnswer": "500000",
+  "explanation": "(Mức M2) Tổng lượng nước = 1 000 000 × 500 = 500 000 000 lít = 500 000 m<sup>3</sup> mỗi ngày (1 m<sup>3</sup> = 1 000 lít) — quy mô của “sông bay” mà rừng bơm lên khí quyển."
+ },
+ {
+  "id": 28229,
+  "type": "true_false",
+  "content": "Xét các mệnh đề sau về rừng Amazon và điểm tới hạn khô hạn:",
+  "options": [],
+  "propositions": [
+   "Khoảng một nửa lượng mưa trên Amazon có nguồn gốc từ hơi nước do chính khu rừng thoát ra.",
+   "Ngưỡng tới hạn 20–25% là con số chính xác đã được đo trực tiếp.",
+   "Hơn ba phần tư diện tích rừng Amazon đã giảm khả năng phục hồi sau hạn kể từ đầu những năm 2000.",
+   "Chỉ cần trồng lại cây là chắc chắn đảo ngược được điểm tới hạn, bất kể phát thải toàn cầu."
+  ],
+  "correctAnswer": {
+   "0": "true",
+   "1": "false",
+   "2": "true",
+   "3": "false"
+  },
+  "explanation": "(Mức M1) a) Đúng, hơi ẩm được tái chế 5–6 lần qua rừng. b) Sai, 20–25% là ước tính từ mô hình kết hợp phá rừng, nóng lên và lửa, không phải ngưỡng đo trực tiếp. c) Đúng, theo phân tích vệ tinh 1991–2016. d) Sai, phục hồi cần đồng thời chấm dứt phá rừng, kiểm soát lửa và giảm phát thải; qua điểm tới hạn, hệ có thể tự chuyển trạng thái khô."
+ },
+ {
+  "id": 28230,
+  "type": "drag_drop",
+  "content": "Kéo thả các thẻ theo đúng trình tự vòng lặp khô hạn ở Amazon: Phá rừng trước hết làm [1]; hệ quả là [2]; rừng khô hơn nên [3]; kết quả cuối cùng là [4], khép kín vòng phản hồi dương.",
+  "choices": [
+   "mưa ở vùng xuôi gió giảm, mùa khô dài thêm",
+   "cây chết nhiều hơn và lửa cháy lan dễ hơn",
+   "rừng tiếp tục thưa và mất thêm diện tích",
+   "giảm thoát hơi nước của rừng"
+  ],
+  "correctAnswer": [
+   "giảm thoát hơi nước của rừng",
+   "mưa ở vùng xuôi gió giảm, mùa khô dài thêm",
+   "cây chết nhiều hơn và lửa cháy lan dễ hơn",
+   "rừng tiếp tục thưa và mất thêm diện tích"
+  ],
+  "explanation": "(Mức M2) Trình tự vòng lặp: mất rừng → giảm thoát hơi → ít mưa, mùa khô dài → chết cây và cháy nhiều hơn → mất rừng thêm, vòng lặp tự tăng tốc hướng tới điểm tới hạn."
+ },
  {
   "id": 28231,
   "type": "multiple_choice",
@@ -551,10 +551,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ theo đúng chuỗi tác động của chất xơ: Chất xơ ăn vào xuống ruột già, tại đó [1]; quá trình này tạo ra [2]; trong đó butyrat [3]; nhờ vậy hàng rào ruột được duy trì và [4].",
   "choices": [
-   "vi khuẩn lên men chất xơ",
    "các axit béo chuỗi ngắn (SCFA)",
    "nuôi tế bào niêm mạc ruột già",
-   "viêm được điều hòa tốt hơn"
+   "viêm được điều hòa tốt hơn",
+   "vi khuẩn lên men chất xơ"
   ],
   "correctAnswer": [
    "vi khuẩn lên men chất xơ",

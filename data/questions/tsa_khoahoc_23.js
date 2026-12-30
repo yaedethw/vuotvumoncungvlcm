@@ -61,9 +61,9 @@
   "type": "drag_drop",
   "content": "Hoàn thành chuỗi suy luận: Hai cặp alen phân li [1] khi tạo giao tử; cây F<sub>1</sub> AaBb tạo [2] loại giao tử; các giao tử kết hợp tự do khi thụ tinh cho F<sub>2</sub> tỉ lệ kiểu hình [3].",
   "choices": [
-   "độc lập",
    "bốn",
-   "9 : 3 : 3 : 1"
+   "9 : 3 : 3 : 1",
+   "độc lập"
   ],
   "correctAnswer": [
    "độc lập",
@@ -483,19 +483,19 @@
  {
   "id": 23234,
   "type": "drag_drop",
-  "content": "Hoàn thành cơ chế sạt lở: Nước thấm làm tăng [1] trong lỗ rỗng đất; ứng suất hiệu quả giữa các hạt [2]; sức chống cắt của sườn [3] nên đất dễ trượt.",
+  "content": "Hoàn thành cơ chế sạt lở: Nước thấm làm tăng [1] trong lỗ rỗng đất; ứng suất hiệu quả giữa các hạt [2]; sức chống cắt của sườn giảm, sườn [3] nên đất dễ trượt.",
   "choices": [
    "giảm",
    "áp lực nước",
-   "giảm xuống",
+   "mất ổn định",
    "tăng vô hạn"
   ],
   "correctAnswer": [
    "áp lực nước",
    "giảm",
-   "giảm xuống"
+   "mất ổn định"
   ],
-  "explanation": "Áp lực nước lỗ rỗng tăng làm giảm ứng suất hiệu quả và sức chống cắt, sườn mất ổn định. Đáp án: [1] áp lực nước; [2] giảm; [3] giảm xuống."
+  "explanation": "Áp lực nước lỗ rỗng tăng làm giảm ứng suất hiệu quả và sức chống cắt, sườn mất ổn định. Đáp án: [1] áp lực nước; [2] giảm; [3] mất ổn định."
  },
  {
   "id": 23235,
@@ -534,9 +534,9 @@
   "type": "drag_drop",
   "content": "Hoàn thành mô tả hệ $2NO_2 \\rightleftharpoons N_2O_4$ (chiều thuận tỏa nhiệt): Làm lạnh ống khí, cân bằng chuyển dịch theo chiều [1] và màu nâu [2]; tăng áp suất, cân bằng chuyển về phía có [3] mol khí hơn.",
   "choices": [
-   "thuận (tạo N<sub>2</sub>O<sub>4</sub>)",
    "nhạt đi",
-   "ít"
+   "ít",
+   "thuận (tạo N<sub>2</sub>O<sub>4</sub>)"
   ],
   "correctAnswer": [
    "thuận (tạo N<sub>2</sub>O<sub>4</sub>)",

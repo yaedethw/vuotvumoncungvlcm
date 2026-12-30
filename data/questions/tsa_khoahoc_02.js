@@ -530,12 +530,12 @@
   "content": "Khi sử dụng gas để đun nấu, việc rò rỉ gas có thể gây ra cháy nổ rất nguy hiểm. Nếu phát hiện có rò rỉ gas thì hành động nào sau đây gây nguy hiểm không được làm?",
   "options": [
    "A. Tắt ngay bếp và các nguồn lửa khác xung quanh khu vực đặt bình gas.",
-   "B. Đóng/ngắt các công tắc, thiết bị điện gần bình gas và đóng ngay van bình gas.",
+   "B. Đóng/ngắt các công tắc, thiết bị điện gần bình gas.",
    "C. Mở các cửa, thông gió nhân tạo an toàn hoặc sử dụng bình khí $\\text{CO}_2$, $\\text{N}_2$ để làm loãng khí gas.",
    "D. Tìm chỗ rò bằng cách dùng nước xà phòng, có thể bịt chặt chỗ rò bằng cách trát xà phòng sau đó quấn băng keo, hoặc dùng dây cao su buộc chặt lại."
   ],
   "correctAnswer": "B",
-  "explanation": "Đóng/ngắt công tắc, thiết bị điện có thể phát sinh tia lửa điện, làm cháy nổ hỗn hợp gas rò rỉ trong không khí – đây là hành động nguy hiểm không được làm.\nTắt nguồn lửa, mở cửa thông gió/làm loãng gas và kiểm tra chỗ rò bằng nước xà phòng là các biện pháp an toàn.\nChọn B."
+  "explanation": "Đóng/ngắt công tắc, thiết bị điện có thể phát sinh tia lửa điện, làm cháy nổ hỗn hợp gas rò rỉ trong không khí – đây là hành động nguy hiểm không được làm.\nĐóng van bình gas, tắt nguồn lửa, mở cửa thông gió/làm loãng gas và kiểm tra chỗ rò bằng nước xà phòng là các biện pháp an toàn.\nChọn B."
  },
  {
   "id": 7139,

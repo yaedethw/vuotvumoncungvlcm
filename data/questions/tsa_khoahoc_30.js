@@ -128,10 +128,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ theo đúng hành trình của sợi vi nhựa từ quần áo: Quần áo tổng hợp [1] → sợi theo nước thải tới [2] → phần lớn bị giữ trong [3] → bùn bón đồng đưa sợi vào [4].",
   "choices": [
-   "được giặt, sợi bong ra",
    "nhà máy xử lí nước thải",
    "bùn thải",
-   "đất nông nghiệp"
+   "đất nông nghiệp",
+   "được giặt, sợi bong ra"
   ],
   "correctAnswer": [
    "được giặt, sợi bong ra",
@@ -269,10 +269,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ theo đúng chuỗi sản xuất amoniac xanh: Điện tái tạo [1] → hydro xanh kết hợp [2] trong lò Haber–Bosch → tạo [3] → dùng làm [4] và chất mang năng lượng.",
   "choices": [
-   "điện phân nước tạo hydro",
    "nitơ từ không khí",
    "amoniac NH3",
-   "phân bón"
+   "phân bón",
+   "điện phân nước tạo hydro"
   ],
   "correctAnswer": [
    "điện phân nước tạo hydro",
@@ -410,10 +410,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ theo đúng trình tự của quang hợp: Ánh sáng kích thích [1] trong lục lạp; nước bị phân li giải phóng [2]; ATP và NADPH được dùng trong [3] để khử CO<sub>2</sub>; sản phẩm hữu cơ cuối cùng là [4].",
   "choices": [
-   "diệp lục",
    "oxi O<sub>2</sub>",
    "chu trình Calvin",
-   "glucose"
+   "glucose",
+   "diệp lục"
   ],
   "correctAnswer": [
    "diệp lục",
@@ -551,10 +551,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ theo đúng chuỗi hình thành và khắc phục mưa axit: Đốt nhiên liệu thải ra [1]; trong khí quyển chúng chuyển thành [2] hòa vào nước mưa; mưa axit làm [3]; người ta bón [4] để trung hòa đất chua.",
   "choices": [
-   "khí SO<sub>2</sub> và NO<sub>x</sub>",
    "H<sub>2</sub>SO<sub>4</sub> và HNO<sub>3</sub>",
    "đất chua thêm, cây cối bị hại",
-   "vôi bột Ca(OH)<sub>2</sub>"
+   "vôi bột Ca(OH)<sub>2</sub>",
+   "khí SO<sub>2</sub> và NO<sub>x</sub>"
   ],
   "correctAnswer": [
    "khí SO<sub>2</sub> và NO<sub>x</sub>",

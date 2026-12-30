@@ -30,18 +30,18 @@
   "content": "Xét tính đúng sai của các khẳng định khi nói đến sinh trưởng của cây cải bó xôi dưới đây.",
   "propositions": [
    "1) Ánh sáng chỉ có tác động rõ rệt đến cây trong giai đoạn đầu (0 – 7 ngày sau trồng), sau đó hiệu ứng giảm dần.",
-   "2) Động thái tăng trưởng chiều cao tỉ lệ thuận với tăng trưởng số lá."
+   "2) Chiều cao và số lá của cây đều tăng theo thời gian và tăng khi cường độ ánh sáng tăng."
   ],
   "correctAnswer": {
    "0": "false",
    "1": "true"
   },
-  "explanation": "Ý 1 sai: ở 0–7NST các đường gần như trùng nhau, sự khác biệt giữa các cường độ chỉ rõ dần từ 14NST đến 21NST.\nÝ 2 đúng theo xu hướng đồ thị: cả chiều cao và số lá đều tăng theo thời gian và tăng khi cường độ ánh sáng tăng (I1 thấp nhất, I3–I4 cao nhất ở cả hai đồ thị).\nKết luận: Sai – Đúng."
+  "explanation": "Ý 1 sai: ở 0–7NST các đường gần như trùng nhau, sự khác biệt giữa các cường độ chỉ rõ dần từ 14NST đến 21NST.\nÝ 2 đúng: cả chiều cao và số lá đều tăng theo thời gian và tăng khi cường độ ánh sáng tăng (I1 thấp nhất, I3–I4 cao nhất ở cả hai đồ thị).\nKết luận: Sai – Đúng."
  },
  {
   "id": 7804,
   "type": "multiple_choice",
-  "content": "Một nhà nghiên cứu xây dựng mô hình thuỷ canh cải bó xôi trong phòng thí nghiệm với ngân sách điện năng giới hạn: tối đa 50 kWh trong 28 ngày. Nhà nghiên cứu muốn chọn cấu hình chiếu sáng để: Đảm bảo năng suất ổn định (không quá thấp); Không vượt quá ngân sách điện đã cho; Hạn chế rủi ro tăng LAI quá mức gây lốp đổ. Biết rằng: Mỗi đơn vị cường độ tăng thêm 50 $\\mu\\text{mol}\\cdot\\text{m}^{-2}\\cdot\\text{s}^{-1}$ sẽ tiêu tốn thêm 15% năng lượng; LAI vượt ngưỡng 5,0 sẽ làm cây dễ đổ, khó thu hoạch. Phương án nào sau đây là phù hợp nhất với bài toán kĩ thuật – năng lượng này?",
+  "content": "Một nhà nghiên cứu xây dựng mô hình thuỷ canh cải bó xôi trong phòng thí nghiệm Nhà nghiên cứu muốn chọn cấu hình chiếu sáng để: đảm bảo năng suất ổn định (không quá thấp); tiết kiệm điện; hạn chế rủi ro tăng LAI quá mức gây lốp đổ. Biết rằng LAI vượt ngưỡng 5,0 sẽ làm cây dễ đổ, khó thu hoạch. Phương án nào sau đây là phù hợp nhất với bài toán kĩ thuật – năng lượng này?",
   "options": [
    "A. Chọn cường độ 240 $\\mu\\text{mol}\\cdot\\text{m}^{-2}\\cdot\\text{s}^{-1}$, chiếu sáng 10 giờ/ngày trong toàn bộ chu kì.",
    "B. Duy trì mức 90 $\\mu\\text{mol}\\cdot\\text{m}^{-2}\\cdot\\text{s}^{-1}$ trong 14 ngày đầu, sau đó tăng lên 190 $\\mu\\text{mol}\\cdot\\text{m}^{-2}\\cdot\\text{s}^{-1}$ vào 14 ngày cuối.",
@@ -57,7 +57,7 @@
   "content": "Khi trồng rau cải bó xôi bằng hệ thống thuỷ canh trong nhà, nếu sử dụng cường độ ánh sáng quá cao (ví dụ khoảng 240 $\\mu\\text{mol}\\cdot\\text{m}^{-2}\\cdot\\text{s}^{-1}$) trong thời gian dài, hiện tượng bất lợi nào sau đây có khả năng xảy ra nhất, gây ảnh hưởng trực tiếp đến năng suất thu hoạch?",
   "options": [
    "A. Cây tăng cường độ quang hợp liên tục, dẫn đến tích luỹ nhanh chất hữu cơ và tăng năng suất.",
-   "B. Cây phát triển chiều cao và diện tích lá quá mức, làm tăng mất nước, giảm năng suất.",
+   "B. Cây phát triển chiều cao và cây vươn cao quá mức, LAI giảm, làm tăng mất nước, giảm năng suất.",
    "C. Cây ra hoa sớm và kết hạt nhanh hơn, làm giảm giá trị thương phẩm của rau lá.",
    "D. Cây tích luỹ nhiều nước trong tế bào, dẫn đến tăng tỉ lệ thối rễ và chết cây."
   ],
@@ -112,20 +112,20 @@
    "D. Chất D."
   ],
   "correctAnswer": "B",
-  "explanation": "Theo Bảng 1, chiết suất giảm dần khi bước sóng tăng từ tím (410 nm, $n=1{,}538$) đến đỏ (660 nm, $n=1{,}520$).\nTrên Hình 2, đường chất B giảm đều từ khoảng 1,54 ở 410 nm xuống khoảng 1,52 ở 660 nm, khớp nhất với Bảng 1.\nChất A có đỉnh bất thường quanh 410 nm rồi giảm xuống khoảng 1,51; chất C và D có chiết suất tăng theo bước sóng, trái với Bảng 1.\nKết luận: chất B — đáp án B."
+  "explanation": "Theo Bảng 1, chiết suất giảm dần khi bước sóng tăng từ tím (410 nm, $n=1{,}538$) đến đỏ (660 nm, $n=1{,}520$).\nTrên Hình 2, đường chất B giảm đều từ khoảng 1,54 ở 410 nm xuống khoảng 1,52 ở 660 nm, khớp nhất với Bảng 1.\nChất A có đỉnh bất thường quanh 410 nm rồi giảm xuống khoảng 1,51; chất C có chiết suất khoảng 1,49 trong khoảng này, thấp hơn hẳn Bảng 1; chất D có chiết suất tăng theo bước sóng, trái với Bảng 1.\nKết luận: chất B — đáp án B."
  },
  {
   "id": 7810,
   "type": "fill_blank",
   "content": "Điền số nguyên thích hợp vào chỗ trống.<br>Đưa gương phẳng di chuyển sát vào bề mặt lăng kính gần gương nhất. Không thay đổi điểm tới, điều chỉnh tia tới đầu tiên quay quanh điểm tới này theo chiều kim đồng hồ tới khi tia tới nằm gần như sát và song song với bề mặt thẳng đứng của lăng kính. Khi này có thể coi góc tới đầu tiên là ___$^\\circ$. Góc phản xạ của tia phản xạ từ gương phẳng sẽ có giá trị cỡ ___$^\\circ$.",
   "options": [],
-  "correctAnswer": "90; 90",
-  "explanation": "Tia tới song song với bề mặt thẳng đứng của lăng kính, tức vuông góc với pháp tuyến của mặt đó, nên góc tới đầu tiên coi như $90^\\circ$ (tia tới gần như sượt mặt).\nTia ló ra khỏi lăng kính khi đó cũng đi gần như sượt bề mặt lăng kính phía gương; gương đặt sát và song song với bề mặt này nên tia tới gương gần như song song mặt gương.\nGóc phản xạ đo từ pháp tuyến của gương do đó cũng cỡ $90^\\circ$.\nKết luận: 90; 90."
+  "correctAnswer": "90; 71",
+  "explanation": "Tia tới gần như sượt mặt thẳng đứng của lăng kính nên góc tới đầu tiên coi như $90^\\circ$. Khi đó góc khúc xạ trong lăng kính tại mặt đầu là $\\arcsin(1/1{,}5)\\approx41{,}8^\\circ$ so với pháp tuyến. Mặt nghiêng lệch $4^\\circ$ so với mặt thẳng đứng nên góc tới mặt nghiêng là $41{,}8^\\circ-4^\\circ=37{,}8^\\circ$, góc ló khỏi mặt nghiêng là $\\arcsin(1{,}5\\sin37{,}8^\\circ)\\approx66{,}9^\\circ$ so với pháp tuyến của mặt nghiêng, tức tia ló hợp với phương ngang một góc khoảng $66{,}9^\\circ+4^\\circ\\approx71^\\circ$. Gương thẳng đứng có pháp tuyến nằm ngang nên góc phản xạ trên gương cũng khoảng $71^\\circ$. Kết luận: 90; 71."
  },
  {
   "id": 7811,
   "type": "multiple_choice",
-  "content": "<div class='p-4 mb-5 bg-slate-50 border-l-4 border-purple-500 rounded-r-xl text-sm text-gray-700 leading-relaxed'><b>Đọc văn bản sau và trả lời các câu hỏi từ 11 đến 15:</b><br>Enthalpy molar của phản ứng tổng hợp, còn được gọi là nhiệt mol của phản ứng tổng hợp, là sự thay đổi enthalpy của sự chuyển pha từ rắn sang lỏng của một mol chất tại điểm nóng chảy của nó. Vì sự thay đổi enthalpy tương đương với nhiệt của một quá trình được thực hiện ở áp suất không đổi, nên chúng ta cũng có thể định nghĩa enthalpy molar của phản ứng tổng hợp là lượng nhiệt cần thiết để làm tan chảy 1 mol chất tại điểm nóng chảy của nó ở áp suất không đổi. Nhiệt mol của phản ứng tổng hợp đối với nước là 6,02 (kJ/mol). Phương trình nhiệt mol của phản ứng tổng hợp là: $q = \\Delta H_f \\cdot \\dfrac{m}{M}$.<br>Trong phương trình này, $q$ là tổng lượng nhiệt liên quan, $\\Delta H_f$ là nhiệt mol của phản ứng tổng hợp (giá trị này là hằng số cho một chất nhất định) và $\\dfrac{m}{M}$ đại diện cho số mol của một chất nhất định. Nhiệt mol của phản ứng tổng hợp, nhiệt độ sôi và nhiệt độ nóng chảy cho một số nguyên tố được thể hiện trên Bảng 1.<b>Bảng 1</b><table class='w-full text-center border-collapse border border-gray-300 mt-2 mb-3 text-xs bg-white'><tr><th class='border border-gray-300 p-1.5'>Nguyên tố</th><th class='border border-gray-300 p-1.5'>Nhiệt độ nóng chảy ($^\\circ\\text{C}$)</th><th class='border border-gray-300 p-1.5'>Nhiệt độ sôi ($^\\circ\\text{C}$)</th><th class='border border-gray-300 p-1.5'>$\\Delta H_f$ (kJ/mol)</th></tr><tr><td class='border border-gray-300 p-1.5'>Calcium</td><td class='border border-gray-300 p-1.5'>839,00</td><td class='border border-gray-300 p-1.5'>1484,00</td><td class='border border-gray-300 p-1.5'>8,54</td></tr><tr><td class='border border-gray-300 p-1.5'>Silver</td><td class='border border-gray-300 p-1.5'>961,92</td><td class='border border-gray-300 p-1.5'>2212,00</td><td class='border border-gray-300 p-1.5'>11,30</td></tr><tr><td class='border border-gray-300 p-1.5'>Iron</td><td class='border border-gray-300 p-1.5'>1535,00</td><td class='border border-gray-300 p-1.5'>2750,00</td><td class='border border-gray-300 p-1.5'>13,80</td></tr><tr><td class='border border-gray-300 p-1.5'>Nickel</td><td class='border border-gray-300 p-1.5'>1453,00</td><td class='border border-gray-300 p-1.5'>2732,00</td><td class='border border-gray-300 p-1.5'>17,46</td></tr></table>Các kết quả được đo ở áp suất 1 atm.</div>Phát biểu sau đúng hay sai?<br>Theo Bảng 1, khi năng lượng cần thiết để làm nóng chảy 1 mol của từng nguyên tố nhất định tăng lên thì nhiệt độ nóng chảy cũng tăng theo.",
+  "content": "<div class='p-4 mb-5 bg-slate-50 border-l-4 border-purple-500 rounded-r-xl text-sm text-gray-700 leading-relaxed'><b>Đọc văn bản sau và trả lời các câu hỏi từ 11 đến 15:</b><br>Enthalpy nóng chảy mol, còn được gọi là nhiệt nóng chảy mol, là sự thay đổi enthalpy của sự chuyển pha từ rắn sang lỏng của một mol chất tại điểm nóng chảy của nó. Vì sự thay đổi enthalpy tương đương với nhiệt của một quá trình được thực hiện ở áp suất không đổi, nên chúng ta cũng có thể định nghĩa enthalpy nóng chảy mol là lượng nhiệt cần thiết để làm tan chảy 1 mol chất tại điểm nóng chảy của nó ở áp suất không đổi. Nhiệt nóng chảy mol đối với nước là 6,02 (kJ/mol). Phương trình nhiệt nóng chảy mol là: $q = \\Delta H_f \\cdot \\dfrac{m}{M}$.<br>Trong phương trình này, $q$ là tổng lượng nhiệt liên quan, $\\Delta H_f$ là nhiệt nóng chảy mol (giá trị này là hằng số cho một chất nhất định) và $\\dfrac{m}{M}$ đại diện cho số mol của một chất nhất định. Nhiệt nóng chảy mol, nhiệt độ sôi và nhiệt độ nóng chảy cho một số nguyên tố được thể hiện trên Bảng 1.<b>Bảng 1</b><table class='w-full text-center border-collapse border border-gray-300 mt-2 mb-3 text-xs bg-white'><tr><th class='border border-gray-300 p-1.5'>Nguyên tố</th><th class='border border-gray-300 p-1.5'>Nhiệt độ nóng chảy ($^\\circ\\text{C}$)</th><th class='border border-gray-300 p-1.5'>Nhiệt độ sôi ($^\\circ\\text{C}$)</th><th class='border border-gray-300 p-1.5'>$\\Delta H_f$ (kJ/mol)</th></tr><tr><td class='border border-gray-300 p-1.5'>Calcium</td><td class='border border-gray-300 p-1.5'>839,00</td><td class='border border-gray-300 p-1.5'>1484,00</td><td class='border border-gray-300 p-1.5'>8,54</td></tr><tr><td class='border border-gray-300 p-1.5'>Silver</td><td class='border border-gray-300 p-1.5'>961,92</td><td class='border border-gray-300 p-1.5'>2212,00</td><td class='border border-gray-300 p-1.5'>11,30</td></tr><tr><td class='border border-gray-300 p-1.5'>Iron</td><td class='border border-gray-300 p-1.5'>1535,00</td><td class='border border-gray-300 p-1.5'>2750,00</td><td class='border border-gray-300 p-1.5'>13,80</td></tr><tr><td class='border border-gray-300 p-1.5'>Nickel</td><td class='border border-gray-300 p-1.5'>1453,00</td><td class='border border-gray-300 p-1.5'>2732,00</td><td class='border border-gray-300 p-1.5'>17,46</td></tr></table>Các kết quả được đo ở áp suất 1 atm.</div>Phát biểu sau đúng hay sai?<br>Theo Bảng 1, khi năng lượng cần thiết để làm nóng chảy 1 mol của từng nguyên tố nhất định tăng lên thì nhiệt độ nóng chảy cũng tăng theo.",
   "options": [
    "A. Đúng.",
    "B. Sai."
@@ -139,8 +139,8 @@
   "content": "Các phát biểu sau đúng hay sai?",
   "propositions": [
    "1) Nhiệt mol của phản ứng tổng hợp nước ở áp suất 1 atm là 6,02 kJ/mol, có nghĩa là cần 6,02 kJ để làm tan hoặc chảy 1 mol nước đá (tương đương 18 g nước đá) thành nước lỏng ở $0^\\circ\\text{C}$.",
-   "2) Khi nhiệt mol của phản ứng tổng hợp cho từng nguyên tố tăng dần thì nhiệt độ sôi cũng tăng đối với các cặp nguyên tố sau: nickel và iron; silver và iron.",
-   "3) Nhiệt mol của phản ứng tổng hợp tiêu chuẩn ($\\Delta H_f^0$) là nhiệt mol của phản ứng tổng hợp được đo ở áp suất tiêu chuẩn 1 atm và quá trình thay đổi pha xảy ra ở điểm nóng chảy thông thường (tương ứng với điểm nóng chảy ở áp suất tiêu chuẩn).",
+   "2) Khi nhiệt nóng chảy mol cho từng nguyên tố tăng dần thì nhiệt độ sôi cũng tăng đối với các cặp nguyên tố sau: nickel và iron; silver và iron.",
+   "3) Nhiệt mol của phản ứng tổng hợp tiêu chuẩn ($\\Delta H_f^0$) là nhiệt nóng chảy mol được đo ở áp suất tiêu chuẩn 1 atm và quá trình thay đổi pha xảy ra ở điểm nóng chảy thông thường (tương ứng với điểm nóng chảy ở áp suất tiêu chuẩn).",
    "4) Nhiệt mol của phản ứng tổng hợp của một chất là nhiệt lượng hấp thụ bởi một mol chất đó khi nó chuyển từ thể rắn sang thể lỏng."
   ],
   "correctAnswer": {
@@ -175,7 +175,7 @@
  {
   "id": 7815,
   "type": "multiple_choice",
-  "content": "Khi nhiệt mol của phản ứng tổng hợp cho từng chất tăng dần thì nhiệt độ sôi cũng tăng đối với các cặp chất nào sau đây?<br>(1) nickel và iron<br>(2) silver và iron<br>(3) nước và calcium<br>(4) iron và calcium<br>(5) silver và nickel",
+  "content": "Khi nhiệt nóng chảy mol cho từng chất tăng dần thì nhiệt độ sôi cũng tăng đối với các cặp chất nào sau đây?<br>(1) nickel và iron<br>(2) silver và iron<br>(3) nước và calcium<br>(4) iron và calcium<br>(5) silver và nickel",
   "options": [
    "A. (1), (2), (5).",
    "B. (2), (3), (4).",
@@ -362,7 +362,7 @@
  {
   "id": 7830,
   "type": "fill_blank",
-  "content": "Điền số (lấy đến chữ số thập phân thứ hai, ngăn cách giữa phần nguyên và phần thập phân bằng dấu phẩy) thích hợp vào ô trống:<br>Độ chênh lệch chỉ số octane của xăng E5 RON 95 và E5 RON 92 là ___.",
+  "content": "Điền số (lấy đến chữ số thập phân thứ hai, ngăn cách giữa phần nguyên và phần thập phân bằng dấu phẩy) thích hợp vào ô trống:<br>Giả sử chỉ số octane của hỗn hợp pha trộn bằng trung bình có trọng số theo thể tích của các thành phần. Độ chênh lệch chỉ số octane của xăng E5 RON 95 và E5 RON 92 là ___.",
   "options": [],
   "correctAnswer": "2,85",
   "explanation": "Chỉ số octane của E5 RON 95: $0{,}95 \\times 95 + 0{,}05 \\times 109 = 90{,}25 + 5{,}45 = 95{,}70$.\nChỉ số octane của E5 RON 92: $0{,}95 \\times 92 + 0{,}05 \\times 109 = 87{,}40 + 5{,}45 = 92{,}85$.\nĐộ chênh lệch: $95{,}70 - 92{,}85 = 2{,}85$.\nKết luận: 2,85."

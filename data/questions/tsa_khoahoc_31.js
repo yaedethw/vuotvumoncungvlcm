@@ -68,7 +68,7 @@
    "B",
    "C"
   ],
-  "explanation": "[M1] Khí hiđrô, sao xung và hiện tượng thoáng qua là các mục tiêu chính của thiên văn vô tuyến. Độ phân giải của mảng vẫn ở thang giây cung, không chụp được bề mặt ngoại hành tinh ở độ phân giải mét."
+  "explanation": "[M1] Khí hiđrô, sao xung và hiện tượng thoáng qua là các mục tiêu chính của thiên văn vô tuyến. Độ phân giải của mảng vẫn ở thang dưới giây cung, không chụp được bề mặt ngoại hành tinh ở độ phân giải mét."
  },
  {
   "id": 31206,
@@ -128,10 +128,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ vào đúng trình tự liệu trình Casgevy: Đầu tiên bác sĩ [1] của bệnh nhân; trong phòng thí nghiệm, CRISPR/Cas9 [2]; bệnh nhân được [3] để dọn chỗ trong tủy; cuối cùng tế bào đã chỉnh sửa được [4] và tạo hồng cầu giàu HbF.",
   "choices": [
-   "lấy tế bào gốc tạo máu",
    "cắt vùng tăng cường của gen BCL11A",
    "hóa trị điều kiện",
-   "truyền trở lại cơ thể"
+   "truyền trở lại cơ thể",
+   "lấy tế bào gốc tạo máu"
   ],
   "correctAnswer": [
    "lấy tế bào gốc tạo máu",
@@ -269,10 +269,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ vào đúng vòng đời cá hồi di cư: Cá hồi nở từ trứng ở [1]; lớn lên thành smolt rồi [2]; ở biển cá [3]; khi trưởng thành cá [4] để sinh sản.",
   "choices": [
-   "thượng nguồn sông nước ngọt",
    "xuôi dòng ra biển",
    "tăng trưởng thành cá trưởng thành",
-   "ngược dòng về nơi sinh sản"
+   "ngược dòng về nơi sinh sản",
+   "thượng nguồn sông nước ngọt"
   ],
   "correctAnswer": [
    "thượng nguồn sông nước ngọt",
@@ -410,10 +410,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ vào đúng trình tự xúc tác của enzim: Cơ chất gắn vào [1] của enzim; tạo thành [2]; phản ứng xảy ra và tạo [3]; cuối cùng enzim [4] để tiếp tục xúc tác.",
   "choices": [
-   "trung tâm hoạt động",
    "phức hợp enzim – cơ chất",
    "sản phẩm",
-   "được giải phóng nguyên vẹn"
+   "được giải phóng nguyên vẹn",
+   "trung tâm hoạt động"
   ],
   "correctAnswer": [
    "trung tâm hoạt động",
@@ -551,10 +551,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ vào đúng trình tự một phép tính lượng tử: Đầu tiên [1] về trạng thái ban đầu; sau đó áp dụng [2] để tạo chồng chập, vướng víu và giao thoa; tiếp theo [3] để thu kết quả cổ điển; vì kết quả mang tính xác suất nên phép tính thường được [4] để thống kê.",
   "choices": [
-   "khởi tạo các qubit",
    "chuỗi cổng lượng tử",
    "đo các qubit",
-   "lặp lại nhiều lần"
+   "lặp lại nhiều lần",
+   "khởi tạo các qubit"
   ],
   "correctAnswer": [
    "khởi tạo các qubit",

@@ -136,13 +136,13 @@
   "type": "multiple_choice",
   "content": "Mô tả nào sau đây phù hợp nhất với hormone insulin và glucagon trong hình 3?",
   "options": [
-   "A. Hormone insulin và hormone glucucagon tỉ lệ thuận với nhau.",
-   "B. Hormone insulin và hormone glucucagon tỉ lệ nghịch với nhau.",
+   "A. Hormone insulin và hormone glucagon biến thiên cùng chiều với nhau.",
+   "B. Hormone insulin và hormone glucagon biến thiên ngược chiều với nhau.",
    "C. Hormone insulin và hormone glucucagon không liên quan đến nhau.",
    "D. Hormone insulin và hormone glucucagon có tỉ lệ giống nhau trong cơ thể."
   ],
   "correctAnswer": "B",
-  "explanation": "Trong Hình 3, khi nhịn ăn kéo dài, insulin trong máu giảm dần còn glucagon trong máu tăng dần.\nHai hormone biến thiên ngược chiều nhau, tức tỉ lệ nghịch với nhau.\nKết luận: đáp án B."
+  "explanation": "Trong Hình 3, khi nhịn ăn kéo dài, insulin trong máu giảm dần còn glucagon trong máu tăng dần.\nHai hormone biến thiên ngược chiều nhau, tức biến thiên ngược chiều với nhau.\nKết luận: đáp án B."
  },
  {
   "id": 7913,
@@ -166,7 +166,7 @@
   "content": "Các phát biểu dưới đây là đúng hay sai?",
   "propositions": [
    "Khi nồng độ glucose trong máu tăng cao thì lượng insulin trong máu giảm.",
-   "Khi cơ thể nhịn đói, glucagon tăng cường giải phóng glycogen để cung cấp năng lượng cho tế bào hoạt động."
+   "Khi cơ thể nhịn đói, glucagon thúc đẩy phân hủy glycogen ở gan thành glucose để cung cấp năng lượng cho tế bào hoạt động."
   ],
   "correctAnswer": {
    "0": "false",

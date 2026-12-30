@@ -47,7 +47,7 @@
    "A",
    "C"
   ],
-  "explanation": "A đúng: gasoil gồm các hydrocarbon từ $C_{12}$ trở lên, phân tử khối lớn hơn xăng ($C_5$–$C_{12}$) nên nhiệt độ sôi cao hơn.<br>B sai: khí cracking gồm hydrocarbon $C_1$–$C_4$; từ cracking $C_{12}H_{26}$ có thể thu các alkane $CH_4, C_2H_6, C_3H_8, C_4H_{10}$ và các alkene $C_2H_4, C_3H_6, C_4H_8$, tổng cộng 7 hợp chất, không phải 6.<br>C đúng: hydrocarbon mạch phân nhánh có chỉ số octane cao, chống kích nổ tốt nên xăng có chất lượng tốt.<br>D sai: cracking xúc tác cho sản phẩm chủ yếu mạch phân nhánh nên xăng có trị số octane cao hơn cracking nhiệt (cho nhiều mạch thẳng).<br>Đáp án A, C."
+  "explanation": "A đúng: gasoil gồm các hydrocarbon từ $C_{12}$ trở lên, phân tử khối lớn hơn xăng ($C_5$–$C_{12}$) nên nhiệt độ sôi cao hơn.<br>B sai: khí cracking gồm hydrocarbon $C_1$–$C_4$; từ cracking $C_{12}H_{26}$ có thể thu các alkane $CH_4, C_2H_6, C_3H_8, C_4H_{10}$ và các alkene $C_2H_4, C_3H_6, C_4H_8$, tức 7 công thức phân tử thuộc khoảng $C_1$–$C_4$ theo cách liệt kê đơn giản (tính cả đồng phân thì số hợp chất còn nhiều hơn), không phải 6.<br>C đúng: hydrocarbon mạch phân nhánh có chỉ số octane cao, chống kích nổ tốt nên xăng có chất lượng tốt.<br>D sai: cracking xúc tác cho sản phẩm chủ yếu mạch phân nhánh nên xăng có trị số octane cao hơn cracking nhiệt (cho nhiều mạch thẳng).<br>Đáp án A, C."
  },
  {
   "id": 7305,
@@ -277,7 +277,7 @@
   "content": "Điền số nguyên thích hợp vào chỗ trống:<br>Lượng DCCNa–60 tối thiểu cần dùng để khử trùng một bể chứa 10 m$^3$ nước dùng cho sinh hoạt theo tiêu chuẩn của Bộ Y tế là ________ viên. Giả sử rằng lượng $Cl_2$ được tạo thành sử dụng hiệu quả 100%.",
   "options": [],
   "correctAnswer": "7",
-  "explanation": "Tiêu chuẩn hàm lượng chlorine cho phép là 0,2 – 1,0 mg/L; lượng tối thiểu cần đạt mức dưới 0,2 mg/L.<br>Thể tích nước: $10$ m$^3=10\\,000$ L.<br>Khối lượng chlorine tối thiểu cần có:<br>$m_{\\text{Cl}}=0{,}2\\cdot10\\,000=2\\,000$ mg.<br>Một viên chứa 477,5 mg DCCNa–60 (câu 19), tỉ lệ giải phóng chlorine là 62% về khối lượng nên một viên giải phóng:<br>$477{,}5\\cdot62\\%\\approx296$ mg chlorine.<br>Số viên cần dùng: $\\dfrac{2000}{296}\\approx6{,}8$ viên.<br>Phải dùng số nguyên viên và không ít hơn mức tối thiểu nên cần 7 viên.<br>Đáp án: 7."
+  "explanation": "Tiêu chuẩn hàm lượng chlorine cho phép là 0,2 – 1,0 mg/L; lượng tối thiểu cần đạt mức 0,2 mg/L.<br>Thể tích nước: $10$ m$^3=10\\,000$ L.<br>Khối lượng chlorine tối thiểu cần có:<br>$m_{\\text{Cl}}=0{,}2\\cdot10\\,000=2\\,000$ mg.<br>Một viên chứa 477,5 mg DCCNa–60 (câu 19), tỉ lệ giải phóng chlorine là 62% về khối lượng nên một viên giải phóng:<br>$477{,}5\\cdot62\\%\\approx296$ mg chlorine.<br>Số viên cần dùng: $\\dfrac{2000}{296}\\approx6{,}8$ viên.<br>Phải dùng số nguyên viên và không ít hơn mức tối thiểu nên cần 7 viên.<br>Đáp án: 7."
  },
  {
   "id": 7321,

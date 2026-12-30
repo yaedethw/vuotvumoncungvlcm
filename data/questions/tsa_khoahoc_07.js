@@ -480,7 +480,7 @@
    "0",
    "2"
   ],
-  "explanation": "Đường 423 K trong Hình 1 dốc nhất ở đoạn đầu.\nTừ 0 giờ đến 2 giờ, phần trăm LA chuyển hóa tăng từ khoảng 0% lên khoảng 72%.\nCác khoảng 2 giờ tiếp theo đều tăng ít hơn nhiều.\nVậy phần trăm chuyển hóa lớn nhất xảy ra từ 0 giờ đến 2 giờ.\nKết luận: Điền 0; 2."
+  "explanation": "Đường 423 K trong Hình 1 dốc nhất ở đoạn đầu.\nTừ 0 giờ đến 2 giờ, phần trăm LA chuyển hóa tăng từ khoảng 15% lên khoảng 66%.\nCác khoảng 2 giờ tiếp theo đều tăng ít hơn nhiều.\nVậy phần trăm chuyển hóa lớn nhất xảy ra từ 0 giờ đến 2 giờ.\nKết luận: Điền 0; 2."
  },
  {
   "id": 7636,

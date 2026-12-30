@@ -61,7 +61,7 @@
    "A. Pipet giúp lấy thể tích mẫu chính xác trong chuẩn độ",
    "B. Khi chuẩn độ HCl bằng NaOH, tại điểm tương đương số mol axit bằng số mol bazơ",
    "C. Thêm nước vào dung dịch axit mạnh làm pH của dung dịch giảm xuống",
-   "D. Pha loãng dung dịch axit có pH = 2 thêm mười lần thì pH xấp xỉ bằng 3"
+   "D. Pha loãng dung dịch axit mạnh có pH = 2 thêm mười lần thì pH xấp xỉ bằng 3"
   ],
   "correctAnswer": [
    "A",
@@ -128,10 +128,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ vào đúng vị trí mô tả hành trình của ánh sáng trong pin tandem: Ánh sáng Mặt Trời tới trước hết gặp lớp [1], lớp này hấp thụ chủ yếu ánh sáng [2]; phần ánh sáng còn lại đi xuống lớp [3], hấp thụ chủ yếu ánh sáng [4].",
   "choices": [
-   "perovskite",
    "xanh (năng lượng cao)",
    "silic",
-   "đỏ và hồng ngoại gần"
+   "đỏ và hồng ngoại gần",
+   "perovskite"
   ],
   "correctAnswer": [
    "perovskite",
@@ -159,10 +159,10 @@
   "type": "multiple_choice",
   "content": "Một mái nhà nhận bức xạ 800 W/m<sup>2</sup>. Sơn sáng màu có albedo 0,75, mái tối màu có albedo 0,25. Công suất bức xạ bị mái sáng màu hấp thụ trên mỗi mét vuông là",
   "options": [
-   "A. 200 W",
-   "B. 400 W",
-   "C. 600 W",
-   "D. 800 W"
+   "A. 200 W/m²",
+   "B. 400 W/m²",
+   "C. 600 W/m²",
+   "D. 800 W/m²"
   ],
   "correctAnswer": "A",
   "explanation": "Albedo 0,75 nghĩa là phản xạ 75%, hấp thụ 25%. Công suất hấp thụ = 0,25 × 800 = 200 W/m<sup>2</sup>, chỉ bằng một phần ba mái tối màu (0,75 × 800 = 600 W/m<sup>2</sup>)."
@@ -269,10 +269,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ theo đúng trình tự tạo vắc-xin mRNA cá nhân hóa: Đầu tiên [1] của khối u và tế bào lành; tiếp theo thuật toán [2]; sau đó tổng hợp [3] gói trong hạt nano lipid; cuối cùng tiêm để tế bào T [4].",
   "choices": [
-   "giải trình tự ADN",
    "dự đoán tân kháng nguyên",
    "mRNA mã hóa tân kháng nguyên",
-   "học nhận diện và tiêu diệt tế bào ung thư"
+   "học nhận diện và tiêu diệt tế bào ung thư",
+   "giải trình tự ADN"
   ],
   "correctAnswer": [
    "giải trình tự ADN",
@@ -410,10 +410,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ mô tả quá trình xả pin natri-ion: Khi xả, ion Na<sup>+</sup> rời khỏi [1], di chuyển qua [2] sang [3]; đồng thời electron đi qua [4] để cấp điện cho tải.",
   "choices": [
-   "cực âm (carbon cứng)",
    "chất điện li",
    "cực dương",
-   "mạch ngoài"
+   "mạch ngoài",
+   "cực âm (carbon cứng)"
   ],
   "correctAnswer": [
    "cực âm (carbon cứng)",
@@ -551,10 +551,10 @@
   "type": "drag_drop",
   "content": "Kéo thả các thẻ theo đúng quá trình phân hủy PLA trong ủ công nghiệp: Đầu tiên nước và nhiệt làm [1]; mạch polymer ngắn dần thành [2]; vi sinh vật chuyển hóa tiếp thành [3] và [4].",
   "choices": [
-   "thủy phân liên kết este",
    "axit lactic",
    "CO<sub>2</sub>",
-   "nước"
+   "nước",
+   "thủy phân liên kết este"
   ],
   "correctAnswer": [
    "thủy phân liên kết este",

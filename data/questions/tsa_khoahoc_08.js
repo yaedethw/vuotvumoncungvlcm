@@ -271,7 +271,7 @@
  {
   "id": 7720,
   "type": "fill_blank",
-  "content": "Điền số nguyên thích hợp vào ô trống.<br>Một nhà máy sản xuất nhôm sử dụng dòng điện có cường độ 350 000 A để điện phân aluminium oxide nóng chảy. Với hiệu suất của quá trình điện phân là 90%, để thu được 5,4 tấn nhôm thì cần điện phân trong thời gian ___ giờ.",
+  "content": "Điền số nguyên thích hợp vào ô trống.<br>Một nhà máy sản xuất nhôm sử dụng dòng điện có cường độ 350 000 A để điện phân aluminium oxide nóng chảy. Với hiệu suất của quá trình điện phân là 90%, để thu được 5,4 tấn nhôm thì cần điện phân trong thời gian ___ giờ (làm tròn đến số nguyên gần nhất).",
   "options": [],
   "correctAnswer": "51",
   "explanation": "Điện phân $\\text{Al}_2\\text{O}_3$, ion $\\text{Al}^{3+}$ nhận 3 electron nên $n=3$; $A=27$, $F=96\\ 500$ C/mol.\nTheo công thức Faraday có hiệu suất: $m=0{,}9\\times\\dfrac{A.I.t}{n.F}$.\nSuy ra $t=\\dfrac{m.n.F}{0{,}9.A.I}=\\dfrac{5{,}4\\times10^6\\times3\\times96\\ 500}{0{,}9\\times27\\times350\\ 000}\\approx183\\ 812$ giây.\nĐổi ra giờ: $\\dfrac{183\\ 812}{3600}\\approx51{,}1$ giờ, làm tròn số nguyên là 51.\nKết luận: 51."
@@ -377,7 +377,7 @@
   "options": [],
   "propositions": [
    "1) Nếu bỏ qua khối lượng của cánh tay, độ lớn lực sinh ra bởi búi cơ trong Hình H3.a bằng với độ lớn lực sinh ra bởi búi cơ trong H3.b.",
-   "2) Trong Hình H3.b, nếu tính cả khối lượng của cánh tay, độ lớn lực sinh ra bởi búi cơ nhỏ hơn so với khi bỏ qua khối lượng của búi cơ."
+   "2) Trong Hình H3.b, nếu tính cả khối lượng của cánh tay, độ lớn lực sinh ra bởi búi cơ nhỏ hơn so với khi bỏ qua khối lượng của cánh tay."
   ],
   "correctAnswer": {
    "0": "true",
@@ -388,7 +388,7 @@
  {
   "id": 7729,
   "type": "fill_blank",
-  "content": "Cơ nhai, hay còn gọi là cơ cắn, là một trong những cơ khỏe nhất trong cơ thể con người. Nó được gắn vào hàm dưới (xương hàm dưới) như trong Hình 4.<img src='file/vlcma-kh08-cau29.png' class='mt-3 mb-3 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><i>Hình 4</i><br>Xương hàm có thể xoay quanh một khớp ngay trước ống tai. Các lực tác dụng lên xương hàm tương đương với các lực tác dụng lên thanh cong trong Hình 4. $\\vec{F_C}$ là lực do thức ăn được nhai tác dụng lên xương hàm, $\\vec{T}$ là lực căng của cơ cắn và $\\vec{R}$ là lực do ổ răng tác dụng lên xương hàm dưới. Khi một người cắn thức ăn với một lực có độ lớn là 50 N thì độ lớn của các lực $\\vec{T}$ và $\\vec{R}$ lần lượt là ___ N, ___ N (đáp án làm tròn đến phần đơn vị).",
+  "content": "Cơ nhai, hay còn gọi là cơ cắn, là một trong những cơ khỏe nhất trong cơ thể con người. Nó được gắn vào hàm dưới (xương hàm dưới) như trong Hình 4.<img src='file/vlcma-kh08-cau29.png' class='mt-3 mb-3 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'><i>Hình 4</i><br>Xương hàm có thể xoay quanh một khớp ngay trước ống tai. Các lực tác dụng lên xương hàm tương đương với các lực tác dụng lên thanh cong trong Hình 4. $\\vec{F_C}$ là lực do thức ăn được nhai tác dụng lên xương hàm, $\\vec{T}$ là lực căng của cơ cắn và $\\vec{R}$ là lực do khớp hàm tác dụng lên xương hàm dưới. Khi một người cắn thức ăn với một lực có độ lớn là 50 N thì độ lớn của các lực $\\vec{T}$ và $\\vec{R}$ lần lượt là ___ N, ___ N (đáp án làm tròn đến phần đơn vị).",
   "options": [],
   "correctAnswer": "157; 107",
   "explanation": "Cân bằng mômen đối với khớp hàm (điểm đặt của $\\vec{R}$): $\\vec{T}$ cách khớp 3,5 cm, $\\vec{F_C}$ cách khớp $7{,}5+3{,}5=11$ cm.\n$T\\times3{,}5=50\\times11$ nên $T\\approx157{,}1$ N, làm tròn 157 N.\nCân bằng lực theo phương thẳng đứng: $T=F_C+R$ nên $R=T-50\\approx107{,}1$ N, làm tròn 107 N.\nKết luận: 157; 107."
