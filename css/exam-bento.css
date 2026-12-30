@@ -1,0 +1,45 @@
+/* Giao diện Bento tổng quan cho danh sách đề TSA (v423). */
+.tsa-bento-wrap{display:block}
+.tsa-bento{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.tsa-bento-next{grid-column:span 2;grid-row:span 2;background:#0f172a;color:#fff;border-radius:24px;padding:28px;min-height:330px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 18px 38px rgba(15,23,42,.16)}
+.tsa-bento-eyebrow{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#c4b5fd}
+.tsa-bento-next-code{font-size:clamp(38px,4.5vw,58px);font-weight:950;line-height:1.05;margin-top:18px;letter-spacing:-.03em}
+.tsa-bento-next-part{font-size:24px;font-weight:850;margin-top:8px}
+.tsa-bento-next-meta{color:#cbd5e1;line-height:1.65;margin-top:18px;font-size:15px}
+.tsa-bento-next-btn{margin-top:auto;border:0;border-radius:999px;background:#facc15;color:#111827;font-weight:950;padding:13px 28px;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+.tsa-bento-next-btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.tsa-bento-stat{grid-column:span 1;min-height:157px;border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:center}
+.tsa-bento-stat span{font-size:14px;font-weight:800;color:#475569}
+.tsa-bento-stat strong{font-size:clamp(30px,3.2vw,42px);line-height:1.1;margin-top:12px;letter-spacing:-.03em}
+.tsa-bento-stat-wide{grid-column:span 2}
+.tsa-bento-purple{background:#ede9fe}.tsa-bento-purple strong{color:#6d28d9}
+.tsa-bento-green{background:#dcfce7}.tsa-bento-green strong{color:#15803d}
+.tsa-bento-orange{background:#ffedd5}.tsa-bento-orange strong{color:#c2410c}
+.tsa-bento-blue{background:#dbeafe}.tsa-bento-blue strong{color:#1d4ed8}
+.tsa-bento-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tsa-bento-card{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:20px;min-height:190px;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(15,23,42,.05);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tsa-bento-card:hover{transform:translateY(-2px);border-color:#c4b5fd;box-shadow:0 14px 28px rgba(76,29,149,.10)}
+.tsa-bento-card.is-next{border-color:#111827;box-shadow:0 14px 30px rgba(15,23,42,.13)}
+.tsa-bento-num{font-size:12px;font-weight:900;letter-spacing:.12em;color:#94a3b8}
+.tsa-bento-code{font-size:21px;font-weight:950;color:#172554;margin-top:18px;overflow-wrap:anywhere}
+.tsa-bento-part{color:#64748b;font-size:14px;margin-top:6px;line-height:1.45}
+.tsa-bento-status{font-size:13px;font-weight:850;margin-top:12px;color:#c2410c}
+.tsa-bento-status.done{color:#047857}
+.tsa-bento-open{margin-top:auto;width:100%;border:0;border-radius:999px;background:#f1f5f9;color:#334155;font-weight:900;padding:10px 14px;cursor:pointer;transition:background .15s ease,color .15s ease}
+.tsa-bento-open:hover{background:#ede9fe;color:#6d28d9}
+.tsa-bento-card.is-next .tsa-bento-open{background:#111827;color:#fff}
+.tsa-bento-star{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#94a3b8;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tsa-bento-star.is-starred{background:#fffbeb;border-color:#fcd34d;color:#f59e0b}
+@media(max-width:1180px){
+  .tsa-bento{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tsa-bento-next{grid-column:span 3;min-height:280px}
+  .tsa-bento-stat,.tsa-bento-stat-wide{grid-column:span 1}
+  .tsa-bento-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .tsa-bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tsa-bento-next{grid-column:span 2;padding:24px;min-height:270px}
+  .tsa-bento-stat{min-height:128px;padding:19px}
+  .tsa-bento-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tsa-bento-card{padding:17px;min-height:178px}
+}

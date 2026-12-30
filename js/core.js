@@ -658,13 +658,78 @@ const FIREBASE_DB_URL = "https://vlcm-study-default-rtdb.asia-southeast1.firebas
             const filteredExams = examsMeta.filter(exam => exam.type === 'TSA' && exam.category === category && !exam.hideFromList);
 
             if (filteredExams.length === 0) {
-                tsaContainer.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500 bg-white rounded-2xl border border-gray-100 font-semibold shadow-sm">Chưa có đề thi nào trong mục này.</div>`;
+                tsaContainer.innerHTML = `<div class="py-12 text-center text-gray-500 bg-white rounded-2xl border border-gray-100 font-semibold shadow-sm">Chưa có đề thi nào trong mục này.</div>`;
                 return;
             }
 
-            filteredExams.forEach(exam => {
-                tsaContainer.innerHTML += buildExamCardHTML(exam);
+            // Giao diện Bento tổng quan: đề tiếp theo + số liệu thật của học sinh.
+            const examIds = new Set(filteredExams.map(exam => exam.id));
+            const history = (currentUser && Array.isArray(currentUser.examHistory))
+                ? currentUser.examHistory.filter(entry => entry && examIds.has(entry.examId))
+                : [];
+            const bestByExam = new Map();
+            let practiceSeconds = 0;
+            history.forEach(entry => {
+                const score = Number(entry.score) || 0;
+                if (!bestByExam.has(entry.examId) || score > bestByExam.get(entry.examId).score) {
+                    bestByExam.set(entry.examId, { score, total: Number(entry.total) || 40 });
+                }
+                const parts = String(entry.timeSpent || '').split(':').map(Number);
+                if (parts.length === 2 && parts.every(Number.isFinite)) practiceSeconds += parts[0] * 60 + parts[1];
+                if (parts.length === 3 && parts.every(Number.isFinite)) practiceSeconds += parts[0] * 3600 + parts[1] * 60 + parts[2];
             });
+            const completedCount = bestByExam.size;
+            const bestEntry = Array.from(bestByExam.values()).sort((a, b) => b.score - a.score)[0];
+            const formatScore = value => Number.isInteger(value) ? String(value) : String(value).replace('.', ',');
+            const bestScoreText = bestEntry ? `${formatScore(bestEntry.score)}/${bestEntry.total}` : '—';
+            const practiceText = practiceSeconds >= 3600
+                ? `${Math.floor(practiceSeconds / 3600)} giờ ${Math.floor((practiceSeconds % 3600) / 60)} phút`
+                : `${Math.floor(practiceSeconds / 60)} phút`;
+            const streak = currentUser && Number.isFinite(Number(currentUser.streak)) ? Number(currentUser.streak) : 0;
+            const nextExam = filteredExams.find(exam => !bestByExam.has(exam.id)) || filteredExams[0];
+            const splitTitle = exam => {
+                const parts = String(exam.title || '').split(' - ');
+                return { code: (parts[0] || exam.id || '').trim(), part: parts.slice(1).join(' - ').trim() || 'Tư Duy TSA' };
+            };
+            const nextTitle = splitTitle(nextExam);
+            const nextCount = (allExamsData[nextExam.id] && allExamsData[nextExam.id].length > 0)
+                ? allExamsData[nextExam.id].length : nextExam.questionsCount;
+
+            const cardsHTML = filteredExams.map((exam, index) => {
+                const title = splitTitle(exam);
+                const best = bestByExam.get(exam.id);
+                const isNext = exam.id === nextExam.id;
+                const isStarred = currentUser && Array.isArray(currentUser.starredExams) && currentUser.starredExams.includes(exam.id);
+                return `
+                    <article class="tsa-bento-card${isNext ? ' is-next' : ''}">
+                        <button type="button" onclick="toggleExamStar(event, '${exam.id}')" data-star-exam="${exam.id}"
+                                title="${isStarred ? 'Đã làm xong (nhấn để bỏ đánh dấu)' : 'Nhấn để đánh dấu đã làm đề này'}"
+                                class="tsa-bento-star${isStarred ? ' is-starred' : ''}">
+                            <i class="${isStarred ? 'fa-solid' : 'fa-regular'} fa-star text-sm"></i>
+                        </button>
+                        <div class="tsa-bento-num">${String(index + 1).padStart(3, '0')}</div>
+                        <div class="tsa-bento-code">${title.code}</div>
+                        <div class="tsa-bento-part">${title.part}</div>
+                        <div class="tsa-bento-status${best ? ' done' : ''}">${best ? `Đã làm · ${formatScore(best.score)}/${best.total}` : 'Chưa làm'}</div>
+                        <button type="button" onclick="openConfirmModal('${exam.id}')" class="tsa-bento-open">${isNext ? 'Thi ngay' : 'Mở đề'}</button>
+                    </article>`;
+            }).join('');
+
+            tsaContainer.innerHTML = `
+                <section class="tsa-bento" aria-label="Tổng quan luyện đề TSA">
+                    <article class="tsa-bento-next">
+                        <div class="tsa-bento-eyebrow">${completedCount < filteredExams.length ? 'Đề tiếp theo' : 'Luyện lại đề đầu tiên'}</div>
+                        <div class="tsa-bento-next-code">${nextTitle.code}</div>
+                        <div class="tsa-bento-next-part">${nextTitle.part}</div>
+                        <p class="tsa-bento-next-meta">${nextCount} câu · ${nextExam.time} phút<br>Sẵn sàng khi bạn sẵn sàng.</p>
+                        <button type="button" onclick="openConfirmModal('${nextExam.id}')" class="tsa-bento-next-btn">Thi ngay</button>
+                    </article>
+                    <article class="tsa-bento-stat tsa-bento-purple"><span>Điểm cao nhất</span><strong>${bestScoreText}</strong></article>
+                    <article class="tsa-bento-stat tsa-bento-green"><span>Đã hoàn thành</span><strong>${completedCount}/${filteredExams.length} đề</strong></article>
+                    <article class="tsa-bento-stat tsa-bento-orange"><span>Thời gian luyện</span><strong>${practiceText}</strong></article>
+                    <article class="tsa-bento-stat tsa-bento-blue"><span>Chuỗi học</span><strong>${streak} ngày</strong></article>
+                </section>
+                <section class="tsa-bento-grid" aria-label="Danh sách đề TSA">${cardsHTML}</section>`;
         }
 
         // --- HÀM LỌC VÀ RENDER ĐỀ THI HSA (MỚI) ---

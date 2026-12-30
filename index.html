@@ -64,6 +64,7 @@
     <link rel="stylesheet" href="css/analytics.css?v=402">
     <link rel="stylesheet" href="css/timetable.css?v=417">
     <link rel="stylesheet" href="css/quiz.css?v=420">
+    <link rel="stylesheet" href="css/exam-bento.css?v=423">
 </head>
 <body class="theme-luxury h-screen flex flex-col overflow-hidden relative">
 
@@ -677,7 +678,7 @@
                         <button onclick="filterTSA('science')" id="tab-tsa-science" class="tsa-tab px-6 py-2.5 rounded-lg font-bold text-sm text-gray-500 hover:bg-gray-50 transition-colors">Tư duy Khoa học</button>
                         <button onclick="filterTSA('comprehensive')" id="tab-tsa-comprehensive" class="tsa-tab px-6 py-2.5 rounded-lg font-bold text-sm text-gray-500 hover:bg-gray-50 transition-colors">Đề Tổng hợp</button>
                     </div>
-                    <div id="tsa-exam-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+                    <div id="tsa-exam-container" class="tsa-bento-wrap"></div>
                 </div>
                 <!-- 2.2B DANH SÁCH ĐỀ THI HSA (4 PHẦN) -->
 <div id="view-exam-hsa-list" class="hidden max-w-6xl mx-auto">
@@ -2148,7 +2149,7 @@
     <script src="js/exam-data-loader.js?v=402"></script>
     <script src="data/courses.js?v=405"></script>
     <script src="data/library.js?v=418"></script>
-    <script src="js/core.js?v=402"></script>
+    <script src="js/core.js?v=423"></script>
     <script src="js/vlcm-security.js?v=402"></script>
     <script src="js/auth.js?v=402"></script>
     <script src="js/courses.js?v=402"></script>
