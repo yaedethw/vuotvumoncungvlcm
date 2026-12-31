@@ -98,7 +98,7 @@
   "choices": [
    "hữu ích",
    "tạo sinh",
-   "đáng tin",
+   "ngoại nhập",
    "phong phú",
    "địa phương"
   ],
@@ -198,7 +198,7 @@
  {
   "id": 3215,
   "type": "fill_blank",
-  "content": "Câu 15. Tìm từ thích hợp (không quá hai tiếng) để hoàn thành nhận định sau:<br>Những căn cứ khoa học và giả thuyết về nguồn gốc của tiếng Việt do học giả Henri Maspéro (1883-1945) đưa ra vào năm 1912 đã ___ được giới ngôn ngữ học suốt thế kỷ XX, thậm chí, sang cả thế kỷ XXI vẫn có nhiều người ủng hộ.",
+  "content": "Câu 15. Tìm từ thích hợp (không quá hai tiếng) để hoàn thành nhận định sau:<br>Những căn cứ khoa học và giả thuyết về nguồn gốc của tiếng Việt do học giả Henri Maspéro (1883-1945) đưa ra vào năm 1912 đã ___ được giới ngôn ngữ học suốt nửa thế kỉ sau đó, thậm chí, sang cả thế kỷ XXI vẫn có nhiều người ủng hộ.",
   "correctAnswer": "thuyết phục",
   "explanation": "Đoạn [2] viết Maspéro đưa ra “những kết luận thuyết phục được giới ngôn ngữ học suốt nửa thế kỷ sau đó, thậm chí sang thế kỷ XXI vẫn có người ủng hộ”.\nTừ cần điền là “thuyết phục”.\nĐáp án: thuyết phục."
  },
@@ -208,7 +208,7 @@
   "content": "Câu 16. Hoàn thành câu sau bằng cách kéo thả các từ vào đúng vị trí:<br>Có rất nhiều lí giải khác nhau về nguồn gốc của tiếng Việt: [1] cho rằng tiếng Việt có nguồn gốc từ tiếng Hán, [2] lại đưa ra lập luận dựa trên nguyên tắc ngữ âm để khẳng định tiếng Việt thuộc ngữ hệ Tai-Kadai, còn [3] lại cho rằng tiếng Việt thuộc ngữ hệ Nam Á.",
   "choices": [
    "học giả",
-   "cha cố",
+   "Cao Xuân Hạo",
    "Henri Maspéro",
    "Theurel",
    "Haudricourt"

@@ -159,14 +159,14 @@
   "options": [
    "A. Sáng tạo những lối nói giễu cợt, hài hước một cách khéo léo.",
    "B. Đặt tiêu đề bài đăng mơ hồ khó nói, giật gân và “Tây hoá”.",
-   "C. Quay và phát thông tin trực tiếp về những sự kiện giật gân.",
+   "C. Luôn chuẩn bị sẵn máy quay để ghi lại những sự kiện giật gân bất ngờ.",
    "D. Đầu tư máy chủ chất lượng cao, đảm bảo truyền phát nhanh."
   ],
   "correctAnswer": [
    "A",
    "C"
   ],
-  "explanation": "Đoạn [1] nói nhân vật học cách sáng tạo lời ăn tiếng nói, phát ra câu cợt nhả, giễu nhại tinh tế và trí tuệ, đúng phương án A.\nĐoạn [1] cũng nói máy quay lúc nào cũng chực sẵn bên anh ta vì bất cứ lúc nào cũng có thể xảy ra chuyện giật gân, tức kĩ thuật quay và đưa tin trực tiếp sự kiện giật gân ở phương án C.\nB sai vì “mơ hồ khó nói” ở đoạn [1] là cái thích của người xem, không phải cách đặt tiêu đề; D không được nhắc.\nKết luận: A và C."
+  "explanation": "Đoạn [1] nói nhân vật học cách sáng tạo lời ăn tiếng nói, phát ra câu cợt nhả, giễu nhại tinh tế và trí tuệ, đúng phương án A.\nĐoạn [1] cũng nói máy quay lúc nào cũng chực sẵn bên anh ta vì bất cứ lúc nào cũng có thể xảy ra chuyện giật gân, tức luôn chuẩn bị sẵn máy quay để ghi lại sự kiện giật gân bất ngờ ở phương án C.\nB sai vì “mơ hồ khó nói” ở đoạn [1] là cái thích của người xem, không phải cách đặt tiêu đề; D không được nhắc.\nKết luận: A và C."
  },
  {
   "id": 8814,
@@ -230,7 +230,7 @@
  {
   "id": 8817,
   "type": "fill_blank",
-  "content": "Câu 17. Điền một từ không quá ba tiếng phù hợp vào câu nêu thông tin về cú sốc của nhân vật “tôi”.<br>Theo đoạn [3], khi ___ từ ánh đèn flash rọi vào biển số của chiếc xe, nhân vật “tôi” nhận ra nạn nhân chính là vợ của mình.",
+  "content": "Câu 17. Điền một từ không quá ba tiếng phù hợp vào câu nêu thông tin về cú sốc của nhân vật “tôi”.<br>Theo đoạn [3], nhờ ánh đèn flash rọi vào chiếc xe, nhân vật “tôi” ___ biển số và nhận ra nạn nhân chính là vợ của mình.",
   "correctAnswer": "đọc được",
   "explanation": "Đoạn [3] kể nguồn sáng flash quét qua vũng máu rồi chiếu thẳng vào chiếc xe.\nNgay sau đó nhân vật nói “Tôi đọc được trên biển số xe. 01091. 43-H2 01091. Một con SH300i...”, trùng chiếc SH mới mua cho vợ ở đoạn [2].\nĐiền “đọc được” hợp với hành động đọc biển số nhờ ánh flash.\nKết luận: đọc được."
  },

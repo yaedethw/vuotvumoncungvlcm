@@ -79,7 +79,7 @@
  {
   "id": 8407,
   "type": "multiple_select",
-  "content": "Câu 7. Theo thiếu tá Lê Hồng Giang, nhận định nào sau đây về hoạt động né tránh phát hiện và xử lý xâm phạm bản quyền là chính xác? Chọn hai đáp án đúng.",
+  "content": "Câu 7. Theo đoạn [4], nhận định nào sau đây về hoạt động né tránh phát hiện và xử lý xâm phạm bản quyền là chính xác? Chọn hai đáp án đúng.",
   "options": [
    "A. Website và ứng dụng quốc tế ít được giám sát và kiểm duyệt, nên nội dung xâm phạm có thể được đăng tải dễ dàng.",
    "B. Nhiều đối tượng đăng tải nội dung xâm phạm bản quyền trên website, ứng dụng quốc tế nhưng chặn truy cập từ Việt Nam.",
@@ -218,7 +218,7 @@
  {
   "id": 8416,
   "type": "fill_blank",
-  "content": "Câu 16. Trong tác phẩm, chi tiết “sao sáng lấp lánh” được nhắc đến ___ lần (không tính tiêu đề)",
+  "content": "Câu 16. Trong tác phẩm, hình ảnh sao lấp lánh được nhắc đến ___ lần (không tính tiêu đề)",
   "correctAnswer": "3",
   "explanation": "Hình ảnh sao sáng lấp lánh xuất hiện ba lần trong truyện, không tính tiêu đề.\nLần thứ nhất ở đoạn [1], khi Minh tả cô gái trong câu chuyện tưởng tượng: “Một cô gái mắt to và sáng lấp lánh như sao”.\nLần thứ hai ở đầu đoạn [2]: những người lính “cứ nhìn những vì sao lấp lánh trên bầu trời… mà không ngủ được”.\nLần thứ ba ở đoạn [3]: lá thư được tin là đã đến tay “cô gái có đôi mắt như vì sao sáng lấp lánh”.\nĐáp án: 3."
  },

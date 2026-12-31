@@ -32,9 +32,9 @@
  {
   "id": 8503,
   "type": "drag_drop",
-  "content": "Câu 3. Kéo thả đáp án vào ô trống phù hợp để hoàn thành nhận định sau:<br>Theo nghiên cứu của nhóm TS. Nhỏ, bằng việc thiết kế hai lớp để tạo sợi và sử dụng cơ chế điều khiển [1], ống silicone nhân tạo mới có thể lập trình để co giãn mềm mại [2].",
+  "content": "Câu 3. Kéo thả đáp án vào ô trống phù hợp để hoàn thành nhận định sau:<br>Theo nghiên cứu của nhóm TS. Nhỏ, bằng việc thiết kế hai lớp để tạo sợi và sử dụng cơ chế điều khiển [1], miếng vải đan, dệt bằng sợi cơ nhân tạo mới có thể co giãn mềm mại [2].",
   "choices": [
-   "theo chiều dọc",
+   "một chiều",
    "thuỷ lực",
    "đa chiều",
    "lò xo",

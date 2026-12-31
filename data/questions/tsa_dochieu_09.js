@@ -49,7 +49,7 @@
   "type": "drag_drop",
   "content": "Câu 5. Kéo thả cụm từ phù hợp vào mỗi ô trống để hoàn thành nhận định sau:<br>Với Metaverse, người dùng còn có thể [1] như trong thế giới thực. Metaverse còn có các công cụ trực quan như bảng, [2] 3D dễ dàng chỉnh sửa và [3] ý tưởng sơ khai, do đó tính ứng dụng của Metaverse trong giáo dục rất cao.",
   "choices": [
-   "tương tác gần",
+   "gặp mặt trực tiếp",
    "thảo luận",
    "phác thảo",
    "tương tác vật lí",
@@ -101,11 +101,11 @@
  {
   "id": 8709,
   "type": "drag_drop",
-  "content": "Câu 9. Kéo thả các từ phù hợp vào mỗi chỗ trống:<br>Nhà tương lai học Marr đánh giá: “Metaverse cũng sẽ trở nên [1] hơn và dễ tiếp cận hơn thông qua các [2] như tai nghe và kính thông minh, đồng thời các doanh nghiệp sẽ cần xem xét cách mà họ có thể [3] những cơ hội này để tạo ra [4] phong phú và hiệu quả”.",
+  "content": "Câu 9. Kéo thả các từ phù hợp vào mỗi chỗ trống:<br>Nhà tương lai học Marr đánh giá: “Metaverse cũng sẽ trở nên [1] hơn và dễ tiếp cận hơn thông qua các [2] như tai nghe và kính thông minh, đồng thời các doanh nghiệp sẽ cần xem xét cách mà họ có thể [3] những cơ hội này để mang lại [4] phong phú và hiệu quả”.",
   "choices": [
    "thí nghiệm",
    "trải nghiệm",
-   "nhỏ gọn",
+   "cồng kềnh",
    "di động",
    "thiết bị",
    "tận dụng",
@@ -248,11 +248,11 @@
   "content": "Câu 20. Đâu là kết quả nghiên cứu của Đại học Paris Nanterre, Pháp, về khả năng phân biệt âm thanh của loài mèo?",
   "options": [
    "A. Chủ nhân nói chuyện với giọng hướng về người lạ khiến mèo khó chịu.",
-   "B. Mèo chỉ phản ứng khi chủ nhân nói chuyện với giọng hướng về chúng.",
+   "B. Mèo phản ứng khác nhau khi chủ nhân nói với giọng hướng về chúng so với khi hướng về người khác.",
    "C. Mèo không thể phân biệt giọng nói giữa chủ nhân và nhiều người lạ.",
    "D. Chủ nhân và người lạ khi giả giọng khiến mèo không phân biệt được."
   ],
   "correctAnswer": "B",
-  "explanation": "Đoạn [4] nói mèo phân biệt được giọng chủ nhân và người lạ, và phân biệt khi chủ nói với giọng hướng về chúng so với giọng hướng về người khác, thể hiện qua thay đổi biểu hiện, hành vi.\nTrong bốn phương án, B gần nhất với kết quả này.\nA thêm cảm xúc khó chịu, C và D phủ nhận khả năng phân biệt mà đoạn [4] đã khẳng định.\nKết luận: B."
+  "explanation": "Đoạn [4] nói mèo phân biệt được giọng chủ nhân và người lạ, và phân biệt khi chủ nói với giọng hướng về chúng so với giọng hướng về người khác, thể hiện qua thay đổi biểu hiện, hành vi.\nĐó đúng là phương án B.\nA thêm cảm xúc khó chịu, C và D phủ nhận khả năng phân biệt mà đoạn [4] đã khẳng định.\nKết luận: B."
  }
 ];

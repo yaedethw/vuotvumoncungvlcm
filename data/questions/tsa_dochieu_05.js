@@ -184,11 +184,11 @@
   "options": [
    "A. Âm thanh của mưa có thể tạo ra tiếng ồn trắng.",
    "B. Tiếng mưa rơi có thể lọc tạp âm gây mất tập trung.",
-   "C. Tiếng mưa rơi có thể át đi những âm thanh gây mất ngủ.",
+   "C. Tiếng mưa rơi loại bỏ hoàn toàn mọi âm thanh xung quanh.",
    "D. Tiếng mưa rơi êm và nhẹ hơn tiếng lá cây và gió thổi."
   ],
   "correctAnswer": "B",
-  "explanation": "A sai: đoạn [5] nói mưa tạo ra tiếng ồn hồng, chỉ tương tự tiếng ồn trắng.\nB đúng: đoạn [5] nói âm thanh nền liên tục của mưa giúp ta không còn để ý đến những tạp âm gây mất tập trung, tức lọc bớt các tạp âm ấy.\nC sai: văn bản nói tiếng mưa che lấp âm thanh xung quanh để dễ ngủ, không nói át đi những âm thanh gây mất ngủ.\nD sai: tiếng lá xào xạc, tiếng gió cũng được xếp loại là tiếng ồn hồng như tiếng mưa; đoạn [5] chỉ so sánh tiếng ồn hồng êm dịu hơn tiếng ồn trắng.\nĐáp án B."
+  "explanation": "A sai: đoạn [5] nói mưa tạo ra tiếng ồn hồng, chỉ tương tự tiếng ồn trắng.\nB đúng: đoạn [5] nói âm thanh nền liên tục của mưa giúp ta không còn để ý đến những tạp âm gây mất tập trung, tức lọc bớt các tạp âm ấy.\nC sai: văn bản chỉ nói tiếng mưa che lấp bớt âm thanh xung quanh để dễ ngủ, không nói loại bỏ hoàn toàn mọi âm thanh.\nD sai: tiếng lá xào xạc, tiếng gió cũng được xếp loại là tiếng ồn hồng như tiếng mưa; đoạn [5] chỉ so sánh tiếng ồn hồng êm dịu hơn tiếng ồn trắng.\nĐáp án B."
  },
  {
   "id": 8316,
@@ -231,7 +231,7 @@
   "propositions": [
    "1. Có mối liên hệ mật thiết giữa SAD và tình trạng mưa kéo dài.",
    "2. Trầm cảm là một biểu hiện của hội chứng SAD.",
-   "3. Tình trạng SAD xảy ra theo mùa trong năm."
+   "3. Tình trạng SAD chỉ xảy ra theo mùa trong năm."
   ],
   "correctAnswer": {
    "0": "true",
