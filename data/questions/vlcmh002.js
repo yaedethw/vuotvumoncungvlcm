@@ -98,7 +98,7 @@
    "D. 30."
   ],
   "correctAnswer": "B",
-  "explanation": "$y'=12x\\left[x^2+2(k-3)x+k^2-8k+15\\right]$. Hàm số có đúng ba điểm cực trị khi phương trình bậc hai trong ngoặc có hai nghiệm phân biệt khác $0$, tức biệt thức $8(k-3)&gt;0$ và $k^2-8k+15\\ne0$, hay $k&gt;3$, $k\\ne5$. Với $k$ nguyên thuộc $[0;6]$ ta được $k=4$ và $k=6$, tích bằng $4\\cdot6=24$."
+  "explanation": "$y'=12x\\left[x^2+2(k-3)x+2(k^2-8k+15)\\right]$. Hàm số có đúng ba điểm cực trị khi phương trình bậc hai trong ngoặc có hai nghiệm phân biệt khác $0$, tức biệt thức thu gọn $\\Delta'=(k-3)^2-2(k^2-8k+15)=-k^2+10k-21&gt;0$ và $k^2-8k+15\\ne0$, hay $3&lt;k&lt;7$, $k\\ne5$. Với $k$ nguyên thuộc $[0;6]$ ta được $k=4$ và $k=6$, tích bằng $4\\cdot6=24$. Chọn B."
  },
  {
   "id": 6211,
@@ -288,7 +288,7 @@
  {
   "id": 6228,
   "type": "multiple_choice",
-  "content": "Câu 28. Một chiếc mũ có dạng khối tròn xoay. Cắt chiếc mũ theo thiết diện qua trục của mũ ta được $OB=20cm$, $OA=10cm$, $OI=5cm$, trong đó $O$ là tâm đường tròn vành mũ, $A$ là điểm trên vành mũ, $B$ là đỉnh mũ, $I$ là tâm đáy dưới của phần vành trụ. Biết $AB$ là một phần của parabol có đỉnh là $A$. Thể tích chiếc mũ là bao nhiêu $cm^3$? (Kết quả làm tròn đến hàng đơn vị)",
+  "content": "Câu 28. Một chiếc mũ có dạng khối tròn xoay. Cắt chiếc mũ theo thiết diện qua trục của mũ ta được $OB=20cm$, $OA=10cm$, $OI=5cm$, trong đó $O$ là tâm đường tròn vành mũ, $A$ là điểm trên vành mũ, $B$ là đỉnh mũ, $I$ là tâm đáy dưới của phần vành trụ. Biết $AB$ là một phần của parabol có đỉnh là $A$ và trục của parabol song song với $OB$. Thể tích chiếc mũ là bao nhiêu $cm^3$? (Kết quả làm tròn đến hàng đơn vị)",
   "options": [
    "A. 2618.",
    "B. 2608.",

@@ -64,8 +64,8 @@
   "id": 7007,
   "type": "fill_blank",
   "content": "Câu 7. Cho hai bình giống hệt nhau $A$ và $B$. Ban đầu, bình $A$ chứa $\\dfrac{1}{2}$ bình mật ong nguyên chất, bình $B$ chứa đầy nước nguyên chất. Đầu tiên, đổ nước từ bình $B$ vào bình $A$ để bình $A$ đầy và trộn đều hỗn hợp này. Tiếp theo, đổ hỗn hợp vừa tạo thành từ bình $A$ vào bình $B$ để bình $B$ đầy, sau đó trộn đều hỗn hợp này lên. Ta gọi một lần đổ từ $B$ sang $A$ rồi đổ từ $A$ sang $B$ là một “quá trình đổ”. Nếu quá trình đổ này lặp lại rất nhiều lần, có thể xem như là vô hạn lần thì tỉ số giữa số lít mật ong và số lít nước ở bình $B$ sẽ là bao nhiêu? (Nhập đáp án dưới dạng phân số tối giản)",
-  "correctAnswer": "1/3",
-  "explanation": "Tổng lượng mật ong là $\\dfrac{1}{2}$ bình, tổng lượng nước là $\\dfrac{3}{2}$ bình. Sau vô hạn lần đổ, nồng độ hai bình tiến tới bằng nhau: tỉ lệ mật ong trong mỗi bình là $\\dfrac{1/2}{2}=\\dfrac{1}{4}$, tỉ lệ nước là $\\dfrac{3}{4}$. Vậy tỉ số mật ong/nước ở bình $B$ bằng $\\dfrac{1/4}{3/4}=\\dfrac{1}{3}$."
+  "correctAnswer": "1/2",
+  "explanation": "Tổng lượng mật ong là $\\dfrac{1}{2}$ bình, tổng lượng nước là $1$ bình nên tổng thể tích là $\\dfrac{3}{2}$ bình. Sau vô hạn lần đổ, nồng độ hai bình tiến tới bằng nhau: tỉ lệ mật ong trong mỗi bình là $\\dfrac{1/2}{3/2}=\\dfrac{1}{3}$, tỉ lệ nước là $\\dfrac{2}{3}$. Vậy tỉ số mật ong/nước ở bình $B$ bằng $\\dfrac{1/3}{2/3}=\\dfrac{1}{2}$."
  },
  {
   "id": 7008,
@@ -83,7 +83,7 @@
  {
   "id": 7009,
   "type": "multiple_choice",
-  "content": "Câu 9. Cho hàm số $f(x)$ bậc 4 có đồ thị của hàm số $f'(x)$ như hình vẽ (đồ thị $y=f'(x)$ đi qua điểm $(-2;-2)$, đạt giá trị nhỏ nhất $-2$ tại $x=3$, và $f'(x)&lt;-2$ khi $x&lt;-2$). Hàm số $g(x)=f(x)+2x-m+7$ đồng biến trên khoảng nào dưới đây?",
+  "content": "Câu 9. Cho hàm số $f(x)$ bậc 4 có đồ thị của hàm số $f'(x)$ như hình vẽ (đồ thị $y=f'(x)$ đi qua điểm $(-2;-2)$, đạt cực tiểu bằng $-2$ tại $x=3$, và $f'(x)&lt;-2$ khi $x&lt;-2$). Hàm số $g(x)=f(x)+2x-m+7$ đồng biến trên khoảng nào dưới đây?",
   "options": [
    "A. $(-\\infty;-2)$.",
    "B. $(-3;0)$.",
@@ -96,7 +96,7 @@
  {
   "id": 7010,
   "type": "multiple_choice",
-  "content": "Câu 10. Bảng dưới đây cho biết số tiền ủng hộ đồng bào lũ lụt của các khu dân cư của một phường: <table><tr><th>Thời gian (giờ)</th><td>[200 – 300)</td><td>[300 – 400)</td><td>[400 – 500)</td><td>[500 – 600)</td><td>[600 – 700)</td><td>[700 – 800)</td></tr><tr><th>Số ngày</th><td>3</td><td>4</td><td>10</td><td>12</td><td>9</td><td>4</td></tr></table> Mốt của mẫu số liệu là",
+  "content": "Câu 10. Bảng dưới đây cho biết số tiền ủng hộ đồng bào lũ lụt của các khu dân cư của một phường: <table><tr><th>Số tiền ủng hộ</th><td>[200 – 300)</td><td>[300 – 400)</td><td>[400 – 500)</td><td>[500 – 600)</td><td>[600 – 700)</td><td>[700 – 800)</td></tr><tr><th>Số khu dân cư</th><td>3</td><td>4</td><td>10</td><td>12</td><td>9</td><td>4</td></tr></table> Mốt của mẫu số liệu là",
   "options": [
    "A. $536$.",
    "B. $540$.",
@@ -183,7 +183,7 @@
    "D. $(4;7)$."
   ],
   "correctAnswer": "C",
-  "explanation": "$g'(x)=2f'(x)-2x=2\\big(f'(x)-x\\big)$. Trên khoảng $(3;4)$, từ đồ thị $f'(x)&lt;x$ (chẳng hạn $f'(3)=-2&lt;3$ và $f'(4)=4$) nên $g'(x)&lt;0$, tức $g$ nghịch biến trên $(3;4)$. Các khoảng còn lại chứa điểm mà $f'(x)&gt;x$."
+  "explanation": "$g'(x)=2f'(x)-2x=2\\big(f'(x)-x\\big)$. Trên khoảng $(3;4)$, từ đồ thị $f'(x)&lt;x$ nên $g'(x)&lt;0$, tức $g$ nghịch biến trên $(3;4)$. Các khoảng còn lại chứa điểm mà $f'(x)&gt;x$."
  },
  {
   "id": 7018,

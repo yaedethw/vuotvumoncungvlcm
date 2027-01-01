@@ -69,7 +69,7 @@
  {
   "id": 6807,
   "type": "multiple_choice",
-  "content": "Câu 7. Cho hàm số $f(x)$ bậc bốn có bảng biến thiên của $f'(x)$ như sau: khi $x$ tăng từ $-\\infty$ đến $1$ thì $f'(x)$ tăng từ $-\\infty$ đến $1$ (và $f'(-2)=-3$); từ $1$ đến $3$, $f'(x)$ giảm từ $1$ xuống $-2$; từ $3$ đến $+\\infty$, $f'(x)$ tăng từ $-2$ lên $+\\infty$. Hàm số $g(x)=f(x)+3x-17$ đồng biến trên khoảng nào dưới đây?",
+  "content": "Câu 7. Cho hàm số $f(x)$ có đạo hàm trên $\\mathbb{R}$ và bảng biến thiên của $f'(x)$ như sau: khi $x$ tăng từ $-\\infty$ đến $1$ thì $f'(x)$ tăng từ $-\\infty$ đến $1$ (và $f'(-2)=-3$); từ $1$ đến $3$, $f'(x)$ giảm từ $1$ xuống $-2$; từ $3$ đến $+\\infty$, $f'(x)$ tăng từ $-2$ lên $+\\infty$. Hàm số $g(x)=f(x)+3x-17$ đồng biến trên khoảng nào dưới đây?",
   "options": [
    "A. $(-1;1)$.",
    "B. $(-3;3)$.",
@@ -466,7 +466,7 @@
  {
   "id": 6844,
   "type": "multiple_choice",
-  "content": "Câu 44. Cho các hàm số bậc ba $f(x)=x^3-3x^2+(m-2)x+6$ và $g(x)=ax^3+bx^2+cx+d$. Đồ thị của $g(x)$ đi lên, đạt cực đại tại $x=1$, đi xuống cắt trục hoành tại $x=3$ (đồ thị còn cắt trục hoành tại $x=-1$), đạt cực tiểu giữa $3$ và $4$, cắt trục hoành tại $x=4$ rồi đi lên; miền $P$ là miền giới hạn bởi đồ thị $g$ và trục hoành phía trên trục hoành từ $x=-1$ tới $x=3$, miền $Q$ là miền phía dưới trục hoành từ $x=3$ đến $x=4$. Hàm số $g(x)\\ge0$ trên khoảng nào dưới đây?",
+  "content": "Câu 44. Cho hàm số $g(x)$ liên tục trên $\\mathbb{R}$. Đồ thị của $g(x)$ đi lên, đạt cực đại tại $x=1$, đi xuống cắt trục hoành tại $x=3$ (đồ thị còn cắt trục hoành tại $x=-1$), đạt cực tiểu giữa $3$ và $4$, cắt trục hoành tại $x=4$ rồi đi lên; miền $P$ là miền giới hạn bởi đồ thị $g$ và trục hoành phía trên trục hoành từ $x=-1$ tới $x=3$, miền $Q$ là miền phía dưới trục hoành từ $x=3$ đến $x=4$. Hàm số $g(x)\\ge0$ trên khoảng nào dưới đây?",
   "options": [
    "A. $(-2;3)$.",
    "B. $(1;4)$.",
@@ -479,7 +479,7 @@
  {
   "id": 6845,
   "type": "multiple_choice",
-  "content": "Câu 45. Cho các hàm số bậc ba $f(x)=x^3-3x^2+(m-2)x+6$ và $g(x)=ax^3+bx^2+cx+d$. Đồ thị của $g(x)$ đi lên, đạt cực đại tại $x=1$, đi xuống cắt trục hoành tại $x=3$ (đồ thị còn cắt trục hoành tại $x=-1$), đạt cực tiểu giữa $3$ và $4$, cắt trục hoành tại $x=4$ rồi đi lên; miền $P$ là miền giới hạn bởi đồ thị $g$ và trục hoành phía trên trục hoành từ $x=-1$ tới $x=3$, miền $Q$ là miền phía dưới trục hoành từ $x=3$ đến $x=4$. Biết diện tích miền $P$ bằng $39$, diện tích miền $Q$ bằng $14$. Giá trị của $\\int_0^{\\pi/2}\\cos x\\cdot g(5\\sin x-1)\\,dx$ bằng",
+  "content": "Câu 45. Cho hàm số $g(x)$ liên tục trên $\\mathbb{R}$. Đồ thị của $g(x)$ đi lên, đạt cực đại tại $x=1$, đi xuống cắt trục hoành tại $x=3$ (đồ thị còn cắt trục hoành tại $x=-1$), đạt cực tiểu giữa $3$ và $4$, cắt trục hoành tại $x=4$ rồi đi lên; miền $P$ là miền giới hạn bởi đồ thị $g$ và trục hoành phía trên trục hoành từ $x=-1$ tới $x=3$, miền $Q$ là miền phía dưới trục hoành từ $x=3$ đến $x=4$. Biết diện tích miền $P$ bằng $39$, diện tích miền $Q$ bằng $14$. Giá trị của $\\int_0^{\\pi/2}\\cos x\\cdot g(5\\sin x-1)\\,dx$ bằng",
   "options": [
    "A. $\\dfrac72$.",
    "B. $4$.",

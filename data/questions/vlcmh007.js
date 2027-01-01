@@ -486,7 +486,7 @@
    "D. 80."
   ],
   "correctAnswer": "C",
-  "explanation": "Nếu có $k$ con cá no thì tổng số lần ăn là $3k$, bằng số cá bị ăn, tối đa $46$ (còn ít nhất một con sống sót) nên $k\\le15$, tối đa 75 điểm. Đạt được chẳng hạn: 10 con ăn 30 con khác thành no; sau đó 5 con còn lại lần lượt ăn các con đã no và 2 con chưa bị ăn để cả 15 con đều no, còn 2 con sống sót."
+  "explanation": "Nếu có $k$ con cá no thì tổng số lần ăn là $3k$, bằng số cá bị ăn, tối đa $46$ (còn ít nhất một con sống sót) nên $k\\le15$, tối đa 75 điểm. Đạt được chẳng hạn theo chuỗi: con thứ nhất ăn 3 con mới thành no; mỗi con tiếp theo ăn con đã no ngay trước nó cùng 2 con mới. Sau 15 con no đã dùng $15$ con ăn và $3+14\\cdot2=31$ con mồi mới, tổng $46$ con, còn 1 con thừa; được $15\\cdot5=75$ điểm."
  },
  {
   "id": 6745,

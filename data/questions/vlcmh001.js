@@ -117,7 +117,7 @@
    "D. $2148$ nghìn USD."
   ],
   "correctAnswer": "B",
-  "explanation": "Lợi nhuận $P(x)=300x-C(x)=-\\dfrac{23}{36}x^3-x^2+300x-200$ (nghìn USD). $P'(x)=-\\dfrac{23}{12}x^2-2x+300=0$ cho $x\\approx12,07$; vì $x$ là số xe nguyên nên xét $x=12$, được $P(12)=2152$. Lãi lớn nhất là $2152$ nghìn USD. Chọn B."
+  "explanation": "Lợi nhuận $P(x)=300x-C(x)=-\\dfrac{23}{36}x^3-x^2+300x-200$ (nghìn USD). $P'(x)=-\\dfrac{23}{12}x^2-2x+300=0$ cho $x=12$ (nghiệm dương duy nhất), được $P(12)=2152$. Lãi lớn nhất là $2152$ nghìn USD. Chọn B."
  },
  {
   "id": 6112,
@@ -411,7 +411,7 @@
  {
   "id": 6137,
   "type": "multiple_choice",
-  "content": "Câu 37. Cho một đa giác đều có 24 đỉnh, chọn ngẫu nhiên 3 đỉnh. Xác suất để các đỉnh được chọn là ba đỉnh của tam giác vuông hoặc cân là",
+  "content": "Câu 37. Cho một đa giác đều có 24 đỉnh, chọn ngẫu nhiên 3 đỉnh. Xác suất để các đỉnh được chọn là ba đỉnh của tam giác vuông hoặc cân (làm tròn đến hàng phần trăm) là",
   "options": [
    "A. $0,18$.",
    "B. $0,21$.",
@@ -477,7 +477,7 @@
  {
   "id": 6143,
   "type": "multiple_choice",
-  "content": "Câu 43. Gọi $x_0$ là hoành độ giao điểm của parabol $y=x^2+2(m+1)x+m-9$ với trục $Ox$. Với $m\\ge -3$, giá trị lớn nhất của $x_0$ thuộc khoảng nào dưới đây?",
+  "content": "Câu 43. Gọi $x_0$ là hoành độ lớn hơn trong hai giao điểm của parabol $y=x^2+2(m+1)x+m-9$ với trục $Ox$. Với $m\\ge -3$, giá trị lớn nhất của $x_0$ thuộc khoảng nào dưới đây?",
   "options": [
    "A. $(0;2)$.",
    "B. $(2;4)$.",

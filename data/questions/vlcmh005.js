@@ -83,7 +83,7 @@
  {
   "id": 6509,
   "type": "multiple_choice",
-  "content": "Câu 9. Có 8 thùng đựng các viên bi sắt trong đó có 7 thùng đựng các viên bi 1 kg, 1 thùng đựng các viên bi $0,9$ kg. Các viên bi trông bên ngoài giống nhau hoàn toàn và không ghi khối lượng. Dùng 1 chiếc cân, phải cân ít nhất bao nhiêu lần để xác định thùng nào chứa các viên bi $0,9$ kg?",
+  "content": "Câu 9. Có 8 thùng đựng các viên bi sắt trong đó có 7 thùng đựng các viên bi 1 kg, 1 thùng đựng các viên bi $0,9$ kg. Các viên bi trông bên ngoài giống nhau hoàn toàn và không ghi khối lượng. Biết mỗi thùng có ít nhất 8 viên bi. Dùng 1 chiếc cân đo khối lượng, phải cân ít nhất bao nhiêu lần để xác định thùng nào chứa các viên bi $0,9$ kg?",
   "options": [
    "A. $9$.",
    "B. $8$.",

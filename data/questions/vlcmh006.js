@@ -388,7 +388,7 @@
    "D. 25."
   ],
   "correctAnswer": "B",
-  "explanation": "$a$, $b$, $c$ là các số nguyên dương tăng dần. Tổng $\\dfrac1a+\\dfrac1b+\\dfrac1c$ nhỏ hơn $\\dfrac11+\\dfrac12+\\dfrac13&lt;2$ nên phải bằng 1. Nếu $a=1$ thì tổng lớn hơn 1; nếu $a\\ge3$ thì tổng nhỏ hơn 1. Vậy $a=2$, khi đó $\\dfrac1b+\\dfrac1c=\\dfrac12$ với $2&lt;b&lt;c$ cho $b=3$, $c=6$. Do đó $S=14+9-6=17$."
+  "explanation": "$a$, $b$, $c$ là các số nguyên dương tăng dần. Tổng $\\dfrac1a+\\dfrac1b+\\dfrac1c$ không vượt quá $\\dfrac11+\\dfrac12+\\dfrac13=\\dfrac{11}{6}&lt;2$ nên phải bằng 1. Nếu $a=1$ thì tổng lớn hơn 1; nếu $a\\ge3$ thì tổng nhỏ hơn 1. Vậy $a=2$, khi đó $\\dfrac1b+\\dfrac1c=\\dfrac12$ với $2&lt;b&lt;c$ cho $b=3$, $c=6$. Do đó $S=14+9-6=17$."
  },
  {
   "id": 6637,
@@ -506,7 +506,7 @@
    "D. $0,6475$."
   ],
   "correctAnswer": "A",
-  "explanation": "Với $n=25$, tứ phân vị thứ nhất ở vị trí $\\dfrac{n}{4}=6,25$, thuộc nhóm $[5,7;5,9)$: $Q_1=5,7+\\dfrac{6,25-3}{4}\\cdot0,2=5,8625$. Tứ phân vị thứ ba ở vị trí $\\dfrac{3n}{4}=18,75$, thuộc nhóm $[6,1;6,3)$: $Q_3=6,1+\\dfrac{18,75-13}{5}\\cdot0,2=6,33$. Khoảng tứ phân vị $Q_3-Q_1=0,4675$."
+  "explanation": "Với $n=25$, tứ phân vị thứ nhất ở vị trí $\\dfrac{n}{4}=6,25$, thuộc nhóm $[5,7;5,9)$: $Q_1=5,7+\\dfrac{6,25-3}{4}\\cdot0,2=5,8625$. Tứ phân vị thứ ba ở vị trí $\\dfrac{3n}{4}=18,75$, thuộc nhóm $[6,3;6,5)$ (tần số tích lũy đến hết nhóm trước là $18$): $Q_3=6,3+\\dfrac{18,75-18}{5}\\cdot0,2=6,33$. Khoảng tứ phân vị $Q_3-Q_1=0,4675$."
  },
  {
   "id": 6647,
