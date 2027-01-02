@@ -259,7 +259,7 @@
   "options": [],
   "propositions": [
    "a) Ánh sáng chiếu vào làm các hạt khói di chuyển và chuyển động theo quỹ đạo ziczac.",
-   "b) Kính hiển vi được dùng để quan sát chuyển động của phân tử khói.",
+   "b) Kính hiển vi được dùng để quan sát chuyển động của hạt khói.",
    "c) Quỹ đạo của hạt khói là ngẫu nhiên.",
    "d) Ánh sáng trong thí nghiệm có công dụng quan sát rõ hơn chuyển động của hạt khói."
   ],

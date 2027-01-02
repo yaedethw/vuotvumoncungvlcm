@@ -111,7 +111,7 @@
  {
   "id": 2110,
   "type": "multiple_choice",
-  "content": "Phần I - Câu 10. Khi truyền nhiệt cho một khối khí thì nó sẽ",
+  "content": "Phần I - Câu 10. Khi truyền nhiệt cho một khối khí đựng trong xilanh có pit-tông di chuyển tự do (quá trình đẳng áp) thì khối khí sẽ",
   "options": [
    "A. tăng nội năng và thực hiện công.",
    "B. giảm nội năng và nhận công.",

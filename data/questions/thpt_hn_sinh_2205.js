@@ -41,8 +41,8 @@
   "type": "multiple_choice",
   "content": "Phần I - Câu 4. Hình bên mô tả một giai đoạn trong công nghệ gene. Quan sát hình và cho biết nhận định nào sau đây chưa chính xác?<br><img src='file/shn-cau-04.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'>",
   "options": [
-   "A. Quá trình (T) cần sử dụng enzyme restrictase.",
-   "B. Quá trình (T) cần sử dụng enzyme ligase.",
+   "A. Quá trình (E) cần sử dụng enzyme restrictase.",
+   "B. Quá trình (E) cần sử dụng enzyme ligase.",
    "C. (B) là DNA tái tổ hợp.",
    "D. (A) là thể truyền."
   ],
@@ -310,12 +310,12 @@
   "id": 5226,
   "type": "fill_blank",
   "content": "Phần III - Câu 4. Hình bên dưới mô tả một tế bào vi khuẩn <i>E. coli</i> có Operon Lac bị đột biến vùng vận hành O (O<sup>c</sup> không có khả năng liên kết với protein ức chế <i>lacI</i>). Tế bào này đã được chuyển thêm một plasmid chứa <i>lacI</i><sup>+</sup>, O<sup>+</sup>, <i>lacZ</i><sup>-</sup>, <i>lacY</i><sup>+</sup>. Các thành phần kí hiệu dấu (+) có chức năng bình thường, các thành phần có dấu (-) là bị đột biến, đã mất đi chức năng vốn có. Những nhận định nào sau đây đúng về hoạt động của các gene trong tế bào vi khuẩn này? (Hãy viết liền các số tương ứng với các nhận định đúng theo thứ tự từ nhỏ đến lớn).<br><img src='file/shn-p3-cau-04.png' class='mt-4 mb-4 w-full max-w-xl mx-auto rounded-lg border border-gray-200 shadow-sm'><br>(1). Khi môi trường không có lactose, gene <i>lacZ</i> vẫn phiên mã, dịch mã tạo ra $\\beta$-galactosidase.<br>(2). Gene <i>lacY</i> chỉ tạo ra sản phẩm permease khi được cảm ứng bởi lactose có trong môi trường.<br>(3). Gene <i>lacI</i> luôn phiên mã, dịch mã tạo ra sản phẩm của nó ngay cả khi môi trường không có lactose.<br>(4). Cả 2 bản sao của gene <i>lacY</i> đều có khả năng phiên mã khi môi trường có lactose.",
-  "correctAnswer": "123"
+  "correctAnswer": "1234"
  },
  {
   "id": 5227,
   "type": "fill_blank",
-  "content": "Phần III - Câu 5. Hình bên mô tả một tế bào sinh dưỡng bình thường của một loài sinh vật lưỡng bội đang phân bào. Bộ nhiễm sắc thể đơn bội (n) của loài này có bao nhiêu nhiễm sắc thể?<br><img src='file/shn-p3-cau-05.png' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm'>",
+  "content": "Phần III - Câu 5. Hình bên mô tả một tế bào sinh dưỡng bình thường của một loài sinh vật lưỡng bội đang phân bào. Bộ nhiễm sắc thể đơn bội (n) của loài này có bao nhiêu nhiễm sắc thể?<br><svg viewBox='0 0 360 240' class='mt-4 mb-4 w-full max-w-md mx-auto rounded-lg border border-gray-200 shadow-sm' style='background:#fff' role='img' aria-label='Tế bào ở kì giữa phân bào với các nhiễm sắc thể kép xếp trên mặt phẳng xích đạo'><ellipse cx='180' cy='120' rx='165' ry='105' fill='none' stroke='#334155' stroke-width='2.5'/><g stroke='#94a3b8' stroke-width='1.2'><line x1='35' y1='120' x2='105' y2='120'/><line x1='325' y1='120' x2='105' y2='120'/><line x1='35' y1='120' x2='155' y2='120'/><line x1='325' y1='120' x2='155' y2='120'/><line x1='35' y1='120' x2='205' y2='120'/><line x1='325' y1='120' x2='205' y2='120'/><line x1='35' y1='120' x2='255' y2='120'/><line x1='325' y1='120' x2='255' y2='120'/></g><circle cx='35' cy='120' r='5' fill='#334155'/><circle cx='325' cy='120' r='5' fill='#334155'/><line x1='180' y1='25' x2='180' y2='215' stroke='#cbd5e1' stroke-dasharray='5 5'/><g stroke='#1e3a8a' stroke-width='7' stroke-linecap='round'><line x1='88' y1='72' x2='122' y2='168'/><line x1='122' y1='72' x2='88' y2='168'/><line x1='143' y1='92' x2='167' y2='148'/><line x1='167' y1='92' x2='143' y2='148'/><line x1='193' y1='92' x2='217' y2='148'/><line x1='217' y1='92' x2='193' y2='148'/><line x1='238' y1='72' x2='272' y2='168'/><line x1='272' y1='72' x2='238' y2='168'/></g><g fill='#f59e0b'><circle cx='105' cy='120' r='5'/><circle cx='155' cy='120' r='5'/><circle cx='205' cy='120' r='5'/><circle cx='255' cy='120' r='5'/></g></svg>",
   "correctAnswer": "2"
  },
  {

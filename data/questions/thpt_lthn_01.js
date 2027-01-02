@@ -303,7 +303,7 @@
  {
   "id": 1925,
   "type": "fill_blank",
-  "content": "Phần III - Câu 3. Tiến hành điều chế bột ngọt (mì chính) từ tinh bột theo các giai đoạn sau:<br><img src='file/lthn-p3-cau-03.png' class='mt-4 mb-4 w-full max-w-xl mx-auto rounded-lg border border-gray-200 shadow-sm'><br>- Giai đoạn 1: Thuỷ phân tinh bột thành glucose.<br>- Giai đoạn 2: Lên men glucose thành glutamic acid.<br>- Giai đoạn 3: Tinh chế glutamic acid rồi chuyển glutamic acid thành monosodium glutamate (mì chính) bằng dung dịch NaOH 40%.<br>- Giai đoạn 4: Kết tinh, sấy khô bột ngọt<br>Ở giai đoạn (3): Bột ngọt thu được có độ tinh khiết là 98%. Hiệu suất của giai đoạn (3) tính theo glutamic acid là 80%. Để thu được 1 tấn bột ngọt cần m kg glutamic acid. Giá trị của m là bao nhiêu? (Kết quả các phép tính trung gian không được làm tròn, chỉ kết quả cuối cùng được làm tròn đến hàng đơn vị).",
+  "content": "Phần III - Câu 3. Tiến hành điều chế bột ngọt (mì chính) từ tinh bột theo các giai đoạn sau:<br>- Giai đoạn 1: Thuỷ phân tinh bột thành glucose.<br>- Giai đoạn 2: Lên men glucose thành glutamic acid.<br>- Giai đoạn 3: Tinh chế glutamic acid rồi chuyển glutamic acid thành monosodium glutamate (mì chính) bằng dung dịch NaOH 40%.<br>- Giai đoạn 4: Kết tinh, sấy khô bột ngọt<br>Ở giai đoạn (3): Bột ngọt thu được có độ tinh khiết là 98%. Hiệu suất của giai đoạn (3) tính theo glutamic acid là 80%. Để thu được 1 tấn bột ngọt cần m kg glutamic acid. Giá trị của m là bao nhiêu? (Kết quả các phép tính trung gian không được làm tròn, chỉ kết quả cuối cùng được làm tròn đến hàng đơn vị).",
   "correctAnswer": "1066"
  },
  {
